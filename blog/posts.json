@@ -1,6 +1,12 @@
 {
  "posts": [
   {
+   "title": "Who Is Mangala Gowri? Tuesday Puja, the Gowri Story and the Sarva Mangala Mantra, Explained for Children",
+   "url": "https://worldofwondersstudio.com/blog/tuesday-mangala-gowri-song-for-children/",
+   "date": "2026-12-01",
+   "description": "Our Tuesday Kannada song Mangala Gowri Manege Baare, who Gowri is, why Tuesday is Mangalavara, Mangala Gowri Vrata and Gowri Habba, and the Sarva Mangala Mangalye mantra with meaning."
+  },
+  {
    "title": "Ayyappa Songs in Kannada for Mandala Vratham: 8 Bhakti Geethegalu for Morning Puja and Evening Bhajan at Home",
    "url": "https://worldofwondersstudio.com/blog/ayyappa-songs-kannada-mandala-vratham-bhajan/",
    "date": "2026-11-30",
@@ -137,6 +143,10 @@
   {
    "path": "blog/index.html",
    "priority": 0.7
+  },
+  {
+   "path": "blog/tuesday-mangala-gowri-song-for-children/index.html",
+   "priority": 0.6
   },
   {
    "path": "blog/ayyappa-songs-kannada-mandala-vratham-bhajan/index.html",

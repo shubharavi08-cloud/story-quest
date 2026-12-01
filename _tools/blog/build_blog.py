@@ -46,11 +46,27 @@ def inline(s):
     return re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", link, s)
 
 
+def table_html(rows):
+    cells = [[c.strip() for c in r.strip().strip("|").split("|")] for r in rows]
+    if len(cells) > 1 and all(re.fullmatch(r":?-{2,}:?", c) for c in cells[1]):
+        head, body = cells[0], cells[2:]
+    else:
+        head, body = None, cells
+    h = '<div class="tbl"><table>'
+    if head:
+        h += "<thead><tr>" + "".join(f"<th>{inline(c)}</th>" for c in head) + "</tr></thead>"
+    h += "<tbody>" + "".join("<tr>" + "".join(f"<td>{inline(c)}</td>" for c in r) + "</tr>" for r in body) + "</tbody></table></div>"
+    return h
+
+
 def md(text):
-    out, para, lst, quote = [], [], None, []
+    out, para, lst, quote, tbl = [], [], None, [], []
 
     def flush():
-        nonlocal para, lst, quote
+        nonlocal para, lst, quote, tbl
+        if tbl:
+            out.append(table_html(tbl))
+            tbl = []
         if para:
             out.append("<p>" + inline(" ".join(para)) + "</p>")
             para = []
@@ -66,6 +82,10 @@ def md(text):
         line = raw.rstrip()
         if not line.strip():
             flush(); continue
+        if line.lstrip().startswith("|"):
+            if para or lst or quote: flush()
+            tbl.append(line); continue
+        if tbl: flush()
         m = re.match(r"^(#{2,3})\s+(.*)", line)
         if m:
             flush(); n = len(m.group(1)); out.append(f"<h{n}>{inline(m.group(2))}</h{n}>"); continue
@@ -133,6 +153,7 @@ h2{font-size:26px;margin:30px 0 8px;color:var(--marigold)} h3{font-size:21px;mar
 .chip{display:inline-block;background:var(--night-2);border:1px solid var(--line);border-radius:999px;padding:2px 12px;font-size:14px;color:var(--flame);margin-right:6px}
 blockquote{margin:16px 0;padding:12px 18px;background:var(--night-2);border-left:4px solid var(--marigold);border-radius:12px}
 blockquote p{margin:0}
+.tbl{overflow-x:auto;max-width:100%;margin:16px 0}.tbl table{border-collapse:collapse;width:100%;font-size:.95em}.tbl th,.tbl td{border:1px solid rgba(255,255,255,.18);padding:8px 10px;text-align:left;vertical-align:top}.tbl th{background:var(--night-2)}
 .vid{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000;border:1px solid var(--line);margin:10px 0}
 .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px}
