@@ -1,6 +1,12 @@
 {
  "posts": [
   {
+   "title": "Kadala Teerada Ganapa: A Wednesday Ganesha Song and Three Seaside Ganesha Temples of Karnataka, for Children",
+   "url": "https://worldofwondersstudio.com/blog/wednesday-ganesha-song-for-children/",
+   "date": "2026-12-02",
+   "description": "Our Wednesday Kannada song Kadala Teerada Ganapa, why many homes pray to Ganesha on Budhavara, the Idagunji, Gokarna and Anegudde stories, and the Vakratunda prayer with meaning."
+  },
+  {
    "title": "Who Is Mangala Gowri? Tuesday Puja, the Gowri Story and the Sarva Mangala Mantra, Explained for Children",
    "url": "https://worldofwondersstudio.com/blog/tuesday-mangala-gowri-song-for-children/",
    "date": "2026-12-01",
@@ -143,6 +149,10 @@
   {
    "path": "blog/index.html",
    "priority": 0.7
+  },
+  {
+   "path": "blog/wednesday-ganesha-song-for-children/index.html",
+   "priority": 0.6
   },
   {
    "path": "blog/tuesday-mangala-gowri-song-for-children/index.html",
