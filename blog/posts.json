@@ -1,6 +1,12 @@
 {
  "posts": [
   {
+   "title": "Ayyappa Songs in Telugu for Ayyappa Deeksha: Konda Ekkudam Swami and 6 Bhakti Geethalu for Morning Puja and Evening Bhajan",
+   "url": "https://worldofwondersstudio.com/blog/ayyappa-songs-telugu-deeksha-bhajan/",
+   "date": "2026-12-04",
+   "description": "Today's Telugu Ayyappa bhajan Konda Ekkudam Swami, the six songs of our Telugu Ayyappa jukebox with what each title means, the journey the songs follow from Erumeli to the 18 steps, and a short family bhajan plan for the 41-day deeksha."
+  },
+  {
    "title": "Kadala Teerada Ganapa: A Wednesday Ganesha Song and Three Seaside Ganesha Temples of Karnataka, for Children",
    "url": "https://worldofwondersstudio.com/blog/wednesday-ganesha-song-for-children/",
    "date": "2026-12-02",
@@ -149,6 +155,10 @@
   {
    "path": "blog/index.html",
    "priority": 0.7
+  },
+  {
+   "path": "blog/ayyappa-songs-telugu-deeksha-bhajan/index.html",
+   "priority": 0.6
   },
   {
    "path": "blog/wednesday-ganesha-song-for-children/index.html",
