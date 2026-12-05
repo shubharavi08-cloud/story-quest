@@ -14,5 +14,4 @@ img{width:150px;height:150px;border-radius:24%;box-shadow:0 10px 26px rgba(120,4
 <a id="go" href="https://claude.ai/artifact/9yY1dCEteztWTUxgSXgnXi">Open MiShRa Memories</a>
 <p style="font-size:13px;opacity:.7">Private. Only Mihir, Shubha and Ravi can open it.</p>
 <p id="how" style="font-size:15px;line-height:1.5;max-width:320px;display:none">To get this icon on your iPhone: tap the <b>Share</b> sign at the bottom of Safari, then <b>Add to Home Screen</b>, then <b>Add</b>.</p>
-<script>(function(){var home=window.navigator.standalone===true||matchMedia("(display-mode: standalone)").matches;
-if(home){setTimeout(function(){location.replace(document.getElementById("go").href)},600)}else{document.getElementById("how").style.display="block"}})()</script></body></html>
+<script>document.getElementById("how").style.display=(navigator.standalone===true)?"none":"block"</script></body></html>

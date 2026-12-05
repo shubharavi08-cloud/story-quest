@@ -14,5 +14,4 @@ img{width:160px;height:160px;border-radius:24%;box-shadow:0 0 30px #ffd85a66,0 1
 <a id="go" href="https://claude.ai/artifact/7P9LxCmA52stuEcPo5RRLK">Open GroWealth Desk</a>
 <p style="font-size:13px;opacity:.75">Private. Only invited people can open it.</p>
 <p id="how" style="font-size:15px;line-height:1.5;max-width:320px;display:none">To get this icon on your iPhone: tap the <b>Share</b> sign at the bottom of Safari, then <b>Add to Home Screen</b>, then <b>Add</b>.</p>
-<script>(function(){var home=window.navigator.standalone===true||matchMedia("(display-mode: standalone)").matches;
-if(home){setTimeout(function(){location.replace(document.getElementById("go").href)},600)}else{document.getElementById("how").style.display="block"}})()</script></body></html>
+<script>document.getElementById("how").style.display=(navigator.standalone===true)?"none":"block"</script></body></html>
