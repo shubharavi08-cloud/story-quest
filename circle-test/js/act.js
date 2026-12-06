@@ -15,11 +15,12 @@ KP.renderAct = (el, sub) => {
 
 /* ================= CALENDAR ================= */
 function allEvents() {
+  try { applyFestCache() } catch (e) {}
   const ev = [];
   D.invs().forEach(x => { const d = x.data; if (d.date) ev.push({ id: 'inv-' + x.id, kind: 'party', date: d.date, title: d.title || t('cKitty'), host: d.host, time: d.time, venue: d.secrets && d.secrets.place ? '' : [d.venueType === 'other' ? d.venueName : t('atHome', d.host || ''), d.address].filter(Boolean).join(' · ') }) });
   const y0 = today().getFullYear();
   C.FESTIVALS.forEach(f => ev.push({ id: 'fest-' + f.id, kind: 'fest', date: f.d, title: tx(f), note: tx(f.idea) }));
-  const own = Object.values(PMAP).flat();
+  const own = [...Object.values(PMAP).flat(), 'balipadyami', 'puthandu', 'vishu', 'poilaboishakh', 'baisakhi'].filter(id => C.FESTIVALS.some(f => (f.pids || []).includes(id)));
   [y0, y0 + 1].forEach(Y => { const c = store.get(KP.pfestKey(Y), null); if (c) Object.keys(c).forEach(k => c[k].forEach(f => { if (!own.includes(f.id)) ev.push({ id: 'pf-' + f.id + '-' + k, kind: 'fest', date: k, title: f[KP.L] || f.en, note: '' }) })) });
   D.members().forEach(m => [['bday', 'bdayOf'], ['anniv', 'annivOf']].forEach(([k, lab]) => { if (!m[k]) return; [y0, y0 + 1].forEach(y => ev.push({ id: k + '-' + m.id + '-' + y, kind: 'bday', date: y + '-' + m[k].slice(5), title: m.name + ' — ' + t(lab), member: m, wishKey: k })) }));
   return ev.sort((a, b) => a.date < b.date ? -1 : 1);
@@ -135,10 +136,36 @@ function pDetail(p, fests, mk) {
 }
 /* festival dates for this year and next, worked out once and kept on the phone */
 const PMAP = { sankranti: ['sankranti', 'makar', 'pongal', 'uttarayan'], ugadi: ['ugadi', 'puthandu', 'vishu', 'poilaboishakh', 'baisakhi'], dasara: ['vijayadashami', 'dussehra'], deepavali: ['deepavali'] };
+/* the festival cards follow the circle's culture: its own new year, Dasara name and harvest festival */
+const T3 = (en, kn, hi) => ({ en, kn, hi });
+const CARD = {
+  ugadi: {
+    tn: [['puthandu'], T3('Puthandu (Tamil New Year)', 'ತಮಿಳು ಹೊಸ ವರ್ಷ', 'पुथांडु (तमिल नववर्ष)'), T3('Kolam at the door, mango-neem pachadi, a "kanni" tray of fruit, gold and flowers to see first. Each lady shares one wish for the year.', 'ಬಾಗಿಲಿಗೆ ರಂಗೋಲಿ, ಮಾವು-ಬೇವಿನ ಪಚಡಿ, ಹಣ್ಣು-ಹೂವಿನ ಕಣಿ ತಟ್ಟೆ. ಪ್ರತಿಯೊಬ್ಬರೂ ವರ್ಷದ ಒಂದು ಆಸೆ ಹೇಳಿ.', 'दरवाज़े पर कोलम, आम-नीम की पचड़ी, फल-फूल-सोने की "कन्नी" थाली। हर महिला साल की एक इच्छा बताए।'), T3('Iniya Puthandu Nalvazhthukkal! Wishing you a sweet and happy new year.', 'ತಮಿಳು ಹೊಸ ವರ್ಷದ ಶುಭಾಶಯಗಳು!', 'पुथांडु की शुभकामनाएँ! नया साल मीठा और ख़ुशहाल हो।')],
+    kerala: [['vishu'], T3('Vishu', 'ವಿಷು', 'विषु'), T3('Set up a Vishukkani (konna flowers, fruits, a mirror, gold), give a small "kaineettam" coin to each lady, sadya-style lunch.', 'ವಿಷುಕ್ಕಣಿ ಸಿದ್ಧ ಮಾಡಿ, ಎಲ್ಲರಿಗೂ ಕೈನೀಟ್ಟಂ ನಾಣ್ಯ, ಸದ್ಯ ಊಟ.', 'विषुक्कणि सजाइए (कोन्ना फूल, फल, आईना, सोना), हर महिला को "कैनीट्टम" सिक्का, सद्या जैसा भोजन।'), T3('Happy Vishu! May the year ahead be as bright as the konna flowers.', 'ವಿಷು ಹಬ್ಬದ ಶುಭಾಶಯಗಳು!', 'विषु की शुभकामनाएँ! नया साल कोन्ना के फूलों जैसा उजला हो।')],
+    bengal: [['poilaboishakh'], T3('Pohela Boishakh (Bengali New Year)', 'ಬಂಗಾಳಿ ಹೊಸ ವರ್ಷ', 'पोइला बोइशाख (बंगाली नववर्ष)'), T3('Red-and-white saree dress code, alpana at the door, mishti and luchi on the menu, a new "haal khata" diary for the kitty accounts.', 'ಕೆಂಪು-ಬಿಳಿ ಸೀರೆ, ಬಾಗಿಲಿಗೆ ಅಲ್ಪನಾ, ಮಿಷ್ಟಿ-ಲುಚಿ ಊಟ.', 'लाल-सफ़ेद साड़ी ड्रेस कोड, दरवाज़े पर अल्पना, मेन्यू में मिष्टी और लूची, किटी के हिसाब की नई "हाल खाता" डायरी।'), T3('Shubho Noboborsho! Wishing you a joyful new year.', 'ಶುಭೋ ನೊಬೊಬೊರ್ಷೊ!', 'शुभो नोबोबोर्षो! नया साल ख़ुशियों भरा हो।')],
+    punjab: [['baisakhi'], T3('Baisakhi', 'ಬೈಸಾಖಿ', 'बैसाखी'), T3('Phulkari dupattas, a giddha dance round, makki-sarson or kadhi-chawal, and a lassi bar.', 'ಫುಲ್ಕಾರಿ ದುಪಟ್ಟಾ, ಗಿದ್ದಾ ನೃತ್ಯ, ಲಸ್ಸಿ.', 'फुलकारी दुपट्टे, गिद्दा का एक दौर, मक्की-सरसों या कढ़ी-चावल, और लस्सी बार।'), T3('Happy Baisakhi! May your home be full of joy and plenty.', 'ಬೈಸಾಖಿಯ ಶುಭಾಶಯಗಳು!', 'बैसाखी की लख-लख बधाइयाँ! घर ख़ुशियों और बरकत से भरा रहे।')],
+    mh: [['ugadi'], T3('Gudi Padwa', 'ಗುಡಿ ಪಾಡ್ವಾ', 'गुड़ी पड़वा'), T3('Raise a small gudi at the door, puran poli and shrikhand on the menu, nauvari or Paithani dress code.', 'ಬಾಗಿಲಲ್ಲಿ ಗುಡಿ, ಪೂರಣ್ ಪೋಳಿ, ಶ್ರೀಖಂಡ.', 'दरवाज़े पर छोटी गुड़ी, मेन्यू में पूरन पोली और श्रीखंड, नौवारी या पैठणी ड्रेस कोड।'), T3('Happy Gudi Padwa! May the new year bring you success and joy.', 'ಗುಡಿ ಪಾಡ್ವಾ ಶುಭಾಶಯಗಳು!', 'गुड़ी पड़वा की हार्दिक शुभकामनाएँ! नया साल सफलता और ख़ुशी लाए।')],
+    gujarat: [['balipadyami'], T3('Bestu Varas (Gujarati New Year)', 'ಗುಜರಾತಿ ಹೊಸ ವರ್ಷ', 'बेसतु वरस (गुजराती नववर्ष)'), T3('Saal Mubarak greetings, rangoli and diyas, a sweets-and-farsan table, and a fresh kitty diary for the year.', 'ಸಾಲ್ ಮುಬಾರಕ್, ರಂಗೋಲಿ, ಸಿಹಿ-ಫರ್ಸಾಣ್.', '"साल मुबारक" शुभकामना, रंगोली और दीये, मिठाई-फ़रसाण की मेज़, और साल की नई किटी डायरी।'), T3('Saal Mubarak! Wishing you a prosperous new year.', 'ಸಾಲ್ ಮುಬಾರಕ್!', 'साल मुबारक! नया साल समृद्धि भरा हो।')],
+    north: [['ugadi'], T3('Hindu New Year, Chaitra Navratri', 'ಹಿಂದೂ ಹೊಸ ವರ್ಷ, ಚೈತ್ರ ನವರಾತ್ರಿ', 'हिंदू नववर्ष, चैत्र नवरात्रि'), T3('Navratri colours dress code, a kalash and jau corner, sabudana and kuttu snacks for those fasting.', 'ನವರಾತ್ರಿ ಬಣ್ಣದ ಉಡುಪು, ಕಲಶ, ಉಪವಾಸದ ತಿಂಡಿ.', 'नवरात्रि रंगों का ड्रेस कोड, कलश और जौ का कोना, व्रत वालों के लिए साबूदाना और कुट्टू।'), T3('Happy Hindu New Year and Navratri! May Maa bless your home.', 'ಹಿಂದೂ ಹೊಸ ವರ್ಷದ ಶುಭಾಶಯಗಳು!', 'हिंदू नववर्ष और नवरात्रि की शुभकामनाएँ! माँ आपके घर पर कृपा करें।')]
+  },
+  dasara: { north: T3('Dussehra', 'ದಸರಾ', 'दशहरा'), punjab: T3('Dussehra', 'ದಸರಾ', 'दशहरा'), gujarat: T3('Dussehra', 'ದಸರಾ', 'दशहरा'), bengal: T3('Durga Puja, Bijoya Dashami', 'ದುರ್ಗಾ ಪೂಜೆ', 'दुर्गा पूजा, बिजोया दशमी'), mh: T3('Dasara', 'ದಸರಾ', 'दसरा') },
+  sankranti: { tn: T3('Pongal', 'ಪೊಂಗಲ್', 'पोंगल'), gujarat: T3('Uttarayan', 'ಉತ್ತರಾಯಣ', 'उत्तरायण'), punjab: T3('Lohri, Maghi', 'ಲೋಹ್ರಿ', 'लोहड़ी, माघी'), north: T3('Makar Sankranti', 'ಮಕರ ಸಂಕ್ರಾಂತಿ', 'मकर संक्रांति') }
+};
+const ORIG = {};
+function cardForCulture() {
+  const cul = KP.calSet().culture;
+  C.FESTIVALS.forEach(f => {
+    if (!ORIG[f.id]) ORIG[f.id] = { en: f.en, kn: f.kn, hi: f.hi, idea: f.idea, wish: f.wish };
+    Object.assign(f, ORIG[f.id]); f.pids = PMAP[f.id];
+    const c = CARD[f.id] && CARD[f.id][cul]; if (!c) return;
+    if (Array.isArray(c)) { f.pids = c[0]; Object.assign(f, c[1], { idea: c[2], wish: c[3] }) } else Object.assign(f, c);
+  });
+}
 function applyFestCache() {
+  cardForCulture();
   const y = today().getFullYear(), now = iso(today());
   C.FESTIVALS.forEach(f => {
-    if (PMAP[f.id]) { for (const Y of [y, y + 1]) { const c = store.get(KP.pfestKey(Y), null); if (!c) continue; const hit = Object.keys(c).sort().find(k => k >= now && c[k].some(x => PMAP[f.id].includes(x.id))); if (hit) { f.d = hit; break } } }
+    if (f.pids) { for (const Y of [y, y + 1]) { const c = store.get(KP.pfestKey(Y), null); if (!c) continue; const hit = Object.keys(c).sort().find(k => k >= now && c[k].some(x => f.pids.includes(x.id))); if (hit) { f.d = hit; break } } }
     else { const md = f.d.slice(5); f.d = ((y + '-' + md) >= now ? y : y + 1) + '-' + md }
   });
 }
