@@ -94,16 +94,21 @@ V.home = () => {
   const m = ym(today()), T = D.totals(m), B = D.budgetFor(m), btot = B ? Object.values(B).reduce((a, b) => a + (Number(b) || 0), 0) : 0;
   const pct = btot ? Math.min(100, Math.round(T.sp / btot * 100)) : 0, lvl = C.budgetLevel(T.sp, btot);
   const leftAmt = btot ? btot - T.sp : T.inc - T.sp;
+  const heroAmt = btot ? Math.abs(leftAmt) : (T.inc ? Math.abs(leftAmt) : T.sp), heroNeg = leftAmt < 0 && (btot || T.inc);
+  const heroLbl = btot ? (leftAmt < 0 ? t('overBudget') : t('budgetLeft')) : (T.inc ? (leftAmt < 0 ? t('overspent') : t('left')) : t('spent'));
+  const pm = shiftMonth(m, -1), PT = D.totals(pm), pmName = t('months_')[Number(pm.slice(5)) - 1];
+  const lastLine = (PT.inc > 0 && PT.n) ? (PT.inc >= PT.sp ? t('lastSaved', pmName, rupee(PT.inc - PT.sp)) : t('lastOver', pmName, rupee(PT.sp - PT.inc))) : '';
   const bills = D.bills().map(b => ({ b, due: billDue(b) })).filter(x => x.due && C.daysBetween(today(), x.due) <= 7).sort((a, b) => a.due < b.due ? -1 : 1);
   const recent = D.entries().slice().sort((a, b) => (b.date + b.at) > (a.date + a.at) ? 1 : -1).slice(0, 5);
   const meta = D.meta(), E0 = D.entries().filter(e => !e.sample), oldest = E0.reduce((a, e) => Math.min(a, e.at || Date.now()), Date.now()), needBk = E0.length >= 5 && (meta.lastBackup ? (Date.now() - meta.lastBackup) > 14 * 864e5 : (Date.now() - oldest) > 7 * 864e5);
   return `
   <section class="hero">${heroArt()}
     <div class="hi">${esc(t('hello'))} 🙏</div><div class="mon">${esc(t('thisMonth'))} · ${esc(monName(m))}</div>
-    <div class="big" id="heroLeft">${rupee(leftAmt)}</div><div class="lbl">${esc(t('left'))}${btot ? ' · ' + pct + '% ' + esc(t('ofBudget')) : ''}</div>
+    <div class="big${heroNeg ? ' neg' : ''}" id="heroLeft">${rupee(heroAmt)}</div><div class="lbl" id="heroLbl">${esc(heroLbl)}${btot && leftAmt >= 0 ? ' · ' + pct + '% ' + esc(t('ofBudget')) : ''}</div>
     ${btot ? `<div class="bar"><i class="${lvl}" style="width:${pct}%"></i></div>` : `<div class="hint">${esc(t('noBudget'))} · <a href="#budget">${esc(t('setBudget'))} ›</a></div>`}
     <div class="row3"><div class="pill"><small>${esc(t('spent'))}</small><b>${rupee(T.sp)}</b></div><div class="pill"><small>${esc(t('income'))}</small><b>${rupee(T.inc)}</b></div></div>
   </section>
+  ${lastLine ? `<div class="lastm"><span class="e">${PT.inc >= PT.sp ? '🐷' : '⚠️'}</span><span id="heroLast">${esc(lastLine)}</span></div>` : ''}
   ${needBk ? `<div class="banner" id="bkBan"><span class="e">💾</span><span>${esc(t('backupDue'))}</span></div>` : ''}
   <div class="tiles">
     <a class="tile" href="#add"><span class="ic c1">➖</span>${esc(t('qSpend'))}</a>
