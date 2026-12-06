@@ -83,7 +83,7 @@ KP.refresh = () => {
 };
 function applyRow(k, value) {
   if (dirty.has(k)) return false;
-  const cur = localStorage.getItem('kp_' + k), nv = JSON.stringify(value);
+  const cur = localStorage.getItem('kc_' + k), nv = JSON.stringify(value);
   if (cur === nv) return false;
   if (cur != null && !raw.get('_firstSync', false)) raw.set('bak_' + k, JSON.parse(cur));
   raw.set(k, value); return true;
@@ -104,15 +104,15 @@ async function pull() {
         let moved = 0;
         [...SHARED, ...PRIV].forEach(k => {
           if (seen.has(k)) return;
-          if (localStorage.getItem('kp_' + k) == null && localStorage.getItem('kp_bak_' + k) != null) raw.set(k, raw.get('bak_' + k));
-          if (localStorage.getItem('kp_' + k) != null) { dirty.add(k); moved++; if (k === 'invs') dirty.add('invs_pub') }
+          if (localStorage.getItem('kc_' + k) == null && localStorage.getItem('kc_bak_' + k) != null) raw.set(k, raw.get('bak_' + k));
+          if (localStorage.getItem('kc_' + k) != null) { dirty.add(k); moved++; if (k === 'invs') dirty.add('invs_pub') }
         });
         if (dirty.has('invs')) raw.set('invs_pub', pubInvs(raw.get('invs', [])));
         saveDirty(); if (moved) { schedulePush(100); toast(t('moved')) }
         raw.set('_firstSync', true); migratePhotos();
       } else {
         /* a lady's phone: keep anything saved here before as a backup, show the shared data */
-        SHARED.forEach(k => { if (!seen.has(k) && localStorage.getItem('kp_' + k) != null) { raw.set('bak_' + k, raw.get(k)); raw.del(k); changed = true } });
+        SHARED.forEach(k => { if (!seen.has(k) && localStorage.getItem('kc_' + k) != null) { raw.set('bak_' + k, raw.get(k)); raw.del(k); changed = true } });
         raw.set('_firstSync', true);
       }
     }
@@ -315,7 +315,7 @@ KP.cloudStart = async () => {
   const sharedInvite = new URLSearchParams(location.search).get('inv');
   if (!KP.APP_URL || !window.supabase || !window.supabase.createClient) { C.sb = null; markBody(); return }
   try {
-    C.sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'implicit', storageKey: 'kp_auth' } });
+    C.sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'implicit', storageKey: 'kc_auth' } });
   } catch (e) { C.sb = null; markBody(); return }
   markBody();
   let session = null;

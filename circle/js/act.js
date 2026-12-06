@@ -84,7 +84,7 @@ const calSig = () => { const c = KP.calSet(); return c.culture + '_' + (c.place 
 /* bump ENGINE whenever festival rules change, so phones work the dates out again (6 Dec: Holi 2027 fix, Assam/Odisha) */
 const ENGINE = 'e2';
 KP.pfestKey = Y => 'pfest_' + ENGINE + '_' + calSig() + '_' + Y;
-try { Object.keys(localStorage).filter(k => k.startsWith('kp_pfest_') && !k.startsWith('kp_pfest_' + ENGINE + '_')).forEach(k => localStorage.removeItem(k)) } catch (e) {}
+try { Object.keys(localStorage).filter(k => k.startsWith('kc_pfest_') && !k.startsWith('kc_pfest_' + ENGINE + '_')).forEach(k => localStorage.removeItem(k)) } catch (e) {}
 const applyCal = P => { const c = KP.calSet(); P.setCulture(c.culture); const C = P.CULTURES[P.getCulture()]; const id = c.place && P.PLACES[c.place] ? c.place : C.place; const pl = P.PLACES[id]; P.setPlace({ id, lat: pl[1], lon: pl[2], elev: pl[3], tz: pl[4] }); return { C, pl } };
 const nm3 = o => o ? (o[KP.L] || o.en) : '';
 const calLabel = P => { const { C, pl } = applyCal(P); return nm3(pl[0]) + ' · ' + nm3(C.n) };

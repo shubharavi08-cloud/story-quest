@@ -8,9 +8,9 @@ const ic = (n, cls = '') => `<svg class="${cls}" aria-hidden="true"><use href="#
 
 /* ---------- storage (this phone only) ---------- */
 const store = {
-  get(k, d) { try { const v = localStorage.getItem('kp_' + k); return v == null ? d : JSON.parse(v) } catch (e) { return d } },
-  set(k, v) { try { localStorage.setItem('kp_' + k, JSON.stringify(v)); return true } catch (e) { return false } },
-  del(k) { try { localStorage.removeItem('kp_' + k) } catch (e) {} }
+  get(k, d) { try { const v = localStorage.getItem('kc_' + k); return v == null ? d : JSON.parse(v) } catch (e) { return d } },
+  set(k, v) { try { localStorage.setItem('kc_' + k, JSON.stringify(v)); return true } catch (e) { return false } },
+  del(k) { try { localStorage.removeItem('kc_' + k) } catch (e) {} }
 };
 /* IndexedDB for photos */
 const idb = {
@@ -19,7 +19,7 @@ const idb = {
     if (this.db) return Promise.resolve(this.db);
     return new Promise((res, rej) => {
       try {
-        const r = indexedDB.open('kitty-photos', 1);
+        const r = indexedDB.open('kitty-circle-photos', 1);
         r.onupgradeneeded = () => { const d = r.result; if (!d.objectStoreNames.contains('photos')) { const s = d.createObjectStore('photos', { keyPath: 'id' }); s.createIndex('album', 'album') } };
         r.onsuccess = () => { this.db = r.result; res(this.db) };
         r.onerror = () => rej(r.error);
