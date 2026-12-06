@@ -782,3 +782,5 @@ select.inp.sm{flex:0 0 70px}
 .kc-feats.six div{padding:10px 4px}.kc-feats.six i{font-size:26px}.kc-feats.six b{font-size:15px;line-height:1.25}
 .kc-more{color:var(--gold-soft);font-size:15px;margin:12px 0 8px;line-height:1.4}
 .dlink.dsecure{background:var(--gold-soft);border:1.5px solid var(--gold);font-weight:700;margin-bottom:8px}
+.kc-install{display:block;width:100%;margin:0 0 6px;padding:10px;border-radius:14px;border:1.5px dashed var(--gold);background:rgba(255,255,255,.1);color:var(--gold-soft);font:700 17px var(--f-body);cursor:pointer}
+.kc-err.ok{background:#E3F3EF;color:var(--emerald-deep)}
