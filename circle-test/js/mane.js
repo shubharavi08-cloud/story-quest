@@ -153,7 +153,7 @@ function renderBills(el) {
 
 /* ================= FESTIVAL PREP ================= */
 let fsSel = '';
-const nextDate = id => { const now = iso(today()), y = today().getFullYear(); for (const Y of [y, y + 1]) { const c = store.get('pfest_' + Y, null); if (!c) continue; const hit = Object.keys(c).sort().find(k => k >= now && c[k].some(x => x.id === id)); if (hit) return hit } return '' };
+const nextDate = id => { const now = iso(today()), y = today().getFullYear(); for (const Y of [y, y + 1]) { const c = store.get(KP.pfestKey ? KP.pfestKey(Y) : 'pfest_' + Y, null); if (!c) continue; const hit = Object.keys(c).sort().find(k => k >= now && c[k].some(x => x.id === id)); if (hit) return hit } return '' };
 function renderFest(el) {
   const l = L(), FG = M().FG;
   if (!fsSel) {

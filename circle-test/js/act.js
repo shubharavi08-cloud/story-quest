@@ -19,8 +19,8 @@ function allEvents() {
   D.invs().forEach(x => { const d = x.data; if (d.date) ev.push({ id: 'inv-' + x.id, kind: 'party', date: d.date, title: d.title || t('cKitty'), host: d.host, time: d.time, venue: d.secrets && d.secrets.place ? '' : [d.venueType === 'other' ? d.venueName : t('atHome', d.host || ''), d.address].filter(Boolean).join(' · ') }) });
   const y0 = today().getFullYear();
   C.FESTIVALS.forEach(f => ev.push({ id: 'fest-' + f.id, kind: 'fest', date: f.d, title: tx(f), note: tx(f.idea) }));
-  const own = Object.values(PMAP);
-  [y0, y0 + 1].forEach(Y => { const c = store.get('pfest_' + Y, null); if (c) Object.keys(c).forEach(k => c[k].forEach(f => { if (!own.includes(f.id)) ev.push({ id: 'pf-' + f.id + '-' + k, kind: 'fest', date: k, title: KP.L === 'kn' ? f.kn : f.en, note: '' }) })) });
+  const own = Object.values(PMAP).flat();
+  [y0, y0 + 1].forEach(Y => { const c = store.get(KP.pfestKey(Y), null); if (c) Object.keys(c).forEach(k => c[k].forEach(f => { if (!own.includes(f.id)) ev.push({ id: 'pf-' + f.id + '-' + k, kind: 'fest', date: k, title: f[KP.L] || f.en, note: '' }) })) });
   D.members().forEach(m => [['bday', 'bdayOf'], ['anniv', 'annivOf']].forEach(([k, lab]) => { if (!m[k]) return; [y0, y0 + 1].forEach(y => ev.push({ id: k + '-' + m.id + '-' + y, kind: 'bday', date: y + '-' + m[k].slice(5), title: m.name + ' — ' + t(lab), member: m, wishKey: k })) }));
   return ev.sort((a, b) => a.date < b.date ? -1 : 1);
 }
@@ -63,28 +63,58 @@ function renderCalendar(el) {
     if (b.dataset.day) { sel = b.dataset.day; store.set('calSel', sel); draw(); return }
     if (b.id === 'today') { const n = today(); cm = { y: n.getFullYear(), m: n.getMonth() }; sel = iso(n); store.set('calMonth', cm); store.set('calSel', sel); draw(); return }
     if (b.id === 'turns') { turnsDialog(draw); return }
+    if (b.id === 'calChg') { KP.calDialog(() => draw()); return }
     if (b.dataset.ev) { const ev = allEvents().find(x => x.id === b.dataset.ev); if (ev) eventDialog(ev, draw) }
   };
 }
-/* ---------- panchanga (Bengaluru) ---------- */
+/* ---------- panchanga (any culture, any city) ---------- */
 let PJ = null;
-const ensureP = () => PJ ? Promise.resolve(PJ) : KP.loadScript('js/astronomy.min.js').then(() => KP.loadScript('js/panchanga.js')).then(() => (PJ = window.Panchanga));
-const pN = () => PJ.N[KP.L === 'kn' ? 'kn' : 'en'];
+const ensureP = () => (PJ ? Promise.resolve(PJ) : KP.loadScript('js/astronomy.min.js').then(() => KP.loadScript('js/panchanga.js')).then(() => (PJ = window.Panchanga))).then(P => { applyCal(P); return P });
+/* ---------- festivals & calendar culture + city (Rewards-era addition, 6 Dec: per state / country) ---------- */
+const CW = {
+  en: { calOf: 'Festivals of', calCity: 'City', calChange: 'Change', calTitle: 'Calendar & festivals', calHint: 'Pick your circle\'s culture and city. Festival days, month names, sunrise and timings are worked out for that place.', calCulture: 'Culture (festivals)', calIndia: 'India', calAbroad: 'Outside India', calSaved: 'Calendar updated for everyone in the circle.', calSave: 'Save' },
+  kn: { calOf: 'ಹಬ್ಬಗಳು:', calCity: 'ಊರು', calChange: 'ಬದಲಿಸಿ', calTitle: 'ಕ್ಯಾಲೆಂಡರ್ ಮತ್ತು ಹಬ್ಬಗಳು', calHint: 'ನಿಮ್ಮ ಬಳಗದ ಸಂಸ್ಕೃತಿ ಮತ್ತು ಊರನ್ನು ಆರಿಸಿ. ಹಬ್ಬದ ದಿನ, ಮಾಸದ ಹೆಸರು, ಸೂರ್ಯೋದಯ ಮತ್ತು ಸಮಯಗಳನ್ನು ಆ ಊರಿಗೆ ಲೆಕ್ಕ ಹಾಕುತ್ತೇವೆ.', calCulture: 'ಸಂಸ್ಕೃತಿ (ಹಬ್ಬಗಳು)', calIndia: 'ಭಾರತ', calAbroad: 'ಭಾರತದ ಹೊರಗೆ', calSaved: 'ಬಳಗದ ಎಲ್ಲರಿಗೂ ಕ್ಯಾಲೆಂಡರ್ ಬದಲಾಗಿದೆ.', calSave: 'ಉಳಿಸಿ' },
+  hi: { calOf: 'त्योहार:', calCity: 'शहर', calChange: 'बदलें', calTitle: 'कैलेंडर और त्योहार', calHint: 'अपने सर्कल की संस्कृति और शहर चुनिए। त्योहार के दिन, महीनों के नाम, सूर्योदय और समय उसी जगह के हिसाब से निकाले जाते हैं।', calCulture: 'संस्कृति (त्योहार)', calIndia: 'भारत', calAbroad: 'भारत के बाहर', calSaved: 'सर्कल में सबके लिए कैलेंडर बदल गया।', calSave: 'सेव करें' }
+};
+for (const L of ['en', 'kn', 'hi']) KP.W[L] = Object.assign(KP.W[L] || {}, CW[L]);
+const DEF_CUL = { kn: 'karnataka', hi: 'north', en: 'karnataka' };
+KP.calSet = () => { const c = store.get('calset', null); const cul = (c && c.culture) || DEF_CUL[KP.L] || 'karnataka'; return { culture: cul, place: (c && c.place) || '' } };
+const calSig = () => { const c = KP.calSet(); return c.culture + '_' + (c.place || 'def') };
+KP.pfestKey = Y => 'pfest_' + calSig() + '_' + Y;
+const applyCal = P => { const c = KP.calSet(); P.setCulture(c.culture); const C = P.CULTURES[P.getCulture()]; const id = c.place && P.PLACES[c.place] ? c.place : C.place; const pl = P.PLACES[id]; P.setPlace({ id, lat: pl[1], lon: pl[2], elev: pl[3], tz: pl[4] }); return { C, pl } };
+const nm3 = o => o ? (o[KP.L] || o.en) : '';
+const calLabel = P => { const { C, pl } = applyCal(P); return nm3(pl[0]) + ' · ' + nm3(C.n) };
+KP.calDialog = async after => {
+  let P; try { P = await ensureP() } catch (e) { toast(t('pFail')); return }
+  const c = KP.calSet(), cur = P.getCulture(), place = P.getPlace().id;
+  const opts = (ids, sel) => ids.map(id => `<option value="${id}" ${id === sel ? 'selected' : ''}>${esc(nm3(P.PLACES[id][0]))}</option>`).join('');
+  const ids = Object.keys(P.PLACES), ind = ids.filter(i => P.PLACES[i][4] === 'Asia/Kolkata'), abr = ids.filter(i => P.PLACES[i][4] !== 'Asia/Kolkata');
+  const s = dlg.open(`<h3>${esc(t('calTitle'))}</h3><p class="small muted">${esc(t('calHint'))}</p>
+    <label class="lab" for="calCul">${esc(t('calCulture'))}</label><select id="calCul">${Object.entries(P.CULTURES).map(([id, x]) => `<option value="${id}" ${id === cur ? 'selected' : ''}>${esc(nm3(x.n))}</option>`).join('')}</select>
+    <label class="lab" for="calPl">${esc(t('calCity'))}</label><select id="calPl"><optgroup label="${esc(t('calIndia'))}">${opts(ind, place)}</optgroup><optgroup label="${esc(t('calAbroad'))}">${opts(abr, place)}</optgroup></select>
+    <div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn ghost" data-close type="button">${esc(t('cancel'))}</button><button class="btn wine" id="calOk" type="button">${esc(t('calSave'))}</button></div>`);
+  // choosing a culture suggests its main city (she can still pick another, e.g. a Kannada circle in New Jersey)
+  $('#calCul', s).onchange = e => { const C = P.CULTURES[e.target.value]; if (C && P.PLACES[$('#calPl', s).value][4] === 'Asia/Kolkata') $('#calPl', s).value = C.place };
+  $('#calOk', s).onclick = () => { store.set('calset', { culture: $('#calCul', s).value, place: $('#calPl', s).value }); store.del && store.del('hpCache'); dlg.close(); toast(t('calSaved')); KP.buildFestCache && KP.buildFestCache(); after && after() };
+};
+
+const pN = () => PJ.N[KP.N_L ? KP.N_L : (['kn', 'hi'].includes(KP.L) ? KP.L : 'en')];
+const masaOf = p => PJ && PJ.CULTURES[PJ.getCulture()].months === 'purnimanta' ? p.masaP : p.masa;
 const tithiName = i => { const n = pN().tithi; return i === 14 ? n[14] : i === 29 ? n[15] : n[i % 15] };
 const karanaName = k => { const n = pN().karana; return k === 0 ? n[0] : k >= 57 ? n[k - 49] : n[1 + (k - 1) % 7] };
-const pTime = (d, p) => { if (!d) return '—'; const x = new Date(d.getTime() + 19800e3); const hm = String(x.getUTCHours()).padStart(2, '0') + ':' + String(x.getUTCMinutes()).padStart(2, '0'); const sameDay = x.getUTCDate() === p.d; return (sameDay ? '' : t('pNextPre')) + fmtTime(hm) + (sameDay || !t('pNextDay') ? '' : ' ' + t('pNextDay')) };
+const pTime = (d, p) => { if (!d) return '—'; const x = new Date(d.getTime() + (PJ ? PJ.tzOff(d) : 19800e3)); const hm = String(x.getUTCHours()).padStart(2, '0') + ':' + String(x.getUTCMinutes()).padStart(2, '0'); const sameDay = x.getUTCDate() === p.d; return (sameDay ? '' : t('pNextPre')) + fmtTime(hm) + (sameDay || !t('pNextDay') ? '' : ' ' + t('pNextDay')) };
 const pSpan = (a, p) => pTime(a.from, p) + ' – ' + pTime(a.to, p);
 const moonSvg = ph => { const r = 18, c = Math.cos(ph * Math.PI / 180), right = ph < 180, rx = (Math.abs(c) * r).toFixed(2), s1 = right ? 1 : 0, s2 = c > 0 ? (right ? 0 : 1) : (right ? 1 : 0); return `<svg viewBox="-20 -20 40 40" class="moon" aria-hidden="true"><circle r="18" fill="#3a2440" stroke="#d6ad62" stroke-width="1"/><path d="M0 -18 A18 18 0 0 ${s1} 0 18 A${rx} 18 0 0 ${s2} 0 -18Z" fill="#F7E7B4"/></svg>` };
 const limbLine = (list, nameOf, p) => list.map((x, k) => (k ? t('pThen', '') : '') + `<b>${esc(nameOf(x.i))}</b>` + (x.ends && x.ends < p.nextRise ? ' ' + esc(t('pTill', pTime(x.ends, p))) : x.ends ? ' ' + esc(t('pTill', pTime(x.ends, p))) : '')).join('<br>');
 function pDetail(p, fests, mk) {
   const N = pN(), L = KP.L === 'kn';
-  const masa = (p.adhika ? N.adhika + ' ' : '') + N.masa[p.masa] + ' ' + N.masaWord;
+  const masa = (p.adhika ? N.adhika + ' ' : '') + N.masa[masaOf(p)] + ' ' + N.masaWord;
   const chips = [N.sam[p.sam] + ' ' + N.samWord, N.shaka + ' ' + p.shaka, N.ayana[p.ayana], N.ritu[p.ritu] + ' ' + N.rituWord, masa, N.paksha[p.paksha]];
   const row = (lab, val, cls) => `<div class="prow ${cls || ''}"><span>${esc(lab)}</span><span>${val}</span></div>`;
   const ids = fests.map(f => f.id), cover = { ekadashi: ['ashadhi', 'vaikuntha'], purnima: ['gurupurnima', 'upakarma', 'kartikapurnima', 'holi', 'datta'], amavasya: ['mahalaya', 'deepavali'] };
-  const fl = [...fests.map(f => f[L ? 'kn' : 'en']), ...mk.filter(m => !(cover[m] || []).some(x => ids.includes(x))).map(m => t('mk_' + m))];
+  const fl = [...fests.map(f => f[KP.L] || f.en), ...mk.filter(m => !(cover[m] || []).some(x => ids.includes(x))).map(m => t('mk_' + m))];
   if (p.sankranti) fl.push(t('pSankranti', N.rashi[p.sankranti.sign]) + ' · ' + pTime(p.sankranti.at, p));
-  return `<div class="phead">${moonSvg(p.phase)}<div><h3 style="margin:0">${esc(t('pTitle'))} · ${esc(fmtDate(new Date(p.y, p.m, p.d)))}</h3><span class="small muted">${esc(t('pFor'))}</span></div></div>
+  return `<div class="phead">${moonSvg(p.phase)}<div><h3 style="margin:0">${esc(t('pTitle'))} · ${esc(fmtDate(new Date(p.y, p.m, p.d)))}</h3><span class="small muted">${esc(calLabel(PJ))}</span> <button class="btn ghost sm adm" type="button" id="calChg">${esc(t('calChange'))}</button></div></div>
     ${fl.length ? `<div class="pfest">${fl.map(x => `<span class="badge gold">${esc(x)}</span>`).join('')}</div>` : ''}
     <div class="pchips">${chips.map(x => `<span>${esc(x)}</span>`).join('')}</div>
     <div class="pgrid">
@@ -101,14 +131,14 @@ function pDetail(p, fests, mk) {
     <div class="pgrid two">${row(t('pRahu'), esc(pSpan(p.rahu, p)), 'bad')}${row(t('pYama'), esc(pSpan(p.yama, p)), 'bad')}${row(t('pGulika'), esc(pSpan(p.gulika, p)), 'bad')}</div>
     <h4 class="psub">${esc(t('pGood'))}</h4>
     <div class="pgrid two">${row(t('pAbhijit'), esc(pSpan(p.abhijit, p)), 'good')}</div>
-    <p class="small muted" style="margin:12px 0 0">${esc(t('pNote'))}</p>`;
+    <p class="small muted" style="margin:12px 0 0">${esc(t('pNote').replace(/Bengaluru|ಬೆಂಗಳೂರಿಗೆ|बेंगलुरु के लिए/, m => { const c = nm3(PJ.PLACES[PJ.getPlace().id] ? PJ.PLACES[PJ.getPlace().id][0] : null) || 'Bengaluru'; return m === 'ಬೆಂಗಳೂರಿಗೆ' ? c + 'ಗೆ' : m === 'बेंगलुरु के लिए' ? c + ' के लिए' : c }))}</p>`;
 }
 /* festival dates for this year and next, worked out once and kept on the phone */
-const PMAP = { sankranti: 'sankranti', ugadi: 'ugadi', dasara: 'vijayadashami', deepavali: 'deepavali' };
+const PMAP = { sankranti: ['sankranti', 'makar', 'pongal', 'uttarayan'], ugadi: ['ugadi', 'puthandu', 'vishu', 'poilaboishakh', 'baisakhi'], dasara: ['vijayadashami', 'dussehra'], deepavali: ['deepavali'] };
 function applyFestCache() {
   const y = today().getFullYear(), now = iso(today());
   C.FESTIVALS.forEach(f => {
-    if (PMAP[f.id]) { for (const Y of [y, y + 1]) { const c = store.get('pfest_' + Y, null); if (!c) continue; const hit = Object.keys(c).sort().find(k => k >= now && c[k].some(x => x.id === PMAP[f.id])); if (hit) { f.d = hit; break } } }
+    if (PMAP[f.id]) { for (const Y of [y, y + 1]) { const c = store.get(KP.pfestKey(Y), null); if (!c) continue; const hit = Object.keys(c).sort().find(k => k >= now && c[k].some(x => PMAP[f.id].includes(x.id))); if (hit) { f.d = hit; break } } }
     else { const md = f.d.slice(5); f.d = ((y + '-' + md) >= now ? y : y + 1) + '-' + md }
   });
 }
@@ -119,14 +149,14 @@ KP.buildFestCache = async () => {
   try {
     const y = today().getFullYear(); let changed = false;
     for (const Y of [y, y + 1]) {
-      if (store.get('pfest_' + Y, null)) continue;
+      if (store.get(KP.pfestKey(Y), null)) continue;
       const P = await ensureP(); const out = {};
       for (let i = 0; i < 366; i++) {
         const dt = new Date(Date.UTC(Y, 0, 1 + i)); if (dt.getUTCFullYear() !== Y) break;
-        const f = P.festivalsOn(Y, dt.getUTCMonth(), dt.getUTCDate()); if (f.length) out[dt.toISOString().slice(0, 10)] = f.map(x => ({ id: x.id, kn: x.kn, en: x.en }));
+        const f = P.festivalsOn(Y, dt.getUTCMonth(), dt.getUTCDate()); if (f.length) out[dt.toISOString().slice(0, 10)] = f.map(x => ({ id: x.id, kn: x.kn, en: x.en, hi: x.hi || x.en }));
         if (i % 6 === 5) await new Promise(r => setTimeout(r, 0));
       }
-      store.set('pfest_' + Y, out); changed = true;
+      store.set(KP.pfestKey(Y), out); changed = true;
     }
     if (changed) { applyFestCache(); const top = (location.hash.slice(1) || 'home').split('-')[0]; if (['home', 'act'].includes(top) && !document.querySelector('#dlg.on')) KP.route && KP.route(true) }
   } catch (e) {} finally { building = false }
@@ -151,15 +181,15 @@ async function fillPanchanga(el, cm, sel, alive) {
 }
 /* today's panchanga card on the home page (kept for the day so it shows at once) */
 KP.homePanch = async box => {
-  const n = today(), key = iso(n) + '_' + KP.L;
+  const n = today(), key = iso(n) + '_' + KP.L + '_' + calSig();
   const paint = h => { if (box.isConnected) box.innerHTML = h };
   const c = store.get('hpCache', null); if (c && c.k === key) { paint(c.h); return }
   let P; try { P = await ensureP() } catch (e) { paint(`<p class="small muted" style="margin:0">${esc(t('pFail'))}</p>`); return }
   const p = P.day(n.getFullYear(), n.getMonth(), n.getDate()), f = P.festivalsOn(n.getFullYear(), n.getMonth(), n.getDate()), mk = P.marks(p), N = pN();
   const first = (list, nameOf) => { const x = list[0]; return `<b>${esc(nameOf(x.i))}</b>` + (x.ends ? ` <span class="small muted">${esc(t('pTill', pTime(x.ends, p)))}</span>` : '') };
-  const tags = [...f.map(x => x[KP.L === 'kn' ? 'kn' : 'en']), ...mk.filter(m => !(m === 'ekadashi' && f.some(x => ['ashadhi', 'vaikuntha'].includes(x.id)))).map(m => t('mk_' + m))];
+  const tags = [...f.map(x => x[KP.L] || x.en), ...mk.filter(m => !(m === 'ekadashi' && f.some(x => ['ashadhi', 'vaikuntha'].includes(x.id)))).map(m => t('mk_' + m))];
   const h = `<div class="card-title">${moonSvg(p.phase)}<h3>${esc(t('hpTitle'))}</h3><a class="btn ghost sm" href="#act-calendar" id="hpGo">${esc(t('hpFull'))}</a></div>
-    <p class="small muted" style="margin:-4px 0 8px">${esc(N.sam[p.sam] + ' ' + N.samWord + ' · ' + (p.adhika ? N.adhika + ' ' : '') + N.masa[p.masa] + ' ' + N.masaWord + ' · ' + N.paksha[p.paksha])}</p>
+    <p class="small muted" style="margin:-4px 0 8px">${esc(N.sam[p.sam] + ' ' + N.samWord + ' · ' + (p.adhika ? N.adhika + ' ' : '') + N.masa[masaOf(p)] + ' ' + N.masaWord + ' · ' + N.paksha[p.paksha])}</p>
     ${tags.length ? `<div class="pfest" style="margin-bottom:8px">${tags.map(x => `<span class="badge gold">${esc(x)}</span>`).join('')}</div>` : ''}
     <div class="pgrid two">
       <div class="prow"><span>${esc(t('hpTithi'))}</span><span>${first(p.tithis, tithiName)}</span></div>

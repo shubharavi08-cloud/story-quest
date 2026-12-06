@@ -8,7 +8,7 @@ const SB_URL = window.KC_SB_URL || ''; // set in js/config.js (new public projec
 const SB_KEY = window.KC_SB_KEY || ''; // public key, safe in the browser (server rules do the locking)
 const CID = () => (KP.circleId && KP.circleId()) || '';
 KP.CID = CID;
-const SHARED = ['cal2', 'members', 'albums', 'att', 'ann', 'potluck', 'log', 'invs_pub', 'photos', 'fund'];
+const SHARED = ['cal2', 'members', 'albums', 'att', 'ann', 'potluck', 'log', 'invs_pub', 'photos', 'fund', 'calset'];
 const PRIV = ['invs'];
 const isSyncKey = k => SHARED.includes(k) || PRIV.includes(k);
 
