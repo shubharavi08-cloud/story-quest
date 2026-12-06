@@ -266,10 +266,15 @@ function festivalsAll(y, m, d) {
   const prevHold = rulesHold(prev).map(f => f.id);
   const out = rulesHold(p).filter(f => !prevHold.includes(f.id));
   // Varamahalakshmi
-  // (fixed 6 Dec 2026: the last Friday of Shravana Shukla Paksha, the full-moon day included — Drik Panchang rule; 2026 = 28 Aug)
+  // Varamahalakshmi (Karnataka): the Friday before the Shravana full moon (Karnataka government list 2026: 21 Aug)
+  if (p.wd === 5 && p.masa === 4 && !p.adhika && p.tithis[0].i >= 6 && p.tithis[0].i <= 13) {
+    const nf = day(nextD.getUTCFullYear(), nextD.getUTCMonth(), nextD.getUTCDate());
+    if (!(nf.masa === 4 && !nf.adhika && nf.tithis[0].i <= 13)) out.push({ id: 'varamahalakshmi', kn: 'ವರಮಹಾಲಕ್ಷ್ಮೀ ವ್ರತ', en: 'Varamahalakshmi Vrata', hi: 'वरमहालक्ष्मी व्रत' });
+  }
+  // Varalakshmi (Tamil Nadu, Andhra, Telangana): the last Friday of Shravana Shukla Paksha, full-moon day included (Drik Tamil/Telugu 2026: 28 Aug)
   if (p.wd === 5 && p.masa === 4 && !p.adhika && p.tithis[0].i >= 6 && p.tithis[0].i <= 14) {
     const nf = day(nextD.getUTCFullYear(), nextD.getUTCMonth(), nextD.getUTCDate());
-    if (!(nf.masa === 4 && !nf.adhika && nf.tithis[0].i <= 14)) out.push({ id: 'varamahalakshmi', kn: 'ವರಮಹಾಲಕ್ಷ್ಮೀ ವ್ರತ', en: 'Varamahalakshmi Vrata', hi: 'वरमहालक्ष्मी व्रत' });
+    if (!(nf.masa === 4 && !nf.adhika && nf.tithis[0].i <= 14)) out.push({ id: 'varalakshmi', kn: 'ವರಲಕ್ಷ್ಮೀ ವ್ರತ', en: 'Varalakshmi Vratam', hi: 'वरलक्ष्मी व्रतम' });
   }
   // Makara Sankranti: kept the next day when the sun enters Makara after noon
   const sk = s => s && s.sign === 9;
@@ -299,9 +304,9 @@ const KA = ['ugadi','ramanavami','akshaya','shankara','narasimha','ashadhi','gur
 const CULTURES = {
   karnataka: { n: NM3('Karnataka', 'ಕರ್ನಾಟಕ', 'कर्नाटक'), months: 'amanta', place: 'blr', fest: KA },
   ap: { n: NM3('Andhra Pradesh & Telangana', 'ಆಂಧ್ರ ಮತ್ತು ತೆಲಂಗಾಣ', 'आंध्र प्रदेश और तेलंगाना'), months: 'amanta', place: 'hyd', alias: 'ap',
-    fest: ['bhogi','sankranti','ugadi','ramanavami','akshaya','nagapanchami','upakarma','varamahalakshmi','janmashtami','ganesha','mahalaya','navaratri','saraswati','vijayadashami','naraka','deepavali','kartikapurnima','vaikuntha','shivaratri','holi'] },
+    fest: ['bhogi','sankranti','ugadi','ramanavami','akshaya','nagapanchami','upakarma','varalakshmi','janmashtami','ganesha','mahalaya','navaratri','saraswati','vijayadashami','naraka','deepavali','kartikapurnima','vaikuntha','shivaratri','holi'] },
   tn: { n: NM3('Tamil Nadu', 'ತಮಿಳುನಾಡು', 'तमिलनाडु'), months: 'amanta', solar: 'tamil', place: 'maa', alias: 'tn',
-    fest: ['tbhogi','pongal','mattupongal','thaipusam','puthandu','ramanavami','akshaya','aadiperukku','varamahalakshmi','janmashtami','ganesha','navaratri','saraswati','ayudha','vijayadashami','naraka','karthigai','vaikuntha','shivaratri'] },
+    fest: ['tbhogi','pongal','mattupongal','thaipusam','puthandu','ramanavami','akshaya','aadiperukku','varalakshmi','janmashtami','ganesha','navaratri','tnayudha','dussehra','naraka','karthigai','vaikuntha','shivaratri'] },
   kerala: { n: NM3('Kerala', 'ಕೇರಳ', 'केरल'), months: 'amanta', solar: 'malayalam', place: 'cok', alias: 'tn',
     fest: ['vishu','onam','janmashtami','ganesha','navaratri','ayudha','vijayadashami','naraka','vaikuntha','shivaratri'] },
   mh: { n: NM3('Maharashtra', 'ಮಹಾರಾಷ್ಟ್ರ', 'महाराष्ट्र'), months: 'amanta', place: 'bom', alias: 'mh',
@@ -315,8 +320,8 @@ const CULTURES = {
   punjab: { n: NM3('Punjab', 'ಪಂಜಾಬ್', 'पंजाब'), months: 'purnimanta', place: 'ixc', alias: 'punjab',
     fest: ['lohri','makar','baisakhi','holikadahan','dhulandi','hariyali','upakarma','janmashtami','navaratri','dussehra','karvachauth','deepavali','kartikapurnima'] }
 };
-CULTURES.ap.alias2 = { varamahalakshmi: NM3('Varalakshmi Vratam', 'ವರಲಕ್ಷ್ಮೀ ವ್ರತ', 'वरलक्ष्मी व्रतम') };
-CULTURES.tn.alias2 = { varamahalakshmi: NM3('Varalakshmi Nombu', 'ವರಲಕ್ಷ್ಮೀ ನೋಂಬು', 'वरलक्ष्मी नोम्बु'), janmashtami: NM3('Gokulashtami', 'ಗೋಕುಲಾಷ್ಟಮಿ', 'गोकुलाष्टमी') };
+CULTURES.ap.alias2 = {};
+CULTURES.tn.alias2 = { varalakshmi: NM3('Varalakshmi Nombu', 'ವರಲಕ್ಷ್ಮೀ ನೋಂಬು', 'वरलक्ष्मी नोम्बु'), dussehra: NM3('Vijayadashami', 'ವಿಜಯದಶಮಿ', 'विजयादशमी'), janmashtami: NM3('Gokulashtami', 'ಗೋಕುಲಾಷ್ಟಮಿ', 'गोकुलाष्टमी') };
 CULTURES.kerala.alias2 = { janmashtami: NM3('Sreekrishna Jayanthi', 'ಶ್ರೀಕೃಷ್ಣ ಜಯಂತಿ', 'श्रीकृष्ण जयंती'), vijayadashami: NM3('Vijayadashami (Vidyarambham)', 'ವಿಜಯದಶಮಿ (ವಿದ್ಯಾರಂಭ)', 'विजयादशमी (विद्यारंभम)'), ganesha: NM3('Vinayaka Chathurthi', 'ವಿನಾಯಕ ಚತುರ್ಥಿ', 'विनायक चतुर्थी') };
 CULTURES.mh.alias2 = { gowri: NM3('Hartalika Teej', 'ಹರತಾಲಿಕಾ', 'हरतालिका तीज'), kojagari: NM3('Kojagiri Purnima', 'ಕೋಜಾಗಿರಿ ಹುಣ್ಣಿಮೆ', 'कोजागिरी पूर्णिमा'), tulasi: NM3('Tulsi Vivah', 'ತುಳಸಿ ವಿವಾಹ', 'तुलसी विवाह') };
 CULTURES.gujarat.alias2 = { kojagari: NM3('Sharad Purnima', 'ಶರದ್ ಹುಣ್ಣಿಮೆ', 'शरद पूर्णिमा'), naraka: NM3('Kali Chaudas', 'ಕಾಳಿ ಚೌದಸ್', 'काली चौदस'), ugadi: NM3('Chaitra Navratri begins', 'ಚೈತ್ರ ನವರಾತ್ರಿ ಆರಂಭ', 'चैत्र नवरात्रि आरंभ') };
@@ -364,13 +369,22 @@ const NAKF = {   // nakshatra festivals in a solar month: id: [nakshatra, sun si
 const dayKey = dt => dt.getUTCFullYear() + '-' + dt.getUTCMonth() + '-' + dt.getUTCDate();
 function solarDay(p, rule) {   // civil day (as a UTC date) on which a sankranti that happens on day p is kept
   const at = p.sankranti.at, base = Date.UTC(p.y, p.m, p.d), plus = n => new Date(base + n * DAY);
-  if (rule === 'tamil' || rule === 'north') return at < p.set ? plus(0) : plus(1);
-  if (rule === 'kerala') return at < new Date(p.rise.getTime() + (p.set - p.rise) * 3 / 5) ? plus(0) : plus(1);
+  if (rule === 'north') return at < p.set ? plus(0) : plus(1);
+  if (rule === 'tamil') return at < p.noon ? plus(0) : plus(1);
+  if (rule === 'kerala') return at < p.rise ? plus(0) : plus(1);
   if (rule === 'bengali') return plus(1);
   return plus(0);
 }
-function cultureFest(y, m, d, base) {
-  const C = CULTURES[CUL], keep = new Set(C.fest), out = base.filter(f => keep.has(f.id));
+/* checked dates that differ from the plain rule (from Drik Panchang); the rule is used for every other year */
+const FIX = { dhulandi: { 2027: '03-22' } };
+const isDhulandi = (y, m, d) => { const f = fixHere('dhulandi', y, m, d); return f !== null ? f : festivalsAll(y, m, d).some(x => x.id === 'dhulandi') };
+const fixHere = (id, y, m, d) => FIX[id] && FIX[id][y] ? (FIX[id][y] === String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0')) : null;
+function cultureFest(y, m, d, base0) {
+  const C = CULTURES[CUL], keep = new Set(C.fest);
+  // apply fixed dates: drop a festival on its rule date, add it on its checked date
+  const base = base0.filter(f => fixHere(f.id, y, m, d) !== false);
+  Object.keys(FIX).forEach(id => { if (fixHere(id, y, m, d) && !base.some(f => f.id === id)) { const f = FEST.find(x => x.id === id); if (f) base.push(f) } });
+  const out = base.filter(f => keep.has(f.id));
   const here = Date.UTC(y, m, d);
   // solar festivals: look at the sankrantis of the last few days
   const sol = Object.entries(SOLAR).filter(([id]) => keep.has(id));
@@ -379,7 +393,8 @@ function cultureFest(y, m, d, base) {
     if (!p.sankranti) continue;
     sol.forEach(([id, [sign, rule, off, n]]) => { if (p.sankranti.sign === sign && solarDay(p, rule).getTime() + off * DAY === here) out.push(Object.assign({ id }, n)) });
   }
-  if (keep.has('holikadahan')) { const nd = new Date(here + DAY); if (base.length >= 0 && festivalsAll(nd.getUTCFullYear(), nd.getUTCMonth(), nd.getUTCDate()).some(f => f.id === 'dhulandi')) out.push({ id: 'holikadahan', en: 'Holika Dahan', kn: 'ಹೋಲಿಕಾ ದಹನ', hi: 'होलिका दहन' }) }
+  if (keep.has('tnayudha')) { const nd = new Date(here + DAY); if (festivalsAll(nd.getUTCFullYear(), nd.getUTCMonth(), nd.getUTCDate()).some(f => f.id === 'dussehra')) out.push({ id: 'tnayudha', en: 'Saraswati Puja, Ayudha Puja', kn: 'ಸರಸ್ವತಿ ಪೂಜೆ, ಆಯುಧ ಪೂಜೆ', hi: 'सरस्वती पूजा, आयुध पूजा' }) }
+  if (keep.has('holikadahan')) { const nd = new Date(here + DAY); if (isDhulandi(nd.getUTCFullYear(), nd.getUTCMonth(), nd.getUTCDate())) out.push({ id: 'holikadahan', en: 'Holika Dahan', kn: 'ಹೋಲಿಕಾ ದಹನ', hi: 'होलिका दहन' }) }
   Object.entries(FIXED).forEach(([id, [md, n]]) => { if (keep.has(id) && String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0') === md) out.push(Object.assign({ id }, n)) });
   const nk = Object.entries(NAKF).filter(([id]) => keep.has(id));
   if (nk.length) { const p = day(y, m, d), prevD = new Date(here - DAY), q = day(prevD.getUTCFullYear(), prevD.getUTCMonth(), prevD.getUTCDate());
