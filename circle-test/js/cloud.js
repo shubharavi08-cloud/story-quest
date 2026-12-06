@@ -172,6 +172,7 @@ async function afterLogin() {
   subscribe();
   KP.chatStart && KP.chatStart(); KP.pollStart && KP.pollStart();
   KP.refresh();
+  if (['chat', 'polls', 'biz'].includes((location.hash.slice(1) || '').split('-')[0])) KP.route && KP.route(true);   // opened straight on these pages: draw again now that the server is ready (6 Dec live test)
   if (C.admin && ['magiclink', 'recovery', 'invite', 'signup'].includes(linkType)) setPwDialog();
   if (C.admin) schedulePush(200);
 }
