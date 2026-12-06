@@ -177,7 +177,7 @@ function renderFest(el) {
      <div class="card"><div class="card-title"><span class="ic">${ic('food')}</span><h3>${esc(t('fsDishes'))}</h3></div><div class="pfest" style="display:flex;flex-wrap:wrap;gap:6px">${f.dishes[l].map(x => `<span class="badge gold">${esc(x)}</span>`).join('')}</div></div>
      <div class="card rose"><div class="card-title"><span class="ic" style="background:#fff">${ic('cup')}</span><h3>${esc(t('fsRecipe'))}: ${esc(f.recipe[l][0])}</h3></div><p style="margin:0;line-height:1.6">${esc(f.recipe[l][1])}</p></div>
      ${f.tip ? `<div class="card"><div class="card-title"><span class="ic">${ic('bell')}</span><h3>${esc(t('fsTip'))}</h3></div><p style="margin:0">${esc(f.tip[l])}</p></div>` : ''}
-   </div></div><p class="small muted center" style="margin-top:12px">${esc(t('fsNote'))}</p>`;
+   </div></div>${KP.amzLink ? `<div class="card amz"><a class="btn gold sm" target="_blank" rel="noopener sponsored" href="${esc(KP.amzLink(f.en + ' pooja items'))}">${ic('gift')}${esc(t('amzShop'))}</a><p class="small muted" style="margin:6px 0 0">${esc(t('amzNote'))}</p></div>` : ''}<p class="small muted center" style="margin-top:12px">${esc(t('fsNote'))}</p>`;
   el.onclick = e => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.id === 'fsBack') { fsSel = ''; renderFest(el); return }

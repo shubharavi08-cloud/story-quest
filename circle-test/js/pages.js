@@ -146,16 +146,17 @@ KP.renderHome = el => {
       ${next}
     </div>
     <div class="stack">
-      <div class="card pcard hp-card" id="homeP"><p class="small muted" style="margin:0">${esc(t('pWait'))}</p></div>
+      ${KP.dailyCard ? KP.dailyCard() : ''}
+      ${!KP.addonOn || KP.addonOn('cal') ? `<div class="card pcard hp-card" id="homeP"><p class="small muted" style="margin:0">${esc(t('pWait'))}</p></div>` : ''}
       <div class="card">${mandC()}<div class="card-title"><span class="ic">${ic('cake')}</span><h3>${esc(t('soonTitle'))}</h3><a class="btn ghost sm" href="#act-celebrations">${esc(t('seeAll'))}</a></div>
         ${soon.length ? `<div class="list">${soon.slice(0, 4).map(p => personRow(p)).join('')}</div>` : empty('cake', members.length ? t('noSoon') : t('noMembersYet'))}
       </div>
       ${fest ? `<div class="card rose"><div class="card-title"><span class="ic" style="background:#fff">${ic('cal')}</span><h3>${esc(tx(fest.f))}</h3><span class="badge gold">${esc(t('inDays', daysUntil(fest.d)))}</span></div><p class="small" style="margin:0 0 10px">${esc(tx(fest.f.idea))}</p><a class="btn ghost sm" href="${esc(waLink(tx(fest.f.wish)))}" target="_blank" rel="noopener">${ic('wa')}${esc(t('sendWish'))}</a></div>` : ''}
     </div>
   </div>
-  <div class="ptitle" style="margin-top:18px"><h2>${esc(t('quickTitle'))}</h2><div class="lotus-div"><svg viewBox="0 0 64 40"><use href="#i-lotus"/></svg></div></div>
-  <div class="quick">${quick.map(([r, i, k]) => `<a class="tile" href="#${r}"><span class="ic">${ic(i)}</span><b>${esc(t(k))}</b></a>`).join('')}</div>
-  ${KP.maneTiles ? `<div class="ptitle" style="margin-top:18px"><h2>${esc(t('maneTitle'))}</h2><div class="lotus-div"><svg viewBox="0 0 64 40"><use href="#i-lotus"/></svg></div></div>${KP.maneTiles()}` : ''}
+  ${KP.addonNudge ? KP.addonNudge() : ''}
+  <div class="ptitle" style="margin-top:18px"><h2>${esc(KP.myAddonTiles ? t('adMyTitle') : t('quickTitle'))}</h2><div class="lotus-div"><svg viewBox="0 0 64 40"><use href="#i-lotus"/></svg></div></div>
+  ${KP.myAddonTiles ? KP.myAddonTiles() : `<div class="quick">${quick.map(([r, i, k]) => `<a class="tile" href="#${r}"><span class="ic">${ic(i)}</span><b>${esc(t(k))}</b></a>`).join('')}</div>`}
   <div class="cols even" style="margin-top:16px">
     <div class="card"><div class="card-title"><span class="ic">${ic('bell')}</span><h3>${esc(t('annTitle'))}</h3><button class="btn sm adm" id="annAdd" type="button">${ic('plus')}${esc(t('add'))}</button></div>
       ${ann.length ? `<div class="list">${ann.map(a => `<div class="li"><div class="grow"><div style="white-space:pre-line">${esc(a.text)}</div><span class="small muted">${esc(fmtDate(new Date(a.at), { day: 'numeric', month: 'short' }))}</span></div><a class="btn ghost sm icon" href="${esc(waLink(a.text))}" target="_blank" rel="noopener" aria-label="${esc(t('sendWa'))}">${ic('wa')}</a><button class="btn danger sm icon adm" data-del-ann="${a.id}" type="button" aria-label="${esc(t('delete'))}">${ic('trash')}</button></div>`).join('')}</div>` : empty('bell', t('noAnn'))}
@@ -163,9 +164,6 @@ KP.renderHome = el => {
     <div class="card"><div class="card-title"><span class="ic">${ic('photo')}</span><h3>${esc(t('latestPhotos'))}</h3><a class="btn ghost sm" href="#act-gallery">${esc(t('seeAll'))}</a></div><div id="homeThumbs">${empty('photo', t('noPhotos'))}</div></div>
   </div>
   <div class="cols even" style="margin-top:16px">
-    <div class="card"><div class="card-title"><span class="ic">${ic('refresh')}</span><h3>${esc(t('recentTitle'))}</h3></div>
-      ${logs.length ? `<div class="list">${logs.slice(0, 5).map(l => `<div class="li"><div class="grow">${esc(KP.L === 'kn' ? l.kn : l.en)}</div><span class="small muted">${esc(fmtDate(new Date(l.at), { day: 'numeric', month: 'short' }))}</span></div>`).join('')}</div>` : empty('refresh', t('noRecent'))}
-    </div>
     ${KP.isStandalone() ? '' : `<div class="card"><div class="card-title"><span class="ic">${ic('install')}</span><h3>${esc(t('instTitle'))}</h3></div><p class="small">${esc(t('instShort'))}</p><button class="btn" id="installBtn" type="button">${ic('install')}${esc(t('instBtn'))}</button></div>`}
   </div>`;
   // countdown
@@ -177,6 +175,7 @@ KP.renderHome = el => {
   { const hp = $('#homeP', el); if (hp && KP.homePanch) { setTimeout(() => KP.homePanch(hp), 60); hp.addEventListener('click', e => { if (e.target.closest('#hpGo')) { const n = today(); store.set('calMonth', { y: n.getFullYear(), m: n.getMonth() }); store.set('calSel', KP.iso(n)) } }) } }
   KP.photos.all().then(ps => { const box = $('#homeThumbs'); if (!box || !ps.length) return; const last = ps.sort((a, b) => b.at - a.at).slice(0, 4); box.innerHTML = `<a class="thumbs" href="#act-gallery">${last.map(p => `<img src="${esc(p.src)}" alt="${esc(p.caption || '')}" loading="lazy">`).join('')}</a>` }).catch(() => {});
   el.onclick = e => {
+    if (KP.addonClicks && KP.addonClicks(e, () => KP.renderHome(el))) return;
     const b = e.target.closest('button'); if (!b) return;
     if (b.id === 'setName') { const s = dlg.open(`<h3>${esc(t('yourName'))}</h3><input id="nmIn" value="${esc(myName)}" maxlength="40"><p class="small muted">${esc(t('changeNameNote'))}</p><div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn ghost" data-close type="button">${esc(t('cancel'))}</button><button class="btn wine" id="nmOk" type="button">${esc(t('save'))}</button></div>`); $('#nmOk', s).onclick = () => { const v = $('#nmIn').value.trim(); if (!v) return; KP.setMyName ? KP.setMyName(v) : store.set('myName', v); dlg.close(); KP.renderHome(el) } }
     if (b.id === 'annAdd') { const s = dlg.open(`<h3>${esc(t('annNew'))}</h3><textarea id="annIn" data-tp="annPh" maxlength="600" placeholder="${esc(t('annPh'))}"></textarea><div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn ghost" data-close type="button">${esc(t('cancel'))}</button><button class="btn wine" id="annOk" type="button">${esc(t('save'))}</button></div>`); $('#annOk', s).onclick = () => { const v = $('#annIn').value.trim(); if (!v) { toast(t('typeSomething')); return } const a = store.get('ann', []); a.unshift({ id: uid(), text: v, at: Date.now() }); store.set('ann', a.slice(0, 20)); log('ಹೊಸ ಸೂಚನೆ ಸೇರಿಸಲಾಗಿದೆ', 'Added an announcement'); dlg.close(); KP.renderHome(el) } }

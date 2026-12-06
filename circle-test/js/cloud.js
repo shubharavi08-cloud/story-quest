@@ -170,7 +170,7 @@ async function afterLogin() {
   if (C.admin) ensurePerson(); else seen();
   await pull();
   subscribe();
-  KP.chatStart && KP.chatStart();
+  KP.chatStart && KP.chatStart(); KP.pollStart && KP.pollStart();
   KP.refresh();
   if (C.admin && ['magiclink', 'recovery', 'invite', 'signup'].includes(linkType)) setPwDialog();
   if (C.admin) schedulePush(200);
