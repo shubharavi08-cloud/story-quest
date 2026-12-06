@@ -798,3 +798,10 @@ select.inp.sm{flex:0 0 70px}
 .guide li .gtx{font-size:19px;line-height:1.4}
 .guide.br .arrow.down{left:auto;right:18px}
 .kc-install{border:0;background:#1E9E57;color:#fff;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+
+/* privacy page + feedback */
+.lg h4{margin:14px 0 4px;font-size:17px;color:var(--wine,#7B1342)}.lg p{margin:0 0 6px;font-size:16px;line-height:1.5}
+.kc-legal{text-align:center;margin:10px 0 4px;color:var(--gold-soft);font-size:15px}
+.kc-legal button{background:none;border:0;color:var(--gold-soft);font:600 15px var(--f-body);text-decoration:underline;cursor:pointer;padding:4px}
+
+.dlg{z-index:1001}.toast{z-index:1002}
