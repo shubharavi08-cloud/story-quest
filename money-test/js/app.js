@@ -31,7 +31,7 @@ const MYEMO = ['📚', '🐶', '🏋️', '🎮', '🎨', '💇', '🍼', '🚗'
 const myCats = () => store.get('mycats', []).filter(c => c && /^u_[a-z0-9]{4,24}$/.test(c.id));
 const spCats = () => CATS.slice(0, 18).concat(myCats().map(c => [c.id, c.emoji || '📦', '#EFE8FF']), [CATS[18]]);
 const catInfo = (id, inc) => (inc ? ICATS : spCats()).find(c => c[0] === id) || (inc ? ICATS[4] : CATS[18]);
-const catName = (id, inc) => { if (!inc && /^u_/.test(id || '')) { const c = myCats().find(x => x.id === id); return c ? c.name : t('cats').other } return (inc ? t('icats') : t('cats'))[id] || id };
+const catName = (id, inc) => { if (!inc && /^u_/.test(id || '')) { const c = myCats().find(x => x.id === id); return c ? c.name : t('cats').other } return (inc ? t('icats') : t('cats'))[id] || (inc ? t('icats')[ICATS[4][0]] : t('cats').other) };
 function addMyCat(name, emoji) {
   name = String(name || '').trim().replace(/\s+/g, ' ').slice(0, 20); if (!name) { toast(t('needName')); return null }
   const L = myCats(); if (L.length >= MYMAX) { toast(t('catMax')); return null }
@@ -318,12 +318,22 @@ V.calc.mount = r => {
 /* report */
 function donut(parts) { const tot = parts.reduce((a, p) => a + p[1], 0) || 1; let a0 = -Math.PI / 2; const R = 60, r0 = 36; return `<svg viewBox="0 0 140 140">${parts.length ? parts.map((p, i) => { const a1 = a0 + p[1] / tot * Math.PI * 2; const big = a1 - a0 > Math.PI ? 1 : 0; const P = (a, rr) => `${(70 + rr * Math.cos(a)).toFixed(2)} ${(70 + rr * Math.sin(a)).toFixed(2)}`; const d = parts.length === 1 ? `M70 10 A60 60 0 1 1 69.99 10 L69.99 34 A36 36 0 1 0 70 34Z` : `M${P(a0, R)} A${R} ${R} 0 ${big} 1 ${P(a1, R)} L${P(a1, r0)} A${r0} ${r0} 0 ${big} 0 ${P(a0, r0)}Z`; a0 = a1; return `<path d="${d}" fill="${COLORS[i % COLORS.length]}"/>` }).join('') : `<circle cx="70" cy="70" r="48" fill="none" stroke="#F1EADF" stroke-width="24"/>`}</svg>` }
 function reportParts(m) { const T = D.totals(m); let parts = Object.entries(T.by).sort((a, b) => b[1] - a[1]); if (parts.length > 8) { const keep = parts.filter(p => p[0] !== 'other').slice(0, 7); const rest = T.sp - keep.reduce((a, p) => a + p[1], 0); parts = keep.concat([['other*', rest]]) } return { T, parts } }
+function compareCard(m) {
+  const pm = shiftMonth(m, -1), mo = t('months_')[Number(pm.slice(5)) - 1], cur = m === ym(today()), d = Number(today().slice(8));
+  const by = {}; let ps = 0; D.monthEntries(pm).forEach(e => { if (e.type === 'in' || (cur && Number(e.date.slice(8)) > d)) return; ps += e.amt; by[e.cat] = (by[e.cat] || 0) + e.amt });
+  if (!(ps > 0)) return '';
+  const T = D.totals(m), diff = Math.round(T.sp - ps);
+  const ch = [...new Set(Object.keys(by).concat(Object.keys(T.by)))].map(k => [k, Math.round((T.by[k] || 0) - (by[k] || 0))]).filter(x => x[1] !== 0).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).slice(0, 3);
+  const cls = diff === 0 ? 'same' : diff < 0 ? 'down' : 'up', head = diff === 0 ? t('cmpSame') : diff < 0 ? t('cmpLess', rupee(-diff)) : t('cmpMore', rupee(diff));
+  return `<div class="card" id="cmpCard"><h2>📊 <span id="cmpTitle">${esc(cur ? t('cmpTitleD', mo, d) : t('cmpTitle', mo))}</span></h2><div class="cmph ${cls}" id="cmpHead">${esc(head)}</div>${ch.length ? `<div class="cmpl"><small>${esc(t('cmpBig'))}</small>${ch.map(([k, v]) => `<div><span>${esc(catInfo(k)[1] + ' ' + catName(k))}</span><b class="${v > 0 ? 'up' : 'down'}">${v > 0 ? '▲' : '▼'} ${rupee(Math.abs(v))}</b></div>`).join('')}</div>` : ''}</div>`;
+}
 V.report = () => {
   const { T, parts } = reportParts(monthSel), sav = T.inc - T.sp;
   return `<div class="ptitle"><h1>${esc(t('reportTitle'))}</h1></div>
   <div class="mnav"><button type="button" id="mPrev" aria-label="previous">‹</button><b>${esc(monName(monthSel))}</b><button type="button" id="mNext" aria-label="next">›</button></div>
   <div class="card"><h2>⚖️ ${esc(t('incVsSp'))}</h2><div class="ivs" style="margin-top:8px"><div style="background:#DDF5E7"><small>${esc(t('income'))}</small><b>${rupee(T.inc)}</b></div><div style="background:#FFE9E6"><small>${esc(t('spent'))}</small><b>${rupee(T.sp)}</b></div></div>
   <div class="banner" style="cursor:default;margin-bottom:0;background:${sav >= 0 ? '#E3F4F1' : '#FFE9E6'};border-color:${sav >= 0 ? '#BFE3DC' : '#F5C6C0'}"><span class="e">${sav >= 0 ? '🌱' : '⚠️'}</span><span>${esc(sav >= 0 ? t('saving') : t('overspent'))}: <b>${rupee(Math.abs(sav))}</b></span></div></div>
+  ${compareCard(monthSel)}
   <div class="card"><h2>🍩 ${esc(t('byCat'))}</h2><div class="donut" style="margin-top:8px">${donut(parts)}<div class="legend">${parts.length ? parts.map((p, i) => `<div><i style="background:${COLORS[i % COLORS.length]}"></i><span>${esc(p[0] === 'other*' ? catName('other') : catInfo(p[0])[1] + ' ' + catName(p[0]))}</span><b>${rupee(p[1])}</b></div>`).join('') : `<div class="muted">${esc(t('noMonth'))}</div>`}</div></div></div>
   <button class="btn gold full" id="rShare" type="button">📤 ${esc(t('shareReport'))}</button>`;
 };
