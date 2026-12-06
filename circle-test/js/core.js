@@ -8,9 +8,9 @@ const ic = (n, cls = '') => `<svg class="${cls}" aria-hidden="true"><use href="#
 
 /* ---------- storage (this phone only) ---------- */
 const store = {
-  get(k, d) { try { const v = localStorage.getItem('kp_' + k); return v == null ? d : JSON.parse(v) } catch (e) { return d } },
-  set(k, v) { try { localStorage.setItem('kp_' + k, JSON.stringify(v)); return true } catch (e) { return false } },
-  del(k) { try { localStorage.removeItem('kp_' + k) } catch (e) {} }
+  get(k, d) { try { const v = localStorage.getItem('kc_' + k); return v == null ? d : JSON.parse(v) } catch (e) { return d } },
+  set(k, v) { try { localStorage.setItem('kc_' + k, JSON.stringify(v)); return true } catch (e) { return false } },
+  del(k) { try { localStorage.removeItem('kc_' + k) } catch (e) {} }
 };
 /* IndexedDB for photos */
 const idb = {
@@ -19,7 +19,7 @@ const idb = {
     if (this.db) return Promise.resolve(this.db);
     return new Promise((res, rej) => {
       try {
-        const r = indexedDB.open('kitty-photos', 1);
+        const r = indexedDB.open('kitty-circle-photos', 1);
         r.onupgradeneeded = () => { const d = r.result; if (!d.objectStoreNames.contains('photos')) { const s = d.createObjectStore('photos', { keyPath: 'id' }); s.createIndex('album', 'album') } };
         r.onsuccess = () => { this.db = r.result; res(this.db) };
         r.onerror = () => rej(r.error);
@@ -165,9 +165,10 @@ addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInsta
 const isStandalone = () => { try { return matchMedia('(display-mode: standalone)').matches || navigator.standalone } catch (e) { return false } };
 async function install() {
   if (deferredInstall) { deferredInstall.prompt(); try { await deferredInstall.userChoice } catch (e) {} deferredInstall = null; return }
-  const k = isIOS ? (iosOther ? 'gIosChrome' : 'gIos') : 'gAndroid';
+  const inApp = /Instagram|FBAN|FBAV|FB_IAB|FBIOS/i.test(navigator.userAgent || '');   // Instagram/Facebook built-in browser cannot install apps
+  const k = inApp ? 'gInApp' : isIOS ? (iosOther ? 'gIosChrome' : 'gIos') : 'gAndroid';
   $('#gTitle').textContent = t('gTitle'); $('#gSteps').innerHTML = t(k).map(x => `<li>${esc(x)}</li>`).join(''); $('#gNote').textContent = t('gNote'); $('#gClose').textContent = t('gOk');
-  const a = $('#gArrow'); const down = isIOS && !iosOther; a.classList.toggle('down', down); a.classList.toggle('up', !down); $('#guide').hidden = false;
+  const a = $('#gArrow'); const down = isIOS && !iosOther && !inApp; a.classList.toggle('down', down); a.classList.toggle('up', !down); $('#guide').hidden = false;
 }
 
 /* ---------- image helpers ---------- */

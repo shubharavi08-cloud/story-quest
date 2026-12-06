@@ -1,4 +1,4 @@
-/* Kitty Circle — Hindi for the built-in content (games, menus, ideas, themes, festivals, quiz).
+/* Kitty Party — Hindi for the built-in content (games, menus, ideas, themes, festivals, quiz).
    Matches each English text in KP.C and adds .hi; anything not listed here falls back to English in lang_fill.js. Load before lang_fill.js. */
 (() => { const KP = window.KP; const H = {
 "Housie Housie": "हाउज़ी हाउज़ी",
@@ -148,13 +148,13 @@
 "Match the month: Deepavali lamps, Sankranti ellu-bella, Ugadi bevu-bella, Holi colours.": "महीने के हिसाब से: दीपावली के दीये, संक्रांति एळ्ळु-बेल्ला, उगादि बेवु-बेल्ला, होली के रंग।",
 "New Year": "नया साल",
 "Start the year with a \"resolution jar\": everyone writes one wish, read them out at the June kitty.": "साल की शुरुआत \"संकल्प जार\" से करें: हर कोई एक इच्छा लिखे, जून की किटी में पढ़कर सुनाएँ।",
-"Happy New Year to our lovely kitty circle! May 2027 bring health, laughter and many happy parties together.": "हमारे प्यारे किटी सर्कल को नए साल की शुभकामनाएँ! 2027 सेहत, हँसी और ढेर सारी ख़ुशियों भरी पार्टियाँ लाए।",
+"Happy New Year to our lovely kitty circle! May 2027 bring health, laughter and many happy parties together.": "हमारे प्यारे किटी पार्टी को नए साल की शुभकामनाएँ! 2027 सेहत, हँसी और ढेर सारी ख़ुशियों भरी पार्टियाँ लाए।",
 "Makara Sankranti": "मकर संक्रांति",
 "Ellu-bella exchange, sugarcane and a kite-colour dress code. Play \"guess the harvest\" with grains in jars.": "एळ्ळु-बेल्ला की अदला-बदली, गन्ना और पतंग के रंगों वाला ड्रेस कोड। जार में अनाज रखकर \"फ़सल पहचानो\" खेलें।",
 "Wishing you a sweet Sankranti! Ellu-bella tindu olle maathadi.": "मीठी संक्रांति की शुभकामनाएँ! तिल-गुड़ खाओ, मीठा-मीठा बोलो।",
 "Women's Day": "महिला दिवस",
 "Honour one member each for her strength — a small certificate and flowers. Share one life lesson each.": "हर सदस्य को उसकी ताक़त के लिए सम्मान दें — छोटा प्रमाणपत्र और फूल। हर कोई ज़िंदगी की एक सीख बताए।",
-"Happy Women's Day to the strongest, kindest women I know — our kitty circle!": "सबसे मज़बूत और सबसे प्यारी महिलाओं — हमारे किटी सर्कल — को महिला दिवस की शुभकामनाएँ!",
+"Happy Women's Day to the strongest, kindest women I know — our kitty circle!": "सबसे मज़बूत और सबसे प्यारी महिलाओं — हमारे किटी पार्टी — को महिला दिवस की शुभकामनाएँ!",
 "Ugadi": "उगादि",
 "Bevu-bella welcome, obbattu on the menu, mango-leaf toran. Ask each lady for one sweet and one bitter memory of the year.": "बेवु-बेल्ला से स्वागत, मेन्यू में ओब्बट्टु, आम के पत्तों का तोरण। हर महिला से साल की एक मीठी और एक कड़वी याद पूछें।",
 "Happy Ugadi! May the new year bring you more sweet than bitter.": "उगादि की शुभकामनाएँ! नया साल कड़वाहट से ज़्यादा मिठास लाए।",

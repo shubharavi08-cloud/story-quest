@@ -1,4 +1,4 @@
-/* Kitty Circle — festival prep for every culture: more festivals (with Hindi), which circles see each one, which panchanga ids give its date.
+/* Kitty Party — festival prep for every culture: more festivals (with Hindi), which circles see each one, which panchanga ids give its date.
    Loaded after mane-data.js. Karnataka circles keep exactly their list; other cultures see their own festivals plus the all-India ones. */
 (() => { const M = window.KP.MANE; if (!M || !M.FG) return;
 const S = (en, kn, hi) => ({ en, kn, hi });

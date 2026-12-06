@@ -1,4 +1,4 @@
-/* Kitty Circle — Add-ons shelf (all free, each lady picks what shows on her Home),
+/* Kitty Party — Add-ons shelf (all free, each lady picks what shows on her Home),
    the daily Home card, the now-and-then "free add-on" highlight, and links to our family's other work. */
 (() => {
 const KP = window.KP;
