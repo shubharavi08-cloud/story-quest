@@ -47,10 +47,10 @@ function drawList(jump) {
 KP.renderChat = el => {
   if (!C.sb) { el.innerHTML = KP.ptitle(t('chatTitle')) + empty('chat', t('chatOffline')); return }
   if (!C.user) { el.innerHTML = KP.ptitle(t('chatTitle')) + `<div class="center">${empty('chat', t('chatNeedJoin'))}<button class="btn" id="cJoin" type="button">${esc(t('joinBtn'))}</button></div>`; $('#cJoin', el).onclick = () => KP.joinScreen(false); return }
-  el.innerHTML = `<div class="chat"><div class="chat-head"><h2>${ic('chat', '')} ${esc(t('chatTitle'))}</h2></div><div class="chat-list" id="chatList" aria-live="polite"></div>
+  el.innerHTML = `<div class="chat"><div class="chat-head"><h2>${ic('chat', '')} ${esc(t('chatTitle'))}</h2><div class="row" style="gap:6px"><button type="button" class="btn ghost sm" data-newpoll="poll">${ic('check')}${esc(t('plNew'))}</button><button type="button" class="btn gold sm" data-newpoll="rsvp">${ic('users')}${esc(t('plRsvp'))}</button></div></div><div id="chatTop"></div><div class="chat-list" id="chatList" aria-live="polite"></div>
     <div class="chat-bar"><div class="qr">${t('quickReplies').map(q => `<button type="button" class="chip" data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div>
     <div class="row cin"><textarea id="chatIn" rows="1" maxlength="1000" placeholder="${esc(t('chatPh'))}" aria-label="${esc(t('chatPh'))}"></textarea><button class="btn wine icon big" id="chatSend" type="button" aria-label="${esc(t('send'))}">${ic('send')}</button></div></div></div>`;
-  drawList(true); markRead();
+  drawList(true); markRead(); KP.chatTop && KP.chatTop($('#chatTop', el)); KP.pollStart && KP.pollStart();
   if (!loaded) KP.chatPull();
   const inp = $('#chatIn', el);
   const grow = () => { inp.style.height = 'auto'; inp.style.height = Math.min(120, inp.scrollHeight) + 'px' };
@@ -70,6 +70,7 @@ KP.renderChat = el => {
   $('#chatSend', el).onclick = () => send(inp.value);
   inp.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !/Android|iPhone|iPad/.test(navigator.userAgent)) { e.preventDefault(); send(inp.value) } };
   el.onclick = e => {
+    if (KP.pollClicks && KP.pollClicks(e)) return;
     const q = e.target.closest('[data-q]'); if (q) { send(q.dataset.q); return }
     const d = e.target.closest('[data-del]'); if (d) { const id = +d.dataset.del; ask(t('delMsgQ'), '', async () => { try { const { error } = await C.sb.from('messages').delete().eq('circle_id', KP.CID()).eq('id', id); if (error) throw error; msgs = msgs.filter(x => x.id !== id); keep(); drawList() } catch (x) { toast(t('chatFail')) } }, t('delete')) }
   };

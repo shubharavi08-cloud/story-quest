@@ -2,26 +2,28 @@
 (() => {
 const KP = window.KP;
 const { $, $$, esc, ic, store, t, applyWords, b64d } = KP;
-const NAV = [['home', 'home', 'tHome'], ['invite', 'mail', 'tInvite'], ['game-housie', 'ticket', 'tHousie'], ['games', 'clock', 'tGames'], ['chat', 'chat', 'tChat'], ['food', 'cup', 'tFood']];
+const NAV = [['home', 'home', 'tHome'], ['invite', 'mail', 'tParty'], ['chat', 'chat', 'tChat'], ['mane-fund', 'coin', 'tMoney'], ['addons', 'spark', 'tAddons']];
 const drawNav = () => {
   const html = NAV.map(([r, i, k]) => `<a href="#${r}" data-r="${r}">${ic(i)}<span>${esc(t(k))}</span></a>`).join('');
-  $('#nav').innerHTML = html; $('#deskNav').innerHTML = html;
+  $('#nav').innerHTML = html; $('#deskNav').innerHTML = html; drawNavDots();
 };
+const drawNavDots = () => { const on = KP.addonsDot && KP.addonsDot(); $$('[data-r="addons"]').forEach(a => { let d = a.querySelector('.ndot.ad'); if (on && !d) { d = document.createElement('i'); d.className = 'ndot ad'; a.appendChild(d) } if (!on && d) d.remove() }) };
+KP.drawNavDots = drawNavDots;
 const route = keep => {
   const h = location.hash.slice(1) || 'home';
   let top = h, sub = '';
   if (h.startsWith('game-')) { top = 'games'; sub = h.slice(5) }
   else if (h.startsWith('act-')) { top = 'act'; sub = h.slice(4) }
   else if (h.startsWith('mane-')) { top = 'mane'; sub = h.slice(5) }
-  if (!['home', 'invite', 'games', 'act', 'food', 'ideas', 'chat', 'people', 'mane'].includes(top)) top = 'home';
+  if (!['home', 'invite', 'games', 'act', 'food', 'ideas', 'chat', 'people', 'mane', 'addons', 'polls', 'biz'].includes(top)) top = 'home';
   if (top === 'people' && !KP.isAdmin()) top = 'home';
-  const navKey = h === 'game-housie' ? 'game-housie' : top;
+  const navKey = h === 'mane-fund' ? 'mane-fund' : ['polls', 'biz'].includes(top) ? 'addons' : top;
   $$('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + top));
   $$('[data-r]').forEach(a => { a.classList.toggle('on', a.dataset.r === navKey); if (a.dataset.r === navKey) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current') });
   if (keep !== true) $('#drawer').hidden = true; drawBell(); KP.chatBadge && KP.chatBadge();
   const el = $('#v-' + top);
   try {
-    ({ home: KP.renderHome, invite: KP.renderInvite, games: KP.renderGames, act: KP.renderAct, food: KP.renderFood, ideas: KP.renderIdeas, chat: KP.renderChat, people: KP.renderPeople, mane: KP.renderMane })[top](el, sub);
+    ({ home: KP.renderHome, invite: KP.renderInvite, games: KP.renderGames, act: KP.renderAct, food: KP.renderFood, ideas: KP.renderIdeas, chat: KP.renderChat, people: KP.renderPeople, mane: KP.renderMane, addons: KP.renderAddons, polls: KP.renderPolls, biz: KP.renderBiz })[top](el, sub);
   } catch (e) { console.error(e); el.innerHTML = `<div class="empty">${esc(t('somethingWrong'))}</div>` }
   if (keep === true) return;
   KP.dlg && $('#dlg').classList.contains('on') && KP.dlg.close();
@@ -32,7 +34,7 @@ KP.route = route;
 const drawAll = () => { applyWords(); drawNav(); route() };
 KP.drawAll = drawAll;
 /* side menu */
-const DRAWER = [['menuTitle', [['home', 'home', 'tHome'], ['invite', 'mail', 'tInvite'], ['game-housie', 'ticket', 'tHousie'], ['games', 'games', 'tGames'], ['chat', 'chat', 'tChat'], ['food', 'cup', 'tFood'], ['ideas', 'idea', 'tIdeas']]], ['menuMore', [['act-calendar', 'cal', 'aCal'], ['act-members', 'users', 'aMembers'], ['act-gallery', 'photo', 'aGallery'], ['act-celebrations', 'cake', 'aCeleb']]], ['menuMane', [['mane-acct', 'coin', 'mAcct'], ['mane-fund', 'users', 'mFund'], ['mane-bills', 'bolt', 'mBills'], ['mane-fest', 'diya', 'mFest'], ['mane-safe', 'lock', 'mSafe'], ['mane-study', 'brain', 'mStudy']]]];
+const DRAWER = [['menuTitle', [['home', 'home', 'tHome'], ['invite', 'mail', 'tInvite'], ['chat', 'chat', 'tChat'], ['mane-fund', 'coin', 'tMoney'], ['addons', 'spark', 'tAddons'], ['game-housie', 'ticket', 'tHousie'], ['games', 'games', 'tGames'], ['polls', 'check', 'a_polls'], ['biz', 'coin', 'a_biz'], ['food', 'cup', 'tFood'], ['ideas', 'idea', 'tIdeas']]], ['menuMore', [['act-calendar', 'cal', 'aCal'], ['act-members', 'users', 'aMembers'], ['act-gallery', 'photo', 'aGallery'], ['act-celebrations', 'cake', 'aCeleb']]], ['menuMane', [['mane-acct', 'coin', 'mAcct'], ['mane-fund', 'users', 'mFund'], ['mane-bills', 'bolt', 'mBills'], ['mane-fest', 'diya', 'mFest'], ['mane-safe', 'lock', 'mSafe'], ['mane-study', 'brain', 'mStudy']]]];
 const openDrawer = () => {
   const cur = location.hash.slice(1) || 'home';
   $('#drawerBody').innerHTML = DRAWER.map(([h, L]) => `<div class="dsec">${esc(t(h))}</div>` + L.map(([r, i, k]) => `<a class="dlink ${cur === r ? 'on' : ''}" href="#${r}">${ic(i)}${esc(t(k))}</a>`).join('')).join('') + `<div class="dsec">${esc(t('menuApp'))}</div><button class="dlink" type="button" id="dLang">${ic('lang')}${esc(t('langSwitch'))}</button>` + (KP.isStandalone() ? '' : `<button class="dlink" type="button" id="dInst">${ic('install')}${esc(t('instBtn'))}</button>`)
