@@ -3,7 +3,7 @@ window.FMW = {
 en: {
   myCat: 'Add new', myCatName: 'Name', myCatPh: 'e.g. Pet, Gym, Tiffin', catAdd: 'Add', myCats: 'My categories', noMyCats: 'None yet. On the Add screen, tap ➕ Add new to make your own.', catInUse: 'Already used in entries or bills — you can rename it', catDelAsk: 'Delete this category?', catMax: 'You can make up to 12 of your own', catSame: 'This name is already there',
   appName: 'Family Money', appTag: 'Ghar ka hisaab, made easy',
-  budgetLeft: 'Budget left', overBudget: 'Over budget', lastSaved: (mo, a) => `Last month (${mo}): saved ${a}`, lastOver: (mo, a) => `Last month (${mo}): spent ${a} more than income`, hello: 'Namaste', thisMonth: 'This month', spent: 'Spent', income: 'Income', left: 'Money left', budget: 'Budget', ofBudget: 'of budget used',
+  budgetLeft: 'Budget left', useLastBudget: (mo, a) => `Use ${mo} budget (${a})`, overBudget: 'Over budget', lastSaved: (mo, a) => `Last month (${mo}): saved ${a}`, lastOver: (mo, a) => `Last month (${mo}): spent ${a} more than income`, hello: 'Namaste', thisMonth: 'This month', spent: 'Spent', income: 'Income', left: 'Money left', budget: 'Budget', ofBudget: 'of budget used',
   noBudget: 'Set a monthly budget to see how much is left', setBudget: 'Set budget',
   dueSoon: 'Bills due soon', noDue: 'No bills due in the next 7 days', recent: 'Recent entries', noEntries: 'No entries yet. Tap + to add your first spend.',
   seeAll: 'See all', today: 'Today', yesterday: 'Yesterday', dueToday: 'Due today', dueIn: d => `in ${d} day${d === 1 ? '' : 's'}`, overdue: d => `${d} day${d === 1 ? '' : 's'} late`,
@@ -49,7 +49,7 @@ en: {
 kn: {
   myCat: 'ಹೊಸ ವಿಧ', myCatName: 'ಹೆಸರು', myCatPh: 'ಉದಾ: ಸಾಕುಪ್ರಾಣಿ, ಜಿಮ್, ಟಿಫಿನ್', catAdd: 'ಸೇರಿಸಿ', myCats: 'ನನ್ನ ವಿಧಗಳು', noMyCats: 'ಇನ್ನೂ ಇಲ್ಲ. ಸೇರಿಸುವ ಪುಟದಲ್ಲಿ ➕ ಹೊಸ ವಿಧ ಒತ್ತಿ ನಿಮ್ಮದೇ ವಿಧ ಮಾಡಿ.', catInUse: 'ಲೆಕ್ಕ ಅಥವಾ ಬಿಲ್‌ನಲ್ಲಿ ಬಳಸಲಾಗಿದೆ — ಹೆಸರು ಬದಲಿಸಬಹುದು', catDelAsk: 'ಈ ವಿಧ ಅಳಿಸಬೇಕೇ?', catMax: 'ನಿಮ್ಮದೇ 12 ವಿಧಗಳವರೆಗೆ ಮಾಡಬಹುದು', catSame: 'ಈ ಹೆಸರು ಈಗಾಗಲೇ ಇದೆ',
   appName: 'ಮನೆ ಲೆಕ್ಕ', appTag: 'ಮನೆಯ ಹಣದ ಲೆಕ್ಕ, ಸುಲಭವಾಗಿ',
-  budgetLeft: 'ಬಜೆಟ್‌ನಲ್ಲಿ ಉಳಿದಿದೆ', overBudget: 'ಬಜೆಟ್ ಮೀರಿದ ಖರ್ಚು', lastSaved: (mo, a) => `ಕಳೆದ ತಿಂಗಳು (${mo}): ${a} ಉಳಿತಾಯ`, lastOver: (mo, a) => `ಕಳೆದ ತಿಂಗಳು (${mo}): ಆದಾಯಕ್ಕಿಂತ ${a} ಹೆಚ್ಚು ಖರ್ಚು`, hello: 'ನಮಸ್ಕಾರ', thisMonth: 'ಈ ತಿಂಗಳು', spent: 'ಖರ್ಚು', income: 'ಆದಾಯ', left: 'ಉಳಿದ ಹಣ', budget: 'ಬಜೆಟ್', ofBudget: 'ಬಜೆಟ್ ಖರ್ಚಾಗಿದೆ',
+  budgetLeft: 'ಬಜೆಟ್‌ನಲ್ಲಿ ಉಳಿದಿದೆ', useLastBudget: (mo, a) => `${mo} ತಿಂಗಳ ಬಜೆಟ್ ಬಳಸಿ (${a})`, overBudget: 'ಬಜೆಟ್ ಮೀರಿದ ಖರ್ಚು', lastSaved: (mo, a) => `ಕಳೆದ ತಿಂಗಳು (${mo}): ${a} ಉಳಿತಾಯ`, lastOver: (mo, a) => `ಕಳೆದ ತಿಂಗಳು (${mo}): ಆದಾಯಕ್ಕಿಂತ ${a} ಹೆಚ್ಚು ಖರ್ಚು`, hello: 'ನಮಸ್ಕಾರ', thisMonth: 'ಈ ತಿಂಗಳು', spent: 'ಖರ್ಚು', income: 'ಆದಾಯ', left: 'ಉಳಿದ ಹಣ', budget: 'ಬಜೆಟ್', ofBudget: 'ಬಜೆಟ್ ಖರ್ಚಾಗಿದೆ',
   noBudget: 'ಎಷ್ಟು ಉಳಿದಿದೆ ಎಂದು ನೋಡಲು ತಿಂಗಳ ಬಜೆಟ್ ಇಡಿ', setBudget: 'ಬಜೆಟ್ ಇಡಿ',
   dueSoon: 'ಬೇಗ ಕಟ್ಟಬೇಕಾದ ಬಿಲ್‌ಗಳು', noDue: 'ಮುಂದಿನ 7 ದಿನಗಳಲ್ಲಿ ಯಾವ ಬಿಲ್ ಇಲ್ಲ', recent: 'ಇತ್ತೀಚಿನ ಲೆಕ್ಕಗಳು', noEntries: 'ಇನ್ನೂ ಏನೂ ಇಲ್ಲ. ಮೊದಲ ಖರ್ಚು ಸೇರಿಸಲು + ಒತ್ತಿ.',
   seeAll: 'ಎಲ್ಲಾ ನೋಡಿ', today: 'ಇಂದು', yesterday: 'ನಿನ್ನೆ', dueToday: 'ಇಂದೇ ಕಟ್ಟಬೇಕು', dueIn: d => `${d} ದಿನದಲ್ಲಿ`, overdue: d => `${d} ದಿನ ತಡ`,
@@ -95,7 +95,7 @@ kn: {
 hi: {
   myCat: 'नया जोड़ें', myCatName: 'नाम', myCatPh: 'जैसे: पालतू, जिम, टिफ़िन', catAdd: 'जोड़ें', myCats: 'मेरी अपनी चीज़ें', noMyCats: 'अभी कोई नहीं। जोड़ने वाले पेज पर ➕ नया जोड़ें दबाकर अपनी चीज़ बनाएँ।', catInUse: 'हिसाब या बिल में इस्तेमाल हुआ है — नाम बदल सकते हैं', catDelAsk: 'इसे मिटाएँ?', catMax: 'आप अपनी 12 चीज़ें तक बना सकते हैं', catSame: 'यह नाम पहले से है',
   appName: 'घर का हिसाब', appTag: 'घर के पैसों का हिसाब, आसानी से',
-  budgetLeft: 'बजट में बचा', overBudget: 'बजट से ज़्यादा खर्च', lastSaved: (mo, a) => `पिछला महीना (${mo}): ${a} की बचत`, lastOver: (mo, a) => `पिछला महीना (${mo}): आमदनी से ${a} ज़्यादा खर्च`, hello: 'नमस्ते', thisMonth: 'इस महीने', spent: 'खर्च', income: 'आमदनी', left: 'बचे पैसे', budget: 'बजट', ofBudget: 'बजट खर्च हुआ',
+  budgetLeft: 'बजट में बचा', useLastBudget: (mo, a) => `${mo} वाला बजट लगाएँ (${a})`, overBudget: 'बजट से ज़्यादा खर्च', lastSaved: (mo, a) => `पिछला महीना (${mo}): ${a} की बचत`, lastOver: (mo, a) => `पिछला महीना (${mo}): आमदनी से ${a} ज़्यादा खर्च`, hello: 'नमस्ते', thisMonth: 'इस महीने', spent: 'खर्च', income: 'आमदनी', left: 'बचे पैसे', budget: 'बजट', ofBudget: 'बजट खर्च हुआ',
   noBudget: 'कितना बचा है देखने के लिए महीने का बजट रखें', setBudget: 'बजट रखें',
   dueSoon: 'जल्द भरने वाले बिल', noDue: 'अगले 7 दिनों में कोई बिल नहीं', recent: 'हाल के हिसाब', noEntries: 'अभी कुछ नहीं है। पहला खर्च जोड़ने के लिए + दबाएँ।',
   seeAll: 'सब देखें', today: 'आज', yesterday: 'कल', dueToday: 'आज भरना है', dueIn: d => `${d} दिन में`, overdue: d => `${d} दिन देर`,

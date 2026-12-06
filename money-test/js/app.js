@@ -97,6 +97,7 @@ V.home = () => {
   const heroAmt = btot ? Math.abs(leftAmt) : (T.inc ? Math.abs(leftAmt) : T.sp), heroNeg = leftAmt < 0 && (btot || T.inc);
   const heroLbl = btot ? (leftAmt < 0 ? t('overBudget') : t('budgetLeft')) : (T.inc ? (leftAmt < 0 ? t('overspent') : t('left')) : t('spent'));
   const pm = shiftMonth(m, -1), PT = D.totals(pm), pmName = t('months_')[Number(pm.slice(5)) - 1];
+  const PB = !btot ? D.budgetFor(pm) : null, pbTot = PB ? Object.values(PB).reduce((a, b) => a + (Number(b) || 0), 0) : 0;
   const lastLine = (PT.inc > 0 && PT.n) ? (PT.inc >= PT.sp ? t('lastSaved', pmName, rupee(PT.inc - PT.sp)) : t('lastOver', pmName, rupee(PT.sp - PT.inc))) : '';
   const bills = D.bills().map(b => ({ b, due: billDue(b) })).filter(x => x.due && C.daysBetween(today(), x.due) <= 7).sort((a, b) => a.due < b.due ? -1 : 1);
   const recent = D.entries().slice().sort((a, b) => (b.date + b.at) > (a.date + a.at) ? 1 : -1).slice(0, 5);
@@ -105,7 +106,7 @@ V.home = () => {
   <section class="hero">${heroArt()}
     <div class="hi">${esc(t('hello'))} 🙏</div><div class="mon">${esc(t('thisMonth'))} · ${esc(monName(m))}</div>
     <div class="big${heroNeg ? ' neg' : ''}" id="heroLeft">${rupee(heroAmt)}</div><div class="lbl" id="heroLbl">${esc(heroLbl)}${btot && leftAmt >= 0 ? ' · ' + pct + '% ' + esc(t('ofBudget')) : ''}</div>
-    ${btot ? `<div class="bar"><i class="${lvl}" style="width:${pct}%"></i></div>` : `<div class="hint">${esc(t('noBudget'))} · <a href="#budget">${esc(t('setBudget'))} ›</a></div>`}
+    ${btot ? `<div class="bar"><i class="${lvl}" style="width:${pct}%"></i></div>` : (pbTot > 0 ? `<button class="btn sm carry" id="homeCopyB" type="button">📋 ${esc(t('useLastBudget', pmName, rupee(pbTot)))}</button>` : `<div class="hint">${esc(t('noBudget'))} · <a href="#budget">${esc(t('setBudget'))} ›</a></div>`)}
     <div class="row3"><div class="pill"><small>${esc(t('spent'))}</small><b>${rupee(T.sp)}</b></div><div class="pill"><small>${esc(t('income'))}</small><b>${rupee(T.inc)}</b></div></div>
   </section>
   ${lastLine ? `<div class="lastm"><span class="e">${PT.inc >= PT.sp ? '🐷' : '⚠️'}</span><span id="heroLast">${esc(lastLine)}</span></div>` : ''}
@@ -125,7 +126,7 @@ V.home = () => {
     ${recent.length ? recent.map(rowEntry).join('') : `<div class="empty"><span class="e">📝</span>${esc(t('noEntries'))}<div style="margin-top:10px"><button class="btn line sm" id="sampleBtn" type="button">${esc(t('sample'))}</button></div></div>`}
   </div>`;
 };
-V.home.mount = r => { bindEntryRows(r); const b = r.querySelector('#bkBan'); if (b) b.onclick = backup; const s = r.querySelector('#sampleBtn'); if (s) s.onclick = addSample };
+V.home.mount = r => { bindEntryRows(r); const b = r.querySelector('#bkBan'); if (b) b.onclick = backup; const s = r.querySelector('#sampleBtn'); if (s) s.onclick = addSample; const c = r.querySelector('#homeCopyB'); if (c) c.onclick = () => { const m = ym(today()), all = D.budgets(), pv = all[shiftMonth(m, -1)]; if (!pv) return; all[m] = Object.assign({}, pv); store.set('budgets', all); toast(t('saved') + ' ✔'); render() } };
 
 /* add / edit entry */
 function entryForm(e, presetType) {
