@@ -688,6 +688,47 @@ function AMTU(){try{const m=(typeof R!=='undefined'&&R.meta)||{};return m.unit==
 function UL(t){return AMTU()==='l'?String(t).replace('(₹ crore)','(₹ lakh)'):t}
 function UPH(){return AMTU()==='l'?'e.g. 25 = 25 lakh':'e.g. 0.25 = 25 lakh'}
 
+/* ---------- run6: install on the phone (Android install button / iPhone Add to Home Screen steps) ---------- */
+const isStandalone=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
+function plat(){const u=navigator.userAgent;if(/iPhone|iPad|iPod/i.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))return 'ios';if(/Android/i.test(u))return 'android';return 'other'}
+let BIP=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();BIP=e;document.querySelectorAll('.lad-instnow').forEach(b=>b.hidden=false)});
+addEventListener('appinstalled',()=>{BIP=null;try{toast('Installed on your phone')}catch(e){}document.querySelectorAll('.lad-hint').forEach(x=>x.remove())});
+const ICO_SHARE='<svg viewBox="0 0 24 24" class="lad-i" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 10H6a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1h-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const ICO_PLUS='<svg viewBox="0 0 24 24" class="lad-i" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const ICO_DOTS='<svg viewBox="0 0 24 24" class="lad-i" aria-hidden="true"><circle cx="12" cy="5" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="19" r="2" fill="currentColor"/></svg>';
+const ICO_WEB='<svg viewBox="0 0 24 24" class="lad-i" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+const ICO_OK='<svg viewBox="0 0 24 24" class="lad-i" aria-hidden="true"><path d="M5 12.5 10 17l9-10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const ICO_PHONE='<svg viewBox="0 0 24 24" class="lad-i" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v6M9.5 11.5 12 14l2.5-2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="18.2" r="1" fill="currentColor"/></svg>';
+const istep=(ico,t)=>`<li>${ico}<span>${t}</span></li>`;
+function openInstall(){const p=plat();
+ const ios=`<div class="lad-ist" data-os="ios"><h4>iPhone / iPad</h4><ol>${istep(ICO_WEB,'Open this page in Safari.')}${istep(ICO_SHARE,'Tap the Share button at the bottom of the screen.')}${istep(ICO_PLUS,'Scroll down and tap “Add to Home Screen”.')}${istep(ICO_OK,'Tap “Add” at the top right.')}</ol></div>`;
+ const and=`<div class="lad-ist" data-os="android"><h4>Android phone</h4><button type="button" class="btn lad-instnow" ${BIP?'':'hidden'}>Install now</button><ol>${istep(ICO_WEB,'Open this page in Chrome.')}${istep(ICO_DOTS,'Tap the ⋮ menu at the top right.')}${istep(ICO_PLUS,'Tap “Install app” or “Add to Home screen”.')}${istep(ICO_OK,'Tap “Install”.')}</ol></div>`;
+ const body=isStandalone()?`<div class="lad-ist"><p class="lad-done">${ICO_OK}<span>Already installed on this phone.</span></p></div>`
+  :`<p class="mut">The app icon appears on your home screen. It opens full screen and works without internet. Your data stays on this phone.</p>${p==='ios'?ios+and:and+ios}`;
+ const w=sheet('Install on your phone',body,null);w.querySelector('[data-x]').textContent='Close';
+ w.querySelector('.lad-instnow')?.addEventListener('click',async()=>{if(!BIP)return;const e=BIP;BIP=null;try{e.prompt();const r=await e.userChoice;if(r&&r.outcome==='accepted'){w.remove();toast('Installed on your phone')}}catch(x){}});
+ return w}
+function instHint(){try{if(tab!=='today'||isStandalone()||!meta().setup||meta().instHide)return;const hb=document.querySelector('#view .homebox');if(!hb||hb.querySelector('.lad-hint'))return;
+ const d=document.createElement('div');d.className='bkban lad-hint';d.innerHTML=`${ICO_PHONE}<span>Put this app on your home screen – it opens like a normal app.</span><button type="button" class="btn sm gold" data-inst>Show me</button><button type="button" class="lad-hx" data-ih aria-label="Hide">✕</button>`;hb.prepend(d)}catch(e){}}
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#instbtn,[data-inst],[data-ih]');if(!t)return;e.preventDefault();
+ if(t.hasAttribute('data-ih')){save({...meta(),instHide:1});t.closest('.lad-hint')?.remove();toast('Hidden – find it later in More › Install on phone');return}openInstall()});
+(()=>{const st=document.createElement('style');st.textContent=`
+.lad-i{width:26px;height:26px;flex:0 0 26px;color:#1d6b2f}
+.lad-ist{background:#fffdf5;border:1px solid #e6d7a8;border-radius:14px;padding:12px 14px;margin:10px 0}
+.lad-ist h4{margin:0 0 6px;font-size:17px;color:#0b3d24}
+.lad-ist ol{list-style:none;margin:0;padding:0;counter-reset:s}
+.lad-ist li{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px dashed #e6d7a8;font-size:16px;line-height:1.35;color:#1b2a20;font-weight:500}
+.lad-ist li:first-child{border-top:0}
+.lad-ist li::before{counter-increment:s;content:counter(s);flex:0 0 24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#f7dd7c,#b8862b);color:#3d2a05;font-weight:700;font-size:14px;display:grid;place-items:center}
+.lad-instnow{width:100%;margin:4px 0 8px}
+.lad-done{display:flex;gap:10px;align-items:center;margin:0;font-size:17px;font-weight:600;color:#0b3d24}
+.lad-instnow[hidden]{display:none!important}
+.bkban.lad-hint{display:grid!important;grid-template-columns:30px 1fr auto;grid-template-areas:"i t x" ". b b";align-items:center;gap:6px 10px}
+.lad-hint>.lad-i{grid-area:i;color:#8a6a1c;width:28px;height:28px}.lad-hint>span{grid-area:t;min-width:0}
+.lad-hint>[data-inst]{grid-area:b;justify-self:start}.lad-hint>.lad-hx{grid-area:x}
+.lad-hx{background:none;border:0;color:inherit;font-size:18px;line-height:1;padding:6px;cursor:pointer;opacity:.8}`;document.head.appendChild(st)})();
+
 /* ===== Loan Agent Desk i18n: English source strings -> Kannada / Hindi (draft v1, 6 Dec 2026; native check pending) =====
    Bank document names, loan types inside checklists, dates and people's names stay in English (banks use English names). */
 const I18N_ROWS=[
@@ -861,6 +902,23 @@ const I18N_RX=[
  [/^Cases:$/,()=>'ಕೇಸ್‌ಗಳು:',()=>'केस:'],
 ];
 const TABSHORT={kn:{Home:'ಮುಖಪುಟ',Cases:'ಕೇಸ್',Contacts:'ಸಂಪರ್ಕ',Wishes:'ಶುಭಾಶಯ',Reports:'ವರದಿ',More:'ಇನ್ನಷ್ಟು'},hi:{}};
+I18N_ROWS.push(
+['Install on phone','ಫೋನ್‌ಗೆ ಇನ್‌ಸ್ಟಾಲ್','फ़ोन पर इंस्टॉल'],['Install on your phone','ನಿಮ್ಮ ಫೋನ್‌ಗೆ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ','अपने फ़ोन पर इंस्टॉल करें'],
+['Installed on your phone','ಫೋನ್‌ಗೆ ಇನ್‌ಸ್ಟಾಲ್ ಆಯಿತು','फ़ोन पर इंस्टॉल हो गया'],['Install now','ಈಗ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ','अभी इंस्टॉल करें'],
+['Android phone','ಆಂಡ್ರಾಯ್ಡ್ ಫೋನ್','एंड्रॉइड फ़ोन'],['iPhone / iPad','ಐಫೋನ್ / ಐಪ್ಯಾಡ್','आईफ़ोन / आईपैड'],
+['Open this page in Safari.','ಈ ಪುಟವನ್ನು Safari ಯಲ್ಲಿ ತೆರೆಯಿರಿ.','यह पेज Safari में खोलें।'],
+['Tap the Share button at the bottom of the screen.','ಪರದೆಯ ಕೆಳಗಿನ Share ಬಟನ್ ಒತ್ತಿ.','स्क्रीन के नीचे Share बटन दबाएँ।'],
+['Scroll down and tap “Add to Home Screen”.','ಕೆಳಗೆ ಸ್ಕ್ರೋಲ್ ಮಾಡಿ “Add to Home Screen” ಒತ್ತಿ.','नीचे स्क्रॉल करके “Add to Home Screen” दबाएँ।'],
+['Tap “Add” at the top right.','ಮೇಲೆ ಬಲಭಾಗದ “Add” ಒತ್ತಿ.','ऊपर दाईं ओर “Add” दबाएँ।'],
+['Open this page in Chrome.','ಈ ಪುಟವನ್ನು Chrome ನಲ್ಲಿ ತೆರೆಯಿರಿ.','यह पेज Chrome में खोलें।'],
+['Tap the ⋮ menu at the top right.','ಮೇಲೆ ಬಲಭಾಗದ ⋮ ಮೆನು ಒತ್ತಿ.','ऊपर दाईं ओर ⋮ मेनू दबाएँ।'],
+['Tap “Install app” or “Add to Home screen”.','“Install app” ಅಥವಾ “Add to Home screen” ಒತ್ತಿ.','“Install app” या “Add to Home screen” दबाएँ।'],
+['Tap “Install”.','“Install” ಒತ್ತಿ.','“Install” दबाएँ।'],
+['Already installed on this phone.','ಈ ಫೋನ್‌ನಲ್ಲಿ ಈಗಾಗಲೇ ಇನ್‌ಸ್ಟಾಲ್ ಆಗಿದೆ.','इस फ़ोन पर पहले से इंस्टॉल है।'],
+['The app icon appears on your home screen. It opens full screen and works without internet. Your data stays on this phone.','ಆಪ್ ಐಕಾನ್ ನಿಮ್ಮ ಹೋಮ್ ಸ್ಕ್ರೀನ್‌ನಲ್ಲಿ ಬರುತ್ತದೆ. ಇದು ಪೂರ್ಣ ಪರದೆಯಲ್ಲಿ ತೆರೆಯುತ್ತದೆ, ಇಂಟರ್ನೆಟ್ ಇಲ್ಲದೆಯೂ ಕೆಲಸ ಮಾಡುತ್ತದೆ. ನಿಮ್ಮ ಮಾಹಿತಿ ಈ ಫೋನ್‌ನಲ್ಲೇ ಇರುತ್ತದೆ.','ऐप का आइकन आपकी होम स्क्रीन पर आ जाएगा। यह पूरी स्क्रीन पर खुलता है और बिना इंटरनेट के भी चलता है। आपका डेटा इसी फ़ोन में रहता है।'],
+['Put this app on your home screen – it opens like a normal app.','ಈ ಆಪ್ ಅನ್ನು ಹೋಮ್ ಸ್ಕ್ರೀನ್‌ಗೆ ಸೇರಿಸಿ – ಸಾಮಾನ್ಯ ಆಪ್‌ನಂತೆ ತೆರೆಯುತ್ತದೆ.','इस ऐप को होम स्क्रीन पर रखें – यह आम ऐप की तरह खुलेगा।'],
+['Show me','ತೋರಿಸಿ','दिखाएँ'],['Hide','ಮರೆಮಾಡಿ','छिपाएँ'],
+['Hidden – find it later in More › Install on phone','ಮರೆಮಾಡಲಾಗಿದೆ – ನಂತರ ಇನ್ನಷ್ಟು › ಫೋನ್‌ಗೆ ಇನ್‌ಸ್ಟಾಲ್ ನಲ್ಲಿ ಸಿಗುತ್ತದೆ','छिपा दिया – बाद में और › फ़ोन पर इंस्टॉल में मिलेगा']);
 const I18N={kn:{},hi:{}};I18N_ROWS.forEach(([e,k,h])=>{I18N.kn[e]=k;I18N.hi[e]=h});
 const LANG=()=>{try{return (typeof R!=='undefined'&&R.meta&&R.meta.lang)||'en'}catch(e){return 'en'}};
 function trStr(s,L){const d=I18N[L];if(!d)return null;const t=s.trim();if(!t)return null;if(d[t]!=null)return s.replace(t,d[t]);
@@ -990,7 +1048,7 @@ function render(){const _h=location.hash.slice(1);const _home=_h===''||_h==='tod
  $('#tabs').innerHTML=TABS.map(([k,l,i])=>`<a href="#${k}" class="${k===tab?'on':''}" aria-label="${l}">${svg(i)}<span>${l}</span></a>`).join('');
  drawTop();
  const v=$('#view');v.innerHTML=({today:vToday,cases:vCases,contacts:vContacts,wishes:vWishes,reports:vReports,more:vMore})[tab]();bindView(v);
- if(page)drawPage()}
+ if(page)drawPage();instHint()}
 
 /* ---------- derived ---------- */
 const client=id=>R[id]||null;
@@ -1396,7 +1454,7 @@ function vMore(){
  if(sub==='calc')return vCalc();if(sub==='notes')return vNotes();if(sub==='earn')return vEarn();if(sub==='data')return vData();if(sub==='docs')return vDocs();
  return `<h2>More</h2><div class="grid3">
  <button class="tile" data-sub="docs">${svg('clip')}Document checklists</button><button class="tile" data-sub="notes">${svg('note')}Reminders &amp; notes</button><button class="tile" data-sub="calc">${svg('calc')}Calculators</button><button class="tile" data-sub="earn">${svg('lock')}Earnings</button>
- <button class="tile" data-sub="data">${svg('save')}Backup to Drive</button><button class="tile" id="profbtn">${svg('user')}Profile &amp; status</button><button class="tile" id="pinset">${svg('key')}Change PIN</button><button class="tile" id="wishset">${svg('chat')}Wish message</button></div>
+ <button class="tile" data-sub="data">${svg('save')}Backup to Drive</button><button class="tile" id="profbtn">${svg('user')}Profile &amp; status</button><button class="tile" id="pinset">${svg('key')}Change PIN</button><button class="tile" id="wishset">${svg('chat')}Wish message</button><button class="tile" id="instbtn">${svg('home')}Install on phone</button></div>
  <div class="card mut" style="margin-top:16px">Your status: <b>${esc($('#sync').textContent)}</b>. Your cases, contacts and earnings are stored only on this phone – nobody else, not even us, can see them. Back up every week so a lost or changed phone loses nothing.</div>`}
 const backBar=t=>`<div class="row" style="margin-top:8px"><button class="btn sm ghost" data-sub="">‹ More</button><h2 style="margin:0">${t}</h2></div>`;
 
