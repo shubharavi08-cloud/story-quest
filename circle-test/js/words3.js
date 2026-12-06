@@ -1,7 +1,7 @@
-/* Kitty Circle — words for add-ons, daily card, polls, "I'm coming", business corner, family links (en / kn / hi) */
+/* Kitty Party — words for add-ons, daily card, polls, "I'm coming", business corner, family links (en / kn / hi) */
 (() => { const W = window.KP.W; W.hi = W.hi || {};
 Object.assign(W.en, {
-tParty: 'Party', tMoney: 'Money', tAddons: 'Add-ons',
+gInApp: ['Tap the ⋯ (three dots) at the top right of this screen', 'Choose "Open in browser" (Chrome) or "Open in Safari"', 'In the new window, tap "Install the app" again'], tParty: 'Party', tMoney: 'Money', tAddons: 'Add-ons',
 adTitle: 'Add-ons', adSub: 'All free. Switch on what you like — it shows on your Home.', adFree: 'FREE', adOn: 'On Home', adAdd: 'Add to Home', adOpen: 'Open', adNew: 'NEW', adSwHint: 'Tap a name to open it. The switch puts it on your Home.', plMore: n => n + ' more poll' + (n > 1 ? 's' : ''),
 adGParty: 'Party fun', adGCal: 'Calendar & festivals', adGHome: 'Home help', adGCircle: 'Our circle', adGFamily: 'From our family',
 adMyTitle: 'My add-ons', adMore: 'More add-ons', adMoreS: 'All free',
@@ -28,7 +28,7 @@ dQ: [['Tea or coffee?', 'Tea', 'Coffee'], ['Saree or salwar for the next party?'
 dTip: ['Keep a small notebook in the kitchen for monthly provisions — you will spend less.', 'Soak dal for 30 minutes before cooking; it cooks faster and saves gas.', 'Never share an OTP on a phone call, even if they say it is the bank.', 'Wipe the fridge with baking soda water to remove smells.', 'Put a bay leaf in the rice tin to keep insects away.', 'Pay electricity and water bills only on official sites or apps.', 'A pinch of salt in the milk stops it from splitting while boiling.', 'Fold silk sarees in a new way every few months so the folds do not tear.', 'Keep a list of emergency numbers on the fridge door.', 'Lemon and salt on a cut onion removes the smell from your hands.', 'Drink a glass of water before tea in the morning.', 'Check gold purity with the BIS hallmark before buying.']
 });
 Object.assign(W.kn, {
-tParty: 'ಪಾರ್ಟಿ', tMoney: 'ಹಣ', tAddons: 'ಹೆಚ್ಚಿನವು',
+gInApp: ['ಈ ಪರದೆಯ ಮೇಲ್ಭಾಗದ ಬಲಕ್ಕೆ ⋯ (ಮೂರು ಚುಕ್ಕೆ) ಒತ್ತಿ', '"Open in browser" (Chrome) ಅಥವಾ "Open in Safari" ಆರಿಸಿ', 'ಹೊಸ ಕಿಟಕಿಯಲ್ಲಿ ಮತ್ತೆ "ಆಪ್ ಹಾಕಿಕೊಳ್ಳಿ" ಒತ್ತಿ'], tParty: 'ಪಾರ್ಟಿ', tMoney: 'ಹಣ', tAddons: 'ಹೆಚ್ಚಿನವು',
 adTitle: 'ಹೆಚ್ಚಿನ ಸೌಲಭ್ಯಗಳು', adSub: 'ಎಲ್ಲವೂ ಉಚಿತ. ನಿಮಗೆ ಇಷ್ಟವಾದುದನ್ನು ಆನ್ ಮಾಡಿ — ಮುಖಪುಟದಲ್ಲಿ ಕಾಣುತ್ತದೆ.', adFree: 'ಉಚಿತ', adOn: 'ಮುಖಪುಟದಲ್ಲಿದೆ', adAdd: 'ಮುಖಪುಟಕ್ಕೆ ಸೇರಿಸಿ', adOpen: 'ತೆರೆಯಿರಿ', adNew: 'ಹೊಸದು', adSwHint: 'ತೆರೆಯಲು ಹೆಸರನ್ನು ಒತ್ತಿ. ಸ್ವಿಚ್ ಒತ್ತಿದರೆ ಮುಖಪುಟದಲ್ಲಿ ಕಾಣುತ್ತದೆ.', plMore: n => 'ಇನ್ನೂ ' + n + ' ಪ್ರಶ್ನೆ',
 adGParty: 'ಪಾರ್ಟಿ ಮೋಜು', adGCal: 'ಕ್ಯಾಲೆಂಡರ್ ಮತ್ತು ಹಬ್ಬಗಳು', adGHome: 'ಮನೆಯ ನೆರವು', adGCircle: 'ನಮ್ಮ ಬಳಗ', adGFamily: 'ನಮ್ಮ ಕುಟುಂಬದಿಂದ',
 adMyTitle: 'ನನ್ನ ಸೌಲಭ್ಯಗಳು', adMore: 'ಇನ್ನಷ್ಟು', adMoreS: 'ಎಲ್ಲವೂ ಉಚಿತ',
@@ -55,7 +55,7 @@ dQ: [['ಟೀ ಅಥವಾ ಕಾಫಿ?', 'ಟೀ', 'ಕಾಫಿ'], ['ಮು�
 dTip: ['ಅಡುಗೆಮನೆಯಲ್ಲಿ ತಿಂಗಳ ದಿನಸಿಗೆ ಒಂದು ಸಣ್ಣ ಪುಸ್ತಕ ಇಡಿ — ಖರ್ಚು ಕಡಿಮೆಯಾಗುತ್ತದೆ.', 'ಬೇಳೆಯನ್ನು 30 ನಿಮಿಷ ನೆನೆಸಿ ಬೇಯಿಸಿ; ಬೇಗ ಬೇಯುತ್ತದೆ, ಗ್ಯಾಸ್ ಉಳಿಯುತ್ತದೆ.', 'ಬ್ಯಾಂಕ್ ಎಂದು ಹೇಳಿದರೂ ಫೋನಿನಲ್ಲಿ OTP ಯಾರಿಗೂ ಹೇಳಬೇಡಿ.', 'ಫ್ರಿಜ್ ವಾಸನೆ ಹೋಗಲು ಅಡುಗೆ ಸೋಡಾ ನೀರಿನಿಂದ ಒರೆಸಿ.', 'ಅಕ್ಕಿ ಡಬ್ಬದಲ್ಲಿ ಪಲಾವ್ ಎಲೆ ಇಟ್ಟರೆ ಹುಳ ಬರುವುದಿಲ್ಲ.', 'ವಿದ್ಯುತ್, ನೀರಿನ ಬಿಲ್ ಅಧಿಕೃತ ತಾಣ ಅಥವಾ ಆಪ್‌ನಲ್ಲಿ ಮಾತ್ರ ಕಟ್ಟಿ.', 'ಹಾಲು ಕಾಯಿಸುವಾಗ ಚಿಟಿಕೆ ಉಪ್ಪು ಹಾಕಿದರೆ ಒಡೆಯುವುದಿಲ್ಲ.', 'ರೇಷ್ಮೆ ಸೀರೆಯನ್ನು ಕೆಲವು ತಿಂಗಳಿಗೊಮ್ಮೆ ಬೇರೆ ರೀತಿ ಮಡಿಸಿ; ಮಡಿಕೆ ಹರಿಯುವುದಿಲ್ಲ.', 'ತುರ್ತು ನಂಬರ್‌ಗಳ ಪಟ್ಟಿಯನ್ನು ಫ್ರಿಜ್ ಬಾಗಿಲಿಗೆ ಅಂಟಿಸಿ.', 'ಈರುಳ್ಳಿ ವಾಸನೆ ಕೈಯಿಂದ ಹೋಗಲು ನಿಂಬೆ ಮತ್ತು ಉಪ್ಪು ಉಜ್ಜಿ.', 'ಬೆಳಿಗ್ಗೆ ಟೀ ಕುಡಿಯುವ ಮುನ್ನ ಒಂದು ಲೋಟ ನೀರು ಕುಡಿಯಿರಿ.', 'ಚಿನ್ನ ಕೊಳ್ಳುವ ಮೊದಲು BIS ಹಾಲ್‌ಮಾರ್ಕ್ ನೋಡಿ.']
 });
 Object.assign(W.hi, {
-tParty: 'पार्टी', tMoney: 'पैसा', tAddons: 'और सुविधाएँ',
+gInApp: ['इस स्क्रीन के ऊपर दाईं ओर ⋯ (तीन बिंदु) दबाएँ', '"Open in browser" (Chrome) या "Open in Safari" चुनें', 'नई विंडो में फिर से "ऐप इंस्टॉल करें" दबाएँ'], tParty: 'पार्टी', tMoney: 'पैसा', tAddons: 'और सुविधाएँ',
 adTitle: 'और सुविधाएँ', adSub: 'सब मुफ़्त। जो पसंद हो उसे चालू करें — वह आपके होम पर दिखेगा।', adFree: 'मुफ़्त', adOn: 'होम पर है', adAdd: 'होम पर जोड़ें', adOpen: 'खोलें', adNew: 'नया', adSwHint: 'खोलने के लिए नाम दबाएँ। स्विच दबाने पर होम पर दिखेगा।', plMore: n => n + ' और सवाल',
 adGParty: 'पार्टी की मस्ती', adGCal: 'कैलेंडर और त्योहार', adGHome: 'घर की मदद', adGCircle: 'हमारा सर्कल', adGFamily: 'हमारे परिवार से',
 adMyTitle: 'मेरी सुविधाएँ', adMore: 'और सुविधाएँ', adMoreS: 'सब मुफ़्त',

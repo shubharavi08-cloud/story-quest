@@ -1,4 +1,4 @@
-/* Kitty Circle — Hindi words (part 2: main screens from words.js). Anything not here falls back to English. */
+/* Kitty Party — Hindi words (part 2: main screens from words.js). Anything not here falls back to English. */
 (() => { const W = window.KP.W; W.hi = W.hi || {};
 Object.assign(W.hi, {
 tHome: "होम", tInvite: "निमंत्रण", tGames: "खेल", tAct: "गतिविधियाँ", tFood: "खाना", tIdeas: "आइडिया",

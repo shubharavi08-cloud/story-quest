@@ -1,4 +1,4 @@
-/* Kitty Circle — Hindi words (part 1: joining, admin, chat, panchanga). Anything not here falls back to English. */
+/* Kitty Party — Hindi words (part 1: joining, admin, chat, panchanga). Anything not here falls back to English. */
 (() => { const W = window.KP.W; W.hi = W.hi || {};
 W.en.langSwitch = 'हिंदी में देखें';
 Object.assign(W.hi, {
