@@ -145,6 +145,7 @@ KP.secureEmail = () => {
 /* ---------- Circle Points ---------- */
 KP.myPoints = async () => { if (!C.sb || !C.user) return null; const { data, error } = await C.sb.rpc('my_points'); if (error) throw error; return data };
 KP.spendCoins = async (item, cost) => { if (!C.sb || !C.user) return false; const { data, error } = await C.sb.rpc('spend_coins', { item, cost }); if (error) throw error; return data === true };
+KP.myItems = async () => { if (!C.sb || !C.user) return []; const { data, error } = await C.sb.rpc('my_items'); if (error) throw error; return data || [] };
 KP.addCoins = async (src, n, what) => { try { if (!C.sb || !C.user) return 0; const { data } = await C.sb.rpc('add_game_coins', { src, n, what: what || null }); return data || 0 } catch (e) { return 0 } };
 
 /* ---------- who am I ---------- */
