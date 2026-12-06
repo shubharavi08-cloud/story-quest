@@ -770,6 +770,50 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
 .lad-tipbar{display:flex;align-items:center;gap:10px;width:100%;margin:12px 0 4px;padding:12px 14px;border-radius:14px;border:1px solid #d9c58e;background:linear-gradient(135deg,#fff6d6,#f6e3a6);color:#3d2a05;font-size:16px;font-weight:700;cursor:pointer;text-align:left;box-shadow:0 3px 10px #1d5a3a14}
 .lad-tipbar>span:nth-child(2){flex:1}.lad-tipbar .lad-i{color:#8a6a1c}.lad-tipgo{font-size:22px;line-height:1;color:#8a6a1c}`;document.head.appendChild(st)})();
 
+/* ---------- run8: Try with demo cases – fills 5 sample cases (+clients, banks, a birthday, a task), one tap to clear ---------- */
+const isDemo=r=>!!(r&&r.demo);
+const realCases=()=>all('case').filter(c=>!isDemo(c));
+const demoOn=()=>Object.values(R).some(isDemo);
+function loadDemo(){if(demoOn())return;const t=today(),ad=n=>addDays(t,n),mo=t.slice(0,7);
+ const D=(id,o)=>save({id:'demo-'+id,demo:1,...o});
+ const cl=[['c1','Ramesh Gowda','Gowda Textiles','Retailer'],['c2','Priya Sharma','','Software engineer'],['c3','Mohammed Irfan','Irfan Auto Works','Garage owner'],['c4','Lakshmi Narayan','Sri Lakshmi Traders','Wholesaler'],['c5','Anil Menon','','Bank employee']];
+ cl.forEach(([id,name,org,role])=>D(id,{kind:'contact',type:'client',name,org,role,phone:'',notes:'Sample client'}));
+ D('b1',{kind:'contact',type:'bank',org:'SBI, MG Road branch',name:'Kavitha R',role:'Branch manager',phone:''});
+ D('b2',{kind:'contact',type:'bank',org:'HDFC Bank, Jayanagar',name:'Suresh P',role:'Sales manager',phone:''});
+ const L=(a,b)=>[{d:ad(a),t:'Case opened'},...(b?[{d:ad(b[0]),t:b[1]}]:[])];
+ D('k1',{kind:'case',clientId:'demo-c1',loan:'Business loan',amount:1500000,stage:'disc',created:ad(-2),follow:ad(1),followNote:'Ask for last 2 years ITR',banks:[],log:L(-2),docs:[],earn:{exp:15000,due:0,got:0}});
+ D('k2',{kind:'case',clientId:'demo-c2',loan:'Home loan',amount:4500000,stage:'docs',created:ad(-12),follow:t,followNote:'Collect salary slips',banks:['SBI','HDFC'],log:L(-12,[-3,'Documents collected']),docs:[],earn:{exp:45000,due:0,got:0}});
+ D('k3',{kind:'case',clientId:'demo-c3',loan:'Vehicle loan',amount:800000,stage:'login',created:ad(-20),follow:ad(-1),followNote:'Check login status with bank',banks:['ICICI'],log:L(-20,[-6,'Logged in at ICICI']),docs:[],earn:{exp:8000,due:0,got:0}});
+ D('k4',{kind:'case',clientId:'demo-c4',loan:'Loan against property',amount:2500000,stage:'sanc',created:ad(-35),follow:ad(3),followNote:'Disbursement date from bank',banks:['Axis'],log:L(-35,[-4,'Sanctioned by Axis']),docs:[],earn:{exp:25000,due:25000,dueOn:ad(10),got:0}});
+ D('k5',{kind:'case',clientId:'demo-c5',loan:'Personal loan',amount:500000,stage:'disb',created:ad(-40),follow:'',banks:['HDFC'],log:L(-40,[-8,'Disbursed']),docs:[],earn:{exp:7500,due:0,got:7500,gotOn:ad(-8).slice(0,7)===mo?ad(-8):t}});
+ const bd=new Date(Date.now()+3*864e5);D('e1',{kind:'event',type:'Birthday',name:'Priya Sharma',phone:'',d:bd.getDate(),m:bd.getMonth()+1,at:'06:30'});
+ D('t1',{kind:'task',type:'call',date:t,time:'11:00',text:'Call Priya Sharma – salary slips',done:false});
+ render();toast('5 sample cases added – clear them any time')}
+function clearDemo(){const ids=Object.values(R).filter(isDemo).map(r=>r.id);ids.forEach(id=>del(id));render();toast('Sample cases cleared')}
+const ICO_DEMO='<svg viewBox="0 0 24 24" class="lad-i" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 6V4.5A1.5 1.5 0 0 1 9.5 3h5A1.5 1.5 0 0 1 16 4.5V6" fill="none" stroke="currentColor" stroke-width="2"/><path d="m12 9.2 1.1 2.3 2.5.3-1.8 1.7.5 2.5-2.3-1.2-2.3 1.2.5-2.5-1.8-1.7 2.5-.3z" fill="currentColor"/></svg>';
+function demoHook(){try{const m=meta();if(!m.setup)return;const v=document.querySelector('#view');if(!v)return;
+ if((tab==='today'||tab==='cases')&&!page&&demoOn()){const host=tab==='today'?v.querySelector('.homebox'):v;if(host&&!v.querySelector('.lad-demobar')){const d=document.createElement('div');d.className='lad-demobar';
+  d.innerHTML=`${ICO_DEMO}<span>Showing sample cases</span><button type="button" class="btn sm" data-democlr>Clear samples</button>`;host.prepend(d)}}
+ if(tab==='today'&&!demoOn()&&!m.demoHide&&!realCases().length){const hb=v.querySelector('.homebox');if(hb&&!hb.querySelector('.lad-demohint')){const d=document.createElement('div');d.className='lad-demohint';
+  d.innerHTML=`<div class="lad-demoart">${ICO_DEMO}</div><b class="lad-demotx">See the app full of work</b><span class="lad-demod">Load 5 sample loan cases to try every screen.</span><button type="button" class="btn sm gold" data-demo>Try with demo cases</button><button type="button" class="lad-hx" data-dx aria-label="Hide">✕</button>`;
+  const last=[...hb.querySelectorAll('.lad-hint')].pop();last?last.after(d):hb.prepend(d)}}
+ if(tab==='more'&&!page&&!sub){const tb=v.querySelector('.lad-tipbar');if(tb&&!v.querySelector('.lad-demostrip')){const b=document.createElement('button');b.type='button';b.className='lad-tipbar lad-demostrip';const on=demoOn();
+  if(on)b.dataset.democlr=1;else b.dataset.demo=1;b.innerHTML=`${ICO_DEMO}<span>${on?'Clear sample cases':'Try with demo cases'}</span><span class="lad-tipgo">›</span>`;tb.after(b)}}}catch(e){}}
+{const _ih2=instHint;instHint=function(){_ih2();demoHook()}}
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-demo],[data-democlr],[data-dx]');if(!t)return;e.preventDefault();
+ if(t.hasAttribute('data-dx')){save({...meta(),demoHide:1});t.closest('.lad-demohint')?.remove();toast('Hidden – find it later in More › Try with demo cases');return}
+ if(t.hasAttribute('data-democlr'))clearDemo();else loadDemo()});
+(()=>{const st=document.createElement('style');st.textContent=`
+.lad-demohint{display:grid;grid-template-columns:54px 1fr auto;grid-template-areas:"a t x" "d d d" "b b b";gap:8px 12px;align-items:center;margin:0 0 12px;padding:12px 12px 12px 14px;border-radius:16px;background:linear-gradient(135deg,#2b3f8f,#5a2d82);color:#fff;box-shadow:0 6px 18px #2b3f8f33;position:relative;overflow:hidden}
+.lad-demohint::after{content:"";position:absolute;width:120px;height:120px;right:-40px;bottom:-60px;border-radius:50%;background:#f3c74f26}
+.lad-demoart{grid-area:a;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#ffffff40,#ffffff12);border:2px solid #f3d77a}
+.lad-demoart .lad-i{color:#fff3c4;width:30px;height:30px}
+.lad-demotx{grid-area:t;min-width:0;font-size:17px;line-height:1.3;color:#fff3c4}.lad-demod{grid-area:d;position:relative;z-index:1;font-size:15.5px;line-height:1.4;color:#eeeaff;font-weight:500}
+.lad-demohint>[data-demo]{grid-area:b;justify-self:start;max-width:100%;white-space:normal;position:relative;z-index:1}.lad-demohint>.lad-hx{grid-area:x;color:#fff;align-self:start}
+.lad-demobar{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:9px 12px;border-radius:14px;background:#efeaff;border:1px dashed #6b4bb8;color:#2e1d5c;font-size:15px;font-weight:600}
+.lad-demobar>span{flex:1;min-width:0}.lad-demobar .lad-i{color:#6b4bb8}.lad-demobar .btn{flex:0 0 auto;white-space:nowrap}
+.lad-demostrip .lad-i{color:#6b4bb8}`;document.head.appendChild(st)})();
+
 /* ===== Loan Agent Desk i18n: English source strings -> Kannada / Hindi (draft v1, 6 Dec 2026; native check pending) =====
    Bank document names, loan types inside checklists, dates and people's names stay in English (banks use English names). */
 const I18N_ROWS=[
@@ -973,6 +1017,16 @@ I18N_ROWS.push(
 ['Add birthdays and anniversaries once. Every year at 6:30 am your phone reminds you, with ready wishes and the name filled in.','ಹುಟ್ಟುಹಬ್ಬ, ವಾರ್ಷಿಕೋತ್ಸವಗಳನ್ನು ಒಮ್ಮೆ ಸೇರಿಸಿ. ಪ್ರತಿ ವರ್ಷ ಬೆಳಿಗ್ಗೆ 6:30ಕ್ಕೆ ಫೋನ್ ನೆನಪಿಸುತ್ತದೆ – ಹೆಸರು ತುಂಬಿದ ಸಿದ್ಧ ಶುಭಾಶಯಗಳೊಂದಿಗೆ.','जन्मदिन और सालगिरह एक बार जोड़ें। हर साल सुबह 6:30 बजे फ़ोन याद दिलाएगा – नाम भरी तैयार शुभकामनाओं के साथ।'],
 ['Your earnings stay private','ನಿಮ್ಮ ಆದಾಯ ಖಾಸಗಿಯಾಗಿರುತ್ತದೆ','आपकी कमाई निजी रहती है'],
 ['Earnings hide behind your PIN. All data stays on this phone – save a backup to Google Drive every week.','ಆದಾಯ ನಿಮ್ಮ PIN ಹಿಂದೆ ಮರೆಯಾಗಿರುತ್ತದೆ. ಎಲ್ಲಾ ಮಾಹಿತಿ ಈ ಫೋನ್‌ನಲ್ಲೇ ಇರುತ್ತದೆ – ಪ್ರತಿ ವಾರ Google Drive ಗೆ ಬ್ಯಾಕಪ್ ಉಳಿಸಿ.','कमाई आपके PIN के पीछे छिपी रहती है। सारा डेटा इसी फ़ोन में रहता है – हर हफ़्ते Google Drive पर बैकअप सेव करें।']);
+I18N_ROWS.push(
+["Try with demo cases", "ಡೆಮೊ ಕೇಸ್‌ಗಳೊಂದಿಗೆ ನೋಡಿ", "डेमो केस के साथ देखें"],
+["See the app full of work", "ಕೆಲಸ ತುಂಬಿದ ಆಪ್ ನೋಡಿ", "काम से भरा ऐप देखें"],
+["Load 5 sample loan cases to try every screen.", "ಪ್ರತಿ ಪರದೆಯನ್ನು ಪ್ರಯತ್ನಿಸಲು 5 ಮಾದರಿ ಸಾಲದ ಕೇಸ್‌ಗಳನ್ನು ಹಾಕಿ.", "हर स्क्रीन आज़माने के लिए 5 नमूना लोन केस डालें।"],
+["Showing sample cases", "ಮಾದರಿ ಕೇಸ್‌ಗಳು ಕಾಣುತ್ತಿವೆ", "नमूना केस दिख रहे हैं"],
+["Clear samples", "ಮಾದರಿ ತೆಗೆಯಿರಿ", "नमूने हटाएँ"],
+["Clear sample cases", "ಮಾದರಿ ಕೇಸ್‌ಗಳನ್ನು ತೆಗೆಯಿರಿ", "नमूना केस हटाएँ"],
+["5 sample cases added – clear them any time", "5 ಮಾದರಿ ಕೇಸ್‌ಗಳನ್ನು ಸೇರಿಸಲಾಗಿದೆ – ಯಾವಾಗ ಬೇಕಾದರೂ ತೆಗೆಯಬಹುದು", "5 नमूना केस जोड़े गए – कभी भी हटा सकते हैं"],
+["Sample cases cleared", "ಮಾದರಿ ಕೇಸ್‌ಗಳನ್ನು ತೆಗೆಯಲಾಗಿದೆ", "नमूना केस हटा दिए"],
+["Hidden – find it later in More › Try with demo cases", "ಮರೆಮಾಡಲಾಗಿದೆ – ನಂತರ ಇನ್ನಷ್ಟು › ಡೆಮೊ ಕೇಸ್‌ಗಳೊಂದಿಗೆ ನೋಡಿ ನಲ್ಲಿ ಸಿಗುತ್ತದೆ", "छिपा दिया – बाद में और › डेमो केस के साथ देखें में मिलेगा"]);
 const I18N={kn:{},hi:{}};I18N_ROWS.forEach(([e,k,h])=>{I18N.kn[e]=k;I18N.hi[e]=h});
 const LANG=()=>{try{return (typeof R!=='undefined'&&R.meta&&R.meta.lang)||'en'}catch(e){return 'en'}};
 function trStr(s,L){const d=I18N[L];if(!d)return null;const t=s.trim();if(!t)return null;if(d[t]!=null)return s.replace(t,d[t]);
@@ -1109,6 +1163,16 @@ ML_ROWS.push(
 ['Add birthdays and anniversaries once. Every year at 6:30 am your phone reminds you, with ready wishes and the name filled in.','ജന്മദിനങ്ങളും വാർഷികങ്ങളും ഒരിക്കൽ ചേർക്കുക. എല്ലാ വർഷവും രാവിലെ 6:30-ന് ഫോൺ ഓർമ്മിപ്പിക്കും – പേര് ചേർത്ത തയ്യാർ ആശംസകളോടെ.'],
 ['Your earnings stay private','നിങ്ങളുടെ വരുമാനം സ്വകാര്യം'],
 ['Earnings hide behind your PIN. All data stays on this phone – save a backup to Google Drive every week.','വരുമാനം നിങ്ങളുടെ PIN-ന് പിന്നിൽ മറഞ്ഞിരിക്കും. എല്ലാ ഡാറ്റയും ഈ ഫോണിൽ തന്നെ – എല്ലാ ആഴ്ചയും Google Drive-ൽ ബാക്കപ്പ് സേവ് ചെയ്യുക.']);
+ML_ROWS.push(
+["Try with demo cases", "ഡെമോ കേസുകളോടെ നോക്കുക"],
+["See the app full of work", "ജോലി നിറഞ്ഞ ആപ്പ് കാണുക"],
+["Load 5 sample loan cases to try every screen.", "എല്ലാ സ്ക്രീനും പരീക്ഷിക്കാൻ 5 സാമ്പിൾ ലോൺ കേസുകൾ ചേർക്കുക."],
+["Showing sample cases", "സാമ്പിൾ കേസുകൾ കാണിക്കുന്നു"],
+["Clear samples", "സാമ്പിൾ മായ്ക്കുക"],
+["Clear sample cases", "സാമ്പിൾ കേസുകൾ മായ്ക്കുക"],
+["5 sample cases added – clear them any time", "5 സാമ്പിൾ കേസുകൾ ചേർത്തു – എപ്പോൾ വേണമെങ്കിലും മായ്ക്കാം"],
+["Sample cases cleared", "സാമ്പിൾ കേസുകൾ മായ്ച്ചു"],
+["Hidden – find it later in More › Try with demo cases", "മറച്ചു – പിന്നീട് കൂടുതൽ › ഡെമോ കേസുകളോടെ നോക്കുക എന്നതിൽ കാണാം"]);
 I18N.ml={};ML_ROWS.forEach(([e,m])=>{I18N.ml[e]=m});
 const ML_RX=[
  [/^(\d+) records restored(?: · (\d+) newer on this phone kept)?$/,m=>m[1]+' രേഖകൾ തിരികെ വന്നു'+(m[2]?' · ഈ ഫോണിലെ '+m[2]+' പുതിയ രേഖകൾ നിലനിർത്തി':'')],
