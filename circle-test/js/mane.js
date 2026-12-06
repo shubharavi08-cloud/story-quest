@@ -156,11 +156,12 @@ function renderBills(el) {
 
 /* ================= FESTIVAL PREP ================= */
 let fsSel = '';
-const nextDate = id => { const now = iso(today()), y = today().getFullYear(); for (const Y of [y, y + 1]) { const c = store.get(KP.pfestKey ? KP.pfestKey(Y) : 'pfest_' + Y, null); if (!c) continue; const hit = Object.keys(c).sort().find(k => k >= now && c[k].some(x => x.id === id)); if (hit) return hit } return '' };
+const nextDate = id => { const f0 = (M().FG || []).find(x => x.id === id), ids = (f0 && f0.ids) || [id]; const now = iso(today()), y = today().getFullYear(); for (const Y of [y, y + 1]) { const c = store.get(KP.pfestKey ? KP.pfestKey(Y) : 'pfest_' + Y, null); if (!c) continue; const hit = Object.keys(c).sort().find(k => k >= now && c[k].some(x => ids.includes(x.id))); if (hit) return hit } return '' };
 function renderFest(el) {
   const l = L(), FG = M().FG;
   if (!fsSel) {
-    const list = FG.map(f => ({ f, d: nextDate(f.id) })).sort((a, b) => (a.d || '9') < (b.d || '9') ? -1 : 1);
+    const cul = KP.calSet ? KP.calSet().culture : 'karnataka';
+    const list = FG.filter(f => !f.cul || f.cul.includes(cul)).map(f => ({ f, d: nextDate(f.id) })).sort((a, b) => (a.d || '9') < (b.d || '9') ? -1 : 1);
     el.innerHTML = `${back()}${ptitle(t('fsTitle'), t('fsSub'))}<div class="quick fs-q">${list.map(({ f, d }) => `<button class="tile" type="button" data-fs="${f.id}"><span class="ic">${ic('diya')}</span><b>${esc(f[l])}</b><span>${d ? esc(fmtDate(KP.parseISO(d), { day: 'numeric', month: 'short', year: 'numeric' })) + ' · ' + esc(t('inDays', KP.daysUntil(KP.parseISO(d)))) : ''}</span></button>`).join('')}</div><p class="small muted center" style="margin-top:12px">${esc(t('fsNote'))}</p>`;
     el.onclick = e => { const b = e.target.closest('[data-fs]'); if (b) { fsSel = b.dataset.fs; renderFest(el); window.scrollTo(0, 0) } };
     return;
