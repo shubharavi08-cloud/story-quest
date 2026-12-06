@@ -143,6 +143,7 @@ KP.secureEmail = () => {
 };
 
 /* ---------- Circle Points ---------- */
+KP.emailLogin = async email => { try { if (!C.sb) return false; const { error } = await C.sb.auth.signInWithOtp({ email, options: { shouldCreateUser: false, emailRedirectTo: KP.APP_URL } }); return !error } catch (e) { return false } };
 KP.myPoints = async () => { if (!C.sb || !C.user) return null; const { data, error } = await C.sb.rpc('my_points'); if (error) throw error; return data };
 KP.spendCoins = async (item, cost) => { if (!C.sb || !C.user) return false; const { data, error } = await C.sb.rpc('spend_coins', { item, cost }); if (error) throw error; return data === true };
 KP.myItems = async () => { if (!C.sb || !C.user) return []; const { data, error } = await C.sb.rpc('my_items'); if (error) throw error; return data || [] };
@@ -324,6 +325,10 @@ KP.cloudStart = async () => {
   C.user = session ? session.user : null;
   C.sb.auth.onAuthStateChange((ev, s) => { if (s && s.user) C.user = s.user; if (ev === 'PASSWORD_RECOVERY') setPwDialog() });
   if (KP.venueMode) return;                                   // venue form signs in only when sending
+  if (!CID() && C.user && C.user.email) {                    // a host signed in by email on a phone without her circle: bring her circle back
+    try { const { data } = await C.sb.from('circles').select('id,name').eq('host_uid', C.user.id).order('created_at').limit(1);
+      if (data && data[0]) { KP.store.set('circle', { id: data[0].id, name: data[0].name, role: 'host', myName: KP.store.get('myName', '') }); location.replace(location.pathname + '?c=' + data[0].id + '#home'); return } } catch (e) {}
+  }
   if (C.user) { await afterLogin(); return }
   if (sharedInvite) return;
   if (linkErr) toast(t('pwMailFail'));
