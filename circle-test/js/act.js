@@ -155,9 +155,13 @@ const ORIG = {};
 function cardForCulture() {
   const cul = KP.calSet().culture;
   C.FESTIVALS.forEach(f => {
-    if (!ORIG[f.id]) ORIG[f.id] = { en: f.en, kn: f.kn, hi: f.hi, idea: f.idea, wish: f.wish };
-    Object.assign(f, ORIG[f.id]); f.pids = PMAP[f.id];
+    // keep the original texts (Hindi arrives later from content_hi.js, so pick it up when it appears; never write an empty key)
+    if (!ORIG[f.id]) ORIG[f.id] = { en: f.en, kn: f.kn, idea: f.idea, wish: f.wish };
+    if (!f._cul && f.hi && !ORIG[f.id].hi) ORIG[f.id].hi = f.hi;
+    const o = ORIG[f.id]; f.en = o.en; f.kn = o.kn; f.idea = o.idea; f.wish = o.wish; if (o.hi) f.hi = o.hi; else delete f.hi;
+    f.pids = PMAP[f.id]; delete f._cul;
     const c = CARD[f.id] && CARD[f.id][cul]; if (!c) return;
+    f._cul = cul;
     if (Array.isArray(c)) { f.pids = c[0]; Object.assign(f, c[1], { idea: c[2], wish: c[3] }) } else Object.assign(f, c);
   });
 }
