@@ -40,7 +40,10 @@ const D = {
 
 /* toast, sheet, confirm */
 let toastT;
-function toast(msg) { const el = $('#toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 2600) }
+function toast(msg) { const el = $('#toast'); el.textContent = msg; el.classList.remove('act'); el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 2600) }
+function toastUndo(msg, fn) { const el = $('#toast'); el.textContent = msg + ' '; const b = document.createElement('button'); b.type = 'button'; b.className = 'undo'; b.id = 'undoB'; b.textContent = t('undo'); b.onclick = () => { clearTimeout(toastT); el.classList.remove('show', 'act'); fn() }; el.appendChild(b); el.classList.add('show', 'act'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show', 'act'), 5000) }
+let askedPersist = false;
+function keepSafe() { if (askedPersist) return; askedPersist = true; try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(p => p || navigator.storage.persist()).catch(() => {}) } catch (e) {} }
 function sheet(html, onMount) { const s = $('#sheet'); s.innerHTML = '<div class="grab"></div>' + html; s.hidden = false; $('#sheetBg').hidden = false; s.scrollTop = 0; onMount && onMount(s); return s }
 function closeSheet() { $('#sheet').hidden = true; $('#sheetBg').hidden = true; $('#sheet').innerHTML = '' }
 function ask(msg, yesLabel, danger) { return new Promise(res => { sheet(`<h3 style="margin-bottom:10px">${esc(msg)}</h3><div class="btns"><button class="btn line" id="aN" type="button">${esc(t('no'))}</button><button class="btn ${danger ? 'red' : ''}" id="aY" type="button">${esc(yesLabel || t('yes'))}</button></div>`, s => { s.querySelector('#aN').onclick = () => { closeSheet(); res(false) }; s.querySelector('#aY').onclick = () => { closeSheet(); res(true) } }) }) }
@@ -131,7 +134,7 @@ function entryForm(e, presetType) {
       if (!cat) { toast(t('needCat')); return }
       const L = D.entries(), rec = { id: e.id || uid(), at: e.at || Date.now(), type, amt, cat, pay, date: root.querySelector('#fDate').value || today(), note: root.querySelector('#fNote').value.trim() };
       const i = L.findIndex(x => x.id === rec.id); if (i >= 0) L[i] = rec; else L.push(rec);
-      store.set('entries', L); toast(t('saved') + ' ✔'); done && done(rec);
+      store.set('entries', L); keepSafe(); if (i >= 0) toast(t('saved') + ' ✔'); else toastUndo(t('saved') + ' ✔', () => { store.set('entries', D.entries().filter(x => x.id !== rec.id)); toast(t('undone')); render() }); done && done(rec);
     };
     const del = root.querySelector('#fDel'); if (del) del.onclick = async () => { if (await ask(t('delAsk'), t('del'), true)) { store.set('entries', D.entries().filter(x => x.id !== e.id)); render() } };
   } };
