@@ -157,6 +157,15 @@ function winner(name, sub) {
 }
 
 /* ---------- install guide ---------- */
+const GSV = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const GPIC = {
+  dots: GSV('<circle cx="6" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="18" cy="12" r="1.6" fill="currentColor"/>'),
+  vdots: GSV('<circle cx="12" cy="6" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="18" r="1.6" fill="currentColor"/>'),
+  share: GSV('<path d="M8 9H6v11h12V9h-2"/><path d="M12 15V3M8 7l4-4 4 4"/>'),
+  plus: GSV('<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/>'),
+  open: GSV('<path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5H5V6h5"/>'),
+  add: '<b>Add</b>'
+};
 const UA = navigator.userAgent || '';
 const isIOS = /iPhone|iPad|iPod/.test(UA) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const iosOther = isIOS && /CriOS|FxiOS|EdgiOS/.test(UA);
@@ -166,8 +175,11 @@ const isStandalone = () => { try { return matchMedia('(display-mode: standalone)
 async function install() {
   if (deferredInstall) { deferredInstall.prompt(); try { await deferredInstall.userChoice } catch (e) {} deferredInstall = null; return }
   const inApp = /Instagram|FBAN|FBAV|FB_IAB|FBIOS/i.test(navigator.userAgent || '');   // Instagram/Facebook built-in browser cannot install apps
-  const k = inApp ? 'gInApp' : isIOS ? (iosOther ? 'gIosChrome' : 'gIos') : 'gAndroid';
-  $('#gTitle').textContent = t('gTitle'); $('#gSteps').innerHTML = t(k).map(x => `<li>${esc(x)}</li>`).join(''); $('#gNote').textContent = t('gNote'); $('#gClose').textContent = t('gOk');
+  const ios26 = isIOS && !iosOther && /OS (2[6-9]|[3-9]\d)_|Version\/(2[6-9]|[3-9]\d)/.test(UA);   // iOS 26+: Share sits behind the ••• button
+  const k = inApp ? 'gInApp' : isIOS ? (iosOther ? 'gIosChrome' : ios26 ? 'gIos26' : 'gIos') : 'gAndroid';
+  const G = { gIos26: ['dots', 'share', 'plus', 'add'], gIos: ['share', 'plus', 'add'], gIosChrome: ['share', 'plus', 'add'], gAndroid: ['vdots', 'plus', 'add'], gInApp: ['dots', 'open', 'plus'] }[k] || [];
+  $('#gTitle').textContent = t('gTitle'); $('#gSteps').innerHTML = t(k).map((x, i) => `<li>${G[i] ? `<span class="gpic">${GPIC[G[i]]}</span>` : ''}<span class="gtx">${esc(x)}</span></li>`).join('');
+  $('#guide').classList.toggle('br', ios26 && !inApp); $('#gNote').textContent = t('gNote'); $('#gClose').textContent = t('gOk');
   const a = $('#gArrow'); const down = isIOS && !iosOther && !inApp; a.classList.toggle('down', down); a.classList.toggle('up', !down); $('#guide').hidden = false;
 }
 
