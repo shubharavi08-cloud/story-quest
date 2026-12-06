@@ -788,3 +788,13 @@ select.inp.sm{flex:0 0 70px}
 #dAllEdit{display:flex;align-items:center;gap:10px}#dAllEdit .grow{flex:1;text-align:left}
 .kc-mine{margin:14px 0 6px;display:flex;flex-direction:column;gap:8px}.kc-mine b{color:var(--gold-soft);font-size:17px}
 .kc-pill{padding:10px 14px;border-radius:14px;border:1.5px solid var(--gold);background:rgba(255,255,255,.1);color:#fff;font:700 17px var(--f-body);cursor:pointer}
+
+/* install guide v2: picture per step, arrow bottom-right for iOS 26 */
+.guide ol{list-style:none;padding:0;counter-reset:g}
+.guide li{display:flex;align-items:center;gap:14px;margin:12px 0;counter-increment:g}
+.guide li .gpic{flex:0 0 54px;height:54px;border-radius:14px;background:#fff;color:#007AFF;display:grid;place-items:center;position:relative;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.guide li .gpic::before{content:counter(g);position:absolute;top:-8px;left:-8px;width:24px;height:24px;border-radius:50%;background:var(--gold);color:#3a0a1f;font:800 14px/24px var(--f-body);text-align:center}
+.guide li .gpic svg{width:32px;height:32px}.guide li .gpic b{font:700 18px var(--f-body);color:#007AFF}
+.guide li .gtx{font-size:19px;line-height:1.4}
+.guide.br .arrow.down{left:auto;right:18px}
+.kc-install{border:0;background:#1E9E57;color:#fff;box-shadow:0 3px 10px rgba(0,0,0,.25)}
