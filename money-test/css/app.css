@@ -228,3 +228,9 @@ label.f{display:block;margin:12px 0 0;font-size:15.5px;font-weight:700;color:var
 .emos button{height:42px;border-radius:12px;border:2px solid transparent;background:#fff;font-size:22px;box-shadow:0 1px 4px rgba(0,0,0,.07)}
 .emos button.on{border-color:var(--teal2)}
 #myCatsCard .row .btn.sm{margin-left:6px;flex:0 0 auto}
+.cmph{margin-top:8px;padding:10px 14px;border-radius:14px;font-size:18px;font-weight:700;line-height:1.35}
+.cmph.down{background:#E3F4F1;color:#13684A}.cmph.up{background:#FFE9E6;color:#B3322B}.cmph.same{background:#F4F1EA;color:#1F2A2E}
+.cmpl{margin-top:10px;font-size:16px}.cmpl small{display:block;color:#5D6B6F;font-size:14.5px;margin-bottom:2px}
+.cmpl div{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid #F1EADF}
+.cmpl span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cmpl b{white-space:nowrap}.cmpl b.up{color:#D6453D}.cmpl b.down{color:#1E9E62}
