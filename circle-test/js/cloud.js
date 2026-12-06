@@ -19,7 +19,7 @@ const linkErr = /error_code=/.test(location.hash);
 const raw = { get: store.get.bind(store), set: store.set.bind(store), del: store.del.bind(store) };
 const C = KP.cloud = { sb: null, user: null, admin: !!raw.get('isAdmin', false), msgs: [], started: false };
 KP.isAdmin = () => !!C.admin;
-KP.canEdit = () => !C.sb || !!C.admin;
+KP.canEdit = () => !C.sb || !!C.admin || !!C.editor;   // 6 Dec: every member edits when the circle shares the work (default)
 const markBody = () => document.body.classList.toggle('viewer', !KP.canEdit());
 
 /* ---------- invitations that everyone may see (secrets removed) ---------- */
@@ -39,7 +39,7 @@ const dirty = new Set(raw.get('_dirty', [])); const ver = {};
 const saveDirty = () => raw.set('_dirty', [...dirty]);
 store.set = (k, v) => {
   if (C.sb && isSyncKey(k)) {
-    if (!C.admin) return false;
+    if (!C.admin && !C.editor) return false;
     if (!raw.set(k, v)) return false;
     dirty.add(k); ver[k] = (ver[k] || 0) + 1;
     if (k === 'invs') { raw.set('invs_pub', pubInvs(v)); dirty.add('invs_pub'); ver.invs_pub = (ver.invs_pub || 0) + 1 }
@@ -50,7 +50,7 @@ store.set = (k, v) => {
 let pushT = null, pushing = false, warned = false;
 const schedulePush = (ms = 600) => { clearTimeout(pushT); pushT = setTimeout(push, ms) };
 async function push() {
-  if (!C.sb || !C.admin || !C.user || pushing || !dirty.size) return;
+  if (!C.sb || !(C.admin || C.editor) || !C.user || pushing || !dirty.size) return;
   pushing = true;
   const keys = [...dirty], v0 = {}; keys.forEach(k => v0[k] = ver[k] || 0);
   const now = new Date().toISOString();
@@ -63,7 +63,7 @@ async function push() {
   } catch (e) { err = e }
   pushing = false;
   if (!err) { keys.forEach(k => { if ((ver[k] || 0) === v0[k]) dirty.delete(k) }); saveDirty(); warned = false; if (dirty.size) schedulePush(); return }
-  if (err && (err.code === '42501' || /row-level security/i.test(err.message || ''))) { await checkAdmin(); if (!C.admin) { toast(t('notOwner')); return } }
+  if (err && (err.code === '42501' || /row-level security/i.test(err.message || ''))) { await checkAdmin(); if (!C.admin && !C.editor) { toast(t('notOwner')); return } }
   if (!warned) { toast(t('syncLater')); warned = true }
   schedulePush(20000);
 }
@@ -94,7 +94,7 @@ async function pull() {
     const { data, error } = await C.sb.from('kv').select('key,value').eq('circle_id', CID()); if (error) throw error;
     let changed = false; const seen = new Set();
     data.forEach(r => { seen.add(r.key); if (SHARED.includes(r.key) && applyRow(r.key, r.value)) changed = true });
-    if (C.admin) {
+    if (C.admin || C.editor) {
       const p = await C.sb.from('kv_private').select('key,value').eq('circle_id', CID());
       if (!p.error) p.data.forEach(r => { seen.add(r.key); if (PRIV.includes(r.key) && applyRow(r.key, r.value)) changed = true });
     }
@@ -143,6 +143,9 @@ KP.secureEmail = () => {
 };
 
 /* ---------- Circle Points ---------- */
+KP.setAllEdit = async on => { try { const { data, error } = await C.sb.rpc('set_all_edit', { cid: CID(), on_: on }); if (error || data !== true) return false; C.allEdit = on; await checkAdmin(); return true } catch (e) { return false } };
+KP.allEdit = () => C.allEdit !== false;
+KP.emailLogin = async email => { try { if (!C.sb) return false; const { error } = await C.sb.auth.signInWithOtp({ email, options: { shouldCreateUser: false, emailRedirectTo: KP.APP_URL } }); return !error } catch (e) { return false } };
 KP.myPoints = async () => { if (!C.sb || !C.user) return null; const { data, error } = await C.sb.rpc('my_points'); if (error) throw error; return data };
 KP.spendCoins = async (item, cost) => { if (!C.sb || !C.user) return false; const { data, error } = await C.sb.rpc('spend_coins', { item, cost }); if (error) throw error; return data === true };
 KP.myItems = async () => { if (!C.sb || !C.user) return []; const { data, error } = await C.sb.rpc('my_items'); if (error) throw error; return data || [] };
@@ -150,8 +153,10 @@ KP.addCoins = async (src, n, what) => { try { if (!C.sb || !C.user) return 0; co
 
 /* ---------- who am I ---------- */
 async function checkAdmin() {
-  if (!C.sb || !C.user) { C.admin = false }   // public version: the circle host is usually an anonymous login; the server (is_admin) decides
-  else { try { const { data, error } = await C.sb.rpc('is_admin', { cid: CID() }); if (!error) C.admin = data === true } catch (e) {} }
+  if (!C.sb || !C.user) { C.admin = false; C.editor = false }   // public version: the circle host is usually an anonymous login; the server (is_admin) decides
+  else { try { const { data, error } = await C.sb.rpc('is_admin', { cid: CID() }); if (!error) C.admin = data === true } catch (e) {}
+    try { const r = await C.sb.rpc('is_editor', { cid: CID() }); if (!r.error) C.editor = r.data === true } catch (e) {}
+    try { const r = await C.sb.rpc('circle_all_edit', { cid: CID() }); if (!r.error) C.allEdit = r.data !== false } catch (e) {} }
   raw.set('isAdmin', C.admin); markBody(); return C.admin;
 }
 function seen() { if (C.sb && C.user) C.sb.from('people').update({ last_seen: new Date().toISOString() }).eq('circle_id', CID()).eq('uid', C.user.id).then(() => {}, () => {}) }
@@ -264,7 +269,7 @@ function setPwDialog() {
 }
 async function logoutAdmin() {
   try { await C.sb.auth.signOut({ scope: 'local' }) } catch (e) {}
-  C.user = null; C.admin = false; raw.set('isAdmin', false); markBody();
+  C.user = null; C.admin = false; C.editor = false; raw.set('isAdmin', false); markBody();
   const name = raw.get('myName', ''), ph = raw.get('myPhone', '');
   if (name && /^\d{10}$/.test(ph)) { try { const { data } = await C.sb.auth.signInAnonymously(); C.user = data.user; await C.sb.from('people').upsert({ circle_id: CID(), uid: C.user.id, name, phone: ph, device: device() }, { onConflict: 'circle_id,uid' }); await afterLogin() } catch (e) {} }
   if (!C.user) joinScreen(false);
@@ -324,6 +329,10 @@ KP.cloudStart = async () => {
   C.user = session ? session.user : null;
   C.sb.auth.onAuthStateChange((ev, s) => { if (s && s.user) C.user = s.user; if (ev === 'PASSWORD_RECOVERY') setPwDialog() });
   if (KP.venueMode) return;                                   // venue form signs in only when sending
+  if (!CID() && C.user && C.user.email) {                    // a host signed in by email on a phone without her circle: bring her circle back
+    try { const { data } = await C.sb.from('circles').select('id,name').eq('host_uid', C.user.id).order('created_at').limit(1);
+      if (data && data[0]) { KP.store.set('circle', { id: data[0].id, name: data[0].name, role: 'host', myName: KP.store.get('myName', '') }); location.replace(location.pathname + '?c=' + data[0].id + '#home'); return } } catch (e) {}
+  }
   if (C.user) { await afterLogin(); return }
   if (sharedInvite) return;
   if (linkErr) toast(t('pwMailFail'));
