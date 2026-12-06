@@ -768,3 +768,16 @@ select.inp.sm{flex:0 0 70px}
 .impbody{max-height:32vh}.pmore{color:var(--emerald);font-weight:600}
 .adc>svg.chev{width:20px;height:20px;flex:none;color:var(--gold-deep)}.adlist.fam .adc{padding:12px}
 .guide{z-index:1000}
+/* welcome screen v2 (6 Dec, her layout): motto, primary/secondary buttons, 6 quick features */
+.kc-in h1{font-size:32px;margin:0 0 4px;letter-spacing:.01em}
+.kc-motto{color:#fff;font:600 19px/1.4 var(--f-body);margin:0 0 18px}
+.kc-primary,.kc-secondary{display:block;width:100%;text-align:center;border-radius:16px;padding:12px 14px;margin:0 0 10px;cursor:pointer;font:inherit}
+.kc-primary{background:linear-gradient(180deg,#F3D58C,var(--gold));border:0;color:var(--wine);box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.kc-secondary{background:transparent;border:2px solid var(--gold);color:#fff}
+.kc-primary b,.kc-secondary b{display:block;font-family:var(--f-head);font-size:21px;line-height:1.25}
+.kc-primary span,.kc-secondary span{display:block;font-size:15px;margin-top:2px;opacity:.9}
+.kc-secondary span{color:var(--gold-soft)}
+.kc-qh{font-family:var(--f-head);color:var(--gold-soft)!important;font-size:19px!important;margin:18px 0 8px!important}
+.kc-feats.six{grid-template-columns:1fr 1fr 1fr;gap:8px}
+.kc-feats.six div{padding:10px 4px}.kc-feats.six i{font-size:26px}.kc-feats.six b{font-size:15px;line-height:1.25}
+.kc-more{color:var(--gold-soft);font-size:15px;margin:12px 0 8px;line-height:1.4}
