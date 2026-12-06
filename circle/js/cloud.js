@@ -132,7 +132,7 @@ async function ensureCircle() {
 }
 
 /* ---------- host keeps her circle safe with an email (links her phone login to an email) ---------- */
-KP.canSecure = () => !!(C.sb && C.admin && C.user && C.user.is_anonymous);
+KP.canSecure = () => !!(C.sb && C.admin && C.owner && C.user && C.user.is_anonymous);   // email only reaches the app owner (Supabase built-in sender); hosts use the recovery code
 KP.secureEmail = () => {
   dlg.open(`<h3>${esc(t('secure'))}</h3><p class="muted">${esc(t('secureSub'))}</p><label class="lab" for="seEm">${esc(t('secureEmail'))}</label><input id="seEm" type="email" autocomplete="email" maxlength="120"><p class="small" id="seErr" style="color:var(--danger)" hidden></p><div class="row" style="justify-content:flex-end;gap:8px;margin-top:14px"><button class="btn ghost" data-close type="button">${esc(t('close'))}</button><button class="btn wine" id="seGo" type="button">${esc(t('secureBtn'))}</button></div>`);
   $('#seGo').onclick = async () => { const em = $('#seEm').value.trim(); const e = $('#seErr');
@@ -173,6 +173,7 @@ async function afterLogin() {
   try { const { data } = await C.sb.from('circles').select('name').eq('id', CID()).maybeSingle(); if (data && data.name) KP.setCircleName(data.name) } catch (e) {}
   await checkAdmin();
   if (C.admin) ensurePerson(); else seen();
+  if (C.admin && KP.ensureHostKey) KP.ensureHostKey();
   await pull();
   subscribe();
   KP.chatStart && KP.chatStart(); KP.pollStart && KP.pollStart();
@@ -235,7 +236,7 @@ KP.joinScreen = joinScreen;
 /* ---------- admin login ---------- */
 KP.hostLogin = () => {
   if (!C.sb) return;
-  if (C.admin && C.user && C.user.is_anonymous) { if (KP.secureEmail) KP.secureEmail(); return }   // a host on this phone only: never sign out (she would lose her circle); offer to secure with email instead
+  if (C.admin && C.user && C.user.is_anonymous) { if (C.owner && KP.secureEmail) KP.secureEmail(); else if (KP.hostKeyMenu) KP.hostKeyMenu(); return }   // a host on this phone only: never sign out (she would lose her circle); offer to secure with email instead
   if (C.admin) { ask(t('logoutQ'), t('logoutB'), logoutAdmin, t('logout')); return }
   const s = dlg.open(`<h3>${ic('key', '')} ${esc(t('hostLogin'))}</h3><p class="small muted">${esc(t('hostLoginSub'))}</p>
     <label class="lab" for="hEmail">${esc(t('email'))}</label><input id="hEmail" type="email" autocomplete="username" value="${esc(raw.get('adminEmail', ''))}">
