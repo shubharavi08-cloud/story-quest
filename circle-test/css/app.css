@@ -721,3 +721,43 @@ select.inp.sm{flex:0 0 70px}
 .cp-sw b{font-size:26px}
 .cp-sw i{position:absolute;left:10px;right:10px;bottom:8px;height:10px;border-radius:6px}
 .cp-iname{font:700 16px/1.2 var(--f-head);color:var(--wine)}
+/* v3 (6 Dec): add-ons shelf, daily card, free add-on highlight, Important board, polls, business corner */
+.tile.more{background:linear-gradient(135deg,var(--gold-soft),#fff);border-style:dashed;border-color:var(--gold)}
+.daily{border-left:5px solid var(--gold);background:linear-gradient(135deg,#FFF7EA,var(--paper))}
+.daily.rose{border-left-color:var(--rose);background:linear-gradient(135deg,var(--soft-rose),var(--paper))}
+.daily.fam{border-left-color:var(--emerald);background:linear-gradient(135deg,#E3F3EF,var(--paper))}
+.daily h3{font-family:var(--f-head);color:var(--wine);font-size:22px;margin:6px 0 8px;line-height:1.25}
+.dc-head{display:flex;align-items:center;gap:8px;color:var(--muted)}.dc-head .ic{width:32px;height:32px}
+.dc-big{font-size:18px;line-height:1.5;margin:6px 0 0;color:var(--ink)}
+.nudge{margin-top:16px;border:1.5px solid var(--gold);background:linear-gradient(120deg,#FFF3D6,#FFFDF8 60%);position:relative;overflow:hidden}
+.nudge h3{font-family:var(--f-head);color:var(--wine);font-size:20px;margin:4px 0 2px}
+.nudge .ic.big{width:52px;height:52px;flex:none}
+.adg{font-family:var(--f-head);color:var(--wine);font-size:19px;margin:18px 0 8px}
+.adlist{display:grid;gap:10px}@media(min-width:760px){.adlist{grid-template-columns:1fr 1fr}}
+.adc{display:flex;align-items:center;gap:12px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:12px;box-shadow:var(--sh-1);color:var(--ink);text-decoration:none}
+.adc.on{border-color:var(--gold);background:linear-gradient(135deg,#FFF8E8,var(--paper))}
+.adc .grow{display:flex;flex-direction:column;gap:2px;min-width:0}.adc b{font-size:17px;color:var(--wine)}.adc .small{font-size:14px}
+.adc .ic{width:44px;height:44px;flex:none}.adb{display:flex;flex-direction:column;gap:6px;align-items:stretch}
+.adlist.fam .adc{background:linear-gradient(135deg,#EAF6F3,var(--paper))}
+.ndot.ad{background:var(--gold)}
+.impbox{margin:0 0 8px;border:1px solid var(--gold);border-radius:14px;background:#FFF9EC;overflow:hidden}
+.imphead{display:flex;width:100%;align-items:center;gap:8px;padding:10px 12px;background:none;border:0;font:inherit;color:var(--wine);cursor:pointer;font-size:16px}
+.imphead svg{width:20px;height:20px}.imphead .grow{flex:1}
+.impbody{padding:0 12px 10px;display:flex;flex-direction:column;gap:8px;max-height:44vh;overflow:auto}
+.imp{display:flex;gap:10px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:8px 10px;color:var(--ink);text-decoration:none}
+.imp .ic{width:34px;height:34px;flex:none}.imp div{display:flex;flex-direction:column;gap:1px;font-size:15.5px}.imp b{color:var(--wine)}
+.poll{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px}
+.card .poll{border:0;padding:0;background:none}
+.pq{font-size:17px;color:var(--wine)}
+.popts{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.popt{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:42px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-size:16px;color:var(--ink);cursor:pointer;overflow:hidden;text-align:left}
+.popt i{position:absolute;inset:0 auto 0 0;background:var(--gold-soft);z-index:0;transition:width .3s}
+.popt span,.popt b{position:relative;z-index:1;display:flex;align-items:center;gap:6px}.popt svg{width:16px;height:16px}
+.popt.mine{border-color:var(--wine);box-shadow:inset 0 0 0 1px var(--wine)}
+.popt:disabled{cursor:default;opacity:.9}
+.pwho summary{cursor:pointer;color:var(--emerald)}
+.bzgrid{display:grid;gap:10px}@media(min-width:640px){.bzgrid{grid-template-columns:1fr 1fr}}
+.bz{display:flex;flex-direction:column;gap:3px;border-top:4px solid var(--gold)}
+.bzt{font-family:var(--f-head);font-size:19px;color:var(--wine)}.bzp{font-weight:700;color:var(--emerald);font-size:16px}
+.amz{margin-top:12px;text-align:center}
+.chat-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
