@@ -121,6 +121,8 @@ FEST.push(
   { id: 'devuthani', m: 7, t: 11, at: 'rise', kn: 'ಉತ್ಥಾನ ಏಕಾದಶಿ', en: 'Dev Uthani Ekadashi', hi: 'देवउठनी एकादशी' },
   { id: 'dhulandi', m: 11, t: 16, at: 'rise', kn: 'ಬಣ್ಣದ ಹೋಳಿ', en: 'Holi (colours)', hi: 'रंगों की होली' },
   { id: 'dussehra', m: 6, t: 10, at: 'aparahna', kn: 'ದಸರಾ (ವಿಜಯದಶಮಿ)', en: 'Dussehra (Vijayadashami)', hi: 'दशहरा (विजयादशमी)' },
+  { id: 'savitri', m: 1, t: 30, at: 'rise', kn: 'ಸಾವಿತ್ರಿ ಅಮಾವಾಸ್ಯೆ', en: 'Savitri Amavasya', hi: 'सावित्री अमावस्या' },
+  { id: 'jhulana', m: 4, t: 15, at: 'set', kn: 'ಝುಲನ ಹುಣ್ಣಿಮೆ', en: 'Jhulana Purnima', hi: 'झूलन पूर्णिमा' },
   { id: 'rangpanchami', m: 11, t: 20, at: 'rise', kn: 'ರಂಗಪಂಚಮಿ', en: 'Rang Panchami', hi: 'रंग पंचमी' }
 );
 /* one festival, many names: how each culture calls the same day */
@@ -317,6 +319,10 @@ const CULTURES = {
     fest: ['lohri','makar','vasantapanchami','shivaratri','holikadahan','dhulandi','ugadi','ramanavami','hanumanN','akshaya','gurupurnima','hariyali','nagapanchami','upakarma','kajari','janmashtami','ganesha','navaratri','durgaashtami','dussehra','kojagari','karvachauth','ahoi','dhanteras','naraka','deepavali','govardhan','bhaidooj','chhath','devuthani','kartikapurnima'] },
   bengal: { n: NM3('West Bengal', 'ಪಶ್ಚಿಮ ಬಂಗಾಳ', 'पश्चिम बंगाल'), months: 'purnimanta', solar: 'bengali', place: 'ccu', alias: 'bengal',
     fest: ['vasantapanchami','shivaratri','holi','poilaboishakh','rathyatra','janmashtami','mahalaya','durgasaptami','durgaashtami','ayudha','dussehra','kojagari','kalipuja','bhaidooj'] },
+  assam: { n: NM3('Assam', 'ಅಸ್ಸಾಂ', 'असम'), months: 'purnimanta', place: 'gau', alias: 'bengal',
+    fest: ['uruka','maghbihu','vasantapanchami','shivaratri','holi','bohagbihu','rathyatra','janmashtami','mahalaya','durgasaptami','durgaashtami','ayudha','dussehra','katibihu','kojagari','kalipuja','deepavali','bhaidooj'] },
+  odisha: { n: NM3('Odisha', 'ಒಡಿಶಾ', 'ओडिशा'), months: 'purnimanta', place: 'bbs', alias: 'odisha',
+    fest: ['makar','shivaratri','holi','vishuba','ramanavami','akshaya','savitri','pahiliraja','rajasankranti','rathyatra','jhulana','janmashtami','ganesha','rishipanchami','mahalaya','durgaashtami','ayudha','vijayadashami','kojagari','kalipuja','deepavali','kartikapurnima'] },
   punjab: { n: NM3('Punjab', 'ಪಂಜಾಬ್', 'पंजाब'), months: 'purnimanta', place: 'ixc', alias: 'punjab',
     fest: ['lohri','makar','baisakhi','holikadahan','dhulandi','hariyali','upakarma','janmashtami','navaratri','dussehra','karvachauth','deepavali','kartikapurnima'] }
 };
@@ -327,6 +333,8 @@ CULTURES.mh.alias2 = { gowri: NM3('Hartalika Teej', 'ಹರತಾಲಿಕಾ', 
 CULTURES.gujarat.alias2 = { kojagari: NM3('Sharad Purnima', 'ಶರದ್ ಹುಣ್ಣಿಮೆ', 'शरद पूर्णिमा'), naraka: NM3('Kali Chaudas', 'ಕಾಳಿ ಚೌದಸ್', 'काली चौदस'), ugadi: NM3('Chaitra Navratri begins', 'ಚೈತ್ರ ನವರಾತ್ರಿ ಆರಂಭ', 'चैत्र नवरात्रि आरंभ') };
 CULTURES.north.alias2 = { dussehra: NM3('Dussehra', 'ದಸರಾ', 'दशहरा'), navaratri: NM3('Sharad Navratri begins', 'ಶರದ್ ನವರಾತ್ರಿ ಆರಂಭ', 'शारदीय नवरात्रि आरंभ'), kojagari: NM3('Sharad Purnima', 'ಶರದ್ ಹುಣ್ಣಿಮೆ', 'शरद पूर्णिमा'), gowri: NM3('Hartalika Teej', 'ಹರತಾಲಿಕಾ', 'हरतालिका तीज') };
 CULTURES.bengal.alias2 = { ayudha: NM3('Durga Puja: Maha Navami', 'ಮಹಾ ನವಮಿ', 'महा नवमी'), dussehra: NM3('Bijoya Dashami', 'ಬಿಜೋಯ ದಶಮಿ', 'बिजोया दशमी'), kojagari: NM3('Kojagori Lakshmi Puja', 'ಲಕ್ಷ್ಮೀ ಪೂಜೆ', 'कोजागरी लक्ष्मी पूजा'), mahalaya: NM3('Mahalaya', 'ಮಹಾಲಯ', 'महालया') };
+CULTURES.assam.alias2 = { ayudha: NM3('Durga Puja: Maha Navami', 'ಮಹಾ ನವಮಿ', 'महा नवमी'), dussehra: NM3('Vijaya Dashami', 'ವಿಜಯ ದಶಮಿ', 'विजया दशमी'), kojagari: NM3('Lakshmi Puja', 'ಲಕ್ಷ್ಮೀ ಪೂಜೆ', 'लक्ष्मी पूजा'), bhaidooj: NM3('Bhatri Dwitiya', 'ಭಾತೃ ದ್ವಿತೀಯ', 'भ्रातृ द्वितीया'), holi: NM3('Doul Utsav (Holi)', 'ಹೋಳಿ', 'दौल उत्सव (होली)') };
+CULTURES.odisha.alias2 = { ayudha: NM3('Maha Navami', 'ಮಹಾ ನವಮಿ', 'महा नवमी'), vijayadashami: NM3('Dussehra (Vijaya Dashami)', 'ದಸರಾ', 'दशहरा (विजया दशमी)'), kojagari: NM3('Kumar Purnima', 'ಕುಮಾರ ಹುಣ್ಣಿಮೆ', 'कुमार पूर्णिमा'), rishipanchami: NM3('Nuakhai', 'ನುವಾಖಾಯಿ', 'नुआखाई'), holi: NM3('Dola Purnima (Holi)', 'ದೋಲ ಪೂರ್ಣಿಮೆ', 'दोल पूर्णिमा (होली)'), kartikapurnima: NM3('Kartika Purnima, Boita Bandana', 'ಕಾರ್ತಿಕ ಹುಣ್ಣಿಮೆ', 'कार्तिक पूर्णिमा, बोइता बंदाण'), makar: NM3('Makar Sankranti', 'ಮಕರ ಸಂಕ್ರಾಂತಿ', 'मकर संक्रांति'), savitri: NM3('Sabitri Brata', 'ಸಾವಿತ್ರಿ ವ್ರತ', 'सावित्री व्रत') };
 CULTURES.punjab.alias2 = { dussehra: NM3('Dussehra', 'ದಸರಾ', 'दशहरा'), upakarma: NM3('Raksha Bandhan', 'ರಕ್ಷಾ ಬಂಧನ', 'रक्षा बंधन'), hariyali: NM3('Teeyan', 'ತೀಯಾನ್', 'तीयां'), deepavali: NM3('Diwali, Bandi Chhor Divas', 'ದೀಪಾವಳಿ', 'दिवाली, बंदी छोड़ दिवस'), makar: NM3('Maghi', 'ಮಾಘಿ', 'माघी') };
 /* places: sunrise, tithi times and festival days are worked out for this city (time zone included) */
 const PLACES = {
@@ -340,6 +348,7 @@ const PLACES = {
   lko: [NM3('Lucknow', 'ಲಖನೌ', 'लखनऊ'), 26.8467, 80.9462, 125, 'Asia/Kolkata'], jai: [NM3('Jaipur', 'ಜೈಪುರ', 'जयपुर'), 26.9124, 75.7873, 430, 'Asia/Kolkata'],
   pat: [NM3('Patna', 'ಪಾಟ್ನಾ', 'पटना'), 25.5941, 85.1376, 53, 'Asia/Kolkata'], ccu: [NM3('Kolkata', 'ಕೋಲ್ಕತ್ತಾ', 'कोलकाता'), 22.5726, 88.3639, 10, 'Asia/Kolkata'],
   ixc: [NM3('Chandigarh', 'ಚಂಡೀಗಢ', 'चंडीगढ़'), 30.7333, 76.7794, 320, 'Asia/Kolkata'], atq: [NM3('Amritsar', 'ಅಮೃತಸರ', 'अमृतसर'), 31.634, 74.8723, 230, 'Asia/Kolkata'],
+  gau: [NM3('Guwahati', 'ಗುವಾಹಟಿ', 'गुवाहाटी'), 26.1445, 91.7362, 55, 'Asia/Kolkata'], bbs: [NM3('Bhubaneswar', 'ಭುವನೇಶ್ವರ', 'भुवनेश्वर'), 20.2961, 85.8245, 45, 'Asia/Kolkata'],
   dxb: [NM3('Dubai', 'ದುಬೈ', 'दुबई'), 25.2048, 55.2708, 5, 'Asia/Dubai'], mct: [NM3('Muscat', 'ಮಸ್ಕತ್', 'मस्कट'), 23.588, 58.3829, 15, 'Asia/Muscat'],
   doh: [NM3('Doha', 'ದೋಹಾ', 'दोहा'), 25.2854, 51.531, 10, 'Asia/Qatar'], sin: [NM3('Singapore', 'ಸಿಂಗಾಪುರ', 'सिंगापुर'), 1.3521, 103.8198, 15, 'Asia/Singapore'],
   kul: [NM3('Kuala Lumpur', 'ಕೌಲಾಲಂಪುರ', 'कुआलालंपुर'), 3.139, 101.6869, 60, 'Asia/Kuala_Lumpur'], lon: [NM3('London', 'ಲಂಡನ್', 'लंदन'), 51.5074, -0.1278, 15, 'Europe/London'],
@@ -358,6 +367,10 @@ const SOLAR = {   // id: [sign, day rule, offset days, names]
   baisakhi: [0, 'north', 0, NM3('Baisakhi', 'ಬೈಸಾಖಿ', 'बैसाखी')],
   pongal: [9, 'tamil', 0, NM3('Thai Pongal', 'ಪೊಂಗಲ್', 'थाई पोंगल')], tbhogi: [9, 'tamil', -1, NM3('Bhogi', 'ಭೋಗಿ', 'भोगी')], mattupongal: [9, 'tamil', 1, NM3('Mattu Pongal', 'ಮಾಟ್ಟು ಪೊಂಗಲ್', 'मट्टू पोंगल')],
   makar: [9, 'north', 0, NM3('Makar Sankranti', 'ಮಕರ ಸಂಕ್ರಾಂತಿ', 'मकर संक्रांति')],
+  maghbihu: [9, 'bengali', 0, NM3('Magh Bihu (Bhogali Bihu)', 'ಮಾಘ ಬಿಹು', 'माघ बिहू (भोगाली बिहू)')], uruka: [9, 'bengali', -1, NM3('Uruka (Magh Bihu eve)', 'ಉರುಕಾ', 'उरुका')],
+  bohagbihu: [0, 'north', 0, NM3('Bohag Bihu (Assamese New Year)', 'ಬೋಹಾಗ್ ಬಿಹು', 'बोहाग बिहू (असमिया नववर्ष)')], katibihu: [6, 'bengali', 0, NM3('Kati Bihu', 'ಕಾತಿ ಬಿಹು', 'काती बिहू')],
+  vishuba: [0, 'north', 0, NM3('Maha Vishuba Sankranti (Odia New Year)', 'ಒಡಿಯಾ ಹೊಸ ವರ್ಷ', 'महा विषुव संक्रांति (ओड़िया नववर्ष)')],
+  rajasankranti: [2, 'north', 0, NM3('Raja Sankranti', 'ರಾಜ ಸಂಕ್ರಾಂತಿ', 'रज संक्रांति')], pahiliraja: [2, 'north', -1, NM3('Pahili Raja', 'ಪಹಿಲಿ ರಾಜ', 'पहिली रज')],
   aadiperukku: [3, 'tamil', 17, NM3('Aadi Perukku', 'ಆಡಿ ಪೆರುಕ್ಕು', 'आडि पेरुक्कु')]
 };
 const FIXED = { lohri: ['01-13', NM3('Lohri', 'ಲೋಹ್ರಿ', 'लोहड़ी')], uttarayan: ['01-14', NM3('Uttarayan (kite festival)', 'ಉತ್ತರಾಯಣ (ಗಾಳಿಪಟ ಹಬ್ಬ)', 'उत्तरायण (पतंग उत्सव)')] };

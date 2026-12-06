@@ -4,7 +4,10 @@
 const KP = window.KP;
 const { $, $$, esc, ic, store, t, tx, toast, dlg, ask, uid, pad, iso, today, fmtDate, waLink, ptitle, empty } = KP;
 const M = () => KP.MANE;
-const L = () => KP.L === 'kn' ? 'kn' : 'en';
+const L = () => ['kn', 'hi'].includes(KP.L) ? KP.L : 'en';
+/* Bengaluru / Karnataka-only bills and helplines show only for Karnataka circles (others get the all-India ones) */
+const KA = () => !KP.calSet || KP.calSet().culture === 'karnataka';
+const LOCAL_BILLS = [0, 1, 2, 4, 5, 6, 7], LOCAL_HELP = ['1090', '1912', '1916'];
 const back = () => `<a class="btn ghost sm" href="#mane" style="margin-bottom:10px">${ic('left')}${esc(t('back'))}</a>`;
 const money = n => '₹' + Math.round(n).toLocaleString('en-IN');
 const mkey = c => c.y + '-' + pad(c.m + 1);
@@ -35,7 +38,7 @@ function acCalc(it, r, c) {
 }
 function acGrid(it, r, c) {
   const mk = r.mk[it.id] || {}, dim = new Date(c.y, c.m + 1, 0).getDate(), lead = new Date(c.y, c.m, 1).getDay(), last = lastDay(c);
-  const wd = (KP.L === 'kn' ? ['ಭಾ', 'ಸೋ', 'ಮಂ', 'ಬು', 'ಗು', 'ಶು', 'ಶ'] : ['S', 'M', 'T', 'W', 'T', 'F', 'S']).map(x => `<i>${x}</i>`).join('');
+  const wd = (KP.L === 'kn' ? ['ಭಾ', 'ಸೋ', 'ಮಂ', 'ಬು', 'ಗು', 'ಶು', 'ಶ'] : KP.L === 'hi' ? ['र', 'सो', 'मं', 'बु', 'गु', 'शु', 'श'] : ['S', 'M', 'T', 'W', 'T', 'F', 'S']).map(x => `<i>${x}</i>`).join('');
   let h = wd + '<i></i>'.repeat(lead);
   for (let d = 1; d <= dim; d++) {
     const v = mk[d]; let lab = '', cls = '';
@@ -146,7 +149,7 @@ function renderBills(el) {
   const l = L();
   el.innerHTML = `${back()}${ptitle(t('blTitle'), t('blSub'))}
   <div class="card rose" style="margin-bottom:14px"><p style="margin:0">${ic('lock')} <b>${esc(t('blWarn'))}</b></p></div>
-  <div class="cols even">${M().BILLS.map(b => `<div class="card"><div class="card-title"><span class="ic">${ic(b.ic)}</span><h3>${esc(b[l])}</h3></div><p class="small" style="margin-top:0">${esc(b['d' + l])}</p>
+  <div class="cols even">${M().BILLS.filter((b, i) => KA() || !LOCAL_BILLS.includes(i)).map(b => `<div class="card"><div class="card-title"><span class="ic">${ic(b.ic)}</span><h3>${esc(b[l])}</h3></div><p class="small" style="margin-top:0">${esc(b['d' + l] || b.den)}</p>
     <div class="row">${(b.links || []).map(([u, n]) => `<a class="btn sm" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${ic('right')}${esc(n)}</a>`).join('')}${(b.call || []).map(n => `<a class="btn ghost sm" href="tel:${n}">${ic('phone')}${esc(t('blCall'))} ${n}</a>`).join('')}${b.sms ? `<a class="btn ghost sm" href="sms:${b.sms}">${ic('chat')}${esc(t('blSms'))} ${b.sms}</a>` : ''}</div></div>`).join('')}</div>`;
   el.onclick = null;
 }
@@ -184,10 +187,10 @@ function renderFest(el) {
 
 /* ================= SAFETY ================= */
 function renderSafe(el) {
-  const l = L(), k = l === 'kn' ? 1 : 2;
+  const l = L(), k = l === 'kn' ? 1 : l === 'hi' ? 3 : 2;
   el.innerHTML = `${back()}${ptitle(t('sfTitle'), t('sfSub'))}
   <div class="card"><div class="card-title"><span class="ic">${ic('phone')}</span><h3>${esc(t('sfNums'))}</h3></div>
-    <div class="sf-nums">${M().HELP.map(h => `<a href="tel:${h[0]}"><b>${h[0]}</b><span>${esc(h[k])}</span></a>`).join('')}</div></div>
+    <div class="sf-nums">${M().HELP.filter(h => KA() || !LOCAL_HELP.includes(h[0])).map(h => `<a href="tel:${h[0]}"><b>${h[0]}</b><span>${esc(h[k] || h[2])}</span></a>`).join('')}</div></div>
   <div class="card rose"><p style="margin:0 0 10px"><b>${esc(t('sfReport'))}</b></p><div class="row"><a class="btn wine sm" href="tel:1930">${ic('phone')}1930</a><a class="btn sm" href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer">${ic('right')}${esc(t('sfReportWeb'))}</a><a class="btn ghost sm" href="https://sancharsaathi.gov.in" target="_blank" rel="noopener noreferrer">${ic('right')}${esc(t('sfChakshu'))}</a></div></div>
   <div class="ptitle" style="margin-top:18px"><h2>${esc(t('sfScams'))}</h2></div>
   <div class="list">${M().SCAMS.map((s, i) => { const [ti, how, doo] = s[l]; const vid = s.jb ? 'https://youtu.be/' + s.jb[l] : ''; return `<details class="card sf-sc" ${i === 0 ? 'open' : ''}><summary><span class="ic">${ic('bell')}</span><b>${esc(ti)}</b></summary>
