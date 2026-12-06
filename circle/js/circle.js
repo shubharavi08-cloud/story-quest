@@ -60,9 +60,9 @@ const screen = {
     ${KP.isStandalone && KP.isStandalone() ? '' : `<button class="kc-install" id="kcI" type="button">📲 ${esc(T('cInstall'))}</button>`}
     <h2 class="kc-qh">${esc(T('cQuick'))}</h2>
     <div class="kc-feats six">${[['🎱','q1'],['🎲','q2'],['💰','q3'],['👭','q4'],['🗓️','q5'],['📒','q6']].map(([e,k])=>`<div><i>${e}</i><b>${esc(T(k))}</b></div>`).join('')}</div>
-    <p class="kc-more">${esc(T('cMore'))}</p><button class="kc-back" id="kcH" type="button">🔑 ${esc(T('cHostIn'))}</button>${myList().length ? `<div class="kc-mine"><b>${esc(T('cMine'))}</b>${myList().map(x => `<button type="button" class="kc-pill" data-go="${x.id}">🎉 ${esc(x.name || x.id)}</button>`).join('')}</div>` : ''}</div>`;
+    <p class="kc-more">${esc(T('cMore'))}</p><button class="kc-back" id="kcH" type="button">🔑 ${esc(T('cHostIn'))}</button><div class="kc-legal"><button type="button" id="kcP">🔒 ${esc(KP.t('lgTitle'))}</button> · <button type="button" id="kcF">✉️ ${esc(KP.t('fbBtn'))}</button></div>${myList().length ? `<div class="kc-mine"><b>${esc(T('cMine'))}</b>${myList().map(x => `<button type="button" class="kc-pill" data-go="${x.id}">🎉 ${esc(x.name || x.id)}</button>`).join('')}</div>` : ''}</div>`;
     box.querySelectorAll('[data-go]').forEach(b => b.onclick = () => KP.switchCircle(b.dataset.go));
-    box.querySelector('#kcS').onclick = screen.start; box.querySelector('#kcJ').onclick = screen.join; box.querySelector('#kcH').onclick = screen.host;
+    box.querySelector('#kcS').onclick = screen.start; box.querySelector('#kcJ').onclick = screen.join; box.querySelector('#kcH').onclick = screen.host; box.querySelector('#kcP').onclick = () => KP.privacyPage(); box.querySelector('#kcF').onclick = () => KP.feedback();
     const ib = box.querySelector('#kcI'); if (ib) ib.onclick = () => KP.install && KP.install() },
   host() { box.innerHTML = `<div class="kc-in">${head(T('cHostSub'))}<label>${esc(T('cEmail'))}<input id="kcEm" type="email" autocomplete="email" maxlength="120"></label><p class="kc-err" id="kcE" hidden></p><button class="btn gold kc-go" id="kcGo" type="button">${esc(T('cSendLink'))}</button><button class="kc-back" id="kcB" type="button">${esc(T('cBack'))}</button></div>`;
     box.querySelector('#kcB').onclick = screen.home;
