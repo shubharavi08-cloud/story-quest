@@ -660,11 +660,12 @@ function openBrand(first){const m=meta();let logo=m.logo||'',theme=m.theme||'eme
  <label for="bph">Your phone (for messages)</label><input id="bph" type="tel" inputmode="tel" value="${esc(m.myPhone||'')}" placeholder="10-digit mobile">
  <label>Logo</label><div class="brandlogo"><img id="blogo" alt="Logo preview" src="${logo||MONO()}"><label class="btn sm ghost" style="margin:0">Choose logo<input type="file" id="blf" accept="image/*" style="display:none"></label>${logo?'<button type="button" class="btn sm ghost" id="blx">Remove</button>':''}</div>
  <label>Colour</label><div class="themes">${Object.entries(APPTHEMES).map(([k,v])=>`<button type="button" data-th="${k}" class="${k===theme?'on':''}" style="background:linear-gradient(135deg,${v[2]} 55%,#e2b847 55%)" aria-label="${v[0]}" title="${v[0]}"></button>`).join('')}</div>
- <label for="blang">Language</label><select id="blang"><option value="en">English</option><option value="kn">ಕನ್ನಡ Kannada</option><option value="hi">हिन्दी Hindi</option></select>`,
+ <label for="blang">Language</label><select id="blang"><option value="en">English</option><option value="kn">ಕನ್ನಡ Kannada</option><option value="hi">हिन्दी Hindi</option></select>
+ <label for="bunit">Type loan amounts in</label><select id="bunit"><option value="l">Lakh (25 = ₹25 lakh)</option><option value="cr">Crore (1.5 = ₹1.5 crore)</option></select>`,
  ()=>{const biz=$('#bbiz').value.trim();if(!biz){toast('Type your business name');return false}
-  save({...meta(),me:$('#bme').value.trim(),biz,tag:$('#btag').value.trim(),myPhone:$('#bph').value.trim(),logo,theme,lang:$('#blang').value,setup:1});
+  save({...meta(),me:$('#bme').value.trim(),biz,tag:$('#btag').value.trim(),myPhone:$('#bph').value.trim(),logo,theme,lang:$('#blang').value,unit:$('#bunit').value,setup:1});if(typeof CI!=='undefined')for(const k in CI)delete CI[k];
   LOGO=MONO();applyTheme(theme);drawTop();toast('Saved');return true},first?'Start':'Save');
- w.querySelector('#blang').value=m.lang||'en';
+ w.querySelector('#blang').value=m.lang||'en';w.querySelector('#bunit').value=m.unit||'l';
  w.querySelector('#blf').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{logo=await resizeLogo(f);w.querySelector('#blogo').src=logo}catch(x){toast('Could not read that picture')}};
  w.querySelector('#blx')?.addEventListener('click',()=>{logo='';w.querySelector('#blogo').src=MONO()});
  w.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{theme=b.dataset.th;w.querySelectorAll('[data-th]').forEach(x=>x.classList.toggle('on',x===b));applyTheme(theme)});
@@ -681,6 +682,11 @@ function fitBrand(){const h=document.querySelector('header.top h1.foil');if(!h)r
  if(h.scrollWidth>h.clientWidth+1){h.classList.add('two');fs=Math.min(26,fs+2);h.style.setProperty('font-size',fs+'px','important');k=0;while(h.scrollHeight>h.clientHeight+2&&fs>17&&k++<12){fs-=1;h.style.setProperty('font-size',fs+'px','important')}}}
 new MutationObserver(()=>requestAnimationFrame(fitBrand)).observe(document.documentElement,{childList:true,subtree:false});
 addEventListener('resize',fitBrand);setInterval(()=>{const h=document.querySelector('header.top h1.foil');if(h&&h.dataset.fit!==h.textContent){h.dataset.fit=h.textContent;fitBrand()}},700);
+
+/* ---------- amount unit: lakh (default, retail agents) or crore (SME agents). Stored values stay in rupees. ---------- */
+function AMTU(){try{const m=(typeof R!=='undefined'&&R.meta)||{};return m.unit==='cr'?'cr':'l'}catch(e){return 'l'}}
+function UL(t){return AMTU()==='l'?String(t).replace('(₹ crore)','(₹ lakh)'):t}
+function UPH(){return AMTU()==='l'?'e.g. 25 = 25 lakh':'e.g. 0.25 = 25 lakh'}
 
 /* ===== Loan Agent Desk i18n: English source strings -> Kannada / Hindi (draft v1, 6 Dec 2026; native check pending) =====
    Bank document names, loan types inside checklists, dates and people's names stay in English (banks use English names). */
@@ -741,7 +747,7 @@ const I18N_ROWS=[
 ['Save','ಉಳಿಸಿ','सेव करें'],['No notes yet.','ಇನ್ನೂ ಟಿಪ್ಪಣಿ ಇಲ್ಲ.','अभी कोई नोट नहीं।'],
 ['Loan EMI','ಸಾಲದ EMI','लोन EMI'],['Loan eligibility','ಸಾಲ ಅರ್ಹತೆ','लोन पात्रता'],['Compound interest','ಚಕ್ರಬಡ್ಡಿ','चक्रवृद्धि ब्याज'],['Bank (simple) interest','ಸರಳ ಬಡ್ಡಿ','साधारण ब्याज'],
 ['Fixed deposit','ನಿಶ್ಚಿತ ಠೇವಣಿ (FD)','सावधि जमा (FD)'],['Recurring deposit','ಆವರ್ತಕ ಠೇವಣಿ (RD)','आवर्ती जमा (RD)'],
-['Loan amount (₹ crore)','ಸಾಲದ ಮೊತ್ತ (₹ ಕೋಟಿ)','लोन राशि (₹ करोड़)'],['Interest rate (% per year)','ಬಡ್ಡಿ ದರ (ವರ್ಷಕ್ಕೆ %)','ब्याज दर (% प्रति वर्ष)'],['Tenure (years)','ಅವಧಿ (ವರ್ಷ)','अवधि (वर्ष)'],
+['Loan amount (₹ crore)','ಸಾಲದ ಮೊತ್ತ (₹ ಕೋಟಿ)','लोन राशि (₹ करोड़)'],['Loan amount (₹ lakh)','ಸಾಲದ ಮೊತ್ತ (₹ ಲಕ್ಷ)','लोन राशि (₹ लाख)'],['Principal (₹ lakh)','ಅಸಲು (₹ ಲಕ್ಷ)','मूलधन (₹ लाख)'],['Deposit (₹ lakh)','ಠೇವಣಿ (₹ ಲಕ್ಷ)','जमा (₹ लाख)'],['Type loan amounts in','ಸಾಲದ ಮೊತ್ತವನ್ನು ಹೀಗೆ ಬರೆಯಿರಿ','लोन राशि इसमें लिखें'],['Lakh (25 = ₹25 lakh)','ಲಕ್ಷ (25 = ₹25 ಲಕ್ಷ)','लाख (25 = ₹25 लाख)'],['Crore (1.5 = ₹1.5 crore)','ಕೋಟಿ (1.5 = ₹1.5 ಕೋಟಿ)','करोड़ (1.5 = ₹1.5 करोड़)'],['e.g. 25 = 25 lakh','ಉದಾ. 25 = 25 ಲಕ್ಷ','जैसे 25 = 25 लाख'],['Interest rate (% per year)','ಬಡ್ಡಿ ದರ (ವರ್ಷಕ್ಕೆ %)','ब्याज दर (% प्रति वर्ष)'],['Tenure (years)','ಅವಧಿ (ವರ್ಷ)','अवधि (वर्ष)'],
 ['Monthly EMI','ಮಾಸಿಕ EMI','मासिक EMI'],['Total interest','ಒಟ್ಟು ಬಡ್ಡಿ','कुल ब्याज'],['Total payment','ಒಟ್ಟು ಪಾವತಿ','कुल भुगतान'],
 ['Estimates for discussion with clients. Actual bank figures depend on the bank’s rate, fees and rounding.','ಗ್ರಾಹಕರೊಂದಿಗೆ ಚರ್ಚೆಗಾಗಿ ಅಂದಾಜು. ನಿಜವಾದ ಅಂಕಿಗಳು ಬ್ಯಾಂಕಿನ ದರ, ಶುಲ್ಕ ಮತ್ತು ಪೂರ್ಣಾಂಕದ ಮೇಲೆ ಅವಲಂಬಿತ.','ग्राहकों से बात के लिए अनुमान। असली आँकड़े बैंक की दर, फ़ीस और राउंडिंग पर निर्भर हैं।'],
 ['Net monthly income (₹ lakh)','ನಿವ್ವಳ ಮಾಸಿಕ ಆದಾಯ (₹ ಲಕ್ಷ)','शुद्ध मासिक आय (₹ लाख)'],['Existing EMIs per month (₹ lakh)','ಈಗಿರುವ ಮಾಸಿಕ EMI (₹ ಲಕ್ಷ)','मौजूदा मासिक EMI (₹ लाख)'],
@@ -879,7 +885,7 @@ const nice=s=>s?pd(s).toLocaleDateString('en-IN',{day:'numeric',month:'short',ye
 const inrF=n=>'₹'+Math.round(+n||0).toLocaleString('en-IN');
 const trim2=x=>x.toFixed(2).replace(/\.?0+$/,'');
 const inr=n=>{n=+n||0;const a=Math.abs(n);if(a>=1e7)return '₹'+trim2(n/1e7)+' Cr';if(a>=1e5)return '₹'+trim2(n/1e5)+' L';return inrF(n)};
-const UM={cr:1e7,l:1e5};const toU=(v,u)=>v?String(+((+v)/(UM[u]||1)).toFixed(4)):'';const fromU=(v,u)=>num(v)*(UM[u]||1);
+const UM={get cr(){return AMTU()==='l'?1e5:1e7},l:1e5};const toU=(v,u)=>v?String(+((+v)/(UM[u]||1)).toFixed(4)):'';const fromU=(v,u)=>num(v)*(UM[u]||1);
 const num=v=>+String(v||'').replace(/[^0-9.]/g,'')||0;
 const digits=p=>{let d=String(p||'').replace(/\D/g,'');if(d.length===10)d='91'+d;if(d.length===11&&d[0]==='0')d='91'+d.slice(1);return d};
 const waLink=(p,t)=>`https://wa.me/${digits(p)}?text=${encodeURIComponent(t||'')}`;
@@ -1206,7 +1212,7 @@ function newCase(){
  sheet('New case',`<label for="nc">Client</label><select id="nc"><option value="">+ New client</option>${cl.map(c=>`<option value="${c.id}">${esc(c.name)}${c.org?' – '+esc(c.org):''}</option>`).join('')}</select>
  <div class="g2"><div id="ncnew"><label for="nn">Client name</label><input id="nn"></div><div><label for="np">Phone / WhatsApp number</label><input id="np" type="tel" inputmode="tel" placeholder="10-digit mobile"></div></div><div id="ncnew2"><label for="nb">Business name (shown on the main page)</label><input id="nb"></div>
  <label>Status</label><div class="stbtns" id="nst">${STAGES.slice(0,7).map((x,i)=>`<button type="button" class="stb ${x[2]} ${i?'':'on'}" data-st="${x[0]}">${x[1]}</button>`).join('')}</div>
- <div class="g2"><div><label for="nl">Loan type</label><select id="nl">${LOANS.map(l=>`<option>${l}</option>`).join('')}</select></div><div><label for="na">Loan amount (₹ crore)</label><input id="na" data-u="cr" inputmode="decimal" placeholder="e.g. 0.25 = 25 lakh"></div></div><label for="nfd">Next follow-up date (optional)</label><input id="nfd" type="date">`,()=>{
+ <div class="g2"><div><label for="nl">Loan type</label><select id="nl">${LOANS.map(l=>`<option>${l}</option>`).join('')}</select></div><div><label for="na">${UL('Loan amount (₹ crore)')}</label><input id="na" data-u="cr" inputmode="decimal" placeholder="${UPH()}"></div></div><label for="nfd">Next follow-up date (optional)</label><input id="nfd" type="date">`,()=>{
   let cid=$('#nc').value;const ph=$('#np').value.trim();if(cid&&ph&&R[cid]&&R[cid].phone!==ph)save({...R[cid],phone:ph});
   if(!cid){const n=$('#nn').value.trim();if(!n){toast('Enter the client name');return false}cid=uid();save({id:cid,kind:'contact',type:'client',name:n,phone:$('#np').value.trim(),org:$('#nb').value.trim()})}
   const c={id:uid(),kind:'case',clientId:cid,loan:$('#nl').value,amount:fromU($('#na').value,'cr'),stage:(document.querySelector('#nst .on')||{}).dataset?.st||'disc',created:today(),follow:$('#nfd').value||'',followSet:!!$('#nfd').value,banks:[],log:[{d:today(),t:'Case opened'}],docs:[],earn:{},draft:true};
@@ -1222,7 +1228,7 @@ function pCase(id){
  <div class="row">${cl.phone?callBtns(cl.phone,'')+`<button type="button" class="btn sm ghost" data-editc="${cl.id||''}">Change number</button>`:`<input id="cph" type="tel" inputmode="tel" placeholder="Add client's mobile number" class="grow" style="max-width:280px"><button type="button" class="btn sm gold" id="cphs">Save number</button>`}</div>
  <div class="sec"><h4>Case details</h4>
   <div class="g2"><div><label for="cl">Loan type</label><select id="cl" data-f="loan">${LOANS.map(l=>`<option ${l===c.loan?'selected':''}>${l}</option>`).join('')}</select></div>
-  <div><label for="ca">Loan amount (₹ crore)</label><input id="ca" data-f="amount" data-num data-u="cr" inputmode="decimal" placeholder="e.g. 1.5" value="${toU(c.amount,'cr')}"></div>
+  <div><label for="ca">${UL('Loan amount (₹ crore)')}</label><input id="ca" data-f="amount" data-num data-u="cr" inputmode="decimal" placeholder="${UPH()}" value="${toU(c.amount,'cr')}"></div>
   <div style="grid-column:1/-1"><label>Status of loan</label><div class="stbtns">${STAGES.map(x=>`<button type="button" class="stb ${x[2]} ${x[0]===sk(c.stage)?'on':''}" data-st="${x[0]}">${x[1]}</button>`).join('')}</div></div>
   <div><label>Client</label><div class="row"><span class="grow">${esc(cl.name||'')}${cl.org?'<br><span class="mut">'+esc(cl.org)+'</span>':''}</span><button type="button" class="btn sm ghost" data-editc="${cl.id||''}">Edit</button></div></div></div>
   <label for="cd">Case details (requirement, turnover, CIBIL, collateral…)</label><textarea id="cd" data-f="details" data-mic>${esc(c.details||'')}</textarea></div>
@@ -1406,9 +1412,9 @@ const CALCS={
  si:['Bank (simple) interest',[['p','Principal (₹ crore)',0.1,'cr'],['r','Rate (% per year)',9],['n','Period (months)',12]],v=>{const I=v.p*v.r/100*v.n/12;return[['Interest',inr(I)],['Total',inr(v.p+I)],['Per month',inrF(I/(v.n||1))]]}],
  fd:['Fixed deposit',[['p','Deposit (₹ crore)',0.05,'cr'],['r','Rate (% per year)',7],['n','Tenure (months)',24]],v=>{const A=v.p*(1+v.r/400)**(v.n/3);return[['Maturity amount',inr(A)],['Interest',inr(A-v.p)],['Compounding','Quarterly, as Indian banks do']]}],
  rd:['Recurring deposit',[['m','Monthly deposit (₹ lakh)',0.1,'l'],['r','Rate (% per year)',7],['n','Months',36]],v=>{let A=0;for(let k=1;k<=v.n;k++)A+=v.m*(1+v.r/400)**(k/3);return[['Maturity amount',inr(A)],['You deposit',inr(v.m*v.n)],['Interest',inr(A-v.m*v.n)]]}]};
-function vCalc(){const[t,f]=CALCS[calc];CI[calc]=CI[calc]||Object.fromEntries(f.map(x=>[x[0],x[2]]));
+function vCalc(){const[t,f]=CALCS[calc];if(CI._u!==AMTU()){for(const k in CI)delete CI[k];CI._u=AMTU()}CI[calc]=CI[calc]||Object.fromEntries(f.map(x=>[x[0],x[3]==='cr'?+(x[2]*1e7/UM.cr).toFixed(4):x[2]]));
  return backBar('Calculators')+`<div class="chips">${Object.entries(CALCS).map(([k,c])=>`<button class="chip ${k===calc?'on':''}" data-calc="${k}">${c[0]}</button>`).join('')}</div>
- <div class="card"><h3 style="margin:4px 0">${t}</h3>${f.map(x=>`<label for="k_${x[0]}">${x[1]}</label><input id="k_${x[0]}" data-k="${x[0]}" ${x[3]?`data-u="${x[3]}"`:''} inputmode="decimal" value="${CI[calc][x[0]]}">`).join('')}<div class="res" id="cres"></div></div>
+ <div class="card"><h3 style="margin:4px 0">${t}</h3>${f.map(x=>`<label for="k_${x[0]}">${UL(x[1])}</label><input id="k_${x[0]}" data-k="${x[0]}" ${x[3]?`data-u="${x[3]}"`:''} inputmode="decimal" value="${CI[calc][x[0]]}">`).join('')}<div class="res" id="cres"></div></div>
  <p class="mut">Estimates for discussion with clients. Actual bank figures depend on the bank’s rate, fees and rounding.</p>`}
 function calcRes(){const f=CALCS[calc][1];const v={};f.forEach(x=>{v[x[0]]=(+CI[calc][x[0]]||0)*(UM[x[3]]||1)});const out=CALCS[calc][2](v);const el=$('#cres');if(el)el.innerHTML=`<div class="mut">${esc(out[0][0])}</div><div class="big money">${esc(out[0][1])}</div>${out.slice(1).map(o=>`<div class="row" style="justify-content:space-between;margin-top:6px"><span class="mut">${esc(o[0])}</span><b class="money">${esc(o[1])}</b></div>`).join('')}`}
 
