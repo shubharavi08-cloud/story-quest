@@ -1,4 +1,4 @@
-/* Kitty Circle — "Important" board on top of chat, polls and "Who's coming?" replies, and the ladies' business corner.
+/* Kitty Party — "Important" board on top of chat, polls and "Who's coming?" replies, and the ladies' business corner.
    Polls, votes and business listings live on the server (each lady writes only her own vote/listing; server fills names). */
 (() => {
 const KP = window.KP;

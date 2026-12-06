@@ -1,4 +1,4 @@
-/* Kitty Circle — make every built-in content item safe in Hindi.
+/* Kitty Party — make every built-in content item safe in Hindi.
    Content (games, menus, ideas, home tools) was written with {kn, en}. Any item with no Hindi yet gets the English text,
    so a page never breaks; Hindi translations loaded before this file are kept. Runs once, before start.js. */
 (() => { const KP = window.KP; const seen = new WeakSet(); let filled = 0;

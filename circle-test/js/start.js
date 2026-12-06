@@ -71,6 +71,7 @@ addEventListener('hashchange', route);
 const q = new URLSearchParams(location.search);
 if (q.get('inv')) { const d = b64d(q.get('inv')); applyWords(); if (d) { KP.renderSharedInvite(d); return } }
 drawAll();
+if (/Instagram|FBAN|FBAV|FB_IAB|FBIOS/i.test(navigator.userAgent || '') && !store.get('inAppSeen', false)) setTimeout(() => { if (!store.get('inAppSeen', false)) { KP.install(); $('#gClose').addEventListener('click', () => store.set('inAppSeen', true), { once: true }) } }, 2500)   // opened from an Instagram/Facebook link: show how to open in Chrome/Safari to install
 KP.cloudStart && KP.cloudStart();
 setTimeout(() => KP.buildFestCache && KP.buildFestCache(), 4000);
 if (q.get('members')) { const L = b64d(q.get('members')); if (L && KP.canEdit()) KP.importMembers(L); try { history.replaceState(null, '', location.pathname + location.hash) } catch (e) {} }

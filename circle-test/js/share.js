@@ -1,11 +1,11 @@
-/* Kitty Circle (public) — share cards: housie winner, birthday / anniversary wish, photo collage.
-   Every card carries "Start your own Kitty Circle" + the app link, so each share brings new hosts. */
+/* Kitty Party (public) — share cards: housie winner, birthday / anniversary wish, photo collage.
+   Every card carries "Start your own Kitty Party" + the app link, so each share brings new hosts. */
 (() => {
 const KP = window.KP; const { store, esc } = KP;
 const W = {
-  en: { scWin: 'Housie Winner!', scBday: 'Happy Birthday', scAnniv: 'Happy Anniversary', scColl: 'Party memories', scOwn: 'Start your own Kitty Circle', scBtn: 'Share card', scCollBtn: 'Make a collage card', scMaking: 'Making your card…', scFail: 'Could not make the card. Please try again.', scText: (u) => `Made with Kitty Circle 💖 Start your own Kitty Circle: ${u}` },
-  hi: { scWin: 'हाउज़ी विजेता!', scBday: 'जन्मदिन मुबारक', scAnniv: 'शादी की सालगिरह मुबारक', scColl: 'पार्टी की यादें', scOwn: 'अपना किटी सर्कल शुरू करें', scBtn: 'कार्ड भेजें', scCollBtn: 'कोलाज कार्ड बनाएँ', scMaking: 'कार्ड बन रहा है…', scFail: 'कार्ड नहीं बना। फिर कोशिश करें।', scText: (u) => `किटी सर्कल ऐप से 💖 अपना किटी सर्कल शुरू करें: ${u}` },
-  kn: { scWin: 'ಹೌಸಿ ವಿಜೇತೆ!', scBday: 'ಹುಟ್ಟುಹಬ್ಬದ ಶುಭಾಶಯಗಳು', scAnniv: 'ವಿವಾಹ ವಾರ್ಷಿಕೋತ್ಸವದ ಶುಭಾಶಯಗಳು', scColl: 'ಪಾರ್ಟಿ ನೆನಪುಗಳು', scOwn: 'ನಿಮ್ಮದೇ ಕಿಟ್ಟಿ ಸರ್ಕಲ್ ಆರಂಭಿಸಿ', scBtn: 'ಕಾರ್ಡ್ ಹಂಚಿ', scCollBtn: 'ಕೊಲಾಜ್ ಕಾರ್ಡ್ ಮಾಡಿ', scMaking: 'ಕಾರ್ಡ್ ತಯಾರಾಗುತ್ತಿದೆ…', scFail: 'ಕಾರ್ಡ್ ಮಾಡಲಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.', scText: (u) => `ಕಿಟ್ಟಿ ಸರ್ಕಲ್ ಆಪ್‌ನಿಂದ 💖 ನಿಮ್ಮದೇ ಕಿಟ್ಟಿ ಸರ್ಕಲ್ ಆರಂಭಿಸಿ: ${u}` }
+  en: { scWin: 'Housie Winner!', scBday: 'Happy Birthday', scAnniv: 'Happy Anniversary', scColl: 'Party memories', scOwn: 'Start your own Kitty Party', scBtn: 'Share card', scCollBtn: 'Make a collage card', scMaking: 'Making your card…', scFail: 'Could not make the card. Please try again.', scText: (u) => `Made with Kitty Party 💖 Start your own Kitty Party: ${u}` },
+  hi: { scWin: 'हाउज़ी विजेता!', scBday: 'जन्मदिन मुबारक', scAnniv: 'शादी की सालगिरह मुबारक', scColl: 'पार्टी की यादें', scOwn: 'अपना किटी पार्टी शुरू करें', scBtn: 'कार्ड भेजें', scCollBtn: 'कोलाज कार्ड बनाएँ', scMaking: 'कार्ड बन रहा है…', scFail: 'कार्ड नहीं बना। फिर कोशिश करें।', scText: (u) => `किटी पार्टी ऐप से 💖 अपना किटी पार्टी शुरू करें: ${u}` },
+  kn: { scWin: 'ಹೌಸಿ ವಿಜೇತೆ!', scBday: 'ಹುಟ್ಟುಹಬ್ಬದ ಶುಭಾಶಯಗಳು', scAnniv: 'ವಿವಾಹ ವಾರ್ಷಿಕೋತ್ಸವದ ಶುಭಾಶಯಗಳು', scColl: 'ಪಾರ್ಟಿ ನೆನಪುಗಳು', scOwn: 'ನಿಮ್ಮದೇ ಕಿಟ್ಟಿ ಪಾರ್ಟಿ ಆರಂಭಿಸಿ', scBtn: 'ಕಾರ್ಡ್ ಹಂಚಿ', scCollBtn: 'ಕೊಲಾಜ್ ಕಾರ್ಡ್ ಮಾಡಿ', scMaking: 'ಕಾರ್ಡ್ ತಯಾರಾಗುತ್ತಿದೆ…', scFail: 'ಕಾರ್ಡ್ ಮಾಡಲಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.', scText: (u) => `ಕಿಟ್ಟಿ ಪಾರ್ಟಿ ಆಪ್‌ನಿಂದ 💖 ನಿಮ್ಮದೇ ಕಿಟ್ಟಿ ಪಾರ್ಟಿ ಆರಂಭಿಸಿ: ${u}` }
 };
 for (const L of ['en', 'kn', 'hi']) KP.W[L] = Object.assign(KP.W[L] || {}, W[L]);
 const T = (k, ...a) => { const v = (W[KP.L] || W.en)[k] ?? W.en[k]; return typeof v === 'function' ? v(...a) : v };

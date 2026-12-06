@@ -1,4 +1,4 @@
-/* Kitty Circle — Hindi for the home tools (festival prep lists, recipes, scam alerts, useful links).
+/* Kitty Party — Hindi for the home tools (festival prep lists, recipes, scam alerts, useful links).
    Matches each English text in KP.MANE / KP.C and sets .hi where it was only a copy of English. Load after mane-data.js, before lang_fill.js. */
 (() => { const KP = window.KP; const H = {
 "Electricity — BESCOM": "बिजली — BESCOM",

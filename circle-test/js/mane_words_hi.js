@@ -1,4 +1,4 @@
-/* Kitty Circle — Hindi words for the home tools pages (mane-data.js has Kannada + English). Load after mane-data.js. */
+/* Kitty Party — Hindi words for the home tools pages (mane-data.js has Kannada + English). Load after mane-data.js. */
 (() => { const KP = window.KP; KP.W.hi = Object.assign(KP.W.hi || {}, {
 menuMane: 'घर की मदद', maneTitle: 'घर की मदद', maneSub: 'रोज़ के घरेलू काम की ज़रूरतें एक जगह।',
 mAcct: 'घर का हिसाब', mAcctS: 'दूध, फूल, अख़बार, बाई की छुट्टी', mFund: 'किटी के पैसे', mFundS: 'किसने दिए, किसके बाकी', mBills: 'बिल और योजनाएँ', mBillsS: 'बिजली, पानी, गैस, सरकारी योजनाएँ',
