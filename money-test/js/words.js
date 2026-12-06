@@ -1,6 +1,7 @@
 /* Family Money Manager — words in English, Kannada, Hindi */
 window.FMW = {
 en: {
+  myCat: 'Add new', myCatName: 'Name', myCatPh: 'e.g. Pet, Gym, Tiffin', catAdd: 'Add', myCats: 'My categories', noMyCats: 'None yet. On the Add screen, tap ➕ Add new to make your own.', catInUse: 'Already used in entries or bills — you can rename it', catDelAsk: 'Delete this category?', catMax: 'You can make up to 12 of your own', catSame: 'This name is already there',
   appName: 'Family Money', appTag: 'Ghar ka hisaab, made easy',
   hello: 'Namaste', thisMonth: 'This month', spent: 'Spent', income: 'Income', left: 'Money left', budget: 'Budget', ofBudget: 'of budget used',
   noBudget: 'Set a monthly budget to see how much is left', setBudget: 'Set budget',
@@ -46,6 +47,7 @@ en: {
   shareMsg: 'My family money this month — made with the free Family Money app'
 },
 kn: {
+  myCat: 'ಹೊಸ ವಿಧ', myCatName: 'ಹೆಸರು', myCatPh: 'ಉದಾ: ಸಾಕುಪ್ರಾಣಿ, ಜಿಮ್, ಟಿಫಿನ್', catAdd: 'ಸೇರಿಸಿ', myCats: 'ನನ್ನ ವಿಧಗಳು', noMyCats: 'ಇನ್ನೂ ಇಲ್ಲ. ಸೇರಿಸುವ ಪುಟದಲ್ಲಿ ➕ ಹೊಸ ವಿಧ ಒತ್ತಿ ನಿಮ್ಮದೇ ವಿಧ ಮಾಡಿ.', catInUse: 'ಲೆಕ್ಕ ಅಥವಾ ಬಿಲ್‌ನಲ್ಲಿ ಬಳಸಲಾಗಿದೆ — ಹೆಸರು ಬದಲಿಸಬಹುದು', catDelAsk: 'ಈ ವಿಧ ಅಳಿಸಬೇಕೇ?', catMax: 'ನಿಮ್ಮದೇ 12 ವಿಧಗಳವರೆಗೆ ಮಾಡಬಹುದು', catSame: 'ಈ ಹೆಸರು ಈಗಾಗಲೇ ಇದೆ',
   appName: 'ಮನೆ ಲೆಕ್ಕ', appTag: 'ಮನೆಯ ಹಣದ ಲೆಕ್ಕ, ಸುಲಭವಾಗಿ',
   hello: 'ನಮಸ್ಕಾರ', thisMonth: 'ಈ ತಿಂಗಳು', spent: 'ಖರ್ಚು', income: 'ಆದಾಯ', left: 'ಉಳಿದ ಹಣ', budget: 'ಬಜೆಟ್', ofBudget: 'ಬಜೆಟ್ ಖರ್ಚಾಗಿದೆ',
   noBudget: 'ಎಷ್ಟು ಉಳಿದಿದೆ ಎಂದು ನೋಡಲು ತಿಂಗಳ ಬಜೆಟ್ ಇಡಿ', setBudget: 'ಬಜೆಟ್ ಇಡಿ',
@@ -91,6 +93,7 @@ kn: {
   shareMsg: 'ಈ ತಿಂಗಳ ನಮ್ಮ ಮನೆ ಲೆಕ್ಕ — ಉಚಿತ ಮನೆ ಲೆಕ್ಕ ಆಪ್‌ನಿಂದ'
 },
 hi: {
+  myCat: 'नया जोड़ें', myCatName: 'नाम', myCatPh: 'जैसे: पालतू, जिम, टिफ़िन', catAdd: 'जोड़ें', myCats: 'मेरी अपनी चीज़ें', noMyCats: 'अभी कोई नहीं। जोड़ने वाले पेज पर ➕ नया जोड़ें दबाकर अपनी चीज़ बनाएँ।', catInUse: 'हिसाब या बिल में इस्तेमाल हुआ है — नाम बदल सकते हैं', catDelAsk: 'इसे मिटाएँ?', catMax: 'आप अपनी 12 चीज़ें तक बना सकते हैं', catSame: 'यह नाम पहले से है',
   appName: 'घर का हिसाब', appTag: 'घर के पैसों का हिसाब, आसानी से',
   hello: 'नमस्ते', thisMonth: 'इस महीने', spent: 'खर्च', income: 'आमदनी', left: 'बचे पैसे', budget: 'बजट', ofBudget: 'बजट खर्च हुआ',
   noBudget: 'कितना बचा है देखने के लिए महीने का बजट रखें', setBudget: 'बजट रखें',

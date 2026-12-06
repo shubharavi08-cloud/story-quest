@@ -10,7 +10,7 @@ const store = {
   set(k, v) { try { localStorage.setItem(PFX + k, JSON.stringify(v)) } catch (e) { toast('Storage full') } },
   del(k) { try { localStorage.removeItem(PFX + k) } catch (e) {} }
 };
-const KEYS = ['entries', 'budgets', 'goals', 'bills', 'meta'];
+const KEYS = ['entries', 'budgets', 'goals', 'bills', 'meta', 'mycats'];
 let lang = store.get('lang', null) || ((navigator.language || '').startsWith('hi') ? 'hi' : (navigator.language || '').startsWith('kn') ? 'kn' : 'en');
 const t = (k, ...a) => { const v = (W[lang] && W[lang][k] !== undefined) ? W[lang][k] : W.en[k]; return typeof v === 'function' ? v(...a) : v };
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
@@ -26,8 +26,19 @@ const dayLabel = iso => { if (iso === today()) return t('today'); const y = new 
 /* categories (emoji + colour) */
 const CATS = [['kirana', '🛒', '#FFE3C2'], ['veg', '🥕', '#DDF5E1'], ['milk', '🥛', '#E6F0FF'], ['gas', '🔥', '#FFE0DA'], ['power', '💡', '#FFF4BF'], ['phone', '📱', '#E5E3FF'], ['rent', '🏠', '#E0F2F1'], ['help', '🧹', '#F5E6D8'], ['school', '🎒', '#E3EEFF'], ['medical', '💊', '#FFE1EA'], ['travel', '⛽', '#E1F3F8'], ['clothes', '👗', '#F7E1FF'], ['festival', '🪔', '#FFE9C7'], ['temple', '🛕', '#FFF0D9'], ['eatout', '🍛', '#FFE6D5'], ['home', '🧺', '#EAF2DC'], ['emi', '🏦', '#E2E8F0'], ['savings', '🐷', '#FFE0EC'], ['other', '✨', '#EEEEEE']];
 const ICATS = [['salary', '💼', '#DDF5E7'], ['business', '🏪', '#E3F2FF'], ['rentin', '🔑', '#FFF2CC'], ['gift', '🎁', '#FFE3EE'], ['iother', '💰', '#E8F5E0']];
-const catInfo = (id, inc) => (inc ? ICATS : CATS).find(c => c[0] === id) || (inc ? ICATS[4] : CATS[18]);
-const catName = (id, inc) => (inc ? t('icats') : t('cats'))[id] || id;
+/* her own spend categories (fm_mycats): [{id:'u_xxx', name, emoji}] */
+const MYEMO = ['📚', '🐶', '🏋️', '🎮', '🎨', '💇', '🍼', '🚗', '🎂', '🧴', '🔧', '📦'], MYMAX = 12;
+const myCats = () => store.get('mycats', []).filter(c => c && /^u_[a-z0-9]{4,24}$/.test(c.id));
+const spCats = () => CATS.slice(0, 18).concat(myCats().map(c => [c.id, c.emoji || '📦', '#EFE8FF']), [CATS[18]]);
+const catInfo = (id, inc) => (inc ? ICATS : spCats()).find(c => c[0] === id) || (inc ? ICATS[4] : CATS[18]);
+const catName = (id, inc) => { if (!inc && /^u_/.test(id || '')) { const c = myCats().find(x => x.id === id); return c ? c.name : t('cats').other } return (inc ? t('icats') : t('cats'))[id] || id };
+function addMyCat(name, emoji) {
+  name = String(name || '').trim().replace(/\s+/g, ' ').slice(0, 20); if (!name) { toast(t('needName')); return null }
+  const L = myCats(); if (L.length >= MYMAX) { toast(t('catMax')); return null }
+  const low = name.toLowerCase(); if (spCats().some(c => catName(c[0]).toLowerCase() === low)) { toast(t('catSame')); return null }
+  const c = { id: 'u_' + uid(), name, emoji: MYEMO.includes(emoji) ? emoji : '📦' }; L.push(c); store.set('mycats', L); return c;
+}
+const catUsed = id => D.entries().some(e => e.cat === id) || D.bills().some(b => b.cat === id);
 const COLORS = ['#0E7C7B', '#F4A51C', '#E25A7A', '#6A3FA0', '#2F80ED', '#1E9E62', '#EB6B2F', '#8E6C3A', '#9AA5B1'];
 
 /* data */
@@ -119,12 +130,24 @@ function entryForm(e, presetType) {
     <div class="seg ${type === 'in' ? 'inc' : 'sp'}" id="fType"><button type="button" data-v="sp" class="${type === 'sp' ? 'on' : ''}">➖ ${esc(t('addSpend'))}</button><button type="button" data-v="in" class="${type === 'in' ? 'on' : ''}">➕ ${esc(t('addIncome'))}</button></div>
     <label class="f" for="fAmt">${esc(t('amount'))}</label>
     <div class="amt"><span>₹</span><input id="fAmt" inputmode="decimal" autocomplete="off" placeholder="0" value="${e.amt === '' ? '' : esc(e.amt)}"></div>
-    <label class="f">${esc(t('category'))}</label><div class="cats" id="fCats"></div>
+    <label class="f">${esc(t('category'))}</label><div class="cats" id="fCats"></div><div class="newbox" id="fNewBox" hidden></div>
     <label class="f">${esc(t('payBy'))}</label><div class="chips" id="fPay">${['cash', 'upi', 'card'].map(p => `<button type="button" class="chip ${pay === p ? 'on' : ''}" data-v="${p}">${esc(t(p))}</button>`).join('')}</div>
     <div class="two"><div><label class="f" for="fDate">${esc(t('date'))}</label><input class="in" type="date" id="fDate" value="${esc(e.date)}"></div><div><label class="f" for="fNote">${esc(t('note'))}</label><input class="in" id="fNote" maxlength="60" placeholder="${esc(t('notePh'))}" value="${esc(e.note || '')}"></div></div>
     <div class="btns">${isNew ? '' : `<button class="btn red" id="fDel" type="button">${esc(t('del'))}</button>`}<button class="btn gold" id="fSave" type="button">✔ ${esc(t('save'))}</button></div>`;
   return { html, mount(root, done) {
-    const drawCats = () => { root.querySelector('#fCats').innerHTML = (type === 'in' ? ICATS : CATS).map(c => `<button type="button" class="cat ${cat === c[0] ? 'on' : ''}" data-v="${c[0]}"><span class="ci" style="background:${c[2]}">${c[1]}</span>${esc(catName(c[0], type === 'in'))}</button>`).join(''); root.querySelectorAll('#fCats .cat').forEach(b => b.onclick = () => { cat = b.dataset.v; root.querySelectorAll('#fCats .cat').forEach(x => x.classList.toggle('on', x === b)) }) };
+    let newEmo = MYEMO[0];
+    const drawCats = () => {
+      root.querySelector('#fCats').innerHTML = (type === 'in' ? ICATS : spCats()).map(c => `<button type="button" class="cat ${cat === c[0] ? 'on' : ''}" data-v="${esc(c[0])}"><span class="ci" style="background:${c[2]}">${esc(c[1])}</span>${esc(catName(c[0], type === 'in'))}</button>`).join('') + (type === 'in' ? '' : `<button type="button" class="cat newc" id="fNewC"><span class="ci">➕</span>${esc(t('myCat'))}</button>`);
+      root.querySelectorAll('#fCats .cat[data-v]').forEach(b => b.onclick = () => { cat = b.dataset.v; root.querySelectorAll('#fCats .cat').forEach(x => x.classList.toggle('on', x === b)) });
+      const nb = root.querySelector('#fNewC'), box = root.querySelector('#fNewBox'); box.hidden = true; box.innerHTML = '';
+      if (nb) nb.onclick = () => {
+        box.innerHTML = `<label class="f" for="fNewN">${esc(t('myCatName'))}</label><input class="in" id="fNewN" maxlength="20" placeholder="${esc(t('myCatPh'))}"><div class="emos" id="fEmo">${MYEMO.map(m => `<button type="button" class="${m === newEmo ? 'on' : ''}" data-m="${m}">${m}</button>`).join('')}</div><div class="btns"><button class="btn line" type="button" id="fNewX">${esc(t('cancel'))}</button><button class="btn" type="button" id="fNewOk">➕ ${esc(t('catAdd'))}</button></div>`;
+        box.hidden = false; box.querySelector('#fNewN').focus();
+        box.querySelectorAll('#fEmo button').forEach(b => b.onclick = () => { newEmo = b.dataset.m; box.querySelectorAll('#fEmo button').forEach(x => x.classList.toggle('on', x === b)) });
+        box.querySelector('#fNewX').onclick = () => { box.hidden = true; box.innerHTML = '' };
+        box.querySelector('#fNewOk').onclick = () => { const c = addMyCat(box.querySelector('#fNewN').value, newEmo); if (c) { cat = c.id; drawCats(); toast(t('saved') + ' ✔') } };
+      };
+    };
     drawCats();
     root.querySelectorAll('#fType button').forEach(b => b.onclick = () => { if (type === b.dataset.v) return; type = b.dataset.v; cat = ''; root.querySelector('#fType').className = 'seg ' + (type === 'in' ? 'inc' : 'sp'); root.querySelectorAll('#fType button').forEach(x => x.classList.toggle('on', x === b)); drawCats() });
     root.querySelectorAll('#fPay .chip').forEach(b => b.onclick = () => { pay = b.dataset.v; root.querySelectorAll('#fPay .chip').forEach(x => x.classList.toggle('on', x === b)) });
@@ -161,13 +184,13 @@ function monthNav(r) { r.querySelector('#mPrev').onclick = () => { monthSel = sh
 V.budget = () => {
   const m = monthSel, T = D.totals(m), B = D.budgetFor(m) || {}, prev = D.budgetFor(shiftMonth(m, -1));
   const btot = Object.values(B).reduce((a, b) => a + (Number(b) || 0), 0);
-  const cats = CATS.filter(c => B[c[0]] > 0 || T.by[c[0]] > 0).concat(CATS.filter(c => !(B[c[0]] > 0 || T.by[c[0]] > 0)));
+  const AC = spCats(), cats = AC.filter(c => B[c[0]] > 0 || T.by[c[0]] > 0).concat(AC.filter(c => !(B[c[0]] > 0 || T.by[c[0]] > 0)));
   const bar = (sp, lim) => { const lv = C.budgetLevel(sp, lim), p = lim > 0 ? Math.min(100, sp / lim * 100) : 0; return `<div class="meter"><i class="${lv}" style="width:${lim > 0 ? p : 0}%"></i></div><div class="sub"><span>${esc(t('spent'))} ${rupee(sp)}</span>${lim > 0 ? (sp > lim ? `<span class="over">${esc(t('over'))} ${rupee(sp - lim)}</span>` : `<span>${esc(t('remain'))} ${rupee(lim - sp)}</span>`) : '<span></span>'}</div>` };
   return `<div class="ptitle"><h1>${esc(t('budgetTitle'))}</h1><p>${esc(t('budgetSub'))}</p></div>
   <div class="mnav"><button type="button" id="mPrev" aria-label="previous">‹</button><b>${esc(monName(m))}</b><button type="button" id="mNext" aria-label="next">›</button></div>
   <div class="card"><div class="bud"><div class="top2"><div class="ci" style="background:var(--gold-soft)">💰</div><b>${esc(t('totalBudget'))}</b><b style="flex:0 0 auto;font-size:20px">${rupee(btot)}</b></div>${bar(T.sp, btot)}</div>
   ${prev && !Object.keys(B).length ? `<button class="btn line full" id="copyB" type="button" style="margin-top:8px">📋 ${esc(t('copyLast'))}</button>` : ''}</div>
-  <div class="card">${cats.map(c => `<div class="bud" data-c="${c[0]}"><div class="top2"><div class="ci" style="background:${c[2]}">${c[1]}</div><b>${esc(catName(c[0]))}</b><input inputmode="numeric" aria-label="${esc(t('limit'))}" placeholder="${esc(t('limit'))}" value="${B[c[0]] > 0 ? B[c[0]] : ''}" data-c="${c[0]}"></div>${(B[c[0]] > 0 || T.by[c[0]] > 0) ? bar(T.by[c[0]] || 0, B[c[0]] || 0) : ''}</div>`).join('')}</div>`;
+  <div class="card">${cats.map(c => `<div class="bud" data-c="${esc(c[0])}"><div class="top2"><div class="ci" style="background:${c[2]}">${esc(c[1])}</div><b>${esc(catName(c[0]))}</b><input inputmode="numeric" aria-label="${esc(t('limit'))}" placeholder="${esc(t('limit'))}" value="${B[c[0]] > 0 ? B[c[0]] : ''}" data-c="${esc(c[0])}"></div>${(B[c[0]] > 0 || T.by[c[0]] > 0) ? bar(T.by[c[0]] || 0, B[c[0]] || 0) : ''}</div>`).join('')}</div>`;
 };
 V.budget.mount = r => {
   monthNav(r);
@@ -339,6 +362,7 @@ V.more = () => {
     <button class="mi" id="mRs" type="button"><span class="ci c6">📂</span><span class="tx">${esc(t('restore'))}</span></button>
     <button class="mi" id="mIn" type="button"><span class="ci c1">📲</span><span class="tx">${esc(t('install'))}</span></button>
   </div>
+  <div class="card" id="myCatsCard"><h2>🏷️ ${esc(t('myCats'))}</h2>${myCats().length ? myCats().map(c => `<div class="row"><div class="ci" style="background:#EFE8FF">${esc(c.emoji)}</div><div class="tx"><b>${esc(c.name)}</b></div><button class="btn sm line" type="button" data-cren="${esc(c.id)}">✏️ ${esc(t('edit'))}</button><button class="btn sm line" type="button" data-cdel="${esc(c.id)}" aria-label="${esc(t('del'))}">🗑</button></div>`).join('') : `<p class="muted" style="margin:6px 0 0">${esc(t('noMyCats'))}</p>`}</div>
   <div class="card"><h2>⭐ ${esc(t('plusTitle'))}</h2><p style="margin:6px 0 0">${esc(t('plusTx'))}</p>${meta.plusYes ? `<p class="muted">✔ ${esc(t('plusThanks'))}</p>` : `<button class="btn gold full" id="mPlus" type="button" style="margin-top:10px">${esc(t('plusYes'))}</button>`}</div>
   <div class="card"><h2>🔒 ${esc(t('privacy'))}</h2><p style="margin:6px 0 0">${esc(t('privacyTx'))}</p></div>
   <div class="card"><h2>ℹ️ ${esc(t('about'))}</h2><p style="margin:6px 0 10px">${esc(t('aboutTx'))}</p><button class="btn red full" id="mReset" type="button">🗑 ${esc(t('reset'))}</button></div>`;
@@ -347,6 +371,12 @@ V.more.mount = r => {
   r.querySelectorAll('.langs button').forEach(b => b.onclick = () => setLang(b.dataset.l));
   r.querySelector('#mBk').onclick = backup; r.querySelector('#mRs').onclick = () => $('#restoreFile').click(); r.querySelector('#mIn').onclick = install;
   const p = r.querySelector('#mPlus'); if (p) p.onclick = () => { const m = D.meta(); m.plusYes = Date.now(); store.set('meta', m); toast(t('plusThanks')); render() };
+  r.querySelectorAll('[data-cren]').forEach(b => b.onclick = () => { const id = b.dataset.cren, c = myCats().find(x => x.id === id); if (!c) return;
+    sheet(`<h3>${esc(t('edit'))}</h3><label class="f" for="cN">${esc(t('myCatName'))}</label><input class="in" id="cN" maxlength="20" value="${esc(c.name)}"><div class="btns"><button class="btn line" id="cX" type="button">${esc(t('cancel'))}</button><button class="btn" id="cOk" type="button">✔ ${esc(t('save'))}</button></div>`, s => {
+      s.querySelector('#cX').onclick = closeSheet;
+      s.querySelector('#cOk').onclick = () => { const nm = s.querySelector('#cN').value.trim().replace(/\s+/g, ' ').slice(0, 20); if (!nm) return toast(t('needName')); if (spCats().some(x => x[0] !== id && catName(x[0]).toLowerCase() === nm.toLowerCase())) return toast(t('catSame')); const L = myCats(); L.find(x => x.id === id).name = nm; store.set('mycats', L); closeSheet(); toast(t('saved') + ' ✔'); render() };
+    }) });
+  r.querySelectorAll('[data-cdel]').forEach(b => b.onclick = async () => { const id = b.dataset.cdel; if (catUsed(id)) return toast(t('catInUse')); if (!(await ask(t('catDelAsk'), t('del'), true))) return; store.set('mycats', myCats().filter(x => x.id !== id)); const all = D.budgets(); Object.values(all).forEach(B => delete B[id]); store.set('budgets', all); render() });
   r.querySelector('#mReset').onclick = async () => { if (await ask(t('resetAsk'), t('del'), true)) { KEYS.forEach(k => store.del(k)); toast(t('resetOk')); location.hash = '#home'; render() } };
 };
 async function backup() {
@@ -361,8 +391,9 @@ function cleanBackup(d) {
   const budgets = {}; Object.entries(obj(d.budgets)).forEach(([m, B]) => { if (/^\d{4}-\d{2}$/.test(m)) { budgets[m] = {}; Object.entries(obj(B)).forEach(([c, v]) => { if (num(v) > 0) budgets[m][str(c, 20)] = num(v) }) } });
   const goals = arr(d.goals).filter(g => g && num(g.target) > 0).map(g => ({ id: str(g.id, 30) || uid(), name: str(g.name, 40), target: num(g.target), saved: Math.max(0, num(g.saved)), due: isoOk(g.due), emoji: str(g.emoji, 8) }));
   const bills = arr(d.bills).filter(b => b && num(b.amt) > 0 && ['monthly', 'yearly', 'once'].includes(b.repeat)).map(b => ({ id: str(b.id, 30) || uid(), name: str(b.name, 40), amt: num(b.amt), repeat: b.repeat, day: Math.min(31, Math.max(1, Math.round(num(b.day)) || 1)), date: isoOk(b.date), start: isoOk(b.start), paidFor: isoOk(b.paidFor) || undefined, cat: str(b.cat, 20), emi: b.emi ? { total: Math.round(num(b.emi.total)), paid: Math.round(num(b.emi.paid)) } : null }));
-  const meta = obj(d.meta);
-  return { entries, budgets, goals, bills, meta: { lastBackup: num(meta.lastBackup) || undefined, plusYes: num(meta.plusYes) || undefined } };
+  const meta = obj(d.meta), seen = new Set();
+  const mycats = arr(d.mycats).filter(c => c && /^u_[a-z0-9]{4,24}$/.test(c.id) && str(c.name, 20).trim() && !seen.has(c.id) && seen.add(c.id)).slice(0, MYMAX).map(c => ({ id: c.id, name: str(c.name, 20).trim(), emoji: MYEMO.includes(c.emoji) ? c.emoji : '📦' }));
+  return { entries, budgets, goals, bills, mycats, meta: { lastBackup: num(meta.lastBackup) || undefined, plusYes: num(meta.plusYes) || undefined } };
 }
 $('#restoreFile').onchange = async e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return;
