@@ -750,7 +750,7 @@ const I18N_ROWS=[
 ['Loan amount (₹ crore)','ಸಾಲದ ಮೊತ್ತ (₹ ಕೋಟಿ)','लोन राशि (₹ करोड़)'],['Loan amount (₹ lakh)','ಸಾಲದ ಮೊತ್ತ (₹ ಲಕ್ಷ)','लोन राशि (₹ लाख)'],['Principal (₹ lakh)','ಅಸಲು (₹ ಲಕ್ಷ)','मूलधन (₹ लाख)'],['Deposit (₹ lakh)','ಠೇವಣಿ (₹ ಲಕ್ಷ)','जमा (₹ लाख)'],['Type loan amounts in','ಸಾಲದ ಮೊತ್ತವನ್ನು ಹೀಗೆ ಬರೆಯಿರಿ','लोन राशि इसमें लिखें'],['Lakh (25 = ₹25 lakh)','ಲಕ್ಷ (25 = ₹25 ಲಕ್ಷ)','लाख (25 = ₹25 लाख)'],['Crore (1.5 = ₹1.5 crore)','ಕೋಟಿ (1.5 = ₹1.5 ಕೋಟಿ)','करोड़ (1.5 = ₹1.5 करोड़)'],['e.g. 25 = 25 lakh','ಉದಾ. 25 = 25 ಲಕ್ಷ','जैसे 25 = 25 लाख'],['Interest rate (% per year)','ಬಡ್ಡಿ ದರ (ವರ್ಷಕ್ಕೆ %)','ब्याज दर (% प्रति वर्ष)'],['Tenure (years)','ಅವಧಿ (ವರ್ಷ)','अवधि (वर्ष)'],
 ['Monthly EMI','ಮಾಸಿಕ EMI','मासिक EMI'],['Total interest','ಒಟ್ಟು ಬಡ್ಡಿ','कुल ब्याज'],['Total payment','ಒಟ್ಟು ಪಾವತಿ','कुल भुगतान'],
 ['Estimates for discussion with clients. Actual bank figures depend on the bank’s rate, fees and rounding.','ಗ್ರಾಹಕರೊಂದಿಗೆ ಚರ್ಚೆಗಾಗಿ ಅಂದಾಜು. ನಿಜವಾದ ಅಂಕಿಗಳು ಬ್ಯಾಂಕಿನ ದರ, ಶುಲ್ಕ ಮತ್ತು ಪೂರ್ಣಾಂಕದ ಮೇಲೆ ಅವಲಂಬಿತ.','ग्राहकों से बात के लिए अनुमान। असली आँकड़े बैंक की दर, फ़ीस और राउंडिंग पर निर्भर हैं।'],
-['Net monthly income (₹ lakh)','ನಿವ್ವಳ ಮಾಸಿಕ ಆದಾಯ (₹ ಲಕ್ಷ)','शुद्ध मासिक आय (₹ लाख)'],['Existing EMIs per month (₹ lakh)','ಈಗಿರುವ ಮಾಸಿಕ EMI (₹ ಲಕ್ಷ)','मौजूदा मासिक EMI (₹ लाख)'],
+['Net monthly income (₹)','ನಿವ್ವಳ ಮಾಸಿಕ ಆದಾಯ (₹)','शुद्ध मासिक आय (₹)'],['Existing EMIs per month (₹)','ಈಗಿರುವ ಮಾಸಿಕ EMI (₹)','मौजूदा मासिक EMI (₹)'],['Monthly deposit (₹)','ಮಾಸಿಕ ಠೇವಣಿ (₹)','मासिक जमा (₹)'],['Net monthly income (₹ lakh)','ನಿವ್ವಳ ಮಾಸಿಕ ಆದಾಯ (₹ ಲಕ್ಷ)','शुद्ध मासिक आय (₹ लाख)'],['Existing EMIs per month (₹ lakh)','ಈಗಿರುವ ಮಾಸಿಕ EMI (₹ ಲಕ್ಷ)','मौजूदा मासिक EMI (₹ लाख)'],
 ['FOIR – share of income for EMIs (%)','FOIR – EMI‌ಗೆ ಆದಾಯದ ಪಾಲು (%)','FOIR – EMI के लिए आय का हिस्सा (%)'],['Interest rate (%)','ಬಡ್ಡಿ ದರ (%)','ब्याज दर (%)'],
 ['Eligible loan','ಅರ್ಹ ಸಾಲ','पात्र लोन'],['EMI capacity','EMI ಸಾಮರ್ಥ್ಯ','EMI क्षमता'],['Principal (₹ crore)','ಅಸಲು (₹ ಕೋಟಿ)','मूलधन (₹ करोड़)'],['Rate (% per year)','ದರ (ವರ್ಷಕ್ಕೆ %)','दर (% प्रति वर्ष)'],
 ['Years','ವರ್ಷಗಳು','वर्ष'],['Compounded times per year (1, 2, 4 or 12)','ವರ್ಷಕ್ಕೆ ಎಷ್ಟು ಬಾರಿ ಚಕ್ರೀಕರಣ (1, 2, 4 ಅಥವಾ 12)','साल में कितनी बार चक्रवृद्धि (1, 2, 4 या 12)'],
@@ -850,6 +850,7 @@ const I18N_RX=[
  [/^(\d+) selected$/,m=>`${m[1]} ಆಯ್ಕೆ`,m=>`${m[1]} चुने`],
  [/^(\d+) documents? ticked$/,m=>`${m[1]} ದಾಖಲೆ ಗುರುತಿಸಲಾಗಿದೆ`,m=>`${m[1]} दस्तावेज़ टिक`],
  [/^(\d+) of (\d+) collected$/,m=>`${m[2]} ರಲ್ಲಿ ${m[1]} ಸಂಗ್ರಹ`,m=>`${m[2]} में से ${m[1]} जमा`],
+ [/^(₹[\d,.]+(?: L| Cr)?) \/ month$/,m=>`${m[1]} / ತಿಂಗಳಿಗೆ`,m=>`${m[1]} / माह`],
  [/^Next follow-up: (.+)$/,m=>`ಮುಂದಿನ ಫಾಲೋ-ಅಪ್: ${m[1]}`,m=>`अगला फ़ॉलो-अप: ${m[1]}`],
  [/^(\d+) cases? · (.+)$/,m=>`${m[1]} ಕೇಸ್ · ${m[2]}`,m=>`${m[1]} केस · ${m[2]}`],
  [/^· (\d+) banks?$/,m=>`· ${m[1]} ಬ್ಯಾಂಕ್`,m=>`· ${m[1]} बैंक`],
@@ -1407,11 +1408,11 @@ function vNotes(){
 let calc='emi';const CI={};
 const CALCS={
  emi:['Loan EMI',[['p','Loan amount (₹ crore)',0.25,'cr'],['r','Interest rate (% per year)',10.5],['n','Tenure (years)',7]],v=>{const r=v.r/1200,n=v.n*12;const e=r?v.p*r*(1+r)**n/((1+r)**n-1):v.p/n;return[['Monthly EMI',inrF(e)],['Total interest',inr(e*n-v.p)],['Total payment',inr(e*n)]]}],
- elig:['Loan eligibility',[['i','Net monthly income (₹ lakh)',1.5,'l'],['x','Existing EMIs per month (₹ lakh)',0.2,'l'],['f','FOIR – share of income for EMIs (%)',50],['r','Interest rate (%)',10.5],['n','Tenure (years)',7]],v=>{const e=Math.max(0,v.i*v.f/100-v.x),r=v.r/1200,n=v.n*12;const L=r?e*((1+r)**n-1)/(r*(1+r)**n):e*n;return[['Eligible loan',inr(L)],['EMI capacity',inrF(e)+' / month']]}],
+ elig:['Loan eligibility',[['i','Net monthly income (₹)',150000],['x','Existing EMIs per month (₹)',20000],['f','FOIR – share of income for EMIs (%)',50],['r','Interest rate (%)',10.5],['n','Tenure (years)',7]],v=>{const e=Math.max(0,v.i*v.f/100-v.x),r=v.r/1200,n=v.n*12;const L=r?e*((1+r)**n-1)/(r*(1+r)**n):e*n;return[['Eligible loan',inr(L)],['EMI capacity',inrF(e)+' / month']]}],
  ci:['Compound interest',[['p','Principal (₹ crore)',0.1,'cr'],['r','Rate (% per year)',8],['n','Years',5],['k','Compounded times per year (1, 2, 4 or 12)',4]],v=>{const A=v.p*(1+v.r/100/(v.k||1))**((v.k||1)*v.n);return[['Maturity value',inr(A)],['Interest earned',inr(A-v.p)]]}],
  si:['Bank (simple) interest',[['p','Principal (₹ crore)',0.1,'cr'],['r','Rate (% per year)',9],['n','Period (months)',12]],v=>{const I=v.p*v.r/100*v.n/12;return[['Interest',inr(I)],['Total',inr(v.p+I)],['Per month',inrF(I/(v.n||1))]]}],
  fd:['Fixed deposit',[['p','Deposit (₹ crore)',0.05,'cr'],['r','Rate (% per year)',7],['n','Tenure (months)',24]],v=>{const A=v.p*(1+v.r/400)**(v.n/3);return[['Maturity amount',inr(A)],['Interest',inr(A-v.p)],['Compounding','Quarterly, as Indian banks do']]}],
- rd:['Recurring deposit',[['m','Monthly deposit (₹ lakh)',0.1,'l'],['r','Rate (% per year)',7],['n','Months',36]],v=>{let A=0;for(let k=1;k<=v.n;k++)A+=v.m*(1+v.r/400)**(k/3);return[['Maturity amount',inr(A)],['You deposit',inr(v.m*v.n)],['Interest',inr(A-v.m*v.n)]]}]};
+ rd:['Recurring deposit',[['m','Monthly deposit (₹)',10000],['r','Rate (% per year)',7],['n','Months',36]],v=>{let A=0;for(let k=1;k<=v.n;k++)A+=v.m*(1+v.r/400)**(k/3);return[['Maturity amount',inr(A)],['You deposit',inr(v.m*v.n)],['Interest',inr(A-v.m*v.n)]]}]};
 function vCalc(){const[t,f]=CALCS[calc];if(CI._u!==AMTU()){for(const k in CI)delete CI[k];CI._u=AMTU()}CI[calc]=CI[calc]||Object.fromEntries(f.map(x=>[x[0],x[3]==='cr'?+(x[2]*1e7/UM.cr).toFixed(4):x[2]]));
  return backBar('Calculators')+`<div class="chips">${Object.entries(CALCS).map(([k,c])=>`<button class="chip ${k===calc?'on':''}" data-calc="${k}">${c[0]}</button>`).join('')}</div>
  <div class="card"><h3 style="margin:4px 0">${t}</h3>${f.map(x=>`<label for="k_${x[0]}">${UL(x[1])}</label><input id="k_${x[0]}" data-k="${x[0]}" ${x[3]?`data-u="${x[3]}"`:''} inputmode="decimal" value="${CI[calc][x[0]]}">`).join('')}<div class="res" id="cres"></div></div>
