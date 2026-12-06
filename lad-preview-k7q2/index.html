@@ -966,7 +966,15 @@ const I18N_ROWS=[
 ["Saved","ಉಳಿಸಲಾಗಿದೆ","सेव हुआ"],
 ["Type your business name","ನಿಮ್ಮ ವ್ಯವಹಾರದ ಹೆಸರು ಟೈಪ್ ಮಾಡಿ","अपने व्यवसाय का नाम लिखें"],
 ];
+// run 9: case-page phone box, wish sheet, earnings list
+I18N_ROWS.push(['Add client\'s mobile number','ಗ್ರಾಹಕರ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಸೇರಿಸಿ','ग्राहक का मोबाइल नंबर जोड़ें'],['Save number','ಸಂಖ್ಯೆ ಉಳಿಸಿ','नंबर सेव करें'],
+ ['Warm','ಆತ್ಮೀಯ','स्नेहपूर्ण'],['For clients','ಗ್ರಾಹಕರಿಗೆ','ग्राहकों के लिए'],['Short & sweet','ಚಿಕ್ಕ ಮತ್ತು ಚೊಕ್ಕ','छोटा और प्यारा'],['Blessings','ಆಶೀರ್ವಾದ','आशीर्वाद'],
+ ['and share the card itself.','ಒತ್ತಿ ಕಾರ್ಡ್ ಅನ್ನೇ ಹಂಚಿಕೊಳ್ಳಿ.','दबाकर कार्ड ही शेयर करें।']);
 const I18N_RX=[
+ [/^(.+) · six greeting cards with (.+)’s name\. Send the wish on WhatsApp, or tap$/,m=>`${trStr(m[1],'kn')||m[1]} · ${m[2]} ಅವರ ಹೆಸರಿನ ಆರು ಶುಭಾಶಯ ಕಾರ್ಡ್‌ಗಳು. WhatsApp ನಲ್ಲಿ ಕಳುಹಿಸಿ, ಅಥವಾ`,m=>`${trStr(m[1],'hi')||m[1]} · ${m[2]} के नाम वाले छह शुभकामना कार्ड। WhatsApp पर भेजें, या`],
+ [/^Wish ([A-Z].*)$/,m=>`${m[1]} ಅವರಿಗೆ ಶುಭಾಶಯ`,m=>`${m[1]} को शुभकामना`],
+ [/^(₹[\d,.]+(?: L| Cr)?) due$/,m=>`${m[1]} ಬಾಕಿ`,m=>`${m[1]} बाकी`],
+ [/^(\d+)\. (Warm|For clients|Short & sweet|Blessings)$/,m=>`${m[1]}. ${trStr(m[2],'kn')}`,m=>`${m[1]}. ${trStr(m[2],'hi')}`],
 [/^(\d+) records restored(?: · (\d+) newer on this phone kept)?$/,m=>m[1]+' ದಾಖಲೆಗಳು ಮರಳಿ ಬಂದವು'+(m[2]?' · ಈ ಫೋನ್‌ನ '+m[2]+' ಹೊಸ ದಾಖಲೆಗಳು ಉಳಿದಿವೆ':''),m=>m[1]+' रिकॉर्ड वापस आए'+(m[2]?' · इस फ़ोन के '+m[2]+' नए रिकॉर्ड रखे गए':'')],
 [/^(\d+) birthdays? added$/,m=>m[1]+' ಹುಟ್ಟುಹಬ್ಬ ಸೇರಿಸಲಾಗಿದೆ',m=>m[1]+' जन्मदिन जोड़े गए'],
 [/^No new birthdays found in that file$/,()=>'ಆ ಫೈಲ್‌ನಲ್ಲಿ ಹೊಸ ಹುಟ್ಟುಹಬ್ಬಗಳಿಲ್ಲ',()=>'उस फ़ाइल में कोई नया जन्मदिन नहीं मिला'],
@@ -1173,8 +1181,14 @@ ML_ROWS.push(
 ["5 sample cases added – clear them any time", "5 സാമ്പിൾ കേസുകൾ ചേർത്തു – എപ്പോൾ വേണമെങ്കിലും മായ്ക്കാം"],
 ["Sample cases cleared", "സാമ്പിൾ കേസുകൾ മായ്ച്ചു"],
 ["Hidden – find it later in More › Try with demo cases", "മറച്ചു – പിന്നീട് കൂടുതൽ › ഡെമോ കേസുകളോടെ നോക്കുക എന്നതിൽ കാണാം"]);
+// run 9
+ML_ROWS.push(['Add client\'s mobile number','മൊബൈൽ നമ്പർ ചേർക്കുക'],['Save number','നമ്പർ സേവ്'],['Warm','ഹൃദ്യം'],['For clients','ക്ലയന്റുകൾക്ക്'],['Short & sweet','ചെറുതും മധുരവും'],['Blessings','അനുഗ്രഹം'],['and share the card itself.','അമർത്തി കാർഡ് തന്നെ പങ്കിടുക.']);
 I18N.ml={};ML_ROWS.forEach(([e,m])=>{I18N.ml[e]=m});
 const ML_RX=[
+ [/^(.+) · six greeting cards with (.+)’s name\. Send the wish on WhatsApp, or tap$/,m=>`${trStr(m[1],'ml')||m[1]} · ${m[2]}-ന്റെ പേരുള്ള ആശംസാ കാർഡുകൾ. WhatsApp-ൽ അയയ്ക്കുക, അല്ലെങ്കിൽ`],
+ [/^Wish ([A-Z].*)$/,m=>`${m[1]}-ന് ആശംസ`],
+ [/^(₹[\d,.]+(?: L| Cr)?) due$/,m=>`${m[1]} ബാക്കി`],
+ [/^(\d+)\. (Warm|For clients|Short & sweet|Blessings)$/,m=>`${m[1]}. ${trStr(m[2],'ml')}`],
  [/^(\d+) records restored(?: · (\d+) newer on this phone kept)?$/,m=>m[1]+' രേഖകൾ തിരികെ വന്നു'+(m[2]?' · ഈ ഫോണിലെ '+m[2]+' പുതിയ രേഖകൾ നിലനിർത്തി':'')],
  [/^(\d+) birthdays? added$/,m=>m[1]+' ജന്മദിനം ചേർത്തു'],
  [/^No new birthdays found in that file$/,()=>'ആ ഫയലിൽ പുതിയ ജന്മദിനങ്ങൾ ഇല്ല'],
@@ -1835,28 +1849,28 @@ function bindView(v){bindSwipe(v);
  v.querySelector('#bkx')?.addEventListener('click',xbackup);v.querySelector('#rf')?.addEventListener('change',async e=>{try{const f=e.target.files[0];let d;if(/\.xlsx$/i.test(f.name)){const X=await loadX();const wb=X.read(await f.arrayBuffer());const ws=wb.Sheets['_restore'];if(!ws)throw 0;const rows=X.utils.sheet_to_json(ws,{header:1});d=JSON.parse(rows.map(r=>r[0]||'').join(''))}else d=JSON.parse(await f.text());let _n=0,_k=0;(d.records||[]).forEach(r=>{if(!(r&&r.id&&r.kind))return;const cur=R[r.id];if(cur&&(cur.updated||0)>(r.updated||0)){_k++;return}if(cur&&r.kind==='case'&&(!r.earn||!Object.keys(r.earn).length)&&cur.earn)r={...r,earn:cur.earn};save(r);_n++});toast(_n+' records restored'+(_k?' · '+_k+' newer on this phone kept':''));render()}catch(x){toast('That file is not a Loan Agent Desk backup')}})}
 let XL=null;function loadX(){if(window.XLSX)return Promise.resolve(window.XLSX);if(XL)return XL;XL=new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='xlsx.full.min.js';sc.onload=()=>ok(window.XLSX);sc.onerror=()=>{XL=null;no()};document.head.appendChild(sc)});return XL}
 const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-function sheetsData(){const cs=all('case'),ct=all('contact'),bk=id=>R[id]||{};
+function sheetsData(){const _nd=k=>all(k).filter(r=>!r.demo),cs=_nd('case'),ct=_nd('contact'),bk=id=>R[id]||{};
  const S={};
  S['Cases']=[['Client','Phone','Business','Loan type','Loan amount (₹ crore)','Status','Next follow-up','Time','What to do','Case details','Result','Opened on','Documents collected','Documents pending']].concat(cs.map(c=>{const cl=R[c.clientId]||{};const d=c.docs||[];return[caseName(c),casePhone(c),cl.org||'',c.loan||'',c.amount?+(c.amount/1e7).toFixed(4):'',stg(c.stage)[1],c.follow?nice(c.follow):'',c.followAt?t12(c.followAt):'',c.followNote||'',c.details||'',c.result||'',c.created?nice(c.created):'',d.filter(x=>x.ok).length+' of '+d.length,d.filter(x=>!x.ok).map(x=>x.n).join('; ')]}));
  S['Banks approached']=[['Client','Bank / branch','Contact person','Bank phone','Status','Date','Remarks']].concat(cs.flatMap(c=>(c.banks||[]).map(b=>{const k=bk(b.bankId);return[caseName(c),k.org||k.name||b.name||'',k.org?k.name||'':'',k.phone||'',b.status||'',b.date?nice(b.date):'',b.rem||'']})));
  S['Progress']=[['Client','Date','What happened']].concat(cs.flatMap(c=>(c.log||[]).map(l=>[caseName(c),nice(l.d),l.t])));
  S['Contacts']=[['Type','Name','Business / Bank','Designation','Phone','Email','Notes']].concat(ct.map(c=>[c.type==='bank'?'Bank':'Client',c.name||'',c.org||'',c.role||'',c.phone||'',c.email||'',c.notes||'']));
- S['Wishes']=[['Name','Occasion','Day','Month','Phone','Relation','Name used in wish','Reminder time']].concat(all('event').map(e=>[e.name,e.type,e.d,M[(e.m||1)-1],e.phone||'',e.rel||'',e.call||'',t12(e.at||'06:30')]));
- S['Notes']=[['Note','Remind on','Time','Done']].concat(all('note').map(n=>[n.text,n.on?nice(n.on):'',n.at?t12(n.at):'',n.done?'Yes':'No']));
- S['Planner']=[['Date','Time','Type','Task','Done']].concat(all('task').sort((a,b)=>(a.date+a.time)<(b.date+b.time)?-1:1).map(k=>[nice(k.date),k.time?t12(k.time):'',typeName(k),k.text,k.done?'Yes':'No']));
+ S['Wishes']=[['Name','Occasion','Day','Month','Phone','Relation','Name used in wish','Reminder time']].concat(_nd('event').map(e=>[e.name,e.type,e.d,M[(e.m||1)-1],e.phone||'',e.rel||'',e.call||'',t12(e.at||'06:30')]));
+ S['Notes']=[['Note','Remind on','Time','Done']].concat(_nd('note').map(n=>[n.text,n.on?nice(n.on):'',n.at?t12(n.at):'',n.done?'Yes':'No']));
+ S['Planner']=[['Date','Time','Type','Task','Done']].concat(_nd('task').sort((a,b)=>(a.date+a.time)<(b.date+b.time)?-1:1).map(k=>[nice(k.date),k.time?t12(k.time):'',typeName(k),k.text,k.done?'Yes':'No']));
  if(unlocked())S['Earnings']=[['Client','Expected fee (₹)','Due now (₹)','Due by','Earned (₹)','Received on','Notes']].concat(cs.filter(c=>c.earn&&(c.earn.exp||c.earn.due||c.earn.got)).map(c=>[caseName(c),+c.earn.exp||'',+c.earn.due||'',c.earn.dueOn?nice(c.earn.dueOn):'',+c.earn.got||'',c.earn.gotOn?nice(c.earn.gotOn):'',c.earn.note||'']));
  return S}
 async function xbackup(){let X;try{X=await loadX()}catch(e){return toast('Could not load the Excel maker – check internet')}
  const wb=X.utils.book_new();const S=sheetsData();
  for(const[n,rows]of Object.entries(S)){const ws=X.utils.aoa_to_sheet(rows);ws['!cols']=rows[0].map((h,i)=>({wch:Math.min(50,Math.max(String(h).length+2,...rows.slice(1).map(r=>String(r[i]??'').length+1)))}));X.utils.book_append_sheet(wb,ws,n)}
- const recs=unlocked()?Object.values(R):Object.values(R).map(r=>r.kind==='case'?{...r,earn:{}}:r);
+ const _rv=Object.values(R).filter(r=>!r.demo);const recs=unlocked()?_rv:_rv.map(r=>r.kind==='case'?{...r,earn:{}}:r);
  const js=JSON.stringify({app:'Loan Agent Desk',saved:new Date().toISOString(),records:recs.filter(r=>r.kind!=='meta').concat(unlocked()?[R.meta].filter(Boolean):[])});const ch=[];for(let i=0;i<js.length;i+=30000)ch.push([js.slice(i,i+30000)]);
  const rs=X.utils.aoa_to_sheet(ch);X.utils.book_append_sheet(wb,rs,'_restore');wb.Workbook={Sheets:wb.SheetNames.map(n=>({Hidden:n==='_restore'?1:0}))};
  const buf=X.write(wb,{type:'array',bookType:'xlsx'});const name='Loan Agent Desk backup '+today()+'.xlsx';
  try{const dl=await LOCAL.use('downloads');if(dl){await dl.save({filename:name,data:new Blob([buf])});save({...meta(),lastBackup:today()});toast('Backup saved – now put it in Google Drive');render();return}}catch(e){if(e&&e.code==='declined')return toast('Backup not saved');if(e&&e.code==='host_unavailable')return toast('Open the app in a browser to save files');if(e&&e.code)return toast('Backup not saved: '+e.code)}
  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([buf]));a.download=name;a.click();save({...meta(),lastBackup:today()});render()}catch(e){toast('Saving files is not allowed here')}}
 window.__gwSheets=()=>sheetsData();
-const dump=()=>({app:'Loan Agent Desk',saved:new Date().toISOString(),records:Object.values(R)});
+const dump=()=>({app:'Loan Agent Desk',saved:new Date().toISOString(),records:Object.values(R).filter(r=>!r.demo)});
 async function backup(){const name='LoanAgentDesk-backup-'+today()+'.json';try{const dl=await LOCAL.use('downloads');if(dl){await dl.save({filename:name,data:JSON.stringify(dump(),null,1)});toast('Backup saved');return}}catch(e){if(e&&e.code)return toast('Backup not saved')}
  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(dump())],{type:'application/json'}));a.download=name;a.click()}catch(e){toast('Use Copy backup text instead')}}
 
