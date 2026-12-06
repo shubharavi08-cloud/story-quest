@@ -65,9 +65,9 @@ KP.importantHTML = () => {
   return out;
 };
 KP.chatTop = box => {
-  const open = store.get('impOpen', true); const items = KP.importantHTML(); const live = polls.filter(p => !p.closed).slice(0, 2);
+  const open = store.get('impOpen', true); const items = KP.importantHTML(); const live = polls.filter(p => !p.closed).slice(0, 1); const more = polls.length - live.length;
   box.innerHTML = `<div class="impbox"><button type="button" class="imphead" id="impTog" aria-expanded="${open}">${ic('pin')}<b>${esc(t('impTitle'))}</b><span class="badge gold">${items.length + live.length}</span><span class="grow"></span><span class="small">${esc(open ? t('impHide') : t('impShow'))}</span></button>
-    ${open ? `<div class="impbody">${items.join('') || `<p class="small muted" style="margin:4px 0">${esc(t('impNone'))}</p>`}${live.map(pollCard).join('')}${polls.length > live.length ? `<a class="small" href="#polls">${esc(t('plTitle'))} →</a>` : ''}</div>` : ''}</div>`;
+    ${open ? `<div class="impbody">${items.join('') || (live.length ? '' : `<p class="small muted" style="margin:4px 0">${esc(t('impNone'))}</p>`)}${live.map(pollCard).join('')}${more > 0 ? `<a class="small pmore" href="#polls">${esc(t('plMore', more))} →</a>` : ''}</div>` : ''}</div>`;
 };
 
 const newPoll = kind => {

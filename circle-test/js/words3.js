@@ -2,7 +2,7 @@
 (() => { const W = window.KP.W; W.hi = W.hi || {};
 Object.assign(W.en, {
 tParty: 'Party', tMoney: 'Money', tAddons: 'Add-ons',
-adTitle: 'Add-ons', adSub: 'All free. Switch on what you like — it shows on your Home.', adFree: 'FREE', adOn: 'On Home', adAdd: 'Add to Home', adOpen: 'Open', adNew: 'NEW',
+adTitle: 'Add-ons', adSub: 'All free. Switch on what you like — it shows on your Home.', adFree: 'FREE', adOn: 'On Home', adAdd: 'Add to Home', adOpen: 'Open', adNew: 'NEW', adSwHint: 'Tap a name to open it. The switch puts it on your Home.', plMore: n => n + ' more poll' + (n > 1 ? 's' : ''),
 adGParty: 'Party fun', adGCal: 'Calendar & festivals', adGHome: 'Home help', adGCircle: 'Our circle', adGFamily: 'From our family',
 adMyTitle: 'My add-ons', adMore: 'More add-ons', adMoreS: 'All free',
 adNudgeT: 'Free add-on for you', adTry: 'Try it', adLater: 'Not now', adAdded: 'Added to your Home',
@@ -29,7 +29,7 @@ dTip: ['Keep a small notebook in the kitchen for monthly provisions — you will
 });
 Object.assign(W.kn, {
 tParty: 'ಪಾರ್ಟಿ', tMoney: 'ಹಣ', tAddons: 'ಹೆಚ್ಚಿನವು',
-adTitle: 'ಹೆಚ್ಚಿನ ಸೌಲಭ್ಯಗಳು', adSub: 'ಎಲ್ಲವೂ ಉಚಿತ. ನಿಮಗೆ ಇಷ್ಟವಾದುದನ್ನು ಆನ್ ಮಾಡಿ — ಮುಖಪುಟದಲ್ಲಿ ಕಾಣುತ್ತದೆ.', adFree: 'ಉಚಿತ', adOn: 'ಮುಖಪುಟದಲ್ಲಿದೆ', adAdd: 'ಮುಖಪುಟಕ್ಕೆ ಸೇರಿಸಿ', adOpen: 'ತೆರೆಯಿರಿ', adNew: 'ಹೊಸದು',
+adTitle: 'ಹೆಚ್ಚಿನ ಸೌಲಭ್ಯಗಳು', adSub: 'ಎಲ್ಲವೂ ಉಚಿತ. ನಿಮಗೆ ಇಷ್ಟವಾದುದನ್ನು ಆನ್ ಮಾಡಿ — ಮುಖಪುಟದಲ್ಲಿ ಕಾಣುತ್ತದೆ.', adFree: 'ಉಚಿತ', adOn: 'ಮುಖಪುಟದಲ್ಲಿದೆ', adAdd: 'ಮುಖಪುಟಕ್ಕೆ ಸೇರಿಸಿ', adOpen: 'ತೆರೆಯಿರಿ', adNew: 'ಹೊಸದು', adSwHint: 'ತೆರೆಯಲು ಹೆಸರನ್ನು ಒತ್ತಿ. ಸ್ವಿಚ್ ಒತ್ತಿದರೆ ಮುಖಪುಟದಲ್ಲಿ ಕಾಣುತ್ತದೆ.', plMore: n => 'ಇನ್ನೂ ' + n + ' ಪ್ರಶ್ನೆ',
 adGParty: 'ಪಾರ್ಟಿ ಮೋಜು', adGCal: 'ಕ್ಯಾಲೆಂಡರ್ ಮತ್ತು ಹಬ್ಬಗಳು', adGHome: 'ಮನೆಯ ನೆರವು', adGCircle: 'ನಮ್ಮ ಬಳಗ', adGFamily: 'ನಮ್ಮ ಕುಟುಂಬದಿಂದ',
 adMyTitle: 'ನನ್ನ ಸೌಲಭ್ಯಗಳು', adMore: 'ಇನ್ನಷ್ಟು', adMoreS: 'ಎಲ್ಲವೂ ಉಚಿತ',
 adNudgeT: 'ನಿಮಗಾಗಿ ಉಚಿತ ಸೌಲಭ್ಯ', adTry: 'ನೋಡಿ', adLater: 'ಈಗ ಬೇಡ', adAdded: 'ಮುಖಪುಟಕ್ಕೆ ಸೇರಿಸಲಾಗಿದೆ',
@@ -56,7 +56,7 @@ dTip: ['ಅಡುಗೆಮನೆಯಲ್ಲಿ ತಿಂಗಳ ದಿನಸಿ�
 });
 Object.assign(W.hi, {
 tParty: 'पार्टी', tMoney: 'पैसा', tAddons: 'और सुविधाएँ',
-adTitle: 'और सुविधाएँ', adSub: 'सब मुफ़्त। जो पसंद हो उसे चालू करें — वह आपके होम पर दिखेगा।', adFree: 'मुफ़्त', adOn: 'होम पर है', adAdd: 'होम पर जोड़ें', adOpen: 'खोलें', adNew: 'नया',
+adTitle: 'और सुविधाएँ', adSub: 'सब मुफ़्त। जो पसंद हो उसे चालू करें — वह आपके होम पर दिखेगा।', adFree: 'मुफ़्त', adOn: 'होम पर है', adAdd: 'होम पर जोड़ें', adOpen: 'खोलें', adNew: 'नया', adSwHint: 'खोलने के लिए नाम दबाएँ। स्विच दबाने पर होम पर दिखेगा।', plMore: n => n + ' और सवाल',
 adGParty: 'पार्टी की मस्ती', adGCal: 'कैलेंडर और त्योहार', adGHome: 'घर की मदद', adGCircle: 'हमारा सर्कल', adGFamily: 'हमारे परिवार से',
 adMyTitle: 'मेरी सुविधाएँ', adMore: 'और सुविधाएँ', adMoreS: 'सब मुफ़्त',
 adNudgeT: 'आपके लिए मुफ़्त सुविधा', adTry: 'देखें', adLater: 'अभी नहीं', adAdded: 'होम पर जोड़ दिया',
