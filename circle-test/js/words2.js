@@ -2,7 +2,7 @@
 (() => { const W = window.KP.W;
 Object.assign(W.kn, {
 tChat: 'ಮಾತುಕತೆ', owner: 'ಮುಖ್ಯಸ್ಥೆ',
-joinTitle: 'ನಮ್ಮ ಬಳಗಕ್ಕೆ ಸೇರಿ', joinSub: 'ಮೊದಲ ಬಾರಿ ಮಾತ್ರ ನಿಮ್ಮ ಹೆಸರು ಮತ್ತು ಫೋನ್ ನಂಬರ್ ಹಾಕಿ.',
+joinTitle: 'ನಮ್ಮ ಬಳಗಕ್ಕೆ ಸೇರಿ', joinNoCircle: 'ಈ ಆಹ್ವಾನ ಲಿಂಕ್ ಸರಿಯಿಲ್ಲ. ಹೋಸ್ಟ್‌ನಿಂದ ಹೊಸ ಲಿಂಕ್ ಕೇಳಿ.', joinSub: 'ಮೊದಲ ಬಾರಿ ಮಾತ್ರ ನಿಮ್ಮ ಹೆಸರು ಮತ್ತು ಫೋನ್ ನಂಬರ್ ಹಾಕಿ.',
 joinName: 'ನಿಮ್ಮ ಹೆಸರು', joinPhone: 'ಫೋನ್ ನಂಬರ್ (10 ಅಂಕಿ)', joinBtn: 'ಸೇರಿ', wait: 'ಸ್ವಲ್ಪ ತಾಳಿ…',
 joinNeedName: 'ನಿಮ್ಮ ಹೆಸರು ಹಾಕಿ.', joinBadPhone: 'ಸರಿಯಾದ 10 ಅಂಕಿಯ ಫೋನ್ ನಂಬರ್ ಹಾಕಿ.',
 joinFail: 'ಸೇರಲು ಆಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಇದೆಯೇ ನೋಡಿ, ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
@@ -34,7 +34,7 @@ photoUpFail: 'ಕೆಲವು ಫೋಟೋ ಕಳುಹಿಸಲು ಆಗಲಿ
 });
 Object.assign(W.en, {
 tChat: 'Chat', owner: 'Admin',
-joinTitle: 'Join our circle', joinSub: 'Only the first time: type your name and phone number.',
+joinTitle: 'Join our circle', joinNoCircle: 'This invite link is not valid. Please ask your host for a new link.', joinSub: 'Only the first time: type your name and phone number.',
 joinName: 'Your name', joinPhone: 'Phone number (10 digits)', joinBtn: 'Join', wait: 'Please wait…',
 joinNeedName: 'Please type your name.', joinBadPhone: 'Please type a correct 10-digit phone number.',
 joinFail: 'Could not join. Check the internet and try again.',

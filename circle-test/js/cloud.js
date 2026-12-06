@@ -188,7 +188,7 @@ function subscribe() {
 /* ---------- joining (first open) ---------- */
 function joinScreen(offline) {
   let w = $('#join'); if (!w) { w = document.createElement('div'); w.id = 'join'; document.body.appendChild(w) }
-  w.innerHTML = `<div class="join-card"><img src="logo.png" alt="" class="join-logo"><h1>${esc(t('joinTitle'))}</h1><p class="muted">${esc(t('joinSub'))}</p>
+  w.innerHTML = `<div class="join-card"><img src="logo.png" alt="" class="join-logo"><h1>${esc(t('joinTitle'))}</h1><p class="join-circle" id="jCircle" hidden></p><p class="muted">${esc(t('joinSub'))}</p>
     <label class="lab" for="jName">${esc(t('joinName'))}</label><input id="jName" maxlength="40" autocomplete="name" value="${esc(raw.get('myName', '') || (KP.circle && KP.circle.myName) || '')}">
     <label class="lab" for="jPhone">${esc(t('joinPhone'))}</label><input id="jPhone" inputmode="numeric" autocomplete="tel" maxlength="18" placeholder="98xxxxxxxx" value="${esc(raw.get('myPhone', ''))}">
     <p class="small" id="jErr" style="color:var(--danger)" ${offline ? '' : 'hidden'}>${offline ? esc(t('joinOffline')) : ''}</p>
@@ -198,6 +198,10 @@ function joinScreen(offline) {
     <button class="btn ghost sm langBtn" id="jLang" type="button">${KP.nextLangLabel()}</button></div>`;
   w.hidden = false; document.body.classList.add('joining');
   const err = m => { const e = $('#jErr'); e.textContent = m; e.hidden = false };
+  /* show which circle she is joining (name comes from the server by the invite code) */
+  (async () => { try { if (!C.sb || !CID()) return; const { data, error } = await C.sb.rpc('circle_name', { cid: CID() }); if (error) return;
+    const el = $('#jCircle'); if (!el) return;
+    if (data) { el.textContent = '💐 ' + data; el.hidden = false; KP.setCircleName && KP.setCircleName(data) } else err(t('joinNoCircle')) } catch (e) {} })();
   $('#jLang').onclick = () => { KP.toggleLang(); joinScreen(offline) };
   $('#jLater').onclick = () => { w.hidden = true; document.body.classList.remove('joining') };
   $('#jGo').onclick = async () => {
