@@ -784,3 +784,7 @@ select.inp.sm{flex:0 0 70px}
 .dlink.dsecure{background:var(--gold-soft);border:1.5px solid var(--gold);font-weight:700;margin-bottom:8px}
 .kc-install{display:block;width:100%;margin:0 0 6px;padding:10px;border-radius:14px;border:1.5px dashed var(--gold);background:rgba(255,255,255,.1);color:var(--gold-soft);font:700 17px var(--f-body);cursor:pointer}
 .kc-err.ok{background:#E3F3EF;color:var(--emerald-deep)}
+.dlink.dkp.on{background:var(--soft-rose);font-weight:700}
+#dAllEdit{display:flex;align-items:center;gap:10px}#dAllEdit .grow{flex:1;text-align:left}
+.kc-mine{margin:14px 0 6px;display:flex;flex-direction:column;gap:8px}.kc-mine b{color:var(--gold-soft);font-size:17px}
+.kc-pill{padding:10px 14px;border-radius:14px;border:1.5px solid var(--gold);background:rgba(255,255,255,.1);color:#fff;font:700 17px var(--f-body);cursor:pointer}
