@@ -712,3 +712,4 @@ select.inp.sm{flex:0 0 70px}
 .cp-hero small{display:block;font-size:14px;color:#fff;margin:4px 0}
 .cp-hist{font-size:15px;padding:6px 0;border-bottom:1px dashed var(--line);display:flex;justify-content:space-between;gap:8px}
 .cp-note{background:var(--gold-soft,#FFF4D6);border-radius:12px;padding:10px 12px;font-size:15px;margin:8px 0}
+.join-circle{font:700 20px/1.3 var(--f-head);color:var(--wine);margin:2px 0 6px}
