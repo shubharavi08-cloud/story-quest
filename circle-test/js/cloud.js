@@ -149,7 +149,7 @@ KP.addCoins = async (src, n, what) => { try { if (!C.sb || !C.user) return 0; co
 
 /* ---------- who am I ---------- */
 async function checkAdmin() {
-  if (!C.sb || !C.user || C.user.is_anonymous) { C.admin = false }
+  if (!C.sb || !C.user) { C.admin = false }   // public version: the circle host is usually an anonymous login; the server (is_admin) decides
   else { try { const { data, error } = await C.sb.rpc('is_admin', { cid: CID() }); if (!error) C.admin = data === true } catch (e) {} }
   raw.set('isAdmin', C.admin); markBody(); return C.admin;
 }
@@ -224,6 +224,7 @@ KP.joinScreen = joinScreen;
 /* ---------- admin login ---------- */
 KP.hostLogin = () => {
   if (!C.sb) return;
+  if (C.admin && C.user && C.user.is_anonymous) { if (KP.secureEmail) KP.secureEmail(); return }   // a host on this phone only: never sign out (she would lose her circle); offer to secure with email instead
   if (C.admin) { ask(t('logoutQ'), t('logoutB'), logoutAdmin, t('logout')); return }
   const s = dlg.open(`<h3>${ic('key', '')} ${esc(t('hostLogin'))}</h3><p class="small muted">${esc(t('hostLoginSub'))}</p>
     <label class="lab" for="hEmail">${esc(t('email'))}</label><input id="hEmail" type="email" autocomplete="username" value="${esc(raw.get('adminEmail', ''))}">
