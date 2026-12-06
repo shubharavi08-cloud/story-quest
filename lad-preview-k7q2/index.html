@@ -623,10 +623,10 @@ header.top h1.foil,header.top.hero h1.foil{width:auto!important;max-width:100%;o
 header.top .hicons{flex:0 0 auto!important}header.top .hic{background:#00000059!important;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
 header.top h1.foil.two{white-space:normal!important;line-height:1.05!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;text-overflow:clip}
 /* run3: Indian scripts need a little more size to read like English */
-html[lang=kn] .tabs a,html[lang=hi] .tabs a{font-size:13px!important;line-height:1.15;font-weight:600;letter-spacing:0;white-space:nowrap}
-html[lang=kn] .stat span,html[lang=hi] .stat span,html[lang=kn] .tl>span>span,html[lang=hi] .tl>span>span{font-size:14px!important;line-height:1.25;font-weight:600}
-html[lang=kn] .tile,html[lang=hi] .tile{font-size:15px!important;line-height:1.3}
-@media(max-width:360px){html[lang=kn] .tabs a{font-size:12px!important}}`;document.head.appendChild(st)})();
+html[lang=kn] .tabs a,html[lang=hi] .tabs a,html[lang=ml] .tabs a{font-size:13px!important;line-height:1.15;font-weight:600;letter-spacing:0;white-space:nowrap}
+html[lang=kn] .stat span,html[lang=hi] .stat span,html[lang=ml] .stat span,html[lang=ml] .tl>span>span,html[lang=kn] .tl>span>span,html[lang=hi] .tl>span>span{font-size:14px!important;line-height:1.25;font-weight:600}
+html[lang=kn] .tile,html[lang=hi] .tile,html[lang=ml] .tile{font-size:15px!important;line-height:1.3}
+@media(max-width:360px){html[lang=kn] .tabs a,html[lang=ml] .tabs a{font-size:12px!important}}`;document.head.appendChild(st)})();
 /* ---------- colour themes: re-tint the green palette, keep the gold ---------- */
 const APPTHEMES={emerald:['Emerald & Gold',null,'#06402c'],royal:['Royal Blue & Gold',222,'#0b2a5c'],maroon:['Maroon & Gold',345,'#5c0f28'],teal:['Peacock Teal & Gold',188,'#0b4f5e'],purple:['Purple & Gold',272,'#3b1a5c']};
 let baseCSS=null;
@@ -660,7 +660,7 @@ function openBrand(first){const m=meta();let logo=m.logo||'',theme=m.theme||'eme
  <label for="bph">Your phone (for messages)</label><input id="bph" type="tel" inputmode="tel" value="${esc(m.myPhone||'')}" placeholder="10-digit mobile">
  <label>Logo</label><div class="brandlogo"><img id="blogo" alt="Logo preview" src="${logo||MONO()}"><label class="btn sm ghost" style="margin:0">Choose logo<input type="file" id="blf" accept="image/*" style="display:none"></label>${logo?'<button type="button" class="btn sm ghost" id="blx">Remove</button>':''}</div>
  <label>Colour</label><div class="themes">${Object.entries(APPTHEMES).map(([k,v])=>`<button type="button" data-th="${k}" class="${k===theme?'on':''}" style="background:linear-gradient(135deg,${v[2]} 55%,#e2b847 55%)" aria-label="${v[0]}" title="${v[0]}"></button>`).join('')}</div>
- <label for="blang">Language</label><select id="blang"><option value="en">English</option><option value="kn">ಕನ್ನಡ Kannada</option><option value="hi">हिन्दी Hindi</option></select>
+ <label for="blang">Language</label><select id="blang"><option value="en">English</option><option value="kn">ಕನ್ನಡ Kannada</option><option value="hi">हिन्दी Hindi</option><option value="ml">മലയാളം Malayalam</option></select>
  <label for="bunit">Type loan amounts in</label><select id="bunit"><option value="l">Lakh (25 = ₹25 lakh)</option><option value="cr">Crore (1.5 = ₹1.5 crore)</option></select>`,
  ()=>{const biz=$('#bbiz').value.trim();if(!biz){toast('Type your business name');return false}
   save({...meta(),me:$('#bme').value.trim(),biz,tag:$('#btag').value.trim(),myPhone:$('#bph').value.trim(),logo,theme,lang:$('#blang').value,unit:$('#bunit').value,setup:1});if(typeof CI!=='undefined')for(const k in CI)delete CI[k];
@@ -709,7 +709,7 @@ function openInstall(){const p=plat();
  const w=sheet('Install on your phone',body,null);w.querySelector('[data-x]').textContent='Close';
  w.querySelector('.lad-instnow')?.addEventListener('click',async()=>{if(!BIP)return;const e=BIP;BIP=null;try{e.prompt();const r=await e.userChoice;if(r&&r.outcome==='accepted'){w.remove();toast('Installed on your phone')}}catch(x){}});
  return w}
-function instHint(){try{if(tab!=='today'||isStandalone()||!meta().setup||meta().instHide)return;const hb=document.querySelector('#view .homebox');if(!hb||hb.querySelector('.lad-hint'))return;
+function instHint(){try{if(tab!=='today'||isStandalone()||!meta().setup||meta().instHide)return;const hb=document.querySelector('#view .homebox');if(!hb||hb.querySelector('.lad-hint:not(.lad-tiphint)'))return;
  const d=document.createElement('div');d.className='bkban lad-hint';d.innerHTML=`${ICO_PHONE}<span>Put this app on your home screen – it opens like a normal app.</span><button type="button" class="btn sm gold" data-inst>Show me</button><button type="button" class="lad-hx" data-ih aria-label="Hide">✕</button>`;hb.prepend(d)}catch(e){}}
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#instbtn,[data-inst],[data-ih]');if(!t)return;e.preventDefault();
  if(t.hasAttribute('data-ih')){save({...meta(),instHide:1});t.closest('.lad-hint')?.remove();toast('Hidden – find it later in More › Install on phone');return}openInstall()});
@@ -728,6 +728,47 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
 .lad-hint>.lad-i{grid-area:i;color:#8a6a1c;width:28px;height:28px}.lad-hint>span{grid-area:t;min-width:0}
 .lad-hint>[data-inst]{grid-area:b;justify-self:start}.lad-hint>.lad-hx{grid-area:x}
 .lad-hx{background:none;border:0;color:inherit;font-size:18px;line-height:1;padding:6px;cursor:pointer;opacity:.8}`;document.head.appendChild(st)})();
+/* ---------- run7: Quick tips – 4-card first-use tour (Home card + More strip), all languages ---------- */
+const TIPS=[
+ {c:['#1f7a52','#0b4a30'],i:'<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="12" width="36" height="28" rx="5" fill="#fff6d6"/><path d="M6 17a5 5 0 0 1 5-5h9l4 5h13a5 5 0 0 1 5 5" fill="#f3c74f"/><path d="M14 30h20M14 35h12" stroke="#0b4a30" stroke-width="3" stroke-linecap="round"/><circle cx="37" cy="13" r="8" fill="#e2b847"/><path d="M37 9v8M33 13h8" stroke="#3d2a05" stroke-width="2.6" stroke-linecap="round"/></svg>',
+  t:'Add every loan case',d:'Tap + New case. Move it through the stages: Discussion → Follow up → Documents → Logged in → Sanctioned → SUD → Disbursed.'},
+ {c:['#1d6fa8','#0c3d66'],i:'<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="26" height="34" rx="4" fill="#fff"/><path d="M15 14h14M15 20h14M15 26h9" stroke="#0c3d66" stroke-width="2.6" stroke-linecap="round"/><path d="m14 31 3 3 5-6" fill="none" stroke="#1f9d55" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="35" cy="34" r="10" fill="#25d366"/><path d="M30.5 38.5 31.6 35a5.2 5.2 0 1 1 2 2z" fill="#fff"/></svg>',
+  t:'Send the document list',d:'More › Document checklists: pick the loan type, tick what the customer must bring, and send it on WhatsApp.'},
+ {c:['#b4436e','#6e1d3f'],i:'<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="24" width="32" height="16" rx="4" fill="#ffd7e6"/><rect x="8" y="24" width="32" height="6" rx="3" fill="#f7a8c6"/><path d="M16 24v-6M24 24v-6M32 24v-6" stroke="#fff6d6" stroke-width="3"/><path d="M16 13c-2 2 0 4 0 4s2-2 0-4zM24 13c-2 2 0 4 0 4s2-2 0-4zM32 13c-2 2 0 4 0 4s2-2 0-4z" fill="#f3c74f" stroke="#f3c74f" stroke-width="2"/></svg>',
+  t:'Never miss a birthday',d:'Add birthdays and anniversaries once. Every year at 6:30 am your phone reminds you, with ready wishes and the name filled in.'},
+ {c:['#8a6a1c','#4a3508'],i:'<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="21" width="28" height="21" rx="5" fill="#f3c74f"/><path d="M16 21v-5a8 8 0 0 1 16 0v5" fill="none" stroke="#fff6d6" stroke-width="4"/><circle cx="24" cy="30" r="3.4" fill="#4a3508"/><path d="M24 33v4" stroke="#4a3508" stroke-width="3" stroke-linecap="round"/></svg>',
+  t:'Your earnings stay private',d:'Earnings hide behind your PIN. All data stays on this phone – save a backup to Google Drive every week.'}];
+function openTips(){let k=0;const w=sheet('Quick tips','<div class="lad-tip"></div>',null);const x=w.querySelector('[data-x]');x.textContent='Close';
+ const row=x.parentElement;const bk=document.createElement('button');bk.type='button';bk.className='btn ghost grow';bk.dataset.tb=1;bk.textContent='Back';
+ const nx=document.createElement('button');nx.type='button';nx.className='btn gold grow';nx.dataset.tn=1;row.append(bk,nx);
+ const draw=()=>{const T=TIPS[k];w.querySelector('.lad-tip').innerHTML=`<div class="lad-tipart" style="background:linear-gradient(135deg,${T.c[0]},${T.c[1]})"><span class="lad-tipico">${T.i}</span><b class="lad-tipn">${k+1} / ${TIPS.length}</b></div><h4>${T.t}</h4><p>${T.d}</p><div class="lad-dots">${TIPS.map((_,j)=>`<i class="${j===k?'on':''}"></i>`).join('')}</div>`;
+  bk.hidden=k===0;nx.textContent=k===TIPS.length-1?'Done':'Next';x.hidden=k===TIPS.length-1};
+ bk.onclick=()=>{if(k>0){k--;draw()}};
+ nx.onclick=()=>{if(k<TIPS.length-1){k++;draw()}else{save({...meta(),tourDone:1});w.remove();document.querySelectorAll('.lad-tiphint').forEach(e=>e.remove())}};
+ draw();return w}
+function tipsHook(){try{const m=meta();if(!m.setup)return;
+ if(tab==='today'&&!m.tourDone){const hb=document.querySelector('#view .homebox');if(hb&&!hb.querySelector('.lad-tiphint')){const d=document.createElement('div');d.className='bkban lad-hint lad-tiphint';
+  d.innerHTML=`<svg viewBox="0 0 24 24" class="lad-i" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>New here? 4 quick tips to get started.</span><button type="button" class="btn sm gold" data-tips>Show tips</button><button type="button" class="lad-hx" data-tx aria-label="Hide">✕</button>`;
+  const ih=hb.querySelector('.lad-hint');ih?ih.after(d):hb.prepend(d)}}
+ if(tab==='more'&&!page&&!sub){const t=document.querySelector('#instbtn')?.parentElement;if(t&&!document.querySelector('#view .lad-tipbar')){const b=document.createElement('button');b.type='button';b.className='lad-tipbar';b.dataset.tips=1;
+  b.innerHTML=`<svg viewBox="0 0 24 24" class="lad-i" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.5 9.3a2.6 2.6 0 1 1 3.6 2.4c-.7.3-1.1.9-1.1 1.6v.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.2" r="1.2" fill="currentColor"/></svg><span>Quick tips</span><span class="lad-tipgo">›</span>`;t.after(b)}}}catch(e){}}
+{const _ih=instHint;instHint=function(){_ih();tipsHook()}}
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-tips],[data-tx]');if(!t)return;e.preventDefault();
+ if(t.hasAttribute('data-tx')){save({...meta(),tourDone:1});t.closest('.lad-tiphint')?.remove();toast('Hidden – find it later in More › Quick tips');return}openTips()});
+(()=>{const st=document.createElement('style');st.textContent=`
+.lad-tipart{position:relative;height:132px;border-radius:16px;display:grid;place-items:center;overflow:hidden;box-shadow:inset 0 -18px 30px #0003}
+.lad-tipart::before,.lad-tipart::after{content:"";position:absolute;border-radius:50%;background:#ffffff1f}
+.lad-tipart::before{width:150px;height:150px;left:-40px;top:-60px}.lad-tipart::after{width:110px;height:110px;right:-30px;bottom:-50px;background:#f3c74f33}
+.lad-tipico{position:relative;z-index:1;width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffffff40,#ffffff12);border:2px solid #f3d77a;display:grid;place-items:center;box-shadow:0 6px 16px #0005}
+.lad-tipico svg{width:56px;height:56px}
+.lad-tipn{position:absolute;z-index:1;right:10px;top:8px;font-size:13px;color:#fff3c4;background:#0004;border-radius:10px;padding:2px 8px}
+.lad-tip h4{margin:14px 0 6px;font-size:19px;color:#0b3d24;line-height:1.3}
+.lad-tip p{margin:0;font-size:16px;line-height:1.5;color:#1b2a20;font-weight:500;min-height:72px}
+.lad-dots{display:flex;gap:6px;justify-content:center;margin-top:12px}.lad-dots i{width:8px;height:8px;border-radius:50%;background:#d9c58e}.lad-dots i.on{width:22px;border-radius:5px;background:linear-gradient(90deg,#f7dd7c,#b8862b)}
+[data-tb][hidden],[data-x][hidden]{display:none!important}
+.lad-hint>[data-tips]{grid-area:b;justify-self:start;max-width:100%;white-space:normal}
+.lad-tipbar{display:flex;align-items:center;gap:10px;width:100%;margin:12px 0 4px;padding:12px 14px;border-radius:14px;border:1px solid #d9c58e;background:linear-gradient(135deg,#fff6d6,#f6e3a6);color:#3d2a05;font-size:16px;font-weight:700;cursor:pointer;text-align:left;box-shadow:0 3px 10px #1d5a3a14}
+.lad-tipbar>span:nth-child(2){flex:1}.lad-tipbar .lad-i{color:#8a6a1c}.lad-tipgo{font-size:22px;line-height:1;color:#8a6a1c}`;document.head.appendChild(st)})();
 
 /* ===== Loan Agent Desk i18n: English source strings -> Kannada / Hindi (draft v1, 6 Dec 2026; native check pending) =====
    Bank document names, loan types inside checklists, dates and people's names stay in English (banks use English names). */
@@ -901,6 +942,7 @@ const I18N_RX=[
  [/^\. (.+)$/,m=>'. '+(trStr(m[1],'kn')||m[1]),m=>'. '+(trStr(m[1],'hi')||m[1])],
  [/^Cases:$/,()=>'ಕೇಸ್‌ಗಳು:',()=>'केस:'],
 ];
+const TILESHORT={};
 const TABSHORT={kn:{Home:'ಮುಖಪುಟ',Cases:'ಕೇಸ್',Contacts:'ಸಂಪರ್ಕ',Wishes:'ಶುಭಾಶಯ',Reports:'ವರದಿ',More:'ಇನ್ನಷ್ಟು'},hi:{}};
 I18N_ROWS.push(
 ['Install on phone','ಫೋನ್‌ಗೆ ಇನ್‌ಸ್ಟಾಲ್','फ़ोन पर इंस्टॉल'],['Install on your phone','ನಿಮ್ಮ ಫೋನ್‌ಗೆ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ','अपने फ़ोन पर इंस्टॉल करें'],
@@ -919,17 +961,186 @@ I18N_ROWS.push(
 ['Put this app on your home screen – it opens like a normal app.','ಈ ಆಪ್ ಅನ್ನು ಹೋಮ್ ಸ್ಕ್ರೀನ್‌ಗೆ ಸೇರಿಸಿ – ಸಾಮಾನ್ಯ ಆಪ್‌ನಂತೆ ತೆರೆಯುತ್ತದೆ.','इस ऐप को होम स्क्रीन पर रखें – यह आम ऐप की तरह खुलेगा।'],
 ['Show me','ತೋರಿಸಿ','दिखाएँ'],['Hide','ಮರೆಮಾಡಿ','छिपाएँ'],
 ['Hidden – find it later in More › Install on phone','ಮರೆಮಾಡಲಾಗಿದೆ – ನಂತರ ಇನ್ನಷ್ಟು › ಫೋನ್‌ಗೆ ಇನ್‌ಸ್ಟಾಲ್ ನಲ್ಲಿ ಸಿಗುತ್ತದೆ','छिपा दिया – बाद में और › फ़ोन पर इंस्टॉल में मिलेगा']);
+I18N_ROWS.push(
+['Quick tips','ಉಪಯುಕ್ತ ಸಲಹೆಗಳು','झटपट सुझाव'],['Back','ಹಿಂದೆ','पीछे'],['Next','ಮುಂದೆ','आगे'],['Show tips','ಸಲಹೆ ತೋರಿಸಿ','सुझाव देखें'],
+['New here? 4 quick tips to get started.','ಹೊಸಬರೇ? ಶುರು ಮಾಡಲು 4 ಸುಲಭ ಸಲಹೆಗಳು.','नए हैं? शुरू करने के लिए 4 आसान सुझाव।'],
+['Hidden – find it later in More › Quick tips','ಮರೆಮಾಡಲಾಗಿದೆ – ನಂತರ ಇನ್ನಷ್ಟು › ಉಪಯುಕ್ತ ಸಲಹೆಗಳು ನಲ್ಲಿ ಸಿಗುತ್ತದೆ','छिपा दिया – बाद में और › झटपट सुझाव में मिलेगा'],
+['Add every loan case','ಪ್ರತಿ ಸಾಲದ ಕೇಸ್ ಸೇರಿಸಿ','हर लोन केस जोड़ें'],
+['Tap + New case. Move it through the stages: Discussion → Follow up → Documents → Logged in → Sanctioned → SUD → Disbursed.','+ ಹೊಸ ಕೇಸ್ ಒತ್ತಿ. ಹಂತಗಳಲ್ಲಿ ಮುಂದೆ ಸಾಗಿಸಿ: ಚರ್ಚೆ → ಫಾಲೋ-ಅಪ್ → ದಾಖಲೆಗಳು → ಲಾಗಿನ್ → ಮಂಜೂರು → SUD → ವಿತರಣೆ.','+ नया केस दबाएँ। इसे चरणों में आगे बढ़ाएँ: बातचीत → फ़ॉलो-अप → दस्तावेज़ → लॉग-इन → मंज़ूर → SUD → वितरित।'],
+['Send the document list','ದಾಖಲೆ ಪಟ್ಟಿ ಕಳುಹಿಸಿ','दस्तावेज़ सूची भेजें'],
+['More › Document checklists: pick the loan type, tick what the customer must bring, and send it on WhatsApp.','ಇನ್ನಷ್ಟು › ದಾಖಲೆ ಪಟ್ಟಿಗಳು: ಸಾಲದ ಪ್ರಕಾರ ಆರಿಸಿ, ಗ್ರಾಹಕರು ತರಬೇಕಾದವನ್ನು ಗುರುತಿಸಿ, WhatsApp ನಲ್ಲಿ ಕಳುಹಿಸಿ.','और › दस्तावेज़ सूचियाँ: लोन का प्रकार चुनें, ग्राहक को जो लाना है उस पर टिक करें, और WhatsApp पर भेजें।'],
+['Never miss a birthday','ಯಾವ ಹುಟ್ಟುಹಬ್ಬವೂ ತಪ್ಪದು','कोई जन्मदिन न छूटे'],
+['Add birthdays and anniversaries once. Every year at 6:30 am your phone reminds you, with ready wishes and the name filled in.','ಹುಟ್ಟುಹಬ್ಬ, ವಾರ್ಷಿಕೋತ್ಸವಗಳನ್ನು ಒಮ್ಮೆ ಸೇರಿಸಿ. ಪ್ರತಿ ವರ್ಷ ಬೆಳಿಗ್ಗೆ 6:30ಕ್ಕೆ ಫೋನ್ ನೆನಪಿಸುತ್ತದೆ – ಹೆಸರು ತುಂಬಿದ ಸಿದ್ಧ ಶುಭಾಶಯಗಳೊಂದಿಗೆ.','जन्मदिन और सालगिरह एक बार जोड़ें। हर साल सुबह 6:30 बजे फ़ोन याद दिलाएगा – नाम भरी तैयार शुभकामनाओं के साथ।'],
+['Your earnings stay private','ನಿಮ್ಮ ಆದಾಯ ಖಾಸಗಿಯಾಗಿರುತ್ತದೆ','आपकी कमाई निजी रहती है'],
+['Earnings hide behind your PIN. All data stays on this phone – save a backup to Google Drive every week.','ಆದಾಯ ನಿಮ್ಮ PIN ಹಿಂದೆ ಮರೆಯಾಗಿರುತ್ತದೆ. ಎಲ್ಲಾ ಮಾಹಿತಿ ಈ ಫೋನ್‌ನಲ್ಲೇ ಇರುತ್ತದೆ – ಪ್ರತಿ ವಾರ Google Drive ಗೆ ಬ್ಯಾಕಪ್ ಉಳಿಸಿ.','कमाई आपके PIN के पीछे छिपी रहती है। सारा डेटा इसी फ़ोन में रहता है – हर हफ़्ते Google Drive पर बैकअप सेव करें।']);
 const I18N={kn:{},hi:{}};I18N_ROWS.forEach(([e,k,h])=>{I18N.kn[e]=k;I18N.hi[e]=h});
 const LANG=()=>{try{return (typeof R!=='undefined'&&R.meta&&R.meta.lang)||'en'}catch(e){return 'en'}};
 function trStr(s,L){const d=I18N[L];if(!d)return null;const t=s.trim();if(!t)return null;if(d[t]!=null)return s.replace(t,d[t]);
+ if(L==='ml'){for(const r of (typeof ML_RX!=='undefined'?ML_RX:[])){const m=t.match(r[0]);if(m)return s.replace(t,r[1](m))}return null}
  for(const r of I18N_RX){const m=t.match(r[0]);if(m)return s.replace(t,(L==='kn'?r[1]:r[2])(m))}return null}
 function trTree(root){const L=LANG();if(L==='en'||!root)return;
  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement&&n.parentElement.closest('script,style,svg,.gcard,.ditem,.dsech,.loangrid,textarea,[data-notr]')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
  const ns=[];let n;while(n=w.nextNode())ns.push(n);
- ns.forEach(n=>{if(n.parentElement.tagName==='OPTION'){const o=n.parentElement;if(!o.hasAttribute('value'))o.setAttribute('value',o.textContent)}const tb=n.parentElement.closest('.tabs')&&TABSHORT[L]&&TABSHORT[L][n.nodeValue.trim()];const v=tb||trStr(n.nodeValue,L);if(v!=null&&v!==n.nodeValue)n.nodeValue=v});
+ ns.forEach(n=>{if(n.parentElement.tagName==='OPTION'){const o=n.parentElement;if(!o.hasAttribute('value'))o.setAttribute('value',o.textContent)}const tb=(n.parentElement.closest('.tabs')&&TABSHORT[L]&&TABSHORT[L][n.nodeValue.trim()])||(n.parentElement.closest('.tile')&&TILESHORT[L]&&TILESHORT[L][n.nodeValue.trim()]);const v=tb||trStr(n.nodeValue,L);if(v!=null&&v!==n.nodeValue)n.nodeValue=v});
  (root.querySelectorAll?root.querySelectorAll('[placeholder],[aria-label]'):[]).forEach(e=>{['placeholder','aria-label'].forEach(a=>{const x=e.getAttribute(a);if(x){const v=trStr(x,L);if(v!=null)e.setAttribute(a,v)}})});
  document.documentElement.lang=L}
 let trQ=false;new MutationObserver(()=>{if(trQ)return;trQ=true;requestAnimationFrame(()=>{trQ=false;trTree(document.body)})}).observe(document.documentElement,{childList:true,subtree:true});
+
+/* ===== Loan Agent Desk i18n: Malayalam column (draft v1, run 7, 6 Dec 2026; native check pending) =====
+   Same rules as i18n.js: bank document names, checklist loan types, dates and names stay in English. */
+const ML_ROWS=[
+['Home','ഹോം'],['Cases','കേസുകൾ'],['Contacts','കോൺടാക്റ്റുകൾ'],['Wishes','ആശംസകൾ'],['Reports','റിപ്പോർട്ടുകൾ'],['More','കൂടുതൽ'],
+['Saved on this phone','ഈ ഫോണിൽ സേവ് ചെയ്തു'],['Not saving','സേവ് ആകുന്നില്ല'],
+['Good morning','സുപ്രഭാതം'],['Good afternoon','ശുഭ ഉച്ച'],['Good evening','ശുഭ സായാഹ്നം'],
+['Here’s your overview for today.','ഇന്നത്തെ നിങ്ങളുടെ ജോലിയുടെ ചുരുക്കം.'],
+['Active cases','സജീവ കേസുകൾ'],['Follow-ups due','ബാക്കി ഫോളോ-അപ്പുകൾ'],['Overdue','വൈകിയവ'],['Wishes today','ഇന്നത്തെ ആശംസകൾ'],
+['Quick actions','പെട്ടെന്നുള്ള ജോലികൾ'],['New case','പുതിയ കേസ്'],['Add follow-up','ഫോളോ-അപ്പ് ചേർക്കുക'],['Log call','കോൾ രേഖപ്പെടുത്തുക'],
+['Add contact','കോൺടാക്റ്റ് ചേർക്കുക'],['Add wish','ആശംസ ചേർക്കുക'],['Doc checklist','രേഖകളുടെ പട്ടിക'],
+['Today’s planner','ഇന്നത്തെ പ്ലാനർ'],['Nothing planned for today.','ഇന്ന് ഒന്നും പ്ലാൻ ചെയ്തിട്ടില്ല.'],
+['Add a task, follow-up or meeting to stay on track.','ഒരു ജോലി, ഫോളോ-അപ്പ് അല്ലെങ്കിൽ മീറ്റിംഗ് ചേർക്കുക.'],
+['Add task / meeting / call','ജോലി / മീറ്റിംഗ് / കോൾ ചേർക്കുക'],
+['Sun','ഞായർ'],['Mon','തിങ്കൾ'],['Tue','ചൊവ്വ'],['Wed','ബുധൻ'],['Thu','വ്യാഴം'],['Fri','വെള്ളി'],['Sat','ശനി'],
+['Today at a glance','ഇന്ന് ഒറ്റനോട്ടത്തിൽ'],['Tasks','ജോലികൾ'],['Calls','കോളുകൾ'],['Meetings','മീറ്റിംഗുകൾ'],['Follow-ups','ഫോളോ-അപ്പുകൾ'],['· none today','· ഇന്ന് ഒന്നുമില്ല'],
+['Welcome! Set up your desk','സ്വാഗതം! നിങ്ങളുടെ ഡെസ്ക് തയ്യാറാക്കൂ'],['Your business details','നിങ്ങളുടെ ബിസിനസ് വിവരങ്ങൾ'],
+['Your name and logo appear on the app, wishes and messages. Everything stays private on this phone.','നിങ്ങളുടെ പേരും ലോഗോയും ആപ്പിലും ആശംസകളിലും സന്ദേശങ്ങളിലും വരും. എല്ലാം ഈ ഫോണിൽ സ്വകാര്യമായി ഇരിക്കും.'],
+['Your name','നിങ്ങളുടെ പേര്'],['Business name','ബിസിനസിന്റെ പേര്'],['Tagline (optional)','ടാഗ്‌ലൈൻ (ആവശ്യമെങ്കിൽ)'],['Your phone (for messages)','നിങ്ങളുടെ ഫോൺ (സന്ദേശങ്ങൾക്ക്)'],
+['Logo','ലോഗോ'],['Choose logo','ലോഗോ തിരഞ്ഞെടുക്കുക'],['Remove','നീക്കം ചെയ്യുക'],['Colour','നിറം'],['Language','ഭാഷ'],['Later','പിന്നീട്'],['Start','തുടങ്ങുക'],
+['10-digit mobile','10 അക്ക മൊബൈൽ'],['No backup yet. Save a copy to Google Drive.','ഇതുവരെ ബാക്കപ്പ് ഇല്ല. Google Drive-ൽ ഒരു കോപ്പി സേവ് ചെയ്യുക.'],['Back up now','ഇപ്പോൾ ബാക്കപ്പ് ചെയ്യുക'],
+['Call','വിളിക്കുക'],['Open case','കേസ് തുറക്കുക'],['Saved','സേവ് ചെയ്തു'],['Active','സജീവം'],
+['Discussion','ചർച്ച'],['Follow up','ഫോളോ അപ്പ്'],['Documents collected','രേഖകൾ ശേഖരിച്ചു'],['Logged in','ലോഗിൻ ചെയ്തു'],['Sanctioned','അനുവദിച്ചു'],
+['SUD – Sanctioned undisbursed','SUD – അനുവദിച്ചു, വിതരണം ചെയ്തിട്ടില്ല'],['Disbursed','വിതരണം ചെയ്തു'],['Rejected','നിരസിച്ചു'],['Closed','അടച്ചു'],['All','എല്ലാം'],
+['Edit','തിരുത്തുക'],['Delete','ഡിലീറ്റ് ചെയ്യുക'],['+ New case','+ പുതിയ കേസ്'],['Search client, loan or note','ക്ലയന്റ്, ലോൺ അല്ലെങ്കിൽ കുറിപ്പ് തിരയുക'],
+['+ Add client','+ ക്ലയന്റിനെ ചേർക്കുക'],['Search name, business or number','പേര്, ബിസിനസ് അല്ലെങ്കിൽ നമ്പർ തിരയുക'],['Search name, bank or number','പേര്, ബാങ്ക് അല്ലെങ്കിൽ നമ്പർ തിരയുക'],
+['No bank contacts yet.','ഇതുവരെ ബാങ്ക് കോൺടാക്റ്റുകൾ ഇല്ല.'],['+ Add bank','+ ബാങ്ക് ചേർക്കുക'],['Birthdays & events','ജന്മദിനങ്ങളും ചടങ്ങുകളും'],
+['Add all to phone calendar (6:30 am reminders)','എല്ലാം ഫോൺ കലണ്ടറിൽ ചേർക്കുക (രാവിലെ 6:30 ഓർമ്മപ്പെടുത്തൽ)'],
+['Import birthdays (Facebook export, contacts, Excel)','ജന്മദിനങ്ങൾ ഇംപോർട്ട് ചെയ്യുക (Facebook, കോൺടാക്റ്റുകൾ, Excel)'],
+['No birthdays added yet.','ഇതുവരെ ജന്മദിനങ്ങൾ ചേർത്തിട്ടില്ല.'],['+ Add birthday','+ ജന്മദിനം ചേർക്കുക'],['Wish','ആശംസിക്കുക'],['Today','ഇന്ന്'],['Tomorrow','നാളെ'],
+['Success rate','വിജയ നിരക്ക്'],['sanctioned + SUD + disbursed, out of decided cases','തീരുമാനമായ കേസുകളിൽ അനുവദിച്ചത് + SUD + വിതരണം ചെയ്തത്'],
+['All cases','എല്ലാ കേസുകളും'],['Cases by stage – number and value','ഘട്ടം തിരിച്ച് കേസുകൾ – എണ്ണവും തുകയും'],['New cases per month','ഓരോ മാസത്തെയും പുതിയ കേസുകൾ'],['Banks','ബാങ്കുകൾ'],
+['Bank results appear once cases have banks added.','കേസുകളിൽ ബാങ്കുകൾ ചേർത്താൽ ബാങ്ക് ഫലങ്ങൾ കാണാം.'],
+['Earnings totals are under More → Earnings, behind your PIN.','വരുമാനത്തിന്റെ ആകെത്തുക കൂടുതൽ → വരുമാനം എന്നതിൽ, നിങ്ങളുടെ PIN-ന് പിന്നിൽ.'],
+['Document checklists','രേഖകളുടെ പട്ടികകൾ'],['Reminders & notes','ഓർമ്മപ്പെടുത്തലും കുറിപ്പുകളും'],['Calculators','കാൽക്കുലേറ്ററുകൾ'],['Earnings','വരുമാനം'],
+['Backup to Drive','Drive-ലേക്ക് ബാക്കപ്പ്'],['Profile & status','പ്രൊഫൈലും സ്റ്റാറ്റസും'],['Change PIN','PIN മാറ്റുക'],['Wish message','ആശംസാ സന്ദേശം'],['Your status:','നിങ്ങളുടെ സ്റ്റാറ്റസ്:'],
+['Your cases, contacts and earnings are stored only on this phone – nobody else, not even us, can see them. Back up every week so a lost or changed phone loses nothing.','നിങ്ങളുടെ കേസുകൾ, കോൺടാക്റ്റുകൾ, വരുമാനം എന്നിവ ഈ ഫോണിൽ മാത്രമാണ് – മറ്റാർക്കും, ഞങ്ങൾക്കു പോലും, കാണാൻ കഴിയില്ല. ഫോൺ നഷ്ടപ്പെട്ടാലും മാറ്റിയാലും ഒന്നും പോകാതിരിക്കാൻ എല്ലാ ആഴ്ചയും ബാക്കപ്പ് ചെയ്യുക.'],
+['‹ More','‹ കൂടുതൽ'],['Loan document checklists','ലോൺ രേഖകളുടെ പട്ടികകൾ'],
+['Pick the loan type, tick the documents this customer needs, then send the list on WhatsApp.','ലോൺ തരം തിരഞ്ഞെടുക്കുക, ഈ ഉപഭോക്താവിന് വേണ്ട രേഖകൾ ടിക്ക് ചെയ്യുക, എന്നിട്ട് പട്ടിക WhatsApp-ൽ അയക്കുക.'],
+['Select all','എല്ലാം തിരഞ്ഞെടുക്കുക'],['Clear','മായ്ക്കുക'],
+['Indicative list from the published checklists of major Indian banks. Each bank may ask for more.','പ്രധാന ഇന്ത്യൻ ബാങ്കുകളുടെ പ്രസിദ്ധീകരിച്ച പട്ടികകളിൽ നിന്നുള്ള സൂചനാ പട്ടിക. ഓരോ ബാങ്കും കൂടുതൽ ചോദിച്ചേക്കാം.'],
+['Send / add ▸','അയക്കുക / ചേർക്കുക ▸'],['Send to','ആർക്ക് അയക്കണം'],['Type a number below…','താഴെ ഒരു നമ്പർ ടൈപ്പ് ചെയ്യുക…'],['Customer name','ഉപഭോക്താവിന്റെ പേര്'],
+['WhatsApp number','WhatsApp നമ്പർ'],['Send on WhatsApp','WhatsApp-ൽ അയക്കുക'],['Copy list','പട്ടിക കോപ്പി ചെയ്യുക'],['Or add these to a case','അല്ലെങ്കിൽ ഇവ ഒരു കേസിൽ ചേർക്കുക'],
+['Choose a case…','ഒരു കേസ് തിരഞ്ഞെടുക്കുക…'],['Add to case','കേസിൽ ചേർക്കുക'],['Anything to remember','ഓർക്കേണ്ട കാര്യം'],['Remind me on (optional)','ഓർമ്മിപ്പിക്കേണ്ട ദിവസം (ആവശ്യമെങ്കിൽ)'],
+['At what time','ഏത് സമയത്ത്'],['Save','സേവ് ചെയ്യുക'],['No notes yet.','ഇതുവരെ കുറിപ്പുകൾ ഇല്ല.'],
+['Loan EMI','ലോൺ EMI'],['Loan eligibility','ലോൺ യോഗ്യത'],['Compound interest','കൂട്ടുപലിശ'],['Bank (simple) interest','ബാങ്ക് (സാധാരണ) പലിശ'],['Fixed deposit','സ്ഥിര നിക്ഷേപം'],['Recurring deposit','ആവർത്തന നിക്ഷേപം'],
+['Loan amount (₹ crore)','ലോൺ തുക (₹ കോടി)'],['Loan amount (₹ lakh)','ലോൺ തുക (₹ ലക്ഷം)'],['Principal (₹ lakh)','മുതൽ (₹ ലക്ഷം)'],['Deposit (₹ lakh)','നിക്ഷേപം (₹ ലക്ഷം)'],
+['Type loan amounts in','ലോൺ തുക ടൈപ്പ് ചെയ്യേണ്ടത്'],['Lakh (25 = ₹25 lakh)','ലക്ഷം (25 = ₹25 ലക്ഷം)'],['Crore (1.5 = ₹1.5 crore)','കോടി (1.5 = ₹1.5 കോടി)'],['e.g. 25 = 25 lakh','ഉദാ. 25 = 25 ലക്ഷം'],
+['Interest rate (% per year)','പലിശ നിരക്ക് (% വർഷത്തിൽ)'],['Tenure (years)','കാലാവധി (വർഷം)'],['Monthly EMI','മാസ EMI'],['Total interest','ആകെ പലിശ'],['Total payment','ആകെ അടവ്'],
+['Estimates for discussion with clients. Actual bank figures depend on the bank’s rate, fees and rounding.','ക്ലയന്റുകളുമായി ചർച്ചയ്ക്കുള്ള ഏകദേശ കണക്ക്. യഥാർത്ഥ തുക ബാങ്കിന്റെ നിരക്ക്, ഫീസ്, റൗണ്ടിംഗ് എന്നിവ അനുസരിച്ചിരിക്കും.'],
+['Net monthly income (₹)','മാസ അറ്റ വരുമാനം (₹)'],['Existing EMIs per month (₹)','നിലവിലെ മാസ EMI-കൾ (₹)'],['Monthly deposit (₹)','മാസ നിക്ഷേപം (₹)'],
+['Net monthly income (₹ lakh)','മാസ അറ്റ വരുമാനം (₹ ലക്ഷം)'],['Existing EMIs per month (₹ lakh)','നിലവിലെ മാസ EMI-കൾ (₹ ലക്ഷം)'],
+['FOIR – share of income for EMIs (%)','FOIR – EMI-ക്കുള്ള വരുമാന വിഹിതം (%)'],['Interest rate (%)','പലിശ നിരക്ക് (%)'],['Eligible loan','യോഗ്യമായ ലോൺ'],['EMI capacity','EMI ശേഷി'],
+['Principal (₹ crore)','മുതൽ (₹ കോടി)'],['Rate (% per year)','നിരക്ക് (% വർഷത്തിൽ)'],['Years','വർഷങ്ങൾ'],['Compounded times per year (1, 2, 4 or 12)','വർഷത്തിൽ കൂട്ടുന്ന തവണ (1, 2, 4 അല്ലെങ്കിൽ 12)'],
+['Maturity value','മെച്യൂരിറ്റി തുക'],['Interest earned','ലഭിച്ച പലിശ'],['Period (months)','കാലയളവ് (മാസം)'],['Interest','പലിശ'],['Total','ആകെ'],['Per month','മാസത്തിൽ'],
+['Deposit (₹ crore)','നിക്ഷേപം (₹ കോടി)'],['Tenure (months)','കാലാവധി (മാസം)'],['Maturity amount','മെച്യൂരിറ്റി തുക'],['Compounding','കൂട്ടുപലിശ രീതി'],
+['Quarterly, as Indian banks do','ഇന്ത്യൻ ബാങ്കുകളെപ്പോലെ മൂന്നുമാസത്തിലൊരിക്കൽ'],['Monthly deposit (₹ lakh)','മാസ നിക്ഷേപം (₹ ലക്ഷം)'],['Months','മാസങ്ങൾ'],['You deposit','നിങ്ങൾ നിക്ഷേപിക്കുന്നത്'],
+['Earnings are hidden.','വരുമാനം മറച്ചിരിക്കുന്നു.'],['Unlock with PIN','PIN കൊണ്ട് തുറക്കുക'],['Expected','പ്രതീക്ഷിക്കുന്നത്'],['Due now','ഇപ്പോൾ കിട്ടാനുള്ളത്'],['Earned','ലഭിച്ചത്'],
+['This month','ഈ മാസം'],['Hide earnings','വരുമാനം മറയ്ക്കുക'],['earned','ലഭിച്ചു'],['due','ബാക്കി'],
+['Backup to Google Drive','Google Drive-ലേക്ക് ബാക്കപ്പ്'],['Your data is private to this phone','നിങ്ങളുടെ ഡാറ്റ ഈ ഫോണിൽ മാത്രം, സ്വകാര്യം'],['Last Excel backup:','അവസാന Excel ബാക്കപ്പ്:'],['never','ഇതുവരെ ഇല്ല'],
+['Save Excel backup (for Google Drive)','Excel ബാക്കപ്പ് സേവ് ചെയ്യുക (Google Drive-ന്)'],['Restore','തിരികെ കൊണ്ടുവരിക'],['Status:','സ്റ്റാറ്റസ്:'],['Backup','ബാക്കപ്പ്'],['My business','എന്റെ ബിസിനസ്'],['Cancel','റദ്ദാക്കുക'],
+['Create earnings PIN','വരുമാന PIN ഉണ്ടാക്കുക'],['Enter PIN','PIN നൽകുക'],
+['Choose a 4–6 digit PIN. Earnings stay hidden until it is entered. It is a privacy screen for when others see your phone.','4–6 അക്ക PIN തിരഞ്ഞെടുക്കുക. അത് നൽകുന്നതുവരെ വരുമാനം മറഞ്ഞിരിക്കും. മറ്റുള്ളവർ നിങ്ങളുടെ ഫോൺ കാണുമ്പോഴുള്ള സ്വകാര്യ മറയാണിത്.'],
+['PIN hint (only you understand)','PIN സൂചന (നിങ്ങൾക്ക് മാത്രം മനസ്സിലാകുന്നത്)'],['Save PIN','PIN സേവ് ചെയ്യുക'],['again','വീണ്ടും'],
+['Your own birthday message','നിങ്ങളുടെ സ്വന്തം ജന്മദിന സന്ദേശം'],['Change number','നമ്പർ മാറ്റുക'],['Case details','കേസ് വിവരങ്ങൾ'],['Loan type','ലോൺ തരം'],['Status of loan','ലോണിന്റെ സ്ഥിതി'],['Client','ക്ലയന്റ്'],
+['Case details (requirement, turnover, CIBIL, collateral…)','കേസ് വിവരങ്ങൾ (ആവശ്യം, ടേണോവർ, CIBIL, ഈട്…)'],['Next follow-up','അടുത്ത ഫോളോ-അപ്പ്'],['Date','തീയതി'],['Time','സമയം'],['What to do','ചെയ്യേണ്ടത്'],
+['🔔 Ring my phone','🔔 എന്റെ ഫോൺ റിംഗ് ചെയ്യുക'],['Banks approached','സമീപിച്ച ബാങ്കുകൾ'],['No bank added yet.','ഇതുവരെ ബാങ്ക് ചേർത്തിട്ടില്ല.'],['Choose bank…','ബാങ്ക് തിരഞ്ഞെടുക്കുക…'],
+['+ Add another bank…','+ മറ്റൊരു ബാങ്ക് ചേർക്കുക…'],['Add bank','ബാങ്ക് ചേർക്കുക'],
+['Bank not in the list? Choose “+ Add another bank…” – it is saved to the list for next time.','ബാങ്ക് പട്ടികയിൽ ഇല്ലേ? “+ മറ്റൊരു ബാങ്ക് ചേർക്കുക…” തിരഞ്ഞെടുക്കുക – അടുത്ത തവണയ്ക്കായി പട്ടികയിൽ സേവ് ആകും.'],
+['Progress','പുരോഗതി'],['Case opened','കേസ് തുറന്നു'],['Add','ചേർക്കുക'],['Documents','രേഖകൾ'],['Pick from loan checklist','ലോൺ പട്ടികയിൽ നിന്ന് തിരഞ്ഞെടുക്കുക'],['Attach files','ഫയലുകൾ ചേർക്കുക'],
+['Save the photos or PDFs the client sends on WhatsApp, then attach them here. Files stay on this phone.','ക്ലയന്റ് WhatsApp-ൽ അയക്കുന്ന ഫോട്ടോകളോ PDF-കളോ സേവ് ചെയ്ത് ഇവിടെ ചേർക്കുക. ഫയലുകൾ ഈ ഫോണിൽ തന്നെ ഇരിക്കും.'],
+['Result','ഫലം'],['Earnings on this case','ഈ കേസിലെ വരുമാനം'],['Hidden. Enter your PIN to see.','മറച്ചിരിക്കുന്നു. കാണാൻ PIN നൽകുക.'],['Unlock','തുറക്കുക'],['Save changes','മാറ്റങ്ങൾ സേവ് ചെയ്യുക'],
+['e.g. Call bank manager','ഉദാ. ബാങ്ക് മാനേജരെ വിളിക്കുക'],['What happened today?','ഇന്ന് എന്ത് നടന്നു?'],['Add another document','മറ്റൊരു രേഖ ചേർക്കുക'],
+['Sanction amount, rate, tenure, disbursement date, or reason for rejection','അനുവദിച്ച തുക, നിരക്ക്, കാലാവധി, വിതരണ തീയതി, അല്ലെങ്കിൽ നിരസിച്ചതിന്റെ കാരണം'],
+['+ New client','+ പുതിയ ക്ലയന്റ്'],['Client name','ക്ലയന്റിന്റെ പേര്'],['Phone / WhatsApp number','ഫോൺ / WhatsApp നമ്പർ'],['Business name (shown on the main page)','ബിസിനസിന്റെ പേര് (പ്രധാന പേജിൽ കാണിക്കും)'],
+['Status','സ്ഥിതി'],['Next follow-up date (optional)','അടുത്ത ഫോളോ-അപ്പ് തീയതി (ആവശ്യമെങ്കിൽ)'],['Create case','കേസ് ഉണ്ടാക്കുക'],['e.g. 0.25 = 25 lakh','ഉദാ. 0.25 = 25 ലക്ഷം'],['Case','കേസ്'],
+['e.g. Collect ITR','ഉദാ. ITR വാങ്ങുക'],['Log a call','ഒരു കോൾ രേഖപ്പെടുത്തുക'],['Who','ആര്'],['Someone not in contacts','കോൺടാക്റ്റിൽ ഇല്ലാത്ത ആൾ'],['What was discussed','എന്ത് സംസാരിച്ചു'],
+['New client','പുതിയ ക്ലയന്റ്'],['Business type','ബിസിനസ് തരം'],['Phone','ഫോൺ'],['Email','ഇമെയിൽ'],['Notes','കുറിപ്പുകൾ'],
+['Add birthday or event','ജന്മദിനമോ ചടങ്ങോ ചേർക്കുക'],['Name','പേര്'],['Occasion','സന്ദർഭം'],['Birthday','ജന്മദിനം'],['Anniversary','വിവാഹ വാർഷികം'],['Business anniversary','ബിസിനസ് വാർഷികം'],['Other','മറ്റുള്ളവ'],
+['Relation','ബന്ധം'],['Day','ദിവസം'],['Month','മാസം'],['Remind me to wish at','ആശംസിക്കാൻ ഓർമ്മിപ്പിക്കേണ്ട സമയം'],['Name to use in wishes (optional)','ആശംസയിൽ ഉപയോഗിക്കേണ്ട പേര് (ആവശ്യമെങ്കിൽ)'],
+['Phone (for WhatsApp wish)','ഫോൺ (WhatsApp ആശംസയ്ക്ക്)'],['Facebook profile link (optional)','Facebook പ്രൊഫൈൽ ലിങ്ക് (ആവശ്യമെങ്കിൽ)'],['Client, friend, family','ക്ലയന്റ്, സുഹൃത്ത്, കുടുംബം'],
+['Add to planner','പ്ലാനറിൽ ചേർക്കുക'],['Task','ജോലി'],['Meeting','മീറ്റിംഗ്'],['What','എന്ത്'],['e.g. Meet HDFC branch manager','ഉദാ. HDFC ബ്രാഞ്ച് മാനേജരെ കാണുക'],
+['Save card picture','കാർഡ് ചിത്രം സേവ് ചെയ്യുക'],['Copy','കോപ്പി'],['Copy & open Facebook','കോപ്പി ചെയ്ത് Facebook തുറക്കുക'],['Search','തിരയുക'],['Close','അടയ്ക്കുക'],['Done','കഴിഞ്ഞു'],
+['Type your business name','നിങ്ങളുടെ ബിസിനസിന്റെ പേര് ടൈപ്പ് ചെയ്യുക'],
+['Facebook no longer exports friends’ birthdays itself. On a laptop, a free Chrome tool such as “Birthday Calendar Exporter for Facebook” can save them as a calendar (.ics) or Excel (.csv) file – then tap Import birthdays below and choose that file. Or add each person here once – they come back every year on the Home page with six ready wishes (English, Kannada, Hindi) with their name filled in. Tap “Add all to phone calendar” once: on each day at 6:30 am your phone reminds you, and one tap opens WhatsApp with the wish ready. To wish on Facebook, tap Facebook and it opens their profile.','Facebook ഇപ്പോൾ സുഹൃത്തുക്കളുടെ ജന്മദിനങ്ങൾ സ്വയം എക്സ്പോർട്ട് ചെയ്യുന്നില്ല. ലാപ്‌ടോപ്പിൽ “Birthday Calendar Exporter for Facebook” പോലുള്ള സൗജന്യ Chrome ടൂൾ ഉപയോഗിച്ച് അവ കലണ്ടർ (.ics) അല്ലെങ്കിൽ Excel (.csv) ഫയലായി സേവ് ചെയ്യാം – എന്നിട്ട് താഴെ ജന്മദിനങ്ങൾ ഇംപോർട്ട് ചെയ്യുക അമർത്തി ആ ഫയൽ തിരഞ്ഞെടുക്കുക. അല്ലെങ്കിൽ ഓരോരുത്തരെയും ഒരിക്കൽ ഇവിടെ ചേർക്കുക – എല്ലാ വർഷവും പേര് ചേർത്ത ആറ് തയ്യാർ ആശംസകളോടെ (English, Kannada, Hindi, Malayalam) അവർ ഹോം പേജിൽ വരും. “എല്ലാം ഫോൺ കലണ്ടറിൽ ചേർക്കുക” ഒരിക്കൽ അമർത്തുക: ആ ദിവസം രാവിലെ 6:30-ന് ഫോൺ ഓർമ്മിപ്പിക്കും, ഒറ്റ ടാപ്പിൽ ആശംസയോടെ WhatsApp തുറക്കും. Facebook-ൽ ആശംസിക്കാൻ Facebook അമർത്തുക, അവരുടെ പ്രൊഫൈൽ തുറക്കും.'],
+['Added as a 7th choice beside the six ready wishes. Write {name} where the person’s first name should go.','ആറ് തയ്യാർ ആശംസകൾക്കൊപ്പം ഏഴാമത്തെ ഓപ്ഷനായി ചേർക്കും. ആളുടെ പേര് വരേണ്ടിടത്ത് {name} എന്ന് എഴുതുക.'],
+['Account storage is full – export a backup','സ്റ്റോറേജ് നിറഞ്ഞു – ഒരു ബാക്കപ്പ് എടുക്കുക'],['Add a birthday first','ആദ്യം ഒരു ജന്മദിനം ചേർക്കുക'],['Add a case first','ആദ്യം ഒരു കേസ് ചേർക്കുക'],
+['Backup copied – paste it in a note or email to yourself','ബാക്കപ്പ് കോപ്പി ചെയ്തു – ഒരു കുറിപ്പിലോ നിങ്ങൾക്കുള്ള ഇമെയിലിലോ പേസ്റ്റ് ചെയ്യുക'],
+['Backup not saved','ബാക്കപ്പ് സേവ് ആയില്ല'],['Backup not saved:','ബാക്കപ്പ് സേവ് ആയില്ല:'],['Backup saved','ബാക്കപ്പ് സേവ് ചെയ്തു'],['Backup saved – now put it in Google Drive','ബാക്കപ്പ് സേവ് ചെയ്തു – ഇനി Google Drive-ൽ വയ്ക്കുക'],
+['Call logged','കോൾ രേഖപ്പെടുത്തി'],['Card not saved','കാർഡ് സേവ് ആയില്ല'],['Card saved – share it on WhatsApp or Facebook','കാർഡ് സേവ് ചെയ്തു – WhatsApp-ലോ Facebook-ലോ പങ്കിടുക'],
+['Case deleted','കേസ് ഡിലീറ്റ് ചെയ്തു'],['Choose a bank first','ആദ്യം ഒരു ബാങ്ക് തിരഞ്ഞെടുക്കുക'],['Choose a case','ഒരു കേസ് തിരഞ്ഞെടുക്കുക'],['Contact deleted','കോൺടാക്റ്റ് ഡിലീറ്റ് ചെയ്തു'],
+['Copied calendar file text','കലണ്ടർ ഫയൽ ടെക്സ്റ്റ് കോപ്പി ചെയ്തു'],['Copied – paste it in the message','കോപ്പി ചെയ്തു – സന്ദേശത്തിൽ പേസ്റ്റ് ചെയ്യുക'],['Copy not allowed here','ഇവിടെ കോപ്പി ചെയ്യാൻ കഴിയില്ല'],
+['Copy not allowed here – press and hold the text to copy','ഇവിടെ കോപ്പി ചെയ്യാൻ കഴിയില്ല – കോപ്പി ചെയ്യാൻ ടെക്സ്റ്റിൽ അമർത്തിപ്പിടിക്കുക'],
+['Copy not allowed here – use Save backup file','ഇവിടെ കോപ്പി ചെയ്യാൻ കഴിയില്ല – ബാക്കപ്പ് ഫയൽ സേവ് ചെയ്യുക ഉപയോഗിക്കുക'],
+['Could not load the Excel maker – check internet','Excel മേക്കർ ലോഡ് ആയില്ല – ഇന്റർനെറ്റ് പരിശോധിക്കുക'],['Could not read that picture','ആ ചിത്രം വായിക്കാൻ കഴിഞ്ഞില്ല'],
+['Enter a 10-digit number','10 അക്ക നമ്പർ നൽകുക'],['Enter a name','ഒരു പേര് നൽകുക'],['Enter the client name','ക്ലയന്റിന്റെ പേര് നൽകുക'],['List copied','പട്ടിക കോപ്പി ചെയ്തു'],
+['Making the card…','കാർഡ് ഉണ്ടാക്കുന്നു…'],['Not saved','സേവ് ആയില്ല'],['Number saved','നമ്പർ സേവ് ചെയ്തു'],['Open the app in a browser to save files','ഫയലുകൾ സേവ് ചെയ്യാൻ ആപ്പ് ബ്രൗസറിൽ തുറക്കുക'],
+['Saved – open the file and tap Add All','സേവ് ചെയ്തു – ഫയൽ തുറന്ന് Add All അമർത്തുക'],['Saved – open the file to add all reminders to your calendar','സേവ് ചെയ്തു – എല്ലാ ഓർമ്മപ്പെടുത്തലുകളും കലണ്ടറിൽ ചേർക്കാൻ ഫയൽ തുറക്കുക'],
+['Saving files is not allowed here','ഇവിടെ ഫയലുകൾ സേവ് ചെയ്യാൻ കഴിയില്ല'],['Saving files is not allowed here – use the Google Calendar button','ഇവിടെ ഫയലുകൾ സേവ് ചെയ്യാൻ കഴിയില്ല – Google Calendar ബട്ടൺ ഉപയോഗിക്കുക'],
+['Saving pictures is not allowed here','ഇവിടെ ചിത്രങ്ങൾ സേവ് ചെയ്യാൻ കഴിയില്ല'],['Tap the 🎤 on your phone keyboard to speak – it types for you','സംസാരിക്കാൻ ഫോൺ കീബോർഡിലെ 🎤 അമർത്തുക – അത് നിങ്ങൾക്കായി ടൈപ്പ് ചെയ്യും'],
+['That file is empty','ആ ഫയൽ ശൂന്യമാണ്'],['That file is not a Loan Agent Desk backup','ആ ഫയൽ Loan Agent Desk ബാക്കപ്പ് അല്ല'],['Tick at least one document','കുറഞ്ഞത് ഒരു രേഖയെങ്കിലും ടിക്ക് ചെയ്യുക'],
+['Type the bank name','ബാങ്കിന്റെ പേര് ടൈപ്പ് ചെയ്യുക'],['Use Copy backup text instead','പകരം ബാക്കപ്പ് ടെക്സ്റ്റ് കോപ്പി ചെയ്യുക ഉപയോഗിക്കുക'],
+['Voice not available here – use the 🎤 on your phone keyboard','ഇവിടെ വോയ്സ് ലഭ്യമല്ല – ഫോൺ കീബോർഡിലെ 🎤 ഉപയോഗിക്കുക'],
+['Install on phone','ഫോണിൽ ഇൻസ്റ്റാൾ'],['Install on your phone','നിങ്ങളുടെ ഫോണിൽ ഇൻസ്റ്റാൾ ചെയ്യുക'],['Installed on your phone','ഫോണിൽ ഇൻസ്റ്റാൾ ആയി'],['Install now','ഇപ്പോൾ ഇൻസ്റ്റാൾ ചെയ്യുക'],
+['Android phone','ആൻഡ്രോയ്ഡ് ഫോൺ'],['iPhone / iPad','ഐഫോൺ / ഐപാഡ്'],['Open this page in Safari.','ഈ പേജ് Safari-യിൽ തുറക്കുക.'],
+['Tap the Share button at the bottom of the screen.','സ്ക്രീനിന്റെ താഴെയുള്ള Share ബട്ടൺ അമർത്തുക.'],['Scroll down and tap “Add to Home Screen”.','താഴേക്ക് സ്ക്രോൾ ചെയ്ത് “Add to Home Screen” അമർത്തുക.'],
+['Tap “Add” at the top right.','മുകളിൽ വലതുവശത്തെ “Add” അമർത്തുക.'],['Open this page in Chrome.','ഈ പേജ് Chrome-ൽ തുറക്കുക.'],['Tap the ⋮ menu at the top right.','മുകളിൽ വലതുവശത്തെ ⋮ മെനു അമർത്തുക.'],
+['Tap “Install app” or “Add to Home screen”.','“Install app” അല്ലെങ്കിൽ “Add to Home screen” അമർത്തുക.'],['Tap “Install”.','“Install” അമർത്തുക.'],['Already installed on this phone.','ഈ ഫോണിൽ ഇതിനകം ഇൻസ്റ്റാൾ ചെയ്തിട്ടുണ്ട്.'],
+['The app icon appears on your home screen. It opens full screen and works without internet. Your data stays on this phone.','ആപ്പ് ഐക്കൺ നിങ്ങളുടെ ഹോം സ്ക്രീനിൽ വരും. ഇത് ഫുൾ സ്ക്രീനിൽ തുറക്കും, ഇന്റർനെറ്റ് ഇല്ലാതെയും പ്രവർത്തിക്കും. നിങ്ങളുടെ ഡാറ്റ ഈ ഫോണിൽ തന്നെ ഇരിക്കും.'],
+['Put this app on your home screen – it opens like a normal app.','ഈ ആപ്പ് ഹോം സ്ക്രീനിൽ വയ്ക്കുക – സാധാരണ ആപ്പ് പോലെ തുറക്കും.'],['Show me','കാണിക്കൂ'],['Hide','മറയ്ക്കുക'],
+['Hidden – find it later in More › Install on phone','മറച്ചു – പിന്നീട് കൂടുതൽ › ഫോണിൽ ഇൻസ്റ്റാൾ എന്നതിൽ കാണാം'],
+];
+ML_ROWS.push(
+['Quick tips','ഉപകാരപ്രദമായ നിർദേശങ്ങൾ'],['Back','പിന്നോട്ട്'],['Next','അടുത്തത്'],['Show tips','നിർദേശങ്ങൾ കാണുക'],
+['New here? 4 quick tips to get started.','പുതിയതാണോ? തുടങ്ങാൻ 4 എളുപ്പ നിർദേശങ്ങൾ.'],
+['Hidden – find it later in More › Quick tips','മറച്ചു – പിന്നീട് കൂടുതൽ › നിർദേശങ്ങൾ എന്നതിൽ കാണാം'],
+['Add every loan case','എല്ലാ ലോൺ കേസുകളും ചേർക്കുക'],
+['Tap + New case. Move it through the stages: Discussion → Follow up → Documents → Logged in → Sanctioned → SUD → Disbursed.','+ പുതിയ കേസ് അമർത്തുക. ഘട്ടങ്ങളിലൂടെ മുന്നോട്ട് നീക്കുക: ചർച്ച → ഫോളോ അപ്പ് → രേഖകൾ → ലോഗിൻ → അനുവദിച്ചു → SUD → വിതരണം.'],
+['Send the document list','രേഖകളുടെ പട്ടിക അയക്കുക'],
+['More › Document checklists: pick the loan type, tick what the customer must bring, and send it on WhatsApp.','കൂടുതൽ › രേഖകളുടെ പട്ടികകൾ: ലോൺ തരം തിരഞ്ഞെടുക്കുക, ഉപഭോക്താവ് കൊണ്ടുവരേണ്ടവ ടിക്ക് ചെയ്യുക, WhatsApp-ൽ അയക്കുക.'],
+['Never miss a birthday','ഒരു ജന്മദിനവും മറക്കില്ല'],
+['Add birthdays and anniversaries once. Every year at 6:30 am your phone reminds you, with ready wishes and the name filled in.','ജന്മദിനങ്ങളും വാർഷികങ്ങളും ഒരിക്കൽ ചേർക്കുക. എല്ലാ വർഷവും രാവിലെ 6:30-ന് ഫോൺ ഓർമ്മിപ്പിക്കും – പേര് ചേർത്ത തയ്യാർ ആശംസകളോടെ.'],
+['Your earnings stay private','നിങ്ങളുടെ വരുമാനം സ്വകാര്യം'],
+['Earnings hide behind your PIN. All data stays on this phone – save a backup to Google Drive every week.','വരുമാനം നിങ്ങളുടെ PIN-ന് പിന്നിൽ മറഞ്ഞിരിക്കും. എല്ലാ ഡാറ്റയും ഈ ഫോണിൽ തന്നെ – എല്ലാ ആഴ്ചയും Google Drive-ൽ ബാക്കപ്പ് സേവ് ചെയ്യുക.']);
+I18N.ml={};ML_ROWS.forEach(([e,m])=>{I18N.ml[e]=m});
+const ML_RX=[
+ [/^(\d+) records restored(?: · (\d+) newer on this phone kept)?$/,m=>m[1]+' രേഖകൾ തിരികെ വന്നു'+(m[2]?' · ഈ ഫോണിലെ '+m[2]+' പുതിയ രേഖകൾ നിലനിർത്തി':'')],
+ [/^(\d+) birthdays? added$/,m=>m[1]+' ജന്മദിനം ചേർത്തു'],
+ [/^No new birthdays found in that file$/,()=>'ആ ഫയലിൽ പുതിയ ജന്മദിനങ്ങൾ ഇല്ല'],
+ [/^Clients \((\d+)\)$/,m=>`ക്ലയന്റുകൾ (${m[1]})`],
+ [/^Banks \((\d+)\)$/,m=>`ബാങ്കുകൾ (${m[1]})`],
+ [/^(\d+) selected$/,m=>`${m[1]} തിരഞ്ഞെടുത്തു`],
+ [/^(\d+) documents? ticked$/,m=>`${m[1]} രേഖ ടിക്ക് ചെയ്തു`],
+ [/^(\d+) of (\d+) collected$/,m=>`${m[2]}-ൽ ${m[1]} ശേഖരിച്ചു`],
+ [/^(₹[\d,.]+(?: L| Cr)?) \/ month$/,m=>`${m[1]} / മാസം`],
+ [/^Next follow-up: (.+)$/,m=>`അടുത്ത ഫോളോ-അപ്പ്: ${m[1]}`],
+ [/^(\d+) cases? · (.+)$/,m=>`${m[1]} കേസ് · ${m[2]}`],
+ [/^· (\d+) banks?$/,m=>`· ${m[1]} ബാങ്ക്`],
+ [/^Today · (.+)$/,m=>`ഇന്ന് · ${m[1]}`],
+ [/^(\d+) days$/,m=>`${m[1]} ദിവസം`],
+ [/^(Good morning|Good afternoon|Good evening), (.+)$/,m=>({'Good morning':'സുപ്രഭാതം','Good afternoon':'ശുഭ ഉച്ച','Good evening':'ശുഭ സായാഹ്നം'})[m[1]]+', '+m[2]],
+ [/^\. (.+)$/,m=>'. '+(trStr(m[1],'ml')||m[1])],
+ [/^Cases:$/,()=>'കേസുകൾ:'],
+];
+TABSHORT.ml={Home:'ഹോം',Cases:'കേസ്',Contacts:'ആളുകൾ',Wishes:'ആശംസ',Reports:'റിപ്പോർട്ട്',More:'കൂടുതൽ'};
+// Short labels for the More tiles (Malayalam words are wide; tiles are ~85 px on a 320 px phone)
+TILESHORT.ml={'Document checklists':'രേഖാ പട്ടിക','Reminders & notes':'കുറിപ്പുകൾ','Calculators':'കണക്ക്','Profile & status':'എന്റെ വിവരം','Backup to Drive':'ബാക്കപ്പ്','Wish message':'എന്റെ ആശംസ','Install on phone':'ആപ്പ് ഫോണിൽ'};
+(function(){const st=document.createElement('style');st.textContent=`html[lang=ml] .tile{font-size:14px!important;padding-left:6px!important;padding-right:6px!important}
+@media(max-width:360px){html[lang=ml] .tabs a{font-size:11px!important;padding-left:0!important;padding-right:0!important}}`;document.head.appendChild(st)})();
+// Malayalam ready wish (7th choice beside EN x4, KN, HI) – added after the page's WISHES table exists
+setTimeout(()=>{try{const W=WISHES,add=(k,t)=>{if(W[k]&&!W[k].some(x=>x[0]==='മലയാളം'))W[k].push(['മലയാളം',t])};
+ add('Birthday','ജന്മദിനാശംസകൾ {name}! 🎂 ദൈവം നിങ്ങൾക്ക് ആരോഗ്യവും സന്തോഷവും വിജയവും നൽകട്ടെ. – {me}, {biz}');
+ add('Anniversary','വിവാഹ വാർഷിക ആശംസകൾ {name}! 💐 നിങ്ങളുടെ ജീവിതം എന്നും സ്നേഹവും സന്തോഷവും നിറഞ്ഞതാകട്ടെ. – {me}, {biz}');
+ add('Business anniversary','ബിസിനസ് വാർഷിക ആശംസകൾ {name}! 🎉 നിങ്ങളുടെ സംരംഭം ഇനിയും വളരട്ടെ. – {me}, {biz}');
+ add('Other','നിങ്ങളുടെ പ്രത്യേക ദിനത്തിൽ ഹൃദയം നിറഞ്ഞ ആശംസകൾ {name}! 🌟 – {me}, {biz}');
+ if(typeof render==='function')render()}catch(e){}},0);
 
 /* ---------- helpers ---------- */
 const $=s=>document.querySelector(s);
