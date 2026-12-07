@@ -815,7 +815,7 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
 .lad-demostrip .lad-i{color:#6b4bb8}`;document.head.appendChild(st)})();
 
 /* ---------- run10: Facebook-import help in a small sheet + printable quick guide link on More ---------- */
-const FB_HOW='Facebook no longer exports friends’ birthdays itself. On a laptop, a free Chrome tool such as “Birthday Calendar Exporter for Facebook” can save them as a calendar (.ics) or Excel (.csv) file – then tap Import birthdays below and choose that file. Or add each person here once – they come back every year on the Home page with six ready wishes (English, Kannada, Hindi) with their name filled in. Tap “Add all to phone calendar” once: on each day at 6:30 am your phone reminds you, and one tap opens WhatsApp with the wish ready. To wish on Facebook, tap Facebook and it opens their profile.';
+const FB_HOW='Facebook no longer exports friends’ birthdays itself. On a laptop, a free Chrome tool such as “Birthday Calendar Exporter for Facebook” can save them as a calendar (.ics) or Excel (.csv) file – then tap Import birthdays below and choose that file. Or add each person here once – they come back every year on the Home page with six ready wishes (in English) with their name filled in. Tap “Add all to phone calendar” once: on each day at 6:30 am your phone reminds you, and one tap opens WhatsApp with the wish ready. To wish on Facebook, tap Facebook and it opens their profile.';
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-fbhow],[data-fbimp]');if(!t)return;e.preventDefault();
  if(t.hasAttribute('data-fbimp')){t.closest('.sheet')?.remove();document.querySelector('#vcf')?.click();return}
  sheet('Import birthdays',`<p class="mut lad-fbhow">${FB_HOW}</p><div class="row"><button type="button" class="btn sm gold" data-fbimp>Import birthdays (Facebook export, contacts, Excel)</button></div>`,null)});
@@ -935,7 +935,7 @@ const I18N_ROWS=[
 ['e.g. Meet HDFC branch manager','ಉದಾ. HDFC ಶಾಖಾ ಮ್ಯಾನೇಜರ್ ಭೇಟಿ','जैसे: HDFC ब्रांच मैनेजर से मिलना'],
 ['Save card picture','ಕಾರ್ಡ್ ಚಿತ್ರ ಉಳಿಸಿ','कार्ड की फ़ोटो सेव करें'],['Copy','ನಕಲಿಸಿ','कॉपी'],['Copy & open Facebook','ನಕಲಿಸಿ & Facebook ತೆರೆಯಿರಿ','कॉपी करें और Facebook खोलें'],
 ['Search','ಹುಡುಕಿ','खोजें'],['Close','ಮುಚ್ಚಿ','बंद करें'],['Done','ಮುಗಿದಿದೆ','हो गया'],['Type your business name','ವ್ಯವಹಾರದ ಹೆಸರು ಟೈಪ್ ಮಾಡಿ','व्यवसाय का नाम लिखें'],
-['Facebook no longer exports friends’ birthdays itself. On a laptop, a free Chrome tool such as “Birthday Calendar Exporter for Facebook” can save them as a calendar (.ics) or Excel (.csv) file – then tap Import birthdays below and choose that file. Or add each person here once – they come back every year on the Home page with six ready wishes (English, Kannada, Hindi) with their name filled in. Tap “Add all to phone calendar” once: on each day at 6:30 am your phone reminds you, and one tap opens WhatsApp with the wish ready. To wish on Facebook, tap Facebook and it opens their profile.','ಪ್ರತಿ ವ್ಯಕ್ತಿಯನ್ನು ಇಲ್ಲಿ ಒಮ್ಮೆ ಸೇರಿಸಿ – ಪ್ರತಿ ವರ್ಷ ಅವರ ಹೆಸರಿನೊಂದಿಗೆ ಆರು ಸಿದ್ಧ ಶುಭಾಶಯಗಳು (ಇಂಗ್ಲಿಷ್, ಕನ್ನಡ, ಹಿಂದಿ) ಮುಖಪುಟದಲ್ಲಿ ಬರುತ್ತವೆ. Facebook ಹುಟ್ಟುಹಬ್ಬಗಳಿಗಾಗಿ, ಲ್ಯಾಪ್‌ಟಾಪ್‌ನಲ್ಲಿ “Birthday Calendar Exporter for Facebook” ಎಂಬ ಉಚಿತ Chrome ಸಾಧನದಿಂದ .ics ಅಥವಾ .csv ಫೈಲ್ ಮಾಡಿ, ಕೆಳಗಿನ ‘ಆಮದು’ ಬಟನ್ ಒತ್ತಿ. “ಎಲ್ಲವನ್ನೂ ಫೋನ್ ಕ್ಯಾಲೆಂಡರ್‌ಗೆ ಸೇರಿಸಿ” ಒಮ್ಮೆ ಒತ್ತಿದರೆ, ಆ ದಿನ ಬೆಳಿಗ್ಗೆ 6:30ಕ್ಕೆ ಫೋನ್ ನೆನಪಿಸುತ್ತದೆ ಮತ್ತು ಒಂದೇ ಟ್ಯಾಪ್‌ನಲ್ಲಿ WhatsApp ಶುಭಾಶಯ ಸಿದ್ಧ.','हर व्यक्ति को यहाँ एक बार जोड़ें – हर साल उनके नाम के साथ छह तैयार शुभकामनाएँ (अंग्रेज़ी, कन्नड़, हिंदी) होम पेज पर आएँगी। Facebook जन्मदिनों के लिए लैपटॉप पर मुफ़्त Chrome टूल “Birthday Calendar Exporter for Facebook” से .ics या .csv फ़ाइल बनाएँ और नीचे ‘इम्पोर्ट’ दबाएँ। “सब फ़ोन कैलेंडर में जोड़ें” एक बार दबाएँ – उस दिन सुबह 6:30 बजे फ़ोन याद दिलाएगा और एक टैप में WhatsApp शुभकामना तैयार।'],
+['Facebook no longer exports friends’ birthdays itself. On a laptop, a free Chrome tool such as “Birthday Calendar Exporter for Facebook” can save them as a calendar (.ics) or Excel (.csv) file – then tap Import birthdays below and choose that file. Or add each person here once – they come back every year on the Home page with six ready wishes (in English) with their name filled in. Tap “Add all to phone calendar” once: on each day at 6:30 am your phone reminds you, and one tap opens WhatsApp with the wish ready. To wish on Facebook, tap Facebook and it opens their profile.','ಪ್ರತಿ ವ್ಯಕ್ತಿಯನ್ನು ಇಲ್ಲಿ ಒಮ್ಮೆ ಸೇರಿಸಿ – ಪ್ರತಿ ವರ್ಷ ಅವರ ಹೆಸರಿನೊಂದಿಗೆ ಆರು ಸಿದ್ಧ ಶುಭಾಶಯಗಳು (ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ) ಮುಖಪುಟದಲ್ಲಿ ಬರುತ್ತವೆ. Facebook ಹುಟ್ಟುಹಬ್ಬಗಳಿಗಾಗಿ, ಲ್ಯಾಪ್‌ಟಾಪ್‌ನಲ್ಲಿ “Birthday Calendar Exporter for Facebook” ಎಂಬ ಉಚಿತ Chrome ಸಾಧನದಿಂದ .ics ಅಥವಾ .csv ಫೈಲ್ ಮಾಡಿ, ಕೆಳಗಿನ ‘ಆಮದು’ ಬಟನ್ ಒತ್ತಿ. “ಎಲ್ಲವನ್ನೂ ಫೋನ್ ಕ್ಯಾಲೆಂಡರ್‌ಗೆ ಸೇರಿಸಿ” ಒಮ್ಮೆ ಒತ್ತಿದರೆ, ಆ ದಿನ ಬೆಳಿಗ್ಗೆ 6:30ಕ್ಕೆ ಫೋನ್ ನೆನಪಿಸುತ್ತದೆ ಮತ್ತು ಒಂದೇ ಟ್ಯಾಪ್‌ನಲ್ಲಿ WhatsApp ಶುಭಾಶಯ ಸಿದ್ಧ.','हर व्यक्ति को यहाँ एक बार जोड़ें – हर साल उनके नाम के साथ छह तैयार शुभकामनाएँ (अंग्रेज़ी में) होम पेज पर आएँगी। Facebook जन्मदिनों के लिए लैपटॉप पर मुफ़्त Chrome टूल “Birthday Calendar Exporter for Facebook” से .ics या .csv फ़ाइल बनाएँ और नीचे ‘इम्पोर्ट’ दबाएँ। “सब फ़ोन कैलेंडर में जोड़ें” एक बार दबाएँ – उस दिन सुबह 6:30 बजे फ़ोन याद दिलाएगा और एक टैप में WhatsApp शुभकामना तैयार।'],
 // run3: toasts + wish-setting note
 ["Added as a 7th choice beside the six ready wishes. Write {name} where the person’s first name should go.","ಆರು ಸಿದ್ಧ ಶುಭಾಶಯಗಳ ಜೊತೆಗೆ 7ನೇ ಆಯ್ಕೆಯಾಗಿ ಸೇರುತ್ತದೆ. ವ್ಯಕ್ತಿಯ ಮೊದಲ ಹೆಸರು ಬರಬೇಕಾದ ಕಡೆ {name} ಎಂದು ಬರೆಯಿರಿ.","छह तैयार शुभकामनाओं के साथ 7वें विकल्प के रूप में जुड़ता है। जहाँ व्यक्ति का पहला नाम आना है, वहाँ {name} लिखें।"],
 ["Account storage is full – export a backup","ಸಂಗ್ರಹ ತುಂಬಿದೆ – ಬ್ಯಾಕಪ್ ಫೈಲ್ ಉಳಿಸಿ","स्टोरेज भर गया है – बैकअप फ़ाइल सेव करें"],
@@ -992,11 +992,12 @@ I18N_ROWS.push(['Everyone added here comes back every year on Home with ready wi
  ['How to import birthdays from Facebook','Facebook ನಿಂದ ಜನ್ಮದಿನಗಳನ್ನು ತರುವುದು ಹೇಗೆ','Facebook से जन्मदिन कैसे लाएँ'],
  ['Import birthdays','ಜನ್ಮದಿನಗಳನ್ನು ತನ್ನಿ','जन्मदिन इम्पोर्ट करें'],
  ['Printable quick guide (1 page)','ಮುದ್ರಿಸಬಹುದಾದ ಕಿರು ಮಾರ್ಗದರ್ಶಿ (1 ಪುಟ)','प्रिंट करने लायक छोटी गाइड (1 पेज)']);
+I18N_ROWS.push(['Gratitude','ಕೃತಜ್ಞತೆ','आभार'],['Cheerful','ಉಲ್ಲಾಸ','खुशनुमा']);
 const I18N_RX=[
  [/^(.+) · six greeting cards with (.+)’s name\. Send the wish on WhatsApp, or tap$/,m=>`${trStr(m[1],'kn')||m[1]} · ${m[2]} ಅವರ ಹೆಸರಿನ ಆರು ಶುಭಾಶಯ ಕಾರ್ಡ್‌ಗಳು. WhatsApp ನಲ್ಲಿ ಕಳುಹಿಸಿ, ಅಥವಾ`,m=>`${trStr(m[1],'hi')||m[1]} · ${m[2]} के नाम वाले छह शुभकामना कार्ड। WhatsApp पर भेजें, या`],
  [/^Wish ([A-Z].*)$/,m=>`${m[1]} ಅವರಿಗೆ ಶುಭಾಶಯ`,m=>`${m[1]} को शुभकामना`],
  [/^(₹[\d,.]+(?: L| Cr)?) due$/,m=>`${m[1]} ಬಾಕಿ`,m=>`${m[1]} बाकी`],
- [/^(\d+)\. (Warm|For clients|Short & sweet|Blessings)$/,m=>`${m[1]}. ${trStr(m[2],'kn')}`,m=>`${m[1]}. ${trStr(m[2],'hi')}`],
+ [/^(\d+)\. (Warm|For clients|Short & sweet|Blessings|Gratitude|Cheerful)$/,m=>`${m[1]}. ${trStr(m[2],'kn')}`,m=>`${m[1]}. ${trStr(m[2],'hi')}`],
 [/^(\d+) records restored(?: · (\d+) newer on this phone kept)?$/,m=>m[1]+' ದಾಖಲೆಗಳು ಮರಳಿ ಬಂದವು'+(m[2]?' · ಈ ಫೋನ್‌ನ '+m[2]+' ಹೊಸ ದಾಖಲೆಗಳು ಉಳಿದಿವೆ':''),m=>m[1]+' रिकॉर्ड वापस आए'+(m[2]?' · इस फ़ोन के '+m[2]+' नए रिकॉर्ड रखे गए':'')],
 [/^(\d+) birthdays? added$/,m=>m[1]+' ಹುಟ್ಟುಹಬ್ಬ ಸೇರಿಸಲಾಗಿದೆ',m=>m[1]+' जन्मदिन जोड़े गए'],
 [/^No new birthdays found in that file$/,()=>'ಆ ಫೈಲ್‌ನಲ್ಲಿ ಹೊಸ ಹುಟ್ಟುಹಬ್ಬಗಳಿಲ್ಲ',()=>'उस फ़ाइल में कोई नया जन्मदिन नहीं मिला'],
@@ -1153,7 +1154,7 @@ const ML_ROWS=[
 ['Add to planner','പ്ലാനറിൽ ചേർക്കുക'],['Task','ജോലി'],['Meeting','മീറ്റിംഗ്'],['What','എന്ത്'],['e.g. Meet HDFC branch manager','ഉദാ. HDFC ബ്രാഞ്ച് മാനേജരെ കാണുക'],
 ['Save card picture','കാർഡ് ചിത്രം സേവ് ചെയ്യുക'],['Copy','കോപ്പി'],['Copy & open Facebook','കോപ്പി ചെയ്ത് Facebook തുറക്കുക'],['Search','തിരയുക'],['Close','അടയ്ക്കുക'],['Done','കഴിഞ്ഞു'],
 ['Type your business name','നിങ്ങളുടെ ബിസിനസിന്റെ പേര് ടൈപ്പ് ചെയ്യുക'],
-['Facebook no longer exports friends’ birthdays itself. On a laptop, a free Chrome tool such as “Birthday Calendar Exporter for Facebook” can save them as a calendar (.ics) or Excel (.csv) file – then tap Import birthdays below and choose that file. Or add each person here once – they come back every year on the Home page with six ready wishes (English, Kannada, Hindi) with their name filled in. Tap “Add all to phone calendar” once: on each day at 6:30 am your phone reminds you, and one tap opens WhatsApp with the wish ready. To wish on Facebook, tap Facebook and it opens their profile.','Facebook ഇപ്പോൾ സുഹൃത്തുക്കളുടെ ജന്മദിനങ്ങൾ സ്വയം എക്സ്പോർട്ട് ചെയ്യുന്നില്ല. ലാപ്‌ടോപ്പിൽ “Birthday Calendar Exporter for Facebook” പോലുള്ള സൗജന്യ Chrome ടൂൾ ഉപയോഗിച്ച് അവ കലണ്ടർ (.ics) അല്ലെങ്കിൽ Excel (.csv) ഫയലായി സേവ് ചെയ്യാം – എന്നിട്ട് താഴെ ജന്മദിനങ്ങൾ ഇംപോർട്ട് ചെയ്യുക അമർത്തി ആ ഫയൽ തിരഞ്ഞെടുക്കുക. അല്ലെങ്കിൽ ഓരോരുത്തരെയും ഒരിക്കൽ ഇവിടെ ചേർക്കുക – എല്ലാ വർഷവും പേര് ചേർത്ത ആറ് തയ്യാർ ആശംസകളോടെ (English, Kannada, Hindi, Malayalam) അവർ ഹോം പേജിൽ വരും. “എല്ലാം ഫോൺ കലണ്ടറിൽ ചേർക്കുക” ഒരിക്കൽ അമർത്തുക: ആ ദിവസം രാവിലെ 6:30-ന് ഫോൺ ഓർമ്മിപ്പിക്കും, ഒറ്റ ടാപ്പിൽ ആശംസയോടെ WhatsApp തുറക്കും. Facebook-ൽ ആശംസിക്കാൻ Facebook അമർത്തുക, അവരുടെ പ്രൊഫൈൽ തുറക്കും.'],
+['Facebook no longer exports friends’ birthdays itself. On a laptop, a free Chrome tool such as “Birthday Calendar Exporter for Facebook” can save them as a calendar (.ics) or Excel (.csv) file – then tap Import birthdays below and choose that file. Or add each person here once – they come back every year on the Home page with six ready wishes (in English) with their name filled in. Tap “Add all to phone calendar” once: on each day at 6:30 am your phone reminds you, and one tap opens WhatsApp with the wish ready. To wish on Facebook, tap Facebook and it opens their profile.','Facebook ഇപ്പോൾ സുഹൃത്തുക്കളുടെ ജന്മദിനങ്ങൾ സ്വയം എക്സ്പോർട്ട് ചെയ്യുന്നില്ല. ലാപ്‌ടോപ്പിൽ “Birthday Calendar Exporter for Facebook” പോലുള്ള സൗജന്യ Chrome ടൂൾ ഉപയോഗിച്ച് അവ കലണ്ടർ (.ics) അല്ലെങ്കിൽ Excel (.csv) ഫയലായി സേവ് ചെയ്യാം – എന്നിട്ട് താഴെ ജന്മദിനങ്ങൾ ഇംപോർട്ട് ചെയ്യുക അമർത്തി ആ ഫയൽ തിരഞ്ഞെടുക്കുക. അല്ലെങ്കിൽ ഓരോരുത്തരെയും ഒരിക്കൽ ഇവിടെ ചേർക്കുക – എല്ലാ വർഷവും പേര് ചേർത്ത ആറ് തയ്യാർ ആശംസകളോടെ (ഇംഗ്ലീഷിൽ) അവർ ഹോം പേജിൽ വരും. “എല്ലാം ഫോൺ കലണ്ടറിൽ ചേർക്കുക” ഒരിക്കൽ അമർത്തുക: ആ ദിവസം രാവിലെ 6:30-ന് ഫോൺ ഓർമ്മിപ്പിക്കും, ഒറ്റ ടാപ്പിൽ ആശംസയോടെ WhatsApp തുറക്കും. Facebook-ൽ ആശംസിക്കാൻ Facebook അമർത്തുക, അവരുടെ പ്രൊഫൈൽ തുറക്കും.'],
 ['Added as a 7th choice beside the six ready wishes. Write {name} where the person’s first name should go.','ആറ് തയ്യാർ ആശംസകൾക്കൊപ്പം ഏഴാമത്തെ ഓപ്ഷനായി ചേർക്കും. ആളുടെ പേര് വരേണ്ടിടത്ത് {name} എന്ന് എഴുതുക.'],
 ['Account storage is full – export a backup','സ്റ്റോറേജ് നിറഞ്ഞു – ഒരു ബാക്കപ്പ് എടുക്കുക'],['Add a birthday first','ആദ്യം ഒരു ജന്മദിനം ചേർക്കുക'],['Add a case first','ആദ്യം ഒരു കേസ് ചേർക്കുക'],
 ['Backup copied – paste it in a note or email to yourself','ബാക്കപ്പ് കോപ്പി ചെയ്തു – ഒരു കുറിപ്പിലോ നിങ്ങൾക്കുള്ള ഇമെയിലിലോ പേസ്റ്റ് ചെയ്യുക'],
@@ -1209,12 +1210,13 @@ ML_ROWS.push(['Add client\'s mobile number','മൊബൈൽ നമ്പർ ച
 ML_ROWS.push(['Everyone added here comes back every year on Home with ready wishes. Tap the gold calendar button once for 6:30 am reminders.','ഇവിടെ ചേർക്കുന്ന എല്ലാവരും എല്ലാ വർഷവും തയ്യാർ ആശംസകളോടെ ഹോമിൽ വരും. രാവിലെ 6:30 ഓർമ്മപ്പെടുത്തലിന് സ്വർണ്ണ നിറമുള്ള കലണ്ടർ ബട്ടൺ ഒരിക്കൽ അമർത്തുക.'],
  ['How to import birthdays from Facebook','Facebook-ൽ നിന്ന് ജന്മദിനങ്ങൾ എങ്ങനെ കൊണ്ടുവരാം'],['Import birthdays','ജന്മദിനങ്ങൾ ഇമ്പോർട്ട് ചെയ്യുക'],
  ['Printable quick guide (1 page)','പ്രിന്റ് ചെയ്യാവുന്ന ചെറു ഗൈഡ് (1 പേജ്)']);
+ML_ROWS.push(['Gratitude','നന്ദി'],['Cheerful','ഉല്ലാസം']);
 I18N.ml={};ML_ROWS.forEach(([e,m])=>{I18N.ml[e]=m});
 const ML_RX=[
  [/^(.+) · six greeting cards with (.+)’s name\. Send the wish on WhatsApp, or tap$/,m=>`${trStr(m[1],'ml')||m[1]} · ${m[2]}-ന്റെ പേരുള്ള ആശംസാ കാർഡുകൾ. WhatsApp-ൽ അയയ്ക്കുക, അല്ലെങ്കിൽ`],
  [/^Wish ([A-Z].*)$/,m=>`${m[1]}-ന് ആശംസ`],
  [/^(₹[\d,.]+(?: L| Cr)?) due$/,m=>`${m[1]} ബാക്കി`],
- [/^(\d+)\. (Warm|For clients|Short & sweet|Blessings)$/,m=>`${m[1]}. ${trStr(m[2],'ml')}`],
+ [/^(\d+)\. (Warm|For clients|Short & sweet|Blessings|Gratitude|Cheerful)$/,m=>`${m[1]}. ${trStr(m[2],'ml')}`],
  [/^(\d+) records restored(?: · (\d+) newer on this phone kept)?$/,m=>m[1]+' രേഖകൾ തിരികെ വന്നു'+(m[2]?' · ഈ ഫോണിലെ '+m[2]+' പുതിയ രേഖകൾ നിലനിർത്തി':'')],
  [/^(\d+) birthdays? added$/,m=>m[1]+' ജന്മദിനം ചേർത്തു'],
  [/^No new birthdays found in that file$/,()=>'ആ ഫയലിൽ പുതിയ ജന്മദിനങ്ങൾ ഇല്ല'],
@@ -1238,13 +1240,7 @@ TABSHORT.ml={Home:'ഹോം',Cases:'കേസ്',Contacts:'ആളുകൾ',Wi
 TILESHORT.ml={'Document checklists':'രേഖാ പട്ടിക','Reminders & notes':'കുറിപ്പുകൾ','Calculators':'കണക്ക്','Profile & status':'എന്റെ വിവരം','Backup to Drive':'ബാക്കപ്പ്','Wish message':'എന്റെ ആശംസ','Install on phone':'ആപ്പ് ഫോണിൽ'};
 (function(){const st=document.createElement('style');st.textContent=`html[lang=ml] .tile{font-size:14px!important;padding-left:6px!important;padding-right:6px!important}
 @media(max-width:360px){html[lang=ml] .tabs a{font-size:11px!important;padding-left:0!important;padding-right:0!important}}`;document.head.appendChild(st)})();
-// Malayalam ready wish (7th choice beside EN x4, KN, HI) – added after the page's WISHES table exists
-setTimeout(()=>{try{const W=WISHES,add=(k,t)=>{if(W[k]&&!W[k].some(x=>x[0]==='മലയാളം'))W[k].push(['മലയാളം',t])};
- add('Birthday','ജന്മദിനാശംസകൾ {name}! 🎂 ദൈവം നിങ്ങൾക്ക് ആരോഗ്യവും സന്തോഷവും വിജയവും നൽകട്ടെ. – {me}, {biz}');
- add('Anniversary','വിവാഹ വാർഷിക ആശംസകൾ {name}! 💐 നിങ്ങളുടെ ജീവിതം എന്നും സ്നേഹവും സന്തോഷവും നിറഞ്ഞതാകട്ടെ. – {me}, {biz}');
- add('Business anniversary','ബിസിനസ് വാർഷിക ആശംസകൾ {name}! 🎉 നിങ്ങളുടെ സംരംഭം ഇനിയും വളരട്ടെ. – {me}, {biz}');
- add('Other','നിങ്ങളുടെ പ്രത്യേക ദിനത്തിൽ ഹൃദയം നിറഞ്ഞ ആശംസകൾ {name}! 🌟 – {me}, {biz}');
- if(typeof render==='function')render()}catch(e){}},0);
+// Malayalam ready wish removed 7 Dec 2026 – wishes are English only (Shubha)
 
 /* ---------- helpers ---------- */
 const $=s=>document.querySelector(s);
@@ -1377,29 +1373,29 @@ const WISHES={
   ['For clients','Dear {name}, warm birthday wishes from all of us at {biz}. Thank you for your trust. May this year bring you growth, prosperity and great health. – {me}, {biz}'],
   ['Short & sweet','Happy Birthday {name}! 🎉 Have a fantastic day and a great year ahead. – {me}'],
   ['Blessings','Many happy returns of the day, {name}! 🙏 May God bless you with good health, peace and prosperity, today and always. – {me}'],
-  ['ಕನ್ನಡ','ಹುಟ್ಟುಹಬ್ಬದ ಹಾರ್ದಿಕ ಶುಭಾಶಯಗಳು {name}! 🎂 ದೇವರು ನಿಮಗೆ ಆರೋಗ್ಯ, ಸಂತೋಷ ಮತ್ತು ಯಶಸ್ಸು ನೀಡಲಿ. – {me}, {biz}'],
-  ['हिन्दी','जन्मदिन की हार्दिक शुभकामनाएँ {name} जी! 🎂 ईश्वर आपको अच्छी सेहत, खुशियाँ और सफलता दें। – {me}, {biz}']],
+  ['Gratitude','Happy Birthday, {name}! Thank you for being a valued part of our journey. Wishing you good health, happiness and a prosperous year ahead. – {me}, {biz}'],
+  ['Cheerful','Many happy returns, {name}! 🎈 Wishing you a day full of smiles and a year full of success. – {me}, {biz}']],
  Anniversary:[
   ['Warm','Happy Anniversary, {name}! 💐 Wishing you both a lifetime of love, laughter and togetherness. – {me}, {biz}'],
   ['For clients','Dear {name}, heartiest wedding anniversary wishes from {biz}. May your journey together be filled with happiness and prosperity. – {me}'],
   ['Short & sweet','Happy Anniversary {name}! 🥂 Many more beautiful years together. – {me}'],
   ['Blessings','Warm anniversary wishes, {name}! 🙏 May God bless your bond with love, understanding and joy forever. – {me}'],
-  ['ಕನ್ನಡ','ವಿವಾಹ ವಾರ್ಷಿಕೋತ್ಸವದ ಹಾರ್ದಿಕ ಶುಭಾಶಯಗಳು {name}! 💐 ನಿಮ್ಮ ಜೋಡಿ ಸದಾ ಸಂತೋಷ ಮತ್ತು ಪ್ರೀತಿಯಿಂದ ತುಂಬಿರಲಿ. – {me}, {biz}'],
-  ['हिन्दी','शादी की सालगिरह की हार्दिक बधाई {name} जी! 💐 आप दोनों का साथ यूँ ही प्यार और खुशियों से भरा रहे। – {me}, {biz}']],
+  ['Gratitude','Happy Anniversary, {name}! Thank you for your trust in us. Wishing you both many more years of happiness and prosperity. – {me}, {biz}'],
+  ['Cheerful','Happy Anniversary, {name}! 🎊 Here is to love, laughter and many more happy years together. – {me}, {biz}']],
  'Business anniversary':[
   ['Warm','Congratulations, {name}, on another successful year in business! 🎉 Wishing you continued growth and many more milestones. – {me}, {biz}'],
   ['For clients','Dear {name}, warm wishes on your business anniversary. It is a privilege to be part of your growth journey. Here is to bigger success ahead! – {me}, {biz}'],
   ['Short & sweet','Happy business anniversary, {name}! 🚀 Keep growing. – {me}'],
   ['Blessings','Congratulations {name}! 🙏 May your business keep prospering and bring you success year after year. – {me}'],
-  ['ಕನ್ನಡ','ನಿಮ್ಮ ವ್ಯವಹಾರದ ವಾರ್ಷಿಕೋತ್ಸವದ ಶುಭಾಶಯಗಳು {name}! 🎉 ನಿಮ್ಮ ಉದ್ಯಮ ಇನ್ನಷ್ಟು ಬೆಳೆಯಲಿ. – {me}, {biz}'],
-  ['हिन्दी','व्यवसाय की वर्षगांठ की हार्दिक बधाई {name} जी! 🎉 आपका कारोबार यूँ ही बढ़ता रहे। – {me}, {biz}']],
+  ['Gratitude','Happy business anniversary, {name}! Thank you for letting us be part of your journey. Wishing you bigger milestones ahead. – {me}, {biz}'],
+  ['Cheerful','Cheers to another great year in business, {name}! 🥳 More growth, more success. – {me}, {biz}']],
  Other:[
   ['Warm','Warm wishes on your special day, {name}! 🌟 May it bring you joy and happiness. – {me}, {biz}'],
   ['For clients','Dear {name}, warm wishes from all of us at {biz} on this special occasion. – {me}'],
   ['Short & sweet','Best wishes, {name}! 🌟 – {me}'],
   ['Blessings','Heartfelt wishes, {name}! 🙏 May God bless you with happiness and success. – {me}'],
-  ['ಕನ್ನಡ','ನಿಮ್ಮ ವಿಶೇಷ ದಿನಕ್ಕೆ ಹಾರ್ದಿಕ ಶುಭಾಶಯಗಳು {name}! 🌟 – {me}, {biz}'],
-  ['हिन्दी','आपके विशेष दिन पर हार्दिक शुभकामनाएँ {name} जी! 🌟 – {me}, {biz}']]};
+  ['Gratitude','Warm wishes, {name}! Thank you for your trust and support. Have a wonderful day. – {me}, {biz}'],
+  ['Cheerful','Wishing you a joyful special day, {name}! 🎊 – {me}, {biz}']]};
 const firstName=n=>String(n||'').trim().split(/\s+/)[0]||'';
 const callName=e=>(e.call||'').trim()||firstName(e.name);
 const wishList=e=>{const n=callName(e);const list=(WISHES[e.type]||WISHES.Other).map(([l,t])=>[l,sigFill(t.replaceAll('{name}',n))]);const m=meta();if(e.type==='Birthday'&&m.wishCustom)list.push(['Your own',sigFill(m.wish.replaceAll('{name}',n))]);return list};
@@ -1412,7 +1408,7 @@ window.__gwIcs=()=>icsAll();
 async function saveIcs(){const t=icsAll();if(!t)return;const name='My-wishes-'+today()+'.ics';try{const dl=await LOCAL.use('downloads');if(dl){await dl.save({filename:name,data:t});toast('Saved – open the file to add all reminders to your calendar');return}}catch(x){if(x&&x.code)return toast('Not saved')}try{await navigator.clipboard.writeText(t);toast('Copied calendar file text')}catch(x){toast('Saving files is not allowed here')}}
 
 /* ---------- greeting cards ---------- */
-const HEADS={Birthday:['Happy Birthday','Happy Birthday','Happy Birthday!','Many Happy Returns','ಹುಟ್ಟುಹಬ್ಬದ ಶುಭಾಶಯಗಳು','जन्मदिन मुबारक'],Anniversary:['Happy Anniversary','Happy Anniversary','Cheers to You Both!','Blessed Anniversary','ವಾರ್ಷಿಕೋತ್ಸವದ ಶುಭಾಶಯಗಳು','सालगिरह मुबारक'],'Business anniversary':['Congratulations','Happy Business Anniversary','Keep Growing!','Prosperous Years Ahead','ಶುಭಾಶಯಗಳು','हार्दिक बधाई'],Other:['Best Wishes','Warm Wishes','Cheers!','Blessings','ಶುಭಾಶಯಗಳು','शुभकामनाएँ']};
+const HEADS={Birthday:['Happy Birthday','Happy Birthday','Happy Birthday!','Many Happy Returns','With Gratitude','Many Happy Returns!'],Anniversary:['Happy Anniversary','Happy Anniversary','Cheers to You Both!','Blessed Anniversary','With Gratitude','Happy Together!'],'Business anniversary':['Congratulations','Happy Business Anniversary','Keep Growing!','Prosperous Years Ahead','With Gratitude','Here is to Success!'],Other:['Best Wishes','Warm Wishes','Cheers!','Blessings','With Gratitude','Joyful Wishes!']};
 const THEMES=['rose','royal','pop','diya','silk','peacock'];
 const MOTIF={
  rose:`<svg viewBox="0 0 120 160" class="mo mo-r"><g><ellipse cx="40" cy="40" rx="22" ry="27" fill="#fff" opacity=".9"/><ellipse cx="78" cy="30" rx="20" ry="25" fill="#ffd6e0"/><ellipse cx="62" cy="62" rx="18" ry="22" fill="#ffe9a8"/><path d="M40 67 C38 95 50 120 46 158M78 55 C82 90 70 120 72 158M62 84 C60 110 64 130 60 158" stroke="#fff" stroke-width="1.5" fill="none" opacity=".8"/></g></svg>`,
