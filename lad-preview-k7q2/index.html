@@ -814,6 +814,23 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
 .lad-demobar>span{flex:1;min-width:0}.lad-demobar .lad-i{color:#6b4bb8}.lad-demobar .btn{flex:0 0 auto;white-space:nowrap}
 .lad-demostrip .lad-i{color:#6b4bb8}`;document.head.appendChild(st)})();
 
+/* ---------- run10: Facebook-import help in a small sheet + printable quick guide link on More ---------- */
+const FB_HOW='Facebook no longer exports friends’ birthdays itself. On a laptop, a free Chrome tool such as “Birthday Calendar Exporter for Facebook” can save them as a calendar (.ics) or Excel (.csv) file – then tap Import birthdays below and choose that file. Or add each person here once – they come back every year on the Home page with six ready wishes (English, Kannada, Hindi) with their name filled in. Tap “Add all to phone calendar” once: on each day at 6:30 am your phone reminds you, and one tap opens WhatsApp with the wish ready. To wish on Facebook, tap Facebook and it opens their profile.';
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-fbhow],[data-fbimp]');if(!t)return;e.preventDefault();
+ if(t.hasAttribute('data-fbimp')){t.closest('.sheet')?.remove();document.querySelector('#vcf')?.click();return}
+ sheet('Import birthdays',`<p class="mut lad-fbhow">${FB_HOW}</p><div class="row"><button type="button" class="btn sm gold" data-fbimp>Import birthdays (Facebook export, contacts, Excel)</button></div>`,null)});
+const ICO_GUIDE='<svg viewBox="0 0 24 24" class="lad-i" aria-hidden="true"><path d="M6 3h9l4 4v14H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M15 3v4h4M9 12h7M9 16h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+function guideHook(){try{if(!(tab==='more'&&!page&&!sub))return;const v=document.querySelector('#view');const after=v&&(v.querySelector('.lad-demostrip')||v.querySelector('.lad-tipbar'));if(!after||v.querySelector('.lad-guidestrip'))return;
+ const lg=['en','kn','hi','ml'].includes(meta().lang)?meta().lang:'en';const a=document.createElement('a');a.className='lad-tipbar lad-guidestrip';a.href='guide-'+lg+'.html';a.target='_blank';a.rel='noopener';
+ a.innerHTML=`${ICO_GUIDE}<span>Printable quick guide (1 page)</span><span class="lad-tipgo">›</span>`;after.after(a)}catch(e){}}
+{const _ih3=instHint;instHint=function(){_ih3();guideHook()}}
+(()=>{const st=document.createElement('style');st.textContent=`
+.lad-howlink{display:inline-block;margin:0 0 10px;padding:4px 0;border:0;background:none;color:#7a5a12;font-size:16px;font-weight:700;text-align:left;cursor:pointer}
+.lad-howlink>span{text-decoration:underline;text-underline-offset:3px}
+.lad-fbhow{font-size:16px;line-height:1.5}
+#view:has(.fab)::after{content:"";display:block;height:84px}
+a.lad-guidestrip{text-decoration:none;box-sizing:border-box}.lad-guidestrip .lad-i{color:#1d6b45}`;document.head.appendChild(st)})();
+
 /* ===== Loan Agent Desk i18n: English source strings -> Kannada / Hindi (draft v1, 6 Dec 2026; native check pending) =====
    Bank document names, loan types inside checklists, dates and people's names stay in English (banks use English names). */
 const I18N_ROWS=[
@@ -970,6 +987,11 @@ const I18N_ROWS=[
 I18N_ROWS.push(['Add client\'s mobile number','ಗ್ರಾಹಕರ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಸೇರಿಸಿ','ग्राहक का मोबाइल नंबर जोड़ें'],['Save number','ಸಂಖ್ಯೆ ಉಳಿಸಿ','नंबर सेव करें'],
  ['Warm','ಆತ್ಮೀಯ','स्नेहपूर्ण'],['For clients','ಗ್ರಾಹಕರಿಗೆ','ग्राहकों के लिए'],['Short & sweet','ಚಿಕ್ಕ ಮತ್ತು ಚೊಕ್ಕ','छोटा और प्यारा'],['Blessings','ಆಶೀರ್ವಾದ','आशीर्वाद'],
  ['and share the card itself.','ಒತ್ತಿ ಕಾರ್ಡ್ ಅನ್ನೇ ಹಂಚಿಕೊಳ್ಳಿ.','दबाकर कार्ड ही शेयर करें।']);
+// run 10: Wishes tab short line + Facebook help sheet + guide strip
+I18N_ROWS.push(['Everyone added here comes back every year on Home with ready wishes. Tap the gold calendar button once for 6:30 am reminders.','ಇಲ್ಲಿ ಸೇರಿಸಿದ ಎಲ್ಲರೂ ಪ್ರತಿ ವರ್ಷ ಸಿದ್ಧ ಶುಭಾಶಯಗಳೊಂದಿಗೆ ಮುಖಪುಟದಲ್ಲಿ ಬರುತ್ತಾರೆ. ಬೆಳಿಗ್ಗೆ 6:30 ಜ್ಞಾಪನೆಗಾಗಿ ಚಿನ್ನದ ಬಣ್ಣದ ಕ್ಯಾಲೆಂಡರ್ ಬಟನ್ ಅನ್ನು ಒಮ್ಮೆ ಒತ್ತಿ.','यहाँ जोड़े गए सभी लोग हर साल तैयार शुभकामनाओं के साथ होम पेज पर आते हैं। सुबह 6:30 के रिमाइंडर के लिए सुनहरा कैलेंडर बटन एक बार दबाएँ।'],
+ ['How to import birthdays from Facebook','Facebook ನಿಂದ ಜನ್ಮದಿನಗಳನ್ನು ತರುವುದು ಹೇಗೆ','Facebook से जन्मदिन कैसे लाएँ'],
+ ['Import birthdays','ಜನ್ಮದಿನಗಳನ್ನು ತನ್ನಿ','जन्मदिन इम्पोर्ट करें'],
+ ['Printable quick guide (1 page)','ಮುದ್ರಿಸಬಹುದಾದ ಕಿರು ಮಾರ್ಗದರ್ಶಿ (1 ಪುಟ)','प्रिंट करने लायक छोटी गाइड (1 पेज)']);
 const I18N_RX=[
  [/^(.+) · six greeting cards with (.+)’s name\. Send the wish on WhatsApp, or tap$/,m=>`${trStr(m[1],'kn')||m[1]} · ${m[2]} ಅವರ ಹೆಸರಿನ ಆರು ಶುಭಾಶಯ ಕಾರ್ಡ್‌ಗಳು. WhatsApp ನಲ್ಲಿ ಕಳುಹಿಸಿ, ಅಥವಾ`,m=>`${trStr(m[1],'hi')||m[1]} · ${m[2]} के नाम वाले छह शुभकामना कार्ड। WhatsApp पर भेजें, या`],
  [/^Wish ([A-Z].*)$/,m=>`${m[1]} ಅವರಿಗೆ ಶುಭಾಶಯ`,m=>`${m[1]} को शुभकामना`],
@@ -1183,6 +1205,10 @@ ML_ROWS.push(
 ["Hidden – find it later in More › Try with demo cases", "മറച്ചു – പിന്നീട് കൂടുതൽ › ഡെമോ കേസുകളോടെ നോക്കുക എന്നതിൽ കാണാം"]);
 // run 9
 ML_ROWS.push(['Add client\'s mobile number','മൊബൈൽ നമ്പർ ചേർക്കുക'],['Save number','നമ്പർ സേവ്'],['Warm','ഹൃദ്യം'],['For clients','ക്ലയന്റുകൾക്ക്'],['Short & sweet','ചെറുതും മധുരവും'],['Blessings','അനുഗ്രഹം'],['and share the card itself.','അമർത്തി കാർഡ് തന്നെ പങ്കിടുക.']);
+// run 10
+ML_ROWS.push(['Everyone added here comes back every year on Home with ready wishes. Tap the gold calendar button once for 6:30 am reminders.','ഇവിടെ ചേർക്കുന്ന എല്ലാവരും എല്ലാ വർഷവും തയ്യാർ ആശംസകളോടെ ഹോമിൽ വരും. രാവിലെ 6:30 ഓർമ്മപ്പെടുത്തലിന് സ്വർണ്ണ നിറമുള്ള കലണ്ടർ ബട്ടൺ ഒരിക്കൽ അമർത്തുക.'],
+ ['How to import birthdays from Facebook','Facebook-ൽ നിന്ന് ജന്മദിനങ്ങൾ എങ്ങനെ കൊണ്ടുവരാം'],['Import birthdays','ജന്മദിനങ്ങൾ ഇമ്പോർട്ട് ചെയ്യുക'],
+ ['Printable quick guide (1 page)','പ്രിന്റ് ചെയ്യാവുന്ന ചെറു ഗൈഡ് (1 പേജ്)']);
 I18N.ml={};ML_ROWS.forEach(([e,m])=>{I18N.ml[e]=m});
 const ML_RX=[
  [/^(.+) · six greeting cards with (.+)’s name\. Send the wish on WhatsApp, or tap$/,m=>`${trStr(m[1],'ml')||m[1]} · ${m[2]}-ന്റെ പേരുള്ള ആശംസാ കാർഡുകൾ. WhatsApp-ൽ അയയ്ക്കുക, അല്ലെങ്കിൽ`],
@@ -1639,7 +1665,8 @@ const msgrUrl=e=>{const u=String(e.fb||'');let m=u.match(/[?&]id=(\d+)/);if(m)re
 function vWishes(){
  const ev=all('event').map(e=>({...e,...nextOcc(e)})).sort((a,b)=>a.days-b.days);
  return `<h2>Birthdays &amp; events</h2>
- <p class="mut">Facebook no longer exports friends’ birthdays itself. On a laptop, a free Chrome tool such as “Birthday Calendar Exporter for Facebook” can save them as a calendar (.ics) or Excel (.csv) file – then tap Import birthdays below and choose that file. Or add each person here once – they come back every year on the Home page with six ready wishes (English, Kannada, Hindi) with their name filled in. Tap “Add all to phone calendar” once: on each day at 6:30 am your phone reminds you, and one tap opens WhatsApp with the wish ready. To wish on Facebook, tap Facebook and it opens their profile.</p>
+ <p class="mut">Everyone added here comes back every year on Home with ready wishes. Tap the gold calendar button once for 6:30 am reminders.</p>
+ <button type="button" class="lad-howlink" data-fbhow><span>How to import birthdays from Facebook</span> ›</button>
  <div class="row"><button class="btn sm gold" id="icsall">Add all to phone calendar (6:30 am reminders)</button><button class="btn sm ghost" id="vcf">Import birthdays (Facebook export, contacts, Excel)</button><input type="file" id="vcff" accept=".vcf,.ics,.csv,text/vcard,text/calendar,text/csv" style="display:none"></div>
  ${ev.length?`<div class="card list">${ev.map(e=>`<div class="item"><span class="grow"><b>${esc(e.name)}</b><br><span class="mut">${esc(e.type)} · ${pd(e.date).toLocaleDateString('en-IN',{day:'numeric',month:'short'})}${e.rel?' · '+esc(e.rel):''}</span></span><span class="badge ${e.days===0?'b-sanc':''}">${e.days===0?'Today':e.days===1?'Tomorrow':e.days+' days'}</span><button class="btn sm gold" data-wish="${e.id}">Wish</button><button class="btn sm ghost" data-ev="${e.id}">Edit</button></div>`).join('')}</div>`:'<div class="card empty">No birthdays added yet.</div>'}
  <button class="btn gold fab" data-ev="">+ Add birthday</button>`}
