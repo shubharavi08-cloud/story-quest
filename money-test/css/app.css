@@ -339,3 +339,8 @@ label.f{display:block;margin:12px 0 0;font-size:15.5px;font-weight:700;color:var
 .hp small{display:block;font-size:15.5px;line-height:1.35;color:var(--ink)}
 .sheet .note{font-size:15px;color:var(--muted);line-height:1.4;margin:10px 0 4px}
 @media(max-width:360px){.dsum b{font-size:18px}.dsum .k{font-size:16px}.ivb .cols{gap:4px}}
+
+/* Stage C1: calculator picker chips with icons */
+.ctabs button{display:flex;align-items:center;gap:6px;text-align:left}
+.ctabs .ce{font-size:18px;line-height:1;flex:0 0 auto}
+.ctabs button.on .ce{filter:drop-shadow(0 0 1px #fff)}
