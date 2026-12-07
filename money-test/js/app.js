@@ -95,6 +95,63 @@ function dueChip(iso) {
 function billDue(b) { return C.nextDue(b, today()) }
 function emiInfo(b) { if (!b.emi || !(b.emi.total > 0)) return ''; const left = Math.max(0, b.emi.total - (b.emi.paid || 0)); return ' · ' + t('emiLeft', left) }
 
+/* Stage B2: Home overview — Week / Month / Year, income vs spending bars, savings %, goals total, money health */
+let dashP = 'm';
+const sumRange = (from, to) => D.entries().reduce((a, e) => { if (e.date >= from && e.date <= to) { if (e.type === 'in') a.inc += e.amt; else a.sp += e.amt } return a }, { inc: 0, sp: 0 });
+const addDays = (iso, k) => { const d = new Date(iso + 'T00:00:00'); d.setDate(d.getDate() + k); return isoOf(d) };
+const monEnd = m => { const [y, mm] = m.split('-').map(Number); return isoOf(new Date(y, mm, 0)) };
+function dashData(p) {
+  const td = today(), M = t('monS');
+  if (p === 'w') {
+    const ws = C.weekStart(td);
+    const bars = [-21, -14, -7, 0].map(k => { const s = addDays(ws, k), e = addDays(s, 6), d = s.split('-').map(Number); return Object.assign({ l: `${d[2]} ${M[d[1] - 1]}`, cur: k === 0 }, sumRange(s, e)) });
+    return { title: t('perWeek'), cur: sumRange(ws, td), bars };
+  }
+  if (p === 'y') {
+    const y = td.slice(0, 4);
+    const bars = Array.from({ length: 12 }, (_, i) => { const m = `${y}-${pad(i + 1)}`; return Object.assign({ l: i % 3 === 0 ? M[i] : '', cur: m === ym(td) }, sumRange(m + '-01', monEnd(m))) });
+    return { title: `${t('perYear')} · ${y}`, cur: sumRange(y + '-01-01', y + '-12-31'), bars };
+  }
+  const m = ym(td);
+  const bars = [-5, -4, -3, -2, -1, 0].map(k => { const mm = shiftMonth(m, k); return Object.assign({ l: M[Number(mm.slice(5)) - 1], cur: k === 0 }, sumRange(mm + '-01', monEnd(mm))) });
+  return { title: `${t('perMonth_')} · ${monName(m)}`, cur: sumRange(m + '-01', monEnd(m)), bars };
+}
+function healthNow() {
+  const m = ym(today()), T = D.totals(m), B = D.budgetFor(m), btot = B ? Object.values(B).reduce((a, b) => a + (Number(b) || 0), 0) : 0;
+  const late = D.bills().map(billDue).filter(d => d && C.daysBetween(today(), d) < 0).length, G = D.goals();
+  return { n: T.n, h: C.healthScore({ inc: T.inc, sp: T.sp, budget: btot, late, goals: G.length, goalSaved: G.reduce((a, g) => a + (Number(g.saved) || 0), 0) }) };
+}
+const HCOL = ['var(--over)', '#B36B00', 'var(--teal2)', 'var(--ok)'], HRING = ['#D6453D', '#E8A000', '#0E7C7B', '#1E9E62'];
+function dashCard() {
+  const d = dashData(dashP), c = d.cur, sv = c.inc - c.sp, pct = C.savePct(c.inc, c.sp);
+  const mx = Math.max(1, ...d.bars.map(b => Math.max(b.inc, b.sp))), hgt = v => v > 0 ? Math.max(3, Math.round(v / mx * 100)) : 0;
+  const any = d.bars.some(b => b.inc || b.sp), G = D.goals(), gTot = G.reduce((a, g) => a + (Number(g.saved) || 0), 0), H = healthNow();
+  // no income in this period: no saved/spent-more row (a salary-less week is normal); month/year ask for income, week says nothing
+  const pctLine = pct == null ? (dashP === 'w' ? '' : `<div class="dpct mute" id="dPct">${esc(t('noIncPct'))}</div>`) : pct >= 0 ? `<div class="dpct" id="dPct"><div class="pm"><i style="width:${Math.min(100, pct)}%"></i></div><span>${esc(t('savePctL', pct))}</span></div>` : `<div class="dpct neg" id="dPct"><span>${esc(t('overPctL', -pct))}</span></div>`;
+  return `<div class="card dash" id="dash"><h2>📊 <span class="sp">${esc(t('dashTitle'))}</span></h2>
+  <div class="seg dseg" id="dSeg" role="tablist">${[['w', 'pWeek'], ['m', 'pMonth'], ['y', 'pYear']].map(([k, w]) => `<button type="button" role="tab" data-p="${k}" class="${dashP === k ? 'on' : ''}" aria-selected="${dashP === k}">${esc(t(w))}</button>`).join('')}</div>
+  <div class="dper" id="dPer">${esc(d.title)}</div>
+  <div class="dsum"><div><span class="dot di"></span><span class="k">${esc(t('income'))}</span><b id="dInc">${rupee(c.inc)}</b></div><div><span class="dot ds"></span><span class="k">${esc(t('spent'))}</span><b id="dSp">${rupee(c.sp)}</b></div>
+  ${c.inc > 0 ? `<div class="${sv < 0 ? 'neg' : 'pos'}"><span class="dot dv"></span><span class="k">${esc(sv < 0 ? t('overAmt') : t('savedAmt'))}</span><b id="dSv">${rupee(Math.abs(sv))}</b></div>` : ''}</div>
+  ${pctLine}
+  ${any ? `<div class="ivb" id="dBars" role="img" aria-label="${esc(t('chartLbl'))}"><div class="lg"><span><i class="di"></i>${esc(t('income'))}</span><span><i class="ds"></i>${esc(t('spent'))}</span></div><div class="cols${d.bars.length > 6 ? ' many' : ''}">${d.bars.map(b => `<div class="col${b.cur ? ' cur' : ''}"><div class="pr"><i class="di" style="height:${hgt(b.inc)}%"></i><i class="ds" style="height:${hgt(b.sp)}%"></i></div><small>${esc(b.l)}</small></div>`).join('')}</div></div>` : `<div class="empty sm" id="dBars">${esc(t('noDash'))}</div>`}
+  ${G.length ? `<div class="dgoal" id="dGoal"><span class="e">🐷</span><span>${esc(t('inGoals', rupee(gTot)))}</span></div>` : ''}
+  ${H.n ? `<button class="health" id="hBtn" type="button"><span class="hr">${ring(H.h.score / 100, HRING[H.h.level])}<b id="hScore">${H.h.score}</b></span><span class="tx"><b>${esc(t('healthTitle'))}: <em id="hLvl" style="color:${HCOL[H.h.level]}">${esc(t('healthLv')[H.h.level])}</em></b><small>${esc(t('healthSub'))}</small></span><span class="arr">›</span></button>`
+        : `<div class="health off" id="hBtn"><span class="hr">❤️</span><span class="tx"><b>${esc(t('healthTitle'))}</b><small>${esc(t('healthEmpty'))}</small></span></div>`}
+  </div>`;
+}
+function healthSheet() {
+  const H = healthNow().h, P = t('hParts'), TP = t('hTips');
+  sheet(`<h3>❤️ ${esc(t('healthTitle'))}</h3><div class="hbig"><span class="hr">${ring(H.score / 100, HRING[H.level])}<b>${H.score}</b></span><div><b class="lv" style="color:${HCOL[H.level]}">${esc(t('healthLv')[H.level])}</b><small>${H.score} / 100</small></div></div>
+  <div class="hparts"><div class="hh">${esc(t('howCount'))}</div>${H.parts.map(x => `<div class="hp" data-hk="${x.k}"><div class="t"><b>${esc(P[x.k])}</b><span>${x.p} / 25</span></div><div class="pm"><i style="width:${x.p * 4}%;background:${x.p >= 25 ? 'var(--ok)' : x.p > 0 ? 'var(--warn)' : 'var(--over)'}"></i></div><small>${x.tip ? '💡 ' + esc(TP[x.tip]) : '✔ ' + esc(TP.ok)}</small></div>`).join('')}</div>
+  <p class="note" id="hNote">ℹ️ ${esc(t('notCredit'))}</p><div class="btns"><button class="btn gold" id="hOk" type="button">${esc(t('gOk'))}</button></div>`, s => { s.querySelector('#hOk').onclick = closeSheet });
+}
+function dashMount(r) {
+  const box = r.querySelector('#dash'); if (!box) return;
+  box.querySelectorAll('#dSeg button').forEach(b => b.onclick = () => { dashP = b.dataset.p; box.outerHTML = dashCard(); dashMount(r) });
+  const h = box.querySelector('button#hBtn'); if (h) h.onclick = healthSheet;
+}
+
 V.home = () => {
   const m = ym(today()), T = D.totals(m), B = D.budgetFor(m), btot = B ? Object.values(B).reduce((a, b) => a + (Number(b) || 0), 0) : 0;
   const pct = btot ? Math.min(100, Math.round(T.sp / btot * 100)) : 0, lvl = C.budgetLevel(T.sp, btot);
@@ -125,6 +182,7 @@ V.home = () => {
     <a class="tile" href="#report"><span class="ic c5">📈</span>${esc(t('qReport'))}</a>
     <a class="tile" href="#entries"><span class="ic c6">📒</span>${esc(t('qEntries'))}</a>
   </div>
+  ${dashCard()}
   <div class="card"><h2>🔔 <span class="sp">${esc(t('dueSoon'))}</span><a href="#bills">${esc(t('seeAll'))} ›</a></h2>
     ${bills.length ? bills.map(x => `<div class="row"><div class="ci" style="background:${catInfo(x.b.cat)[2]}">${catInfo(x.b.cat)[1]}</div><div class="tx"><b>${esc(x.b.name)}</b><small>${rupee(x.b.amt)} · ${esc(dayLabel(x.due))}</small></div>${dueChip(x.due)}</div>`).join('') : `<div class="empty">${esc(t('noDue'))}</div>`}
   </div>
@@ -132,7 +190,7 @@ V.home = () => {
     ${recent.length ? recent.map(rowEntry).join('') : `<div class="empty"><span class="e">📝</span>${esc(t('noEntries'))}<div style="margin-top:10px"><button class="btn line sm" id="sampleBtn" type="button">${esc(t('sample'))}</button></div></div>`}
   </div>`;
 };
-V.home.mount = r => { bindEntryRows(r); const b = r.querySelector('#bkBan'); if (b) b.onclick = backup; const s = r.querySelector('#sampleBtn'); if (s) s.onclick = addSample; const c = r.querySelector('#homeCopyB'); if (c) c.onclick = () => { const m = ym(today()), all = D.budgets(), pv = all[shiftMonth(m, -1)]; if (!pv) return; all[m] = Object.assign({}, pv); store.set('budgets', all); toast(t('saved') + ' ✔'); render() } };
+V.home.mount = r => { bindEntryRows(r); dashMount(r); const b = r.querySelector('#bkBan'); if (b) b.onclick = backup; const s = r.querySelector('#sampleBtn'); if (s) s.onclick = addSample; const c = r.querySelector('#homeCopyB'); if (c) c.onclick = () => { const m = ym(today()), all = D.budgets(), pv = all[shiftMonth(m, -1)]; if (!pv) return; all[m] = Object.assign({}, pv); store.set('budgets', all); toast(t('saved') + ' ✔'); render() } };
 
 /* My Money hub (Stage B1): month summary + entries, budget, bills, report */
 V.money = () => {

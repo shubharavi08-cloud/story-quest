@@ -103,6 +103,34 @@
     return Math.round((new Date(bISO + 'T00:00:00') - new Date(aISO + 'T00:00:00')) / 864e5);
   }
 
-  const api = { emi, sip, fd, rd, simple, compound, budgetLevel, goalPlan, nextDue, daysBetween };
+
+  // Money health from her own month data (guide only, not a credit score). 4 parts x 25.
+  // o = { inc, sp, budget, late (bills overdue), goals (count), goalSaved (sum saved) }
+  function healthScore(o) {
+    const z = v => { const x = n(v); return x > 0 ? x : 0 }; o = o || {};
+    const inc = z(o.inc), sp = z(o.sp), bud = z(o.budget), late = Math.floor(z(o.late)), goals = Math.floor(z(o.goals)), gs = z(o.goalSaved);
+    const parts = [];
+    // saving: 20% of income or more = full
+    if (inc > 0) { const r = (inc - sp) / inc; parts.push({ k: 'save', p: Math.round(Math.max(0, Math.min(1, r / 0.2)) * 25), tip: r >= 0.2 ? '' : 'save' }) }
+    else parts.push({ k: 'save', p: 0, tip: 'saveNoInc' });
+    // budget: within = full; up to 10% over = 12; more = 0; none set = 0
+    if (bud > 0) { const r = sp / bud; parts.push({ k: 'budget', p: r <= 1 ? 25 : r <= 1.1 ? 12 : 0, tip: r <= 1 ? '' : 'budgetOver' }) }
+    else parts.push({ k: 'budget', p: 0, tip: 'budgetNone' });
+    // bills: none late = full, 1 late = 12, 2+ = 0
+    parts.push({ k: 'bills', p: late === 0 ? 25 : late === 1 ? 12 : 0, tip: late ? 'billsLate' : '' });
+    // goals: a goal with money in it = full, goal with nothing yet = 12, no goal = 0
+    parts.push({ k: 'goals', p: goals && gs > 0 ? 25 : goals ? 12 : 0, tip: goals && gs > 0 ? '' : goals ? 'goalsZero' : 'goalsNone' });
+    const score = parts.reduce((a, x) => a + x.p, 0);
+    const level = score >= 80 ? 3 : score >= 60 ? 2 : score >= 40 ? 1 : 0;
+    return { score, level, parts };
+  }
+
+  // savings % of income (whole number) or null when no income
+  function savePct(inc, sp) { inc = n(inc); sp = n(sp) || 0; if (!(inc > 0)) return null; return Math.round((inc - sp) / inc * 100) }
+
+  // Monday of the week of an ISO date
+  function weekStart(isoDate) { const d = new Date(isoDate + 'T00:00:00'); const k = (d.getDay() + 6) % 7; d.setDate(d.getDate() - k); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}` }
+
+  const api = { emi, sip, fd, rd, simple, compound, budgetLevel, goalPlan, nextDue, daysBetween, healthScore, savePct, weekStart };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.FMCalc = api;
 })(typeof self !== 'undefined' ? self : this);
