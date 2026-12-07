@@ -19,6 +19,10 @@ const isoOf = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate(
 const today = () => isoOf(new Date());
 const ym = iso => iso.slice(0, 7);
 const rupee = (v, dec) => { const n = Number(v) || 0; const neg = n < 0; const s = Math.abs(n).toLocaleString('en-IN', { maximumFractionDigits: dec ? 2 : 0, minimumFractionDigits: dec && Math.round(n) !== n ? 2 : 0 }); return (neg ? '−₹' : '₹') + s };
+/* Indian commas while typing in money boxes (data-money) */
+const inGroup = d => d.length > 3 ? d.slice(0, -3).replace(/\B(?=(\d{2})+(?!\d))/g, ',') + ',' + d.slice(-3) : d;
+const fmtMoneyStr = v => { let s = String(v == null ? '' : v).replace(/[^\d.]/g, ''); const k = s.indexOf('.'); if (k >= 0) s = s.slice(0, k + 1) + s.slice(k + 1).replace(/\./g, '').slice(0, 2); const [a, b] = s.split('.'); const ip = (a || '').replace(/^0+(?=\d)/, ''); return inGroup(ip) + (b !== undefined ? '.' + b : '') };
+document.addEventListener('input', e => { const el = e.target; if (!el || !el.matches || !el.matches('input[data-money]')) return; const pos = el.selectionStart == null ? el.value.length : el.selectionStart; const before = el.value.slice(0, pos).replace(/[^\d.]/g, '').length; const nv = fmtMoneyStr(el.value); if (nv === el.value) return; el.value = nv; let n = 0, c = 0; while (c < nv.length && n < before) { if (/[\d.]/.test(nv[c])) n++; c++ } try { el.setSelectionRange(c, c) } catch (_) { } });
 const monName = m => { const [y, mm] = m.split('-').map(Number); return `${t('months_')[mm - 1]} ${y}` };
 const shiftMonth = (m, k) => { const [y, mm] = m.split('-').map(Number); const d = new Date(y, mm - 1 + k, 1); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}` };
 const dayLabel = iso => { if (iso === today()) return t('today'); const y = new Date(); y.setDate(y.getDate() - 1); if (iso === isoOf(y)) return t('yesterday'); const [Y, M, D] = iso.split('-').map(Number); return `${D} ${t('months_')[M - 1]}${Y !== new Date().getFullYear() ? ' ' + Y : ''}` };
@@ -107,7 +111,7 @@ V.home = () => {
   <section class="hero">${heroArt()}
     <div class="hi">${esc(t('hello'))} 🙏</div><div class="mon">${esc(t('thisMonth'))} · ${esc(monName(m))}</div>
     <div class="big${heroNeg ? ' neg' : ''}" id="heroLeft">${rupee(heroAmt)}</div><div class="lbl" id="heroLbl">${esc(heroLbl)}${btot && leftAmt >= 0 ? ' · ' + pct + '% ' + esc(t('ofBudget')) : ''}</div>
-    ${btot ? `<div class="bar"><i class="${lvl}" style="width:${pct}%"></i></div>` : (pbTot > 0 ? `<button class="btn sm carry" id="homeCopyB" type="button">📋 ${esc(t('useLastBudget', pmName, rupee(pbTot)))}</button>` : `<div class="hint">${esc(t('noBudget'))} · <a href="#budget">${esc(t('setBudget'))} ›</a></div>`)}
+    ${btot ? `<div class="bar"><i class="${lvl}" style="width:${pct}%"></i></div>` : (pbTot > 0 ? `<button class="btn sm carry" id="homeCopyB" type="button">📋 ${esc(t('useLastBudget', pmName, rupee(pbTot)))}</button>` : `<div class="hint">${esc(t('noBudget'))} · <a class="hlink" href="#budget">${esc(t('setBudget'))} ›</a></div>`)}
     <div class="row3"><div class="pill"><small>${esc(t('spent'))}</small><b>${rupee(T.sp)}</b></div><div class="pill"><small>${esc(t('income'))}</small><b>${rupee(T.inc)}</b></div></div>
   </section>
   ${lastLine ? `<div class="lastm"><span class="e">${PT.inc >= PT.sp ? '🐷' : '⚠️'}</span><span id="heroLast">${esc(lastLine)}</span></div>` : ''}
@@ -136,7 +140,7 @@ function entryForm(e, presetType) {
   const html = `
     <div class="seg ${type === 'in' ? 'inc' : 'sp'}" id="fType"><button type="button" data-v="sp" class="${type === 'sp' ? 'on' : ''}">➖ ${esc(t('addSpend'))}</button><button type="button" data-v="in" class="${type === 'in' ? 'on' : ''}">➕ ${esc(t('addIncome'))}</button></div>
     <label class="f" for="fAmt">${esc(t('amount'))}</label>
-    <div class="amt"><span>₹</span><input id="fAmt" inputmode="decimal" autocomplete="off" placeholder="0" value="${e.amt === '' ? '' : esc(e.amt)}"></div>
+    <div class="amt"><span>₹</span><input id="fAmt" data-money inputmode="decimal" autocomplete="off" placeholder="0" value="${e.amt === '' ? '' : esc(fmtMoneyStr(e.amt))}"></div>
     <label class="f">${esc(t('category'))}</label><div class="cats" id="fCats"></div><div class="newbox" id="fNewBox" hidden></div>
     <label class="f">${esc(t('payBy'))}</label><div class="chips" id="fPay">${['cash', 'upi', 'card'].map(p => `<button type="button" class="chip ${pay === p ? 'on' : ''}" data-v="${p}">${esc(t(p))}</button>`).join('')}</div>
     <div class="two"><div><label class="f" for="fDate">${esc(t('date'))}</label><input class="in" type="date" id="fDate" value="${esc(e.date)}"></div><div><label class="f" for="fNote">${esc(t('note'))}</label><input class="in" id="fNote" maxlength="60" placeholder="${esc(t('notePh'))}" value="${esc(e.note || '')}"></div></div>
@@ -197,7 +201,7 @@ V.budget = () => {
   <div class="mnav"><button type="button" id="mPrev" aria-label="previous">‹</button><b>${esc(monName(m))}</b><button type="button" id="mNext" aria-label="next">›</button></div>
   <div class="card"><div class="bud"><div class="top2"><div class="ci" style="background:var(--gold-soft)">💰</div><b>${esc(t('totalBudget'))}</b><b style="flex:0 0 auto;font-size:20px">${rupee(btot)}</b></div>${bar(T.sp, btot)}</div>
   ${prev && !Object.keys(B).length ? `<button class="btn line full" id="copyB" type="button" style="margin-top:8px">📋 ${esc(t('copyLast'))}</button>` : ''}</div>
-  <div class="card">${cats.map(c => `<div class="bud" data-c="${esc(c[0])}"><div class="top2"><div class="ci" style="background:${c[2]}">${esc(c[1])}</div><b>${esc(catName(c[0]))}</b><input inputmode="numeric" aria-label="${esc(t('limit'))}" placeholder="${esc(t('limit'))}" value="${B[c[0]] > 0 ? B[c[0]] : ''}" data-c="${esc(c[0])}"></div>${(B[c[0]] > 0 || T.by[c[0]] > 0) ? bar(T.by[c[0]] || 0, B[c[0]] || 0) : ''}</div>`).join('')}</div>`;
+  <div class="card">${cats.map(c => `<div class="bud" data-c="${esc(c[0])}"><div class="top2"><div class="ci" style="background:${c[2]}">${esc(c[1])}</div><b>${esc(catName(c[0]))}</b><input data-money inputmode="numeric" aria-label="${esc(t('limit'))}" placeholder="${esc(t('limit'))}" value="${B[c[0]] > 0 ? fmtMoneyStr(B[c[0]]) : ''}" data-c="${esc(c[0])}"></div>${(B[c[0]] > 0 || T.by[c[0]] > 0) ? bar(T.by[c[0]] || 0, B[c[0]] || 0) : ''}</div>`).join('')}</div>`;
 };
 V.budget.mount = r => {
   monthNav(r);
@@ -219,18 +223,26 @@ function goalForm(id) {
   const G = D.goals(), g = G.find(x => x.id === id) || { name: '', target: '', saved: 0, due: '', emoji: '🪔' }; let em = g.emoji;
   sheet(`<h3>${esc(id ? t('edit') : t('newGoal'))}</h3><div class="emojis" id="gEm">${GEM.map(e => `<button type="button" class="${e === em ? 'on' : ''}">${e}</button>`).join('')}</div>
   <label class="f" for="gN">${esc(t('goalName'))}</label><input class="in" id="gN" maxlength="40" placeholder="${esc(t('goalNamePh'))}" value="${esc(g.name)}">
-  <div class="two"><div><label class="f" for="gT">${esc(t('target'))}</label><input class="in" id="gT" inputmode="numeric" value="${esc(g.target)}"></div><div><label class="f" for="gD">${esc(t('byDate'))}</label><input class="in" id="gD" type="date" value="${esc(g.due || '')}"></div></div>
+  <div class="two"><div><label class="f" for="gT">${esc(t('target'))}</label><input class="in" id="gT" data-money inputmode="numeric" value="${esc(fmtMoneyStr(g.target))}"></div><div><label class="f" for="gD">${esc(t('byDate'))}</label><input class="in" id="gD" type="date" value="${esc(g.due || '')}"></div></div>
   <div class="btns">${id ? `<button class="btn red" id="gDel" type="button">${esc(t('del'))}</button>` : ''}<button class="btn gold" id="gS" type="button">✔ ${esc(t('save'))}</button></div>`, s => {
     s.querySelectorAll('#gEm button').forEach(b => b.onclick = () => { em = b.textContent; s.querySelectorAll('#gEm button').forEach(x => x.classList.toggle('on', x === b)) });
     s.querySelector('#gS').onclick = () => { const name = s.querySelector('#gN').value.trim(), target = Math.round(parseFloat(s.querySelector('#gT').value.replace(/[,₹\s]/g, ''))); if (!name) return toast(t('needName')); if (!(target > 0)) return toast(t('needAmount')); const L = D.goals(); const rec = Object.assign({}, g, { id: g.id || uid(), name, target, due: s.querySelector('#gD').value, emoji: em }); const i = L.findIndex(x => x.id === rec.id); if (i >= 0) L[i] = rec; else L.push(rec); store.set('goals', L); closeSheet(); render() };
     const d = s.querySelector('#gDel'); if (d) d.onclick = async () => { if (await ask(t('delAsk'), t('del'), true)) { store.set('goals', D.goals().filter(x => x.id !== id)); render() } };
   });
 }
+function celebrate(g) {
+  const old = $('#party'); if (old) old.remove();
+  const box = document.createElement('div'); box.id = 'party'; box.className = 'party'; box.setAttribute('role', 'status');
+  const cols = ['#FFC94A', '#F4A51C', '#18A39C', '#E25A7A', '#6A3FA0', '#1E9E62'];
+  let bits = ''; for (let i = 0; i < 36; i++) bits += `<i style="left:${(i * 37 % 100)}%;background:${cols[i % cols.length]};animation-delay:${(i % 9) * 0.07}s;--dx:${(i % 7) * 12 - 36}px;--r:${(i * 53) % 360}deg"></i>`;
+  box.innerHTML = bits + `<div class="pcard"><span>${esc(g.emoji)}</span><b>${esc(t('reached'))}</b><small>${esc(g.name)} · ${rupee(g.target)}</small></div>`;
+  document.body.appendChild(box); box.onclick = () => box.remove(); setTimeout(() => box.remove(), 3200);
+}
 function goalMoney(id) {
   const g = D.goals().find(x => x.id === id); if (!g) return; let sign = 1;
-  sheet(`<h3>${esc(g.emoji)} ${esc(g.name)}</h3><div class="seg" id="gm" style="margin-top:8px"><button type="button" class="on" data-v="1">＋ ${esc(t('addMoney'))}</button><button type="button" data-v="-1">− ${esc(t('takeOut'))}</button></div><div class="amt"><span>₹</span><input id="gA" inputmode="decimal" placeholder="0"></div><div class="btns"><button class="btn gold" id="gOk" type="button">✔ ${esc(t('save'))}</button></div>`, s => {
+  sheet(`<h3>${esc(g.emoji)} ${esc(g.name)}</h3><div class="seg" id="gm" style="margin-top:8px"><button type="button" class="on" data-v="1">＋ ${esc(t('addMoney'))}</button><button type="button" data-v="-1">− ${esc(t('takeOut'))}</button></div><div class="amt"><span>₹</span><input id="gA" data-money inputmode="decimal" placeholder="0"></div><div class="btns"><button class="btn gold" id="gOk" type="button">✔ ${esc(t('save'))}</button></div>`, s => {
     s.querySelectorAll('#gm button').forEach(b => b.onclick = () => { sign = Number(b.dataset.v); s.querySelectorAll('#gm button').forEach(x => x.classList.toggle('on', x === b)) });
-    s.querySelector('#gOk').onclick = () => { const a = parseFloat(s.querySelector('#gA').value.replace(/[,₹\s]/g, '')); if (!(a > 0)) return toast(t('needAmount')); const L = D.goals(); const x = L.find(y => y.id === id); x.saved = Math.max(0, Math.round((x.saved + sign * a) * 100) / 100); store.set('goals', L); closeSheet(); toast(x.saved >= x.target ? t('reached') : t('saved') + ' ✔'); render() };
+    s.querySelector('#gOk').onclick = () => { const a = parseFloat(s.querySelector('#gA').value.replace(/[,₹\s]/g, '')); if (!(a > 0)) return toast(t('needAmount')); const L = D.goals(); const x = L.find(y => y.id === id); const was = x.saved; x.saved = Math.max(0, Math.round((x.saved + sign * a) * 100) / 100); store.set('goals', L); closeSheet(); toast(x.saved >= x.target ? t('reached') : t('saved') + ' ✔'); render(); if (was < x.target && x.saved >= x.target) celebrate(x) };
     setTimeout(() => { const a = s.querySelector('#gA'); a && a.focus() }, 50);
   });
 }
@@ -247,7 +259,7 @@ function billForm(id) {
   const b = D.bills().find(x => x.id === id) || { name: '', amt: '', repeat: 'monthly', day: new Date().getDate(), date: today(), cat: 'power', emi: null }; let rep = b.repeat, cat = b.cat;
   sheet(`<h3>${esc(id ? t('edit') : t('newBill'))}</h3>
   <label class="f" for="bN">${esc(t('billName'))}</label><input class="in" id="bN" maxlength="40" placeholder="${esc(t('billNamePh'))}" value="${esc(b.name)}">
-  <label class="f" for="bA">${esc(t('amount'))}</label><input class="in" id="bA" inputmode="decimal" value="${esc(b.amt)}">
+  <label class="f" for="bA">${esc(t('amount'))}</label><input class="in" id="bA" data-money inputmode="decimal" value="${esc(fmtMoneyStr(b.amt))}">
   <label class="f">${esc(t('repeat'))}</label><div class="chips" id="bR">${['monthly', 'yearly', 'once'].map(x => `<button type="button" class="chip ${rep === x ? 'on' : ''}" data-v="${x}">${esc(t(x))}</button>`).join('')}</div>
   <div id="bWhen"></div>
   <label class="f">${esc(t('category'))}</label><div class="cats" id="bC">${CATS.filter(c => ['power', 'phone', 'rent', 'gas', 'school', 'emi', 'savings', 'medical', 'help', 'milk', 'other'].includes(c[0])).map(c => `<button type="button" class="cat ${cat === c[0] ? 'on' : ''}" data-v="${c[0]}"><span class="ci" style="background:${c[2]}">${c[1]}</span>${esc(catName(c[0]))}</button>`).join('')}</div>
@@ -307,7 +319,7 @@ V.calc = () => {
   const c = CALCS[calcTab], vals = calcVals[calcTab] || c.f.map(x => x[1]);
   return `<div class="ptitle"><h1>${esc(t('calcTitle'))}</h1><p>${esc(t('calcSub'))}</p></div>
   <div class="ctabs" id="cT">${Object.keys(CALCS).map(k => `<button type="button" data-k="${k}" class="${k === calcTab ? 'on' : ''}">${esc(t(CNAME[k]))}</button>`).join('')}</div>
-  <div class="card"><h2>🧮 ${esc(t(CNAME[calcTab]))}</h2>${c.f.map((f, i) => `<label class="f" for="cv${i}">${esc(t(f[0]))}</label><input class="in" id="cv${i}" inputmode="decimal" value="${esc(vals[i])}">`).join('')}
+  <div class="card"><h2>🧮 ${esc(t(CNAME[calcTab]))}</h2>${c.f.map((f, i) => `<label class="f" for="cv${i}">${esc(t(f[0]))}</label><input class="in" id="cv${i}"${i === 0 ? ' data-money' : ''} inputmode="decimal" value="${esc(i === 0 ? fmtMoneyStr(vals[i]) : vals[i])}">`).join('')}
   <button class="btn gold full" id="cGo" type="button" style="margin-top:14px">${esc(t('calc'))}</button><div id="cRes"></div><div class="disc">ℹ️ ${esc(t('disclaimer'))}</div></div>`;
 };
 V.calc.mount = r => {
