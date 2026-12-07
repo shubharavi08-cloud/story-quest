@@ -1,6 +1,12 @@
 {
  "posts": [
   {
+   "title": "Monday Shiva Songs in Kannada: A 33-Minute Family Album, with Meanings and the Stories Behind Each Song",
+   "url": "https://worldofwondersstudio.com/blog/monday-shiva-songs-kannada-album/",
+   "date": "2026-12-07",
+   "description": "Our 33-minute Somavara album of 9 Kannada Shiva songs, why Monday is Shiva's day, the Neelakantha and bilva stories, Basavanna's 'my body is the temple', and three Shiva prayers with meaning."
+  },
+  {
    "title": "Ayyappa Songs in Telugu for Ayyappa Deeksha: Konda Ekkudam Swami and 6 Bhakti Geethalu for Morning Puja and Evening Bhajan",
    "url": "https://worldofwondersstudio.com/blog/ayyappa-songs-telugu-deeksha-bhajan/",
    "date": "2026-12-04",
@@ -155,6 +161,10 @@
   {
    "path": "blog/index.html",
    "priority": 0.7
+  },
+  {
+   "path": "blog/monday-shiva-songs-kannada-album/index.html",
+   "priority": 0.6
   },
   {
    "path": "blog/ayyappa-songs-telugu-deeksha-bhajan/index.html",
