@@ -839,10 +839,10 @@ a.lad-guidestrip{text-decoration:none;box-sizing:border-box}.lad-guidestrip .lad
 (()=>{const st=document.createElement('style');st.textContent=`.ph h3{white-space:normal!important;min-width:0;overflow-wrap:anywhere;line-height:1.3}`;document.head.appendChild(st)})();
 
 /* ---------- run12: trial week bar (agent copies only). Counts from the agent's first open; nothing is ever locked ---------- */
-const TRIALTX={en:{left:n=>`Free trial: ${n} days left`,last:'Free trial: last day',sub:'Tell us any change you want',btn:'Request a change',over:'Free trial over',safe:'Contact us to continue · your data is safe',cbtn:'Contact us'},
- kn:{left:n=>`ಉಚಿತ ಪ್ರಯೋಗ: ಇನ್ನೂ ${n} ದಿನ`,last:'ಉಚಿತ ಪ್ರಯೋಗ: ಇಂದು ಕೊನೆಯ ದಿನ',sub:'ನಿಮಗೆ ಬೇಕಾದ ಬದಲಾವಣೆ ತಿಳಿಸಿ',btn:'ಬದಲಾವಣೆ ಕೇಳಿ',over:'ಉಚಿತ ಪ್ರಯೋಗ ಮುಗಿದಿದೆ',safe:'ಮುಂದುವರಿಸಲು ಸಂಪರ್ಕಿಸಿ · ನಿಮ್ಮ ಡೇಟಾ ಸುರಕ್ಷಿತ',cbtn:'ಸಂಪರ್ಕಿಸಿ'},
- hi:{left:n=>`निःशुल्क ट्रायल: ${n} दिन बाकी`,last:'निःशुल्क ट्रायल: आज आखिरी दिन',sub:'जो भी बदलाव चाहिए, बताइए',btn:'बदलाव माँगें',over:'निःशुल्क ट्रायल खत्म',safe:'जारी रखने के लिए संपर्क करें · आपका डेटा सुरक्षित है',cbtn:'संपर्क करें'},
- ml:{left:n=>`സൗജന്യ ട്രയൽ: ${n} ദിവസം ബാക്കി`,last:'സൗജന്യ ട്രയൽ: ഇന്ന് അവസാന ദിവസം',sub:'വേണ്ട മാറ്റം അറിയിക്കൂ',btn:'മാറ്റം ചോദിക്കുക',over:'സൗജന്യ ട്രയൽ കഴിഞ്ഞു',safe:'തുടരാൻ ബന്ധപ്പെടുക · നിങ്ങളുടെ ഡാറ്റ സുരക്ഷിതം',cbtn:'ബന്ധപ്പെടുക'}};
+const TRIALTX={en:{left:n=>`Free trial: ${n} days left`,last:'Free trial: last day',sub:'Tell us any change you want',btn:'Request a change',over:'Free trial over',safe:'Contact us to continue · your data is safe',cbtn:'Contact us',pay:n=>`Pay ₹${n} by UPI`,copy:'Copy UPI ID',copied:'UPI ID copied',after:'After paying, send the payment screenshot on WhatsApp',card:'Pay by card / net banking'},
+ kn:{left:n=>`ಉಚಿತ ಪ್ರಯೋಗ: ಇನ್ನೂ ${n} ದಿನ`,last:'ಉಚಿತ ಪ್ರಯೋಗ: ಇಂದು ಕೊನೆಯ ದಿನ',sub:'ನಿಮಗೆ ಬೇಕಾದ ಬದಲಾವಣೆ ತಿಳಿಸಿ',btn:'ಬದಲಾವಣೆ ಕೇಳಿ',over:'ಉಚಿತ ಪ್ರಯೋಗ ಮುಗಿದಿದೆ',safe:'ಮುಂದುವರಿಸಲು ಸಂಪರ್ಕಿಸಿ · ನಿಮ್ಮ ಡೇಟಾ ಸುರಕ್ಷಿತ',cbtn:'ಸಂಪರ್ಕಿಸಿ',pay:n=>`UPI ಮೂಲಕ ₹${n} ಪಾವತಿಸಿ`,copy:'UPI ID ನಕಲಿಸಿ',copied:'UPI ID ನಕಲಿಸಲಾಗಿದೆ',after:'ಪಾವತಿಸಿದ ನಂತರ ಸ್ಕ್ರೀನ್‌ಶಾಟ್ WhatsAppನಲ್ಲಿ ಕಳುಹಿಸಿ',card:'ಕಾರ್ಡ್ / ನೆಟ್ ಬ್ಯಾಂಕಿಂಗ್ ಮೂಲಕ ಪಾವತಿ'},
+ hi:{left:n=>`निःशुल्क ट्रायल: ${n} दिन बाकी`,last:'निःशुल्क ट्रायल: आज आखिरी दिन',sub:'जो भी बदलाव चाहिए, बताइए',btn:'बदलाव माँगें',over:'निःशुल्क ट्रायल खत्म',safe:'जारी रखने के लिए संपर्क करें · आपका डेटा सुरक्षित है',cbtn:'संपर्क करें',pay:n=>`UPI से ₹${n} भुगतान करें`,copy:'UPI ID कॉपी करें',copied:'UPI ID कॉपी हो गया',after:'भुगतान के बाद स्क्रीनशॉट WhatsApp पर भेजें',card:'कार्ड / नेट बैंकिंग से भुगतान'},
+ ml:{left:n=>`സൗജന്യ ട്രയൽ: ${n} ദിവസം ബാക്കി`,last:'സൗജന്യ ട്രയൽ: ഇന്ന് അവസാന ദിവസം',sub:'വേണ്ട മാറ്റം അറിയിക്കൂ',btn:'മാറ്റം ചോദിക്കുക',over:'സൗജന്യ ട്രയൽ കഴിഞ്ഞു',safe:'തുടരാൻ ബന്ധപ്പെടുക · നിങ്ങളുടെ ഡാറ്റ സുരക്ഷിതം',cbtn:'ബന്ധപ്പെടുക',pay:n=>`UPI വഴി ₹${n} അടയ്ക്കുക`,copy:'UPI ID പകർത്തുക',copied:'UPI ID പകർത്തി',after:'പണമടച്ച ശേഷം സ്ക്രീൻഷോട്ട് WhatsApp-ൽ അയയ്ക്കുക',card:'കാർഡ് / നെറ്റ് ബാങ്കിംഗ് വഴി അടയ്ക്കുക'}};
 function trialLeft(){if(!AG||AG.paid)return null;const f=meta().trialFrom;if(!f)return null;const d0=new Date(f+'T00:00:00'),d1=new Date(today()+'T00:00:00');const used=Math.round((d1-d0)/864e5);return (AG.trialDays||7)-Math.max(0,used)}
 function trialWa(over){const who=[ME(),(meta().biz||'').trim()].filter(Boolean);const me=who.length?`${who[0]}${who[1]&&who[1]!==who[0]?' ('+who[1]+')':''}`:'an agent';
  const msg=over?`Hi, this is ${me}. My Loan Agent Desk trial is over – I would like to continue.`:`Hi, this is ${me}. I am using my Loan Agent Desk free trial. Change I would like: `;
@@ -850,7 +850,15 @@ function trialWa(over){const who=[ME(),(meta().biz||'').trim()].filter(Boolean);
 const ICO_TRIAL='<svg viewBox="0 0 24 24" class="lad-i" aria-hidden="true"><path d="M12 2.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 15.9l-5.2 2.7 1-5.8L3.5 8.7l5.9-.9z" fill="currentColor"/></svg>';
 function trialHook(){try{if(!AG||!meta().setup||tab!=='today'||page)return;const n=trialLeft();if(n==null)return;const v=document.querySelector('#view');const hb=v&&v.querySelector('.homebox');if(!hb||hb.querySelector('.lad-trial'))return;
  const L=TRIALTX[meta().lang]||TRIALTX.en,over=n<=0,d=document.createElement('div');d.className='lad-trial'+(over?' over':'');d.setAttribute('data-notr','');
- d.innerHTML=`<span class="lad-trico">${ICO_TRIAL}</span><span class="lad-trtx"><b>${over?L.over:(n===1?L.last:L.left(n))}</b><small>${over?L.safe:L.sub}</small></span><a class="btn sm gold" target="_blank" rel="noopener" href="${trialWa(over)}">${over?L.cbtn:L.btn}</a>`;hb.prepend(d)}catch(e){}}
+ d.innerHTML=`<span class="lad-trico">${ICO_TRIAL}</span><span class="lad-trtx"><b>${over?L.over:(n===1?L.last:L.left(n))}</b><small>${over?L.safe:L.sub}</small></span><a class="btn sm gold" target="_blank" rel="noopener" href="${trialWa(over)}">${over?L.cbtn:L.btn}</a>`;
+ if((AG.upi||AG.rzp)&&n<=2){const pr=Number(AG.price||9999).toLocaleString('en-IN'),q=d.ownerDocument.createElement('div');q.className='lad-trpay';
+  q.innerHTML=(AG.upi?`<a class="btn sm lad-upi" href="${upiLink()}">${ICO_UPI}${L.pay(pr)}</a><button type="button" class="lad-upicp">${L.copy}</button>`:'')+(AG.rzp?`<a class="btn sm lad-rzp" target="_blank" rel="noopener" href="${AG.rzp}">${L.card}</a>`:'')+`<small>${L.after}</small>`;
+  if(AG.upi)q.querySelector('.lad-upicp').onclick=()=>{try{navigator.clipboard.writeText(AG.upi)}catch(e){}try{toast(L.copied+': '+AG.upi)}catch(e){}};d.appendChild(q)}
+ hb.prepend(d)}catch(e){}}
+/* run 14: UPI payment link to the seller (Shubha). Amount fixed; note = the agent's app name. Nothing is charged by the app itself. */
+function upiLink(){const tn=(String(AG.appName||'Loan Agent Desk')+' app').slice(0,40);
+ return 'upi://pay?pa='+encodeURIComponent(AG.upi)+(AG.payee?'&pn='+encodeURIComponent(AG.payee):'')+'&am='+Number(AG.price||9999).toFixed(2)+'&cu=INR&tn='+encodeURIComponent(tn)}
+const ICO_UPI='<svg viewBox="0 0 24 24" class="lad-i" aria-hidden="true"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h13A2.5 2.5 0 0 1 21 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5zM3 9h18" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 15h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 {const _ih3=instHint;instHint=function(){_ih3();trialHook()}}
 (()=>{const st=document.createElement('style');st.textContent=`
 .lad-trial{display:grid;grid-template-columns:36px 1fr auto;gap:10px;align-items:center;margin:0 0 12px;padding:10px 12px;border-radius:14px;background:linear-gradient(135deg,#fff6d6,#f3dc95);border:1px solid #d9c58e;color:#3d2a05;box-shadow:0 3px 10px #1d5a3a14}
@@ -858,7 +866,12 @@ function trialHook(){try{if(!AG||!meta().setup||tab!=='today'||page)return;const
 .lad-trtx{min-width:0;display:flex;flex-direction:column;gap:2px}.lad-trtx b{font-size:17px;line-height:1.25}.lad-trtx small{font-size:15px;line-height:1.3;color:#5b4512;font-weight:500}
 .lad-trial .btn{white-space:nowrap;text-decoration:none}
 .lad-trial.over{background:linear-gradient(135deg,#ffe9e2,#f6c9b8);border-color:#d99a84}.lad-trial.over .lad-trico{background:linear-gradient(135deg,#d0654a,#8e2f1c)}
-@media(max-width:380px){.lad-trial{grid-template-columns:32px 1fr;grid-template-areas:"i t" "b b"}.lad-trico{grid-area:i;width:32px;height:32px}.lad-trtx{grid-area:t}.lad-trial .btn{grid-area:b;justify-self:start}}`;document.head.appendChild(st)})();
+.lad-trpay{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:8px;border-top:1px dashed #c9a65a}
+.lad-trpay .lad-upi{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#1f7a4c,#0d5c40);color:#fff;border:0;text-decoration:none;white-space:nowrap}.lad-trpay .lad-upi,.lad-trpay .lad-upi *{color:#fff!important}.lad-trpay .lad-upi .lad-i{width:18px;height:18px;color:#fff;stroke:#fff}
+.lad-trpay .lad-rzp{background:#fff;color:#0b3b8c;border:1.5px solid #0b3b8c;text-decoration:none;white-space:nowrap}
+.lad-upicp{font:inherit;font-size:14px;font-weight:600;padding:6px 10px;border-radius:10px;border:1px solid #c9a65a;background:#fffaf0;color:#5b4512}
+.lad-trpay small{flex-basis:100%;font-size:14px;line-height:1.3;color:#5b4512}
+@media(max-width:380px){.lad-trial .lad-trpay{grid-column:1/-1;grid-row:auto}.lad-trial{grid-template-columns:32px 1fr;grid-template-areas:"i t" "b b"}.lad-trico{grid-area:i;width:32px;height:32px}.lad-trtx{grid-area:t}.lad-trial .btn{grid-area:b;justify-self:start}}`;document.head.appendChild(st)})();
 
 /* ===== Loan Agent Desk i18n: English source strings -> Kannada / Hindi (draft v1, 6 Dec 2026; native check pending) =====
    Bank document names, loan types inside checklists, dates and people's names stay in English (banks use English names). */
