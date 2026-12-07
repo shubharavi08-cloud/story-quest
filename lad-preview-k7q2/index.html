@@ -783,8 +783,15 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
 const isDemo=r=>!!(r&&r.demo);
 const realCases=()=>all('case').filter(c=>!isDemo(c));
 const demoOn=()=>Object.values(R).some(isDemo);
+/* run26: sample-case notes, roles and task in the agent's own language (names, banks, loan types stay as stored) */
+const DEMOTX={
+kn:{'Ask for last 2 years ITR':'ಕಳೆದ 2 ವರ್ಷಗಳ ITR ಕೇಳಿ','Collect salary slips':'ಸಂಬಳ ಚೀಟಿಗಳನ್ನು ಸಂಗ್ರಹಿಸಿ','Check login status with bank':'ಬ್ಯಾಂಕ್‌ನಲ್ಲಿ ಲಾಗಿನ್ ಸ್ಥಿತಿ ಪರಿಶೀಲಿಸಿ','Disbursement date from bank':'ಬ್ಯಾಂಕ್‌ನಿಂದ ವಿತರಣೆ ದಿನಾಂಕ ತಿಳಿಯಿರಿ','Logged in at ICICI':'ICICI ಯಲ್ಲಿ ಲಾಗಿನ್ ಆಗಿದೆ','Call Priya Sharma – salary slips':'Priya Sharma ಅವರಿಗೆ ಕರೆ – ಸಂಬಳ ಚೀಟಿಗಳು','Retailer':'ಚಿಲ್ಲರೆ ವ್ಯಾಪಾರಿ','Software engineer':'ಸಾಫ್ಟ್‌ವೇರ್ ಎಂಜಿನಿಯರ್','Garage owner':'ಗ್ಯಾರೇಜ್ ಮಾಲೀಕರು','Wholesaler':'ಸಗಟು ವ್ಯಾಪಾರಿ','Bank employee':'ಬ್ಯಾಂಕ್ ಉದ್ಯೋಗಿ','Branch manager':'ಶಾಖಾ ವ್ಯವಸ್ಥಾಪಕರು','Sales manager':'ಸೇಲ್ಸ್ ಮ್ಯಾನೇಜರ್','Sample client':'ಮಾದರಿ ಗ್ರಾಹಕ'},
+hi:{'Ask for last 2 years ITR':'पिछले 2 साल का ITR माँगें','Collect salary slips':'सैलरी स्लिप लें','Check login status with bank':'बैंक से लॉगिन की स्थिति पूछें','Disbursement date from bank':'बैंक से डिस्बर्समेंट की तारीख पूछें','Logged in at ICICI':'ICICI में लॉगिन हुआ','Call Priya Sharma – salary slips':'Priya Sharma को कॉल – सैलरी स्लिप','Retailer':'खुदरा व्यापारी','Software engineer':'सॉफ्टवेयर इंजीनियर','Garage owner':'गैराज मालिक','Wholesaler':'थोक व्यापारी','Bank employee':'बैंक कर्मचारी','Branch manager':'ब्रांच मैनेजर','Sales manager':'सेल्स मैनेजर','Sample client':'नमूना ग्राहक'},
+ml:{'Ask for last 2 years ITR':'കഴിഞ്ഞ 2 വർഷത്തെ ITR ചോദിക്കുക','Collect salary slips':'ശമ്പള സ്ലിപ്പുകൾ വാങ്ങുക','Check login status with bank':'ബാങ്കിൽ ലോഗിൻ നില പരിശോധിക്കുക','Disbursement date from bank':'ബാങ്കിൽ നിന്ന് വിതരണ തീയതി അറിയുക','Logged in at ICICI':'ICICI-ൽ ലോഗിൻ ചെയ്തു','Call Priya Sharma – salary slips':'Priya Sharma-യെ വിളിക്കുക – ശമ്പള സ്ലിപ്പുകൾ','Retailer':'ചില്ലറ വ്യാപാരി','Software engineer':'സോഫ്റ്റ്‌വെയർ എഞ്ചിനീയർ','Garage owner':'ഗാരേജ് ഉടമ','Wholesaler':'മൊത്തക്കച്ചവടക്കാരൻ','Bank employee':'ബാങ്ക് ജീവനക്കാരൻ','Branch manager':'ബ്രാഞ്ച് മാനേജർ','Sales manager':'സെയിൽസ് മാനേജർ','Sample client':'സാമ്പിൾ ക്ലയന്റ്'}};
+function demoTx(o){try{const T=DEMOTX[meta().lang];if(!T)return o;const t=s=>typeof s==='string'&&T[s]?T[s]:s;const r={...o};
+ ['role','notes','followNote','text'].forEach(k=>{if(k in r)r[k]=t(r[k])});if(Array.isArray(r.log))r.log=r.log.map(e=>({...e,t:t(e.t)}));return r}catch(e){return o}}
 function loadDemo(){if(demoOn())return;const t=today(),ad=n=>addDays(t,n),mo=t.slice(0,7);
- const D=(id,o)=>save({id:'demo-'+id,demo:1,...o});
+ const D=(id,o)=>save({id:'demo-'+id,demo:1,...demoTx(o)});
  const cl=[['c1','Ramesh Gowda','Gowda Textiles','Retailer'],['c2','Priya Sharma','','Software engineer'],['c3','Mohammed Irfan','Irfan Auto Works','Garage owner'],['c4','Lakshmi Narayan','Sri Lakshmi Traders','Wholesaler'],['c5','Anil Menon','','Bank employee']];
  cl.forEach(([id,name,org,role])=>D(id,{kind:'contact',type:'client',name,org,role,phone:'',notes:'Sample client'}));
  D('b1',{kind:'contact',type:'bank',org:'SBI, MG Road branch',name:'Kavitha R',role:'Branch manager',phone:''});
@@ -1230,7 +1237,12 @@ function lsx(c){const l=(c&&c.loan)||'';let x=l;try{const L=LANG();if(L!=='en'&&
  /* run 25: also the stage (English + agent's language) and the banks the case went to, e.g. 'HDFC', 'Sanctioned', 'ಮಂಜೂರಾಗಿದೆ' */
  try{if(c&&c.stage){const sl=stg(c.stage)[1];x+=' '+sl;const L=LANG();if(L!=='en'){const t=trStr(sl,L);if(t&&t!==sl)x+=' '+t}}}catch(e){}
  try{(c&&c.banks||[]).forEach(b=>{x+=' '+bankLabel(b)})}catch(e){}
+ /* run 26: the client's phone number too (as typed + digits only), so a number finds the client's cases */
+ try{const k=c&&client(c.clientId);if(k&&k.phone)x+=' '+k.phone+' '+pdig(k.phone)}catch(e){}
  return x}
+/* run 26: phone search helpers – a search that looks like a phone number is compared on digits only (+91 / leading 0 dropped) */
+function pdig(p){const d=String(p||'').replace(/\D/g,'');return d.length>10&&/^(91|0)/.test(d)?d.slice(-10)+' '+d:d}
+function qnorm(v){v=String(v||'').toLowerCase().trim();if(/^[\d\s+()\-.]{5,}$/.test(v)&&/\d{3}/.test(v.replace(/\D/g,''))){let d=v.replace(/\D/g,'');if(d.length>10&&/^(91|0)/.test(d))d=d.slice(-10);return d}return v}
 
 /* ===== Loan Agent Desk i18n: Malayalam column (draft v1, run 7, 6 Dec 2026; native check pending) =====
    Same rules as i18n.js: bank document names, checklist loan types, dates and names stay in English. */
@@ -1698,8 +1710,8 @@ function alerts(){const t=today();const out=[];
 function openAlerts(){const a=alerts();const w=sheet('Alerts for today',a.length?`<div class="list">${a.map(x=>`<div class="item" ${x.k==='case'?`data-oc="${x.id}" style="cursor:pointer"`:x.k==='ev'?`data-oe="${x.id}" style="cursor:pointer"`:''}><span class="grow"><b>${esc(x.t)}</b><br><span class="mut">${esc(x.s)}</span></span></div>`).join('')}</div>`:'<p class="mut">All clear. Nothing due today.</p>',null);
  w.querySelectorAll('[data-oc]').forEach(b=>b.onclick=()=>{w.remove();openPage(pCase,b.dataset.oc)});w.querySelectorAll('[data-oe]').forEach(b=>b.onclick=()=>{w.remove();editEvent(b.dataset.oe)})}
 function openSearch(){const w=sheet('Search everything','<input id="sq" placeholder="Client, bank, phone, loan, birthday…" autocomplete="off"><div id="sr" class="list" style="margin-top:8px"></div>',null);const i=w.querySelector('#sq');setTimeout(()=>i.focus(),50);
- i.oninput=()=>{const v=i.value.toLowerCase().trim();const r=v?[...all('case').filter(c=>(caseTitle(c)+' '+caseName(c)+' '+lsx(c)+' '+(c.details||'')).toLowerCase().includes(v)).map(c=>({k:'c',id:c.id,t:caseTitle(c),s:'Case · '+stg(c.stage)[1]})),
-  ...all('contact').filter(c=>(c.name+' '+(c.org||'')+' '+(c.phone||'')).toLowerCase().includes(v)).map(c=>({k:'p',id:c.id,t:c.type==='bank'?(c.org||c.name):c.name,s:(c.type==='bank'?'Bank':'Client')+(c.phone?' · '+c.phone:'')})),
+ i.oninput=()=>{const v=qnorm(i.value);const r=v?[...all('case').filter(c=>(caseTitle(c)+' '+caseName(c)+' '+lsx(c)+' '+(c.details||'')).toLowerCase().includes(v)).map(c=>({k:'c',id:c.id,t:caseTitle(c),s:'Case · '+stg(c.stage)[1]})),
+  ...all('contact').filter(c=>(c.name+' '+(c.org||'')+' '+(c.phone||'')+' '+pdig(c.phone)).toLowerCase().includes(v)).map(c=>({k:'p',id:c.id,t:c.type==='bank'?(c.org||c.name):c.name,s:(c.type==='bank'?'Bank':'Client')+(c.phone?' · '+c.phone:'')})),
   ...all('event').filter(e=>e.name.toLowerCase().includes(v)).map(e=>({k:'e',id:e.id,t:e.name,s:e.type}))].slice(0,30):[];
   w.querySelector('#sr').innerHTML=r.map(x=>`<div class="item" data-k="${x.k}" data-id="${x.id}" style="cursor:pointer"><span class="grow"><b>${esc(x.t)}</b><br><span class="mut">${esc(x.s)}</span></span></div>`).join('')||(v?'<div class="empty">No match.</div>':'');
   w.querySelectorAll('#sr .item').forEach(it=>it.onclick=()=>{w.remove();const id=it.dataset.id;if(it.dataset.k==='c')openPage(pCase,id);else if(it.dataset.k==='p')editContact(id);else editEvent(id)})}}
@@ -1763,7 +1775,7 @@ function logCall(){const cs=all('contact').sort((a,b)=>(a.org||a.name).localeCom
 function vCases(){
  const t=today();let cs=all('case');
  cs=caseFilter==='open'?cs.filter(c=>OPEN(c.stage)):caseFilter==='all'?cs:cs.filter(c=>sk(c.stage)===caseFilter);
- if(q)cs=cs.filter(c=>(caseTitle(c)+' '+caseName(c)+' '+lsx(c)+' '+(c.details||'')).toLowerCase().includes(q.toLowerCase()));
+ if(q)cs=cs.filter(c=>(caseTitle(c)+' '+caseName(c)+' '+lsx(c)+' '+(c.details||'')).toLowerCase().includes(qnorm(q)));
  cs.sort((a,b)=>(a.follow||'9')<(b.follow||'9')?-1:1);
  return `<h2>Cases</h2><input id="q" placeholder="Search client, loan or note" value="${esc(q)}" aria-label="Search cases">
  <div class="chips" style="margin-top:8px">${[['open','Active'],...STAGES.map(s=>[s[0],s[1]]),['all','All']].map(([k,l])=>`<button class="chip ${caseFilter===k?'on':''}" data-cf="${k}">${l}</button>`).join('')}</div>
@@ -1830,7 +1842,7 @@ function pCase(id){
 /* ---------- CONTACTS ---------- */
 function vContacts(){
  let cs=all('contact').filter(c=>c.type===ctab);
- if(q)cs=cs.filter(c=>(c.name+' '+(c.org||'')+' '+(c.phone||'')).toLowerCase().includes(q.toLowerCase()));
+ if(q)cs=cs.filter(c=>(c.name+' '+(c.org||'')+' '+(c.phone||'')+' '+pdig(c.phone)).toLowerCase().includes(qnorm(q)));
  cs.sort((a,b)=>(ctab==='bank'?(a.org||a.name):a.name).localeCompare(ctab==='bank'?(b.org||b.name):b.name));
  return `<h2>Contacts</h2><div class="chips"><button class="chip ${ctab==='client'?'on':''}" data-ct="client">Clients (${all('contact').filter(c=>c.type==='client').length})</button><button class="chip ${ctab==='bank'?'on':''}" data-ct="bank">Banks (${all('contact').filter(c=>c.type==='bank').length})</button></div>
  <input id="q" placeholder="Search name, ${ctab==='bank'?'bank':'business'} or number" value="${esc(q)}" style="margin-top:8px" aria-label="Search contacts">
