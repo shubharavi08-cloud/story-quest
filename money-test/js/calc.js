@@ -54,6 +54,49 @@
     return { total: r2(v), interest: r2(v - P), principal: P };
   }
 
+  // Inflation: what something costing `amount` today may cost after `years` at `inflPa` % a year,
+  // and what today's money will be worth then (buying power)
+  function inflation(amount, inflPa, years) {
+    const A = n(amount), I = n(inflPa), Y = n(years);
+    if (!(A > 0) || !(Y > 0) || !(I >= 0)) return null;
+    const f = Math.pow(1 + I / 100, Y);
+    return { future: r2(A * f), rise: r2(A * f - A), worth: r2(A / f), today: A };
+  }
+
+  // Savings goal: monthly amount to save (start of each month, same method as sip) to reach `target` in `years`
+  function goalSip(target, ratePa, years) {
+    const T = n(target), R = n(ratePa), Y = n(years);
+    if (!(T > 0) || !(Y > 0) || !(R >= 0)) return null;
+    const N = Math.round(Y * 12), i = R / 1200;
+    if (!(N > 0)) return null;
+    const factor = i === 0 ? N : ((Math.pow(1 + i, N) - 1) / i) * (1 + i);
+    const m = r2(T / factor);
+    return { monthly: m, invested: r2(m * N), gain: r2(T - m * N), months: N, target: T };
+  }
+
+  // Emergency fund: `cover` months of must-pay costs; minus what is saved; months to build at `perMonth`
+  function emergency(monthlyCost, cover, saved, perMonth) {
+    const z = v => { const x = n(v); return x > 0 ? x : 0 };
+    const E = n(monthlyCost), C = n(cover);
+    if (!(E > 0) || !(C > 0)) return null;
+    const target = r2(E * C), have = z(saved), need = r2(Math.max(0, target - have)), s = z(perMonth);
+    return { target, have: Math.min(have, target), need, months: need === 0 ? 0 : s > 0 ? Math.ceil(need / s) : null };
+  }
+
+  // Retirement: today's monthly costs grow with inflation till retirement; money needed at retirement
+  // = present value (at retirement) of yearly costs that keep rising with inflation for `yrsAfter` years,
+  // taken out at the START of each year while the rest earns `retAfter`. Then the monthly saving (sip method)
+  // till retirement at `retBefore`. All returns are assumptions.
+  function retirement(monthlyCost, yrsTo, yrsAfter, inflPa, retBefore, retAfter) {
+    const E = n(monthlyCost), Y = n(yrsTo), M = Math.round(n(yrsAfter)), g = n(inflPa) / 100, rb = n(retBefore), r = n(retAfter) / 100;
+    if (!(E > 0) || !(Y > 0) || !(M > 0) || !(g >= 0) || !(rb >= 0) || !(r >= 0)) return null;
+    const monthlyThen = E * Math.pow(1 + g, Y), yearly = monthlyThen * 12;
+    const q = (1 + g) / (1 + r);
+    const corpus = Math.abs(r - g) < 1e-12 ? yearly * M : yearly * (1 - Math.pow(q, M)) / (r - g) * (1 + r);
+    const plan = goalSip(corpus, rb, Y);
+    return { monthlyThen: r2(monthlyThen), corpus: r2(corpus), monthly: plan.monthly, invested: plan.invested, gain: plan.gain, months: plan.months };
+  }
+
   // budget colour: ok < 80%, warn 80-100%, over > 100%
   function budgetLevel(spent, limit) {
     if (!(limit > 0)) return 'none';
@@ -131,6 +174,6 @@
   // Monday of the week of an ISO date
   function weekStart(isoDate) { const d = new Date(isoDate + 'T00:00:00'); const k = (d.getDay() + 6) % 7; d.setDate(d.getDate() - k); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}` }
 
-  const api = { emi, sip, fd, rd, simple, compound, budgetLevel, goalPlan, nextDue, daysBetween, healthScore, savePct, weekStart };
+  const api = { emi, sip, fd, rd, simple, compound, inflation, goalSip, emergency, retirement, budgetLevel, goalPlan, nextDue, daysBetween, healthScore, savePct, weekStart };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.FMCalc = api;
 })(typeof self !== 'undefined' ? self : this);
