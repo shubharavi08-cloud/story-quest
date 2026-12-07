@@ -682,8 +682,10 @@ function stripSig(t){let o=String(t||'');for(const sl of [sigLine(),ME(),(meta()
 window.__LAD=()=>({R,save,meta,today,render,CALCS,inr});
 
 /* run3: shrink a long business name until it fits beside the icons (min 20px) */
-function fitBrand(){const h=document.querySelector('header.top h1.foil');if(!h)return;h.classList.remove('two');h.style.removeProperty('font-size');let fs=parseFloat(getComputedStyle(h).fontSize);let k=0;while(h.scrollWidth>h.clientWidth+1&&fs>22&&k++<30){fs-=1;h.style.setProperty('font-size',fs+'px','important')}
- if(h.scrollWidth>h.clientWidth+1){h.classList.add('two');fs=Math.min(26,fs+2);h.style.setProperty('font-size',fs+'px','important');k=0;while(brandLines(h,fs)>2&&fs>15&&k++<14){fs-=1;h.style.setProperty('font-size',fs+'px','important')}}}
+function fitBrand(){const h=document.querySelector('header.top h1.foil');if(!h)return;h.classList.remove('two','three');h.style.removeProperty('font-size');let fs=parseFloat(getComputedStyle(h).fontSize);let k=0;while(h.scrollWidth>h.clientWidth+1&&fs>22&&k++<30){fs-=1;h.style.setProperty('font-size',fs+'px','important')}
+ if(h.scrollWidth>h.clientWidth+1){h.classList.add('two');fs=Math.min(26,fs+2);h.style.setProperty('font-size',fs+'px','important');k=0;while(brandLines(h,fs)>2&&fs>15&&k++<14){fs-=1;h.style.setProperty('font-size',fs+'px','important')}
+ /* run 22: a very long name (45+ letters) still needed 3 lines at 15 px and was cut with … → allow 3 lines at 14 px */
+ if(brandLines(h,fs)>2){h.classList.add('three');fs=Math.max(14,fs-1);h.style.setProperty('font-size',fs+'px','important')}}}
 /* run 21: the 2-line clamp hides the 3rd line, so scrollHeight never grew and long names (e.g. Hindi 'श्री गणेश फाइनेंस कंसल्टेंट्स') ended in '…'.
    Measure the unclamped height instead. */
 function brandLines(h,fs){const o=h.style.cssText;h.style.setProperty('display','block','important');h.style.setProperty('-webkit-line-clamp','unset','important');h.style.setProperty('max-height','none','important');const H=h.scrollHeight,W=h.scrollWidth>h.clientWidth+1;h.style.cssText=o;return W?9:Math.round(H/(fs*1.05))}
@@ -930,6 +932,20 @@ function BK_TABS(u){return (BKTX[meta().lang]||BKTX.en)[1](u)}
 /* run 21: restore button (the real file box is kept but hidden; the label opens it on iPhone and Android) */
 (function(){const st=document.createElement('style');st.textContent=`.lad-vh{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;overflow:hidden!important;pointer-events:none}
 .lad-rfbtn{display:flex!important;align-items:center;justify-content:center;width:100%;min-height:46px;margin-top:10px;font-size:16px;cursor:pointer;box-sizing:border-box}`;document.head.appendChild(st)})();
+
+/* run 22: Kannada/Malayalam look sweep at 320 px
+   (1) Malayalam calendar weekday names ran into each other (ഞായർതിങ്കൾ…) → short names, (2) Home number tiles: Malayalam labels ran past the tile,
+   (3) "Showing sample cases" bar: button moves under the text on phones, (4) very long business names get 3 lines (see fitBrand),
+   (5) the name is fitted as soon as the header is redrawn (was up to 0.7 s at full size after each tab change) */
+(function(){const st=document.createElement('style');const D=['ഞാ','തി','ചൊ','ബു','വ്യാ','വെ','ശ'];
+st.textContent=`header.top h1.foil.three{white-space:normal!important;line-height:1.05!important;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;text-overflow:clip;max-height:none!important}
+html[lang=ml] .cal .dh{font-size:0!important;text-align:center}
+${D.map((d,i)=>`html[lang=ml] .cal .dh:nth-child(${i+1})::after{content:"${d}";font-size:13px;font-weight:600}`).join('\n')}
+@media(max-width:400px){html[lang=ml] .tl{padding:10px 8px!important;gap:6px!important}html[lang=ml] .tl .ic{width:34px!important;height:34px!important}html[lang=ml] .tl .ic svg{width:18px!important;height:18px!important}
+ html[lang=ml] .tl>span>span,html[lang=ml] .tl span{font-size:13px!important;overflow-wrap:anywhere;min-width:0}html[lang=ml] .tl>span{min-width:0}}
+@media(max-width:430px){.lad-demobar{flex-wrap:wrap}.lad-demobar>span{flex:1 1 calc(100% - 40px)}.lad-demobar .btn{margin-left:34px;white-space:normal}}`;
+document.head.appendChild(st);
+let q=0;new MutationObserver(()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;const h=document.querySelector('header.top h1.foil');if(h&&h.dataset.fit!==h.textContent){h.dataset.fit=h.textContent;fitBrand()}})}).observe(document.body,{childList:true,subtree:true})})();
 
 /* ===== Loan Agent Desk i18n: English source strings -> Kannada / Hindi (draft v1, 6 Dec 2026; native check pending) =====
    Bank document names, loan types inside checklists, dates and people's names stay in English (banks use English names). */
@@ -1180,6 +1196,13 @@ I18N_RX.push(
  [/^Call · (.+)$/,m=>`ಕರೆ · ${m[1]}`,m=>`कॉल · ${m[1]}`],
  [/^(Birthday|Anniversary|Business anniversary|Other) · (.+)$/,m=>`${trStr(m[1],'kn')||m[1]} · ${m[2]}`,m=>`${trStr(m[1],'hi')||m[1]} · ${m[2]}`],
  [/^(Overdue|Follow up): (.+)$/,m=>`${m[1]==='Overdue'?'ತಡ':'ಫಾಲೋ-ಅಪ್'}: ${m[2]}`,m=>`${m[1]==='Overdue'?'देर':'फ़ॉलो-अप'}: ${m[2]}`]);
+/* run 22: bank status choices + case history lines (Kannada sweep found 'Approached 1 Dec 2026' in English) */
+I18N_ROWS.push(['Approached','ಸಂಪರ್ಕಿಸಲಾಗಿದೆ','संपर्क किया'],['Login done','ಲಾಗಿನ್ ಆಗಿದೆ','लॉगिन हो गया'],['Query raised','ಪ್ರಶ್ನೆ ಬಂದಿದೆ','क्वेरी आई'],['Under process','ಪ್ರಕ್ರಿಯೆಯಲ್ಲಿದೆ','प्रक्रिया में']);
+I18N_RX.push(
+ [/^(.*?)Approached (\d{1,2} [A-Z][a-z]{2,3} \d{4})(.*)$/,m=>`${m[1]}${m[2]} ರಂದು ಸಂಪರ್ಕಿಸಲಾಗಿದೆ${m[3]}`,m=>`${m[1]}${m[2]} को संपर्क किया${m[3]}`],
+ [/^Approached (.+)$/,m=>`${m[1]} ಸಂಪರ್ಕಿಸಲಾಗಿದೆ`,m=>`${m[1]} से संपर्क किया`],
+ [/^Stage → (.+)$/,m=>`ಹಂತ → ${trStr(m[1],'kn')||m[1]}`,m=>`चरण → ${trStr(m[1],'hi')||m[1]}`],
+ [/^Call with (.+)$/,m=>`${m[1]} ಅವರೊಂದಿಗೆ ಕರೆ`,m=>`${m[1]} से कॉल`]);
 const I18N={kn:{},hi:{}};I18N_ROWS.forEach(([e,k,h])=>{I18N.kn[e]=k;I18N.hi[e]=h});
 const LANG=()=>{try{return (typeof R!=='undefined'&&R.meta&&R.meta.lang)||'en'}catch(e){return 'en'}};
 function trStr(s,L){const d=I18N[L];if(!d)return null;const t=s.trim();if(!t)return null;if(d[t]!=null)return s.replace(t,d[t]);
@@ -1345,6 +1368,7 @@ ML_ROWS.push(['Save case','കേസ് സേവ് ചെയ്യുക'],['D
  ['Remarks / query from bank','ബാങ്കിന്റെ കുറിപ്പ് / ചോദ്യം'],
  ['e.g. Renew office rent agreement, collect cheque from Mr. Rao','ഉദാ. ഓഫീസ് വാടക കരാർ പുതുക്കുക, റാവുവിൽ നിന്ന് ചെക്ക് വാങ്ങുക'],
  ['e.g. Suresh Kumar','ഉദാ. സുരേഷ് കുമാർ'],['e.g. Suresh','ഉദാ. സുരേഷ്'],['Choose backup file','ബാക്കപ്പ് ഫയൽ തിരഞ്ഞെടുക്കുക']);
+/* run 22 */ML_ROWS.push(['Approached','സമീപിച്ചു'],['Login done','ലോഗിൻ ചെയ്തു'],['Query raised','ക്വറി വന്നു'],['Under process','പ്രോസസ്സിൽ']);
 I18N.ml={};ML_ROWS.forEach(([e,m])=>{I18N.ml[e]=m});
 const ML_RX=[
  [/^(\d+) sent · (\d+) sanctioned$/,m=>`${m[1]} അയച്ചു · ${m[2]} അനുവദിച്ചു`],
@@ -1384,6 +1408,13 @@ ML_RX.push(
  [/^Call · (.+)$/,m=>`കോൾ · ${m[1]}`],
  [/^(Birthday|Anniversary|Business anniversary|Other) · (.+)$/,m=>`${trStr(m[1],'ml')||m[1]} · ${m[2]}`],
  [/^(Overdue|Follow up): (.+)$/,m=>`${m[1]==='Overdue'?'വൈകി':'ഫോളോ-അപ്പ്'}: ${m[2]}`]);
+
+// run 22 patterns (bank line, case history)
+ML_RX.push(
+ [/^(.*?)Approached (\d{1,2} [A-Z][a-z]{2,3} \d{4})(.*)$/,m=>`${m[1]}${m[2]}-ന് സമീപിച്ചു${m[3]}`],
+ [/^Approached (.+)$/,m=>`${m[1]} സമീപിച്ചു`],
+ [/^Stage → (.+)$/,m=>`ഘട്ടം → ${trStr(m[1],'ml')||m[1]}`],
+ [/^Call with (.+)$/,m=>`${m[1]}-മായി കോൾ`]);
 
 /* ---------- helpers ---------- */
 const $=s=>document.querySelector(s);
