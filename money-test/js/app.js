@@ -28,13 +28,14 @@ const shiftMonth = (m, k) => { const [y, mm] = m.split('-').map(Number); const d
 const dayLabel = iso => { if (iso === today()) return t('today'); const y = new Date(); y.setDate(y.getDate() - 1); if (iso === isoOf(y)) return t('yesterday'); const [Y, M, D] = iso.split('-').map(Number); return `${D} ${t('months_')[M - 1]}${Y !== new Date().getFullYear() ? ' ' + Y : ''}` };
 
 /* categories (emoji + colour) */
-const CATS = [['kirana', '🛒', '#FFE3C2'], ['veg', '🥕', '#DDF5E1'], ['milk', '🥛', '#E6F0FF'], ['gas', '🔥', '#FFE0DA'], ['power', '💡', '#FFF4BF'], ['phone', '📱', '#E5E3FF'], ['rent', '🏠', '#E0F2F1'], ['help', '🧹', '#F5E6D8'], ['school', '🎒', '#E3EEFF'], ['medical', '💊', '#FFE1EA'], ['travel', '⛽', '#E1F3F8'], ['clothes', '👗', '#F7E1FF'], ['festival', '🪔', '#FFE9C7'], ['temple', '🛕', '#FFF0D9'], ['eatout', '🍛', '#FFE6D5'], ['home', '🧺', '#EAF2DC'], ['emi', '🏦', '#E2E8F0'], ['savings', '🐷', '#FFE0EC'], ['other', '✨', '#EEEEEE']];
+const CATS = [['kirana', '🛒', '#FFE3C2'], ['veg', '🥕', '#DDF5E1'], ['milk', '🥛', '#E6F0FF'], ['gas', '🔥', '#FFE0DA'], ['power', '💡', '#FFF4BF'], ['phone', '📱', '#E5E3FF'], ['rent', '🏠', '#E0F2F1'], ['help', '🧹', '#F5E6D8'], ['school', '🎒', '#E3EEFF'], ['medical', '💊', '#FFE1EA'], ['travel', '⛽', '#E1F3F8'], ['clothes', '👗', '#F7E1FF'], ['festival', '🪔', '#FFE9C7'], ['temple', '🛕', '#FFF0D9'], ['eatout', '🍛', '#FFE6D5'], ['home', '🧺', '#EAF2DC'], ['emi', '🏦', '#E2E8F0'], ['savings', '🐷', '#FFE0EC'], ['fun', '🎬', '#FFE4F2'], ['invest', '📈', '#E0F5EC'], ['other', '✨', '#EEEEEE']];
+const OTHER = CATS[CATS.length - 1];
 const ICATS = [['salary', '💼', '#DDF5E7'], ['business', '🏪', '#E3F2FF'], ['rentin', '🔑', '#FFF2CC'], ['gift', '🎁', '#FFE3EE'], ['iother', '💰', '#E8F5E0']];
 /* her own spend categories (fm_mycats): [{id:'u_xxx', name, emoji}] */
 const MYEMO = ['📚', '🐶', '🏋️', '🎮', '🎨', '💇', '🍼', '🚗', '🎂', '🧴', '🔧', '📦'], MYMAX = 12;
 const myCats = () => store.get('mycats', []).filter(c => c && /^u_[a-z0-9]{4,24}$/.test(c.id));
-const spCats = () => CATS.slice(0, 18).concat(myCats().map(c => [c.id, c.emoji || '📦', '#EFE8FF']), [CATS[18]]);
-const catInfo = (id, inc) => (inc ? ICATS : spCats()).find(c => c[0] === id) || (inc ? ICATS[4] : CATS[18]);
+const spCats = () => CATS.slice(0, -1).concat(myCats().map(c => [c.id, c.emoji || '📦', '#EFE8FF']), [OTHER]);
+const catInfo = (id, inc) => (inc ? ICATS : spCats()).find(c => c[0] === id) || (inc ? ICATS[4] : OTHER);
 const catName = (id, inc) => { if (!inc && /^u_/.test(id || '')) { const c = myCats().find(x => x.id === id); return c ? c.name : t('cats').other } return (inc ? t('icats') : t('cats'))[id] || (inc ? t('icats')[ICATS[4][0]] : t('cats').other) };
 function addMyCat(name, emoji) {
   name = String(name || '').trim().replace(/\s+/g, ' ').slice(0, 20); if (!name) { toast(t('needName')); return null }
@@ -132,6 +133,27 @@ V.home = () => {
   </div>`;
 };
 V.home.mount = r => { bindEntryRows(r); const b = r.querySelector('#bkBan'); if (b) b.onclick = backup; const s = r.querySelector('#sampleBtn'); if (s) s.onclick = addSample; const c = r.querySelector('#homeCopyB'); if (c) c.onclick = () => { const m = ym(today()), all = D.budgets(), pv = all[shiftMonth(m, -1)]; if (!pv) return; all[m] = Object.assign({}, pv); store.set('budgets', all); toast(t('saved') + ' ✔'); render() } };
+
+/* My Money hub (Stage B1): month summary + entries, budget, bills, report */
+V.money = () => {
+  const m = ym(today()), T = D.totals(m), B = D.budgetFor(m), btot = B ? Object.values(B).reduce((a, b) => a + (Number(b) || 0), 0) : 0, left = btot - T.sp;
+  const nb = D.bills().map(billDue).filter(Boolean).sort()[0];
+  const badge = D.bills().map(billDue).filter(d => d && C.daysBetween(today(), d) <= 3).reduce((a, d) => ({ n: a.n + 1, late: a.late || C.daysBetween(today(), d) <= 0 }), { n: 0, late: false });
+  return `<div class="ptitle"><h1>${esc(t('moneyTitle'))}</h1><p>${esc(t('moneySub'))}</p></div>
+  <section class="msum" id="mSum"><div class="mon">${esc(monName(m))}</div><div class="ms3">
+    <div><small>${esc(t('spent'))}</small><b>${rupee(T.sp)}</b></div><div><small>${esc(t('income'))}</small><b>${rupee(T.inc)}</b></div>
+    <div class="${btot && left < 0 ? 'neg' : ''}"><small>${esc(btot ? (left < 0 ? t('overBudget') : t('budgetLeft')) : t('budget'))}</small><b>${btot ? rupee(Math.abs(left)) : '—'}</b></div></div></section>
+  <div class="hub">
+    <a class="htile" href="#entries" id="hEnt"><span class="ic c6">📒</span><b>${esc(t('qEntries'))}</b><small>${esc(t('nEntries', T.n))}</small></a>
+    <a class="htile" href="#budget" id="hBud"><span class="ic c4">📊</span><b>${esc(t('budgetTitle'))}</b><small>${esc(btot ? t('budgetUsed', Math.round(T.sp / btot * 100)) : t('noBudgetShort'))}</small></a>
+    <a class="htile" href="#bills" id="hBil"><span class="ic c3">🧾${badge.n ? `<i class="badge ${badge.late ? 'late' : 'soon'}">${badge.n > 9 ? '9+' : badge.n}</i>` : ''}</span><b>${esc(t('qBills'))}</b><small>${esc(nb ? t('nextBill', dayLabel(nb)) : t('noBillsShort'))}</small></a>
+    <a class="htile" href="#report" id="hRep"><span class="ic c5">📈</span><b>${esc(t('qReport'))}</b><small>${esc(t('seeReport'))}</small></a>
+  </div>
+  <div class="card"><a class="mi" href="#more" id="hSet"><span class="ci c2">⚙️</span><span class="tx">${esc(t('settings'))}<small>${esc(t('setSub'))}</small></span><span class="arr">›</span></a></div>`;
+};
+V.learn = () => `<div class="ptitle"><h1>${esc(t('learnTitle'))}</h1><p>${esc(t('learnSub'))}</p></div>
+  <div class="card"><a class="mi" href="#calc" id="lCalc"><span class="ci c4">🧮</span><span class="tx">${esc(t('qCalc'))}<small>${esc(t('calcList'))}</small></span><span class="arr">›</span></a></div>
+  <div class="card soon"><h2>⏳ ${esc(t('soonTitle'))}</h2>${t('soonList').map((x, i) => `<div class="srow"><span class="ci">${['📝', '❤️', '🔮', '💬'][i]}</span><span>${esc(x)}</span></div>`).join('')}</div>`;
 
 /* add / edit entry */
 function entryForm(e, presetType) {
@@ -262,7 +284,7 @@ function billForm(id) {
   <label class="f" for="bA">${esc(t('amount'))}</label><input class="in" id="bA" data-money inputmode="decimal" value="${esc(fmtMoneyStr(b.amt))}">
   <label class="f">${esc(t('repeat'))}</label><div class="chips" id="bR">${['monthly', 'yearly', 'once'].map(x => `<button type="button" class="chip ${rep === x ? 'on' : ''}" data-v="${x}">${esc(t(x))}</button>`).join('')}</div>
   <div id="bWhen"></div>
-  <label class="f">${esc(t('category'))}</label><div class="cats" id="bC">${CATS.filter(c => ['power', 'phone', 'rent', 'gas', 'school', 'emi', 'savings', 'medical', 'help', 'milk', 'other'].includes(c[0])).map(c => `<button type="button" class="cat ${cat === c[0] ? 'on' : ''}" data-v="${c[0]}"><span class="ci" style="background:${c[2]}">${c[1]}</span>${esc(catName(c[0]))}</button>`).join('')}</div>
+  <label class="f">${esc(t('category'))}</label><div class="cats" id="bC">${CATS.filter(c => ['power', 'phone', 'rent', 'gas', 'school', 'emi', 'savings', 'invest', 'medical', 'help', 'milk', 'other'].includes(c[0])).map(c => `<button type="button" class="cat ${cat === c[0] ? 'on' : ''}" data-v="${c[0]}"><span class="ci" style="background:${c[2]}">${c[1]}</span>${esc(catName(c[0]))}</button>`).join('')}</div>
   <div id="bEmi"></div>
   <div class="btns">${id ? `<button class="btn red" id="bDel" type="button">${esc(t('del'))}</button>` : ''}<button class="btn gold" id="bS" type="button">✔ ${esc(t('save'))}</button></div>
   ${id ? `<button class="btn line full" id="bCal" type="button" style="margin-top:10px">📅 ${esc(t('calAdd'))}</button>` : ''}`, s => {
@@ -462,18 +484,19 @@ window.FMinstallGuide = install; window.FMics = icsFor;
 function setLang(l) { lang = l; store.set('lang', l); applyLang(); render() }
 function applyLang() {
   document.documentElement.lang = lang; $('#appName').textContent = t('appName'); $('#appTag').textContent = t('appTag'); document.title = t('appName');
-  $$('[data-w]').forEach(el => el.textContent = t(el.dataset.w));
+  $$('[data-w]').forEach(el => el.textContent = t(el.dataset.w)); $('#gearBtn').setAttribute('aria-label', t('settings'));
   $('#langBtn').textContent = { kn: 'ಕನ್ನಡ', hi: 'हिंदी', en: 'English' }[lang];
 }
 $('#langBtn').onclick = () => setLang({ kn: 'hi', hi: 'en', en: 'kn' }[lang]);
 $('#back').onclick = () => history.length > 1 ? history.back() : (location.hash = '#home');
-const TOP = ['home', 'budget', 'add', 'goals', 'more'];
+const TOP = ['home', 'money', 'add', 'goals', 'learn'];
+const PARENT = { entries: 'money', budget: 'money', bills: 'money', report: 'money', more: 'money', calc: 'learn' };
 function render() {
   closeSheet();
   const [name, arg] = (location.hash.slice(1) || 'home').split('/'); cur = V[name] ? name : 'home';
   if (cur !== 'entries') entQ = '';
   const v = $('#view'); v.innerHTML = V[cur](arg); V[cur].mount && V[cur].mount(v, arg);
-  $$('#tabs a').forEach(a => a.classList.toggle('on', a.dataset.t === cur));
+  $$('#tabs a').forEach(a => a.classList.toggle('on', a.dataset.t === (PARENT[cur] || cur)));
   $('#back').hidden = TOP.includes(cur);
 }
 let lastRoute = '';
