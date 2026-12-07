@@ -956,6 +956,42 @@ ${D.map((d,i)=>`html[lang=ml] .cal .dh:nth-child(${i+1})::after{content:"${d}";f
 document.head.appendChild(st);
 let q=0;new MutationObserver(()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;const h=document.querySelector('header.top h1.foil');if(h&&h.dataset.fit!==h.textContent){h.dataset.fit=h.textContent;fitBrand()}})}).observe(document.body,{childList:true,subtree:true})})();
 
+/* ---------- run29: Home 'Getting started' – the install, tips and sample-case cards sit together in ONE compact card
+   (open on the first day, folded to one line from day 2 – tap to open). Data, buttons and ✕ work as before. ---------- */
+let START_OPEN=null;
+const ICO_START='<svg viewBox="0 0 24 24" class="lad-i" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function startDay(){const m=meta();if(m.startDay)return m.startDay;const d=m.trialFrom||today();save({...m,startDay:d});return d}
+function startHook(){try{if(tab!=='today'||page||!meta().setup)return;const hb=document.querySelector('#view .homebox');if(!hb)return;
+ let w=hb.querySelector(':scope>.lad-start');const loose=[...hb.querySelectorAll(':scope>.lad-hint,:scope>.lad-demohint')];
+ if(!w&&!loose.length)return;
+ if(!w){w=document.createElement('div');w.className='lad-start';w.innerHTML=`<button type="button" class="lad-starthd" data-sx>${ICO_START}<span class="lad-sttl">Getting started</span><b class="lad-stn"></b><span class="lad-stgo" aria-hidden="true">›</span></button><div class="lad-stbody"></div>`;loose[0].before(w)}
+ const body=w.querySelector('.lad-stbody');loose.forEach(e=>body.appendChild(e));
+ const ord=e=>e.classList.contains('lad-demohint')?3:e.classList.contains('lad-tiphint')?2:1;[...body.children].sort((a,b)=>ord(a)-ord(b)).forEach(e=>body.appendChild(e));
+ startSync(w)}catch(e){}}
+function startSync(w){w=w||document.querySelector('#view .homebox .lad-start');if(!w)return;const n=w.querySelector('.lad-stbody').children.length;
+ if(!n){w.remove();return}w.querySelector('.lad-stn').textContent=n;
+ const open=START_OPEN===null?startDay()>=today():START_OPEN;w.classList.toggle('shut',!open);w.querySelector('.lad-starthd').setAttribute('aria-expanded',String(open))}
+{const _ih4=instHint;instHint=function(){_ih4();startHook()}}
+document.addEventListener('click',e=>{const h=e.target.closest&&e.target.closest('[data-sx]');
+ if(h){e.preventDefault();const w=h.closest('.lad-start');START_OPEN=w.classList.contains('shut');startSync(w);return}
+ if(document.querySelector('#view .lad-start'))setTimeout(()=>startSync(),60)});
+addEventListener('appinstalled',()=>setTimeout(()=>startSync(),60));
+(()=>{const st=document.createElement('style');st.textContent=`
+.lad-start{margin:0 0 12px;border-radius:16px;background:linear-gradient(135deg,#fffaf0,#fbefc9);border:1.5px solid #c9a03a;box-shadow:0 3px 10px #1d5a3a14;overflow:hidden}
+.lad-starthd{display:flex;align-items:center;gap:10px;width:100%;margin:0;padding:10px 14px;border:0;background:none;font:inherit;color:#3d2a05;font-size:17px;font-weight:700;text-align:left;cursor:pointer;line-height:1.3}
+.lad-starthd .lad-i{color:#8a6a1c;width:24px;height:24px;flex:0 0 24px}
+.lad-sttl{flex:1;min-width:0}
+.lad-stn{flex:0 0 auto;min-width:26px;height:26px;padding:0 7px;border-radius:13px;background:linear-gradient(135deg,#f7dd7c,#b8862b);color:#3d2a05;font-size:14px;display:grid;place-items:center;box-sizing:border-box}
+.lad-stgo{flex:0 0 auto;font-size:24px;line-height:1;color:#8a6a1c;transform:rotate(90deg);transition:transform .2s}
+.lad-start.shut .lad-stgo{transform:none}.lad-start.shut .lad-stbody{display:none}
+main.home .homebox .lad-stbody>*{margin:0!important;border-radius:0!important;box-shadow:none!important;border:0!important;border-top:1px dashed #d9c58e!important;background:none!important;padding:9px 12px 10px 14px!important;color:#3d2a05;font-size:15.5px;font-weight:600}
+.lad-stbody>*::after{display:none!important}
+.lad-stbody>.lad-demohint{grid-template-columns:30px 1fr auto;grid-template-areas:"a t x" ". b b";gap:6px 10px}
+.lad-stbody .lad-demoart{width:30px;height:30px;border:0;background:none}.lad-stbody .lad-demoart .lad-i{color:#6b4bb8;width:28px;height:28px}
+.lad-stbody .lad-demotx{color:#3d2a05;font-size:15.5px;font-weight:600}.lad-stbody .lad-demod{display:none}
+.lad-stbody .lad-demohint>.lad-hx{color:#3d2a05}
+.lad-stbody .lad-hint>.lad-i{width:26px;height:26px}`;document.head.appendChild(st)})();
+
 /* ===== Loan Agent Desk i18n: English source strings -> Kannada / Hindi (draft v1, 6 Dec 2026; native check pending) =====
    Bank document names, loan types inside checklists, dates and people's names stay in English (banks use English names). */
 const I18N_ROWS=[
@@ -1169,7 +1205,7 @@ I18N_ROWS.push(
 ['Show me','ತೋರಿಸಿ','दिखाएँ'],['Hide','ಮರೆಮಾಡಿ','छिपाएँ'],
 ['Hidden – find it later in More › Install on phone','ಮರೆಮಾಡಲಾಗಿದೆ – ನಂತರ ಇನ್ನಷ್ಟು › ಫೋನ್‌ಗೆ ಇನ್‌ಸ್ಟಾಲ್ ನಲ್ಲಿ ಸಿಗುತ್ತದೆ','छिपा दिया – बाद में और › फ़ोन पर इंस्टॉल में मिलेगा']);
 I18N_ROWS.push(
-['Quick tips','ಉಪಯುಕ್ತ ಸಲಹೆಗಳು','झटपट सुझाव'],['Back','ಹಿಂದೆ','पीछे'],['Next','ಮುಂದೆ','आगे'],['Show tips','ಸಲಹೆ ತೋರಿಸಿ','सुझाव देखें'],
+['Quick tips','ಉಪಯುಕ್ತ ಸಲಹೆಗಳು','झटपट सुझाव'],['Getting started','ಪ್ರಾರಂಭಿಸಿ','शुरुआत करें'],['Back','ಹಿಂದೆ','पीछे'],['Next','ಮುಂದೆ','आगे'],['Show tips','ಸಲಹೆ ತೋರಿಸಿ','सुझाव देखें'],
 ['New here? 4 quick tips to get started.','ಹೊಸಬರೇ? ಶುರು ಮಾಡಲು 4 ಸುಲಭ ಸಲಹೆಗಳು.','नए हैं? शुरू करने के लिए 4 आसान सुझाव।'],
 ['Hidden – find it later in More › Quick tips','ಮರೆಮಾಡಲಾಗಿದೆ – ನಂತರ ಇನ್ನಷ್ಟು › ಉಪಯುಕ್ತ ಸಲಹೆಗಳು ನಲ್ಲಿ ಸಿಗುತ್ತದೆ','छिपा दिया – बाद में और › झटपट सुझाव में मिलेगा'],
 ['Add every loan case','ಪ್ರತಿ ಸಾಲದ ಕೇಸ್ ಸೇರಿಸಿ','हर लोन केस जोड़ें'],
@@ -1358,7 +1394,7 @@ const ML_ROWS=[
 ['Hidden – find it later in More › Install on phone','മറച്ചു – പിന്നീട് കൂടുതൽ › ഫോണിൽ ഇൻസ്റ്റാൾ എന്നതിൽ കാണാം'],
 ];
 ML_ROWS.push(
-['Quick tips','ഉപകാരപ്രദമായ നിർദേശങ്ങൾ'],['Back','പിന്നോട്ട്'],['Next','അടുത്തത്'],['Show tips','നിർദേശങ്ങൾ കാണുക'],
+['Quick tips','ഉപകാരപ്രദമായ നിർദേശങ്ങൾ'],['Getting started','തുടങ്ങാം'],['Back','പിന്നോട്ട്'],['Next','അടുത്തത്'],['Show tips','നിർദേശങ്ങൾ കാണുക'],
 ['New here? 4 quick tips to get started.','പുതിയതാണോ? തുടങ്ങാൻ 4 എളുപ്പ നിർദേശങ്ങൾ.'],
 ['Hidden – find it later in More › Quick tips','മറച്ചു – പിന്നീട് കൂടുതൽ › നിർദേശങ്ങൾ എന്നതിൽ കാണാം'],
 ['Add every loan case','എല്ലാ ലോൺ കേസുകളും ചേർക്കുക'],
