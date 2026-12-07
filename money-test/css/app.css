@@ -426,3 +426,6 @@ label.f{display:block;margin:12px 0 0;font-size:15.5px;font-weight:700;color:var
 .mtrow .ci{flex:0 0 34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:18px}
 .mtrow .nm{flex:1;min-width:0;font-size:16.5px;font-weight:700;overflow-wrap:anywhere}
 .mtrow b{font-size:20px}.mtrow.ok b{color:#13663D}.mtrow.bad b{color:#A82C25}
+
+/* Stage D3b: share result button (long kn/hi words wrap inside) */
+.btn.shr{height:auto;min-height:46px;padding:8px 14px;line-height:1.3;white-space:normal;text-align:center;margin-top:12px}
