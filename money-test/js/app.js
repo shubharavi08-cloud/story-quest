@@ -10,7 +10,7 @@ const store = {
   set(k, v) { try { localStorage.setItem(PFX + k, JSON.stringify(v)) } catch (e) { toast('Storage full') } },
   del(k) { try { localStorage.removeItem(PFX + k) } catch (e) {} }
 };
-const KEYS = ['entries', 'budgets', 'goals', 'bills', 'meta', 'mycats', 'hc', 'quiz', 'chal'];
+const KEYS = ['entries', 'budgets', 'goals', 'bills', 'meta', 'mycats', 'hc', 'quiz', 'chal', 'kids'];
 let lang = store.get('lang', null) || ((navigator.language || '').startsWith('hi') ? 'hi' : (navigator.language || '').startsWith('kn') ? 'kn' : 'en');
 const t = (k, ...a) => { const v = (W[lang] && W[lang][k] !== undefined) ? W[lang][k] : W.en[k]; return typeof v === 'function' ? v(...a) : v };
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
@@ -317,6 +317,170 @@ function chNwMount(r) {
   const ag = r.querySelector('#nwAgain'); if (ag) ag.onclick = () => { nwA = []; nwJ = 0; render(); scrollTo(0, 0) };
 }
 
+/* Stage E3: kids' money books on one phone (fm_kids). Rules in calc.js (kidsClean/kidBal). Parent PIN kept only as a salted SHA-256 on this phone:
+   it is a child lock for this app, not money security (said so on screen). In kid mode only #kid and the needs-or-wants game open. Nothing leaves the phone. */
+const kR = v => rupee(v, 1);
+const kData = () => C.kidsClean(store.get('kids', null)) || { pin: null, kids: [], on: '', lk: 0 };
+const kPut = d => { const c = C.kidsClean(d); c ? store.set('kids', c) : store.del('kids') };
+const kOn = () => { const d = kData(); return d.on ? d.kids.find(k => k.id === d.on) || null : null };
+const KCE = { pocket: '💵', gift: '🎁', reward: '⭐', snack: '🍫', toy: '🧸', book: '📚', game: '🎮', fun: '🎡' };
+const kIcon = x => KCE[x.c] || (x.t === 'in' ? '💰' : '🛍️');
+const kCat = x => (x.t === 'in' ? t('kCatsIn') : t('kCatsOut'))[x.c] || t('kCatsOut').other;
+const pinOk = v => /^\d{4}$/.test(v);
+const hex = a => Array.from(new Uint8Array(a)).map(x => x.toString(16).padStart(2, '0')).join('');
+async function kHash(salt, pin) { return hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(salt + ':' + pin))) }
+const kSalt = () => { const a = new Uint8Array(8); crypto.getRandomValues(a); return hex(a.buffer) };
+let kTries = 0;
+const pinBox = (id, lbl) => `<input class="in kpin" id="${id}" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="${esc(lbl)}">`;
+const onEnter = (s, inp, btn) => { const i = s.querySelector(inp); if (i) i.addEventListener('keydown', e => { if (e.key === 'Enter') s.querySelector(btn).click() }) };
+function kPinSheet(after) {
+  sheet(`<h3>🔒 ${esc(t('kPinSet'))}</h3><p class="note" style="margin-top:4px">${esc(t('kPinNote'))}</p>
+  <label class="f" for="kP1">${esc(t('kPinNew'))}</label>${pinBox('kP1', t('kPinNew'))}<label class="f" for="kP2">${esc(t('kPinAgain'))}</label>${pinBox('kP2', t('kPinAgain'))}
+  <div class="btns"><button class="btn line" id="kPX" type="button">${esc(t('cancel'))}</button><button class="btn gold" id="kPOk" type="button">✔ ${esc(t('save'))}</button></div>`, s => {
+    s.querySelector('#kPX').onclick = closeSheet; onEnter(s, '#kP2', '#kPOk');
+    s.querySelector('#kPOk').onclick = async () => { const a = s.querySelector('#kP1').value, b = s.querySelector('#kP2').value; if (!pinOk(a)) return toast(t('kPinBad')); if (a !== b) return toast(t('kPinDiff'));
+      const salt = kSalt(), h = await kHash(salt, a); const d = kData(); d.pin = { s: salt, h }; kPut(d); keepSafe(); toast(t('kPinSaved') + ' ✔'); render(); if (after) after() };
+    setTimeout(() => { const i = s.querySelector('#kP1'); i && i.focus() }, 50);
+  });
+}
+const kLeave = () => { kTries = 0; location.hash = '#kids'; render() };
+function kLocked() { const d = kData(), now = Date.now(); if (d.lk > now) { toast(t('kWait', Math.ceil((d.lk - now) / 1000))); return true } return false }
+function kMiss() { kTries++; if (kTries >= 5) { const d = kData(); d.lk = Date.now() + 30000; kTries = 0; kPut(d); toast(t('kWait', 30)); return true } return false }
+function kUnlock() {
+  sheet(`<h3>🔒 ${esc(t('kEnterPin'))}</h3>${pinBox('kU', t('kEnterPin'))}
+  <div class="btns"><button class="btn line" id="kUX" type="button">${esc(t('cancel'))}</button><button class="btn gold" id="kUOk" type="button">🔓 ${esc(t('kOpen'))}</button></div>
+  <button class="klnk" id="kFg" type="button">${esc(t('kForgot'))}</button>`, s => {
+    s.querySelector('#kUX').onclick = closeSheet; onEnter(s, '#kU', '#kUOk');
+    s.querySelector('#kUOk').onclick = async () => { if (kLocked()) return; const d = kData(), v = s.querySelector('#kU').value;
+      if (d.pin && pinOk(v) && await kHash(d.pin.s, v) === d.pin.h) { d.on = ''; d.lk = 0; kPut(d); closeSheet(); return kLeave() }
+      if (!kMiss()) toast(t('kWrong')); s.querySelector('#kU').value = '' };
+    s.querySelector('#kFg').onclick = kForgot;
+    setTimeout(() => { const i = s.querySelector('#kU'); i && i.focus() }, 50);
+  });
+}
+function kForgot() {
+  const [a, b] = C.kidGate(Date.now() / 1000);
+  sheet(`<h3>${esc(t('kForgotQ', a, b))}</h3><input class="in kpin" id="kFA" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="${esc(t('kForgot'))}">
+  <div class="btns"><button class="btn line" id="kFX" type="button">${esc(t('cancel'))}</button><button class="btn gold" id="kFOk" type="button">✔ ${esc(t('kOpen'))}</button></div>`, s => {
+    s.querySelector('#kFX').onclick = closeSheet; onEnter(s, '#kFA', '#kFOk');
+    s.querySelector('#kFOk').onclick = () => { if (kLocked()) return; if (Number(s.querySelector('#kFA').value) === a * b) { const d = kData(); d.on = ''; d.pin = null; d.lk = 0; kPut(d); closeSheet(); toast(t('kForgotOk')); return kLeave() }
+      if (!kMiss()) toast(t('kWrongAns')); s.querySelector('#kFA').value = '' };
+    setTimeout(() => { const i = s.querySelector('#kFA'); i && i.focus() }, 50);
+  });
+}
+function kidsLine() { const L = kData().kids; return L.length ? L.map(k => `${k.emo} ${k.name} ${kR(C.kidBal(k))}`).join(' · ') : '' }
+const kPct = (b, g) => Math.min(100, Math.round(Math.max(0, b) / g.amt * 100));
+const kRow = k => { const b = C.kidBal(k), g = k.goal; return `<a class="card chc" href="#kids/${esc(k.id)}" id="kr-${esc(k.id)}"><span class="ci c2">${esc(k.emo)}</span><span class="tx"><b>${esc(k.name)}</b><small>${esc(t('kBal'))}: <span class="kamt">${kR(b)}</span></small>${g ? `<span class="chpro"><span class="pm"><i style="width:${kPct(b, g)}%"></i></span><em>🎯 ${esc(g.name)} · ${kR(g.amt)}</em></span>` : ''}</span><span class="arr">›</span></a>` };
+V.kids = arg => {
+  const d = kData(), k = arg ? d.kids.find(x => x.id === arg) : null;
+  if (k) return kParent(k);
+  return `<div class="ptitle"><h1>👧 ${esc(t('kTitle'))}</h1><p>${esc(t('kIntro'))}</p></div>
+  <div class="card" id="kPin"><div class="row"><div class="ci ${d.pin ? 'c3' : 'c1'}">${d.pin ? '🔒' : '🔓'}</div><div class="tx"><b class="kwrap">${esc(d.pin ? t('kPinOn') : t('kPinOff'))}</b></div><button class="btn sm ${d.pin ? 'line' : 'gold'}" id="kPinB" type="button">${esc(d.pin ? t('kPinChange') : t('kPinSet'))}</button></div><p class="note" style="margin:6px 0 0">${esc(t('kPinNote'))}</p></div>
+  <div id="kL">${d.kids.length ? d.kids.map(kRow).join('') : `<div class="card"><p class="muted" style="margin:0">🧒 ${esc(t('kNone'))}</p></div>`}</div>
+  ${d.kids.length < C.KIDMAX ? `<button class="btn gold full" id="kAdd" type="button">＋ ${esc(t('kAdd'))}</button>` : `<p class="note">${esc(t('kMax'))}</p>`}
+  <div class="card hctip" id="kTip"><p>💡 ${esc(t('kTip'))}</p></div>`;
+};
+function kGoalCard(k, b, kid) {
+  const g = k.goal;
+  if (!g) return `<button class="btn line full kgset" id="kGs" type="button">🎯 ${esc(kid ? t('kSetMine') : t('kGoalSet'))}</button>`;
+  const hit = b >= g.amt;
+  return `<div class="card" id="kGoalC"><div class="goal"><div class="ring">${ring(Math.max(0, b) / g.amt, hit ? '#1E9E62' : '#F4A51C')}<div class="e">🎯</div></div><div class="tx"><small class="klbl">${esc(kid ? t('kMyGoal') : t('kGoal'))}</small><b class="kwrap" id="kGN0">${esc(g.name)}</b><div class="amts"><b>${kR(Math.max(0, Math.min(b, g.amt)))}</b> / ${kR(g.amt)} · ${kPct(b, g)}%</div><div class="plan${hit ? ' khit' : ''}" id="kGL">${esc(hit ? (kid ? t('kGoalReachedKid') : t('kGoalHit')) : t('kGoalLeft', kR(g.amt - Math.max(0, b))))}</div></div></div>
+  <button class="btn sm line kged" id="kGs" type="button">✏️ ${esc(t('kGoalEdit'))}</button></div>`;
+}
+function kHistory(k, canDel) {
+  const L = k.items.slice(-30).reverse(); if (!L.length) return `<p class="muted" style="margin:6px 0 0" id="kEmpty">${esc(t('kEmpty'))}</p>`;
+  return L.map(x => `<div class="row krow" data-kid="${esc(x.id)}"><div class="ci ${x.t === 'in' ? 'c3' : 'c1'}">${kIcon(x)}</div><div class="tx"><b>${esc(kCat(x))}</b><small>${esc(dayLabel(x.d))}</small></div><b class="am ${x.t === 'in' ? 'inamt' : 'kout'}">${x.t === 'in' ? '+' : '−'}${kR(x.amt).replace('−', '')}</b>${canDel ? `<button class="btn sm line" type="button" data-kdel="${esc(x.id)}" aria-label="${esc(t('del'))}">🗑</button>` : ''}</div>`).join('');
+}
+function kPocketLine(k, kid) {
+  const c = chData().act.pocket4; if (!c || (c.who || '').toLowerCase() !== k.name.toLowerCase()) return '';
+  const S = C.chState(c, 'pocket4', today()), inner = `<span class="ce">🧒</span><span class="tx"><b>${esc(t('chNames').pocket4)}</b><small>${esc(S.ended ? (S.full ? t('chDoneT') : t('chEndT')) : chStepLbl('pocket4', S.cur + 1, S.N))} · ${esc(t('chSaved', kR(S.saved)))}</small></span>`;
+  return kid ? `<div class="chban" id="kPk">${inner}</div>` : `<a class="chban" href="#chal/pocket4" id="kPk">${inner}<span class="arr">›</span></a>`;
+}
+function kParent(k) {
+  const b = C.kidBal(k);
+  return `<div class="ptitle"><h1>${esc(k.emo)} ${esc(k.name)}</h1></div>
+  <div class="card khero" id="kTop"><small>${esc(t('kBal'))}</small><b id="kBalV">${kR(b)}</b>
+  <div class="btns"><button class="btn" id="kIn" type="button">＋ ${esc(t('kGive'))}</button><button class="btn line" id="kOut" type="button">− ${esc(t('kSpendP'))}</button></div></div>
+  ${kGoalCard(k, b, false)}
+  <button class="btn gold full khand" id="kHand" type="button">📱 ${esc(t('kHandOver', k.name))}</button>
+  ${kPocketLine(k, false)}
+  <div class="card" id="kHistC"><h2>📒 ${esc(t('kHist'))}</h2>${kHistory(k, true)}</div>
+  <div class="card"><button class="mi" id="kEd" type="button"><span class="ci c4">✏️</span><span class="tx">${esc(t('kEditKid'))}</span><span class="arr">›</span></button><button class="mi" id="kDl" type="button"><span class="ci c6">🗑</span><span class="tx">${esc(t('kDel'))}</span><span class="arr">›</span></button></div>`;
+}
+function kMoney(id, typ, by) {
+  const cats = typ === 'in' ? C.KIN : C.KOUT, names = typ === 'in' ? t('kCatsIn') : t('kCatsOut'); let cat = cats[0];
+  sheet(`<h3>${esc(typ === 'in' ? (by === 'k' ? t('kGot') : t('kGive')) : (by === 'k' ? t('kSpent') : t('kSpendP')))}</h3>
+  <label class="f" for="kA">${esc(t('kHowMuch'))}</label><div class="amt"><span>₹</span><input id="kA" data-money inputmode="decimal" placeholder="0"></div>
+  <label class="f">${esc(t('kWhat'))}</label><div class="chips kcats" id="kC">${cats.map((c, i) => `<button type="button" class="chip${i ? '' : ' on'}" data-c="${c}" aria-pressed="${!i}">${kIcon({ t: typ, c })} ${esc(names[c])}</button>`).join('')}</div>
+  <div class="btns"><button class="btn line" id="kX" type="button">${esc(t('cancel'))}</button><button class="btn gold" id="kOk" type="button">✔ ${esc(t('save'))}</button></div>`, s => {
+    s.querySelectorAll('#kC .chip').forEach(b => b.onclick = () => { cat = b.dataset.c; s.querySelectorAll('#kC .chip').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b) }) });
+    s.querySelector('#kX').onclick = closeSheet;
+    s.querySelector('#kOk').onclick = () => {
+      const a = Math.round(parseFloat(s.querySelector('#kA').value.replace(/[,₹\s]/g, '')) * 100) / 100; if (!(a > 0 && a <= 100000)) return toast(t('needAmount'));
+      const d = kData(), k = d.kids.find(x => x.id === id); if (!k) return closeSheet(); const was = C.kidBal(k);
+      if (typ === 'out' && a > was) return toast(t('kOnly', kR(Math.max(0, was))));
+      k.items.push({ id: uid(), t: typ, amt: a, c: cat, d: today(), by }); kPut(d); keepSafe(); toast(t('saved') + ' ✔'); render();
+      const now = C.kidBal(k); if (k.goal && was < k.goal.amt && now >= k.goal.amt) setTimeout(() => celebrate({ emoji: '🎯', title: t('kGoalHit'), sub: k.goal.name + ' · ' + kR(k.goal.amt) }), 50);
+    };
+    setTimeout(() => { const i = s.querySelector('#kA'); i && i.focus() }, 50);
+  });
+}
+function kGoalSheet(id, kid) {
+  const k0 = kData().kids.find(x => x.id === id); if (!k0) return; const g = k0.goal;
+  sheet(`<h3>🎯 ${esc(kid ? t('kSetMine') : g ? t('kGoalEdit') : t('kGoalSet'))}</h3><label class="f" for="kGN">${esc(t('kGoalName'))}</label><input class="in" id="kGN" maxlength="30" placeholder="${esc(t('kGoalNamePh'))}" value="${esc(g ? g.name : '')}">
+  <label class="f" for="kGA">${esc(t('kGoalAmt'))}</label><div class="amt"><span>₹</span><input id="kGA" data-money inputmode="decimal" placeholder="0" value="${g ? esc(fmtMoneyStr(g.amt)) : ''}"></div>
+  <div class="btns">${g ? `<button class="btn line" id="kGD" type="button">🗑 ${esc(t('kGoalDel'))}</button>` : `<button class="btn line" id="kGX" type="button">${esc(t('cancel'))}</button>`}<button class="btn gold" id="kGOk" type="button">✔ ${esc(t('save'))}</button></div>`, s => {
+    const x = s.querySelector('#kGX'); if (x) x.onclick = closeSheet;
+    const del = s.querySelector('#kGD'); if (del) del.onclick = () => { const d = kData(), k = d.kids.find(y => y.id === id); if (k) { k.goal = null; kPut(d) } render() };
+    s.querySelector('#kGOk').onclick = () => { const nm = s.querySelector('#kGN').value.replace(/[<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 30); if (!nm) return toast(t('needName'));
+      const a = Math.round(parseFloat(s.querySelector('#kGA').value.replace(/[,₹\s]/g, '')) * 100) / 100; if (!(a > 0 && a <= 1000000)) return toast(t('needAmount'));
+      const d = kData(), k = d.kids.find(y => y.id === id); if (!k) return closeSheet(); const hadHit = k.goal && C.kidBal(k) >= k.goal.amt; k.goal = { name: nm, amt: a }; kPut(d); keepSafe(); toast(t('saved') + ' ✔'); render();
+      if (!hadHit && C.kidBal(k) >= a) setTimeout(() => celebrate({ emoji: '🎯', title: t('kGoalHit'), sub: nm + ' · ' + kR(a) }), 50) };
+  });
+}
+function kKidSheet(id) {
+  const k0 = id ? kData().kids.find(x => x.id === id) : null; let emo = k0 ? k0.emo : C.KIDEMO[0];
+  sheet(`<h3>${esc(k0 ? t('kEditKid') : t('kAdd'))}</h3><label class="f" for="kN">${esc(t('kName'))}</label><input class="in" id="kN" maxlength="20" placeholder="${esc(t('kNamePh'))}" value="${esc(k0 ? k0.name : '')}">
+  <label class="f">${esc(t('kPick'))}</label><div class="kemos" id="kE">${C.KIDEMO.map(e => `<button type="button" class="${e === emo ? 'on' : ''}" data-e="${e}" aria-pressed="${e === emo}">${e}</button>`).join('')}</div>
+  <div class="btns"><button class="btn line" id="kX" type="button">${esc(t('cancel'))}</button><button class="btn gold" id="kOk" type="button">✔ ${esc(t('save'))}</button></div>`, s => {
+    s.querySelectorAll('#kE button').forEach(b => b.onclick = () => { emo = b.dataset.e; s.querySelectorAll('#kE button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b) }) });
+    s.querySelector('#kX').onclick = closeSheet;
+    s.querySelector('#kOk').onclick = () => { const nm = s.querySelector('#kN').value.replace(/[<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 20); if (!nm) return toast(t('needName'));
+      const d = kData(); if (d.kids.some(x => x.id !== id && x.name.toLowerCase() === nm.toLowerCase())) return toast(t('kSame'));
+      if (id) { const x = d.kids.find(y => y.id === id); if (!x) return closeSheet(); x.name = nm; x.emo = emo } else { if (d.kids.length >= C.KIDMAX) return toast(t('kMax')); d.kids.push({ id: 'k_' + uid(), name: nm, emo, goal: null, items: [] }) }
+      kPut(d); keepSafe(); toast(t('saved') + ' ✔'); render() };
+    setTimeout(() => { const i = s.querySelector('#kN'); i && !id && i.focus() }, 50);
+  });
+}
+V.kids.mount = (r, arg) => {
+  const k = arg ? kData().kids.find(x => x.id === arg) : null;
+  if (!k) { r.querySelector('#kPinB').onclick = () => kPinSheet(); const a = r.querySelector('#kAdd'); if (a) a.onclick = () => kKidSheet(); return }
+  r.querySelector('#kIn').onclick = () => kMoney(k.id, 'in', 'p'); r.querySelector('#kOut').onclick = () => kMoney(k.id, 'out', 'p');
+  r.querySelector('#kGs').onclick = () => kGoalSheet(k.id, false);
+  r.querySelector('#kHand').onclick = () => { const go = async () => { if (!(await ask(t('kHandAsk', k.name), t('kHandOk')))) return; const d = kData(); if (!d.pin || !d.kids.some(x => x.id === k.id)) return; d.on = k.id; kPut(d); location.hash = '#kid'; render() };
+    if (!kData().pin) { toast(t('kNeedPin')); return kPinSheet(go) } go() };
+  r.querySelectorAll('[data-kdel]').forEach(b => b.onclick = async () => { if (!(await ask(t('kItemDelAsk'), t('del'), true))) return; const d = kData(), x = d.kids.find(y => y.id === k.id); if (x) { x.items = x.items.filter(i => i.id !== b.dataset.kdel); kPut(d) } render() });
+  r.querySelector('#kEd').onclick = () => kKidSheet(k.id);
+  r.querySelector('#kDl').onclick = async () => { if (!(await ask(t('kDelAsk', k.name), t('del'), true))) return; const d = kData(); d.kids = d.kids.filter(x => x.id !== k.id); if (d.on === k.id) d.on = ''; kPut(d); location.hash = '#kids'; render() };
+};
+V.kid = () => {
+  const k = kOn(); if (!k) return ''; const b = C.kidBal(k);
+  return `<div class="khi"><span class="kemo">${esc(k.emo)}</span><h1>${esc(t('kHi', k.name))}</h1></div>
+  <div class="card kidh" id="kTop"><small>${esc(t('kMine'))}</small><b id="kBalV">${kR(b)}</b><span class="kpig" aria-hidden="true">🐷</span></div>
+  <div class="kbtns"><button class="kbig kgot" id="kIn" type="button"><span aria-hidden="true">💵</span>${esc(t('kGot'))}</button><button class="kbig kspent" id="kOut" type="button"><span aria-hidden="true">🛍️</span>${esc(t('kSpent'))}</button></div>
+  ${kGoalCard(k, b, true)}
+  ${kPocketLine(k, true)}
+  <a class="card chc" href="#chal/nw" id="kNw"><span class="ci c5">🤔</span><span class="tx"><b>${esc(t('kGame'))}</b></span><span class="arr">›</span></a>
+  <div class="card" id="kHistC"><h2>📒 ${esc(t('kHist'))}</h2>${kHistory(k, false)}</div>
+  <p class="note">${esc(t('kTipKid'))}</p>
+  <button class="btn line full" id="kExit" type="button">🔒 ${esc(t('kExit'))}</button>`;
+};
+V.kid.mount = r => {
+  const k = kOn(); if (!k) return;
+  r.querySelector('#kIn').onclick = () => kMoney(k.id, 'in', 'k'); r.querySelector('#kOut').onclick = () => kMoney(k.id, 'out', 'k');
+  r.querySelector('#kGs').onclick = () => kGoalSheet(k.id, true); r.querySelector('#kExit').onclick = kUnlock;
+};
+
 /* Stage E1: free offline money coach - tips from her own entries (C.coachTips) + 36 ready answers (js/coach.js, en/kn/hi). Nothing leaves the phone. */
 const CO = window.FMCO, COICON = { tStart: '✍️', tLate: '⏰', tOver: '🚨', tMinus: '📉', tDue: '🔔', tNear: '⚠️', tNoBud: '📊', tUp: '📈', tDown: '👏', tLowSave: '🐷', tGoodSave: '🌟', tBigCat: '🔍', tNoGoal: '🎯', tHc: '🩺', tOk: '✅' };
 const COGO = { add: 'goAdd', budget: 'goBud', bills: 'goBills', report: 'goRep', goals: 'goGoal', hcheck: 'goHc' };
@@ -616,6 +780,7 @@ V.goals = () => {
   return `<div class="ptitle"><h1>${esc(t('goalsTitle'))}</h1><p>${esc(t('goalsSub'))}</p></div>
   <button class="btn gold full" id="gNew" type="button">＋ ${esc(t('newGoal'))}</button>
   <a class="chban" href="#chal" id="gCh"><span class="ce">🏆</span><span class="tx"><b>${esc(t('chTitle'))}</b><small>${esc(chActiveLine() || t('chList'))}</small></span><span class="arr">›</span></a>
+  <a class="chban kban" href="#kids" id="gKids"><span class="ce">👧</span><span class="tx"><b>${esc(t('kTitle'))}</b><small>${esc(kidsLine() || t('kList'))}</small></span><span class="arr">›</span></a>
   ${G.length ? G.map(g => { const p = g.target > 0 ? g.saved / g.target : 0, plan = C.goalPlan(g.target, g.saved, g.due, today()); return `<div class="card"><div class="goal"><div class="ring">${ring(p, p >= 1 ? '#1E9E62' : '#F4A51C')}<div class="e">${esc(g.emoji || '🎯')}</div></div><div class="tx"><b>${esc(g.name)}</b><div class="amts"><b>${rupee(g.saved)}</b> / ${rupee(g.target)} · ${Math.round(p * 100)}%</div>${p >= 1 ? `<div class="plan">${esc(t('reached'))}</div>` : plan.late ? `<div class="plan" style="color:var(--over)">${esc(t('goalLate'))}</div>` : plan.perMonth ? `<div class="plan">${esc(t('perMonth', rupee(plan.perMonth)))}</div>` : ''}</div></div><div class="btns"><button class="btn line sm" data-gedit="${esc(g.id)}" type="button">${esc(t('edit'))}</button><button class="btn sm" data-gadd="${esc(g.id)}" type="button">＋ ${esc(t('addMoney'))}</button></div></div>` }).join('') : `<div class="card"><div class="empty"><span class="e">🐷</span>${esc(t('noGoals'))}</div></div>`}`;
 };
 V.goals.mount = r => { r.querySelector('#gNew').onclick = () => goalForm(); r.querySelectorAll('[data-gedit]').forEach(b => b.onclick = () => goalForm(b.dataset.gedit)); r.querySelectorAll('[data-gadd]').forEach(b => b.onclick = () => goalMoney(b.dataset.gadd)) };
@@ -836,6 +1001,7 @@ V.more = () => {
     <a class="mi" href="#calc"><span class="ci c4">🧮</span><span class="tx">${esc(t('qCalc'))}</span><span class="arr">›</span></a>
     <a class="mi" href="#report"><span class="ci c5">📈</span><span class="tx">${esc(t('qReport'))}</span><span class="arr">›</span></a>
     <a class="mi" href="#entries"><span class="ci c6">📒</span><span class="tx">${esc(t('qEntries'))}</span><span class="arr">›</span></a>
+    <a class="mi" href="#kids" id="mKids"><span class="ci c2">👧</span><span class="tx">${esc(t('kTitle'))}</span><span class="arr">›</span></a>
   </div>
   <div class="card">
     <button class="mi" id="mBk" type="button"><span class="ci c2">💾</span><span class="tx">${esc(t('backup'))}<small>${esc(t('backupSub'))}<br>${esc(t('lastBackup'))}: ${meta.lastBackup ? esc(dayLabel(isoOf(new Date(meta.lastBackup)))) : esc(t('never'))}</small></span></button>
@@ -860,7 +1026,7 @@ V.more.mount = r => {
   r.querySelector('#mReset').onclick = async () => { if (await ask(t('resetAsk'), t('del'), true)) { KEYS.forEach(k => store.del(k)); toast(t('resetOk')); location.hash = '#home'; render() } };
 };
 async function backup() {
-  const data = { app: 'family-money', v: 1, at: new Date().toISOString() }; KEYS.forEach(k => data[k] = store.get(k, k === 'hc' || k === 'quiz' || k === 'chal' ? null : k === 'budgets' || k === 'meta' ? {} : []));
+  const data = { app: 'family-money', v: 1, at: new Date().toISOString() }; KEYS.forEach(k => data[k] = store.get(k, k === 'hc' || k === 'quiz' || k === 'chal' || k === 'kids' ? null : k === 'budgets' || k === 'meta' ? {} : []));
   const done = await saveBlob(new Blob([JSON.stringify(data)], { type: 'application/json' }), `family-budget-backup-${today()}.json`, true, 'Family Budget backup');
   if (done) { const m = D.meta(); m.lastBackup = Date.now(); store.set('meta', m); setTimeout(render, 300) }
 }
@@ -874,8 +1040,8 @@ function cleanBackup(d) {
   const meta = obj(d.meta), seen = new Set();
   const mycats = arr(d.mycats).filter(c => c && /^u_[a-z0-9]{4,24}$/.test(c.id) && str(c.name, 20).trim() && !seen.has(c.id) && seen.add(c.id)).slice(0, MYMAX).map(c => ({ id: c.id, name: str(c.name, 20).trim(), emoji: MYEMO.includes(c.emoji) ? c.emoji : '📦' }));
   const hc = d.hc && typeof d.hc === 'object' && C.hcScore(d.hc.a) && isoOk(d.hc.at) ? { at: d.hc.at, a: d.hc.a.slice() } : null;
-  const quiz = C.qzClean(d.quiz, QIDS), chal = C.chClean(d.chal);
-  return { entries, budgets, goals, bills, mycats, hc, quiz, chal, meta: { lastBackup: num(meta.lastBackup) || undefined, plusYes: num(meta.plusYes) || undefined } };
+  const quiz = C.qzClean(d.quiz, QIDS), chal = C.chClean(d.chal), kids = C.kidsClean(d.kids); if (kids) { kids.on = ''; kids.lk = 0 }
+  return { entries, budgets, goals, bills, mycats, hc, quiz, chal, kids, meta: { lastBackup: num(meta.lastBackup) || undefined, plusYes: num(meta.plusYes) || undefined } };
 }
 $('#restoreFile').onchange = async e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return;
@@ -921,14 +1087,17 @@ function applyLang() {
 $('#langBtn').onclick = () => setLang({ kn: 'hi', hi: 'en', en: 'kn' }[lang]);
 $('#back').onclick = () => history.length > 1 ? history.back() : (location.hash = '#home');
 const TOP = ['home', 'money', 'add', 'goals', 'learn'];
-const PARENT = { entries: 'money', budget: 'money', bills: 'money', report: 'money', more: 'money', calc: 'learn', whatif: 'learn', hcheck: 'learn', mtest: 'learn', coach: 'learn', chal: 'goals' };
+const PARENT = { entries: 'money', budget: 'money', bills: 'money', report: 'money', more: 'money', calc: 'learn', whatif: 'learn', hcheck: 'learn', mtest: 'learn', coach: 'learn', chal: 'goals', kids: 'goals' };
 function render() {
   closeSheet();
-  const [name, arg] = (location.hash.slice(1) || 'home').split('/'); cur = V[name] ? name : 'home';
+  let [name, arg] = (location.hash.slice(1) || 'home').split('/');
+  const kid = kOn(); document.body.classList.toggle('kidm', !!kid);
+  if (kid) { if (!(name === 'kid' || (name === 'chal' && arg === 'nw'))) { name = 'kid'; arg = undefined; if (location.hash !== '#kid') history.replaceState(null, '', '#kid') } } else if (name === 'kid') name = 'home';
+  cur = V[name] ? name : 'home';
   if (cur !== 'entries') entQ = '';
   const v = $('#view'); v.innerHTML = V[cur](arg); V[cur].mount && V[cur].mount(v, arg);
   $$('#tabs a').forEach(a => a.classList.toggle('on', a.dataset.t === (PARENT[cur] || cur)));
-  $('#back').hidden = TOP.includes(cur);
+  $('#back').hidden = kid ? cur === 'kid' : TOP.includes(cur);
 }
 let lastRoute = '';
 addEventListener('hashchange', () => { const r = location.hash.startsWith('#chal') ? location.hash : location.hash.split('/')[0]; if (r !== lastRoute) { scrollTo(0, 0); if (r === '#chal/nw') { nwA = []; nwJ = 0 } if (r === '#hcheck') { hcI = -1; hcA = [] } if (r === '#mtest') { mtMode = ''; mtA = [] } if (r === '#coach') { coTopic = 'all'; coQ = '' } if (!['#entries', '#budget', '#report'].includes(r)) monthSel = ym(today()) } lastRoute = r; render() });
