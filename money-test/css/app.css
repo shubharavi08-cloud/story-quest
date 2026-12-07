@@ -344,3 +344,25 @@ label.f{display:block;margin:12px 0 0;font-size:15.5px;font-weight:700;color:var
 .ctabs button{display:flex;align-items:center;gap:6px;text-align:left}
 .ctabs .ce{font-size:18px;line-height:1;flex:0 0 auto}
 .ctabs button.on .ce{filter:drop-shadow(0 0 1px #fff)}
+/* what-if planner (Stage C2) */
+.whint{background:var(--gold-soft);border:1.5px solid #F7DFA6;border-radius:12px;padding:8px 12px;font-size:15.5px;font-weight:700;color:#6b4a00;margin:8px 0 2px}
+.wchart{margin-top:12px;background:#fff;border-radius:14px;padding:10px 10px 8px}
+.wchart svg{display:block;width:100%;height:auto}
+.wchart .gl{stroke:#ECE4D8;stroke-width:1}
+.wchart .yl,.wchart .xl{font-size:13.5px;fill:#5D6B6F;font-weight:700;font-family:inherit}
+.wchart path.ab{fill:rgba(14,124,123,.12);stroke:none}
+.wchart path.la{fill:none;stroke:#E08A00;stroke-width:2.6;stroke-dasharray:6 4;stroke-linecap:round;stroke-linejoin:round}
+.wchart path.lb{fill:none;stroke:#0E7C7B;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.wchart .xcap{text-align:right;font-size:13.5px;color:var(--muted);font-weight:700;margin-top:-2px}
+.wlg{display:grid;gap:6px;margin-top:8px}
+.wlg div,.wbars>div{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--ink);font-weight:600;flex-wrap:wrap}
+.wlg span{flex:1 1 140px;min-width:0}
+.wlg b,.wbars b{font-size:17px;font-weight:800;margin-left:auto}
+.wlg i{flex:0 0 22px;height:0;border-top:3px solid #0E7C7B;border-radius:2px}
+.wlg i.la{border-top:3px dashed #E08A00}
+.wbars{display:grid;gap:12px}
+.wbars span{flex:1 1 100%}
+.wbars .tr{flex:1 1 120px;height:16px;background:#F3EEE6;border-radius:9px;overflow:hidden}
+.wbars .tr i{display:block;height:100%;border-radius:9px}
+.wbars .tr i.la{background:#E08A00}.wbars .tr i.lb{background:#0E7C7B}
+.res .grid div{min-width:0}
