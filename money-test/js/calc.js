@@ -97,6 +97,56 @@
     return { monthlyThen: r2(monthlyThen), corpus: r2(corpus), monthly: plan.monthly, invested: plan.invested, gain: plan.gain, months: plan.months };
   }
 
+
+  /* ---------- What-if planner (Stage C2). All returns are assumptions; yearly series for charts ---------- */
+  // money pot after each month when `monthly` is put in at the start of each month (same method as sip)
+  function potSeries(monthly, ratePa, months, startAfter) {
+    const i = ratePa / 1200, out = [0]; let v = 0;
+    for (let k = 1; k <= months; k++) { if (k > (startAfter || 0)) v += monthly; v *= 1 + i; if (k % 12 === 0) out.push(r2(v)) }
+    if (months % 12) out.push(r2(v));
+    return out;
+  }
+  // 1) Spend a little less every month and save it
+  function whatCut(perMonth, ratePa, years) {
+    const s = sip(perMonth, ratePa, years); if (!s) return null;
+    const N = s.months, kept = []; for (let y = 0; y * 12 < N; y++) kept.push(perMonth * y * 12); kept.push(perMonth * N);
+    return { value: s.value, kept: s.invested, gain: s.gain, a: kept.map(r2), b: potSeries(perMonth, n(ratePa), N) };
+  }
+  // 2) Save a little more every month (now vs more)
+  function whatMore(cur, extra, ratePa, years) {
+    const C0 = n(cur) > 0 ? n(cur) : 0, X = n(extra);
+    if (!(X > 0)) return null;
+    const B = sip(C0 + X, ratePa, years); if (!B) return null;
+    const A = C0 > 0 ? sip(C0, ratePa, years) : { value: 0, invested: 0 };
+    return { now: A.value, more: B.value, diff: r2(B.value - A.value), extraIn: r2(X * B.months), a: C0 > 0 ? potSeries(C0, n(ratePa), B.months) : potSeries(0, 0, B.months), b: potSeries(C0 + X, n(ratePa), B.months) };
+  }
+  // 3) Pay a little extra on a loan every month (with the EMI)
+  function loanRun(P, i, pay, cap) { let b = P, m = 0, int = 0; const yr = [r2(P)];
+    while (b > 0.005 && m < cap) { const it = b * i; int += it; b = b + it - pay; m++; if (b < 0) b = 0; if (m % 12 === 0) yr.push(r2(b)) }
+    if (m % 12) yr.push(0); return { months: m, interest: r2(int), yr } }
+  function whatPrepay(balance, ratePa, yearsLeft, extra) {
+    const P = n(balance), X = n(extra), e = emi(P, ratePa, Math.round(n(yearsLeft) * 12));
+    if (!e || !(X > 0)) return null;
+    const i = n(ratePa) / 1200, A = loanRun(P, i, e.emi, e.months + 1), B = loanRun(P, i, e.emi + X, e.months + 1);
+    const a = A.yr.slice(), b = B.yr.slice(); while (b.length < a.length) b.push(0);
+    return { emi: e.emi, monthsNow: A.months, monthsNew: B.months, saved: A.months - B.months, intNow: A.interest, intNew: B.interest, intSaved: r2(A.interest - B.interest), a, b };
+  }
+  // 4) Start saving now or after some years (same monthly amount, same end year)
+  function whatDelay(monthly, ratePa, years, wait) {
+    const M = n(monthly), Y = n(years), Wt = n(wait);
+    if (!(M > 0) || !(Y > 0) || !(Wt > 0) || !(Wt < Y) || !(n(ratePa) >= 0)) return null;
+    const N = Math.round(Y * 12), Wm = Math.round(Wt * 12), now = sip(M, ratePa, Y), later = sip(M, ratePa, (N - Wm) / 12);
+    return { now: now.value, later: later.value, cost: r2(now.value - later.value), inNow: r2(M * N), inLater: r2(M * (N - Wm)), a: potSeries(M, n(ratePa), N), b: potSeries(M, n(ratePa), N, Wm) };
+  }
+  // 5) Buy now on a loan, or save first and buy later (price rises meanwhile)
+  function whatWait(price, loanRate, years, saveRate, inflPa) {
+    const P = n(price), Y = n(years), g = n(inflPa);
+    if (!(g >= 0)) return null;
+    const L = emi(P, loanRate, Math.round(Y * 12)); if (!L) return null;
+    const later = r2(P * Math.pow(1 + g / 100, Y)), S = goalSip(later, saveRate, Y); if (!S) return null;
+    return { emi: L.emi, loanTotal: L.total, loanInt: L.interest, priceLater: later, save: S.monthly, saveTotal: S.invested, diff: r2(L.total - S.invested), months: L.months };
+  }
+
   // budget colour: ok < 80%, warn 80-100%, over > 100%
   function budgetLevel(spent, limit) {
     if (!(limit > 0)) return 'none';
@@ -174,6 +224,6 @@
   // Monday of the week of an ISO date
   function weekStart(isoDate) { const d = new Date(isoDate + 'T00:00:00'); const k = (d.getDay() + 6) % 7; d.setDate(d.getDate() - k); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}` }
 
-  const api = { emi, sip, fd, rd, simple, compound, inflation, goalSip, emergency, retirement, budgetLevel, goalPlan, nextDue, daysBetween, healthScore, savePct, weekStart };
+  const api = { emi, sip, fd, rd, simple, compound, inflation, goalSip, emergency, retirement, budgetLevel, goalPlan, nextDue, daysBetween, healthScore, savePct, weekStart, potSeries, whatCut, whatMore, whatPrepay, whatDelay, whatWait };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.FMCalc = api;
 })(typeof self !== 'undefined' ? self : this);

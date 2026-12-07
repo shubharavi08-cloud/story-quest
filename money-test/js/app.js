@@ -210,8 +210,9 @@ V.money = () => {
   <div class="card"><a class="mi" href="#more" id="hSet"><span class="ci c2">⚙️</span><span class="tx">${esc(t('settings'))}<small>${esc(t('setSub'))}</small></span><span class="arr">›</span></a></div>`;
 };
 V.learn = () => `<div class="ptitle"><h1>${esc(t('learnTitle'))}</h1><p>${esc(t('learnSub'))}</p></div>
-  <div class="card"><a class="mi" href="#calc" id="lCalc"><span class="ci c4">🧮</span><span class="tx">${esc(t('qCalc'))}<small>${esc(t('calcList'))}</small></span><span class="arr">›</span></a></div>
-  <div class="card soon"><h2>⏳ ${esc(t('soonTitle'))}</h2>${t('soonList').map((x, i) => `<div class="srow"><span class="ci">${['📝', '❤️', '🔮', '💬'][i]}</span><span>${esc(x)}</span></div>`).join('')}</div>`;
+  <div class="card"><a class="mi" href="#calc" id="lCalc"><span class="ci c4">🧮</span><span class="tx">${esc(t('qCalc'))}<small>${esc(t('calcList'))}</small></span><span class="arr">›</span></a>
+  <a class="mi" href="#whatif" id="lWhat"><span class="ci c5">🔮</span><span class="tx">${esc(t('wiTitle'))}<small>${esc(t('wiList'))}</small></span><span class="arr">›</span></a></div>
+  <div class="card soon"><h2>⏳ ${esc(t('soonTitle'))}</h2>${t('soonList').map((x, i) => `<div class="srow"><span class="ci">${['📝', '❤️', '💬'][i]}</span><span>${esc(x)}</span></div>`).join('')}</div>`;
 
 /* add / edit entry */
 function entryForm(e, presetType) {
@@ -415,6 +416,50 @@ V.calc.mount = r => {
   r.querySelector('#cGo').onclick = go; r.querySelectorAll('.in').forEach(i => i.onkeydown = e => { if (e.key === 'Enter') go() }); go();
 };
 
+/* what-if planner (Stage C2) — 5 scenarios, line chart over the years; returns are assumptions */
+const shortRs = v => { const a = Math.abs(v); const f = x => (Math.round(x * 10) / 10).toLocaleString('en-IN'); return a >= 1e7 ? '₹' + f(v / 1e7) + ' Cr' : a >= 1e5 ? '₹' + f(v / 1e5) + ' L' : rupee(v) };
+function lineChart(a, b, la, lb, ea, eb) {
+  const W0 = 300, H0 = 156, L = 60, R = 8, T = 10, B = 24, n = Math.max(a.length, b.length) - 1, mx = Math.max(1, ...a, ...b);
+  const X = i => L + (W0 - L - R) * (n ? i / n : 0), Y = v => T + (H0 - T - B) * (1 - v / mx);
+  const path = s => s.map((v, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)} ${Y(v).toFixed(1)}`).join(' ');
+  const area = s => `${path(s)} L${X(s.length - 1).toFixed(1)} ${Y(0)} L${X(0)} ${Y(0)}Z`;
+  const ticks = [0, Math.round(n / 2), n].filter((v, i, A) => A.indexOf(v) === i);
+  return `<div class="wchart" id="wChart" role="img" aria-label="${esc(t('chartLblW'))}"><svg viewBox="0 0 ${W0} ${H0}" preserveAspectRatio="xMidYMid meet">
+    ${[0, .5, 1].map(f => `<line x1="${L}" x2="${W0 - R}" y1="${Y(mx * f).toFixed(1)}" y2="${Y(mx * f).toFixed(1)}" class="gl"/><text x="${L - 4}" y="${(Y(mx * f) + 4).toFixed(1)}" text-anchor="end" class="yl">${esc(shortRs(mx * f))}</text>`).join('')}
+    <path d="${area(b)}" class="ab"/><path d="${path(a)}" class="la"/><path d="${path(b)}" class="lb"/>
+    ${ticks.map(i => `<text x="${X(i).toFixed(1)}" y="${H0 - 6}" text-anchor="${i === 0 ? 'start' : i === n ? 'end' : 'middle'}" class="xl">${i}</text>`).join('')}
+  </svg><div class="xcap">${esc(t('xYears'))} →</div>
+  <div class="wlg"><div><i class="la"></i><span>${esc(la)}</span><b>${esc(ea || rupee(a[a.length - 1]))}</b></div><div><i class="lb"></i><span>${esc(lb)}</span><b>${esc(eb || rupee(b[b.length - 1]))}</b></div></div></div>`;
+}
+function barCompare(va, vb, la, lb) {
+  const mx = Math.max(1, va, vb), w = v => Math.max(2, Math.round(v / mx * 100));
+  return `<div class="wchart" id="wChart" role="img" aria-label="${esc(t('chartLblW'))}"><div class="wbars"><div><span>${esc(la)}</span><div class="tr"><i class="la" style="width:${w(va)}%"></i></div><b>${rupee(va)}</b></div><div><span>${esc(lb)}</span><div class="tr"><i class="lb" style="width:${w(vb)}%"></i></div><b>${rupee(vb)}</b></div></div></div>`;
+}
+const ym2 = m => t('yrMo', Math.floor(m / 12), m % 12);
+const WHATIF = {
+  cut: { f: [['cutAmt', 2000, 'm'], ['retPa', 7], ['years', 10]], run: v => { const r = C.whatCut(v[0], v[1], v[2]); return r && { main: [t('resAfterY', v[2]), rupee(r.value)], grid: [[t('keptHome'), rupee(r.kept)], [t('resGainA'), rupee(r.gain)]], chart: lineChart(r.a, r.b, t('lgKept'), t('lgGrow')), say: t('cutSay', rupee(v[0]), v[2], rupee(r.value), rupee(r.kept)) } } },
+  more: { f: [['curSave', 3000, 'm'], ['extraSave', 1000, 'm'], ['retPa', 10], ['years', 15]], run: v => { const r = C.whatMore(v[0], v[1], v[2], v[3]); return r && { main: [t('resExtraEnd'), rupee(r.diff)], grid: [[t('withNow'), rupee(r.now)], [t('withMore'), rupee(r.more)]], chart: lineChart(r.a, r.b, t('lgNow'), t('lgMore')), say: t('moreSay', rupee(v[1]), rupee(r.extraIn), rupee(r.diff), v[3]) } } },
+  prepay: { f: [['loanLeft', 2000000, 'm'], ['ratePa', 9], ['yrsLeft', 20], ['extraPay', 5000, 'm']], run: v => { const r = C.whatPrepay(v[0], v[1], v[2], v[3]); return r && { main: [t('resIntSaved'), rupee(r.intSaved)], grid: [[t('endsEarly'), ym2(r.saved)], [t('resEmi'), rupee(r.emi, 1)]], chart: lineChart(r.a, r.b, t('lgEmi'), t('lgEmiX'), t('paidIn', ym2(r.monthsNow)), t('paidIn', ym2(r.monthsNew))), say: t('prepaySay', rupee(v[3]), rupee(r.emi, 1), ym2(r.saved), rupee(r.intSaved)) } } },
+  delay: { f: [['monthlyAmt', 5000, 'm'], ['retPa', 10], ['years', 20], ['waitYrs', 5]], run: v => { const r = C.whatDelay(v[0], v[1], v[2], v[3]); return r && { main: [t('resWaitCost'), rupee(r.cost)], grid: [[t('startNow'), rupee(r.now)], [t('startLater', v[3]), rupee(r.later)]], chart: lineChart(r.b, r.a, t('startLater', v[3]), t('startNow')), say: t('delaySay', rupee(v[0]), rupee(r.now), v[3], rupee(r.later), rupee(r.cost), rupee(r.inNow - r.inLater)) } } },
+  wait: { f: [['price', 100000, 'm'], ['loanRatePa', 14], ['yearsLoan', 2], ['retPa', 7], ['inflPa', 5]], run: v => { const r = C.whatWait(v[0], v[1], v[2], v[3], v[4]); return r && { main: [r.diff >= 0 ? t('resSaveFirst') : t('resLoanCheaper'), rupee(Math.abs(r.diff))], grid: [[t('loanEmi'), rupee(r.emi, 1)], [t('saveMo'), rupee(r.save, 1)], [t('loanTot'), rupee(r.loanTotal)], [t('saveTot'), rupee(r.saveTotal)]], chart: barCompare(r.loanTotal, r.saveTotal, t('lgLoan'), t('lgSave')), say: t('waitSay', rupee(r.emi, 1), r.months, rupee(r.loanTotal), rupee(r.save, 1), rupee(r.saveTotal), rupee(r.priceLater)) } } }
+};
+const WICON = { cut: '✂️', more: '🐷', prepay: '🏦', delay: '⏰', wait: '🛍️' }, WNAME = { cut: 'wiCut', more: 'wiMore', prepay: 'wiPrepay', delay: 'wiDelay', wait: 'wiWait' };
+let wiTab = 'cut', wiJump = false; const wiVals = {};
+function bigSpend() { const T = D.totals(ym(today())); const L = Object.entries(T.by).filter(([k]) => !['rent', 'emi', 'savings', 'invest'].includes(k)).sort((a, b) => b[1] - a[1]); return L.length ? L[0] : null }
+V.whatif = () => {
+  const c = WHATIF[wiTab], vals = wiVals[wiTab] || c.f.map(x => x[1]), bs = wiTab === 'cut' ? bigSpend() : null;
+  return `<div class="ptitle"><h1>🔮 ${esc(t('wiTitle'))}</h1><p>${esc(t('wiSub'))}</p></div>
+  <div class="ctabs wtabs" id="wT">${Object.keys(WHATIF).map(k => `<button type="button" data-k="${k}" class="${k === wiTab ? 'on' : ''}"><span class="ce" aria-hidden="true">${WICON[k]}</span>${esc(t(WNAME[k]))}</button>`).join('')}</div>
+  <div class="card" id="wCard"><h2>${WICON[wiTab]} ${esc(t(WNAME[wiTab]))}</h2>${bs ? `<div class="whint" id="wHint">💡 ${esc(t('wiHint', catInfo(bs[0])[1] + ' ' + catName(bs[0]), rupee(bs[1])))}</div>` : ''}${c.f.map((f, i) => `<label class="f" for="wv${i}">${esc(t(f[0]))}</label><input class="in" id="wv${i}"${f[2] === 'm' ? ' data-money' : ''} inputmode="decimal" value="${esc(f[2] === 'm' ? fmtMoneyStr(vals[i]) : vals[i])}">`).join('')}
+  <button class="btn gold full" id="wGo" type="button" style="margin-top:14px">${esc(t('calc'))}</button><div id="wRes"></div><div class="disc">ℹ️ ${esc(t('wiDisc'))}</div></div>`;
+};
+V.whatif.mount = r => {
+  r.querySelectorAll('#wT button').forEach(b => b.onclick = () => { wiTab = b.dataset.k; wiJump = true; render() });
+  if (wiJump) { wiJump = false; const cd = r.querySelector('#wCard'), hd = document.querySelector('header.top'); scrollTo(0, Math.max(0, cd.getBoundingClientRect().top + scrollY - (hd ? hd.getBoundingClientRect().height : 0) - 10)) }
+  const go = () => { const c = WHATIF[wiTab], v = c.f.map((_, i) => parseFloat(String(r.querySelector('#wv' + i).value).replace(/[,₹%\s]/g, ''))); wiVals[wiTab] = v; const res = c.run(v); const box = r.querySelector('#wRes'); if (!res) { box.innerHTML = `<div class="res"><div class="say">${esc(t('needAmount'))}</div></div>`; return } box.innerHTML = `<div class="res" id="wOut"><div class="main">${esc(res.main[0])}<b>${esc(res.main[1])}</b></div><div class="grid">${res.grid.map(g => `<div>${esc(g[0])}<b>${esc(g[1])}</b></div>`).join('')}</div>${res.chart}<div class="say">${esc(res.say)}</div></div>` };
+  r.querySelector('#wGo').onclick = go; r.querySelectorAll('.in').forEach(i => i.onkeydown = e => { if (e.key === 'Enter') go() }); go();
+};
+
 /* report */
 function donut(parts) { const tot = parts.reduce((a, p) => a + p[1], 0) || 1; let a0 = -Math.PI / 2; const R = 60, r0 = 36; return `<svg viewBox="0 0 140 140">${parts.length ? parts.map((p, i) => { const a1 = a0 + p[1] / tot * Math.PI * 2; const big = a1 - a0 > Math.PI ? 1 : 0; const P = (a, rr) => `${(70 + rr * Math.cos(a)).toFixed(2)} ${(70 + rr * Math.sin(a)).toFixed(2)}`; const d = parts.length === 1 ? `M70 10 A60 60 0 1 1 69.99 10 L69.99 34 A36 36 0 1 0 70 34Z` : `M${P(a0, R)} A${R} ${R} 0 ${big} 1 ${P(a1, R)} L${P(a1, r0)} A${r0} ${r0} 0 ${big} 0 ${P(a0, r0)}Z`; a0 = a1; return `<path d="${d}" fill="${COLORS[i % COLORS.length]}"/>` }).join('') : `<circle cx="70" cy="70" r="48" fill="none" stroke="#F1EADF" stroke-width="24"/>`}</svg>` }
 function reportParts(m) { const T = D.totals(m); let parts = Object.entries(T.by).sort((a, b) => b[1] - a[1]); if (parts.length > 8) { const keep = parts.filter(p => p[0] !== 'other').slice(0, 7); const rest = T.sp - keep.reduce((a, p) => a + p[1], 0); parts = keep.concat([['other*', rest]]) } return { T, parts } }
@@ -555,7 +600,7 @@ function applyLang() {
 $('#langBtn').onclick = () => setLang({ kn: 'hi', hi: 'en', en: 'kn' }[lang]);
 $('#back').onclick = () => history.length > 1 ? history.back() : (location.hash = '#home');
 const TOP = ['home', 'money', 'add', 'goals', 'learn'];
-const PARENT = { entries: 'money', budget: 'money', bills: 'money', report: 'money', more: 'money', calc: 'learn' };
+const PARENT = { entries: 'money', budget: 'money', bills: 'money', report: 'money', more: 'money', calc: 'learn', whatif: 'learn' };
 function render() {
   closeSheet();
   const [name, arg] = (location.hash.slice(1) || 'home').split('/'); cur = V[name] ? name : 'home';
