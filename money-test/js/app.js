@@ -10,7 +10,7 @@ const store = {
   set(k, v) { try { localStorage.setItem(PFX + k, JSON.stringify(v)) } catch (e) { toast('Storage full') } },
   del(k) { try { localStorage.removeItem(PFX + k) } catch (e) {} }
 };
-const KEYS = ['entries', 'budgets', 'goals', 'bills', 'meta', 'mycats'];
+const KEYS = ['entries', 'budgets', 'goals', 'bills', 'meta', 'mycats', 'hc'];
 let lang = store.get('lang', null) || ((navigator.language || '').startsWith('hi') ? 'hi' : (navigator.language || '').startsWith('kn') ? 'kn' : 'en');
 const t = (k, ...a) => { const v = (W[lang] && W[lang][k] !== undefined) ? W[lang][k] : W.en[k]; return typeof v === 'function' ? v(...a) : v };
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
@@ -211,8 +211,53 @@ V.money = () => {
 };
 V.learn = () => `<div class="ptitle"><h1>${esc(t('learnTitle'))}</h1><p>${esc(t('learnSub'))}</p></div>
   <div class="card"><a class="mi" href="#calc" id="lCalc"><span class="ci c4">🧮</span><span class="tx">${esc(t('qCalc'))}<small>${esc(t('calcList'))}</small></span><span class="arr">›</span></a>
-  <a class="mi" href="#whatif" id="lWhat"><span class="ci c5">🔮</span><span class="tx">${esc(t('wiTitle'))}<small>${esc(t('wiList'))}</small></span><span class="arr">›</span></a></div>
-  <div class="card soon"><h2>⏳ ${esc(t('soonTitle'))}</h2>${t('soonList').map((x, i) => `<div class="srow"><span class="ci">${['📝', '❤️', '💬'][i]}</span><span>${esc(x)}</span></div>`).join('')}</div>`;
+  <a class="mi" href="#whatif" id="lWhat"><span class="ci c5">🔮</span><span class="tx">${esc(t('wiTitle'))}<small>${esc(t('wiList'))}</small></span><span class="arr">›</span></a>
+  <a class="mi" href="#hcheck" id="lHc"><span class="ci c3">🩺</span><span class="tx">${esc(t('hcTitle'))}<small id="lHcSub">${esc(hcSub())}</small></span><span class="arr">›</span></a></div>
+  <div class="card soon"><h2>⏳ ${esc(t('soonTitle'))}</h2>${t('soonList').map((x, i) => `<div class="srow"><span class="ci">${['📝', '💬'][i]}</span><span>${esc(x)}</span></div>`).join('')}</div>`;
+
+/* Stage D1: money health check questionnaire (10 questions, score /100, 5 areas, how to improve). Last result kept in fm_hc */
+const hcSaved = () => { const v = store.get('hc', null); return v && C.hcScore(v.a) && /^\d{4}-\d{2}-\d{2}$/.test(v.at || '') ? v : null };
+function hcSub() { const v = hcSaved(); if (!v) return t('hcList'); const r = C.hcScore(v.a); return t('hcLast', r.score, t('healthLv')[r.level], dayLabel(v.at)) }
+const HCICON = { spend: '🛒', save: '🐷', borrow: '🏦', protect: '🛡️', plan: '🎯' };
+const HCGO = { spend: ['#budget', 'budgetTitle'], save: ['#calc', 'cEmg'], borrow: ['#bills', 'qBills'], plan: ['#goals', 'tGoals'] };
+let hcI = -1, hcA = [];
+V.hcheck = () => {
+  const Q = t('hcQ'), N = Q.length;
+  if (hcI >= 0 && hcI < N) {
+    const q = Q[hcI], area = C.HCQ[hcI].a;
+    return `<div class="hcq" id="hcQ" data-i="${hcI}"><div class="hcpro"><span id="hcN">${esc(t('hcQn', hcI + 1, N))}</span><span class="chipa">${HCICON[area]} ${esc(t('hcArea')[area])}</span></div>
+    <div class="pm hcbar"><i style="width:${Math.round(hcI / N * 100)}%"></i></div>
+    <div class="card hcard"><h2 class="hqt" id="hcText">${esc(q[0])}</h2><div class="hcopts" id="hcOpts">${q[1].map((o, k) => `<button type="button" class="hco${hcA[hcI] === k ? ' on' : ''}" data-k="${k}"><span class="dot">${'ABCD'[k]}</span><span>${esc(o)}</span></button>`).join('')}</div></div>
+    ${hcI > 0 ? `<button class="btn line sm" id="hcPrev" type="button">‹ ${esc(t('hcPrev'))}</button>` : ''}</div>`;
+  }
+  if (hcI >= N) {
+    const R = C.hcScore(hcA), A = t('hcArea'), TP = t('hcTip');
+    return `<div class="ptitle"><h1>🩺 ${esc(t('hcTitle'))}</h1></div>
+    <div class="card hcres" id="hcRes"><div class="hbig"><span class="hr">${ring(R.score / 100, HRING[R.level])}<b id="hcScore">${R.score}</b></span><div><b class="lv" id="hcLvl" style="color:${HCOL[R.level]}">${esc(t('healthLv')[R.level])}</b><small>${R.score} ${esc(t('hcOutOf'))}</small></div></div>
+    <div class="hparts"><div class="hh">${esc(t('hcAreas'))}</div>${C.HCAREAS.map(k => { const v = R.areas[k]; return `<div class="hp" data-hk="${k}"><div class="t"><b>${HCICON[k]} ${esc(A[k])}</b><span>${v} / 20</span></div><div class="pm"><i style="width:${v * 5}%;background:${v >= 14 ? 'var(--ok)' : v >= 8 ? 'var(--warn)' : 'var(--over)'}"></i></div></div>` }).join('')}</div></div>
+    <div class="card" id="hcTips"><h2>💡 ${esc(t('hcImprove'))}</h2>${R.weak.length ? R.weak.map(k => `<div class="hctip" data-tk="${k}"><b>${HCICON[k]} ${esc(A[k])}</b><p>${esc(TP[k])}</p>${HCGO[k] ? `<a class="btn line sm" href="${HCGO[k][0]}" data-go="${k}">${esc(t(HCGO[k][1]))} ›</a>` : ''}</div>`).join('') : `<p class="hcok">✔ ${esc(t('hcAllGood'))}</p>`}</div>
+    <p class="note" id="hcNote">ℹ️ ${esc(t('hcNote'))}</p>
+    <div class="btns"><button class="btn line" id="hcAgain" type="button">↻ ${esc(t('hcAgain'))}</button><a class="btn gold" id="hcDone" href="#learn">${esc(t('hcDone'))}</a></div>`;
+  }
+  const last = hcSaved();
+  return `<div class="ptitle"><h1>🩺 ${esc(t('hcTitle'))}</h1></div>
+  <div class="card hcin" id="hcIntro"><div class="hcart" aria-hidden="true"><span>🩺</span><span>💰</span><span>❤️</span></div><p class="lead">${esc(t('hcIntro'))}</p>
+  <ul class="hcpts">${t('hcPts').map((x, i) => `<li><span>${['⏱️', '🔒', 'ℹ️'][i]}</span>${esc(x)}</li>`).join('')}</ul>
+  <button class="btn gold full" id="hcStart" type="button">${esc(last ? t('hcAgain') : t('hcStart'))} ›</button>
+  ${last ? `<button class="btn line full" id="hcLast" type="button" style="margin-top:10px">${esc(t('hcSeeLast'))}</button><p class="hclast" id="hcLastTx">${esc(hcSub())}</p>` : ''}</div>`;
+};
+V.hcheck.mount = r => {
+  const N = t('hcQ').length, top = () => scrollTo(0, 0);
+  const st = r.querySelector('#hcStart'); if (st) st.onclick = () => { hcA = []; hcI = 0; render(); top() };
+  const ls = r.querySelector('#hcLast'); if (ls) ls.onclick = () => { hcA = hcSaved().a.slice(); hcI = N; render(); top() };
+  r.querySelectorAll('#hcOpts .hco').forEach(b => b.onclick = () => {
+    hcA[hcI] = Number(b.dataset.k); r.querySelectorAll('#hcOpts .hco').forEach(x => x.classList.toggle('on', x === b));
+    setTimeout(() => { hcI++; if (hcI >= N) store.set('hc', { at: today(), a: hcA.slice(0, N) }); render(); top() }, 180);
+  });
+  const pv = r.querySelector('#hcPrev'); if (pv) pv.onclick = () => { hcI = Math.max(0, hcI - 1); render(); top() };
+  const ag = r.querySelector('#hcAgain'); if (ag) ag.onclick = () => { hcA = []; hcI = 0; render(); top() };
+  const eg = r.querySelector('[data-go=save]'); if (eg) eg.onclick = () => { calcTab = 'emg'; calcJump = true };
+};
 
 /* add / edit entry */
 function entryForm(e, presetType) {
@@ -541,7 +586,7 @@ V.more.mount = r => {
   r.querySelector('#mReset').onclick = async () => { if (await ask(t('resetAsk'), t('del'), true)) { KEYS.forEach(k => store.del(k)); toast(t('resetOk')); location.hash = '#home'; render() } };
 };
 async function backup() {
-  const data = { app: 'family-money', v: 1, at: new Date().toISOString() }; KEYS.forEach(k => data[k] = store.get(k, k === 'budgets' || k === 'meta' ? {} : []));
+  const data = { app: 'family-money', v: 1, at: new Date().toISOString() }; KEYS.forEach(k => data[k] = store.get(k, k === 'hc' ? null : k === 'budgets' || k === 'meta' ? {} : []));
   const done = await saveBlob(new Blob([JSON.stringify(data)], { type: 'application/json' }), `family-budget-backup-${today()}.json`, true, 'Family Budget backup');
   if (done) { const m = D.meta(); m.lastBackup = Date.now(); store.set('meta', m); setTimeout(render, 300) }
 }
@@ -554,14 +599,15 @@ function cleanBackup(d) {
   const bills = arr(d.bills).filter(b => b && num(b.amt) > 0 && ['monthly', 'yearly', 'once'].includes(b.repeat)).map(b => ({ id: str(b.id, 30) || uid(), name: str(b.name, 40), amt: num(b.amt), repeat: b.repeat, day: Math.min(31, Math.max(1, Math.round(num(b.day)) || 1)), date: isoOk(b.date), start: isoOk(b.start), paidFor: isoOk(b.paidFor) || undefined, cat: str(b.cat, 20), emi: b.emi ? { total: Math.round(num(b.emi.total)), paid: Math.round(num(b.emi.paid)) } : null }));
   const meta = obj(d.meta), seen = new Set();
   const mycats = arr(d.mycats).filter(c => c && /^u_[a-z0-9]{4,24}$/.test(c.id) && str(c.name, 20).trim() && !seen.has(c.id) && seen.add(c.id)).slice(0, MYMAX).map(c => ({ id: c.id, name: str(c.name, 20).trim(), emoji: MYEMO.includes(c.emoji) ? c.emoji : '📦' }));
-  return { entries, budgets, goals, bills, mycats, meta: { lastBackup: num(meta.lastBackup) || undefined, plusYes: num(meta.plusYes) || undefined } };
+  const hc = d.hc && typeof d.hc === 'object' && C.hcScore(d.hc.a) && isoOk(d.hc.at) ? { at: d.hc.at, a: d.hc.a.slice() } : null;
+  return { entries, budgets, goals, bills, mycats, hc, meta: { lastBackup: num(meta.lastBackup) || undefined, plusYes: num(meta.plusYes) || undefined } };
 }
 $('#restoreFile').onchange = async e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return;
   let data; try { data = JSON.parse(await f.text()) } catch (x) { data = null }
   if (!data || data.app !== 'family-money') return toast(t('restoreBad'));
   if (!(await ask(t('restoreAsk'), t('yes')))) return;
-  const clean = cleanBackup(data); KEYS.forEach(k => store.set(k, clean[k])); toast(t('restoreOk')); location.hash = '#home'; render();
+  const clean = cleanBackup(data); KEYS.forEach(k => clean[k] == null ? store.del(k) : store.set(k, clean[k])); toast(t('restoreOk')); location.hash = '#home'; render();
 };
 function addSample() {
   const m = ym(today()), d = n => `${m}-${pad(Math.min(n, new Date().getDate()))}`;
@@ -600,7 +646,7 @@ function applyLang() {
 $('#langBtn').onclick = () => setLang({ kn: 'hi', hi: 'en', en: 'kn' }[lang]);
 $('#back').onclick = () => history.length > 1 ? history.back() : (location.hash = '#home');
 const TOP = ['home', 'money', 'add', 'goals', 'learn'];
-const PARENT = { entries: 'money', budget: 'money', bills: 'money', report: 'money', more: 'money', calc: 'learn', whatif: 'learn' };
+const PARENT = { entries: 'money', budget: 'money', bills: 'money', report: 'money', more: 'money', calc: 'learn', whatif: 'learn', hcheck: 'learn' };
 function render() {
   closeSheet();
   const [name, arg] = (location.hash.slice(1) || 'home').split('/'); cur = V[name] ? name : 'home';
@@ -610,6 +656,6 @@ function render() {
   $('#back').hidden = TOP.includes(cur);
 }
 let lastRoute = '';
-addEventListener('hashchange', () => { const r = location.hash.split('/')[0]; if (r !== lastRoute) { scrollTo(0, 0); if (!['#entries', '#budget', '#report'].includes(r)) monthSel = ym(today()) } lastRoute = r; render() });
+addEventListener('hashchange', () => { const r = location.hash.split('/')[0]; if (r !== lastRoute) { scrollTo(0, 0); if (r === '#hcheck') { hcI = -1; hcA = [] } if (!['#entries', '#budget', '#report'].includes(r)) monthSel = ym(today()) } lastRoute = r; render() });
 applyLang(); render();
 })();

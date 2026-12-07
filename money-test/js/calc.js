@@ -224,6 +224,27 @@
   // Monday of the week of an ISO date
   function weekStart(isoDate) { const d = new Date(isoDate + 'T00:00:00'); const k = (d.getDay() + 6) % 7; d.setDate(d.getDate() - k); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}` }
 
-  const api = { emi, sip, fd, rd, simple, compound, inflation, goalSip, emergency, retirement, budgetLevel, goalPlan, nextDue, daysBetween, healthScore, savePct, weekStart, potSeries, whatCut, whatMore, whatPrepay, whatDelay, whatWait };
+
+  // Stage D1: money health check questionnaire — 10 questions, 4 answers each (0 = best), 2 questions per area, 20 points per area
+  const HCQ = [
+    { a: 'spend', p: [10, 7, 3, 0] }, { a: 'spend', p: [10, 5, 3, 0] },
+    { a: 'save', p: [10, 7, 3, 0] }, { a: 'save', p: [10, 7, 3, 0] },
+    { a: 'borrow', p: [10, 8, 3, 0] }, { a: 'borrow', p: [10, 6, 2, 0] },
+    { a: 'protect', p: [10, 5, 0, 2] }, { a: 'protect', p: [10, 5, 0, 2] },
+    { a: 'plan', p: [10, 5, 2, 0] }, { a: 'plan', p: [10, 5, 2, 0] }
+  ];
+  const HCAREAS = ['spend', 'save', 'borrow', 'protect', 'plan'];
+  function hcScore(ans) {
+    if (!Array.isArray(ans) || ans.length !== HCQ.length || !ans.every(x => Number.isInteger(x) && x >= 0 && x <= 3)) return null;
+    const areas = {}; HCAREAS.forEach(k => areas[k] = 0);
+    ans.forEach((x, i) => { areas[HCQ[i].a] += HCQ[i].p[x] });
+    const score = HCAREAS.reduce((a, k) => a + areas[k], 0);
+    const level = score >= 80 ? 3 : score >= 60 ? 2 : score >= 40 ? 1 : 0;
+    // areas to improve: below 14 of 20, weakest first (ties keep area order)
+    const weak = HCAREAS.filter(k => areas[k] < 14).sort((a, b) => areas[a] - areas[b]);
+    return { score, level, areas, weak };
+  }
+
+  const api = { emi, sip, fd, rd, simple, compound, inflation, goalSip, emergency, retirement, budgetLevel, goalPlan, nextDue, daysBetween, healthScore, savePct, weekStart, potSeries, whatCut, whatMore, whatPrepay, whatDelay, whatWait, hcScore, HCQ, HCAREAS };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.FMCalc = api;
 })(typeof self !== 'undefined' ? self : this);
