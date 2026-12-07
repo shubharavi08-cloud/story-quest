@@ -782,10 +782,10 @@ function loadDemo(){if(demoOn())return;const t=today(),ad=n=>addDays(t,n),mo=t.s
  D('b2',{kind:'contact',type:'bank',org:'HDFC Bank, Jayanagar',name:'Suresh P',role:'Sales manager',phone:''});
  const L=(a,b)=>[{d:ad(a),t:'Case opened'},...(b?[{d:ad(b[0]),t:b[1]}]:[])];
  D('k1',{kind:'case',clientId:'demo-c1',loan:'Business loan',amount:1500000,stage:'disc',created:ad(-2),follow:ad(1),followNote:'Ask for last 2 years ITR',banks:[],log:L(-2),docs:[],earn:{exp:15000,due:0,got:0}});
- D('k2',{kind:'case',clientId:'demo-c2',loan:'Home loan',amount:4500000,stage:'docs',created:ad(-12),follow:t,followNote:'Collect salary slips',banks:['SBI','HDFC'],log:L(-12,[-3,'Documents collected']),docs:[],earn:{exp:45000,due:0,got:0}});
- D('k3',{kind:'case',clientId:'demo-c3',loan:'Vehicle loan',amount:800000,stage:'login',created:ad(-20),follow:ad(-1),followNote:'Check login status with bank',banks:['ICICI'],log:L(-20,[-6,'Logged in at ICICI']),docs:[],earn:{exp:8000,due:0,got:0}});
- D('k4',{kind:'case',clientId:'demo-c4',loan:'Loan against property',amount:2500000,stage:'sanc',created:ad(-35),follow:ad(3),followNote:'Disbursement date from bank',banks:['Axis'],log:L(-35,[-4,'Sanctioned by Axis']),docs:[],earn:{exp:25000,due:25000,dueOn:ad(10),got:0}});
- D('k5',{kind:'case',clientId:'demo-c5',loan:'Personal loan',amount:500000,stage:'disb',created:ad(-40),follow:'',banks:['HDFC'],log:L(-40,[-8,'Disbursed']),docs:[],earn:{exp:7500,due:0,got:7500,gotOn:ad(-8).slice(0,7)===mo?ad(-8):t}});
+ D('k2',{kind:'case',clientId:'demo-c2',loan:'Home loan',amount:4500000,stage:'docs',created:ad(-12),follow:t,followNote:'Collect salary slips',banks:[{name:'SBI',date:ad(-3),status:'Approached',rem:''},{name:'HDFC',date:ad(-3),status:'Approached',rem:''}],log:L(-12,[-3,'Documents collected']),docs:[],earn:{exp:45000,due:0,got:0}});
+ D('k3',{kind:'case',clientId:'demo-c3',loan:'Vehicle loan',amount:800000,stage:'login',created:ad(-20),follow:ad(-1),followNote:'Check login status with bank',banks:[{name:'ICICI',date:ad(-6),status:'Login done',rem:''}],log:L(-20,[-6,'Logged in at ICICI']),docs:[],earn:{exp:8000,due:0,got:0}});
+ D('k4',{kind:'case',clientId:'demo-c4',loan:'Loan against property',amount:2500000,stage:'sanc',created:ad(-35),follow:ad(3),followNote:'Disbursement date from bank',banks:[{name:'Axis',date:ad(-20),status:'Sanctioned',rem:''}],log:L(-35,[-4,'Sanctioned by Axis']),docs:[],earn:{exp:25000,due:25000,dueOn:ad(10),got:0}});
+ D('k5',{kind:'case',clientId:'demo-c5',loan:'Personal loan',amount:500000,stage:'disb',created:ad(-40),follow:'',banks:[{name:'HDFC',date:ad(-30),status:'Disbursed',rem:''}],log:L(-40,[-8,'Disbursed']),docs:[],earn:{exp:7500,due:0,got:7500,gotOn:ad(-8).slice(0,7)===mo?ad(-8):t}});
  const bd=new Date(Date.now()+3*864e5);D('e1',{kind:'event',type:'Birthday',name:'Priya Sharma',phone:'',d:bd.getDate(),m:bd.getMonth()+1,at:'06:30'});
  D('t1',{kind:'task',type:'call',date:t,time:'11:00',text:'Call Priya Sharma – salary slips',done:false});
  render();toast('5 sample cases added – clear them any time')}
@@ -830,6 +830,9 @@ function guideHook(){try{if(!(tab==='more'&&!page&&!sub))return;const v=document
 .lad-fbhow{font-size:16px;line-height:1.5}
 #view:has(.fab)::after{content:"";display:block;height:84px}
 a.lad-guidestrip{text-decoration:none;box-sizing:border-box}.lad-guidestrip .lad-i{color:#1d6b45}`;document.head.appendChild(st)})();
+
+/* run 11: long panel headings (Reports in KN/ML) wrap instead of pushing the page sideways */
+(()=>{const st=document.createElement('style');st.textContent=`.ph h3{white-space:normal!important;min-width:0;overflow-wrap:anywhere;line-height:1.3}`;document.head.appendChild(st)})();
 
 /* ===== Loan Agent Desk i18n: English source strings -> Kannada / Hindi (draft v1, 6 Dec 2026; native check pending) =====
    Bank document names, loan types inside checklists, dates and people's names stay in English (banks use English names). */
@@ -993,7 +996,13 @@ I18N_ROWS.push(['Everyone added here comes back every year on Home with ready wi
  ['Import birthdays','ಜನ್ಮದಿನಗಳನ್ನು ತನ್ನಿ','जन्मदिन इम्पोर्ट करें'],
  ['Printable quick guide (1 page)','ಮುದ್ರಿಸಬಹುದಾದ ಕಿರು ಮಾರ್ಗದರ್ಶಿ (1 ಪುಟ)','प्रिंट करने लायक छोटी गाइड (1 पेज)']);
 I18N_ROWS.push(['Gratitude','ಕೃತಜ್ಞತೆ','आभार'],['Cheerful','ಉಲ್ಲಾಸ','खुशनुमा']);
+// run 11: Contacts sheets + Reports banks line
+I18N_ROWS.push(['No phone saved','ಫೋನ್ ಸಂಖ್ಯೆ ಇಲ್ಲ','फ़ोन नंबर नहीं'],['Edit bank contact','ಬ್ಯಾಂಕ್ ಸಂಪರ್ಕ ಬದಲಿಸಿ','बैंक संपर्क बदलें'],
+ ['New bank contact','ಹೊಸ ಬ್ಯಾಂಕ್ ಸಂಪರ್ಕ','नया बैंक संपर्क'],['Edit client','ಗ್ರಾಹಕರ ವಿವರ ಬದಲಿಸಿ','ग्राहक का विवरण बदलें'],
+ ['Bank and branch','ಬ್ಯಾಂಕ್ ಮತ್ತು ಶಾಖೆ','बैंक और शाखा'],['Contact person','ಸಂಪರ್ಕ ವ್ಯಕ್ತಿ','संपर्क व्यक्ति'],['Designation','ಹುದ್ದೆ','पद'],
+ ['Delete contact','ಸಂಪರ್ಕ ಅಳಿಸಿ','संपर्क मिटाएँ'],['e.g. SBI, Rajajinagar','ಉದಾ: SBI, ರಾಜಾಜಿನಗರ','जैसे SBI, राजाजीनगर'],['Bank','ಬ್ಯಾಂಕ್','बैंक']);
 const I18N_RX=[
+ [/^(\d+) sent · (\d+) sanctioned$/,m=>`${m[1]} ಕಳುಹಿಸಲಾಗಿದೆ · ${m[2]} ಮಂಜೂರು`,m=>`${m[1]} भेजे · ${m[2]} स्वीकृत`],
  [/^(.+) · six greeting cards with (.+)’s name\. Send the wish on WhatsApp, or tap$/,m=>`${trStr(m[1],'kn')||m[1]} · ${m[2]} ಅವರ ಹೆಸರಿನ ಆರು ಶುಭಾಶಯ ಕಾರ್ಡ್‌ಗಳು. WhatsApp ನಲ್ಲಿ ಕಳುಹಿಸಿ, ಅಥವಾ`,m=>`${trStr(m[1],'hi')||m[1]} · ${m[2]} के नाम वाले छह शुभकामना कार्ड। WhatsApp पर भेजें, या`],
  [/^Wish ([A-Z].*)$/,m=>`${m[1]} ಅವರಿಗೆ ಶುಭಾಶಯ`,m=>`${m[1]} को शुभकामना`],
  [/^(₹[\d,.]+(?: L| Cr)?) due$/,m=>`${m[1]} ಬಾಕಿ`,m=>`${m[1]} बाकी`],
@@ -1211,8 +1220,13 @@ ML_ROWS.push(['Everyone added here comes back every year on Home with ready wish
  ['How to import birthdays from Facebook','Facebook-ൽ നിന്ന് ജന്മദിനങ്ങൾ എങ്ങനെ കൊണ്ടുവരാം'],['Import birthdays','ജന്മദിനങ്ങൾ ഇമ്പോർട്ട് ചെയ്യുക'],
  ['Printable quick guide (1 page)','പ്രിന്റ് ചെയ്യാവുന്ന ചെറു ഗൈഡ് (1 പേജ്)']);
 ML_ROWS.push(['Gratitude','നന്ദി'],['Cheerful','ഉല്ലാസം']);
+// run 11
+ML_ROWS.push(['No phone saved','ഫോൺ നമ്പർ ഇല്ല'],['Edit bank contact','ബാങ്ക് കോൺടാക്റ്റ് തിരുത്തുക'],['New bank contact','പുതിയ ബാങ്ക് കോൺടാക്റ്റ്'],
+ ['Edit client','ക്ലയന്റിനെ തിരുത്തുക'],['Bank and branch','ബാങ്കും ശാഖയും'],['Contact person','ബന്ധപ്പെടേണ്ട ആൾ'],['Designation','തസ്തിക'],
+ ['Delete contact','കോൺടാക്റ്റ് ഡിലീറ്റ് ചെയ്യുക'],['e.g. SBI, Rajajinagar','ഉദാ: SBI, രാജാജിനഗർ'],['Bank','ബാങ്ക്']);
 I18N.ml={};ML_ROWS.forEach(([e,m])=>{I18N.ml[e]=m});
 const ML_RX=[
+ [/^(\d+) sent · (\d+) sanctioned$/,m=>`${m[1]} അയച്ചു · ${m[2]} അനുവദിച്ചു`],
  [/^(.+) · six greeting cards with (.+)’s name\. Send the wish on WhatsApp, or tap$/,m=>`${trStr(m[1],'ml')||m[1]} · ${m[2]}-ന്റെ പേരുള്ള ആശംസാ കാർഡുകൾ. WhatsApp-ൽ അയയ്ക്കുക, അല്ലെങ്കിൽ`],
  [/^Wish ([A-Z].*)$/,m=>`${m[1]}-ന് ആശംസ`],
  [/^(₹[\d,.]+(?: L| Cr)?) due$/,m=>`${m[1]} ബാക്കി`],
