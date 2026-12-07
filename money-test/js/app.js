@@ -563,14 +563,15 @@ V.hcheck.mount = r => {
   const sh = r.querySelector('#hcShare'); if (sh) sh.onclick = () => shareHc(C.hcScore(hcA));
 };
 
-/* Stage D2: money test — 12 topics x 5 questions (easy/medium/hard), instant answer + why, topic best + quick test kept in fm_quiz */
+/* Stage D2 (+run 28: 10 per topic, 2 sets that take turns): money test — 12 topics x 5 questions per try (easy/medium/hard), instant answer + why, topic best + quick test kept in fm_quiz */
 const Q = window.FMQ, QIDS = Q.T.map(x => x[0]);
 const qz = () => C.qzClean(store.get('quiz', null), QIDS) || { t: {}, q: null };
 const qT = id => (Q[lang] || Q.en)[id] || Q.en[id];
 function mtSub() { const S = C.qzSum(store.get('quiz', null), QIDS); return S.done ? t('mtSumTx', S.done, S.pct) : t('mtList') }
 // mtMode: '' (start) | 'quick' | topic id; mtL = list of [topicIndex, questionIndex]; mtA = picked original answer index (0 = right)
 let mtMode = '', mtL = [], mtI = 0, mtA = [];
-const mtStart = mode => { mtMode = mode; mtI = 0; mtA = []; const ti = QIDS.indexOf(mode); mtL = mode === 'quick' ? QIDS.map((_, i) => [i, i % 5]) : [0, 1, 2, 3, 4].map(k => [ti, k]) };
+const QSETS = Math.max(1, Math.floor(Q.en[QIDS[0]].q.length / 5)); // 10 questions per topic = 2 sets of 5
+const mtStart = mode => { mtMode = mode; mtI = 0; mtA = []; const R = qz().r || {}, ti = QIDS.indexOf(mode); mtL = mode === 'quick' ? C.qzQuick(QIDS.length, R.quick, QSETS) : C.qzPick(ti, R[mode], QSETS) };
 const mtRight = () => mtA.filter(x => x === 0).length;
 V.mtest = () => {
   const N = mtL.length;
@@ -622,6 +623,7 @@ V.mtest.mount = r => {
     if (mtI >= mtL.length) {
       const S = qz(), R = mtRight();
       if (mtMode === 'quick') S.q = { s: R, at: today() }; else S.t[mtMode] = { b: Math.max(R, S.t[mtMode] ? S.t[mtMode].b : 0), at: today() };
+      S.r = S.r || {}; S.r[mtMode] = Math.min(99999, (S.r[mtMode] || 0) + 1); // next try shows the other set
       store.set('quiz', S);
     }
     render(); top();

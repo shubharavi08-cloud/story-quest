@@ -255,8 +255,16 @@
     const t = {}; const tv = v.t && typeof v.t === 'object' && !Array.isArray(v.t) ? v.t : {};
     ids.forEach(id => { const x = tv[id]; if (x && Number.isInteger(x.b) && x.b >= 0 && x.b <= 5 && qzIso(x.at)) t[id] = { b: x.b, at: x.at } });
     const q = v.q && Number.isInteger(v.q.s) && v.q.s >= 0 && v.q.s <= ids.length && qzIso(v.q.at) ? { s: v.q.s, at: v.q.at } : null;
-    return Object.keys(t).length || q ? { t, q } : null;
+    // r = how many times each topic (and 'quick') was finished: picks which set of 5 questions comes next
+    const r = {}, rv = v.r && typeof v.r === 'object' && !Array.isArray(v.r) ? v.r : {};
+    ids.concat('quick').forEach(id => { const x = rv[id]; if (Number.isInteger(x) && x > 0 && x <= 99999) r[id] = x });
+    const hasR = Object.keys(r).length;
+    return Object.keys(t).length || q || hasR ? Object.assign({ t, q }, hasR ? { r } : {}) : null;
   }
+  // which questions a try shows: topic = one set of 5 (sets take turns); quick = 1 per topic from the same turn
+  const qzSet = (n, sets) => (Number.isInteger(n) && n > 0 ? n : 0) % sets;
+  const qzPick = (ti, n, sets) => [0, 1, 2, 3, 4].map(k => [ti, qzSet(n, sets) * 5 + k]);
+  const qzQuick = (count, n, sets) => Array.from({ length: count }, (_, i) => [i, qzSet(n, sets) * 5 + i % 5]);
   function qzSum(v, ids) {
     const c = qzClean(v, ids); const done = c ? ids.filter(id => c.t[id]) : [];
     const right = done.reduce((a, id) => a + c.t[id].b, 0), max = done.length * 5;
@@ -349,6 +357,6 @@
   function csvText(rows) { return '﻿' + rows.map(r => r.map(csvCell).join(',')).join('\r\n') + '\r\n' }
   function kidGate(seed) { const s = Math.abs(Math.floor(Number(seed) || 0)); return [12 + s % 18, 3 + Math.floor(s / 18) % 7] }
 
-  const api = { emi, sip, fd, rd, simple, compound, inflation, goalSip, emergency, retirement, budgetLevel, goalPlan, nextDue, daysBetween, healthScore, savePct, weekStart, potSeries, whatCut, whatMore, whatPrepay, whatDelay, whatWait, hcScore, HCQ, HCAREAS, qzPerm, qzClean, qzSum, coachTips, CHN, CHK, NWN, chState, chClean, addDaysIso, KIDMAX, KIDITEMS, KIDEMO, KIN, KOUT, kidBal, kidsClean, inPeriod, periodSum, csvCell, csvText, kidGate };
+  const api = { emi, sip, fd, rd, simple, compound, inflation, goalSip, emergency, retirement, budgetLevel, goalPlan, nextDue, daysBetween, healthScore, savePct, weekStart, potSeries, whatCut, whatMore, whatPrepay, whatDelay, whatWait, hcScore, HCQ, HCAREAS, qzPerm, qzClean, qzSum, qzSet, qzPick, qzQuick, coachTips, CHN, CHK, NWN, chState, chClean, addDaysIso, KIDMAX, KIDITEMS, KIDEMO, KIN, KOUT, kidBal, kidsClean, inPeriod, periodSum, csvCell, csvText, kidGate };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.FMCalc = api;
 })(typeof self !== 'undefined' ? self : this);
