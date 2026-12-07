@@ -1465,7 +1465,7 @@ const inr=n=>{n=+n||0;const a=Math.abs(n);if(a>=1e7)return '₹'+trim2(n/1e7)+' 
 const UM={get cr(){return AMTU()==='l'?1e5:1e7},l:1e5};const toU=(v,u)=>v?String(+((+v)/(UM[u]||1)).toFixed(4)):'';const fromU=(v,u)=>num(v)*(UM[u]||1);
 const num=v=>+String(v||'').replace(/[^0-9.]/g,'')||0;
 const digits=p=>{let d=String(p||'').replace(/\D/g,'');if(/^00/.test(d))d=d.slice(2);if(d.length===13&&d.startsWith('910'))d='91'+d.slice(3);if(d.length===10)d='91'+d;if(d.length===11&&d[0]==='0')d='91'+d.slice(1);return d};
-const waLink=(p,t)=>`https://wa.me/${digits(p)}?text=${encodeURIComponent(t||'')}`;
+const noWA=p=>{const r=String(p||'').replace(/\D/g,'');return /^1(800|860)/.test(r)||r.length<10};const waLink=(p,t)=>`https://wa.me/${digits(p)}?text=${encodeURIComponent(t||'')}`;
 const telLink=p=>{const r=String(p||'').replace(/\D/g,'');if(/^1(800|860)\d{6,7}$/.test(r)||r.length<10)return `tel:${r}`;return `tel:+${digits(p)}`};
 const gcal=(title,date,yearly,details,time)=>{let dates;if(time){const[h,m]=time.split(':').map(Number);const e=new Date(2000,0,1,h,m+30);dates=date.replace(/-/g,'')+'T'+pad(h)+pad(m)+'00/'+date.replace(/-/g,'')+'T'+pad(e.getHours())+pad(e.getMinutes())+'00'}else{dates=date.replace(/-/g,'')+'/'+addDays(date,1).replace(/-/g,'')}return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(title)+'&dates='+dates+'&ctz=Asia%2FKolkata&details='+encodeURIComponent(details||'Reminder from Loan Agent Desk')+(yearly?'&recur='+encodeURIComponent('RRULE:FREQ=YEARLY'):'')};
 const t12=t=>{if(!t)return'';const[h,m]=t.split(':').map(Number);return((h%12)||12)+':'+pad(m)+(h<12?' am':' pm')};
@@ -1672,7 +1672,7 @@ function wishSheet(id){const e=R[id];if(!e)return;const L=wishList(e);
 
 
 /* ---------- action buttons ---------- */
-const callBtns=(p,msg)=>p?`<a class="btn sm" href="${telLink(p)}" target="_top">Call</a><a class="btn sm wa" href="${waLink(p,msg)}" target="_blank" rel="noopener">WhatsApp</a><span class="mut money">${esc(p)}</span>`:'<span class="mut">No phone saved</span>';
+const callBtns=(p,msg)=>p?`<a class="btn sm" href="${telLink(p)}" target="_top">Call</a>${noWA(p)?'':`<a class="btn sm wa" href="${waLink(p,msg)}" target="_blank" rel="noopener">WhatsApp</a>`}<span class="mut money">${esc(p)}</span>`:'<span class="mut">No phone saved</span>';
 
 /* ---------- TODAY ---------- */
 let LOGO=MONO();
