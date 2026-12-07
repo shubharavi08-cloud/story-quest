@@ -900,6 +900,12 @@ function RING_P2(){return (RINGTX[meta().lang]||RINGTX.en)[1]()}
 .lad-trico{grid-area:i;width:32px;height:32px}.lad-trtx{grid-area:t}
 .lad-trial>.btn{grid-area:b;justify-self:start}.lad-trial .lad-trpay{grid-column:1/-1;grid-row:auto}}`;document.head.appendChild(st)})();
 
+/* ===== run 20: the "Saved / Changes saved" message used the same gold foil as buttons, so it looked like a button and sat over
+   "Back up now". Now a dark message pill (no tick: some messages are warnings) that taps through (pointer-events:none), above the bottom tabs. ===== */
+(()=>{const st=document.createElement('style');st.textContent=`.toast{background:rgba(22,24,28,.94)!important;color:#fff!important;border:1px solid rgba(255,214,120,.55);
+border-radius:999px!important;padding:10px 18px 10px 14px!important;box-shadow:0 6px 18px rgba(0,0,0,.35);pointer-events:none;
+max-width:calc(100vw - 32px);width:max-content;line-height:1.35;text-align:center}`;document.head.appendChild(st)})();
+
 /* ===== Loan Agent Desk i18n: English source strings -> Kannada / Hindi (draft v1, 6 Dec 2026; native check pending) =====
    Bank document names, loan types inside checklists, dates and people's names stay in English (banks use English names). */
 const I18N_ROWS=[
