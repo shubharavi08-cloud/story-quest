@@ -1223,6 +1223,8 @@ function trTree(root){const L=LANG();if(L==='en'||!root)return;
  (root.querySelectorAll?root.querySelectorAll('[placeholder],[aria-label]'):[]).forEach(e=>{['placeholder','aria-label'].forEach(a=>{const x=e.getAttribute(a);if(x){const v=trStr(x,L);if(v!=null)e.setAttribute(a,v)}})});
  document.documentElement.lang=L}
 let trQ=false;new MutationObserver(()=>{if(trQ)return;trQ=true;requestAnimationFrame(()=>{trQ=false;trTree(document.body)})}).observe(document.documentElement,{childList:true,subtree:true});
+/* run 24: search box – a Kannada/Hindi/Malayalam loan name now finds cases (stored loan value stays English) */
+function lsx(c){const l=(c&&c.loan)||'';let x=l;try{const L=LANG();if(L!=='en'&&l){const t=trStr(l,L);if(t&&t!==l)x+=' '+t}}catch(e){}return x}
 
 /* ===== Loan Agent Desk i18n: Malayalam column (draft v1, run 7, 6 Dec 2026; native check pending) =====
    Same rules as i18n.js: bank document names, checklist loan types, dates and names stay in English. */
@@ -1689,7 +1691,7 @@ function alerts(){const t=today();const out=[];
 function openAlerts(){const a=alerts();const w=sheet('Alerts for today',a.length?`<div class="list">${a.map(x=>`<div class="item" ${x.k==='case'?`data-oc="${x.id}" style="cursor:pointer"`:x.k==='ev'?`data-oe="${x.id}" style="cursor:pointer"`:''}><span class="grow"><b>${esc(x.t)}</b><br><span class="mut">${esc(x.s)}</span></span></div>`).join('')}</div>`:'<p class="mut">All clear. Nothing due today.</p>',null);
  w.querySelectorAll('[data-oc]').forEach(b=>b.onclick=()=>{w.remove();openPage(pCase,b.dataset.oc)});w.querySelectorAll('[data-oe]').forEach(b=>b.onclick=()=>{w.remove();editEvent(b.dataset.oe)})}
 function openSearch(){const w=sheet('Search everything','<input id="sq" placeholder="Client, bank, phone, loan, birthday…" autocomplete="off"><div id="sr" class="list" style="margin-top:8px"></div>',null);const i=w.querySelector('#sq');setTimeout(()=>i.focus(),50);
- i.oninput=()=>{const v=i.value.toLowerCase().trim();const r=v?[...all('case').filter(c=>(caseTitle(c)+' '+caseName(c)+' '+(c.loan||'')+' '+(c.details||'')).toLowerCase().includes(v)).map(c=>({k:'c',id:c.id,t:caseTitle(c),s:'Case · '+stg(c.stage)[1]})),
+ i.oninput=()=>{const v=i.value.toLowerCase().trim();const r=v?[...all('case').filter(c=>(caseTitle(c)+' '+caseName(c)+' '+lsx(c)+' '+(c.details||'')).toLowerCase().includes(v)).map(c=>({k:'c',id:c.id,t:caseTitle(c),s:'Case · '+stg(c.stage)[1]})),
   ...all('contact').filter(c=>(c.name+' '+(c.org||'')+' '+(c.phone||'')).toLowerCase().includes(v)).map(c=>({k:'p',id:c.id,t:c.type==='bank'?(c.org||c.name):c.name,s:(c.type==='bank'?'Bank':'Client')+(c.phone?' · '+c.phone:'')})),
   ...all('event').filter(e=>e.name.toLowerCase().includes(v)).map(e=>({k:'e',id:e.id,t:e.name,s:e.type}))].slice(0,30):[];
   w.querySelector('#sr').innerHTML=r.map(x=>`<div class="item" data-k="${x.k}" data-id="${x.id}" style="cursor:pointer"><span class="grow"><b>${esc(x.t)}</b><br><span class="mut">${esc(x.s)}</span></span></div>`).join('')||(v?'<div class="empty">No match.</div>':'');
@@ -1754,7 +1756,7 @@ function logCall(){const cs=all('contact').sort((a,b)=>(a.org||a.name).localeCom
 function vCases(){
  const t=today();let cs=all('case');
  cs=caseFilter==='open'?cs.filter(c=>OPEN(c.stage)):caseFilter==='all'?cs:cs.filter(c=>sk(c.stage)===caseFilter);
- if(q)cs=cs.filter(c=>(caseTitle(c)+' '+caseName(c)+' '+(c.loan||'')+' '+(c.details||'')).toLowerCase().includes(q.toLowerCase()));
+ if(q)cs=cs.filter(c=>(caseTitle(c)+' '+caseName(c)+' '+lsx(c)+' '+(c.details||'')).toLowerCase().includes(q.toLowerCase()));
  cs.sort((a,b)=>(a.follow||'9')<(b.follow||'9')?-1:1);
  return `<h2>Cases</h2><input id="q" placeholder="Search client, loan or note" value="${esc(q)}" aria-label="Search cases">
  <div class="chips" style="margin-top:8px">${[['open','Active'],...STAGES.map(s=>[s[0],s[1]]),['all','All']].map(([k,l])=>`<button class="chip ${caseFilter===k?'on':''}" data-cf="${k}">${l}</button>`).join('')}</div>
