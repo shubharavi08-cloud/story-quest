@@ -1205,6 +1205,14 @@ I18N_RX.push(
  [/^Approached (.+)$/,m=>`${m[1]} ಸಂಪರ್ಕಿಸಲಾಗಿದೆ`,m=>`${m[1]} से संपर्क किया`],
  [/^Stage → (.+)$/,m=>`ಹಂತ → ${trStr(m[1],'kn')||m[1]}`,m=>`चरण → ${trStr(m[1],'hi')||m[1]}`],
  [/^Call with (.+)$/,m=>`${m[1]} ಅವರೊಂದಿಗೆ ಕರೆ`,m=>`${m[1]} से कॉल`]);
+/* run 23: loan type names on case cards, case form and reports (Kannada sweep found 'Home loan ·' in English).
+   Stored values stay English; document checklists (.loangrid/.ditem) and WhatsApp messages stay English. */
+I18N_ROWS.push(['Business loan','ವ್ಯಾಪಾರ ಸಾಲ','बिज़नेस लोन'],['Working capital (CC / OD)','ದುಡಿಯುವ ಬಂಡವಾಳ (CC / OD)','वर्किंग कैपिटल (CC / OD)'],['Term loan','ಟರ್ಮ್ ಲೋನ್','टर्म लोन'],
+ ['MSME / Mudra loan','MSME / ಮುದ್ರಾ ಸಾಲ','MSME / मुद्रा लोन'],['CGTMSE loan','CGTMSE ಸಾಲ','CGTMSE लोन'],['Machinery loan','ಯಂತ್ರೋಪಕರಣ ಸಾಲ','मशीनरी लोन'],
+ ['Loan against property','ಆಸ್ತಿ ಅಡಮಾನ ಸಾಲ (LAP)','प्रॉपर्टी पर लोन (LAP)'],['Home loan','ಗೃಹ ಸಾಲ','होम लोन'],['Vehicle loan','ವಾಹನ ಸಾಲ','वाहन लोन'],
+ ['Personal loan','ವೈಯಕ್ತಿಕ ಸಾಲ','पर्सनल लोन'],['Gold loan','ಚಿನ್ನದ ಸಾಲ','गोल्ड लोन'],['Education loan','ಶಿಕ್ಷಣ ಸಾಲ','एजुकेशन लोन'],
+ ['Balance transfer / Takeover','ಬ್ಯಾಲೆನ್ಸ್ ಟ್ರಾನ್ಸ್‌ಫರ್ / ಟೇಕ್‌ಓವರ್','बैलेंस ट्रांसफ़र / टेकओवर'],['Project finance','ಪ್ರಾಜೆಕ್ಟ್ ಫೈನಾನ್ಸ್','प्रोजेक्ट फ़ाइनेंस']);
+I18N_RX.push([/^(.+?) ·$/,m=>{const v=trStr(m[1],'kn');return v?v+' ·':m[0]},m=>{const v=trStr(m[1],'hi');return v?v+' ·':m[0]}]);
 const I18N={kn:{},hi:{}};I18N_ROWS.forEach(([e,k,h])=>{I18N.kn[e]=k;I18N.hi[e]=h});
 const LANG=()=>{try{return (typeof R!=='undefined'&&R.meta&&R.meta.lang)||'en'}catch(e){return 'en'}};
 function trStr(s,L){const d=I18N[L];if(!d)return null;const t=s.trim();if(!t)return null;if(d[t]!=null)return s.replace(t,d[t]);
@@ -1371,6 +1379,7 @@ ML_ROWS.push(['Save case','കേസ് സേവ് ചെയ്യുക'],['D
  ['e.g. Renew office rent agreement, collect cheque from Mr. Rao','ഉദാ. ഓഫീസ് വാടക കരാർ പുതുക്കുക, റാവുവിൽ നിന്ന് ചെക്ക് വാങ്ങുക'],
  ['e.g. Suresh Kumar','ഉദാ. സുരേഷ് കുമാർ'],['e.g. Suresh','ഉദാ. സുരേഷ്'],['Choose backup file','ബാക്കപ്പ് ഫയൽ തിരഞ്ഞെടുക്കുക']);
 /* run 22 */ML_ROWS.push(['Approached','സമീപിച്ചു'],['Login done','ലോഗിൻ ചെയ്തു'],['Query raised','ക്വറി വന്നു'],['Under process','പ്രോസസ്സിൽ']);
+/* run 23 */ML_ROWS.push(['Business loan','ബിസിനസ് വായ്പ'],['Working capital (CC / OD)','പ്രവർത്തന മൂലധനം (CC / OD)'],['Term loan','ടേം വായ്പ'],['MSME / Mudra loan','MSME / മുദ്ര വായ്പ'],['CGTMSE loan','CGTMSE വായ്പ'],['Machinery loan','മെഷിനറി വായ്പ'],['Loan against property','വസ്തു ഈടിൽ വായ്പ (LAP)'],['Home loan','ഭവന വായ്പ'],['Vehicle loan','വാഹന വായ്പ'],['Personal loan','വ്യക്തിഗത വായ്പ'],['Gold loan','സ്വർണ്ണ വായ്പ'],['Education loan','വിദ്യാഭ്യാസ വായ്പ'],['Balance transfer / Takeover','ബാലൻസ് ട്രാൻസ്ഫർ / ടേക്ക്ഓവർ'],['Project finance','പ്രോജക്ട് ഫിനാൻസ്']);
 I18N.ml={};ML_ROWS.forEach(([e,m])=>{I18N.ml[e]=m});
 const ML_RX=[
  [/^(\d+) sent · (\d+) sanctioned$/,m=>`${m[1]} അയച്ചു · ${m[2]} അനുവദിച്ചു`],
@@ -1417,6 +1426,9 @@ ML_RX.push(
  [/^Approached (.+)$/,m=>`${m[1]} സമീപിച്ചു`],
  [/^Stage → (.+)$/,m=>`ഘട്ടം → ${trStr(m[1],'ml')||m[1]}`],
  [/^Call with (.+)$/,m=>`${m[1]}-മായി കോൾ`]);
+
+// run 23: loan type before ' ·' on case cards
+ML_RX.push([/^(.+?) ·$/,m=>{const v=trStr(m[1],'ml');return v?v+' ·':m[0]}]);
 
 /* ---------- helpers ---------- */
 const $=s=>document.querySelector(s);
