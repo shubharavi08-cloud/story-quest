@@ -99,6 +99,7 @@ V.home = () => {
   const pm = shiftMonth(m, -1), PT = D.totals(pm), pmName = t('months_')[Number(pm.slice(5)) - 1];
   const PB = !btot ? D.budgetFor(pm) : null, pbTot = PB ? Object.values(PB).reduce((a, b) => a + (Number(b) || 0), 0) : 0;
   const lastLine = (PT.inc > 0 && PT.n) ? (PT.inc >= PT.sp ? t('lastSaved', pmName, rupee(PT.inc - PT.sp)) : t('lastOver', pmName, rupee(PT.sp - PT.inc))) : '';
+  const billBadge = D.bills().map(billDue).filter(d => d && C.daysBetween(today(), d) <= 3).reduce((a, d) => ({ n: a.n + 1, late: a.late || C.daysBetween(today(), d) <= 0 }), { n: 0, late: false });
   const bills = D.bills().map(b => ({ b, due: billDue(b) })).filter(x => x.due && C.daysBetween(today(), x.due) <= 7).sort((a, b) => a.due < b.due ? -1 : 1);
   const recent = D.entries().slice().sort((a, b) => (b.date + b.at) > (a.date + a.at) ? 1 : -1).slice(0, 5);
   const meta = D.meta(), E0 = D.entries().filter(e => !e.sample), oldest = E0.reduce((a, e) => Math.min(a, e.at || Date.now()), Date.now()), needBk = E0.length >= 5 && (meta.lastBackup ? (Date.now() - meta.lastBackup) > 14 * 864e5 : (Date.now() - oldest) > 7 * 864e5);
@@ -114,7 +115,7 @@ V.home = () => {
   <div class="tiles">
     <a class="tile" href="#add"><span class="ic c1">➖</span>${esc(t('qSpend'))}</a>
     <a class="tile" href="#add/in"><span class="ic c2">➕</span>${esc(t('qIncome'))}</a>
-    <a class="tile" href="#bills"><span class="ic c3">🧾</span>${esc(t('qBills'))}</a>
+    <a class="tile" href="#bills"${billBadge.n ? ` aria-label="${esc(t('qBills') + ' · ' + t('billsBadge', billBadge.n))}"` : ''}><span class="ic c3">🧾${billBadge.n ? `<i id="billBadge" class="badge ${billBadge.late ? 'late' : 'soon'}">${billBadge.n > 9 ? '9+' : billBadge.n}</i>` : ''}</span>${esc(t('qBills'))}</a>
     <a class="tile" href="#calc"><span class="ic c4">🧮</span>${esc(t('qCalc'))}</a>
     <a class="tile" href="#report"><span class="ic c5">📈</span>${esc(t('qReport'))}</a>
     <a class="tile" href="#entries"><span class="ic c6">📒</span>${esc(t('qEntries'))}</a>
