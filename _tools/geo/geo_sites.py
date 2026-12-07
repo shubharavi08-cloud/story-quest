@@ -249,6 +249,10 @@ summary{{cursor:pointer;font-weight:700}} details p{{margin:8px 0 0;color:var(--
 <a href="vedic-maths/"><b>Vedic Maths Gurukul Games</b><span>6 tricks for fast mental maths, Classes 6–10.</span></a>
 <a href="jagruth-bharath/"><b>Scam Alert</b><span>Real scam cases with Mauna the detective owl.</span></a>
 <a href="thought.html"><b>A Thought a Day</b><span>One story, one shloka, one small step.</span></a>
+<a href="traditional-indian-games.html"><b>Traditional Indian Games</b><span>Chowka Bhara, Pallanguzhi, Lagori, Navakankari and more, free.</span></a>
+<a href="weekday-devotional-songs.html"><b>Weekday Devotional Songs</b><span>A song and story for every day of the week.</span></a>
+<a href="bhagavad-gita-stories-for-children.html"><b>Gita Stories for Children</b><span>One story, one verse, five minutes.</span></a>
+<a href="ayyappa.html"><b>Ayyappa Songs and Games</b><span>Mandala season songs, stories and 18 games.</span></a>
 <a href="index.html#songs"><b>Songs</b><span>Bhajans and festival songs: Deepavali, Rajyotsava, Navratri, saints' songs.</span></a>
 </div>
 
@@ -349,14 +353,15 @@ SITES["wow"] = {
     "llms": wow_llms(),
     "manifest": "blog/posts.json",          # written by _tools/blog/build_blog.py (keeps the blog list in llms.txt)
     "llms_posts_heading": "## Blog posts (newest first)",
-    "extra_files": {"about.html": about_html()},
+    "extra_files": {"about.html": about_html(), **__import__("wow_hubs").build(about_html(), W)},
     "pages": [
         {"path": "index.html", "priority": 1.0,
          "jsonld": [WORG, {"@type": "WebSite", "name": "World of Wonders Studio", "url": W,
                            "inLanguage": LANGS, "publisher": {"@id": W + "#org"}}],
          "replace": [('<a href="books.html">Books</a> · <a href="',
-                      '<a href="books.html">Books</a> · <a href="about.html">About</a>')]},
+                      '<a href="books.html">Books</a> · <a href="about.html">About</a> · <a href="traditional-indian-games.html">Indian Games</a> · <a href="weekday-devotional-songs.html">Devotional Songs</a> · <a href="bhagavad-gita-stories-for-children.html">Gita Stories</a> · <a href="ayyappa.html">Ayyappa</a>')]},
         {"path": "about.html", "priority": 0.9, "jsonld": [faq_ld(FAQ)]},
+        *[{"path": fn, "priority": 0.8, "jsonld": [faq_ld(d["faq"]), {"@type": "CollectionPage", "name": d["name"], "url": W + fn, "description": d["desc"], "inLanguage": LANGS, "publisher": {"@id": W + "#org"}}]} for fn, d in __import__("wow_hubs").HUBS.items()],
         {"path": "vedic-maths/index.html", "priority": 0.9,
          "jsonld": [{"@type": "LearningResource", "name": "Vedic Maths Gurukul Games", "url": W + "vedic-maths/",
                      "description": "Free Vedic Maths practice games for Class 6–10: six mental-maths tricks, each a "
