@@ -1672,7 +1672,7 @@ function wishSheet(id){const e=R[id];if(!e)return;const L=wishList(e);
 
 
 /* ---------- action buttons ---------- */
-const callBtns=(p,msg)=>p?`<a class="btn sm" href="${telLink(p)}" target="_top">Call</a>${/^1(800|860)/.test(String(p).replace(/\D/g,''))?'':`<a class="btn sm wa" href="${waLink(p,msg)}" target="_blank" rel="noopener">WhatsApp</a>`}<span class="mut money">${esc(p)}</span>`:'<span class="mut">No phone saved</span>';
+const callBtns=(p,msg)=>p?`<a class="btn sm" href="${telLink(p)}" target="_top">Call</a><a class="btn sm wa" href="${waLink(p,msg)}" target="_blank" rel="noopener">WhatsApp</a><span class="mut money">${esc(p)}</span>`:'<span class="mut">No phone saved</span>';
 
 /* ---------- TODAY ---------- */
 let LOGO=MONO();
