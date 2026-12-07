@@ -873,6 +873,19 @@ const ICO_UPI='<svg viewBox="0 0 24 24" class="lad-i" aria-hidden="true"><path d
 .lad-trpay small{flex-basis:100%;font-size:14px;line-height:1.3;color:#5b4512}
 @media(max-width:380px){.lad-trial .lad-trpay{grid-column:1/-1;grid-row:auto}.lad-trial{grid-template-columns:32px 1fr;grid-template-areas:"i t" "b b"}.lad-trico{grid-area:i;width:32px;height:32px}.lad-trtx{grid-area:t}.lad-trial .btn{grid-area:b;justify-self:start}}`;document.head.appendChild(st)})();
 
+/* ===== run 16: reminder ("Make the phone ring") sheet text in the agent's language ===== */
+const RINGTX={
+ en:[w=>`This reminder is saved in the app, but a web app cannot ring the phone by itself. Tap one button and press <b>Save</b> on the screen that opens – then the phone rings at <b>${w}</b>.`,
+     ()=>`iPhone: open the saved file and tap <b>Add All</b> – it rings at the time and 10 minutes before. Works best when this app is opened in <b>Safari</b>. Using Google Calendar instead? Add the Gmail account in <b>iPhone Settings → Calendar → Accounts</b> so it rings there too.`],
+ kn:[w=>`ಈ ಜ್ಞಾಪನೆ ಆ್ಯಪ್‌ನಲ್ಲಿ ಉಳಿದಿದೆ, ಆದರೆ ವೆಬ್ ಆ್ಯಪ್ ತಾನಾಗಿ ಫೋನ್ ರಿಂಗ್ ಮಾಡಿಸಲಾಗದು. ಕೆಳಗಿನ ಒಂದು ಬಟನ್ ಒತ್ತಿ, ತೆರೆಯುವ ಪರದೆಯಲ್ಲಿ <b>Save</b> ಒತ್ತಿ – ಆಗ ಫೋನ್ <b>${w}</b> ಕ್ಕೆ ರಿಂಗ್ ಆಗುತ್ತದೆ.`,
+     ()=>`iPhone: ಉಳಿಸಿದ ಫೈಲ್ ತೆರೆದು <b>Add All</b> ಒತ್ತಿ – ಸಮಯಕ್ಕೆ ಮತ್ತು 10 ನಿಮಿಷ ಮೊದಲು ರಿಂಗ್ ಆಗುತ್ತದೆ. ಈ ಆ್ಯಪ್ <b>Safari</b> ಯಲ್ಲಿ ತೆರೆದರೆ ಉತ್ತಮ. Google ಕ್ಯಾಲೆಂಡರ್ ಬಳಸುತ್ತೀರಾ? ಅಲ್ಲೂ ರಿಂಗ್ ಆಗಲು <b>iPhone Settings → Calendar → Accounts</b> ನಲ್ಲಿ Gmail ಖಾತೆ ಸೇರಿಸಿ.`],
+ hi:[w=>`यह रिमाइंडर ऐप में सेव है, पर वेब ऐप खुद फ़ोन की घंटी नहीं बजा सकता। नीचे एक बटन दबाएँ और खुलने वाली स्क्रीन पर <b>Save</b> दबाएँ – फिर फ़ोन <b>${w}</b> पर बजेगा।`,
+     ()=>`iPhone: सेव हुई फ़ाइल खोलें और <b>Add All</b> दबाएँ – समय पर और 10 मिनट पहले घंटी बजेगी। यह ऐप <b>Safari</b> में खोलने पर सबसे अच्छा चलता है। Google कैलेंडर इस्तेमाल करते हैं? वहाँ भी घंटी के लिए <b>iPhone Settings → Calendar → Accounts</b> में Gmail खाता जोड़ें।`],
+ ml:[w=>`ഈ ഓർമ്മപ്പെടുത്തൽ ആപ്പിൽ സേവ് ചെയ്തിട്ടുണ്ട്, പക്ഷേ ഒരു വെബ് ആപ്പിന് സ്വയം ഫോൺ റിംഗ് ചെയ്യിക്കാനാവില്ല. താഴെയുള്ള ഒരു ബട്ടൺ അമർത്തി, തുറക്കുന്ന സ്ക്രീനിൽ <b>Save</b> അമർത്തുക – അപ്പോൾ <b>${w}</b>-ന് ഫോൺ റിംഗ് ചെയ്യും.`,
+     ()=>`iPhone: സേവ് ചെയ്ത ഫയൽ തുറന്ന് <b>Add All</b> അമർത്തുക – സമയത്തും 10 മിനിറ്റ് മുമ്പും റിംഗ് ചെയ്യും. ഈ ആപ്പ് <b>Safari</b>-ൽ തുറക്കുന്നതാണ് നല്ലത്. Google കലണ്ടർ ആണോ ഉപയോഗിക്കുന്നത്? അവിടെയും റിംഗ് ചെയ്യാൻ <b>iPhone Settings → Calendar → Accounts</b>-ൽ Gmail അക്കൗണ്ട് ചേർക്കുക.`]};
+function RING_P1(w){return (RINGTX[meta().lang]||RINGTX.en)[0](w)}
+function RING_P2(){return (RINGTX[meta().lang]||RINGTX.en)[1]()}
+
 /* ===== Loan Agent Desk i18n: English source strings -> Kannada / Hindi (draft v1, 6 Dec 2026; native check pending) =====
    Bank document names, loan types inside checklists, dates and people's names stay in English (banks use English names). */
 const I18N_ROWS=[
@@ -1107,6 +1120,14 @@ I18N_ROWS.push(
 ["5 sample cases added – clear them any time", "5 ಮಾದರಿ ಕೇಸ್‌ಗಳನ್ನು ಸೇರಿಸಲಾಗಿದೆ – ಯಾವಾಗ ಬೇಕಾದರೂ ತೆಗೆಯಬಹುದು", "5 नमूना केस जोड़े गए – कभी भी हटा सकते हैं"],
 ["Sample cases cleared", "ಮಾದರಿ ಕೇಸ್‌ಗಳನ್ನು ತೆಗೆಯಲಾಗಿದೆ", "नमूना केस हटा दिए"],
 ["Hidden – find it later in More › Try with demo cases", "ಮರೆಮಾಡಲಾಗಿದೆ – ನಂತರ ಇನ್ನಷ್ಟು › ಡೆಮೊ ಕೇಸ್‌ಗಳೊಂದಿಗೆ ನೋಡಿ ನಲ್ಲಿ ಸಿಗುತ್ತದೆ", "छिपा दिया – बाद में और › डेमो केस के साथ देखें में मिलेगा"]);
+// run 16 (Gate-3): earnings, reminder sheet, search, alerts, case buttons
+I18N_ROWS.push(['Save case','ಕೇಸ್ ಉಳಿಸಿ','केस सेव करें'],['Discard this case','ಈ ಕೇಸ್ ಬಿಟ್ಟುಬಿಡಿ','यह केस हटाएँ'],['Tap again to delete this case','ಅಳಿಸಲು ಮತ್ತೆ ಒತ್ತಿ','हटाने के लिए फिर दबाएँ'],['Expected fee (₹)','ನಿರೀಕ್ಷಿತ ಶುಲ್ಕ (₹)','अपेक्षित फ़ीस (₹)'],['Due now (₹)','ಈಗ ಬಾಕಿ (₹)','अभी बाकी (₹)'],['Due by','ಬಾಕಿ ದಿನಾಂಕ','कब तक'],['Earned / received (₹)','ಬಂದ ಹಣ (₹)','मिला (₹)'],['Received on','ಬಂದ ದಿನಾಂಕ','मिलने की तारीख'],['e.g. 1% of sanction','ಉದಾ. ಮಂಜೂರಿನ 1%','जैसे मंज़ूरी का 1%'],['e.g. 25000','ಉದಾ. 25000','जैसे 25000'],['🔔 Make the phone ring','🔔 ಫೋನ್ ರಿಂಗ್ ಆಗುವಂತೆ ಮಾಡಿ','🔔 फ़ोन की घंटी लगाएँ'],['Add to iPhone Calendar','iPhone ಕ್ಯಾಲೆಂಡರ್‌ಗೆ ಸೇರಿಸಿ','iPhone कैलेंडर में जोड़ें'],['Add to Google Calendar instead','ಬದಲಿಗೆ Google ಕ್ಯಾಲೆಂಡರ್‌ಗೆ ಸೇರಿಸಿ','इसके बजाय Google कैलेंडर में जोड़ें'],['Case saved','ಕೇಸ್ ಉಳಿಸಲಾಗಿದೆ','केस सेव हुआ'],['Changes saved','ಬದಲಾವಣೆ ಉಳಿಸಲಾಗಿದೆ','बदलाव सेव हुए'],['Search everything','ಎಲ್ಲದರಲ್ಲೂ ಹುಡುಕಿ','सब में खोजें'],['Client, bank, phone, loan, birthday…','ಗ್ರಾಹಕ, ಬ್ಯಾಂಕ್, ಫೋನ್, ಸಾಲ, ಹುಟ್ಟುಹಬ್ಬ…','ग्राहक, बैंक, फ़ोन, लोन, जन्मदिन…'],['No match.','ಏನೂ ಸಿಗಲಿಲ್ಲ.','कुछ नहीं मिला।'],['Alerts for today','ಇಂದಿನ ಸೂಚನೆಗಳು','आज की सूचनाएँ'],['All clear. Nothing due today.','ಎಲ್ಲಾ ಸರಿ. ಇಂದು ಏನೂ ಬಾಕಿ ಇಲ್ಲ.','सब ठीक। आज कुछ बाकी नहीं।'],['Coming up this week','ಈ ವಾರ ಬರುವವು','इस हफ़्ते आने वाले'],['Pick documents for this case','ಈ ಕೇಸ್‌ಗೆ ದಾಖಲೆ ಆರಿಸಿ','इस केस के दस्तावेज़ चुनें'],['Ask client for pending documents','ಬಾಕಿ ದಾಖಲೆಗಳನ್ನು ಗ್ರಾಹಕರಿಂದ ಕೇಳಿ','ग्राहक से बाकी दस्तावेज़ माँगें'],['Wish today','ಇಂದು ಶುಭಾಶಯ ಕಳುಹಿಸಿ','आज शुभकामना भेजें'],['Send a wish','ಶುಭಾಶಯ ಕಳುಹಿಸಿ','शुभकामना भेजें'],['Add a bank','ಬ್ಯಾಂಕ್ ಸೇರಿಸಿ','बैंक जोड़ें'],['Bank name','ಬ್ಯಾಂಕ್ ಹೆಸರು','बैंक का नाम'],['Reminders','ಜ್ಞಾಪನೆಗಳು','रिमाइंडर'],['Try opening here','ಇಲ್ಲೇ ತೆರೆಯಲು ಪ್ರಯತ್ನಿಸಿ','यहीं खोलकर देखें'],['PDF files open best from the phone’s Files app.','ಫೋನ್‌ನ Files ಆ್ಯಪ್‌ನಿಂದ PDF ಚೆನ್ನಾಗಿ ತೆರೆಯುತ್ತದೆ.','PDF फ़ोन के Files ऐप से सबसे अच्छी खुलती हैं।'],['Open','ತೆರೆಯಿರಿ','खोलें'],['Calendar','ಕ್ಯಾಲೆಂಡರ್','कैलेंडर'],['Not saved','ಉಳಿಸಲಿಲ್ಲ','सेव नहीं हुआ']);
+I18N_RX.push(
+ [/^Overdue since (\d{1,2} [A-Z][a-z]{2} \d{4})(.*)$/,m=>`${m[1]} ರಿಂದ ತಡ${m[2]}`,m=>`${m[1]} से देर${m[2]}`],
+ [/^in (\d+) days?$/,m=>`${m[1]} ದಿನಗಳಲ್ಲಿ`,m=>`${m[1]} दिन में`],
+ [/^Call · (.+)$/,m=>`ಕರೆ · ${m[1]}`,m=>`कॉल · ${m[1]}`],
+ [/^(Birthday|Anniversary|Business anniversary|Other) · (.+)$/,m=>`${trStr(m[1],'kn')||m[1]} · ${m[2]}`,m=>`${trStr(m[1],'hi')||m[1]} · ${m[2]}`],
+ [/^(Overdue|Follow up): (.+)$/,m=>`${m[1]==='Overdue'?'ತಡ':'ಫಾಲೋ-ಅಪ್'}: ${m[2]}`,m=>`${m[1]==='Overdue'?'देर':'फ़ॉलो-अप'}: ${m[2]}`]);
 const I18N={kn:{},hi:{}};I18N_ROWS.forEach(([e,k,h])=>{I18N.kn[e]=k;I18N.hi[e]=h});
 const LANG=()=>{try{return (typeof R!=='undefined'&&R.meta&&R.meta.lang)||'en'}catch(e){return 'en'}};
 function trStr(s,L){const d=I18N[L];if(!d)return null;const t=s.trim();if(!t)return null;if(d[t]!=null)return s.replace(t,d[t]);
@@ -1264,6 +1285,8 @@ ML_ROWS.push(['Gratitude','നന്ദി'],['Cheerful','ഉല്ലാസം'
 ML_ROWS.push(['No phone saved','ഫോൺ നമ്പർ ഇല്ല'],['Edit bank contact','ബാങ്ക് കോൺടാക്റ്റ് തിരുത്തുക'],['New bank contact','പുതിയ ബാങ്ക് കോൺടാക്റ്റ്'],
  ['Edit client','ക്ലയന്റിനെ തിരുത്തുക'],['Bank and branch','ബാങ്കും ശാഖയും'],['Contact person','ബന്ധപ്പെടേണ്ട ആൾ'],['Designation','തസ്തിക'],
  ['Delete contact','കോൺടാക്റ്റ് ഡിലീറ്റ് ചെയ്യുക'],['e.g. SBI, Rajajinagar','ഉദാ: SBI, രാജാജിനഗർ'],['Bank','ബാങ്ക്']);
+// run 16 (Gate-3)
+ML_ROWS.push(['Save case','കേസ് സേവ് ചെയ്യുക'],['Discard this case','ഈ കേസ് ഒഴിവാക്കുക'],['Tap again to delete this case','ഡിലീറ്റ് ചെയ്യാൻ വീണ്ടും തൊടുക'],['Expected fee (₹)','പ്രതീക്ഷിക്കുന്ന ഫീസ് (₹)'],['Due now (₹)','ഇപ്പോൾ കിട്ടാനുള്ളത് (₹)'],['Due by','കിട്ടേണ്ട തീയതി'],['Earned / received (₹)','ലഭിച്ചത് (₹)'],['Received on','ലഭിച്ച തീയതി'],['e.g. 1% of sanction','ഉദാ. അനുമതി തുകയുടെ 1%'],['e.g. 25000','ഉദാ. 25000'],['🔔 Make the phone ring','🔔 ഫോൺ റിംഗ് ചെയ്യിക്കുക'],['Add to iPhone Calendar','iPhone കലണ്ടറിൽ ചേർക്കുക'],['Add to Google Calendar instead','പകരം Google കലണ്ടറിൽ ചേർക്കുക'],['Case saved','കേസ് സേവ് ചെയ്തു'],['Changes saved','മാറ്റങ്ങൾ സേവ് ചെയ്തു'],['Search everything','എല്ലാറ്റിലും തിരയുക'],['Client, bank, phone, loan, birthday…','ക്ലയന്റ്, ബാങ്ക്, ഫോൺ, ലോൺ, ജന്മദിനം…'],['No match.','ഒന്നും കിട്ടിയില്ല.'],['Alerts for today','ഇന്നത്തെ അറിയിപ്പുകൾ'],['All clear. Nothing due today.','എല്ലാം ശരി. ഇന്ന് ഒന്നും ബാക്കിയില്ല.'],['Coming up this week','ഈ ആഴ്ച വരുന്നവ'],['Pick documents for this case','ഈ കേസിനുള്ള രേഖകൾ തിരഞ്ഞെടുക്കുക'],['Ask client for pending documents','ബാക്കി രേഖകൾ ക്ലയന്റിനോട് ചോദിക്കുക'],['Wish today','ഇന്ന് ആശംസിക്കുക'],['Send a wish','ആശംസ അയയ്ക്കുക'],['Add a bank','ബാങ്ക് ചേർക്കുക'],['Bank name','ബാങ്കിന്റെ പേര്'],['Reminders','ഓർമ്മപ്പെടുത്തലുകൾ'],['Try opening here','ഇവിടെ തുറന്നുനോക്കുക'],['PDF files open best from the phone’s Files app.','PDF ഫോണിലെ Files ആപ്പിൽ നിന്ന് നന്നായി തുറക്കും.'],['Open','തുറക്കുക'],['Calendar','കലണ്ടർ']);
 I18N.ml={};ML_ROWS.forEach(([e,m])=>{I18N.ml[e]=m});
 const ML_RX=[
  [/^(\d+) sent · (\d+) sanctioned$/,m=>`${m[1]} അയച്ചു · ${m[2]} അനുവദിച്ചു`],
@@ -1295,6 +1318,14 @@ TILESHORT.ml={'Document checklists':'രേഖാ പട്ടിക','Reminders
 (function(){const st=document.createElement('style');st.textContent=`html[lang=ml] .tile{font-size:14px!important;padding-left:6px!important;padding-right:6px!important}
 @media(max-width:360px){html[lang=ml] .tabs a{font-size:11px!important;padding-left:0!important;padding-right:0!important}}`;document.head.appendChild(st)})();
 // Malayalam ready wish removed 7 Dec 2026 – wishes are English only (Shubha)
+
+// run 16 (Gate-3) patterns
+ML_RX.push(
+ [/^Overdue since (\d{1,2} [A-Z][a-z]{2} \d{4})(.*)$/,m=>`${m[1]} മുതൽ വൈകി${m[2]}`],
+ [/^in (\d+) days?$/,m=>`${m[1]} ദിവസത്തിനുള്ളിൽ`],
+ [/^Call · (.+)$/,m=>`കോൾ · ${m[1]}`],
+ [/^(Birthday|Anniversary|Business anniversary|Other) · (.+)$/,m=>`${trStr(m[1],'ml')||m[1]} · ${m[2]}`],
+ [/^(Overdue|Follow up): (.+)$/,m=>`${m[1]==='Overdue'?'വൈകി':'ഫോളോ-അപ്പ്'}: ${m[2]}`]);
 
 /* ---------- helpers ---------- */
 const $=s=>document.querySelector(s);
@@ -1657,7 +1688,7 @@ function pCase(id){
   <div><label>Client</label><div class="row"><span class="grow">${esc(cl.name||'')}${cl.org?'<br><span class="mut">'+esc(cl.org)+'</span>':''}</span><button type="button" class="btn sm ghost" data-editc="${cl.id||''}">Edit</button></div></div></div>
   <label for="cd">Case details (requirement, turnover, CIBIL, collateral…)</label><textarea id="cd" data-f="details" data-mic>${esc(c.details||'')}</textarea></div>
  <div class="sec"><h4>Next follow-up</h4><div class="g2"><div><label for="cf">Date</label><input id="cf" type="date" data-f="follow" value="${c.follow||''}"></div><div><label for="cft">Time</label><input id="cft" type="time" data-f="followAt" value="${c.followAt||''}"></div></div><label for="cn">What to do</label><input id="cn" data-f="followNote" data-mic value="${esc(c.followNote||'')}" placeholder="e.g. Call bank manager">
-  ${c.follow?`<div class="row" style="margin-top:10px"><a class="btn sm ghost" target="_blank" rel="noopener" href="${gcal('Follow up: '+caseTitle(c),c.follow,false,(c.followNote||'')+' – '+(c.loan||''),c.followAt)}">🔔 Ring my phone</a>${c.follow<t&&OPEN(c.stage)?'<span class="mut" style="color:var(--red)">Overdue</span>':''}</div>`:''}</div>
+  ${c.follow?`<div class="row" style="margin-top:10px"><a class="btn sm ghost" target="_blank" rel="noopener" href="${gcal('Follow up: '+caseTitle(c),c.follow,false,[c.followNote,c.loan].filter(Boolean).join(' – '),c.followAt)}">🔔 Ring my phone</a>${c.follow<t&&OPEN(c.stage)?'<span class="mut" style="color:var(--red)">Overdue</span>':''}</div>`:''}</div>
  <div class="sec"><h4>Banks approached</h4>
   ${(c.banks||[]).length?(c.banks).map((b,i)=>{const bk=R[b.bankId]||{};return`<div class="card" style="background:var(--bg)"><div class="row"><b class="grow">${esc(bk.org||bk.name||b.name||'Bank')}</b><select data-bs="${i}" style="width:auto">${BSTAT.map(s=>`<option ${s===b.status?'selected':''}>${s}</option>`).join('')}</select></div>
    <div class="mut">${bk.name&&bk.org?esc(bk.name)+' · ':''}Approached ${nice(b.date)}${b.amt?' · <span class="money">'+inr(b.amt)+'</span>':''}</div><input data-br="${i}" value="${esc(b.rem||'')}" placeholder="Remarks / query from bank" style="margin-top:6px">
@@ -1677,10 +1708,10 @@ function pCase(id){
   ${myFiles.length?`<div class="list">${myFiles.map(f=>`<div class="item"><span class="grow">${esc(f.name)}</span><button type="button" class="btn sm ghost" data-fopen="${f.id}">Open</button><button type="button" class="btn sm ghost" data-fdel="${f.id}" aria-label="Delete file">✕</button></div>`).join('')}</div>`:''}</div>
  <div class="sec"><h4>Result</h4><textarea id="cr" data-f="result" data-mic placeholder="Sanction amount, rate, tenure, disbursement date, or reason for rejection">${esc(c.result||'')}</textarea></div>
  <div class="sec"><h4>${svg('lock').replace('<svg','<svg style="width:18px;height:18px"')} Earnings on this case</h4>
-  ${unlocked()?`<div class="g2"><div><label for="ee">Expected fee (₹ lakh)</label><input id="ee" data-e="exp" data-num data-u="l" inputmode="decimal" value="${toU(e.exp,'l')}"></div>
-  <div><label for="ed">Due now (₹ lakh)</label><input id="ed" data-e="due" data-num data-u="l" inputmode="decimal" value="${toU(e.due,'l')}"></div>
+  ${unlocked()?`<div class="g2"><div><label for="ee">Expected fee (₹)</label><input id="ee" data-e="exp" data-num inputmode="numeric" placeholder="e.g. 25000" value="${e.exp||''}"></div>
+  <div><label for="ed">Due now (₹)</label><input id="ed" data-e="due" data-num inputmode="numeric" placeholder="e.g. 25000" value="${e.due||''}"></div>
   <div><label for="edd">Due by</label><input id="edd" type="date" data-e="dueOn" value="${e.dueOn||''}"></div>
-  <div><label for="er">Earned / received (₹ lakh)</label><input id="er" data-e="got" data-num data-u="l" inputmode="decimal" value="${toU(e.got,'l')}"></div>
+  <div><label for="er">Earned / received (₹)</label><input id="er" data-e="got" data-num inputmode="numeric" placeholder="e.g. 25000" value="${e.got||''}"></div>
   <div><label for="erd">Received on</label><input id="erd" type="date" data-e="gotOn" value="${e.gotOn||''}"></div>
   <div><label for="en">Notes</label><input id="en" data-e="note" value="${esc(e.note||'')}" placeholder="e.g. 1% of sanction"></div></div>
   <button type="button" class="btn sm ghost" id="relock" style="margin-top:10px">Hide earnings</button>`:`<div class="lock"><p class="mut" style="margin-top:0">Hidden. Enter your PIN to see.</p><button type="button" class="btn gold" id="unlock">Unlock</button></div>`}</div>
@@ -1887,10 +1918,10 @@ function uHints(root){root.querySelectorAll('input[data-u]').forEach(i=>{if(i.da
 new MutationObserver(()=>uHints(document)).observe(document.body,{childList:true,subtree:true});
 function icsOne(title,date,time,details){const d=date.replace(/-/g,'');const[h,m]=(time||'09:00').split(':');const f=x=>String(x).replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/[,;]/g,c=>'\\'+c);
  return['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Loan Agent Desk//EN','BEGIN:VTIMEZONE','TZID:Asia/Kolkata','BEGIN:STANDARD','DTSTART:19700101T000000','TZOFFSETFROM:+0530','TZOFFSETTO:+0530','TZNAME:IST','END:STANDARD','END:VTIMEZONE','BEGIN:VEVENT','UID:'+uid()+'@loan-agent-desk','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART;TZID=Asia/Kolkata:'+d+'T'+h+m+'00','DURATION:PT15M','SUMMARY:'+f(title),'DESCRIPTION:'+f(details||''),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+f(title),'TRIGGER:PT0M','END:VALARM','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+f(title),'TRIGGER:-PT10M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n')}
-function ringSheet(title,date,time,details){if(!date)return;const w=sheet('🔔 Make the phone ring',`<p style="margin-top:0">This reminder is saved in the app, but a web app cannot ring the phone by itself. Tap one button and press <b>Save</b> on the screen that opens – then the phone rings at <b>${esc(nice(date))}${time?', '+esc(t12(time)):''}</b>.</p>
+function ringSheet(title,date,time,details){if(!date)return;const w=sheet('🔔 Make the phone ring',`<p style="margin-top:0" data-notr>${RING_P1(esc(nice(date))+(time?', '+esc(t12(time)):''))}</p>
  <button type="button" class="btn gold" style="width:100%;margin:6px 0" id="ics1">Add to iPhone Calendar</button>
  <a class="btn ghost" style="width:100%" target="_blank" rel="noopener" href="${gcal(title,date,false,details,time)}">Add to Google Calendar instead</a>
- <p class="mut" style="font-size:12.5px;margin-top:10px">iPhone: open the saved file and tap <b>Add All</b> – it rings at the time and 10 minutes before. Works best when this app is opened in <b>Safari</b>. Using Google Calendar instead? Add the Gmail account in <b>iPhone Settings → Calendar → Accounts</b> so it rings there too.</p>`,null);
+ <p class="mut" style="font-size:12.5px;margin-top:10px" data-notr>${RING_P2()}</p>`,null);
  w.querySelector('#ics1').onclick=async()=>{const t=icsOne(title,date,time,details);try{const dl=await LOCAL.use('downloads');if(dl){await dl.save({filename:'Reminder.ics',data:t});toast('Saved – open the file and tap Add All');return}}catch(x){if(x&&x.code)return toast('Not saved')}toast('Saving files is not allowed here – use the Google Calendar button')}}
 function bindView(v){bindSwipe(v);
  v.querySelectorAll('[data-qa]').forEach(b=>b.onclick=()=>({case:newCase,follow:addFollow,call:logCall,contact:()=>editContact('','client'),wish:()=>editEvent(''),more:()=>{location.hash='#more'},backup:()=>{if(tab==='more'){sub='data';render()}else{nextSub='data';location.hash='#more'}},docs:()=>{if(tab==='more'){sub='docs';render()}else{nextSub='docs';location.hash='#more'}},task:addTask})[b.dataset.qa]());
@@ -1953,7 +1984,7 @@ async function backup(){const name='LoanAgentDesk-backup-'+today()+'.json';try{c
 
 function bindPage(p){
  const id=page.arg;const c=R[id];if(!c)return;const up=ch=>{save({...R[id],...ch})};
- let tmr;p.querySelectorAll('[data-f]').forEach(i=>i.addEventListener('change',()=>{up({[i.dataset.f]:i.dataset.num!==undefined?fromU(i.value,i.dataset.u):i.value});if(i.dataset.f==='stage'){const s=stg(i.value)[1];up({log:[...(R[id].log||[]),{d:today(),t:'Stage → '+s}]});drawPage()}if(i.dataset.f==='follow'||i.dataset.f==='followAt'){up({followSet:true});drawPage();const c2=R[id];if(c2.follow&&(i.dataset.f==='followAt'||c2.followAt))ringSheet('Follow up: '+caseTitle(c2),c2.follow,c2.followAt,(c2.followNote||'')+' – '+(c2.loan||''))}}));
+ let tmr;p.querySelectorAll('[data-f]').forEach(i=>i.addEventListener('change',()=>{up({[i.dataset.f]:i.dataset.num!==undefined?fromU(i.value,i.dataset.u):i.value});if(i.dataset.f==='stage'){const s=stg(i.value)[1];up({log:[...(R[id].log||[]),{d:today(),t:'Stage → '+s}]});drawPage()}if(i.dataset.f==='follow'||i.dataset.f==='followAt'){up({followSet:true});drawPage();const c2=R[id];if(c2.follow&&(i.dataset.f==='followAt'||c2.followAt))ringSheet('Follow up: '+caseTitle(c2),c2.follow,c2.followAt,[c2.followNote,c2.loan].filter(Boolean).join(' – '))}}));
  p.querySelectorAll('[data-e]').forEach(i=>i.addEventListener('change',()=>{const e={...(R[id].earn||{}),[i.dataset.e]:i.dataset.num!==undefined?fromU(i.value,i.dataset.u):i.value};if(i.dataset.e==='got'&&e.got&&!e.gotOn){e.gotOn=today();up({earn:e});drawPage()}else up({earn:e})}));
  p.querySelector('#unlock')?.addEventListener('click',()=>askPin(drawPage));
  p.querySelector('#relock')?.addEventListener('click',()=>{unlockedUntil=0;drawPage()});
