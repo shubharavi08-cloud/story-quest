@@ -289,6 +289,33 @@
     return out.slice(0, 4);
   }
 
-  const api = { emi, sip, fd, rd, simple, compound, inflation, goalSip, emergency, retirement, budgetLevel, goalPlan, nextDue, daysBetween, healthScore, savePct, weekStart, potSeries, whatCut, whatMore, whatPrepay, whatDelay, whatWait, hcScore, HCQ, HCAREAS, qzPerm, qzClean, qzSum, coachTips };
+
+  /* Stage E2: family challenges. fm_chal = { act: { save30|noshop7|pocket4: { start, amt, who, ticks:[step index] } }, past: [{ k, start, end, n, of, saved }], nw: { b, at } }
+     save30 = 30 daily ticks of a fixed small amount; noshop7 = 7 days without extra shopping; pocket4 = 4 weekly ticks of a child's saved pocket money */
+  const CHN = { save30: [30, 1], noshop7: [7, 1], pocket4: [4, 7] }, CHK = Object.keys(CHN), NWN = 12;
+  function chState(c, k, td) {
+    const [N, u] = CHN[k], d = daysBetween(c.start, td), now = d < 0 ? -1 : Math.floor(d / u);
+    const ticks = Array.from(new Set((c.ticks || []).filter(i => Number.isInteger(i) && i >= 0 && i < N && i <= now))).sort((a, b) => a - b);
+    const n = ticks.length, full = n === N, ended = full || now >= N, cur = Math.min(Math.max(now, 0), N - 1);
+    let streak = 0, i = ticks.includes(cur) ? cur : cur - 1; while (i >= 0 && ticks.includes(i)) { streak++; i-- }
+    const amt = k === 'noshop7' ? 0 : Math.max(0, Number(c.amt) || 0);
+    // day/week number to show (1-based); steps that can still be ticked = ones not in the future
+    return { N, u, now, cur, n, full, ended, streak, ticks, saved: Math.round(n * amt * 100) / 100, goal: Math.round(N * amt * 100) / 100, pct: Math.round(n / N * 100), missed: Math.max(0, Math.min(now, N) - ticks.filter(x => x < Math.min(now, N)).length), endIso: addDaysIso(c.start, N * u - 1) };
+  }
+  function addDaysIso(a, k) { const d = new Date(a + 'T00:00:00'); d.setDate(d.getDate() + k); const p = x => String(x).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}` }
+  function chClean(v) {
+    if (!v || typeof v !== 'object' || Array.isArray(v)) return null;
+    const act = {}, A = v.act && typeof v.act === 'object' && !Array.isArray(v.act) ? v.act : {};
+    CHK.forEach(k => { const c = A[k]; if (!c || typeof c !== 'object' || !qzIso(c.start)) return; const amt = Number(c.amt);
+      if (k !== 'noshop7' && !(amt > 0 && amt <= 100000)) return;
+      const N = CHN[k][0], tk = Array.isArray(c.ticks) ? Array.from(new Set(c.ticks.filter(i => Number.isInteger(i) && i >= 0 && i < N))).sort((a, b) => a - b) : [];
+      act[k] = { start: c.start, amt: k === 'noshop7' ? 0 : Math.round(amt * 100) / 100, who: k === 'pocket4' ? String(c.who == null ? '' : c.who).replace(/\s+/g, ' ').trim().slice(0, 20) : '', ticks: tk } });
+    const past = (Array.isArray(v.past) ? v.past : []).filter(x => x && CHN[x.k] && qzIso(x.start) && qzIso(x.end) && Number.isInteger(x.n) && x.n >= 0 && x.n <= CHN[x.k][0]).slice(-20)
+      .map(x => ({ k: x.k, start: x.start, end: x.end, n: x.n, of: CHN[x.k][0], saved: Math.max(0, Math.round((Number(x.saved) || 0) * 100) / 100) }));
+    const nw = v.nw && Number.isInteger(v.nw.b) && v.nw.b >= 0 && v.nw.b <= NWN && qzIso(v.nw.at) ? { b: v.nw.b, at: v.nw.at } : null;
+    return Object.keys(act).length || past.length || nw ? { act, past, nw } : null;
+  }
+
+  const api = { emi, sip, fd, rd, simple, compound, inflation, goalSip, emergency, retirement, budgetLevel, goalPlan, nextDue, daysBetween, healthScore, savePct, weekStart, potSeries, whatCut, whatMore, whatPrepay, whatDelay, whatWait, hcScore, HCQ, HCAREAS, qzPerm, qzClean, qzSum, coachTips, CHN, CHK, NWN, chState, chClean, addDaysIso };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.FMCalc = api;
 })(typeof self !== 'undefined' ? self : this);
