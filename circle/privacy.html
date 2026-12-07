@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kitty Party — Privacy Policy and Data Deletion</title>
+<meta name="description" content="Privacy policy and data deletion request for the Kitty Party app by World of Wonders Studio.">
+<style>
+body{margin:0;font:18px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#FFF7ED;color:#2a1a20}
+header{background:linear-gradient(135deg,#520B2B,#8a1c4a);color:#fff;padding:22px 18px}
+header h1{margin:0;font-size:24px}header p{margin:4px 0 0;opacity:.9;font-size:15px}
+main{max-width:760px;margin:0 auto;padding:16px 18px 40px}
+h2{color:#520B2B;font-size:20px;margin:26px 0 6px}
+.card{background:#fff;border-radius:14px;padding:16px;box-shadow:0 2px 10px #520b2b14;margin-top:18px}
+label{display:block;font-weight:600;margin:12px 0 4px;font-size:16px}
+input,textarea{width:100%;box-sizing:border-box;font:inherit;padding:10px;border:1px solid #d8c3cb;border-radius:10px}
+button{margin-top:14px;background:#520B2B;color:#fff;border:0;border-radius:10px;padding:11px 20px;font:inherit;font-weight:600;cursor:pointer}
+button[disabled]{opacity:.6}
+#msg{margin-top:10px;font-weight:600}
+.small{font-size:14px;color:#6b5560}
+a{color:#8a1c4a}
+</style>
+</head>
+<body>
+<header><h1>Kitty Party — Privacy Policy</h1><p>World of Wonders Studio, Bengaluru, India · Last updated 7 December 2026</p></header>
+<main>
+<p>Kitty Party is a free app that helps a group of ladies run their monthly kitty party. This page explains what the app saves, who can see it, and how to delete it.</p>
+
+<h2>What we save</h2>
+<p>When you start or join a kitty, the app saves the kitty name and what the members add: member names, phone numbers and birthdays, party plans, the kitty money list, photos, chat messages and polls. The app signs each phone in without a password (an anonymous login), so we do not ask for your email or a password. Basic technical details (app version, browser or phone type) are saved only when you send us a problem report. We count taps on shopping links, without any personal details, to see which links are useful.</p>
+
+<h2>Who can see it</h2>
+<p>Only the ladies who joined your kitty with its invite link or code. Your kitty is never public. A phone number a lady types when she joins is seen only by the lady who started the kitty. We do not sell or rent your data, and we do not show advertisements.</p>
+
+<h2>Where it is kept</h2>
+<p>Data is stored on Supabase, a secure online database service, with access rules so that each kitty can only be read by its own members. Data is sent over encrypted connections (HTTPS).</p>
+
+<h2>Money</h2>
+<p>The money list is only a notebook. The app never collects, holds or moves any money and asks for no bank or card details.</p>
+
+<h2>Shopping links</h2>
+<p>Some pages show shopping links (for example Amazon). If you buy through them we may earn a small commission. It costs you nothing extra. Those shops have their own privacy policies.</p>
+
+<h2>Children</h2>
+<p>The app is meant for adults. It is not directed at children under 13.</p>
+
+<h2>How long we keep data</h2>
+<p>We keep a kitty's data while the kitty is in use. When deletion is requested, we delete the kitty and its members' data within 7 days.</p>
+
+<h2 id="delete">Delete your data</h2>
+<p>Inside the app: open the menu, tap <b>Report a problem / feedback</b>, write "Delete my kitty" and send. Or use the form below — no app needed.</p>
+<div class="card">
+  <label for="code">Your kitty code (6 letters, shown in the app)</label>
+  <input id="code" maxlength="12" autocomplete="off" placeholder="e.g. AB12CD">
+  <label for="who">Your name in the kitty</label>
+  <input id="who" maxlength="60">
+  <label for="what">What should we delete?</label>
+  <textarea id="what" rows="3" maxlength="600">Please delete my data from this kitty.</textarea>
+  <button id="send" type="button">Send delete request</button>
+  <div id="msg" role="status"></div>
+  <p class="small">The kitty starter can ask to delete the whole kitty. A member can ask to delete only her own details.</p>
+</div>
+
+<h2>Contact</h2>
+<p>Kitty Party is made by World of Wonders Studio, Bengaluru, India. For any question, use the form above or "Report a problem / feedback" in the app, and we will reply.</p>
+<p class="small"><a href="./">Open Kitty Party</a></p>
+</main>
+<script src="js/config.js"></script>
+<script src="js/supabase.js"></script>
+<script>
+(() => {
+  const b = document.getElementById('send'), m = document.getElementById('msg');
+  const say = (t, ok) => { m.textContent = t; m.style.color = ok ? '#1b7a3a' : '#b00020' };
+  b.onclick = async () => {
+    const code = document.getElementById('code').value.trim().toUpperCase(), who = document.getElementById('who').value.trim(), what = document.getElementById('what').value.trim();
+    if (!code || !who) return say('Please fill in your kitty code and your name.');
+    b.disabled = true; say('Sending…', true);
+    try {
+      const sb = window.supabase.createClient(window.KC_SB_URL, window.KC_SB_KEY, { auth: { persistSession: false } });
+      let { data: s } = await sb.auth.getSession();
+      if (!s || !s.session) { const r = await sb.auth.signInAnonymously(); if (r.error) throw r.error }
+      const { error } = await sb.from('feedback').insert({ circle_id: code.slice(0, 12), msg: ('DELETE REQUEST (web) — name: ' + who + ' — ' + what).slice(0, 1000), device: navigator.userAgent.slice(0, 200), ver: 'privacy-page' });
+      if (error) throw error;
+      say('Thank you. We got your request and will delete the data within 7 days.', true);
+    } catch (e) { say('Could not send. Please check the internet and try again.'); b.disabled = false }
+  };
+})();
+</script>
+</body>
+</html>

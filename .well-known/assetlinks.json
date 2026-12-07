@@ -1,11 +1,25 @@
 [
   {
-    "relation": ["delegate_permission/common.handle_all_urls"],
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
     "target": {
       "namespace": "android_app",
       "package_name": "com.worldofwondersstudio.bharatyatra",
       "sha256_cert_fingerprints": [
         "CB:F4:A6:54:6A:10:E6:4E:89:DD:F2:C0:FB:4F:59:EE:6C:44:53:AC:08:F5:A6:D0:84:79:7A:21:2E:C4:15:12"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.worldofwondersstudio.kittyparty",
+      "sha256_cert_fingerprints": [
+        "91:48:7F:30:18:87:E1:63:7E:7B:00:D7:84:A5:27:6E:30:28:F0:C0:C2:02:08:92:EB:F1:47:C8:81:FC:F3:40"
       ]
     }
   }
