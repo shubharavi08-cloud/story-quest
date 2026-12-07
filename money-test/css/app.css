@@ -236,3 +236,36 @@ label.f{display:block;margin:12px 0 0;font-size:15.5px;font-weight:700;color:var
 .cmpl div{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid #F1EADF}
 .cmpl span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cmpl b{white-space:nowrap}.cmpl b.up{color:#D6453D}.cmpl b.down{color:#1E9E62}
+
+/* Stage A (audit fixes, 7 Dec) */
+:root{--over:#C23B33;--ok:#1A7F4E}
+.brand>div{min-width:0;flex:1}
+.lang,.back{flex:0 0 auto}
+.lang,.back{height:40px}.back{width:40px;line-height:34px}
+.lang{max-width:42vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:360px){.top{gap:7px;padding-left:10px;padding-right:10px}.brand{gap:7px}.brand img{width:30px;height:30px}.brand b{font-size:19px}.brand small{font-size:12px}.lang{padding:5px 9px;font-size:14px}}
+.btn.sm{height:40px}
+.card h2 a{display:inline-flex;align-items:center;min-height:40px;padding:0 4px 0 10px;margin:-8px -4px -8px 0;border-radius:10px}
+.hero .hint a.hlink{display:inline-flex;align-items:center;min-height:40px;padding:0 6px;margin:-10px 0 -10px -6px}
+.badge.soon{background:#F4A51C;color:#3b2400}
+.cat.newc{color:var(--teal)}
+.ctabs{flex-wrap:wrap;overflow:visible;margin:0;padding:2px 0 8px}
+.ctabs button{flex:1 1 auto;min-width:calc(33% - 8px);padding:0 12px}
+@media(min-width:600px){
+  .tabs{left:50%;right:auto;width:560px;transform:translateX(-50%);border:1px solid var(--line);border-bottom:0;border-radius:22px 22px 0 0}
+  .top{justify-content:center}.top>.brand{max-width:440px}
+  html{background:linear-gradient(180deg,#FFF3E0,#FFF9F0 40%)}
+}
+.party{position:fixed;inset:0;z-index:80;pointer-events:auto;overflow:hidden;display:grid;place-items:center;background:rgba(15,40,40,.25)}
+.party i{position:absolute;top:-14px;width:10px;height:16px;border-radius:3px;animation:fall 2.4s cubic-bezier(.2,.6,.4,1) forwards}
+@keyframes fall{to{transform:translate(var(--dx),105vh) rotate(calc(var(--r) + 540deg));opacity:.85}}
+.party .pcard{background:#fff;border-radius:24px;padding:18px 26px;text-align:center;box-shadow:0 14px 40px rgba(0,0,0,.25);animation:pop .45s cubic-bezier(.2,1.4,.5,1) both;max-width:84vw}
+.party .pcard span{display:block;font-size:54px;line-height:1.1}
+.party .pcard b{display:block;font-size:26px;color:var(--teal)}
+.party .pcard small{display:block;font-size:16px;color:var(--muted);margin-top:2px}
+@keyframes pop{from{transform:scale(.5);opacity:0}}
+@media(prefers-reduced-motion:reduce){.party i{display:none}.party .pcard{animation:none}}
+.ctabs{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:8px}
+.ctabs button{min-width:0;height:auto;min-height:42px;padding:5px 10px;white-space:normal;line-height:1.2;font-size:15.5px;border-radius:14px}
+@media(max-width:360px){.hero .pill b{font-size:17px}.hero .pill{padding:6px 8px}}
+@media(max-width:340px){.hero .pill b{font-size:15.5px}.hero .row3{gap:6px}}
