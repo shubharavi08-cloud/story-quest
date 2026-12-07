@@ -1211,6 +1211,8 @@ I18N_ROWS.push(['Business loan','ವ್ಯಾಪಾರ ಸಾಲ','बिज़�
  ['Personal loan','ವೈಯಕ್ತಿಕ ಸಾಲ','पर्सनल लोन'],['Gold loan','ಚಿನ್ನದ ಸಾಲ','गोल्ड लोन'],['Education loan','ಶಿಕ್ಷಣ ಸಾಲ','एजुकेशन लोन'],
  ['Balance transfer / Takeover','ಬ್ಯಾಲೆನ್ಸ್ ಟ್ರಾನ್ಸ್‌ಫರ್ / ಟೇಕ್‌ಓವರ್','बैलेंस ट्रांसफ़र / टेकओवर'],['Project finance','ಪ್ರಾಜೆಕ್ಟ್ ಫೈನಾನ್ಸ್','प्रोजेक्ट फ़ाइनेंस']);
 I18N_RX.push([/^(.+?) ·$/,m=>{const v=trStr(m[1],'kn');return v?v+' ·':m[0]},m=>{const v=trStr(m[1],'hi');return v?v+' ·':m[0]}]);
+/* run 25: Home search result lines 'Case · Documents collected', 'Client · 98…', 'Bank · 98…' were English */
+I18N_RX.unshift([/^(Case|Client|Bank) · (.+)$/,m=>`${trStr(m[1],'kn')||m[1]} · ${trStr(m[2],'kn')||m[2]}`,m=>`${trStr(m[1],'hi')||m[1]} · ${trStr(m[2],'hi')||m[2]}`]);
 const I18N={kn:{},hi:{}};I18N_ROWS.forEach(([e,k,h])=>{I18N.kn[e]=k;I18N.hi[e]=h});
 const LANG=()=>{try{return (typeof R!=='undefined'&&R.meta&&R.meta.lang)||'en'}catch(e){return 'en'}};
 function trStr(s,L){const d=I18N[L];if(!d)return null;const t=s.trim();if(!t)return null;if(d[t]!=null)return s.replace(t,d[t]);
@@ -1224,7 +1226,11 @@ function trTree(root){const L=LANG();if(L==='en'||!root)return;
  document.documentElement.lang=L}
 let trQ=false;new MutationObserver(()=>{if(trQ)return;trQ=true;requestAnimationFrame(()=>{trQ=false;trTree(document.body)})}).observe(document.documentElement,{childList:true,subtree:true});
 /* run 24: search box – a Kannada/Hindi/Malayalam loan name now finds cases (stored loan value stays English) */
-function lsx(c){const l=(c&&c.loan)||'';let x=l;try{const L=LANG();if(L!=='en'&&l){const t=trStr(l,L);if(t&&t!==l)x+=' '+t}}catch(e){}return x}
+function lsx(c){const l=(c&&c.loan)||'';let x=l;try{const L=LANG();if(L!=='en'&&l){const t=trStr(l,L);if(t&&t!==l)x+=' '+t}}catch(e){}
+ /* run 25: also the stage (English + agent's language) and the banks the case went to, e.g. 'HDFC', 'Sanctioned', 'ಮಂಜೂರಾಗಿದೆ' */
+ try{if(c&&c.stage){const sl=stg(c.stage)[1];x+=' '+sl;const L=LANG();if(L!=='en'){const t=trStr(sl,L);if(t&&t!==sl)x+=' '+t}}}catch(e){}
+ try{(c&&c.banks||[]).forEach(b=>{x+=' '+bankLabel(b)})}catch(e){}
+ return x}
 
 /* ===== Loan Agent Desk i18n: Malayalam column (draft v1, run 7, 6 Dec 2026; native check pending) =====
    Same rules as i18n.js: bank document names, checklist loan types, dates and names stay in English. */
@@ -1429,6 +1435,7 @@ ML_RX.push(
 
 // run 23: loan type before ' ·' on case cards
 ML_RX.push([/^(.+?) ·$/,m=>{const v=trStr(m[1],'ml');return v?v+' ·':m[0]}]);
+/* run 25 */ML_RX.unshift([/^(Case|Client|Bank) · (.+)$/,m=>`${trStr(m[1],'ml')||m[1]} · ${trStr(m[2],'ml')||m[2]}`]);
 
 /* ---------- helpers ---------- */
 const $=s=>document.querySelector(s);
