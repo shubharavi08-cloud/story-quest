@@ -8,6 +8,7 @@
 html[lang=kn]{--f:'Baloo Tamma 2','Noto Sans Kannada','Noto Sans',system-ui,sans-serif}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--f);font-size:18px;line-height:1.35;-webkit-text-size-adjust:100%}
+html{scroll-padding-top:80px;scroll-padding-bottom:110px} /* run 28: keep scrolled-to items clear of the fixed header and bottom bar */
 body{padding-bottom:calc(78px + env(safe-area-inset-bottom));min-height:100vh;overflow-x:hidden}
 button,input,select{font:inherit;color:inherit}
 h1,h2,h3{margin:0;line-height:1.15}
