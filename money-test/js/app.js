@@ -954,14 +954,17 @@ V.whatif.mount = r => {
 /* report */
 function donut(parts) { const tot = parts.reduce((a, p) => a + p[1], 0) || 1; let a0 = -Math.PI / 2; const R = 60, r0 = 36; return `<svg viewBox="0 0 140 140">${parts.length ? parts.map((p, i) => { const a1 = a0 + p[1] / tot * Math.PI * 2; const big = a1 - a0 > Math.PI ? 1 : 0; const P = (a, rr) => `${(70 + rr * Math.cos(a)).toFixed(2)} ${(70 + rr * Math.sin(a)).toFixed(2)}`; const d = parts.length === 1 ? `M70 10 A60 60 0 1 1 69.99 10 L69.99 34 A36 36 0 1 0 70 34Z` : `M${P(a0, R)} A${R} ${R} 0 ${big} 1 ${P(a1, R)} L${P(a1, r0)} A${r0} ${r0} 0 ${big} 0 ${P(a0, r0)}Z`; a0 = a1; return `<path d="${d}" fill="${COLORS[i % COLORS.length]}"/>` }).join('') : `<circle cx="70" cy="70" r="48" fill="none" stroke="#F1EADF" stroke-width="24"/>`}</svg>` }
 function reportParts(m) { const T = D.totals(m); let parts = Object.entries(T.by).sort((a, b) => b[1] - a[1]); if (parts.length > 8) { const keep = parts.filter(p => p[0] !== 'other').slice(0, 7); const rest = T.sp - keep.reduce((a, p) => a + p[1], 0); parts = keep.concat([['other*', rest]]) } return { T, parts } }
-function compareCard(m) {
+function cmpData(m) {
   const pm = shiftMonth(m, -1), mo = t('months_')[Number(pm.slice(5)) - 1], cur = m === ym(today()), d = Number(today().slice(8));
   const by = {}; let ps = 0; D.monthEntries(pm).forEach(e => { if (e.type === 'in' || (cur && Number(e.date.slice(8)) > d)) return; ps += e.amt; by[e.cat] = (by[e.cat] || 0) + e.amt });
-  if (!(ps > 0)) return '';
+  if (!(ps > 0)) return null;
   const T = D.totals(m), diff = Math.round(T.sp - ps);
   const ch = [...new Set(Object.keys(by).concat(Object.keys(T.by)))].map(k => [k, Math.round((T.by[k] || 0) - (by[k] || 0))]).filter(x => x[1] !== 0).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).slice(0, 3);
-  const cls = diff === 0 ? 'same' : diff < 0 ? 'down' : 'up', head = diff === 0 ? t('cmpSame') : diff < 0 ? t('cmpLess', rupee(-diff)) : t('cmpMore', rupee(diff));
-  return `<div class="card" id="cmpCard"><h2>📊 <span id="cmpTitle">${esc(cur ? t('cmpTitleD', mo, d) : t('cmpTitle', mo))}</span></h2><div class="cmph ${cls}" id="cmpHead">${esc(head)}</div>${ch.length ? `<div class="cmpl"><small>${esc(t('cmpBig'))}</small>${ch.map(([k, v]) => `<div><span>${esc(catInfo(k)[1] + ' ' + catName(k))}</span><b class="${v > 0 ? 'up' : 'down'}">${v > 0 ? '▲' : '▼'} ${rupee(Math.abs(v))}</b></div>`).join('')}</div>` : ''}</div>`;
+  return { diff, ch, cls: diff === 0 ? 'same' : diff < 0 ? 'down' : 'up', head: diff === 0 ? t('cmpSame') : diff < 0 ? t('cmpLess', rupee(-diff)) : t('cmpMore', rupee(diff)), title: cur ? t('cmpTitleD', mo, d) : t('cmpTitle', mo) };
+}
+function compareCard(m) {
+  const c = cmpData(m); if (!c) return '';
+  return `<div class="card" id="cmpCard"><h2>📊 <span id="cmpTitle">${esc(c.title)}</span></h2><div class="cmph ${c.cls}" id="cmpHead">${esc(c.head)}</div>${c.ch.length ? `<div class="cmpl"><small>${esc(t('cmpBig'))}</small>${c.ch.map(([k, v]) => `<div><span>${esc(catInfo(k)[1] + ' ' + catName(k))}</span><b class="${v > 0 ? 'up' : 'down'}">${v > 0 ? '▲' : '▼'} ${rupee(Math.abs(v))}</b></div>`).join('')}</div>` : ''}</div>`;
 }
 V.report = () => {
   const { T, parts } = reportParts(monthSel), sav = T.inc - T.sp;
@@ -1028,17 +1031,20 @@ async function shareReport() {
   const { T, parts } = reportParts(monthSel); const W1 = 1080, H1 = 1350; const cv = document.createElement('canvas'); cv.width = W1; cv.height = H1; const x = cv.getContext('2d');
   try { await document.fonts.ready } catch (e) {}
   const F = getComputedStyle(document.body).fontFamily;
+  const fit = (s, wt, px, maxW) => { while (px > 24) { x.font = `${wt} ${px}px ${F}`; if (x.measureText(s).width <= maxW) break; px -= 2 } x.font = `${wt} ${px}px ${F}` };
   const g = x.createLinearGradient(0, 0, W1, H1); g.addColorStop(0, '#0E7C7B'); g.addColorStop(1, '#08484A'); x.fillStyle = g; x.fillRect(0, 0, W1, H1);
   x.fillStyle = '#FFF9F0'; roundRect(x, 50, 300, W1 - 100, H1 - 420, 48); x.fill();
   x.fillStyle = '#FFC94A'; x.font = `800 64px ${F}`; x.fillText(t('reportTitle'), 70, 120); x.fillStyle = '#fff'; x.font = `600 46px ${F}`; x.fillText(monName(monthSel), 70, 190);
-  x.font = `600 40px ${F}`; x.fillText(`${t('income')}: ${rupee(T.inc)}    ${t('spent')}: ${rupee(T.sp)}`, 70, 262);
+  const ivl = `${t('income')}: ${rupee(T.inc)}    ${t('spent')}: ${rupee(T.sp)}`; fit(ivl, 600, 40, W1 - 140); x.fillText(ivl, 70, 262);
   const tot = parts.reduce((a, p) => a + p[1], 0) || 1; let a0 = -Math.PI / 2; const cx = 300, cy = 620;
   if (parts.length) parts.forEach((p, i) => { const a1 = a0 + p[1] / tot * Math.PI * 2; x.beginPath(); x.moveTo(cx, cy); x.arc(cx, cy, 200, a0, a1); x.closePath(); x.fillStyle = COLORS[i % COLORS.length]; x.fill(); a0 = a1 });
   else { x.beginPath(); x.arc(cx, cy, 200, 0, 7); x.fillStyle = '#F1EADF'; x.fill() }
-  x.beginPath(); x.arc(cx, cy, 115, 0, 7); x.fillStyle = '#FFF9F0'; x.fill(); x.fillStyle = '#1F2A2E'; x.font = `800 46px ${F}`; x.textAlign = 'center'; x.fillText(rupee(T.sp), cx, cy + 16); x.textAlign = 'left';
-  parts.slice(0, 8).forEach((p, i) => { const y = 450 + i * 62; x.fillStyle = COLORS[i % COLORS.length]; roundRect(x, 560, y - 30, 34, 34, 8); x.fill(); x.fillStyle = '#1F2A2E'; x.font = `600 31px ${F}`; const nm = p[0] === 'other*' ? catName('other') : catName(p[0]); x.fillText(nm.length > 20 ? nm.slice(0, 19) + '…' : nm, 610, y); x.font = `800 34px ${F}`; x.textAlign = 'right'; x.fillText(rupee(p[1]), 1010, y); x.textAlign = 'left' });
-  const sav = T.inc - T.sp; x.fillStyle = sav >= 0 ? '#1E9E62' : '#D6453D'; x.font = `800 48px ${F}`; x.fillText(`${sav >= 0 ? '🌱 ' + t('saving') : '⚠️ ' + t('overspent')}: ${rupee(Math.abs(sav))}`, 90, 1000);
-  x.fillStyle = '#5D6B6F'; x.font = `600 32px ${F}`; x.fillText('🔒 ' + t('appName') + ' — ' + t('appTag'), 90, 1150);
+  x.beginPath(); x.arc(cx, cy, 115, 0, 7); x.fillStyle = '#FFF9F0'; x.fill(); x.fillStyle = '#1F2A2E'; fit(rupee(T.sp), 800, 46, 210); x.textAlign = 'center'; x.fillText(rupee(T.sp), cx, cy + 16); x.textAlign = 'left';
+  parts.slice(0, 8).forEach((p, i) => { const y = 450 + i * 62; x.fillStyle = COLORS[i % COLORS.length]; roundRect(x, 560, y - 30, 34, 34, 8); x.fill(); x.fillStyle = '#1F2A2E'; const am = rupee(p[1]); fit(am, 800, 34, 260); const aw = x.measureText(am).width; x.textAlign = 'right'; x.fillText(am, 1010, y); x.textAlign = 'left'; x.font = `600 31px ${F}`; let nm = p[0] === 'other*' ? catName('other') : catName(p[0]); if (nm.length > 20) nm = nm.slice(0, 19) + '…'; const room = 1010 - aw - 20 - 610; while (nm.length > 2 && x.measureText(nm).width > room) nm = nm.replace(/…$/, '').slice(0, -1) + '…'; x.fillText(nm, 610, y) });
+  const sav = T.inc - T.sp; x.fillStyle = sav >= 0 ? '#1E9E62' : '#D6453D'; const svl = `${sav >= 0 ? '🌱 ' + t('saving') : '⚠️ ' + t('overspent')}: ${rupee(Math.abs(sav))}`; fit(svl, 800, 48, W1 - 180); x.fillText(svl, 90, 1000);
+  const cm = cmpData(monthSel);
+  if (cm) { x.fillStyle = '#5D6B6F'; fit('📊 ' + cm.title, 600, 32, W1 - 180); x.fillText('📊 ' + cm.title, 90, 1068); x.fillStyle = cm.cls === 'up' ? '#C23B33' : cm.cls === 'down' ? '#1A7F4E' : '#1F2A2E'; fit(cm.head, 800, 42, W1 - 180); x.fillText(cm.head, 90, 1122) }
+  x.fillStyle = '#5D6B6F'; fit('🔒 ' + t('appName') + ' — ' + t('appTag'), 600, 32, W1 - 180); x.fillText('🔒 ' + t('appName') + ' — ' + t('appTag'), 90, cm ? 1192 : 1150);
   x.fillStyle = '#FFC94A'; x.font = `700 34px ${F}`; x.fillText('worldofwondersstudio.com', 70, H1 - 50);
   cv.toBlob(b => saveBlob(b, 'family-budget-' + monthSel + '.png', true, t('shareMsg')), 'image/png');
 }
