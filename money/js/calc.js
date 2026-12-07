@@ -316,6 +316,27 @@
     return Object.keys(act).length || past.length || nw ? { act, past, nw } : null;
   }
 
-  const api = { emi, sip, fd, rd, simple, compound, inflation, goalSip, emergency, retirement, budgetLevel, goalPlan, nextDue, daysBetween, healthScore, savePct, weekStart, potSeries, whatCut, whatMore, whatPrepay, whatDelay, whatWait, hcScore, HCQ, HCAREAS, qzPerm, qzClean, qzSum, coachTips, CHN, CHK, NWN, chState, chClean, addDaysIso };
+  /* Stage E3: kids' money books on one phone (fm_kids). Parent PIN stored only as salted SHA-256. */
+  const KIDMAX = 4, KIDITEMS = 2000, KIDEMO = ['🧒', '👧', '👦', '👶', '🦁', '🐼', '🦋', '⭐'], KIN = ['pocket', 'gift', 'reward', 'other'], KOUT = ['snack', 'toy', 'book', 'game', 'fun', 'other'];
+  function kidBal(k) { return r2((k && Array.isArray(k.items) ? k.items : []).reduce((a, x) => a + (x.t === 'in' ? x.amt : -x.amt), 0)) }
+  const kStr = (x, n) => String(x == null ? '' : x).replace(/[<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, n);
+  function kidsClean(v) {
+    if (!v || typeof v !== 'object' || Array.isArray(v)) return null;
+    const P = v.pin, pin = P && typeof P === 'object' && /^[0-9a-f]{16,32}$/.test(String(P.s)) && /^[0-9a-f]{64}$/.test(String(P.h)) ? { s: P.s, h: P.h } : null;
+    const seen = new Set(), names = new Set();
+    const kids = (Array.isArray(v.kids) ? v.kids : []).filter(k => k && typeof k === 'object' && /^k_[a-z0-9]{4,24}$/.test(String(k.id)) && kStr(k.name, 20) && !seen.has(k.id) && seen.add(k.id) && !names.has(kStr(k.name, 20).toLowerCase()) && names.add(kStr(k.name, 20).toLowerCase())).slice(0, KIDMAX).map(k => {
+      const g = k.goal && typeof k.goal === 'object' && kStr(k.goal.name, 30) && Number(k.goal.amt) > 0 && Number(k.goal.amt) <= 1000000 ? { name: kStr(k.goal.name, 30), amt: r2(Number(k.goal.amt)) } : null;
+      const iseen = new Set();
+      const items = (Array.isArray(k.items) ? k.items : []).filter(x => x && (x.t === 'in' || x.t === 'out') && Number(x.amt) > 0 && Number(x.amt) <= 100000 && qzIso(x.d) && /^[a-z0-9]{4,30}$/.test(String(x.id)) && !iseen.has(x.id) && iseen.add(x.id)).slice(-KIDITEMS)
+        .map(x => ({ id: x.id, t: x.t, amt: r2(Number(x.amt)), c: (x.t === 'in' ? KIN : KOUT).includes(x.c) ? x.c : 'other', d: x.d, by: x.by === 'k' ? 'k' : 'p' }));
+      return { id: k.id, name: kStr(k.name, 20), emo: KIDEMO.includes(k.emo) ? k.emo : KIDEMO[0], goal: g, items };
+    });
+    const on = pin && typeof v.on === 'string' && kids.some(k => k.id === v.on) ? v.on : '';
+    const lk = Number.isFinite(Number(v.lk)) && Number(v.lk) > 0 ? Math.round(Number(v.lk)) : 0;
+    return kids.length || pin ? { pin, kids, on, lk } : null;
+  }
+  function kidGate(seed) { const s = Math.abs(Math.floor(Number(seed) || 0)); return [12 + s % 18, 3 + Math.floor(s / 18) % 7] }
+
+  const api = { emi, sip, fd, rd, simple, compound, inflation, goalSip, emergency, retirement, budgetLevel, goalPlan, nextDue, daysBetween, healthScore, savePct, weekStart, potSeries, whatCut, whatMore, whatPrepay, whatDelay, whatWait, hcScore, HCQ, HCAREAS, qzPerm, qzClean, qzSum, coachTips, CHN, CHK, NWN, chState, chClean, addDaysIso, KIDMAX, KIDITEMS, KIDEMO, KIN, KOUT, kidBal, kidsClean, kidGate };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.FMCalc = api;
 })(typeof self !== 'undefined' ? self : this);
