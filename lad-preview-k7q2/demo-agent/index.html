@@ -888,6 +888,12 @@ const RINGTX={
 function RING_P1(w){return (RINGTX[meta().lang]||RINGTX.en)[0](w)}
 function RING_P2(){return (RINGTX[meta().lang]||RINGTX.en)[1]()}
 
+/* ===== run 17: tick boxes. The app frame is color-scheme:dark, so unticked boxes showed as heavy dark squares on the cream pages
+   (Chromium and Safari both follow color-scheme for form controls). Light scheme for tick boxes only = white box, grey edge, ticked = theme colour.
+   Document-list boxes were 44 px tall (tap-size rule) so the square sat ~11 px below its label: fixed to 22 px (whole row is still the tap area). ===== */
+(()=>{const st=document.createElement('style');st.textContent=`input[type=checkbox]{color-scheme:light}
+.ditem input[type=checkbox],.dsech input[type=checkbox]{height:22px!important;min-height:0!important;width:22px!important;margin:1px 0 0!important}`;document.head.appendChild(st)})();
+
 /* ===== Loan Agent Desk i18n: English source strings -> Kannada / Hindi (draft v1, 6 Dec 2026; native check pending) =====
    Bank document names, loan types inside checklists, dates and people's names stay in English (banks use English names). */
 const I18N_ROWS=[
