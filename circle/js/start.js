@@ -25,6 +25,7 @@ const route = keep => {
   try {
     ({ home: KP.renderHome, invite: KP.renderInvite, games: KP.renderGames, act: KP.renderAct, food: KP.renderFood, ideas: KP.renderIdeas, chat: KP.renderChat, people: KP.renderPeople, mane: KP.renderMane, addons: KP.renderAddons, polls: KP.renderPolls, biz: KP.renderBiz })[top](el, sub);
   } catch (e) { console.error(e); el.innerHTML = `<div class="empty">${esc(t('somethingWrong'))}</div>` }
+  try { KP.shopStrip && KP.shopStrip(el, top, sub) } catch (e) {}
   if (keep === true) return;
   KP.dlg && $('#dlg').classList.contains('on') && KP.dlg.close();
   $$('.winner,.lightbox').forEach(w => w.remove());
