@@ -81,7 +81,7 @@ main{padding:14px 14px 20px;max-width:560px;margin:0 auto;outline:none}
 .row .tx b{display:block;font-size:17.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row .tx small{display:block;font-size:14.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row .am{font-size:19px;font-weight:800;white-space:nowrap}
-.row .am.in{color:var(--ok)}
+.row .am.inamt{color:var(--ok)}
 .row.tap{cursor:pointer}
 .dayh{font-size:15px;font-weight:800;color:var(--muted);margin:12px 2px 0;display:flex;justify-content:space-between}
 .empty{text-align:center;color:var(--muted);padding:18px 8px;font-size:16.5px}
@@ -453,3 +453,7 @@ label.f{display:block;margin:12px 0 0;font-size:15.5px;font-weight:700;color:var
 .cochips{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin-left:-14px;margin-right:-14px;padding:2px 14px 4px;scroll-padding:0 14px}
 .cochips::-webkit-scrollbar{display:none}
 .cochips .chip{flex:0 0 auto;white-space:nowrap}
+
+/* run 21: long names wrap to a 2nd line instead of being cut with '…' (all languages); inner screens (back button shown) show the app name only, like normal phone apps, so the tagline is never cut */
+.bud .top2 b,.legend span,.cmpl span,.row .tx b{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word;line-height:1.25}
+.back:not([hidden])~.brand small{display:none}
