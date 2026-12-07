@@ -685,9 +685,12 @@ window.__LAD=()=>({R,save,meta,today,render,CALCS,inr});
 
 /* run3: shrink a long business name until it fits beside the icons (min 20px) */
 function fitBrand(){const h=document.querySelector('header.top h1.foil');if(!h)return;h.classList.remove('two');h.style.removeProperty('font-size');let fs=parseFloat(getComputedStyle(h).fontSize);let k=0;while(h.scrollWidth>h.clientWidth+1&&fs>22&&k++<30){fs-=1;h.style.setProperty('font-size',fs+'px','important')}
- if(h.scrollWidth>h.clientWidth+1){h.classList.add('two');fs=Math.min(26,fs+2);h.style.setProperty('font-size',fs+'px','important');k=0;while(h.scrollHeight>h.clientHeight+2&&fs>17&&k++<12){fs-=1;h.style.setProperty('font-size',fs+'px','important')}}}
+ if(h.scrollWidth>h.clientWidth+1){h.classList.add('two');fs=Math.min(26,fs+2);h.style.setProperty('font-size',fs+'px','important');k=0;while(brandLines(h,fs)>2&&fs>15&&k++<14){fs-=1;h.style.setProperty('font-size',fs+'px','important')}}}
+/* run 21: the 2-line clamp hides the 3rd line, so scrollHeight never grew and long names (e.g. Hindi 'श्री गणेश फाइनेंस कंसल्टेंट्स') ended in '…'.
+   Measure the unclamped height instead. */
+function brandLines(h,fs){const o=h.style.cssText;h.style.setProperty('display','block','important');h.style.setProperty('-webkit-line-clamp','unset','important');h.style.setProperty('max-height','none','important');const H=h.scrollHeight,W=h.scrollWidth>h.clientWidth+1;h.style.cssText=o;return W?9:Math.round(H/(fs*1.05))}
 new MutationObserver(()=>requestAnimationFrame(fitBrand)).observe(document.documentElement,{childList:true,subtree:false});
-addEventListener('resize',fitBrand);setInterval(()=>{const h=document.querySelector('header.top h1.foil');if(h&&h.dataset.fit!==h.textContent){h.dataset.fit=h.textContent;fitBrand()}},700);
+let fbT=0;addEventListener('resize',()=>{clearTimeout(fbT);fbT=setTimeout(fitBrand,300)});/* run 21: wait for the app's own resize work, else the name was left at full size (3 lines, cut with …) */setInterval(()=>{const h=document.querySelector('header.top h1.foil');if(h&&h.dataset.fit!==h.textContent){h.dataset.fit=h.textContent;fitBrand()}},700);
 
 /* ---------- amount unit: lakh (default, retail agents) or crore (SME agents). Stored values stay in rupees. ---------- */
 function AMTU(){try{const m=(typeof R!=='undefined'&&R.meta)||{};return m.unit==='cr'?'cr':'l'}catch(e){return 'l'}}
@@ -905,6 +908,30 @@ function RING_P2(){return (RINGTX[meta().lang]||RINGTX.en)[1]()}
 (()=>{const st=document.createElement('style');st.textContent=`.toast{background:rgba(22,24,28,.94)!important;color:#fff!important;border:1px solid rgba(255,214,120,.55);
 border-radius:999px!important;padding:10px 18px 10px 14px!important;box-shadow:0 6px 18px rgba(0,0,0,.35);pointer-events:none;
 max-width:calc(100vw - 32px);width:max-content;line-height:1.35;text-align:center}`;document.head.appendChild(st)})();
+
+/* ===== run 21: Drive-backup page help lines in the agent's language (they hold bold parts, so they can't be translated piece by piece) ===== */
+const BKTX={
+ en:[()=>`On iPhone: choose <b>Save to Files → Google Drive</b>. On Android: after saving, open <b>Files → Downloads</b>, press and hold the file, <b>Share → Drive</b>. Do this every Monday – the app reminds you.`,
+     u=>`The file opens in Google Sheets or Excel with tabs: Cases, Banks approached, Progress, Contacts, Wishes, Notes, Planner${u?', Earnings':''}. ${u?'':'Unlock Earnings first if you want them in the file.'}`],
+ kn:[()=>`iPhone ನಲ್ಲಿ: <b>Save to Files → Google Drive</b> ಆರಿಸಿ. Android ನಲ್ಲಿ: ಉಳಿಸಿದ ನಂತರ <b>Files → Downloads</b> ತೆರೆಯಿರಿ, ಫೈಲ್ ಅನ್ನು ಒತ್ತಿ ಹಿಡಿಯಿರಿ, ನಂತರ <b>Share → Drive</b>. ಇದನ್ನು ಪ್ರತಿ ಸೋಮವಾರ ಮಾಡಿ – ಆ್ಯಪ್ ನೆನಪಿಸುತ್ತದೆ.`,
+     u=>`ಫೈಲ್ Google Sheets ಅಥವಾ Excel ನಲ್ಲಿ ಈ ಟ್ಯಾಬ್‌ಗಳೊಂದಿಗೆ ತೆರೆಯುತ್ತದೆ: Cases, Banks approached, Progress, Contacts, Wishes, Notes, Planner${u?', Earnings':''}. ${u?'':'ಗಳಿಕೆಯೂ ಫೈಲ್‌ನಲ್ಲಿ ಬೇಕಾದರೆ, ಮೊದಲು PIN ಹಾಕಿ ಗಳಿಕೆ ತೆರೆಯಿರಿ.'}`],
+ hi:[()=>`iPhone पर: <b>Save to Files → Google Drive</b> चुनें। Android पर: सेव करने के बाद <b>Files → Downloads</b> खोलें, फ़ाइल को दबाकर रखें, फिर <b>Share → Drive</b>। यह हर सोमवार करें – ऐप याद दिलाएगा।`,
+     u=>`फ़ाइल Google Sheets या Excel में इन टैब के साथ खुलती है: Cases, Banks approached, Progress, Contacts, Wishes, Notes, Planner${u?', Earnings':''}। ${u?'':'कमाई भी फ़ाइल में चाहिए, तो पहले PIN डालकर कमाई खोलें।'}`],
+ ml:[()=>`iPhone-ൽ: <b>Save to Files → Google Drive</b> തിരഞ്ഞെടുക്കുക. Android-ൽ: സേവ് ചെയ്ത ശേഷം <b>Files → Downloads</b> തുറന്ന്, ഫയലിൽ അമർത്തിപ്പിടിച്ച് <b>Share → Drive</b>. ഇത് എല്ലാ തിങ്കളാഴ്ചയും ചെയ്യുക – ആപ്പ് ഓർമ്മിപ്പിക്കും.`,
+     u=>`ഫയൽ Google Sheets-ലോ Excel-ലോ ഈ ടാബുകളോടെ തുറക്കും: Cases, Banks approached, Progress, Contacts, Wishes, Notes, Planner${u?', Earnings':''}. ${u?'':'വരുമാനവും ഫയലിൽ വേണമെങ്കിൽ ആദ്യം PIN നൽകി വരുമാനം തുറക്കുക.'}`]};
+function BK_HOW(){return (BKTX[meta().lang]||BKTX.en)[0]()}
+function BK_TABS(u){return (BKTX[meta().lang]||BKTX.en)[1](u)}
+
+/* ===== run 21: Wishes list on phones — name + date were squeezed into a thin column beside the badge and two buttons
+   (Hindi 'शुभकामना दें' at 320 px put 'Priya / Sharma' and the date on 4 lines). On ≤430 px the buttons move to their own line. ===== */
+(function(){const st=document.createElement('style');st.textContent=`@media(max-width:430px){
+#view .card.list .item:has(> [data-wish]){flex-wrap:wrap;row-gap:8px;align-items:center}
+#view .card.list .item:has(> [data-wish]) > .grow{flex:1 1 60%;min-width:0}
+#view .card.list .item:has(> [data-wish]) > [data-wish]{margin-left:auto}}`;document.head.appendChild(st)})();
+
+/* run 21: restore button (the real file box is kept but hidden; the label opens it on iPhone and Android) */
+(function(){const st=document.createElement('style');st.textContent=`.lad-vh{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;overflow:hidden!important;pointer-events:none}
+.lad-rfbtn{display:flex!important;align-items:center;justify-content:center;width:100%;min-height:46px;margin-top:10px;font-size:16px;cursor:pointer;box-sizing:border-box}`;document.head.appendChild(st)})();
 
 /* ===== Loan Agent Desk i18n: English source strings -> Kannada / Hindi (draft v1, 6 Dec 2026; native check pending) =====
    Bank document names, loan types inside checklists, dates and people's names stay in English (banks use English names). */
@@ -1142,6 +1169,13 @@ I18N_ROWS.push(
 ["Hidden – find it later in More › Try with demo cases", "ಮರೆಮಾಡಲಾಗಿದೆ – ನಂತರ ಇನ್ನಷ್ಟು › ಡೆಮೊ ಕೇಸ್‌ಗಳೊಂದಿಗೆ ನೋಡಿ ನಲ್ಲಿ ಸಿಗುತ್ತದೆ", "छिपा दिया – बाद में और › डेमो केस के साथ देखें में मिलेगा"]);
 // run 16 (Gate-3): earnings, reminder sheet, search, alerts, case buttons
 I18N_ROWS.push(['Save case','ಕೇಸ್ ಉಳಿಸಿ','केस सेव करें'],['Discard this case','ಈ ಕೇಸ್ ಬಿಟ್ಟುಬಿಡಿ','यह केस हटाएँ'],['Tap again to delete this case','ಅಳಿಸಲು ಮತ್ತೆ ಒತ್ತಿ','हटाने के लिए फिर दबाएँ'],['Expected fee (₹)','ನಿರೀಕ್ಷಿತ ಶುಲ್ಕ (₹)','अपेक्षित फ़ीस (₹)'],['Due now (₹)','ಈಗ ಬಾಕಿ (₹)','अभी बाकी (₹)'],['Due by','ಬಾಕಿ ದಿನಾಂಕ','कब तक'],['Earned / received (₹)','ಬಂದ ಹಣ (₹)','मिला (₹)'],['Received on','ಬಂದ ದಿನಾಂಕ','मिलने की तारीख'],['e.g. 1% of sanction','ಉದಾ. ಮಂಜೂರಿನ 1%','जैसे मंज़ूरी का 1%'],['e.g. 25000','ಉದಾ. 25000','जैसे 25000'],['🔔 Make the phone ring','🔔 ಫೋನ್ ರಿಂಗ್ ಆಗುವಂತೆ ಮಾಡಿ','🔔 फ़ोन की घंटी लगाएँ'],['Add to iPhone Calendar','iPhone ಕ್ಯಾಲೆಂಡರ್‌ಗೆ ಸೇರಿಸಿ','iPhone कैलेंडर में जोड़ें'],['Add to Google Calendar instead','ಬದಲಿಗೆ Google ಕ್ಯಾಲೆಂಡರ್‌ಗೆ ಸೇರಿಸಿ','इसके बजाय Google कैलेंडर में जोड़ें'],['Case saved','ಕೇಸ್ ಉಳಿಸಲಾಗಿದೆ','केस सेव हुआ'],['Changes saved','ಬದಲಾವಣೆ ಉಳಿಸಲಾಗಿದೆ','बदलाव सेव हुए'],['Search everything','ಎಲ್ಲದರಲ್ಲೂ ಹುಡುಕಿ','सब में खोजें'],['Client, bank, phone, loan, birthday…','ಗ್ರಾಹಕ, ಬ್ಯಾಂಕ್, ಫೋನ್, ಸಾಲ, ಹುಟ್ಟುಹಬ್ಬ…','ग्राहक, बैंक, फ़ोन, लोन, जन्मदिन…'],['No match.','ಏನೂ ಸಿಗಲಿಲ್ಲ.','कुछ नहीं मिला।'],['Alerts for today','ಇಂದಿನ ಸೂಚನೆಗಳು','आज की सूचनाएँ'],['All clear. Nothing due today.','ಎಲ್ಲಾ ಸರಿ. ಇಂದು ಏನೂ ಬಾಕಿ ಇಲ್ಲ.','सब ठीक। आज कुछ बाकी नहीं।'],['Coming up this week','ಈ ವಾರ ಬರುವವು','इस हफ़्ते आने वाले'],['Pick documents for this case','ಈ ಕೇಸ್‌ಗೆ ದಾಖಲೆ ಆರಿಸಿ','इस केस के दस्तावेज़ चुनें'],['Ask client for pending documents','ಬಾಕಿ ದಾಖಲೆಗಳನ್ನು ಗ್ರಾಹಕರಿಂದ ಕೇಳಿ','ग्राहक से बाकी दस्तावेज़ माँगें'],['Wish today','ಇಂದು ಶುಭಾಶಯ ಕಳುಹಿಸಿ','आज शुभकामना भेजें'],['Send a wish','ಶುಭಾಶಯ ಕಳುಹಿಸಿ','शुभकामना भेजें'],['Add a bank','ಬ್ಯಾಂಕ್ ಸೇರಿಸಿ','बैंक जोड़ें'],['Bank name','ಬ್ಯಾಂಕ್ ಹೆಸರು','बैंक का नाम'],['Reminders','ಜ್ಞಾಪನೆಗಳು','रिमाइंडर'],['Try opening here','ಇಲ್ಲೇ ತೆರೆಯಲು ಪ್ರಯತ್ನಿಸಿ','यहीं खोलकर देखें'],['PDF files open best from the phone’s Files app.','ಫೋನ್‌ನ Files ಆ್ಯಪ್‌ನಿಂದ PDF ಚೆನ್ನಾಗಿ ತೆರೆಯುತ್ತದೆ.','PDF फ़ोन के Files ऐप से सबसे अच्छी खुलती हैं।'],['Open','ತೆರೆಯಿರಿ','खोलें'],['Calendar','ಕ್ಯಾಲೆಂಡರ್','कैलेंडर'],['Not saved','ಉಳಿಸಲಿಲ್ಲ','सेव नहीं हुआ']);
+/* run 21: backup page + three placeholders were still English in KN/HI/ML (draft, native check pending) */
+I18N_ROWS.push(['1. Every change saves instantly on this phone – no account, no server.','1. ಪ್ರತಿಯೊಂದು ಬದಲಾವಣೆ ಈ ಫೋನ್‌ನಲ್ಲೇ ತಕ್ಷಣ ಉಳಿಯುತ್ತದೆ – ಖಾತೆ ಬೇಡ, ಸರ್ವರ್ ಇಲ್ಲ.','1. हर बदलाव तुरंत इसी फ़ोन में सेव होता है – न कोई अकाउंट, न सर्वर।'],
+ ['2. Keep a readable Excel copy in your Google Drive with the button below. If the phone is lost or changed, restore from that file.','2. ಕೆಳಗಿನ ಬಟನ್‌ನಿಂದ ನಿಮ್ಮ Google Drive ನಲ್ಲಿ ಓದಬಹುದಾದ Excel ಪ್ರತಿ ಇಡಿ. ಫೋನ್ ಕಳೆದುಹೋದರೆ ಅಥವಾ ಬದಲಾದರೆ, ಆ ಫೈಲ್‌ನಿಂದ ಮರಳಿ ತನ್ನಿ.','2. नीचे के बटन से अपने Google Drive में पढ़ने लायक Excel कॉपी रखें। फ़ोन खो जाए या बदल जाए, तो उसी फ़ाइल से सब वापस लाएँ।'],
+ ['If anything is ever lost, choose the Excel (or older .json) backup here. It adds back every record; nothing is deleted.','ಏನಾದರೂ ಕಳೆದುಹೋದರೆ, Excel (ಅಥವಾ ಹಳೆಯ .json) ಬ್ಯಾಕಪ್ ಅನ್ನು ಇಲ್ಲಿ ಆರಿಸಿ. ಎಲ್ಲ ದಾಖಲೆಗಳು ಮರಳಿ ಸೇರುತ್ತವೆ; ಏನೂ ಅಳಿಸುವುದಿಲ್ಲ.','कभी कुछ खो जाए, तो यहाँ Excel (या पुराना .json) बैकअप चुनें। हर रिकॉर्ड वापस जुड़ जाता है; कुछ भी मिटता नहीं।'],
+ ['Remarks / query from bank','ಬ್ಯಾಂಕ್‌ನ ಟಿಪ್ಪಣಿ / ಪ್ರಶ್ನೆ','बैंक की टिप्पणी / सवाल'],
+ ['e.g. Renew office rent agreement, collect cheque from Mr. Rao','ಉದಾ. ಕಚೇರಿ ಬಾಡಿಗೆ ಒಪ್ಪಂದ ನವೀಕರಿಸಿ, ರಾವ್ ಅವರಿಂದ ಚೆಕ್ ಪಡೆಯಿರಿ','जैसे: ऑफ़िस का किराया एग्रीमेंट रिन्यू करें, राव जी से चेक लें'],
+ ['e.g. Suresh Kumar','ಉದಾ. ಸುರೇಶ್ ಕುಮಾರ್','जैसे: सुरेश कुमार'],['e.g. Suresh','ಉದಾ. ಸುರೇಶ್','जैसे: सुरेश'],['Choose backup file','ಬ್ಯಾಕಪ್ ಫೈಲ್ ಆರಿಸಿ','बैकअप फ़ाइल चुनें']);
 I18N_RX.push(
  [/^Overdue since (\d{1,2} [A-Z][a-z]{2} \d{4})(.*)$/,m=>`${m[1]} ರಿಂದ ತಡ${m[2]}`,m=>`${m[1]} से देर${m[2]}`],
  [/^in (\d+) days?$/,m=>`${m[1]} ದಿನಗಳಲ್ಲಿ`,m=>`${m[1]} दिन में`],
@@ -1307,6 +1341,12 @@ ML_ROWS.push(['No phone saved','ഫോൺ നമ്പർ ഇല്ല'],['Edit 
  ['Delete contact','കോൺടാക്റ്റ് ഡിലീറ്റ് ചെയ്യുക'],['e.g. SBI, Rajajinagar','ഉദാ: SBI, രാജാജിനഗർ'],['Bank','ബാങ്ക്']);
 // run 16 (Gate-3)
 ML_ROWS.push(['Save case','കേസ് സേവ് ചെയ്യുക'],['Discard this case','ഈ കേസ് ഒഴിവാക്കുക'],['Tap again to delete this case','ഡിലീറ്റ് ചെയ്യാൻ വീണ്ടും തൊടുക'],['Expected fee (₹)','പ്രതീക്ഷിക്കുന്ന ഫീസ് (₹)'],['Due now (₹)','ഇപ്പോൾ കിട്ടാനുള്ളത് (₹)'],['Due by','കിട്ടേണ്ട തീയതി'],['Earned / received (₹)','ലഭിച്ചത് (₹)'],['Received on','ലഭിച്ച തീയതി'],['e.g. 1% of sanction','ഉദാ. അനുമതി തുകയുടെ 1%'],['e.g. 25000','ഉദാ. 25000'],['🔔 Make the phone ring','🔔 ഫോൺ റിംഗ് ചെയ്യിക്കുക'],['Add to iPhone Calendar','iPhone കലണ്ടറിൽ ചേർക്കുക'],['Add to Google Calendar instead','പകരം Google കലണ്ടറിൽ ചേർക്കുക'],['Case saved','കേസ് സേവ് ചെയ്തു'],['Changes saved','മാറ്റങ്ങൾ സേവ് ചെയ്തു'],['Search everything','എല്ലാറ്റിലും തിരയുക'],['Client, bank, phone, loan, birthday…','ക്ലയന്റ്, ബാങ്ക്, ഫോൺ, ലോൺ, ജന്മദിനം…'],['No match.','ഒന്നും കിട്ടിയില്ല.'],['Alerts for today','ഇന്നത്തെ അറിയിപ്പുകൾ'],['All clear. Nothing due today.','എല്ലാം ശരി. ഇന്ന് ഒന്നും ബാക്കിയില്ല.'],['Coming up this week','ഈ ആഴ്ച വരുന്നവ'],['Pick documents for this case','ഈ കേസിനുള്ള രേഖകൾ തിരഞ്ഞെടുക്കുക'],['Ask client for pending documents','ബാക്കി രേഖകൾ ക്ലയന്റിനോട് ചോദിക്കുക'],['Wish today','ഇന്ന് ആശംസിക്കുക'],['Send a wish','ആശംസ അയയ്ക്കുക'],['Add a bank','ബാങ്ക് ചേർക്കുക'],['Bank name','ബാങ്കിന്റെ പേര്'],['Reminders','ഓർമ്മപ്പെടുത്തലുകൾ'],['Try opening here','ഇവിടെ തുറന്നുനോക്കുക'],['PDF files open best from the phone’s Files app.','PDF ഫോണിലെ Files ആപ്പിൽ നിന്ന് നന്നായി തുറക്കും.'],['Open','തുറക്കുക'],['Calendar','കലണ്ടർ']);
+/* run 21 */ML_ROWS.push(['1. Every change saves instantly on this phone – no account, no server.','1. ഓരോ മാറ്റവും ഈ ഫോണിൽ ഉടൻ സേവ് ആകും – അക്കൗണ്ടില്ല, സർവറില്ല.'],
+ ['2. Keep a readable Excel copy in your Google Drive with the button below. If the phone is lost or changed, restore from that file.','2. താഴെയുള്ള ബട്ടൺ ഉപയോഗിച്ച് നിങ്ങളുടെ Google Drive-ൽ വായിക്കാവുന്ന ഒരു Excel പകർപ്പ് സൂക്ഷിക്കുക. ഫോൺ നഷ്ടപ്പെടുകയോ മാറ്റുകയോ ചെയ്താൽ ആ ഫയലിൽ നിന്ന് എല്ലാം തിരികെ കൊണ്ടുവരുക.'],
+ ['If anything is ever lost, choose the Excel (or older .json) backup here. It adds back every record; nothing is deleted.','എന്തെങ്കിലും നഷ്ടപ്പെട്ടാൽ, Excel (അല്ലെങ്കിൽ പഴയ .json) ബാക്കപ്പ് ഇവിടെ തിരഞ്ഞെടുക്കുക. എല്ലാ രേഖകളും തിരികെ ചേരും; ഒന്നും മായില്ല.'],
+ ['Remarks / query from bank','ബാങ്കിന്റെ കുറിപ്പ് / ചോദ്യം'],
+ ['e.g. Renew office rent agreement, collect cheque from Mr. Rao','ഉദാ. ഓഫീസ് വാടക കരാർ പുതുക്കുക, റാവുവിൽ നിന്ന് ചെക്ക് വാങ്ങുക'],
+ ['e.g. Suresh Kumar','ഉദാ. സുരേഷ് കുമാർ'],['e.g. Suresh','ഉദാ. സുരേഷ്'],['Choose backup file','ബാക്കപ്പ് ഫയൽ തിരഞ്ഞെടുക്കുക']);
 I18N.ml={};ML_ROWS.forEach(([e,m])=>{I18N.ml[e]=m});
 const ML_RX=[
  [/^(\d+) sent · (\d+) sanctioned$/,m=>`${m[1]} അയച്ചു · ${m[2]} അനുവദിച്ചു`],
@@ -1907,9 +1947,9 @@ function vData(){const last=meta().lastBackup;const days=last?Math.round((pd(tod
  <div class="row" style="gap:12px"><span class="tico" style="width:44px;height:44px;border-radius:12px;background:#e9f0e3;color:#1d6b2f;display:grid;place-items:center">${svg('save')}</span><div class="grow"><b>Your data is private to this phone</b><div class="mut">1. Every change saves instantly on this phone – no account, no server.<br>2. Keep a readable Excel copy in your Google Drive with the button below. If the phone is lost or changed, restore from that file.</div></div></div>
  <p class="mut" style="margin-top:10px">Last Excel backup: <b style="color:var(--gold2)">${last?nice(last)+(days?` (${days} day${days===1?'':'s'} ago)`:' (today)'):'never'}</b></p>
  <button class="btn gold" id="bkx" style="width:100%;min-height:48px;font-size:16px">Save Excel backup (for Google Drive)</button>
- <p class="mut" style="font-size:13px;margin-top:8px">On iPhone: choose <b>Save to Files → Google Drive</b>. On Android: after saving, open <b>Files → Downloads</b>, press and hold the file, <b>Share → Drive</b>. Do this every Monday – the app reminds you.</p>
- <p class="mut" style="font-size:13px">The file opens in Google Sheets or Excel with tabs: Cases, Banks approached, Progress, Contacts, Wishes, Notes, Planner${unlocked()?', Earnings':''}. ${unlocked()?'':'Unlock Earnings first if you want them in the file.'}</p></div>
- <div class="card"><b>Restore</b><p class="mut">If anything is ever lost, choose the Excel (or older .json) backup here. It adds back every record; nothing is deleted.</p><input type="file" id="rf" accept=".xlsx,.json,application/json"></div>`}
+ <p class="mut" style="font-size:13px;margin-top:8px" data-notr>${BK_HOW()}</p>
+ <p class="mut" style="font-size:13px" data-notr>${BK_TABS(unlocked())}</p></div>
+ <div class="card"><b>Restore</b><p class="mut">If anything is ever lost, choose the Excel (or older .json) backup here. It adds back every record; nothing is deleted.</p><label for="rf" class="btn ghost lad-rfbtn">Choose backup file</label><input type="file" id="rf" class="lad-vh" accept=".xlsx,.json,application/json"></div>`}
 
 /* ---------- binding ---------- */
 let dict=null,dictT=null;
