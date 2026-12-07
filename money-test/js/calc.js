@@ -335,8 +335,20 @@
     const lk = Number.isFinite(Number(v.lk)) && Number(v.lk) > 0 ? Math.round(Number(v.lk)) : 0;
     return kids.length || pin ? { pin, kids, on, lk } : null;
   }
+
+  /* Stage F1: period sums + CSV (Excel) text. period = 'YYYY-MM' or 'YYYY' */
+  function inPeriod(date, period) { return typeof date === 'string' && typeof period === 'string' && date.slice(0, period.length) === period }
+  function periodSum(entries, period) {
+    const out = { inc: 0, sp: 0, by: {}, months: {}, n: 0 };
+    (Array.isArray(entries) ? entries : []).forEach(e => { if (!e || (e.type !== 'in' && e.type !== 'sp') || !inPeriod(e.date, period)) return; const a = Number(e.amt); if (!(a > 0)) return; const m = e.date.slice(0, 7); const M = out.months[m] || (out.months[m] = { inc: 0, sp: 0 }); out.n++;
+      if (e.type === 'in') { out.inc = r2(out.inc + a); M.inc = r2(M.inc + a) } else { out.sp = r2(out.sp + a); M.sp = r2(M.sp + a); out.by[e.cat] = r2((out.by[e.cat] || 0) + a) } });
+    out.save = r2(out.inc - out.sp); out.pct = out.inc > 0 ? Math.round(out.save / out.inc * 100) : null; return out;
+  }
+  /* one CSV cell: quote always; a cell that starts with = + - @ tab or CR gets a leading ' so Excel never runs it as a formula */
+  function csvCell(v) { if (typeof v === 'number') return isFinite(v) ? String(v) : ''; let s = v == null ? '' : String(v); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"' }
+  function csvText(rows) { return '﻿' + rows.map(r => r.map(csvCell).join(',')).join('\r\n') + '\r\n' }
   function kidGate(seed) { const s = Math.abs(Math.floor(Number(seed) || 0)); return [12 + s % 18, 3 + Math.floor(s / 18) % 7] }
 
-  const api = { emi, sip, fd, rd, simple, compound, inflation, goalSip, emergency, retirement, budgetLevel, goalPlan, nextDue, daysBetween, healthScore, savePct, weekStart, potSeries, whatCut, whatMore, whatPrepay, whatDelay, whatWait, hcScore, HCQ, HCAREAS, qzPerm, qzClean, qzSum, coachTips, CHN, CHK, NWN, chState, chClean, addDaysIso, KIDMAX, KIDITEMS, KIDEMO, KIN, KOUT, kidBal, kidsClean, kidGate };
+  const api = { emi, sip, fd, rd, simple, compound, inflation, goalSip, emergency, retirement, budgetLevel, goalPlan, nextDue, daysBetween, healthScore, savePct, weekStart, potSeries, whatCut, whatMore, whatPrepay, whatDelay, whatWait, hcScore, HCQ, HCAREAS, qzPerm, qzClean, qzSum, coachTips, CHN, CHK, NWN, chState, chClean, addDaysIso, KIDMAX, KIDITEMS, KIDEMO, KIN, KOUT, kidBal, kidsClean, inPeriod, periodSum, csvCell, csvText, kidGate };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.FMCalc = api;
 })(typeof self !== 'undefined' ? self : this);

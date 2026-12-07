@@ -964,9 +964,59 @@ V.report = () => {
   <div class="banner" style="cursor:default;margin-bottom:0;background:${sav >= 0 ? '#E3F4F1' : '#FFE9E6'};border-color:${sav >= 0 ? '#BFE3DC' : '#F5C6C0'}"><span class="e">${sav >= 0 ? '🌱' : '⚠️'}</span><span>${esc(sav >= 0 ? t('saving') : t('overspent'))}: <b>${rupee(Math.abs(sav))}</b></span></div></div>
   ${compareCard(monthSel)}
   <div class="card"><h2>🍩 ${esc(t('byCat'))}</h2><div class="donut" style="margin-top:8px">${donut(parts)}<div class="legend">${parts.length ? parts.map((p, i) => `<div><i style="background:${COLORS[i % COLORS.length]}"></i><span>${esc(p[0] === 'other*' ? catName('other') : catInfo(p[0])[1] + ' ' + catName(p[0]))}</span><b>${rupee(p[1])}</b></div>`).join('') : `<div class="muted">${esc(t('noMonth'))}</div>`}</div></div></div>
-  <button class="btn gold full" id="rShare" type="button">📤 ${esc(t('shareReport'))}</button>`;
+  <button class="btn gold full" id="rShare" type="button">📤 ${esc(t('shareReport'))}</button>
+  <div class="card" id="expCard" style="margin-top:14px"><h2>🖨️ ${esc(t('pdfH'))}</h2>
+  <div class="seg" id="pSeg" style="margin-top:8px">${[['m', monName(monthSel)], ['y', t('rpYear', monthSel.slice(0, 4))]].map(([k, w]) => `<button type="button" data-pp="${k}" class="${repP === k ? 'on' : ''}" aria-pressed="${repP === k}">${esc(w)}</button>`).join('')}</div>
+  <div class="expb"><button class="btn" id="pPdf" type="button">📄 ${esc(t('pdfBtn'))}</button><button class="btn line" id="pCsv" type="button">📊 ${esc(t('csvBtn'))}</button></div>
+  <p class="muted exptip">${esc(t('pdfTip'))}</p></div>`;
 };
-V.report.mount = r => { monthNav(r); r.querySelector('#rShare').onclick = shareReport };
+let repP = 'm';
+const repPeriod = () => repP === 'y' ? monthSel.slice(0, 4) : monthSel;
+V.report.mount = r => { monthNav(r); r.querySelector('#rShare').onclick = shareReport;
+  r.querySelectorAll('#pSeg button').forEach(b => b.onclick = () => { repP = b.dataset.pp; render() });
+  r.querySelector('#pPdf').onclick = () => printReport(repPeriod()); r.querySelector('#pCsv').onclick = () => exportCsv(repPeriod()) };
+/* Stage F1: PDF report (phone's own print -> 'Save as PDF', free) + Excel (CSV) file */
+const pEntries = period => D.entries().filter(e => C.inPeriod(e.date, period)).sort((a, b) => (a.date + a.at) > (b.date + b.at) ? 1 : -1);
+const dayShort = iso => { const [Y, M, Dd] = iso.split('-').map(Number); return `${Dd} ${t('months_')[M - 1]}` };
+const catLbl = (k, inc) => k === 'other*' ? catName('other') : catInfo(k, inc)[1] + ' ' + catName(k, inc);
+function reportDoc(period) {
+  const yr = period.length === 4, S = C.periodSum(D.entries(), period), L = pEntries(period), sav = S.save;
+  const title = yr ? `${t('rYearT')} · ${period}` : `${t('reportTitle')} · ${monName(period)}`;
+  const tbl = (head, rows, foot, txt) => `<table><thead><tr>${head.map((h, i) => `<th${i && !(txt || []).includes(i) ? ' class="n"' : ''}>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody>${foot ? `<tfoot>${foot}</tfoot>` : ''}</table>`;
+  const td = (v, cls) => `<td${cls ? ` class="${cls}"` : ''}>${v}</td>`;
+  let h = `<div class="pdh"><img src="icon-192.png" alt="" width="44" height="44"><div class="pdn"><b>${esc(t('appName'))}</b><small>${esc(t('appTag'))}</small></div><div class="pdr"><b>${esc(title)}</b><small>${esc(t('rMade', dayShort(today()) + ' ' + today().slice(0, 4)))}</small></div></div>
+  <div class="pds"><div class="pi"><small>${esc(t('income'))}</small><b>${rupee(S.inc)}</b></div><div class="ps"><small>${esc(t('spent'))}</small><b>${rupee(S.sp)}</b></div><div class="${sav >= 0 ? 'pi' : 'ps'}"><small>${esc(sav >= 0 ? t('rSaved') : t('overspent'))}</small><b>${rupee(Math.abs(sav))}</b></div>${S.pct != null && S.pct >= 0 ? `<div class="pg"><small>${esc(t('rSavePct'))}</small><b>${S.pct}%</b></div>` : ''}</div>`;
+  if (yr) {
+    const rows = []; for (let i = 1; i <= 12; i++) { const m = `${period}-${pad(i)}`, M = S.months[m]; if (!M) continue; const sv = M.inc - M.sp; rows.push(`<tr>${td(esc(t('months_')[i - 1]))}${td(rupee(M.inc), 'n')}${td(rupee(M.sp), 'n')}${td((sv < 0 ? '−' : '') + rupee(Math.abs(sv)), 'n ' + (sv < 0 ? 'neg' : 'pos'))}</tr>`) }
+    h += `<h3>📅 ${esc(t('rMonthly'))}</h3>` + tbl([t('rMonth'), t('income'), t('spent'), t('rSaved')], rows, `<tr>${td(esc(t('rTotal')))}${td(rupee(S.inc), 'n')}${td(rupee(S.sp), 'n')}${td((sav < 0 ? '−' : '') + rupee(Math.abs(sav)), 'n ' + (sav < 0 ? 'neg' : 'pos'))}</tr>`);
+  } else {
+    const B = D.budgetFor(period);
+    if (B && Object.keys(B).length) { let tb = 0, ts = 0; const rows = Object.keys(B).concat(Object.keys(S.by).filter(k => !(k in B))).map(k => { const b = Number(B[k]) || 0, sp = S.by[k] || 0; tb += b; ts += sp; const lf = b - sp; return `<tr>${td(esc(catLbl(k)))}${td(b ? rupee(b) : '—', 'n')}${td(rupee(sp), 'n')}${td(b ? esc(lf >= 0 ? t('rLeft') : t('rOver')) + ' ' + rupee(Math.abs(lf)) : '—', 'n ' + (b ? lf >= 0 ? 'pos' : 'neg' : ''))}</tr>` });
+      h += `<h3>🎯 ${esc(t('rBudCheck'))}</h3>` + tbl([t('category'), t('budget'), t('spent'), t('left')], rows, `<tr>${td(esc(t('rTotal')))}${td(rupee(tb), 'n')}${td(rupee(ts), 'n')}${td(esc(tb - ts >= 0 ? t('rLeft') : t('rOver')) + ' ' + rupee(Math.abs(tb - ts)), 'n ' + (tb - ts >= 0 ? 'pos' : 'neg'))}</tr>`) }
+  }
+  const cats = Object.entries(S.by).sort((a, b) => b[1] - a[1]);
+  if (cats.length) h += `<h3>🍩 ${esc(t('byCat'))}</h3>` + tbl([t('category'), t('rAmt'), t('rShare')], cats.map(([k, v]) => `<tr>${td(esc(catLbl(k)))}${td(rupee(v, 1), 'n')}${td(Math.round(v / S.sp * 100) + '%', 'n')}</tr>`), `<tr>${td(esc(t('rTotal')))}${td(rupee(S.sp, 1), 'n')}${td('100%', 'n')}</tr>`);
+  if (!yr && L.length) h += `<h3>📒 ${esc(t('qEntries'))}</h3>` + tbl([t('date'), t('category'), t('rNote'), t('payBy'), t('rAmt')], L.map(e => { const inc = e.type === 'in'; return `<tr>${td(esc(dayShort(e.date)))}${td(esc(catLbl(e.cat, inc)))}${td(esc(e.note || ''), 'nt')}${td(e.pay ? esc(t(e.pay)) : '')}${td((inc ? '+' : '') + rupee(e.amt, 1), 'n ' + (inc ? 'pos' : ''))}</tr>` }), '', [1, 2, 3]);
+  if (yr) h += `<p class="pnote">📊 ${esc(t('rYearNote'))}</p>`;
+  const G = D.goals(); if (G.length) h += `<h3>🌱 ${esc(t('goalsTitle'))}</h3>` + tbl([t('goalsTitle'), t('rSaved'), '%'], G.map(g => `<tr>${td(esc((g.emoji || '🎯') + ' ' + g.name))}${td(esc(t('rGoalOf', rupee(g.saved), rupee(g.target))), 'n')}${td(Math.min(100, Math.round((g.saved || 0) / g.target * 100)) + '%', 'n')}</tr>`));
+  return h + `<div class="pdf">🔒 ${esc(t('rFoot'))}<br>worldofwondersstudio.com/money/</div>`;
+}
+function printReport(period) {
+  if (!pEntries(period).length) return toast(t('pNone'));
+  const old = $('#printDoc'); if (old) old.remove();
+  const el = document.createElement('div'); el.id = 'printDoc'; el.lang = lang; el.innerHTML = reportDoc(period); document.body.appendChild(el); document.body.classList.add('printing');
+  const t0 = document.title; document.title = 'family-budget-' + period;
+  const done = () => { removeEventListener('afterprint', done); document.title = t0; document.body.classList.remove('printing'); el.remove() };
+  addEventListener('afterprint', done);
+  setTimeout(() => { try { window.print() } catch (x) { done() } }, 60);
+}
+function exportCsv(period) {
+  const L = pEntries(period); if (!L.length) return toast(t('pNone'));
+  const S = C.periodSum(L, period);
+  const rows = [[t('date'), t('rType'), t('category'), t('rAmt'), t('payBy'), t('rNote')]].concat(L.map(e => { const inc = e.type === 'in'; return [e.date, inc ? t('income') : t('spent'), catName(e.cat, inc), Math.round(e.amt * 100) / 100, e.pay ? t(e.pay) : '', e.note || ''] }),
+    [[]], [[t('income'), '', '', S.inc]], [[t('spent'), '', '', S.sp]], [[S.save >= 0 ? t('rSaved') : t('overspent'), '', '', Math.abs(S.save)]]);
+  saveBlob(new Blob([C.csvText(rows)], { type: 'text/csv' }), 'family-budget-' + period + '.csv', true, t('appName')).then(d => { if (d) toast(t('csvOk') + ' ✔') });
+}
 async function shareReport() {
   const { T, parts } = reportParts(monthSel); const W1 = 1080, H1 = 1350; const cv = document.createElement('canvas'); cv.width = W1; cv.height = H1; const x = cv.getContext('2d');
   try { await document.fonts.ready } catch (e) {}
