@@ -245,6 +245,25 @@
     return { score, level, areas, weak };
   }
 
-  const api = { emi, sip, fd, rd, simple, compound, inflation, goalSip, emergency, retirement, budgetLevel, goalPlan, nextDue, daysBetween, healthScore, savePct, weekStart, potSeries, whatCut, whatMore, whatPrepay, whatDelay, whatWait, hcScore, HCQ, HCAREAS };
+
+  // Stage D2: money test — answer order per question (same in every language), topic summary, stored-result cleaning
+  const QZP = [[0, 1, 2], [1, 0, 2], [1, 2, 0], [2, 0, 1], [0, 2, 1], [2, 1, 0]];
+  const qzPerm = (ti, qi) => QZP[(ti * 7 + qi * 3) % 6].slice();
+  const qzIso = d => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d);
+  function qzClean(v, ids) {
+    if (!v || typeof v !== 'object' || Array.isArray(v)) return null;
+    const t = {}; const tv = v.t && typeof v.t === 'object' && !Array.isArray(v.t) ? v.t : {};
+    ids.forEach(id => { const x = tv[id]; if (x && Number.isInteger(x.b) && x.b >= 0 && x.b <= 5 && qzIso(x.at)) t[id] = { b: x.b, at: x.at } });
+    const q = v.q && Number.isInteger(v.q.s) && v.q.s >= 0 && v.q.s <= ids.length && qzIso(v.q.at) ? { s: v.q.s, at: v.q.at } : null;
+    return Object.keys(t).length || q ? { t, q } : null;
+  }
+  function qzSum(v, ids) {
+    const c = qzClean(v, ids); const done = c ? ids.filter(id => c.t[id]) : [];
+    const right = done.reduce((a, id) => a + c.t[id].b, 0), max = done.length * 5;
+    const pct = max ? Math.round(right / max * 100) : 0;
+    return { done: done.length, right, max, pct, level: !max ? -1 : pct >= 80 ? 3 : pct >= 60 ? 2 : pct >= 40 ? 1 : 0 };
+  }
+
+  const api = { emi, sip, fd, rd, simple, compound, inflation, goalSip, emergency, retirement, budgetLevel, goalPlan, nextDue, daysBetween, healthScore, savePct, weekStart, potSeries, whatCut, whatMore, whatPrepay, whatDelay, whatWait, hcScore, HCQ, HCAREAS, qzPerm, qzClean, qzSum };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.FMCalc = api;
 })(typeof self !== 'undefined' ? self : this);

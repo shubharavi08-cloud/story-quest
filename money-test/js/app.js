@@ -10,7 +10,7 @@ const store = {
   set(k, v) { try { localStorage.setItem(PFX + k, JSON.stringify(v)) } catch (e) { toast('Storage full') } },
   del(k) { try { localStorage.removeItem(PFX + k) } catch (e) {} }
 };
-const KEYS = ['entries', 'budgets', 'goals', 'bills', 'meta', 'mycats', 'hc'];
+const KEYS = ['entries', 'budgets', 'goals', 'bills', 'meta', 'mycats', 'hc', 'quiz'];
 let lang = store.get('lang', null) || ((navigator.language || '').startsWith('hi') ? 'hi' : (navigator.language || '').startsWith('kn') ? 'kn' : 'en');
 const t = (k, ...a) => { const v = (W[lang] && W[lang][k] !== undefined) ? W[lang][k] : W.en[k]; return typeof v === 'function' ? v(...a) : v };
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
@@ -212,8 +212,9 @@ V.money = () => {
 V.learn = () => `<div class="ptitle"><h1>${esc(t('learnTitle'))}</h1><p>${esc(t('learnSub'))}</p></div>
   <div class="card"><a class="mi" href="#calc" id="lCalc"><span class="ci c4">🧮</span><span class="tx">${esc(t('qCalc'))}<small>${esc(t('calcList'))}</small></span><span class="arr">›</span></a>
   <a class="mi" href="#whatif" id="lWhat"><span class="ci c5">🔮</span><span class="tx">${esc(t('wiTitle'))}<small>${esc(t('wiList'))}</small></span><span class="arr">›</span></a>
-  <a class="mi" href="#hcheck" id="lHc"><span class="ci c3">🩺</span><span class="tx">${esc(t('hcTitle'))}<small id="lHcSub">${esc(hcSub())}</small></span><span class="arr">›</span></a></div>
-  <div class="card soon"><h2>⏳ ${esc(t('soonTitle'))}</h2>${t('soonList').map((x, i) => `<div class="srow"><span class="ci">${['📝', '💬'][i]}</span><span>${esc(x)}</span></div>`).join('')}</div>`;
+  <a class="mi" href="#hcheck" id="lHc"><span class="ci c3">🩺</span><span class="tx">${esc(t('hcTitle'))}<small id="lHcSub">${esc(hcSub())}</small></span><span class="arr">›</span></a>
+  <a class="mi" href="#mtest" id="lMt"><span class="ci c6">📝</span><span class="tx">${esc(t('mtTitle'))}<small id="lMtSub">${esc(mtSub())}</small></span><span class="arr">›</span></a></div>
+  <div class="card soon"><h2>⏳ ${esc(t('soonTitle'))}</h2>${t('soonList').map((x, i) => `<div class="srow"><span class="ci">${['💬'][i]}</span><span>${esc(x)}</span></div>`).join('')}</div>`;
 
 /* Stage D1: money health check questionnaire (10 questions, score /100, 5 areas, how to improve). Last result kept in fm_hc */
 const hcSaved = () => { const v = store.get('hc', null); return v && C.hcScore(v.a) && /^\d{4}-\d{2}-\d{2}$/.test(v.at || '') ? v : null };
@@ -257,6 +258,73 @@ V.hcheck.mount = r => {
   const pv = r.querySelector('#hcPrev'); if (pv) pv.onclick = () => { hcI = Math.max(0, hcI - 1); render(); top() };
   const ag = r.querySelector('#hcAgain'); if (ag) ag.onclick = () => { hcA = []; hcI = 0; render(); top() };
   const eg = r.querySelector('[data-go=save]'); if (eg) eg.onclick = () => { calcTab = 'emg'; calcJump = true };
+};
+
+/* Stage D2: money test — 12 topics x 5 questions (easy/medium/hard), instant answer + why, topic best + quick test kept in fm_quiz */
+const Q = window.FMQ, QIDS = Q.T.map(x => x[0]);
+const qz = () => C.qzClean(store.get('quiz', null), QIDS) || { t: {}, q: null };
+const qT = id => (Q[lang] || Q.en)[id] || Q.en[id];
+function mtSub() { const S = C.qzSum(store.get('quiz', null), QIDS); return S.done ? t('mtSumTx', S.done, S.pct) : t('mtList') }
+// mtMode: '' (start) | 'quick' | topic id; mtL = list of [topicIndex, questionIndex]; mtA = picked original answer index (0 = right)
+let mtMode = '', mtL = [], mtI = 0, mtA = [];
+const mtStart = mode => { mtMode = mode; mtI = 0; mtA = []; const ti = QIDS.indexOf(mode); mtL = mode === 'quick' ? QIDS.map((_, i) => [i, i % 5]) : [0, 1, 2, 3, 4].map(k => [ti, k]) };
+const mtRight = () => mtA.filter(x => x === 0).length;
+V.mtest = () => {
+  const N = mtL.length;
+  if (mtMode && mtI < N) {
+    const [ti, qi] = mtL[mtI], id = QIDS[ti], T = qT(id), q = T.q[qi], pick = mtA[mtI], done = pick !== undefined, P = C.qzPerm(ti, qi);
+    return `<div class="hcq mtq" id="mtQ" data-i="${mtI}"><div class="hcpro"><span id="mtN">${esc(t('mtQn', mtI + 1, N))}</span><span class="chipa lv${Q.L[qi]}" id="mtLv">${esc(t('mtLv')[Q.L[qi]])}</span></div>
+    <div class="pm hcbar"><i style="width:${Math.round((mtI + (done ? 1 : 0)) / N * 100)}%"></i></div>
+    <div class="card hcard"><div class="mttop"><span class="ci" style="background:${Q.T[ti][2]}">${Q.T[ti][1]}</span><b>${esc(T.n)}</b></div><h2 class="hqt" id="mtText">${esc(q[0])}</h2>
+    <div class="hcopts" id="mtOpts">${P.map((k, j) => `<button type="button" class="hco${done ? (k === 0 ? ' ok' : k === pick ? ' bad' : ' dim') : ''}" data-k="${k}"${done ? ' disabled' : ''}><span class="dot">${done && k === 0 ? '✔' : done && k === pick ? '✘' : 'ABC'[j]}</span><span>${esc(q[1][k])}</span></button>`).join('')}</div>
+    ${done ? `<div class="mtwhy ${pick === 0 ? 'ok' : 'bad'}" id="mtWhy"><b>${pick === 0 ? '✔ ' + esc(t('mtRight')) : '✘ ' + esc(t('mtWrong'))}</b>${pick === 0 ? '' : `<p class="ans">${esc(t('mtAnsIs'))} <b>${esc(q[1][0])}</b></p>`}<p>${esc(q[2])}</p></div>` : ''}</div>
+    ${done ? `<button class="btn gold full" id="mtNext" type="button">${esc(mtI + 1 < N ? t('mtNext') : t('mtSee'))} ›</button>` : ''}</div>`;
+  }
+  if (mtMode && mtI >= N) {
+    const R = mtRight(), quick = mtMode === 'quick', lv = R === N ? 2 : R >= Math.ceil(N * 0.6) ? 1 : 0, col = ['#D6453D', '#E8A000', '#1E9E62'][lv];
+    const head = `<div class="ptitle"><h1>📝 ${esc(quick ? t('mtQuick') : qT(mtMode).n)}</h1></div>
+    <div class="card hcres" id="mtRes"><div class="hbig"><span class="hr">${ring(R / N, col)}<b id="mtScore">${R}</b></span><div><b class="lv" id="mtMsg" style="color:${['var(--over)', '#B36B00', 'var(--ok)'][lv]}">${esc(quick && R === N ? t('mtAllRight') : t('mtMsg')[lv])}</b><small id="mtOf">${esc(t('mtScore', R, N))}</small></div></div>`;
+    let body;
+    if (quick) {
+      const wrong = mtL.filter((_, i) => mtA[i] !== 0).map(x => x[0]);
+      body = `<div class="mtlist" id="mtRows">${mtL.map(([ti], i) => `<div class="mtrow ${mtA[i] === 0 ? 'ok' : 'bad'}" data-row="${QIDS[ti]}"><span class="ci" style="background:${Q.T[ti][2]}">${Q.T[ti][1]}</span><span class="nm">${esc(qT(QIDS[ti]).n)}</span><b>${mtA[i] === 0 ? '✔' : '✘'}</b></div>`).join('')}</div></div>
+      ${wrong.length ? `<div class="card" id="mtTips"><h2>💡 ${esc(t('mtWrongT'))}</h2>${wrong.map(ti => `<div class="hctip" data-tk="${QIDS[ti]}"><b>${Q.T[ti][1]} ${esc(qT(QIDS[ti]).n)}</b><p>${esc(qT(QIDS[ti]).tip)}</p><button class="btn line sm" type="button" data-prac="${QIDS[ti]}">${esc(t('mtPractise'))} ›</button></div>`).join('')}</div>` : ''}`;
+    } else body = `</div><div class="card" id="mtTips"><h2>💡 ${esc(t('mtLearnH'))}</h2><div class="hctip" data-tk="${mtMode}"><p>${esc(qT(mtMode).tip)}</p></div></div>`;
+    return head + body + `<p class="note" id="mtNote">ℹ️ ${esc(t('mtNote'))}</p>
+    <div class="btns"><button class="btn line" id="mtAgain" type="button">↻ ${esc(t('mtAgain'))}</button><button class="btn gold" id="mtAll" type="button">${esc(t('mtAll'))}</button></div>`;
+  }
+  const S = qz(), sum = C.qzSum(S, QIDS);
+  return `<div class="ptitle"><h1>📝 ${esc(t('mtTitle'))}</h1></div>
+  <div class="card hcin" id="mtIntro"><div class="hcart" aria-hidden="true"><span>📝</span><span>💡</span><span>🏆</span></div><p class="lead">${esc(t('mtIntro'))}</p>
+  <ul class="hcpts">${t('mtPts').map((x, i) => `<li><span>${['📚', '📶', '🔒'][i]}</span>${esc(x)}</li>`).join('')}</ul>
+  ${sum.done ? `<div class="mtsum" id="mtSum"><b>${esc(t('mtSum'))}</b><span>${esc(t('mtSumTx', sum.done, sum.pct))}</span></div>` : ''}
+  <button class="btn gold full" id="mtQuick" type="button">⚡ ${esc(t('mtQuick'))} ›</button><p class="hclast">${esc(S.q ? t('mtQuickLast', S.q.s, dayLabel(S.q.at)) : t('mtQuickSub'))}</p></div>
+  <h2 class="sech">${esc(t('mtTopics'))}</h2>
+  <div class="hub mtgrid" id="mtTopics">${Q.T.map(([id, ic, bg]) => { const r = S.t[id]; return `<button type="button" class="htile mtt" data-topic="${id}"><span class="ic" style="background:${bg}">${ic}</span><b>${esc(qT(id).n)}</b><small class="${r ? (r.b >= 4 ? 'good' : '') : ''}">${esc(r ? t('mtBest', r.b) : t('mtNotDone'))}</small>${r ? `<i class="stars" aria-hidden="true">${'★'.repeat(r.b)}${'☆'.repeat(5 - r.b)}</i>` : ''}</button>` }).join('')}</div>`;
+};
+V.mtest.mount = r => {
+  const top = () => scrollTo(0, 0), go = m => { mtStart(m); render(); top() };
+  const qk = r.querySelector('#mtQuick'); if (qk) qk.onclick = () => go('quick');
+  r.querySelectorAll('[data-topic]').forEach(b => b.onclick = () => go(b.dataset.topic));
+  r.querySelectorAll('#mtOpts .hco').forEach(b => b.onclick = () => {
+    if (mtA[mtI] !== undefined) return; mtA[mtI] = Number(b.dataset.k); render();
+    // bring the answer + why box into view (header ~70 px, bottom bar ~90 px); if it all fits, show Next too
+    const y = $('#mtWhy'), nx = $('#mtNext'); if (!y) return; const sm = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    const r = y.getBoundingClientRect(), nb = nx ? nx.getBoundingClientRect().bottom : r.bottom, room = innerHeight - 90;
+    if (nb > room) scrollTo({ top: scrollY + Math.min(nb - room + 10, r.top - 80), behavior: sm });
+  });
+  const nx = r.querySelector('#mtNext'); if (nx) nx.onclick = () => {
+    mtI++;
+    if (mtI >= mtL.length) {
+      const S = qz(), R = mtRight();
+      if (mtMode === 'quick') S.q = { s: R, at: today() }; else S.t[mtMode] = { b: Math.max(R, S.t[mtMode] ? S.t[mtMode].b : 0), at: today() };
+      store.set('quiz', S);
+    }
+    render(); top();
+  };
+  const ag = r.querySelector('#mtAgain'); if (ag) ag.onclick = () => go(mtMode);
+  const al = r.querySelector('#mtAll'); if (al) al.onclick = () => { mtMode = ''; render(); top() };
+  r.querySelectorAll('[data-prac]').forEach(b => b.onclick = () => go(b.dataset.prac));
 };
 
 /* add / edit entry */
@@ -586,7 +654,7 @@ V.more.mount = r => {
   r.querySelector('#mReset').onclick = async () => { if (await ask(t('resetAsk'), t('del'), true)) { KEYS.forEach(k => store.del(k)); toast(t('resetOk')); location.hash = '#home'; render() } };
 };
 async function backup() {
-  const data = { app: 'family-money', v: 1, at: new Date().toISOString() }; KEYS.forEach(k => data[k] = store.get(k, k === 'hc' ? null : k === 'budgets' || k === 'meta' ? {} : []));
+  const data = { app: 'family-money', v: 1, at: new Date().toISOString() }; KEYS.forEach(k => data[k] = store.get(k, k === 'hc' || k === 'quiz' ? null : k === 'budgets' || k === 'meta' ? {} : []));
   const done = await saveBlob(new Blob([JSON.stringify(data)], { type: 'application/json' }), `family-budget-backup-${today()}.json`, true, 'Family Budget backup');
   if (done) { const m = D.meta(); m.lastBackup = Date.now(); store.set('meta', m); setTimeout(render, 300) }
 }
@@ -600,7 +668,8 @@ function cleanBackup(d) {
   const meta = obj(d.meta), seen = new Set();
   const mycats = arr(d.mycats).filter(c => c && /^u_[a-z0-9]{4,24}$/.test(c.id) && str(c.name, 20).trim() && !seen.has(c.id) && seen.add(c.id)).slice(0, MYMAX).map(c => ({ id: c.id, name: str(c.name, 20).trim(), emoji: MYEMO.includes(c.emoji) ? c.emoji : '📦' }));
   const hc = d.hc && typeof d.hc === 'object' && C.hcScore(d.hc.a) && isoOk(d.hc.at) ? { at: d.hc.at, a: d.hc.a.slice() } : null;
-  return { entries, budgets, goals, bills, mycats, hc, meta: { lastBackup: num(meta.lastBackup) || undefined, plusYes: num(meta.plusYes) || undefined } };
+  const quiz = C.qzClean(d.quiz, QIDS);
+  return { entries, budgets, goals, bills, mycats, hc, quiz, meta: { lastBackup: num(meta.lastBackup) || undefined, plusYes: num(meta.plusYes) || undefined } };
 }
 $('#restoreFile').onchange = async e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return;
@@ -646,7 +715,7 @@ function applyLang() {
 $('#langBtn').onclick = () => setLang({ kn: 'hi', hi: 'en', en: 'kn' }[lang]);
 $('#back').onclick = () => history.length > 1 ? history.back() : (location.hash = '#home');
 const TOP = ['home', 'money', 'add', 'goals', 'learn'];
-const PARENT = { entries: 'money', budget: 'money', bills: 'money', report: 'money', more: 'money', calc: 'learn', whatif: 'learn', hcheck: 'learn' };
+const PARENT = { entries: 'money', budget: 'money', bills: 'money', report: 'money', more: 'money', calc: 'learn', whatif: 'learn', hcheck: 'learn', mtest: 'learn' };
 function render() {
   closeSheet();
   const [name, arg] = (location.hash.slice(1) || 'home').split('/'); cur = V[name] ? name : 'home';
@@ -656,6 +725,6 @@ function render() {
   $('#back').hidden = TOP.includes(cur);
 }
 let lastRoute = '';
-addEventListener('hashchange', () => { const r = location.hash.split('/')[0]; if (r !== lastRoute) { scrollTo(0, 0); if (r === '#hcheck') { hcI = -1; hcA = [] } if (!['#entries', '#budget', '#report'].includes(r)) monthSel = ym(today()) } lastRoute = r; render() });
+addEventListener('hashchange', () => { const r = location.hash.split('/')[0]; if (r !== lastRoute) { scrollTo(0, 0); if (r === '#hcheck') { hcI = -1; hcA = [] } if (r === '#mtest') { mtMode = ''; mtA = [] } if (!['#entries', '#budget', '#report'].includes(r)) monthSel = ym(today()) } lastRoute = r; render() });
 applyLang(); render();
 })();
