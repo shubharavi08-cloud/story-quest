@@ -579,6 +579,8 @@ header.top h1.foil{padding-right:.12em;width:max-content}
 <script>
 {
 /* ===== Loan Agent Desk runtime (injected by build.py) — phone-private, no cloud ===== */
+/* run12: AGENT is baked in only by `build.py --agent` (one agent's own copy); the neutral template has none */
+const AG=(typeof AGENT!=='undefined'&&AGENT)?AGENT:null;
 const ME=()=>(meta().me||'').trim();
 const BIZ=()=>(meta().biz||'').trim()||'Loan Agent Desk';
 const TAG=()=>(meta().tag||'').trim();
@@ -653,7 +655,7 @@ const LOCAL={use:async k=>{
 /* ---------- first run + brand settings ---------- */
 function resizeLogo(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const S=256,c=document.createElement('canvas');const k=Math.min(S/im.width,S/im.height,1);c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/png'))};im.onerror=rej;im.src=r.result};r.onerror=rej;r.readAsDataURL(file)})}
 function openBrand(first){const m=meta();let logo=m.logo||'',theme=m.theme||'emerald';
- const w=sheet(first?'Welcome! Set up your desk':'Your business details',`${first?'<p class="mut">Your name and logo appear on the app, wishes and messages. Everything stays private on this phone.</p>':''}
+ const w=sheet(first?'Welcome! Set up your desk':'Your business details',`${first?(AG?'<p class="mut">Your details are already filled in. Check them once.</p>':'<p class="mut">Your name and logo appear on the app, wishes and messages. Everything stays private on this phone.</p>'):''}
  <label for="bme">Your name</label><input id="bme" data-mic value="${esc(m.me||'')}" placeholder="e.g. Suresh Kumar" autocomplete="name">
  <label for="bbiz">Business name</label><input id="bbiz" data-mic value="${esc(m.biz||'')}" placeholder="e.g. Sri Sai Loan Services" required>
  <label for="btag">Tagline (optional)</label><input id="btag" value="${esc(m.tag||'')}" placeholder="e.g. Home · Business · LAP loans" maxlength="48">
@@ -671,7 +673,9 @@ function openBrand(first){const m=meta();let logo=m.logo||'',theme=m.theme||'eme
  w.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{theme=b.dataset.th;w.querySelectorAll('[data-th]').forEach(x=>x.classList.toggle('on',x===b));applyTheme(theme)});
  if(first)w.querySelector('[data-x]').textContent='Later';
  return w}
-function firstRun(){applyTheme(meta().theme||'emerald');if(!meta().setup)setTimeout(()=>openBrand(true),300)}
+function agentSeed(){if(!AG||meta().agentSeeded)return;const m=meta();
+ save({...m,me:m.me||AG.me||'',biz:m.biz||AG.biz||'',tag:m.tag||AG.tag||'',myPhone:m.myPhone||AG.phone||'',logo:m.logo||AG.logo||'',theme:m.theme||AG.theme||'emerald',lang:m.lang||AG.lang||'en',unit:m.unit||AG.unit||'l',agentSeeded:1,trialFrom:m.trialFrom||today()});LOGO=MONO()}
+function firstRun(){agentSeed();applyTheme(meta().theme||'emerald');if(!meta().setup)setTimeout(()=>openBrand(true),300)}
 /* wish cards: drop the closing signature line (any agent's name) – the card prints its own */
 function stripSig(t){let o=String(t||'');for(const sl of [sigLine(),ME(),(meta().biz||'').trim(),'Loan Agent Desk'].filter(Boolean)){const i=o.lastIndexOf('– '+sl);if(i>=0&&o.slice(i+2+sl.length).trim()===''){o=o.slice(0,i);break}}return o.replace(/\s*–\s*$/,'').trimEnd()}
 /* test hook (used by the automated checks only) */
@@ -834,6 +838,28 @@ a.lad-guidestrip{text-decoration:none;box-sizing:border-box}.lad-guidestrip .lad
 /* run 11: long panel headings (Reports in KN/ML) wrap instead of pushing the page sideways */
 (()=>{const st=document.createElement('style');st.textContent=`.ph h3{white-space:normal!important;min-width:0;overflow-wrap:anywhere;line-height:1.3}`;document.head.appendChild(st)})();
 
+/* ---------- run12: trial week bar (agent copies only). Counts from the agent's first open; nothing is ever locked ---------- */
+const TRIALTX={en:{left:n=>`Free trial: ${n} days left`,last:'Free trial: last day',sub:'Tell us any change you want',btn:'Request a change',over:'Free trial over',safe:'Contact us to continue · your data is safe',cbtn:'Contact us'},
+ kn:{left:n=>`ಉಚಿತ ಪ್ರಯೋಗ: ಇನ್ನೂ ${n} ದಿನ`,last:'ಉಚಿತ ಪ್ರಯೋಗ: ಇಂದು ಕೊನೆಯ ದಿನ',sub:'ನಿಮಗೆ ಬೇಕಾದ ಬದಲಾವಣೆ ತಿಳಿಸಿ',btn:'ಬದಲಾವಣೆ ಕೇಳಿ',over:'ಉಚಿತ ಪ್ರಯೋಗ ಮುಗಿದಿದೆ',safe:'ಮುಂದುವರಿಸಲು ಸಂಪರ್ಕಿಸಿ · ನಿಮ್ಮ ಡೇಟಾ ಸುರಕ್ಷಿತ',cbtn:'ಸಂಪರ್ಕಿಸಿ'},
+ hi:{left:n=>`निःशुल्क ट्रायल: ${n} दिन बाकी`,last:'निःशुल्क ट्रायल: आज आखिरी दिन',sub:'जो भी बदलाव चाहिए, बताइए',btn:'बदलाव माँगें',over:'निःशुल्क ट्रायल खत्म',safe:'जारी रखने के लिए संपर्क करें · आपका डेटा सुरक्षित है',cbtn:'संपर्क करें'},
+ ml:{left:n=>`സൗജന്യ ട്രയൽ: ${n} ദിവസം ബാക്കി`,last:'സൗജന്യ ട്രയൽ: ഇന്ന് അവസാന ദിവസം',sub:'വേണ്ട മാറ്റം അറിയിക്കൂ',btn:'മാറ്റം ചോദിക്കുക',over:'സൗജന്യ ട്രയൽ കഴിഞ്ഞു',safe:'തുടരാൻ ബന്ധപ്പെടുക · നിങ്ങളുടെ ഡാറ്റ സുരക്ഷിതം',cbtn:'ബന്ധപ്പെടുക'}};
+function trialLeft(){if(!AG||AG.paid)return null;const f=meta().trialFrom;if(!f)return null;const d0=new Date(f+'T00:00:00'),d1=new Date(today()+'T00:00:00');const used=Math.round((d1-d0)/864e5);return (AG.trialDays||7)-Math.max(0,used)}
+function trialWa(over){const who=[ME(),(meta().biz||'').trim()].filter(Boolean);const me=who.length?`${who[0]}${who[1]&&who[1]!==who[0]?' ('+who[1]+')':''}`:'an agent';
+ const msg=over?`Hi, this is ${me}. My Loan Agent Desk trial is over – I would like to continue.`:`Hi, this is ${me}. I am using my Loan Agent Desk free trial. Change I would like: `;
+ const n=String(AG.seller||'').replace(/\D/g,'');const ph=n.length===10?'91'+n:n;return `https://wa.me/${ph}?text=${encodeURIComponent(msg)}`}
+const ICO_TRIAL='<svg viewBox="0 0 24 24" class="lad-i" aria-hidden="true"><path d="M12 2.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 15.9l-5.2 2.7 1-5.8L3.5 8.7l5.9-.9z" fill="currentColor"/></svg>';
+function trialHook(){try{if(!AG||!meta().setup||tab!=='today'||page)return;const n=trialLeft();if(n==null)return;const v=document.querySelector('#view');const hb=v&&v.querySelector('.homebox');if(!hb||hb.querySelector('.lad-trial'))return;
+ const L=TRIALTX[meta().lang]||TRIALTX.en,over=n<=0,d=document.createElement('div');d.className='lad-trial'+(over?' over':'');d.setAttribute('data-notr','');
+ d.innerHTML=`<span class="lad-trico">${ICO_TRIAL}</span><span class="lad-trtx"><b>${over?L.over:(n===1?L.last:L.left(n))}</b><small>${over?L.safe:L.sub}</small></span><a class="btn sm gold" target="_blank" rel="noopener" href="${trialWa(over)}">${over?L.cbtn:L.btn}</a>`;hb.prepend(d)}catch(e){}}
+{const _ih3=instHint;instHint=function(){_ih3();trialHook()}}
+(()=>{const st=document.createElement('style');st.textContent=`
+.lad-trial{display:grid;grid-template-columns:36px 1fr auto;gap:10px;align-items:center;margin:0 0 12px;padding:10px 12px;border-radius:14px;background:linear-gradient(135deg,#fff6d6,#f3dc95);border:1px solid #d9c58e;color:#3d2a05;box-shadow:0 3px 10px #1d5a3a14}
+.lad-trico{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#e2b847,#9c7624);color:#fff8dc}.lad-trico .lad-i{width:20px;height:20px}
+.lad-trtx{min-width:0;display:flex;flex-direction:column;gap:2px}.lad-trtx b{font-size:17px;line-height:1.25}.lad-trtx small{font-size:15px;line-height:1.3;color:#5b4512;font-weight:500}
+.lad-trial .btn{white-space:nowrap;text-decoration:none}
+.lad-trial.over{background:linear-gradient(135deg,#ffe9e2,#f6c9b8);border-color:#d99a84}.lad-trial.over .lad-trico{background:linear-gradient(135deg,#d0654a,#8e2f1c)}
+@media(max-width:380px){.lad-trial{grid-template-columns:32px 1fr;grid-template-areas:"i t" "b b"}.lad-trico{grid-area:i;width:32px;height:32px}.lad-trtx{grid-area:t}.lad-trial .btn{grid-area:b;justify-self:start}}`;document.head.appendChild(st)})();
+
 /* ===== Loan Agent Desk i18n: English source strings -> Kannada / Hindi (draft v1, 6 Dec 2026; native check pending) =====
    Bank document names, loan types inside checklists, dates and people's names stay in English (banks use English names). */
 const I18N_ROWS=[
@@ -851,6 +877,7 @@ const I18N_ROWS=[
 ['Sun','ಭಾನು','इतवार'],['Mon','ಸೋಮ','सोम'],['Tue','ಮಂಗಳ','मंगल'],['Wed','ಬುಧ','बुध'],['Thu','ಗುರು','गुरु'],['Fri','ಶುಕ್ರ','शुक्र'],['Sat','ಶನಿ','शनि'],
 ['Today at a glance','ಇಂದಿನ ಒಂದು ನೋಟ','आज एक नज़र में'],['Tasks','ಕೆಲಸಗಳು','काम'],['Calls','ಕರೆಗಳು','कॉल'],['Meetings','ಭೇಟಿಗಳು','मीटिंग'],['Follow-ups','ಫಾಲೋ-ಅಪ್‌ಗಳು','फ़ॉलो-अप'],['· none today','· ಇಂದು ಇಲ್ಲ','· आज नहीं'],
 ['Welcome! Set up your desk','ಸ್ವಾಗತ! ನಿಮ್ಮ ಡೆಸ್ಕ್ ಸಿದ್ಧಪಡಿಸಿ','स्वागत है! अपना डेस्क तैयार करें'],
+['Your details are already filled in. Check them once.','ನಿಮ್ಮ ವಿವರಗಳನ್ನು ಈಗಾಗಲೇ ತುಂಬಲಾಗಿದೆ. ಒಮ್ಮೆ ಪರಿಶೀಲಿಸಿ.','आपकी जानकारी पहले से भरी है। एक बार जाँच लें।'],
 ['Your business details','ನಿಮ್ಮ ವ್ಯವಹಾರದ ವಿವರ','आपके व्यवसाय का विवरण'],
 ['Your name and logo appear on the app, wishes and messages. Everything stays private on this phone.','ನಿಮ್ಮ ಹೆಸರು ಮತ್ತು ಲೋಗೋ ಆ್ಯಪ್, ಶುಭಾಶಯ ಮತ್ತು ಸಂದೇಶಗಳಲ್ಲಿ ಕಾಣುತ್ತದೆ. ಎಲ್ಲವೂ ಈ ಫೋನ್‌ನಲ್ಲೇ ಖಾಸಗಿಯಾಗಿರುತ್ತದೆ.','आपका नाम और लोगो ऐप, शुभकामनाओं और संदेशों में दिखेगा। सब कुछ इसी फ़ोन में निजी रहता है।'],
 ['Your name','ನಿಮ್ಮ ಹೆಸರು','आपका नाम'],['Business name','ವ್ಯವಹಾರದ ಹೆಸರು','व्यवसाय का नाम'],['Tagline (optional)','ಟ್ಯಾಗ್‌ಲೈನ್ (ಐಚ್ಛಿಕ)','टैगलाइन (वैकल्पिक)'],
@@ -1095,7 +1122,7 @@ const ML_ROWS=[
 ['Add task / meeting / call','ജോലി / മീറ്റിംഗ് / കോൾ ചേർക്കുക'],
 ['Sun','ഞായർ'],['Mon','തിങ്കൾ'],['Tue','ചൊവ്വ'],['Wed','ബുധൻ'],['Thu','വ്യാഴം'],['Fri','വെള്ളി'],['Sat','ശനി'],
 ['Today at a glance','ഇന്ന് ഒറ്റനോട്ടത്തിൽ'],['Tasks','ജോലികൾ'],['Calls','കോളുകൾ'],['Meetings','മീറ്റിംഗുകൾ'],['Follow-ups','ഫോളോ-അപ്പുകൾ'],['· none today','· ഇന്ന് ഒന്നുമില്ല'],
-['Welcome! Set up your desk','സ്വാഗതം! നിങ്ങളുടെ ഡെസ്ക് തയ്യാറാക്കൂ'],['Your business details','നിങ്ങളുടെ ബിസിനസ് വിവരങ്ങൾ'],
+['Welcome! Set up your desk','സ്വാഗതം! നിങ്ങളുടെ ഡെസ്ക് തയ്യാറാക്കൂ'],['Your details are already filled in. Check them once.','നിങ്ങളുടെ വിവരങ്ങൾ മുൻകൂട്ടി ചേർത്തിട്ടുണ്ട്. ഒരിക്കൽ പരിശോധിക്കുക.'],['Your business details','നിങ്ങളുടെ ബിസിനസ് വിവരങ്ങൾ'],
 ['Your name and logo appear on the app, wishes and messages. Everything stays private on this phone.','നിങ്ങളുടെ പേരും ലോഗോയും ആപ്പിലും ആശംസകളിലും സന്ദേശങ്ങളിലും വരും. എല്ലാം ഈ ഫോണിൽ സ്വകാര്യമായി ഇരിക്കും.'],
 ['Your name','നിങ്ങളുടെ പേര്'],['Business name','ബിസിനസിന്റെ പേര്'],['Tagline (optional)','ടാഗ്‌ലൈൻ (ആവശ്യമെങ്കിൽ)'],['Your phone (for messages)','നിങ്ങളുടെ ഫോൺ (സന്ദേശങ്ങൾക്ക്)'],
 ['Logo','ലോഗോ'],['Choose logo','ലോഗോ തിരഞ്ഞെടുക്കുക'],['Remove','നീക്കം ചെയ്യുക'],['Colour','നിറം'],['Language','ഭാഷ'],['Later','പിന്നീട്'],['Start','തുടങ്ങുക'],
