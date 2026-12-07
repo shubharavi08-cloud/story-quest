@@ -188,7 +188,7 @@ V.home = () => {
   </div>
   <div class="card"><h2>🕘 <span class="sp">${esc(t('recent'))}</span><a href="#entries">${esc(t('seeAll'))} ›</a></h2>
     ${recent.length ? recent.map(rowEntry).join('') : `<div class="empty"><span class="e">📝</span>${esc(t('noEntries'))}<div style="margin-top:10px"><button class="btn line sm" id="sampleBtn" type="button">${esc(t('sample'))}</button></div></div>`}
-  </div>`;
+  </div>${lgFoot()}`;
 };
 V.home.mount = r => { bindEntryRows(r); dashMount(r); const b = r.querySelector('#bkBan'); if (b) b.onclick = backup; const s = r.querySelector('#sampleBtn'); if (s) s.onclick = addSample; const c = r.querySelector('#homeCopyB'); if (c) c.onclick = () => { const m = ym(today()), all = D.budgets(), pv = all[shiftMonth(m, -1)]; if (!pv) return; all[m] = Object.assign({}, pv); store.set('budgets', all); toast(t('saved') + ' ✔'); render() } };
 
@@ -215,7 +215,7 @@ V.learn = () => `<div class="ptitle"><h1>${esc(t('learnTitle'))}</h1><p>${esc(t(
   <a class="mi" href="#hcheck" id="lHc"><span class="ci c3">🩺</span><span class="tx">${esc(t('hcTitle'))}<small id="lHcSub">${esc(hcSub())}</small></span><span class="arr">›</span></a>
   <a class="mi" href="#mtest" id="lMt"><span class="ci c6">📝</span><span class="tx">${esc(t('mtTitle'))}<small id="lMtSub">${esc(mtSub())}</small></span><span class="arr">›</span></a>
   <a class="mi" href="#coach" id="lCo"><span class="ci c2">💬</span><span class="tx">${esc(t('coTitle'))}<small>${esc(t('coList'))}</small></span><span class="arr">›</span></a>
-  <a class="mi" href="#chal" id="lCh"><span class="ci c1">🏆</span><span class="tx">${esc(t('chTitle'))}<small>${esc(t('chList'))}</small></span><span class="arr">›</span></a></div>`;
+  <a class="mi" href="#chal" id="lCh"><span class="ci c1">🏆</span><span class="tx">${esc(t('chTitle'))}<small>${esc(t('chList'))}</small></span><span class="arr">›</span></a></div>${lgFoot()}`;
 
 
 /* Stage E2: family challenges (fm_chal). Pure rules in calc.js (chState/chClean); nothing leaves the phone. */
@@ -1041,6 +1041,21 @@ async function saveBlob(blob, name, share, text) {
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove() }, 1500); return true;
 }
 
+/* Stage F2: Privacy policy + Terms of use (text in js/legal.js, en/kn/hi) */
+const LG = () => (window.FMLEGAL && (window.FMLEGAL[lang] || window.FMLEGAL.en)) || null;
+const lgTx = s => esc(s).replace(/info@ourschoolhouse\.in/g, '<a href="mailto:info@ourschoolhouse.in">info@ourschoolhouse.in</a>');
+const lgBody = L => { let h = '', ul = []; const fl = () => { if (ul.length) { h += '<ul>' + ul.map(x => `<li>${lgTx(x)}</li>`).join('') + '</ul>'; ul = [] } }; L.forEach(x => { if (x.startsWith('• ')) ul.push(x.slice(2)); else { fl(); h += `<p>${lgTx(x)}</p>` } }); fl(); return h };
+const lgFoot = () => { const G = LG(); return G ? `<nav class="lfoot" aria-label="${esc(G.lPriv + ' · ' + G.lTerms)}"><a href="#privacy">🔒 ${esc(G.lPriv)}</a><span aria-hidden="true">·</span><a href="#terms">📜 ${esc(G.lTerms)}</a></nav>` : '' };
+function legalView(k) {
+  const G = LG(); if (!G) return ''; const P = G[k];
+  return `<div class="ptitle"><h1>${k === 'privacy' ? '🔒' : '📜'} ${esc(k === 'privacy' ? G.lPriv : G.lTerms)}</h1><p id="lgUpd">${esc(G.lUpd)}</p></div>
+  <section class="lsum" id="lgSum"><h2>${esc(G.lShort)}</h2>${P.sum.map(x => `<p>${esc(x)}</p>`).join('')}</section>
+  <div class="card legal" id="lgDoc"><p class="lint">${lgTx(P.intro)}</p>${P.s.map((x, i) => `<h2>${i + 1}. ${esc(x[0])}</h2>${lgBody(x[1])}`).join('')}</div>
+  <div class="card"><a class="mi" href="${k === 'privacy' ? '#terms' : '#privacy'}" id="lgOther"><span class="ci c2">${k === 'privacy' ? '📜' : '🔒'}</span><span class="tx">${esc(k === 'privacy' ? G.lTerms : G.lPriv)}<small>${esc(k === 'privacy' ? G.lTermsSub : G.lPrivSub)}</small></span><span class="arr">›</span></a></div>`;
+}
+V.privacy = () => legalView('privacy');
+V.terms = () => legalView('terms');
+
 /* more / settings */
 V.more = () => {
   const meta = D.meta();
@@ -1060,8 +1075,8 @@ V.more = () => {
   </div>
   <div class="card" id="myCatsCard"><h2>🏷️ ${esc(t('myCats'))}</h2>${myCats().length ? myCats().map(c => `<div class="row"><div class="ci" style="background:#EFE8FF">${esc(c.emoji)}</div><div class="tx"><b>${esc(c.name)}</b></div><button class="btn sm line" type="button" data-cren="${esc(c.id)}">✏️ ${esc(t('edit'))}</button><button class="btn sm line" type="button" data-cdel="${esc(c.id)}" aria-label="${esc(t('del'))}">🗑</button></div>`).join('') : `<p class="muted" style="margin:6px 0 0">${esc(t('noMyCats'))}</p>`}</div>
   <div class="card"><h2>⭐ ${esc(t('plusTitle'))}</h2><p style="margin:6px 0 0">${esc(t('plusTx'))}</p>${meta.plusYes ? `<p class="muted">✔ ${esc(t('plusThanks'))}</p>` : `<button class="btn gold full" id="mPlus" type="button" style="margin-top:10px">${esc(t('plusYes'))}</button>`}</div>
-  <div class="card"><h2>🔒 ${esc(t('privacy'))}</h2><p style="margin:6px 0 0">${esc(t('privacyTx'))}</p></div>
-  <div class="card"><h2>ℹ️ ${esc(t('about'))}</h2><p style="margin:6px 0 10px">${esc(t('aboutTx'))}</p><button class="btn red full" id="mReset" type="button">🗑 ${esc(t('reset'))}</button></div>`;
+  <div class="card" id="privCard"><h2>🔒 ${esc(t('privacy'))}</h2><p style="margin:6px 0 4px">${esc(t('privacyTx'))}</p>${LG() ? `<a class="mi" href="#privacy" id="mPriv"><span class="ci c2">🔒</span><span class="tx">${esc(LG().lPriv)}<small>${esc(LG().lPrivSub)}</small></span><span class="arr">›</span></a><a class="mi" href="#terms" id="mTerms"><span class="ci c5">📜</span><span class="tx">${esc(LG().lTerms)}<small>${esc(LG().lTermsSub)}</small></span><span class="arr">›</span></a>` : ''}</div>
+  <div class="card"><h2>ℹ️ ${esc(t('about'))}</h2><p style="margin:6px 0 10px">${esc(t('aboutTx'))}</p><button class="btn red full" id="mReset" type="button">🗑 ${esc(t('reset'))}</button></div>${lgFoot()}`;
 };
 V.more.mount = r => {
   r.querySelectorAll('.langs button').forEach(b => b.onclick = () => setLang(b.dataset.l));
@@ -1137,7 +1152,7 @@ function applyLang() {
 $('#langBtn').onclick = () => setLang({ kn: 'hi', hi: 'en', en: 'kn' }[lang]);
 $('#back').onclick = () => history.length > 1 ? history.back() : (location.hash = '#home');
 const TOP = ['home', 'money', 'add', 'goals', 'learn'];
-const PARENT = { entries: 'money', budget: 'money', bills: 'money', report: 'money', more: 'money', calc: 'learn', whatif: 'learn', hcheck: 'learn', mtest: 'learn', coach: 'learn', chal: 'goals', kids: 'goals' };
+const PARENT = { entries: 'money', budget: 'money', bills: 'money', report: 'money', more: 'money', calc: 'learn', whatif: 'learn', hcheck: 'learn', mtest: 'learn', coach: 'learn', chal: 'goals', kids: 'goals', privacy: 'money', terms: 'money' };
 function render() {
   closeSheet();
   let [name, arg] = (location.hash.slice(1) || 'home').split('/');
