@@ -562,3 +562,16 @@ body.kidm{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
   #printDoc .pnote{font-size:10pt;color:#5D6B6F;margin:10px 0 0}
   #printDoc .pdf{margin-top:16px;padding-top:8px;border-top:1px solid #EADFCB;font-size:9pt;color:#5D6B6F;text-align:center}
 }
+/* Stage F2: privacy policy + terms */
+.lsum{background:linear-gradient(135deg,var(--teal2),var(--teal));color:#fff;border-radius:var(--r);padding:14px 16px;margin:12px 0;box-shadow:var(--sh)}
+.lsum h2{font-size:19px;color:var(--gold2);margin:0 0 6px}
+.lsum p{margin:6px 0;font-size:17px;font-weight:700;line-height:1.45}
+.card.legal h2{font-size:19px;margin:16px 0 4px;display:block;line-height:1.35}
+.card.legal p,.card.legal li{font-size:16.5px;line-height:1.6;margin:6px 0;overflow-wrap:anywhere}
+.card.legal ul{padding-left:20px;margin:4px 0}
+.card.legal .lint{color:var(--muted);margin-top:0}
+.card.legal a{font-weight:700;display:inline-block;padding:7px 0;margin:-7px 0;line-height:1.6}
+.lfoot{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:2px 6px;margin:16px 0 6px;font-size:16px}
+.lfoot a{display:inline-flex;align-items:center;min-height:40px;padding:0 8px;color:var(--muted);font-weight:700;text-decoration:none}
+.lfoot span{color:var(--muted)}
+@media print{.lfoot{display:none}}
