@@ -527,3 +527,38 @@ body.kidm main{padding-bottom:28px}
 .kbig.kgot{background:linear-gradient(145deg,#C9F0DC,#8FE0B8)}
 .kbig.kspent{background:linear-gradient(145deg,#FFE0EA,#FFB8CB)}
 body.kidm{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+/* Stage F1: report export card + print (PDF) report */
+.expb{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.expb .btn{padding:0 10px;min-width:0;line-height:1.1;text-align:center}
+.exptip{font-size:15px;margin:10px 0 0}
+#pSeg button{min-width:0;height:auto;min-height:42px;padding:4px 6px;overflow-wrap:break-word;line-height:1.15}
+#printDoc{display:none}
+@media print{
+  @page{size:A4;margin:12mm}
+  body.printing{background:#fff!important;padding:0!important;font-size:12pt}
+  body.printing>*:not(#printDoc){display:none!important}
+  body.printing #printDoc{display:block!important;color:#1F2A2E;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #printDoc .pdh{display:flex;align-items:center;gap:10px;border-bottom:3px solid #0E7C7B;padding-bottom:8px;margin-bottom:10px}
+  #printDoc .pdh img{border-radius:10px}
+  #printDoc .pdn b{display:block;font-size:17pt;color:#0B5E5E;font-weight:800}
+  #printDoc .pdn small,#printDoc .pdr small{display:block;font-size:9.5pt;color:#5D6B6F}
+  #printDoc .pdr{margin-left:auto;text-align:right}
+  #printDoc .pdr b{display:block;font-size:14pt;color:#1F2A2E}
+  #printDoc .pds{display:flex;gap:8px;margin:6px 0 4px}
+  #printDoc .pds>div{flex:1;border-radius:10px;padding:7px 10px;break-inside:avoid}
+  #printDoc .pds small{display:block;font-size:9.5pt;color:#36474b}
+  #printDoc .pds b{display:block;font-size:15pt;font-weight:800}
+  #printDoc .pi{background:#DDF5E7}#printDoc .ps{background:#FFE9E6}#printDoc .pg{background:#FFF1D2}
+  #printDoc h3{font-size:13pt;color:#0B5E5E;margin:14px 0 5px;break-after:avoid}
+  #printDoc table{width:100%;border-collapse:collapse;font-size:10.5pt}
+  #printDoc th{background:#E3F4F1;color:#0B5E5E;text-align:left;padding:5px 7px;font-weight:800}
+  #printDoc td{padding:4px 7px;border-bottom:1px solid #EADFCB;vertical-align:top;overflow-wrap:break-word}
+  #printDoc tr{break-inside:avoid}
+  #printDoc thead{display:table-header-group}
+  #printDoc tfoot td{font-weight:800;border-top:2px solid #0E7C7B;border-bottom:0;background:#FFF9F0}
+  #printDoc .n{text-align:right;white-space:nowrap}
+  #printDoc td.nt{color:#5D6B6F;font-size:9.5pt}
+  #printDoc .pos{color:#1A7F4E}#printDoc .neg{color:#C23B33}
+  #printDoc .pnote{font-size:10pt;color:#5D6B6F;margin:10px 0 0}
+  #printDoc .pdf{margin-top:16px;padding-top:8px;border-top:1px solid #EADFCB;font-size:9pt;color:#5D6B6F;text-align:center}
+}
