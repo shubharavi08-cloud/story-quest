@@ -808,3 +808,6 @@ select.inp.sm{flex:0 0 70px}
 
 /* host recovery code card */
 .hk-box{background:#FFF7ED;border:2px dashed var(--gold);border-radius:16px;padding:12px 16px;margin-top:10px;display:grid;gap:8px}.hk-box div{display:flex;justify-content:space-between;align-items:center;gap:10px}.hk-box span{font-size:16px;color:#6b4a55}.hk-box b{font:800 24px/1.2 ui-monospace,Menlo,monospace;letter-spacing:2px;color:#650B32}.hk-box .hk-code{font-size:28px}
+
+/* shop on Amazon strip */
+.shop-strip{margin-top:18px;background:#FFF9F0;border:1px solid #F0DDBF}.shop-strip .sh-t{margin:0 0 8px;font:700 17px var(--f-body);color:#650B32}.sh-row{display:flex;flex-wrap:wrap;gap:8px}.sh-a{display:inline-flex;align-items:center;padding:8px 14px;border-radius:999px;background:#fff;border:1.5px solid var(--gold);color:#650B32;font:600 16px var(--f-body);text-decoration:none}.sh-a::after{content:'↗';margin-left:6px;font-size:13px;opacity:.7}.shop-strip .sh-n{margin:8px 0 0;font-size:13px}
