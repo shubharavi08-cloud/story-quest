@@ -82,7 +82,7 @@ function heroArt() {
 
 function rowEntry(e) {
   const inc = e.type === 'in', c = catInfo(e.cat, inc);
-  return `<div class="row tap" data-eid="${esc(e.id)}"><div class="ci" style="background:${c[2]}">${c[1]}</div><div class="tx"><b>${esc(e.note || catName(e.cat, inc))}</b><small>${esc(e.note ? catName(e.cat, inc) + ' · ' : '')}${esc(dayLabel(e.date))}${e.pay ? ' · ' + esc(t(e.pay)) : ''}</small></div><div class="am ${inc ? 'in' : ''}">${inc ? '+' : ''}${rupee(e.amt)}</div></div>`;
+  return `<div class="row tap" data-eid="${esc(e.id)}"><div class="ci" style="background:${c[2]}">${c[1]}</div><div class="tx"><b>${esc(e.note || catName(e.cat, inc))}</b><small>${esc(e.note ? catName(e.cat, inc) + ' · ' : '')}${esc(dayLabel(e.date))}${e.pay ? ' · ' + esc(t(e.pay)) : ''}</small></div><div class="am ${inc ? 'inamt' : ''}">${inc ? '+' : ''}${rupee(e.amt)}</div></div>`;
 }
 function bindEntryRows(root) { root.querySelectorAll('[data-eid]').forEach(r => r.onclick = () => openEntry(r.dataset.eid)) }
 
