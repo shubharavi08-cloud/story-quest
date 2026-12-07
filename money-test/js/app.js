@@ -4,15 +4,12 @@
 const C = window.FMCalc, W = window.FMW;
 const $ = s => document.querySelector(s), $$ = s => Array.from(document.querySelectorAll(s));
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const PFX = 'fm_';
+const PFX = 'fm_'; let fullT = 0;
 const store = {
   get(k, d) { try { const v = localStorage.getItem(PFX + k); return v == null ? d : JSON.parse(v) } catch (e) { return d } },
-  set(k, v) { try { localStorage.setItem(PFX + k, JSON.stringify(v)); return true } catch (e) { fullMsg(); return false } },
+  set(k, v) { try { localStorage.setItem(PFX + k, JSON.stringify(v)); return true } catch (e) { clearTimeout(fullT); fullT = setTimeout(() => toast(t('storeFull'), 6000), 40); return false } },
   del(k) { try { localStorage.removeItem(PFX + k) } catch (e) {} }
 };
-let fullAt = 0; /* time of last 'storage full' message: shown 6 s, other toasts wait so 'Saved' never hides it */
-function fullMsg() { fullAt = 0; toast(t('storeFull')); fullAt = Date.now(); clearTimeout(toastT); toastT = setTimeout(() => $('#toast').classList.remove('show'), 6000) }
-const MAXAMT = 1e8; /* ₹10 crore: biggest amount for one entry, budget, goal or bill */
 const KEYS = ['entries', 'budgets', 'goals', 'bills', 'meta', 'mycats', 'hc', 'quiz', 'chal', 'kids'];
 let lang = store.get('lang', null) || ((navigator.language || '').startsWith('hi') ? 'hi' : (navigator.language || '').startsWith('kn') ? 'kn' : 'en');
 const t = (k, ...a) => { const v = (W[lang] && W[lang][k] !== undefined) ? W[lang][k] : W.en[k]; return typeof v === 'function' ? v(...a) : v };
@@ -24,7 +21,7 @@ const ym = iso => iso.slice(0, 7);
 const rupee = (v, dec) => { const n = Number(v) || 0; const neg = n < 0; const s = Math.abs(n).toLocaleString('en-IN', { maximumFractionDigits: dec ? 2 : 0, minimumFractionDigits: dec && Math.round(n) !== n ? 2 : 0 }); return (neg ? '−₹' : '₹') + s };
 /* Indian commas while typing in money boxes (data-money) */
 const inGroup = d => d.length > 3 ? d.slice(0, -3).replace(/\B(?=(\d{2})+(?!\d))/g, ',') + ',' + d.slice(-3) : d;
-const fmtMoneyStr = v => { let s = String(v == null ? '' : v).replace(/[^\d.]/g, ''); const k = s.indexOf('.'); if (k >= 0) s = s.slice(0, k + 1) + s.slice(k + 1).replace(/\./g, '').slice(0, 2); const [a, b] = s.split('.'); const ip = (a || '').replace(/^0+(?=\d)/, '').slice(0, 10); return inGroup(ip) + (b !== undefined ? '.' + b : '') };
+const fmtMoneyStr = v => { let s = String(v == null ? '' : v).replace(/[^\d.]/g, ''); const k = s.indexOf('.'); if (k >= 0) s = s.slice(0, k + 1) + s.slice(k + 1).replace(/\./g, '').slice(0, 2); const [a, b] = s.split('.'); const ip = (a || '').replace(/^0+(?=\d)/, ''); return inGroup(ip) + (b !== undefined ? '.' + b : '') };
 document.addEventListener('input', e => { const el = e.target; if (!el || !el.matches || !el.matches('input[data-money]')) return; const pos = el.selectionStart == null ? el.value.length : el.selectionStart; const before = el.value.slice(0, pos).replace(/[^\d.]/g, '').length; const nv = fmtMoneyStr(el.value); if (nv === el.value) return; el.value = nv; let n = 0, c = 0; while (c < nv.length && n < before) { if (/[\d.]/.test(nv[c])) n++; c++ } try { el.setSelectionRange(c, c) } catch (_) { } });
 const monName = m => { const [y, mm] = m.split('-').map(Number); return `${t('months_')[mm - 1]} ${y}` };
 const shiftMonth = (m, k) => { const [y, mm] = m.split('-').map(Number); const d = new Date(y, mm - 1 + k, 1); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}` };
@@ -50,9 +47,8 @@ const catUsed = id => D.entries().some(e => e.cat === id) || D.bills().some(b =>
 const COLORS = ['#0E7C7B', '#F4A51C', '#E25A7A', '#6A3FA0', '#2F80ED', '#1E9E62', '#EB6B2F', '#8E6C3A', '#9AA5B1'];
 
 /* data */
-const arrO = v => Array.isArray(v) ? v.filter(x => x && typeof x === 'object' && !Array.isArray(x)) : [], objO = v => v && typeof v === 'object' && !Array.isArray(v) ? v : {};
 const D = {
-  entries: () => arrO(store.get('entries', [])), budgets: () => objO(store.get('budgets', {})), goals: () => arrO(store.get('goals', [])), bills: () => arrO(store.get('bills', [])), meta: () => objO(store.get('meta', {})),
+  entries: () => store.get('entries', []), budgets: () => store.get('budgets', {}), goals: () => store.get('goals', []), bills: () => store.get('bills', []), meta: () => store.get('meta', {}),
   monthEntries(m) { return D.entries().filter(e => ym(e.date) === m) },
   totals(m) { const L = D.monthEntries(m); let sp = 0, inc = 0; const by = {}; L.forEach(e => { if (e.type === 'in') inc += e.amt; else { sp += e.amt; by[e.cat] = (by[e.cat] || 0) + e.amt } }); return { sp, inc, by, n: L.length } },
   budgetFor(m) { const B = D.budgets(); return B[m] || null }
@@ -60,8 +56,8 @@ const D = {
 
 /* toast, sheet, confirm */
 let toastT;
-function toast(msg) { if (Date.now() - fullAt < 6000) return; const el = $('#toast'); el.textContent = msg; el.classList.remove('act'); el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 2600) }
-function toastUndo(msg, fn) { if (Date.now() - fullAt < 6000) return; const el = $('#toast'); el.textContent = msg + ' '; const b = document.createElement('button'); b.type = 'button'; b.className = 'undo'; b.id = 'undoB'; b.textContent = t('undo'); b.onclick = () => { clearTimeout(toastT); el.classList.remove('show', 'act'); fn() }; el.appendChild(b); el.classList.add('show', 'act'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show', 'act'), 5000) }
+function toast(msg, ms) { const el = $('#toast'); el.textContent = msg; el.classList.remove('act'); el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), ms || 2600) }
+function toastUndo(msg, fn) { const el = $('#toast'); el.textContent = msg + ' '; const b = document.createElement('button'); b.type = 'button'; b.className = 'undo'; b.id = 'undoB'; b.textContent = t('undo'); b.onclick = () => { clearTimeout(toastT); el.classList.remove('show', 'act'); fn() }; el.appendChild(b); el.classList.add('show', 'act'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show', 'act'), 5000) }
 let askedPersist = false;
 function keepSafe() { if (askedPersist) return; askedPersist = true; try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(p => p || navigator.storage.persist()).catch(() => {}) } catch (e) {} }
 function sheet(html, onMount) { const s = $('#sheet'); s.innerHTML = '<div class="grab"></div>' + html; s.hidden = false; $('#sheetBg').hidden = false; s.scrollTop = 0; onMount && onMount(s); return s }
@@ -732,11 +728,10 @@ function entryForm(e, presetType) {
     root.querySelector('#fSave').onclick = () => {
       const amt = Math.round(parseFloat(String(root.querySelector('#fAmt').value).replace(/[,₹\s]/g, '')) * 100) / 100;
       if (!(amt > 0)) { toast(t('needAmount')); root.querySelector('#fAmt').focus(); return }
-      if (amt > MAXAMT) { toast(t('amtMax')); root.querySelector('#fAmt').focus(); return }
       if (!cat) { toast(t('needCat')); return }
       const L = D.entries(), rec = { id: e.id || uid(), at: e.at || Date.now(), type, amt, cat, pay, date: root.querySelector('#fDate').value || today(), note: root.querySelector('#fNote').value.trim() };
       const i = L.findIndex(x => x.id === rec.id); if (i >= 0) L[i] = rec; else L.push(rec);
-      if (!store.set('entries', L)) return; keepSafe(); if (i >= 0) toast(t('saved') + ' ✔'); else toastUndo(t('saved') + ' ✔', () => { store.set('entries', D.entries().filter(x => x.id !== rec.id)); toast(t('undone')); render() }); done && done(rec);
+      store.set('entries', L); keepSafe(); if (i >= 0) toast(t('saved') + ' ✔'); else toastUndo(t('saved') + ' ✔', () => { store.set('entries', D.entries().filter(x => x.id !== rec.id)); toast(t('undone')); render() }); done && done(rec);
     };
     const del = root.querySelector('#fDel'); if (del) del.onclick = async () => { if (await ask(t('delAsk'), t('del'), true)) { store.set('entries', D.entries().filter(x => x.id !== e.id)); render() } };
   } };
@@ -773,7 +768,7 @@ V.budget = () => {
 };
 V.budget.mount = r => {
   monthNav(r);
-  r.querySelectorAll('.bud input').forEach(inp => inp.onchange = () => { const all = D.budgets(); const B = all[monthSel] || {}; const v = Math.round(parseFloat(inp.value.replace(/[,₹\s]/g, ''))); if (v > MAXAMT) { toast(t('amtMax')); inp.value = B[inp.dataset.c] ? fmtMoneyStr(B[inp.dataset.c]) : ''; return } if (v > 0) B[inp.dataset.c] = v; else delete B[inp.dataset.c]; all[monthSel] = B; store.set('budgets', all); render() });
+  r.querySelectorAll('.bud input').forEach(inp => inp.onchange = () => { const all = D.budgets(); const B = all[monthSel] || {}; const v = Math.round(parseFloat(inp.value.replace(/[,₹\s]/g, ''))); if (v > 0) B[inp.dataset.c] = v; else delete B[inp.dataset.c]; all[monthSel] = B; store.set('budgets', all); render() });
   const cp = r.querySelector('#copyB'); if (cp) cp.onclick = () => { const all = D.budgets(); all[monthSel] = Object.assign({}, all[shiftMonth(monthSel, -1)]); store.set('budgets', all); toast(t('saved') + ' ✔'); render() };
 };
 
@@ -796,7 +791,7 @@ function goalForm(id) {
   <div class="two"><div><label class="f" for="gT">${esc(t('target'))}</label><input class="in" id="gT" data-money inputmode="numeric" value="${esc(fmtMoneyStr(g.target))}"></div><div><label class="f" for="gD">${esc(t('byDate'))}</label><input class="in" id="gD" type="date" value="${esc(g.due || '')}"></div></div>
   <div class="btns">${id ? `<button class="btn red" id="gDel" type="button">${esc(t('del'))}</button>` : ''}<button class="btn gold" id="gS" type="button">✔ ${esc(t('save'))}</button></div>`, s => {
     s.querySelectorAll('#gEm button').forEach(b => b.onclick = () => { em = b.textContent; s.querySelectorAll('#gEm button').forEach(x => x.classList.toggle('on', x === b)) });
-    s.querySelector('#gS').onclick = () => { const name = s.querySelector('#gN').value.trim(), target = Math.round(parseFloat(s.querySelector('#gT').value.replace(/[,₹\s]/g, ''))); if (!name) return toast(t('needName')); if (!(target > 0)) return toast(t('needAmount')); if (target > MAXAMT) return toast(t('amtMax')); const L = D.goals(); const rec = Object.assign({}, g, { id: g.id || uid(), name, target, due: s.querySelector('#gD').value, emoji: em }); const i = L.findIndex(x => x.id === rec.id); if (i >= 0) L[i] = rec; else L.push(rec); store.set('goals', L); closeSheet(); render() };
+    s.querySelector('#gS').onclick = () => { const name = s.querySelector('#gN').value.trim(), target = Math.round(parseFloat(s.querySelector('#gT').value.replace(/[,₹\s]/g, ''))); if (!name) return toast(t('needName')); if (!(target > 0)) return toast(t('needAmount')); const L = D.goals(); const rec = Object.assign({}, g, { id: g.id || uid(), name, target, due: s.querySelector('#gD').value, emoji: em }); const i = L.findIndex(x => x.id === rec.id); if (i >= 0) L[i] = rec; else L.push(rec); store.set('goals', L); closeSheet(); render() };
     const d = s.querySelector('#gDel'); if (d) d.onclick = async () => { if (await ask(t('delAsk'), t('del'), true)) { store.set('goals', D.goals().filter(x => x.id !== id)); render() } };
   });
 }
@@ -812,7 +807,7 @@ function goalMoney(id) {
   const g = D.goals().find(x => x.id === id); if (!g) return; let sign = 1;
   sheet(`<h3>${esc(g.emoji)} ${esc(g.name)}</h3><div class="seg" id="gm" style="margin-top:8px"><button type="button" class="on" data-v="1">＋ ${esc(t('addMoney'))}</button><button type="button" data-v="-1">− ${esc(t('takeOut'))}</button></div><div class="amt"><span>₹</span><input id="gA" data-money inputmode="decimal" placeholder="0"></div><div class="btns"><button class="btn gold" id="gOk" type="button">✔ ${esc(t('save'))}</button></div>`, s => {
     s.querySelectorAll('#gm button').forEach(b => b.onclick = () => { sign = Number(b.dataset.v); s.querySelectorAll('#gm button').forEach(x => x.classList.toggle('on', x === b)) });
-    s.querySelector('#gOk').onclick = () => { const a = parseFloat(s.querySelector('#gA').value.replace(/[,₹\s]/g, '')); if (!(a > 0)) return toast(t('needAmount')); if (a > MAXAMT) return toast(t('amtMax')); const L = D.goals(); const x = L.find(y => y.id === id); if ((Number(x.saved) || 0) + sign * a > MAXAMT) return toast(t('amtMax')); const was = x.saved; x.saved = Math.min(MAXAMT, Math.max(0, Math.round(((Number(x.saved) || 0) + sign * a) * 100) / 100)); store.set('goals', L); closeSheet(); toast(x.saved >= x.target ? t('reached') : t('saved') + ' ✔'); render(); if (was < x.target && x.saved >= x.target) celebrate(x) };
+    s.querySelector('#gOk').onclick = () => { const a = parseFloat(s.querySelector('#gA').value.replace(/[,₹\s]/g, '')); if (!(a > 0)) return toast(t('needAmount')); const L = D.goals(); const x = L.find(y => y.id === id); const was = x.saved; x.saved = Math.max(0, Math.round((x.saved + sign * a) * 100) / 100); store.set('goals', L); closeSheet(); toast(x.saved >= x.target ? t('reached') : t('saved') + ' ✔'); render(); if (was < x.target && x.saved >= x.target) celebrate(x) };
     setTimeout(() => { const a = s.querySelector('#gA'); a && a.focus() }, 50);
   });
 }
@@ -843,7 +838,7 @@ function billForm(id) {
     s.querySelectorAll('#bC .cat').forEach(x => x.onclick = () => { cat = x.dataset.v; s.querySelectorAll('#bC .cat').forEach(y => y.classList.toggle('on', y === x)); emiBox() });
     s.querySelector('#bS').onclick = () => {
       const name = s.querySelector('#bN').value.trim(), amt = parseFloat(s.querySelector('#bA').value.replace(/[,₹\s]/g, ''));
-      if (!name) return toast(t('needName')); if (!(amt > 0)) return toast(t('needAmount')); if (amt > MAXAMT) return toast(t('amtMax'));
+      if (!name) return toast(t('needName')); if (!(amt > 0)) return toast(t('needAmount'));
       const rec = Object.assign({}, b, { id: b.id || uid(), name, amt: Math.round(amt * 100) / 100, repeat: rep, cat });
       if (rep === 'monthly') rec.day = Math.min(31, Math.max(1, parseInt(s.querySelector('#bD').value, 10) || 1)); else rec.date = s.querySelector('#bDt').value || today();
       if (!b.id || rec.repeat !== b.repeat || rec.day !== b.day || rec.date !== b.date) { delete rec.paidFor; rec.start = today() }
@@ -868,9 +863,9 @@ function icsFor(b, nowISO) {
   const due = C.nextDue(b, nowISO) || nowISO, d = due.replace(/-/g, ''), stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
   const md = b.day >= 31 ? '-1' : b.day > 28 ? `28,29${b.day >= 30 ? ',30' : ''};BYSETPOS=-1` : b.day;
   const rr = b.repeat === 'monthly' ? `RRULE:FREQ=MONTHLY;BYMONTHDAY=${md}${b.emi && b.emi.total ? `;COUNT=${Math.max(1, b.emi.total - (b.emi.paid || 0))}` : ''}\r\n` : b.repeat === 'yearly' ? 'RRULE:FREQ=YEARLY\r\n' : '';
-  const txt = s => String(s).replace(/[\\;,]/g, m => '\\' + m).replace(/\n/g, ' ');
+  const txt = s => String(s).replace(/[\u0000-\u001f\u007f]+/g, ' ').replace(/[\\;,]/g, m => '\\' + m);
   const fold = line => { const enc = new TextEncoder(); let out = '', cur = ''; for (const ch of line) { if (enc.encode(cur + ch).length > 74) { out += cur + '\r\n '; cur = '' } cur += ch } return out + cur };
-  return `BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Family Budget//EN\r\nBEGIN:VEVENT\r\nUID:${b.id}@familymoney\r\nDTSTAMP:${stamp}\r\nDTSTART;VALUE=DATE:${d}\r\n${fold('SUMMARY:' + txt('₹' + b.amt + ' — ' + b.name))}\r\n${rr}BEGIN:VALARM\r\nACTION:DISPLAY\r\n${fold('DESCRIPTION:' + txt(b.name))}\r\nTRIGGER:-PT15H\r\nEND:VALARM\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n`;
+  return `BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Family Budget//EN\r\nBEGIN:VEVENT\r\nUID:${String(b.id).replace(/[^A-Za-z0-9_-]/g, '') || 'bill'}@familymoney\r\nDTSTAMP:${stamp}\r\nDTSTART;VALUE=DATE:${d}\r\n${fold('SUMMARY:' + txt('₹' + b.amt + ' — ' + b.name))}\r\n${rr}BEGIN:VALARM\r\nACTION:DISPLAY\r\n${fold('DESCRIPTION:' + txt(b.name))}\r\nTRIGGER:-PT15H\r\nEND:VALARM\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n`;
 }
 function calendarFile(b) { const blob = new Blob([icsFor(b, today())], { type: 'text/calendar' }); saveBlob(blob, (b.name.replace(/[^\wऀ-ॿಀ-೿]+/g, '-') || 'bill') + '.ics', false) }
 
@@ -1101,12 +1096,15 @@ async function backup() {
   if (done) { const m = D.meta(); m.lastBackup = Date.now(); store.set('meta', m); setTimeout(render, 300) }
 }
 /* restore: accept only well-formed data */
-function cleanBackup(d, heal) { /* heal = startup repair of this phone's own data: never drop big old amounts */
-  const arr = x => Array.isArray(x) ? x : [], obj = x => x && typeof x === 'object' && !Array.isArray(x) ? x : {}, num = x => { const n = Number(x); return isFinite(n) ? n : 0 }, okAmt = x => num(x) > 0 && (heal || num(x) <= MAXAMT), str = (x, n) => String(x == null ? '' : x).slice(0, n || 80), isoOk = x => /^\d{4}-\d{2}-\d{2}$/.test(String(x || '')) ? String(x) : '';
-  const entries = arr(d.entries).filter(e => e && (e.type === 'sp' || e.type === 'in') && okAmt(e.amt) && isoOk(e.date)).map(e => ({ id: str(e.id, 30) || uid(), at: num(e.at), type: e.type, amt: num(e.amt), cat: str(e.cat, 20), pay: ['cash', 'upi', 'card'].includes(e.pay) ? e.pay : '', date: e.date, note: str(e.note, 60), sample: e.sample ? 1 : undefined }));
-  const budgets = {}; Object.entries(obj(d.budgets)).forEach(([m, B]) => { if (/^\d{4}-\d{2}$/.test(m)) { budgets[m] = {}; Object.entries(obj(B)).forEach(([c, v]) => { if (okAmt(v)) budgets[m][str(c, 20)] = heal ? num(v) : Math.round(num(v)) }) } });
-  const goals = arr(d.goals).filter(g => g && okAmt(g.target)).map(g => ({ id: str(g.id, 30) || uid(), name: str(g.name, 40), target: num(g.target), saved: heal ? Math.max(0, num(g.saved)) : Math.min(MAXAMT, Math.max(0, num(g.saved))), due: isoOk(g.due), emoji: str(g.emoji, 8) }));
-  const bills = arr(d.bills).filter(b => b && okAmt(b.amt) && ['monthly', 'yearly', 'once'].includes(b.repeat)).map(b => ({ id: str(b.id, 30) || uid(), name: str(b.name, 40), amt: num(b.amt), repeat: b.repeat, day: Math.min(31, Math.max(1, Math.round(num(b.day)) || 1)), date: isoOk(b.date), start: isoOk(b.start), paidFor: isoOk(b.paidFor) || undefined, cat: str(b.cat, 20), emi: b.emi ? { total: Math.round(num(b.emi.total)), paid: Math.round(num(b.emi.paid)) } : null }));
+const MAXAMT = 1e10, MAXENT = 20000, MAXFILE = 5e6;
+function cleanBackup(d) {
+  const arr = x => Array.isArray(x) ? x : [], obj = x => x && typeof x === 'object' && !Array.isArray(x) ? x : {}, num = x => { const n = Number(x); return isFinite(n) ? n : 0 }, str = (x, n) => String(x == null ? '' : x).replace(/[\u202a-\u202e\u2066-\u2069\u200e\u200f]/g, '').replace(/[\u0000-\u001f\u007f]+/g, ' ').slice(0, n || 80), sid = x => String(x == null ? '' : x).replace(/[^A-Za-z0-9_-]/g, '').slice(0, 30), amtOk = x => num(x) > 0 && num(x) <= MAXAMT,
+    isoOk = x => { const v = String(x || ''); if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return ''; const [Y, Mo, Da] = v.split('-').map(Number), d = new Date(Y, Mo - 1, Da); return d.getFullYear() === Y && d.getMonth() === Mo - 1 && d.getDate() === Da && Y >= 1990 && Y <= 2200 ? v : '' };
+  let entries = arr(d.entries).filter(e => e && (e.type === 'sp' || e.type === 'in') && amtOk(e.amt) && isoOk(e.date)).map(e => ({ id: sid(e.id) || uid(), at: num(e.at), type: e.type, amt: num(e.amt), cat: str(e.cat, 20), pay: ['cash', 'upi', 'card'].includes(e.pay) ? e.pay : '', date: e.date, note: str(e.note, 60), sample: e.sample ? 1 : undefined }));
+  if (entries.length > MAXENT) entries = entries.sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0).slice(-MAXENT);
+  const budgets = {}; Object.entries(obj(d.budgets)).forEach(([m, B]) => { if (/^\d{4}-\d{2}$/.test(m)) { budgets[m] = {}; Object.entries(obj(B)).forEach(([c, v]) => { if (amtOk(v)) budgets[m][str(c, 20)] = num(v) }) } });
+  const goals = arr(d.goals).filter(g => g && amtOk(g.target)).slice(0, 200).map(g => ({ id: sid(g.id) || uid(), name: str(g.name, 40), target: num(g.target), saved: Math.min(MAXAMT, Math.max(0, num(g.saved))), due: isoOk(g.due), emoji: str(g.emoji, 8) }));
+  const bills = arr(d.bills).filter(b => b && amtOk(b.amt) && ['monthly', 'yearly', 'once'].includes(b.repeat)).slice(0, 200).map(b => ({ id: sid(b.id) || uid(), name: str(b.name, 40), amt: num(b.amt), repeat: b.repeat, day: Math.min(31, Math.max(1, Math.round(num(b.day)) || 1)), date: isoOk(b.date), start: isoOk(b.start), paidFor: isoOk(b.paidFor) || undefined, cat: str(b.cat, 20), emi: b.emi ? { total: Math.min(1200, Math.max(0, Math.round(num(b.emi.total)))), paid: Math.min(1200, Math.max(0, Math.round(num(b.emi.paid)))) } : null }));
   const meta = obj(d.meta), seen = new Set();
   const mycats = arr(d.mycats).filter(c => c && /^u_[a-z0-9]{4,24}$/.test(c.id) && str(c.name, 20).trim() && !seen.has(c.id) && seen.add(c.id)).slice(0, MYMAX).map(c => ({ id: c.id, name: str(c.name, 20).trim(), emoji: MYEMO.includes(c.emoji) ? c.emoji : '📦' }));
   const hc = d.hc && typeof d.hc === 'object' && C.hcScore(d.hc.a) && isoOk(d.hc.at) ? { at: d.hc.at, a: d.hc.a.slice() } : null;
@@ -1114,14 +1112,13 @@ function cleanBackup(d, heal) { /* heal = startup repair of this phone's own dat
   return { entries, budgets, goals, bills, mycats, hc, quiz, chal, kids, meta: { lastBackup: num(meta.lastBackup) || undefined, plusYes: num(meta.plusYes) || undefined } };
 }
 $('#restoreFile').onchange = async e => {
-  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
-  if (f.size > 5 * 1024 * 1024) return toast(t('restoreBad'));
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return; if (f.size > MAXFILE) return toast(t('restoreBig'), 4000);
   let data; try { data = JSON.parse(await f.text()) } catch (x) { data = null }
   if (!data || data.app !== 'family-money') return toast(t('restoreBad'));
   if (!(await ask(t('restoreAsk'), t('yes')))) return;
-  const clean = cleanBackup(data), old = {}; KEYS.forEach(k => { old[k] = localStorage.getItem(PFX + k) });
-  try { KEYS.forEach(k => clean[k] == null ? localStorage.removeItem(PFX + k) : localStorage.setItem(PFX + k, JSON.stringify(clean[k]))) }
-  catch (x) { KEYS.forEach(k => { try { localStorage.removeItem(PFX + k) } catch (y) {} }); KEYS.forEach(k => { try { if (old[k] != null) localStorage.setItem(PFX + k, old[k]) } catch (y) {} }); render(); fullMsg(); return }
+  const clean = cleanBackup(data), old = {}; KEYS.forEach(k => { try { old[k] = localStorage.getItem(PFX + k) } catch (x) { old[k] = null } });
+  KEYS.forEach(k => store.del(k)); const good = KEYS.every(k => clean[k] == null || store.set(k, clean[k]));
+  if (!good) { KEYS.forEach(k => { try { old[k] == null ? localStorage.removeItem(PFX + k) : localStorage.setItem(PFX + k, old[k]) } catch (x) {} }); return }
   toast(t('restoreOk')); location.hash = '#home'; render();
 };
 function addSample() {
@@ -1175,13 +1172,5 @@ function render() {
 }
 let lastRoute = '';
 addEventListener('hashchange', () => { const r = location.hash.startsWith('#chal') ? location.hash : location.hash.split('/')[0]; if (r !== lastRoute) { scrollTo(0, 0); if (r === '#chal/nw') { nwA = []; nwJ = 0 } if (r === '#hcheck') { hcI = -1; hcA = [] } if (r === '#mtest') { mtMode = ''; mtA = [] } if (r === '#coach') { coTopic = 'all'; coQ = '' } if (!['#entries', '#budget', '#report'].includes(r)) monthSel = ym(today()) } lastRoute = r; render() });
-function healStore() {
-  try {
-    if (!['en', 'kn', 'hi'].includes(lang)) { lang = 'en'; store.del('lang') }
-    const raw = {}; KEYS.forEach(k => { raw[k] = store.get(k, null) });
-    const c = cleanBackup(raw, true); c.kids = C.kidsClean(raw.kids); c.meta = objO(raw.meta);
-    KEYS.forEach(k => { const s = localStorage.getItem(PFX + k); if (s == null) return; if (c[k] == null) { store.del(k); return } const j = JSON.stringify(c[k]); if (j !== s) { try { localStorage.setItem(PFX + k, j) } catch (x) {} } });
-  } catch (e) {}
-}
-healStore(); applyLang(); render();
+applyLang(); render();
 })();
