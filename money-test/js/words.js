@@ -2,7 +2,7 @@
 window.FMW = {
 en: {
   myCat: 'Add new', myCatName: 'Name', myCatPh: 'e.g. Pet, Gym, Tiffin', catAdd: 'Add', myCats: 'My categories', noMyCats: 'None yet. On the Add screen, tap ➕ Add new to make your own.', catInUse: 'Already used in entries or bills — you can rename it', catDelAsk: 'Delete this category?', catMax: 'You can make up to 12 of your own', catSame: 'This name is already there',
-  appName: 'Family Money', appTag: 'Ghar ka hisaab, made easy',
+  appName: 'Family Budget', appTag: 'Ghar ka hisaab, made easy',
   budgetLeft: 'Budget left', useLastBudget: (mo, a) => `Use ${mo} budget (${a})`, overBudget: 'Over budget', lastSaved: (mo, a) => `Last month (${mo}): saved ${a}`, lastOver: (mo, a) => `Last month (${mo}): spent ${a} more than income`, hello: 'Namaste', thisMonth: 'This month', spent: 'Spent', income: 'Income', left: 'Money left', budget: 'Budget', ofBudget: 'of budget used',
   noBudget: 'Set a monthly budget to see how much is left', setBudget: 'Set budget',
   dueSoon: 'Bills due soon', noDue: 'No bills due in the next 7 days', recent: 'Recent entries', noEntries: 'No entries yet. Tap + to add your first spend.',
@@ -28,7 +28,7 @@ en: {
   ciSay: v => `Amount after compounding: ${v}.`, siSay: v => `Total with simple interest: ${v}.`,
   disclaimer: 'Estimates only, for understanding. This is not financial advice. Banks may round differently or deduct tax (TDS).',
   cmpTitle: mo => `Compared with ${mo}`, cmpTitleD: (mo, d) => `Compared with ${mo} 1–${d}`, cmpLess: a => `Spent ${a} less 👏`, cmpMore: a => `Spent ${a} more`, cmpSame: 'Same spending', cmpBig: 'Biggest changes', reportTitle: 'Monthly report', byCat: 'Where the money went', incVsSp: 'Income vs spend', shareReport: 'Share report picture', saving: 'Saved this month', overspent: 'Spent more than income',
-  moreTitle: 'More', language: 'Language', backup: 'Backup my data', backupSub: 'Save a backup file to WhatsApp (to yourself), Drive or Files. Do this every 2 weeks.', restore: 'Restore from backup file', restoreOk: 'Data restored', restoreBad: 'This file is not a Family Money backup.', restoreAsk: 'Restore will replace the data on this phone. Continue?',
+  moreTitle: 'More', language: 'Language', backup: 'Backup my data', backupSub: 'Save a backup file to WhatsApp (to yourself), Drive or Files. Do this every 2 weeks.', restore: 'Restore from backup file', restoreOk: 'Data restored', restoreBad: 'This file is not a Family Budget backup.', restoreAsk: 'Restore will replace the data on this phone. Continue?',
   backupDue: 'It has been a while since your last backup. Tap to save one now.', lastBackup: 'Last backup', never: 'never',
   install: 'Install the app on my phone', privacy: 'Your privacy', privacyTx: 'Your money data stays only on this phone. No login, no SMS reading, no bank link, no ads in your accounts. If you clear the browser or change phones, use your backup file to bring it back.',
   reset: 'Delete all data on this phone', resetAsk: 'This deletes all entries, budgets, goals and bills on this phone. Make a backup first. Delete now?', resetOk: 'All data deleted',
@@ -44,11 +44,11 @@ en: {
   gAndroid: ['At the top right, tap the three dots ⋮ the yellow arrow points to.', 'Tap "Install app" or "Add to Home screen".', 'Tap "Install". The app appears on your phone screen.'],
   gInApp: ['Tap the ⋯ (three dots) at the top right of this screen', 'Choose "Open in browser" (Chrome) or "Open in Safari"', 'In the new window, tap "Install the app" again'],
   gNote: 'If you opened the link inside WhatsApp you will not see this — first tap "Open in Safari" / "Open in Chrome".',
-  shareMsg: 'My family money this month — made with the free Family Money app'
+  shareMsg: 'My family money this month — made with the free Family Budget app'
 },
 kn: {
   myCat: 'ಹೊಸ ವಿಧ', myCatName: 'ಹೆಸರು', myCatPh: 'ಉದಾ: ಸಾಕುಪ್ರಾಣಿ, ಜಿಮ್, ಟಿಫಿನ್', catAdd: 'ಸೇರಿಸಿ', myCats: 'ನನ್ನ ವಿಧಗಳು', noMyCats: 'ಇನ್ನೂ ಇಲ್ಲ. ಸೇರಿಸುವ ಪುಟದಲ್ಲಿ ➕ ಹೊಸ ವಿಧ ಒತ್ತಿ ನಿಮ್ಮದೇ ವಿಧ ಮಾಡಿ.', catInUse: 'ಲೆಕ್ಕ ಅಥವಾ ಬಿಲ್‌ನಲ್ಲಿ ಬಳಸಲಾಗಿದೆ — ಹೆಸರು ಬದಲಿಸಬಹುದು', catDelAsk: 'ಈ ವಿಧ ಅಳಿಸಬೇಕೇ?', catMax: 'ನಿಮ್ಮದೇ 12 ವಿಧಗಳವರೆಗೆ ಮಾಡಬಹುದು', catSame: 'ಈ ಹೆಸರು ಈಗಾಗಲೇ ಇದೆ',
-  appName: 'ಮನೆ ಲೆಕ್ಕ', appTag: 'ಮನೆಯ ಹಣದ ಲೆಕ್ಕ, ಸುಲಭವಾಗಿ',
+  appName: 'ಮನೆ ಬಜೆಟ್', appTag: 'ಮನೆಯ ಹಣದ ಲೆಕ್ಕ, ಸುಲಭವಾಗಿ',
   budgetLeft: 'ಬಜೆಟ್‌ನಲ್ಲಿ ಉಳಿದಿದೆ', useLastBudget: (mo, a) => `${mo} ತಿಂಗಳ ಬಜೆಟ್ ಬಳಸಿ (${a})`, overBudget: 'ಬಜೆಟ್ ಮೀರಿದ ಖರ್ಚು', lastSaved: (mo, a) => `ಕಳೆದ ತಿಂಗಳು (${mo}): ${a} ಉಳಿತಾಯ`, lastOver: (mo, a) => `ಕಳೆದ ತಿಂಗಳು (${mo}): ಆದಾಯಕ್ಕಿಂತ ${a} ಹೆಚ್ಚು ಖರ್ಚು`, hello: 'ನಮಸ್ಕಾರ', thisMonth: 'ಈ ತಿಂಗಳು', spent: 'ಖರ್ಚು', income: 'ಆದಾಯ', left: 'ಉಳಿದ ಹಣ', budget: 'ಬಜೆಟ್', ofBudget: 'ಬಜೆಟ್ ಖರ್ಚಾಗಿದೆ',
   noBudget: 'ಎಷ್ಟು ಉಳಿದಿದೆ ಎಂದು ನೋಡಲು ತಿಂಗಳ ಬಜೆಟ್ ಇಡಿ', setBudget: 'ಬಜೆಟ್ ಇಡಿ',
   dueSoon: 'ಬೇಗ ಕಟ್ಟಬೇಕಾದ ಬಿಲ್‌ಗಳು', noDue: 'ಮುಂದಿನ 7 ದಿನಗಳಲ್ಲಿ ಯಾವ ಬಿಲ್ ಇಲ್ಲ', recent: 'ಇತ್ತೀಚಿನ ಲೆಕ್ಕಗಳು', noEntries: 'ಇನ್ನೂ ಏನೂ ಇಲ್ಲ. ಮೊದಲ ಖರ್ಚು ಸೇರಿಸಲು + ಒತ್ತಿ.',
@@ -74,7 +74,7 @@ kn: {
   ciSay: v => `ಚಕ್ರಬಡ್ಡಿಯೊಂದಿಗೆ ಒಟ್ಟು: ${v}.`, siSay: v => `ಸರಳ ಬಡ್ಡಿಯೊಂದಿಗೆ ಒಟ್ಟು: ${v}.`,
   disclaimer: 'ತಿಳುವಳಿಕೆಗಾಗಿ ಅಂದಾಜು ಮಾತ್ರ. ಇದು ಹಣಕಾಸು ಸಲಹೆ ಅಲ್ಲ. ಬ್ಯಾಂಕ್ ಬೇರೆ ರೀತಿ ಲೆಕ್ಕ ಹಾಕಬಹುದು ಅಥವಾ ತೆರಿಗೆ (TDS) ಕಡಿತ ಮಾಡಬಹುದು.',
   cmpTitle: mo => `${mo} ತಿಂಗಳ ಜೊತೆ ಹೋಲಿಕೆ`, cmpTitleD: (mo, d) => `${mo} 1–${d} ದಿನಗಳ ಜೊತೆ ಹೋಲಿಕೆ`, cmpLess: a => `${a} ಕಡಿಮೆ ಖರ್ಚು 👏`, cmpMore: a => `${a} ಹೆಚ್ಚು ಖರ್ಚು`, cmpSame: 'ಅಷ್ಟೇ ಖರ್ಚು', cmpBig: 'ಹೆಚ್ಚು ಬದಲಾದ ಖರ್ಚುಗಳು', reportTitle: 'ತಿಂಗಳ ವರದಿ', byCat: 'ಹಣ ಎಲ್ಲಿಗೆ ಹೋಯಿತು', incVsSp: 'ಆದಾಯ ಮತ್ತು ಖರ್ಚು', shareReport: 'ವರದಿ ಚಿತ್ರ ಹಂಚಿ', saving: 'ಈ ತಿಂಗಳು ಉಳಿದದ್ದು', overspent: 'ಆದಾಯಕ್ಕಿಂತ ಹೆಚ್ಚು ಖರ್ಚು',
-  moreTitle: 'ಇನ್ನಷ್ಟು', language: 'ಭಾಷೆ', backup: 'ನನ್ನ ಲೆಕ್ಕದ ಬ್ಯಾಕಪ್', backupSub: 'ಬ್ಯಾಕಪ್ ಫೈಲ್ ಅನ್ನು ವಾಟ್ಸಾಪ್ (ನಿಮಗೇ), ಡ್ರೈವ್ ಅಥವಾ Files ನಲ್ಲಿ ಉಳಿಸಿ. 2 ವಾರಕ್ಕೊಮ್ಮೆ ಮಾಡಿ.', restore: 'ಬ್ಯಾಕಪ್ ಫೈಲ್‌ನಿಂದ ಮರಳಿ ಪಡೆಯಿರಿ', restoreOk: 'ಲೆಕ್ಕ ಮರಳಿ ಬಂತು', restoreBad: 'ಇದು ಮನೆ ಲೆಕ್ಕದ ಬ್ಯಾಕಪ್ ಫೈಲ್ ಅಲ್ಲ.', restoreAsk: 'ಈ ಫೋನಿನ ಲೆಕ್ಕದ ಬದಲು ಬ್ಯಾಕಪ್ ಬರುತ್ತದೆ. ಮುಂದುವರಿಯಬೇಕೇ?',
+  moreTitle: 'ಇನ್ನಷ್ಟು', language: 'ಭಾಷೆ', backup: 'ನನ್ನ ಲೆಕ್ಕದ ಬ್ಯಾಕಪ್', backupSub: 'ಬ್ಯಾಕಪ್ ಫೈಲ್ ಅನ್ನು ವಾಟ್ಸಾಪ್ (ನಿಮಗೇ), ಡ್ರೈವ್ ಅಥವಾ Files ನಲ್ಲಿ ಉಳಿಸಿ. 2 ವಾರಕ್ಕೊಮ್ಮೆ ಮಾಡಿ.', restore: 'ಬ್ಯಾಕಪ್ ಫೈಲ್‌ನಿಂದ ಮರಳಿ ಪಡೆಯಿರಿ', restoreOk: 'ಲೆಕ್ಕ ಮರಳಿ ಬಂತು', restoreBad: 'ಇದು ಮನೆ ಬಜೆಟ್ ಆಪ್‌ನ ಬ್ಯಾಕಪ್ ಫೈಲ್ ಅಲ್ಲ.', restoreAsk: 'ಈ ಫೋನಿನ ಲೆಕ್ಕದ ಬದಲು ಬ್ಯಾಕಪ್ ಬರುತ್ತದೆ. ಮುಂದುವರಿಯಬೇಕೇ?',
   backupDue: 'ಬ್ಯಾಕಪ್ ಮಾಡಿ ತುಂಬಾ ದಿನ ಆಯಿತು. ಈಗಲೇ ಉಳಿಸಲು ಒತ್ತಿ.', lastBackup: 'ಕೊನೆಯ ಬ್ಯಾಕಪ್', never: 'ಇನ್ನೂ ಇಲ್ಲ',
   install: 'ಆಪ್ ಫೋನಿಗೆ ಹಾಕಿಕೊಳ್ಳಿ', privacy: 'ನಿಮ್ಮ ಖಾಸಗಿತನ', privacyTx: 'ನಿಮ್ಮ ಹಣದ ಲೆಕ್ಕ ಈ ಫೋನಿನಲ್ಲಿ ಮಾತ್ರ ಇರುತ್ತದೆ. ಲಾಗಿನ್ ಇಲ್ಲ, SMS ಓದುವುದಿಲ್ಲ, ಬ್ಯಾಂಕ್ ಜೋಡಣೆ ಇಲ್ಲ, ನಿಮ್ಮ ಲೆಕ್ಕದಲ್ಲಿ ಜಾಹೀರಾತು ಇಲ್ಲ. ಬ್ರೌಸರ್ ಅಳಿಸಿದರೆ ಅಥವಾ ಫೋನ್ ಬದಲಿಸಿದರೆ ಬ್ಯಾಕಪ್ ಫೈಲ್‌ನಿಂದ ಮರಳಿ ಪಡೆಯಿರಿ.',
   reset: 'ಈ ಫೋನಿನ ಎಲ್ಲಾ ಲೆಕ್ಕ ಅಳಿಸಿ', resetAsk: 'ಈ ಫೋನಿನ ಎಲ್ಲಾ ಲೆಕ್ಕ, ಬಜೆಟ್, ಗುರಿ, ಬಿಲ್ ಅಳಿಸಿಹೋಗುತ್ತವೆ. ಮೊದಲು ಬ್ಯಾಕಪ್ ಮಾಡಿ. ಈಗ ಅಳಿಸಬೇಕೇ?', resetOk: 'ಎಲ್ಲಾ ಲೆಕ್ಕ ಅಳಿಸಲಾಗಿದೆ',
@@ -90,11 +90,11 @@ kn: {
   gAndroid: ['ಮೇಲೆ ಬಲಗಡೆ, ಹಳದಿ ಬಾಣ ತೋರಿಸುವ ಮೂರು ಚುಕ್ಕೆ ⋮ ಒತ್ತಿ.', '"Install app" ಅಥವಾ "Add to Home screen" ಒತ್ತಿ.', '"Install" ಒತ್ತಿ. ಆಪ್ ನಿಮ್ಮ ಫೋನಿನ ಪರದೆಯ ಮೇಲೆ ಬರುತ್ತದೆ.'],
   gInApp: ['ಈ ಪರದೆಯ ಮೇಲ್ಭಾಗದ ಬಲಕ್ಕೆ ⋯ (ಮೂರು ಚುಕ್ಕೆ) ಒತ್ತಿ', '"Open in browser" (Chrome) ಅಥವಾ "Open in Safari" ಆರಿಸಿ', 'ಹೊಸ ಕಿಟಕಿಯಲ್ಲಿ ಮತ್ತೆ "ಆಪ್ ಹಾಕಿಕೊಳ್ಳಿ" ಒತ್ತಿ'],
   gNote: 'ವಾಟ್ಸ್‌ಆಪ್ ಒಳಗೇ ಲಿಂಕ್ ತೆರೆದಿದ್ದರೆ ಇದು ಕಾಣುವುದಿಲ್ಲ — ಮೊದಲು "Open in Safari" / "Open in Chrome" ಒತ್ತಿ.',
-  shareMsg: 'ಈ ತಿಂಗಳ ನಮ್ಮ ಮನೆ ಲೆಕ್ಕ — ಉಚಿತ ಮನೆ ಲೆಕ್ಕ ಆಪ್‌ನಿಂದ'
+  shareMsg: 'ಈ ತಿಂಗಳ ನಮ್ಮ ಮನೆ ಲೆಕ್ಕ — ಉಚಿತ ಮನೆ ಬಜೆಟ್ ಆಪ್‌ನಿಂದ'
 },
 hi: {
   myCat: 'नया जोड़ें', myCatName: 'नाम', myCatPh: 'जैसे: पालतू, जिम, टिफ़िन', catAdd: 'जोड़ें', myCats: 'मेरी अपनी चीज़ें', noMyCats: 'अभी कोई नहीं। जोड़ने वाले पेज पर ➕ नया जोड़ें दबाकर अपनी चीज़ बनाएँ।', catInUse: 'हिसाब या बिल में इस्तेमाल हुआ है — नाम बदल सकते हैं', catDelAsk: 'इसे मिटाएँ?', catMax: 'आप अपनी 12 चीज़ें तक बना सकते हैं', catSame: 'यह नाम पहले से है',
-  appName: 'घर का हिसाब', appTag: 'घर के पैसों का हिसाब, आसानी से',
+  appName: 'घर का बजट', appTag: 'घर के पैसों का हिसाब, आसानी से',
   budgetLeft: 'बजट में बचा', useLastBudget: (mo, a) => `${mo} वाला बजट लगाएँ (${a})`, overBudget: 'बजट से ज़्यादा खर्च', lastSaved: (mo, a) => `पिछला महीना (${mo}): ${a} की बचत`, lastOver: (mo, a) => `पिछला महीना (${mo}): आमदनी से ${a} ज़्यादा खर्च`, hello: 'नमस्ते', thisMonth: 'इस महीने', spent: 'खर्च', income: 'आमदनी', left: 'बचे पैसे', budget: 'बजट', ofBudget: 'बजट खर्च हुआ',
   noBudget: 'कितना बचा है देखने के लिए महीने का बजट रखें', setBudget: 'बजट रखें',
   dueSoon: 'जल्द भरने वाले बिल', noDue: 'अगले 7 दिनों में कोई बिल नहीं', recent: 'हाल के हिसाब', noEntries: 'अभी कुछ नहीं है। पहला खर्च जोड़ने के लिए + दबाएँ।',
@@ -120,7 +120,7 @@ hi: {
   ciSay: v => `चक्रवृद्धि ब्याज के साथ कुल: ${v}।`, siSay: v => `साधारण ब्याज के साथ कुल: ${v}।`,
   disclaimer: 'सिर्फ़ समझने के लिए अंदाज़ा। यह वित्तीय सलाह नहीं है। बैंक अलग तरह से गोल कर सकता है या टैक्स (TDS) काट सकता है।',
   cmpTitle: mo => `${mo} से तुलना`, cmpTitleD: (mo, d) => `${mo} 1–${d} से तुलना`, cmpLess: a => `${a} कम खर्च 👏`, cmpMore: a => `${a} ज़्यादा खर्च`, cmpSame: 'उतना ही खर्च', cmpBig: 'सबसे ज़्यादा बदलाव', reportTitle: 'महीने की रिपोर्ट', byCat: 'पैसा कहाँ गया', incVsSp: 'आमदनी और खर्च', shareReport: 'रिपोर्ट की तस्वीर भेजें', saving: 'इस महीने बचत', overspent: 'आमदनी से ज़्यादा खर्च',
-  moreTitle: 'और', language: 'भाषा', backup: 'मेरे हिसाब का बैकअप', backupSub: 'बैकअप फ़ाइल व्हाट्सऐप (ख़ुद को), ड्राइव या Files में रखें। हर 2 हफ़्ते करें।', restore: 'बैकअप फ़ाइल से वापस लाएँ', restoreOk: 'हिसाब वापस आ गया', restoreBad: 'यह "घर का हिसाब" ऐप की बैकअप फ़ाइल नहीं है।', restoreAsk: 'इस फ़ोन के हिसाब की जगह बैकअप आ जाएगा। आगे बढ़ें?',
+  moreTitle: 'और', language: 'भाषा', backup: 'मेरे हिसाब का बैकअप', backupSub: 'बैकअप फ़ाइल व्हाट्सऐप (ख़ुद को), ड्राइव या Files में रखें। हर 2 हफ़्ते करें।', restore: 'बैकअप फ़ाइल से वापस लाएँ', restoreOk: 'हिसाब वापस आ गया', restoreBad: 'यह "घर का बजट" ऐप की बैकअप फ़ाइल नहीं है।', restoreAsk: 'इस फ़ोन के हिसाब की जगह बैकअप आ जाएगा। आगे बढ़ें?',
   backupDue: 'बैकअप किए काफ़ी दिन हो गए। अभी सेव करने के लिए दबाएँ।', lastBackup: 'आख़िरी बैकअप', never: 'अभी नहीं',
   install: 'ऐप फ़ोन में डालें', privacy: 'आपकी निजता', privacyTx: 'आपका पैसों का हिसाब सिर्फ़ इसी फ़ोन में रहता है। कोई लॉगिन नहीं, SMS नहीं पढ़ते, बैंक से जोड़ना नहीं, आपके हिसाब में कोई विज्ञापन नहीं। ब्राउज़र साफ़ करने या फ़ोन बदलने पर बैकअप फ़ाइल से वापस लाएँ।',
   reset: 'इस फ़ोन का सारा हिसाब मिटाएँ', resetAsk: 'इस फ़ोन के सारे हिसाब, बजट, लक्ष्य और बिल मिट जाएँगे। पहले बैकअप लें। अभी मिटाएँ?', resetOk: 'सारा हिसाब मिटा दिया',
@@ -136,6 +136,6 @@ hi: {
   gAndroid: ['ऊपर दाईं ओर, पीले तीर वाले तीन बिंदु ⋮ दबाएँ।', '"Install app" या "Add to Home screen" दबाएँ।', '"Install" दबाएँ। ऐप आपके फ़ोन की स्क्रीन पर आ जाएगा।'],
   gInApp: ['इस स्क्रीन के ऊपर दाईं ओर ⋯ (तीन बिंदु) दबाएँ', '"Open in browser" (Chrome) या "Open in Safari" चुनें', 'नई विंडो में फिर से "ऐप फ़ोन में डालें" दबाएँ'],
   gNote: 'अगर लिंक व्हाट्सऐप के अंदर खोला है तो यह नहीं दिखेगा — पहले "Open in Safari" / "Open in Chrome" दबाएँ।',
-  shareMsg: 'इस महीने हमारे घर का हिसाब — मुफ़्त घर का हिसाब ऐप से'
+  shareMsg: 'इस महीने हमारे घर का हिसाब — मुफ़्त घर का बजट ऐप से'
 }
 };
