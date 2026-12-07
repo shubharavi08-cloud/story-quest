@@ -264,6 +264,31 @@
     return { done: done.length, right, max, pct, level: !max ? -1 : pct >= 80 ? 3 : pct >= 60 ? 2 : pct >= 40 ? 1 : 0 };
   }
 
-  const api = { emi, sip, fd, rd, simple, compound, inflation, goalSip, emergency, retirement, budgetLevel, goalPlan, nextDue, daysBetween, healthScore, savePct, weekStart, potSeries, whatCut, whatMore, whatPrepay, whatDelay, whatWait, hcScore, HCQ, HCAREAS, qzPerm, qzClean, qzSum };
+  /* Stage E1: coach tips from her own numbers. Returns up to 4 {k, a, go}; k = words key, a = args (cat ids / rupee amounts / %), go = screen */
+  const FIXEDCATS = ['rent', 'emi', 'savings', 'invest'];
+  function coachTips(x) {
+    x = x || {}; const N = v => (Number.isFinite(Number(v)) ? Number(v) : 0);
+    const sp = Math.max(0, N(x.sp)), inc = Math.max(0, N(x.inc)), by = x.by || {}, bud = x.bud || null, out = [];
+    const add = (k, a, go) => out.push({ k, a: a || [], go: go || '' });
+    if (!(N(x.nAll) > 0)) { add('tStart', [], 'add'); if (!x.hcDone) add('tHc', [], 'hcheck'); return out }
+    if (N(x.late) > 0) add('tLate', [N(x.late)], 'bills');
+    const lim = bud ? Object.keys(bud).filter(c => N(bud[c]) > 0) : [];
+    const over = lim.map(c => [c, N(by[c]) - N(bud[c])]).filter(o => o[1] > 0).sort((a, b) => b[1] - a[1]);
+    if (over.length) add('tOver', [over[0][0], Math.round(over[0][1])], 'budget');
+    if (inc > 0 && sp > inc) add('tMinus', [Math.round(sp - inc)], 'report');
+    if (N(x.due) > 0) add('tDue', [N(x.due)], 'bills');
+    if (N(x.day) < N(x.days)) { const near = lim.map(c => [c, N(by[c]) / N(bud[c])]).filter(o => o[1] >= 0.8 && o[1] <= 1).sort((a, b) => b[1] - a[1]); if (near.length) add('tNear', [near[0][0], Math.round(near[0][1] * 100)], 'budget') }
+    if (!lim.length && N(x.n) > 0) add('tNoBud', [], 'budget');
+    const lm = N(x.lmSp);
+    if (lm > 0 && N(x.n) > 0) { const d = sp - lm; if (d > Math.max(500, lm * 0.2)) add('tUp', [Math.round(d)], 'report'); else if (-d > Math.max(500, lm * 0.1)) add('tDown', [Math.round(-d)], 'report') }
+    if (inc > 0 && sp <= inc) { const p = Math.round((inc - sp) / inc * 100); if (p < 10) add('tLowSave', [p], 'goals'); else if (p >= 20) add('tGoodSave', [p], 'goals') }
+    if (sp > 0 && N(x.n) >= 5) { const top = Object.keys(by).filter(c => !FIXEDCATS.includes(c)).map(c => [c, N(by[c]) / sp]).sort((a, b) => b[1] - a[1])[0]; if (top && top[1] >= 0.4) add('tBigCat', [top[0], Math.round(top[1] * 100)], 'report') }
+    if (!(N(x.goals) > 0)) add('tNoGoal', [], 'goals');
+    if (!x.hcDone) add('tHc', [], 'hcheck');
+    if (!out.length) add('tOk', [], '');
+    return out.slice(0, 4);
+  }
+
+  const api = { emi, sip, fd, rd, simple, compound, inflation, goalSip, emergency, retirement, budgetLevel, goalPlan, nextDue, daysBetween, healthScore, savePct, weekStart, potSeries, whatCut, whatMore, whatPrepay, whatDelay, whatWait, hcScore, HCQ, HCAREAS, qzPerm, qzClean, qzSum, coachTips };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.FMCalc = api;
 })(typeof self !== 'undefined' ? self : this);

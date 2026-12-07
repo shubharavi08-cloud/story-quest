@@ -213,8 +213,41 @@ V.learn = () => `<div class="ptitle"><h1>${esc(t('learnTitle'))}</h1><p>${esc(t(
   <div class="card"><a class="mi" href="#calc" id="lCalc"><span class="ci c4">🧮</span><span class="tx">${esc(t('qCalc'))}<small>${esc(t('calcList'))}</small></span><span class="arr">›</span></a>
   <a class="mi" href="#whatif" id="lWhat"><span class="ci c5">🔮</span><span class="tx">${esc(t('wiTitle'))}<small>${esc(t('wiList'))}</small></span><span class="arr">›</span></a>
   <a class="mi" href="#hcheck" id="lHc"><span class="ci c3">🩺</span><span class="tx">${esc(t('hcTitle'))}<small id="lHcSub">${esc(hcSub())}</small></span><span class="arr">›</span></a>
-  <a class="mi" href="#mtest" id="lMt"><span class="ci c6">📝</span><span class="tx">${esc(t('mtTitle'))}<small id="lMtSub">${esc(mtSub())}</small></span><span class="arr">›</span></a></div>
-  <div class="card soon"><h2>⏳ ${esc(t('soonTitle'))}</h2>${t('soonList').map((x, i) => `<div class="srow"><span class="ci">${['💬'][i]}</span><span>${esc(x)}</span></div>`).join('')}</div>`;
+  <a class="mi" href="#mtest" id="lMt"><span class="ci c6">📝</span><span class="tx">${esc(t('mtTitle'))}<small id="lMtSub">${esc(mtSub())}</small></span><span class="arr">›</span></a>
+  <a class="mi" href="#coach" id="lCo"><span class="ci c2">💬</span><span class="tx">${esc(t('coTitle'))}<small>${esc(t('coList'))}</small></span><span class="arr">›</span></a></div>
+  <div class="card soon"><h2>⏳ ${esc(t('soonTitle'))}</h2>${t('soonList').map((x, i) => `<div class="srow"><span class="ci">${['🏆'][i]}</span><span>${esc(x)}</span></div>`).join('')}</div>`;
+
+/* Stage E1: free offline money coach - tips from her own entries (C.coachTips) + 36 ready answers (js/coach.js, en/kn/hi). Nothing leaves the phone. */
+const CO = window.FMCO, COICON = { tStart: '✍️', tLate: '⏰', tOver: '🚨', tMinus: '📉', tDue: '🔔', tNear: '⚠️', tNoBud: '📊', tUp: '📈', tDown: '👏', tLowSave: '🐷', tGoodSave: '🌟', tBigCat: '🔍', tNoGoal: '🎯', tHc: '🩺', tOk: '✅' };
+const COGO = { add: 'goAdd', budget: 'goBud', bills: 'goBills', report: 'goRep', goals: 'goGoal', hcheck: 'goHc' };
+let coTopic = 'all', coQ = '';
+function coachInput() {
+  const td = today(), m = ym(td), T = D.totals(m), B = D.budgetFor(m), pm = shiftMonth(m, -1), d = Number(td.slice(8));
+  const [y, mo] = m.split('-').map(Number), days = new Date(y, mo, 0).getDate();
+  let late = 0, due = 0; D.bills().map(billDue).filter(Boolean).forEach(x => { const k = C.daysBetween(td, x); if (k < 0) late++; else if (k <= 3) due++ });
+  let lmSp = 0; D.monthEntries(pm).forEach(e => { if (e.type !== 'in' && Number(e.date.slice(8)) <= d) lmSp += e.amt });
+  return { nAll: D.entries().length, n: T.n, sp: T.sp, inc: T.inc, by: T.by, bud: B, day: d, days, late, due, lmSp, goals: D.goals().length, hcDone: !!hcSaved() };
+}
+function coTipText(tp) { const a = tp.a.slice(); if (['tOver', 'tNear', 'tBigCat'].includes(tp.k)) a[0] = catName(a[0]); if (['tOver', 'tMinus', 'tUp', 'tDown'].includes(tp.k)) { const i = tp.k === 'tOver' ? 1 : 0; a[i] = rupee(a[i]) } return t(tp.k, ...a) }
+function coItems() {
+  const L = CO[lang] || CO.en, q = coQ.trim().toLowerCase(), out = [];
+  CO.T.forEach(([id, emo]) => { if (coTopic !== 'all' && coTopic !== id) return; L.items[id].forEach((qa, i) => { if (!q || (qa[0] + ' ' + qa[1]).toLowerCase().includes(q)) out.push({ id: id + '-' + i, emo, q: qa[0], a: qa[1] }) }) });
+  return out;
+}
+function coList() { const L = coItems(); return L.length ? L.map(x => `<details class="coq" id="coq-${x.id}"><summary><span class="ce">${x.emo}</span><span class="qt">${esc(x.q)}</span></summary><p>${esc(x.a)}</p></details>`).join('') : `<p class="empty" id="coNone">${esc(t('coNone'))}</p>` }
+V.coach = () => {
+  const tips = C.coachTips(coachInput()), L = CO[lang] || CO.en;
+  return `<div class="ptitle"><h1>💬 ${esc(t('coTitle'))}</h1><p>${esc(t('coIntro'))}</p></div>
+  <section class="card cotips" id="coTips"><h2>✨ ${esc(t('coTipsH'))}</h2>${tips.map(tp => `<div class="cotip" data-k="${tp.k}"><span class="ci">${COICON[tp.k] || '💡'}</span><div class="tx"><p>${esc(coTipText(tp))}</p>${tp.go ? `<a class="btn sm line" href="#${tp.go}">${esc(t(COGO[tp.go]))} ›</a>` : ''}</div></div>`).join('')}<p class="conote">🔒 ${esc(t('coPrivate'))}</p></section>
+  <section class="card" id="coAsk"><h2>🙋 ${esc(t('coAskH'))}</h2><input class="in" id="coS" type="search" enterkeyhint="search" autocomplete="off" placeholder="${esc(t('coSearch'))}" aria-label="${esc(t('coSearch'))}" value="${esc(coQ)}">
+  <div class="chips cochips" id="coT"><button class="chip${coTopic === 'all' ? ' on' : ''}" data-k="all" type="button">${esc(t('coAll'))}</button>${CO.T.map(([id, emo]) => `<button class="chip${coTopic === id ? ' on' : ''}" data-k="${id}" type="button">${emo} ${esc(L.topics[id])}</button>`).join('')}</div>
+  <div id="coL">${coList()}</div><p class="conote">${esc(t('coNote'))}</p></section>`;
+};
+V.coach.mount = r => {
+  const box = r.querySelector('#coL');
+  r.querySelectorAll('#coT .chip').forEach(b => b.onclick = () => { coTopic = b.dataset.k; r.querySelectorAll('#coT .chip').forEach(x => x.classList.toggle('on', x === b)); box.innerHTML = coList() });
+  r.querySelector('#coS').oninput = e => { coQ = e.target.value; box.innerHTML = coList() };
+};
 
 /* Stage D1: money health check questionnaire (10 questions, score /100, 5 areas, how to improve). Last result kept in fm_hc */
 const hcSaved = () => { const v = store.get('hc', null); return v && C.hcScore(v.a) && /^\d{4}-\d{2}-\d{2}$/.test(v.at || '') ? v : null };
@@ -787,7 +820,7 @@ function applyLang() {
 $('#langBtn').onclick = () => setLang({ kn: 'hi', hi: 'en', en: 'kn' }[lang]);
 $('#back').onclick = () => history.length > 1 ? history.back() : (location.hash = '#home');
 const TOP = ['home', 'money', 'add', 'goals', 'learn'];
-const PARENT = { entries: 'money', budget: 'money', bills: 'money', report: 'money', more: 'money', calc: 'learn', whatif: 'learn', hcheck: 'learn', mtest: 'learn' };
+const PARENT = { entries: 'money', budget: 'money', bills: 'money', report: 'money', more: 'money', calc: 'learn', whatif: 'learn', hcheck: 'learn', mtest: 'learn', coach: 'learn' };
 function render() {
   closeSheet();
   const [name, arg] = (location.hash.slice(1) || 'home').split('/'); cur = V[name] ? name : 'home';
@@ -797,6 +830,6 @@ function render() {
   $('#back').hidden = TOP.includes(cur);
 }
 let lastRoute = '';
-addEventListener('hashchange', () => { const r = location.hash.split('/')[0]; if (r !== lastRoute) { scrollTo(0, 0); if (r === '#hcheck') { hcI = -1; hcA = [] } if (r === '#mtest') { mtMode = ''; mtA = [] } if (!['#entries', '#budget', '#report'].includes(r)) monthSel = ym(today()) } lastRoute = r; render() });
+addEventListener('hashchange', () => { const r = location.hash.split('/')[0]; if (r !== lastRoute) { scrollTo(0, 0); if (r === '#hcheck') { hcI = -1; hcA = [] } if (r === '#mtest') { mtMode = ''; mtA = [] } if (r === '#coach') { coTopic = 'all'; coQ = '' } if (!['#entries', '#budget', '#report'].includes(r)) monthSel = ym(today()) } lastRoute = r; render() });
 applyLang(); render();
 })();
