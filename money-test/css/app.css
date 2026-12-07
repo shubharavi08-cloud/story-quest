@@ -429,3 +429,24 @@ label.f{display:block;margin:12px 0 0;font-size:15.5px;font-weight:700;color:var
 
 /* Stage D3b: share result button (long kn/hi words wrap inside) */
 .btn.shr{height:auto;min-height:46px;padding:8px 14px;line-height:1.3;white-space:normal;text-align:center;margin-top:12px}
+/* Stage E1: money coach */
+.cotip{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px dashed var(--line)}
+.cotip:first-of-type{border-top:0}
+.cotip .ci{flex:0 0 42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:21px;background:var(--gold-soft)}
+.cotip .tx{flex:1;min-width:0}
+.cotip p{margin:0 0 6px;font-size:17px;line-height:1.4;font-weight:600;color:var(--ink)}
+.cotip .btn.sm{height:auto;min-height:40px;padding:6px 14px;white-space:normal;line-height:1.25}
+.cotips{background:linear-gradient(160deg,#FFFBF1,#fff 55%)}
+.conote{font-size:14.5px;color:var(--muted);margin:10px 0 0;line-height:1.4}
+.cochips{margin:10px 0 6px}
+.cochips .chip{height:auto;min-height:40px;padding:5px 13px;line-height:1.2}
+.coq{border-top:1px solid var(--line)}
+.coq:first-child{border-top:0}
+.coq summary{display:flex;gap:10px;align-items:flex-start;padding:11px 0;cursor:pointer;list-style:none;font-size:17px;font-weight:700;line-height:1.35;min-height:44px}
+.coq summary::-webkit-details-marker{display:none}
+.coq summary::after{content:'＋';margin-left:auto;padding-left:8px;color:var(--teal);font-weight:800}
+.coq[open] summary::after{content:'−'}
+.coq .ce{flex:0 0 auto;font-size:19px}
+.coq .qt{flex:1;min-width:0}
+.coq p{margin:0 0 12px 31px;padding:10px 12px;background:var(--teal-soft);border-radius:12px;font-size:16.5px;line-height:1.5}
+#coL .empty{color:var(--muted);padding:10px 0;margin:0}
