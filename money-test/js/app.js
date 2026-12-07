@@ -245,7 +245,7 @@ V.coach = () => {
 };
 V.coach.mount = r => {
   const box = r.querySelector('#coL');
-  r.querySelectorAll('#coT .chip').forEach(b => b.onclick = () => { coTopic = b.dataset.k; r.querySelectorAll('#coT .chip').forEach(x => x.classList.toggle('on', x === b)); box.innerHTML = coList() });
+  r.querySelectorAll('#coT .chip').forEach(b => b.onclick = () => { coTopic = b.dataset.k; r.querySelectorAll('#coT .chip').forEach(x => x.classList.toggle('on', x === b)); box.innerHTML = coList(); b.scrollIntoView({ block: 'nearest', inline: 'nearest' }) });
   r.querySelector('#coS').oninput = e => { coQ = e.target.value; box.innerHTML = coList() };
 };
 
