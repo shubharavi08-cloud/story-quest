@@ -209,7 +209,8 @@ function joinScreen(offline) {
   /* show which circle she is joining (name comes from the server by the invite code) */
   (async () => { try { if (!C.sb || !CID()) return; const { data, error } = await C.sb.rpc('circle_name', { cid: CID() }); if (error) return;
     const el = $('#jCircle'); if (!el) return;
-    if (data) { el.textContent = '💐 ' + data; el.hidden = false; KP.setCircleName && KP.setCircleName(data) } else err(t('joinNoCircle')) } catch (e) {} })();
+    const mine = KP.circle && KP.circle.role === 'host' && KP.circle.id === CID();   // 7 Dec: the lady who just started this kitty — it is made on the server when she taps Join
+    if (data) { el.textContent = '💐 ' + data; el.hidden = false; KP.setCircleName && KP.setCircleName(data) } else if (mine) { if (KP.circle.name) { el.textContent = '💐 ' + KP.circle.name; el.hidden = false } } else err(t('joinNoCircle')) } catch (e) {} })();
   $('#jLang').onclick = () => { KP.toggleLang(); joinScreen(offline) };
   $('#jLater').onclick = () => { w.hidden = true; document.body.classList.remove('joining') };
   $('#jGo').onclick = async () => {
