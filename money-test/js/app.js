@@ -238,6 +238,7 @@ V.hcheck = () => {
     <div class="hparts"><div class="hh">${esc(t('hcAreas'))}</div>${C.HCAREAS.map(k => { const v = R.areas[k]; return `<div class="hp" data-hk="${k}"><div class="t"><b>${HCICON[k]} ${esc(A[k])}</b><span>${v} / 20</span></div><div class="pm"><i style="width:${v * 5}%;background:${v >= 14 ? 'var(--ok)' : v >= 8 ? 'var(--warn)' : 'var(--over)'}"></i></div></div>` }).join('')}</div></div>
     <div class="card" id="hcTips"><h2>💡 ${esc(t('hcImprove'))}</h2>${R.weak.length ? R.weak.map(k => `<div class="hctip" data-tk="${k}"><b>${HCICON[k]} ${esc(A[k])}</b><p>${esc(TP[k])}</p>${HCGO[k] ? `<a class="btn line sm" href="${HCGO[k][0]}" data-go="${k}">${esc(t(HCGO[k][1]))} ›</a>` : ''}</div>`).join('') : `<p class="hcok">✔ ${esc(t('hcAllGood'))}</p>`}</div>
     <p class="note" id="hcNote">ℹ️ ${esc(t('hcNote'))}</p>
+    <button class="btn full shr" id="hcShare" type="button">📤 ${esc(t('shareRes'))}</button>
     <div class="btns"><button class="btn line" id="hcAgain" type="button">↻ ${esc(t('hcAgain'))}</button><a class="btn gold" id="hcDone" href="#learn">${esc(t('hcDone'))}</a></div>`;
   }
   const last = hcSaved();
@@ -258,6 +259,7 @@ V.hcheck.mount = r => {
   const pv = r.querySelector('#hcPrev'); if (pv) pv.onclick = () => { hcI = Math.max(0, hcI - 1); render(); top() };
   const ag = r.querySelector('#hcAgain'); if (ag) ag.onclick = () => { hcA = []; hcI = 0; render(); top() };
   const eg = r.querySelector('[data-go=save]'); if (eg) eg.onclick = () => { calcTab = 'emg'; calcJump = true };
+  const sh = r.querySelector('#hcShare'); if (sh) sh.onclick = () => shareHc(C.hcScore(hcA));
 };
 
 /* Stage D2: money test — 12 topics x 5 questions (easy/medium/hard), instant answer + why, topic best + quick test kept in fm_quiz */
@@ -291,6 +293,7 @@ V.mtest = () => {
       ${wrong.length ? `<div class="card" id="mtTips"><h2>💡 ${esc(t('mtWrongT'))}</h2>${wrong.map(ti => `<div class="hctip" data-tk="${QIDS[ti]}"><b>${Q.T[ti][1]} ${esc(qT(QIDS[ti]).n)}</b><p>${esc(qT(QIDS[ti]).tip)}</p><button class="btn line sm" type="button" data-prac="${QIDS[ti]}">${esc(t('mtPractise'))} ›</button></div>`).join('')}</div>` : ''}`;
     } else body = `</div><div class="card" id="mtTips"><h2>💡 ${esc(t('mtLearnH'))}</h2><div class="hctip" data-tk="${mtMode}"><p>${esc(qT(mtMode).tip)}</p></div></div>`;
     return head + body + `<p class="note" id="mtNote">ℹ️ ${esc(t('mtNote'))}</p>
+    <button class="btn full shr" id="mtShare" type="button">📤 ${esc(t('shareRes'))}</button>
     <div class="btns"><button class="btn line" id="mtAgain" type="button">↻ ${esc(t('mtAgain'))}</button><button class="btn gold" id="mtAll" type="button">${esc(t('mtAll'))}</button></div>`;
   }
   const S = qz(), sum = C.qzSum(S, QIDS);
@@ -325,7 +328,76 @@ V.mtest.mount = r => {
   const ag = r.querySelector('#mtAgain'); if (ag) ag.onclick = () => go(mtMode);
   const al = r.querySelector('#mtAll'); if (al) al.onclick = () => { mtMode = ''; render(); top() };
   r.querySelectorAll('[data-prac]').forEach(b => b.onclick = () => go(b.dataset.prac));
+  const sh = r.querySelector('#mtShare'); if (sh) sh.onclick = shareMt;
 };
+
+/* Stage D3b: result picture 1080x1350 for health check + money test. Only scores and topic names: no money amounts, no names, no dates */
+const loadImg = src => new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src });
+function picWrap(x, s, w) { const out = []; let cur = ''; for (const wd of String(s).split(' ')) { const tr = cur ? cur + ' ' + wd : wd; if (!cur || x.measureText(tr).width <= w) cur = tr; else { out.push(cur); cur = wd } } if (cur) out.push(cur); return out }
+// largest font size (down to min) that fits width; if still too wide, cut with … so nothing ever leaves the picture
+function picFit(x, s, w, size, weight, F, min) { let z = size; for (; z > min; z -= 2) { x.font = `${weight} ${z}px ${F}`; if (x.measureText(s).width <= w) return s } x.font = `${weight} ${min}px ${F}`; let c = String(s); while (c.length > 1 && x.measureText(c + '…').width > w) c = c.slice(0, -1); return c === s ? s : c + '…' }
+// lines of wrapped text, shrinking the font until it fits in maxLines
+function picLines(x, s, w, size, weight, F, min, maxLines) { let z = size, L; for (; ; z -= 2) { x.font = `${weight} ${z}px ${F}`; L = picWrap(x, s, w); if (L.length <= maxLines || z <= min) break } if (L.length > maxLines) { L = L.slice(0, maxLines); L[maxLines - 1] = picFit(x, L[maxLines - 1] + '…', w, z, weight, F, z) } return { L, z } }
+async function resultPic(o) {
+  const W1 = 1080, H1 = 1350, cv = document.createElement('canvas'); cv.width = W1; cv.height = H1; const x = cv.getContext('2d');
+  try { await document.fonts.ready } catch (e) {}
+  const F = getComputedStyle(document.body).fontFamily, icon = await loadImg('icon-192.png'), DK = '#1F2A2E', MU = '#5D6B6F';
+  const g = x.createLinearGradient(0, 0, W1, H1); g.addColorStop(0, '#0E7C7B'); g.addColorStop(1, '#08484A'); x.fillStyle = g; x.fillRect(0, 0, W1, H1);
+  // soft circles for a richer background
+  [[960, 90, 170, 'rgba(255,201,74,.22)'], [1040, 300, 90, 'rgba(255,255,255,.08)'], [40, 1240, 150, 'rgba(255,255,255,.07)'], [980, 1300, 120, 'rgba(255,201,74,.14)']].forEach(([a, b, r, c]) => { x.beginPath(); x.arc(a, b, r, 0, 7); x.fillStyle = c; x.fill() });
+  if (icon) { x.save(); roundRect(x, 64, 52, 118, 118, 28); x.clip(); x.drawImage(icon, 64, 52, 118, 118); x.restore() }
+  x.textAlign = 'left'; x.fillStyle = '#FFC94A'; x.fillText(picFit(x, t('appName'), 780, 64, 800, F, 40), 206, 118);
+  x.fillStyle = '#fff'; x.fillText(picFit(x, t('appTag'), 780, 34, 600, F, 24), 206, 164);
+  x.fillStyle = '#FFF9F0'; roundRect(x, 50, 214, W1 - 100, 930, 48); x.fill();
+  x.textAlign = 'center'; x.fillStyle = DK; x.fillText(picFit(x, o.title, 900, 54, 800, F, 34), 540, 300);
+  // score ring (left) + level words (right)
+  const cx = 250, cy = 490, R = 140; x.lineCap = 'round'; x.lineWidth = 32;
+  x.beginPath(); x.arc(cx, cy, R, 0, 7); x.strokeStyle = '#F1EADF'; x.stroke();
+  if (o.score > 0) { x.beginPath(); x.arc(cx, cy, R, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.min(1, o.score / o.max)); x.strokeStyle = o.col; x.stroke() }
+  x.fillStyle = DK; x.font = `800 104px ${F}`; x.fillText(String(o.score), cx, cy + 30); x.fillStyle = MU; x.font = `700 34px ${F}`; x.fillText('/ ' + o.max, cx, cy + 82);
+  x.textAlign = 'left'; const lv = picLines(x, o.level, 560, 58, 800, F, 36, o.stars !== undefined ? 1 : 2); x.fillStyle = o.col; x.font = `800 ${lv.z}px ${F}`;
+  const ly = (lv.L.length > 1 ? 440 : 470) + (o.sub ? 0 : 30); lv.L.forEach((s, i) => x.fillText(s, 450, ly + i * lv.z * 1.25));
+  if (o.sub) { x.fillStyle = MU; x.fillText(picFit(x, o.sub, 560, 36, 600, F, 24), 450, ly + lv.L.length * lv.z * 1.25 + 30) }
+  if (o.stars !== undefined) { x.fillStyle = '#E8A000'; x.font = `700 52px ${F}`; x.fillText('★'.repeat(o.stars) + '☆'.repeat(o.max - o.stars), 450, ly + lv.L.length * lv.z * 1.25 + 100) }
+  // middle part
+  x.fillStyle = '#EDE3D3'; x.fillRect(100, 678, 880, 3);
+  if (o.rows) { // health: 5 area bars
+    x.fillStyle = DK; x.fillText(picFit(x, o.rowsHead, 880, 36, 800, F, 26), 100, 724);
+    o.rows.forEach(([ic, nm, v, mx], i) => { const y = 778 + i * 58;
+      x.textAlign = 'left'; x.fillStyle = DK; x.fillText(picFit(x, ic + ' ' + nm, 560, 32, 700, F, 22), 100, y);
+      x.textAlign = 'right'; x.font = `800 32px ${F}`; x.fillText(v + ' / ' + mx, 980, y); x.textAlign = 'left';
+      x.fillStyle = '#F1EADF'; roundRect(x, 100, y + 14, 880, 14, 7); x.fill();
+      if (v > 0) { x.fillStyle = v >= 14 ? '#1A7F4E' : v >= 8 ? '#E8A000' : '#C23B33'; roundRect(x, 100, y + 14, Math.max(14, 880 * v / mx), 14, 7); x.fill() } });
+  } else if (o.ticks) { // quick test: 12 topics in 2 columns
+    o.ticks.forEach(([ic, nm, good], i) => { const X = i % 2 ? 560 : 100, y = 740 + Math.floor(i / 2) * 60;
+      x.beginPath(); x.arc(X + 20, y - 11, 20, 0, 7); x.fillStyle = good ? '#1A7F4E' : '#C23B33'; x.fill();
+      x.fillStyle = '#fff'; x.font = `800 26px ${F}`; x.textAlign = 'center'; x.fillText(good ? '✓' : '✗', X + 20, y - 2); x.textAlign = 'left';
+      x.fillStyle = DK; x.fillText(picFit(x, ic + ' ' + nm, 370, 29, 700, F, 20), X + 52, y) });
+  } else if (o.tip) { // one topic: the tip to remember
+    x.fillStyle = DK; x.fillText(picFit(x, '💡 ' + o.tipHead, 880, 36, 800, F, 26), 100, 740);
+    const tp = picLines(x, o.tip, 880, 42, 600, F, 28, 5); x.fillStyle = DK; x.font = `600 ${tp.z}px ${F}`; tp.L.forEach((s, i) => x.fillText(s, 100, 808 + i * tp.z * 1.45));
+  }
+  const nt = picLines(x, 'ℹ️ ' + o.note, 880, 25, 600, F, 20, 2); x.fillStyle = MU; x.font = `600 ${nt.z}px ${F}`; nt.L.forEach((s, i) => x.fillText(s, 100, 1114 - (nt.L.length - 1 - i) * nt.z * 1.35));
+  // invite band
+  x.textAlign = 'center'; x.fillStyle = '#FFC94A'; x.fillText(picFit(x, o.invite, 960, 44, 800, F, 28), 540, 1212);
+  x.fillStyle = '#fff'; x.fillText(picFit(x, t('picFree'), 960, 32, 600, F, 22), 540, 1262);
+  x.fillStyle = '#FFC94A'; x.font = `700 32px ${F}`; x.fillText('worldofwondersstudio.com', 540, 1314); x.textAlign = 'left';
+  const blob = await new Promise(res => cv.toBlob(res, 'image/png'));
+  return saveBlob(blob, o.file, true, o.msg);
+}
+function shareHc(R) {
+  const A = t('hcArea');
+  return resultPic({ title: '🩺 ' + t('hcTitle'), score: R.score, max: 100, level: t('healthLv')[R.level], col: HRING[R.level], sub: '',
+    rowsHead: t('hcAreas'), rows: C.HCAREAS.map(k => [HCICON[k], A[k], R.areas[k], 20]), note: t('hcNote'), invite: t('hcPicInv'), file: 'family-budget-health-check.png', msg: t('hcShareMsg', R.score) });
+}
+function shareMt() {
+  const N = mtL.length, Rt = mtRight(), quick = mtMode === 'quick', lv = Rt === N ? 2 : Rt >= Math.ceil(N * 0.6) ? 1 : 0, col = ['#C23B33', '#B36B00', '#1A7F4E'][lv];
+  const o = { title: '📝 ' + (quick ? t('mtQuick') : t('mtTitle')), score: Rt, max: N, level: quick && Rt === N ? t('mtAllRight') : t('mtMsg')[lv].split(':')[0], col, sub: t('mtScore', Rt, N),
+    note: t('mtNote'), invite: t('mtPicInv'), file: 'family-budget-money-test.png', msg: t('mtShareMsg', Rt, N) };
+  if (quick) o.ticks = mtL.map(([ti], i) => [Q.T[ti][1], qT(QIDS[ti]).n, mtA[i] === 0]);
+  else { const ti = QIDS.indexOf(mtMode); o.title = '📝 ' + qT(mtMode).n; o.sub = t('mtScore', Rt, N); o.stars = Rt; o.tipHead = t('mtLearnH'); o.tip = qT(mtMode).tip }
+  return resultPic(o);
+}
 
 /* add / edit entry */
 function entryForm(e, presetType) {

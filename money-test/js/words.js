@@ -94,6 +94,8 @@ en: {
   gAndroid: ['At the top right, tap the three dots ⋮ the yellow arrow points to.', 'Tap "Install app" or "Add to Home screen".', 'Tap "Install". The app appears on your phone screen.'],
   gInApp: ['Tap the ⋯ (three dots) at the top right of this screen', 'Choose "Open in browser" (Chrome) or "Open in Safari"', 'In the new window, tap "Install the app" again'],
   gNote: 'If you opened the link inside WhatsApp you will not see this — first tap "Open in Safari" / "Open in Chrome".',
+  shareRes: 'Share my result picture', hcPicInv: 'Check your own money health — free', mtPicInv: 'Test your own money knowledge — free', picFree: 'Free · No login · Stays on your phone',
+  hcShareMsg: s => `My money health score: ${s}/100. Check yours free with the Family Budget app`, mtShareMsg: (s, n) => `I got ${s} of ${n} right in the money test. Try it free with the Family Budget app`,
   shareMsg: 'My family money this month — made with the free Family Budget app'
 },
 kn: {
@@ -190,6 +192,8 @@ kn: {
   gAndroid: ['ಮೇಲೆ ಬಲಗಡೆ, ಹಳದಿ ಬಾಣ ತೋರಿಸುವ ಮೂರು ಚುಕ್ಕೆ ⋮ ಒತ್ತಿ.', '"Install app" ಅಥವಾ "Add to Home screen" ಒತ್ತಿ.', '"Install" ಒತ್ತಿ. ಆಪ್ ನಿಮ್ಮ ಫೋನಿನ ಪರದೆಯ ಮೇಲೆ ಬರುತ್ತದೆ.'],
   gInApp: ['ಈ ಪರದೆಯ ಮೇಲ್ಭಾಗದ ಬಲಕ್ಕೆ ⋯ (ಮೂರು ಚುಕ್ಕೆ) ಒತ್ತಿ', '"Open in browser" (Chrome) ಅಥವಾ "Open in Safari" ಆರಿಸಿ', 'ಹೊಸ ಕಿಟಕಿಯಲ್ಲಿ ಮತ್ತೆ "ಆಪ್ ಹಾಕಿಕೊಳ್ಳಿ" ಒತ್ತಿ'],
   gNote: 'ವಾಟ್ಸ್‌ಆಪ್ ಒಳಗೇ ಲಿಂಕ್ ತೆರೆದಿದ್ದರೆ ಇದು ಕಾಣುವುದಿಲ್ಲ — ಮೊದಲು "Open in Safari" / "Open in Chrome" ಒತ್ತಿ.',
+  shareRes: 'ನನ್ನ ಫಲಿತಾಂಶದ ಚಿತ್ರ ಹಂಚಿ', hcPicInv: 'ನಿಮ್ಮ ಹಣದ ಆರೋಗ್ಯವನ್ನೂ ಉಚಿತವಾಗಿ ಪರೀಕ್ಷಿಸಿ', mtPicInv: 'ನಿಮ್ಮ ಹಣದ ಜ್ಞಾನವನ್ನೂ ಉಚಿತವಾಗಿ ಪರೀಕ್ಷಿಸಿ', picFree: 'ಉಚಿತ · ಲಾಗಿನ್ ಬೇಕಿಲ್ಲ · ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲೇ ಇರುತ್ತದೆ',
+  hcShareMsg: s => `ನನ್ನ ಹಣದ ಆರೋಗ್ಯ ಸ್ಕೋರ್: ${s}/100. ನಿಮ್ಮದನ್ನೂ ಉಚಿತ ಮನೆ ಬಜೆಟ್ ಆಪ್‌ನಲ್ಲಿ ಪರೀಕ್ಷಿಸಿ`, mtShareMsg: (s, n) => `ಹಣದ ಪರೀಕ್ಷೆಯಲ್ಲಿ ನನಗೆ ${n} ರಲ್ಲಿ ${s} ಸರಿ. ನೀವೂ ಉಚಿತ ಮನೆ ಬಜೆಟ್ ಆಪ್‌ನಲ್ಲಿ ಪ್ರಯತ್ನಿಸಿ`,
   shareMsg: 'ಈ ತಿಂಗಳ ನಮ್ಮ ಮನೆ ಲೆಕ್ಕ — ಉಚಿತ ಮನೆ ಬಜೆಟ್ ಆಪ್‌ನಿಂದ'
 },
 hi: {
@@ -286,6 +290,8 @@ hi: {
   gAndroid: ['ऊपर दाईं ओर, पीले तीर वाले तीन बिंदु ⋮ दबाएँ।', '"Install app" या "Add to Home screen" दबाएँ।', '"Install" दबाएँ। ऐप आपके फ़ोन की स्क्रीन पर आ जाएगा।'],
   gInApp: ['इस स्क्रीन के ऊपर दाईं ओर ⋯ (तीन बिंदु) दबाएँ', '"Open in browser" (Chrome) या "Open in Safari" चुनें', 'नई विंडो में फिर से "ऐप फ़ोन में डालें" दबाएँ'],
   gNote: 'अगर लिंक व्हाट्सऐप के अंदर खोला है तो यह नहीं दिखेगा — पहले "Open in Safari" / "Open in Chrome" दबाएँ।',
+  shareRes: 'मेरे नतीजे की तस्वीर भेजें', hcPicInv: 'अपनी पैसों की सेहत भी मुफ़्त में जाँचें', mtPicInv: 'अपनी पैसों की समझ भी मुफ़्त में परखें', picFree: 'मुफ़्त · लॉगिन नहीं · आपके फ़ोन में ही रहता है',
+  hcShareMsg: s => `पैसों की सेहत का मेरा स्कोर: ${s}/100। अपना भी मुफ़्त घर का बजट ऐप में जाँचें`, mtShareMsg: (s, n) => `पैसे की परीक्षा में मेरे ${n} में से ${s} सही आए। आप भी मुफ़्त घर का बजट ऐप में आज़माएँ`,
   shareMsg: 'इस महीने हमारे घर का हिसाब — मुफ़्त घर का बजट ऐप से'
 }
 };
