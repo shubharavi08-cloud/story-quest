@@ -10,7 +10,7 @@ const store = {
   set(k, v) { try { localStorage.setItem(PFX + k, JSON.stringify(v)) } catch (e) { toast('Storage full') } },
   del(k) { try { localStorage.removeItem(PFX + k) } catch (e) {} }
 };
-const KEYS = ['entries', 'budgets', 'goals', 'bills', 'meta', 'mycats', 'hc', 'quiz'];
+const KEYS = ['entries', 'budgets', 'goals', 'bills', 'meta', 'mycats', 'hc', 'quiz', 'chal'];
 let lang = store.get('lang', null) || ((navigator.language || '').startsWith('hi') ? 'hi' : (navigator.language || '').startsWith('kn') ? 'kn' : 'en');
 const t = (k, ...a) => { const v = (W[lang] && W[lang][k] !== undefined) ? W[lang][k] : W.en[k]; return typeof v === 'function' ? v(...a) : v };
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
@@ -214,8 +214,108 @@ V.learn = () => `<div class="ptitle"><h1>${esc(t('learnTitle'))}</h1><p>${esc(t(
   <a class="mi" href="#whatif" id="lWhat"><span class="ci c5">🔮</span><span class="tx">${esc(t('wiTitle'))}<small>${esc(t('wiList'))}</small></span><span class="arr">›</span></a>
   <a class="mi" href="#hcheck" id="lHc"><span class="ci c3">🩺</span><span class="tx">${esc(t('hcTitle'))}<small id="lHcSub">${esc(hcSub())}</small></span><span class="arr">›</span></a>
   <a class="mi" href="#mtest" id="lMt"><span class="ci c6">📝</span><span class="tx">${esc(t('mtTitle'))}<small id="lMtSub">${esc(mtSub())}</small></span><span class="arr">›</span></a>
-  <a class="mi" href="#coach" id="lCo"><span class="ci c2">💬</span><span class="tx">${esc(t('coTitle'))}<small>${esc(t('coList'))}</small></span><span class="arr">›</span></a></div>
-  <div class="card soon"><h2>⏳ ${esc(t('soonTitle'))}</h2>${t('soonList').map((x, i) => `<div class="srow"><span class="ci">${['🏆'][i]}</span><span>${esc(x)}</span></div>`).join('')}</div>`;
+  <a class="mi" href="#coach" id="lCo"><span class="ci c2">💬</span><span class="tx">${esc(t('coTitle'))}<small>${esc(t('coList'))}</small></span><span class="arr">›</span></a>
+  <a class="mi" href="#chal" id="lCh"><span class="ci c1">🏆</span><span class="tx">${esc(t('chTitle'))}<small>${esc(t('chList'))}</small></span><span class="arr">›</span></a></div>`;
+
+
+/* Stage E2: family challenges (fm_chal). Pure rules in calc.js (chState/chClean); nothing leaves the phone. */
+const CHK = C.CHK, CHI = { save30: '🐷', noshop7: '🛍️', pocket4: '🧒', nw: '🤔' }, CHC = { save30: 'c3', noshop7: 'c1', pocket4: 'c2', nw: 'c5' }, CHAMT = { save30: [10, 20, 50, 100], pocket4: [10, 20, 50, 100] }, WANTS = ['clothes', 'eatout', 'fun'];
+const chData = () => C.chClean(store.get('chal', null)) || { act: {}, past: [], nw: null };
+const chPut = d => { const c = C.chClean(d); c ? store.set('chal', c) : store.del('chal') };
+const chStepLbl = (k, i, N) => k === 'pocket4' ? t('chWeekN', i, N) : t('chDayN', i, N);
+function chActiveLine() { const d = chData(); const k = CHK.find(x => d.act[x]); if (!k) return ''; const S = C.chState(d.act[k], k, today()); return `${CHI[k]} ${t('chNames')[k]} · ${S.ended ? (S.full ? t('chDoneT') : t('chEndT')) : chStepLbl(k, S.cur + 1, S.N)}` }
+let nwA = [], nwJ = 0;
+V.chal = arg => {
+  const d = chData(), td = today();
+  if (arg === 'nw') return chNw(d);
+  if (CHK.includes(arg)) return chOne(arg, d, td);
+  const row = k => { const c = d.act[k], S = c ? C.chState(c, k, td) : null;
+    return `<a class="card chc" href="#chal/${k}" id="ch-${k}"><span class="ci ${CHC[k]}">${CHI[k]}</span><span class="tx"><b>${esc(t('chNames')[k])}</b><small>${esc(t('chDesc')[k])}</small>${S ? `<span class="chpro"><span class="pm"><i style="width:${S.pct}%"></i></span><em>${esc(S.ended ? (S.full ? t('chDoneT') : t('chEndT')) : t('chInProg') + ' · ' + chStepLbl(k, S.cur + 1, S.N))}</em></span>` : k === 'nw' && d.nw ? `<span class="chpro"><em>⭐ ${esc(t('chBest', d.nw.b, C.NWN))}</em></span>` : ''}</span><span class="arr">›</span></a>` };
+  return `<div class="ptitle"><h1>🏆 ${esc(t('chTitle'))}</h1><p>${esc(t('chIntro'))}</p></div>
+  <div id="chL">${CHK.concat('nw').map(row).join('')}</div>
+  ${d.past.length ? `<div class="card" id="chPast"><h2>🏅 ${esc(t('chPast'))}</h2>${d.past.slice().reverse().map(x => `<div class="row"><div class="ci ${CHC[x.k]}">${CHI[x.k]}</div><div class="tx"><b>${esc(t('chNames')[x.k])}</b><small>${esc(dayLabel(x.start))} – ${esc(dayLabel(x.end))} · ${esc(t('chPastRow', x.n, x.of))}</small></div>${x.saved ? `<b class="amt0">${rupee(x.saved)}</b>` : ''}</div>`).join('')}</div>` : ''}
+  <p class="note">👨‍👩‍👧 ${esc(t('chTogether'))}</p>`;
+};
+function chOne(k, d, td) {
+  const c = d.act[k], nm = t('chNames')[k];
+  if (!c) {
+    const A = CHAMT[k];
+    return `<div class="ptitle"><h1>${CHI[k]} ${esc(nm)}</h1><p>${esc(t('chDesc')[k])}</p></div>
+    <div class="card" id="chHow"><ol class="chhow">${t('chHow')[k].map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>
+    <div class="card" id="chForm">${k === 'pocket4' ? `<label class="f" for="chWho">${esc(t('chWho'))}</label><input class="in" id="chWho" maxlength="20" placeholder="${esc(t('chWhoPh'))}">` : ''}
+    ${A ? `<label class="f" for="chAmt">${esc(k === 'pocket4' ? t('chAmtWeek') : t('chAmtDay'))}</label><div class="chips" id="chAm">${A.map(v => `<button type="button" class="chip${v === 20 ? ' on' : ''}" data-v="${v}">₹${v}</button>`).join('')}</div>
+    <div class="amt chamt"><span>₹</span><input id="chAmt" data-money inputmode="numeric" value="20" aria-label="${esc(t('chSaveAmt'))}"></div><p class="chgl" id="chGl">${esc(t('chGoalLine', rupee(20 * C.CHN[k][0])))}</p>` : ''}
+    <button class="btn gold full" id="chGo" type="button">▶ ${esc(t('chStart'))}</button></div>
+    <div class="card hctip" id="chTip"><p>💡 ${esc(t('chTip')[k])}</p></div>`;
+  }
+  const S = C.chState(c, k, td), wk = k === 'pocket4', who = c.who;
+  const col = S.full ? '#1E9E62' : '#F4A51C', tk = new Set(S.ticks);
+  const grid = Array.from({ length: S.N }, (_, i) => { const fut = i > S.now, on = tk.has(i), now = i === S.now; return `<button type="button" class="chd${on ? ' on' : ''}${now ? ' now' : ''}${fut ? ' fut' : ''}" data-i="${i}"${fut ? ' disabled' : ''} aria-pressed="${on}" aria-label="${esc(wk ? t('chWeek', i + 1) : t('chDay', i + 1))}">${on ? (wk ? '✔ ' + esc(t('chWeek', i + 1)) : '✔') : wk ? esc(t('chWeek', i + 1)) : i + 1}</button>` }).join('');
+  let wants = '';
+  if (k === 'noshop7') { const end = S.endIso < td ? S.endIso : td; let w = 0; D.entries().forEach(e => { if (e.type !== 'in' && WANTS.includes(e.cat) && e.date >= c.start && e.date <= end) w += e.amt }); wants = `<div class="card chw ${w ? 'bad' : 'ok'}" id="chWants"><p>${esc(w ? t('chWants', rupee(w)) : t('chWantsNone'))}</p></div>` }
+  const goals = D.goals();
+  return `<div class="ptitle"><h1>${CHI[k]} ${esc(nm)}</h1><p>${esc(wk && c.who ? c.who + ' · ' : '')}${esc(t('chEnds', dayLabel(S.endIso)))}</p></div>
+  <div class="card chtop" id="chTop"><div class="hbig"><span class="hr">${ring(S.n / S.N, col)}<b id="chN">${S.n}</b></span><div><b class="lv" id="chStep">${esc(S.ended ? (S.full ? t('chDoneT') : t('chEndT')) : chStepLbl(k, S.cur + 1, S.N))}</b><small id="chOf">${esc(t('chResult', S.n, S.N))}</small>
+  ${c.amt ? `<small class="chsv" id="chSv">🐷 ${esc(t('chSaved', rupee(S.saved)))}</small>` : ''}${S.streak > 1 && !S.full ? `<small class="chst" id="chSt">${esc(t('chStreak', S.streak))}</small>` : ''}</div></div>
+  ${!S.ended ? (tk.has(S.cur) ? `<p class="chdone" id="chDone">${esc(wk ? t('chTickedWeek') : t('chTickedDay'))}</p>` : `<div class="chask" id="chAsk"><b>${esc(k === 'pocket4' ? t('chQpocket4', who) : t('chQ' + k))}</b><button class="btn gold" id="chTick" type="button">✔ ${esc(t('chTick'))}</button></div>`) : ''}
+  ${S.missed && !S.ended ? `<p class="chmis" id="chMis">${esc(t('chMissed', S.missed))}</p>` : ''}</div>
+  ${S.ended ? `<div class="card chend" id="chEnd"><h2>${esc(S.full ? t('chDoneT') : t('chEndT'))}</h2><p>${esc(t('chResult', S.n, S.N))}${S.saved ? ' · ' + esc(t('chSaved', rupee(S.saved))) : ''}</p>
+    ${S.saved && goals.length ? `<button class="btn gold full" id="chGoal" type="button">🎯 ${esc(t('chToGoal', rupee(S.saved)))}</button>` : ''}<button class="btn ${S.saved && goals.length ? 'line ' : ''}full" id="chFin" type="button">✔ ${esc(t('chFinish'))}</button></div>` : ''}
+  <div class="card"><div class="chgrid${wk ? ' wk' : ''}" id="chG">${grid}</div><p class="note">👆 ${esc(t('chTapHint'))}</p></div>
+  ${wants}
+  <div class="card hctip" id="chTip"><p>💡 ${esc(t('chTip')[k])}</p></div>
+  ${!S.ended ? `<button class="btn line full chstop" id="chStop" type="button">${esc(t('chStop'))}</button>` : ''}`;
+}
+function chArchive(k) { const d = chData(), c = d.act[k]; if (!c) return null; const S = C.chState(c, k, today()); d.past.push({ k, start: c.start, end: S.endIso < today() ? S.endIso : today(), n: S.n, of: S.N, saved: S.saved }); delete d.act[k]; chPut(d); return S }
+V.chal.mount = (r, arg) => {
+  if (arg === 'nw') return chNwMount(r);
+  if (!CHK.includes(arg)) return;
+  const k = arg, go = r.querySelector('#chGo');
+  if (go) {
+    const amt = r.querySelector('#chAmt'), gl = r.querySelector('#chGl'), num = () => amt ? parseFloat(amt.value.replace(/[,₹\s]/g, '')) : 0;
+    const upd = () => { if (gl) gl.textContent = t('chGoalLine', rupee((num() || 0) * C.CHN[k][0])); r.querySelectorAll('#chAm .chip').forEach(b => b.classList.toggle('on', Number(b.dataset.v) === num())) };
+    r.querySelectorAll('#chAm .chip').forEach(b => b.onclick = () => { amt.value = b.dataset.v; upd() });
+    if (amt) amt.addEventListener('input', upd);
+    go.onclick = () => { const a = num(); if (amt && !(a > 0 && a <= 100000)) return toast(t('needAmount')); const who = r.querySelector('#chWho'); const nm = who ? who.value.trim() : '';
+      if (who && !nm) return toast(t('needName'));
+      const d = chData(); d.act[k] = { start: today(), amt: amt ? Math.round(a * 100) / 100 : 0, who: nm, ticks: [] }; chPut(d); keepSafe(); render(); scrollTo(0, 0) };
+    return;
+  }
+  const tick = i => { const d = chData(), c = d.act[k]; if (!c) return; const was = C.chState(c, k, today()); if (i > was.now || i >= was.N) return toast(t('chOnlyNow'));
+    c.ticks = c.ticks.includes(i) ? c.ticks.filter(x => x !== i) : c.ticks.concat(i); chPut(d); const S = C.chState(c, k, today()); render();
+    if (!was.full && S.full) celebrate({ emoji: CHI[k], title: t('chDoneT'), sub: t('chNames')[k] + (S.saved ? ' · ' + rupee(S.saved) : '') }) };
+  const tb = r.querySelector('#chTick'); if (tb) tb.onclick = () => tick(C.chState(chData().act[k], k, today()).cur);
+  r.querySelectorAll('#chG .chd').forEach(b => b.onclick = () => tick(Number(b.dataset.i)));
+  const st = r.querySelector('#chStop'); if (st) st.onclick = async () => { if (await ask(t('chStopAsk'), t('chStop'), true)) { const d = chData(); delete d.act[k]; chPut(d); location.hash = '#chal' } };
+  const fin = r.querySelector('#chFin'); if (fin) fin.onclick = () => { chArchive(k); toast(t('saved') + ' ✔'); location.hash = '#chal' };
+  const gb = r.querySelector('#chGoal'); if (gb) gb.onclick = () => {
+    sheet(`<h3>${esc(t('chPickGoal'))}</h3><div class="chgoals">${D.goals().map(g => `<button type="button" class="mi" data-g="${esc(g.id)}"><span class="ci c3">${esc(g.emoji || '🎯')}</span><span class="tx">${esc(g.name)}<small>${rupee(g.saved)} / ${rupee(g.target)}</small></span><span class="arr">›</span></button>`).join('')}</div>`, s => {
+      s.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { const S = chArchive(k); if (!S) return closeSheet(); const L = D.goals(), g = L.find(x => x.id === b.dataset.g); if (!g) return closeSheet(); const was = g.saved; g.saved = Math.round((g.saved + S.saved) * 100) / 100; store.set('goals', L); closeSheet(); toast(t('chAddedGoal')); location.hash = '#goals'; if (was < g.target && g.saved >= g.target) setTimeout(() => celebrate(g), 50) }) });
+  };
+};
+function chNw(d) {
+  const L = t('nwItems'), N = L.length;
+  if (nwJ < N) {
+    const j = nwJ, it = L[j], pick = nwA[j], done = pick !== undefined, right = done && pick === it[2];
+    return `<div class="ptitle"><h1>🤔 ${esc(t('nwQ'))}</h1></div><div class="hcpro"><span id="nwN">${esc(t('nwN', j + 1, N))}</span></div><div class="pm hcbar"><i style="width:${Math.round((j + (done ? 1 : 0)) / N * 100)}%"></i></div>
+    <div class="card nwc" id="nwC" data-j="${j}"><span class="nwe">${it[0]}</span><h2 class="hqt" id="nwT">${esc(it[1])}</h2>
+    <div class="nwb" id="nwB"><button type="button" class="hco nwneed${done ? (it[2] === 1 ? ' ok' : pick === 1 ? ' bad' : ' dim') : ''}" data-v="1"${done ? ' disabled' : ''}>✅ ${esc(t('nwNeed'))}</button><button type="button" class="hco nwwant${done ? (it[2] === 0 ? ' ok' : pick === 0 ? ' bad' : ' dim') : ''}" data-v="0"${done ? ' disabled' : ''}>💭 ${esc(t('nwWant'))}</button></div>
+    ${done ? `<div class="mtwhy ${right ? 'ok' : 'bad'}" id="nwWhy"><b>${right ? '✔ ' + esc(t('nwRight')) : '✘ ' + esc(t('nwWrong'))}</b><p>${esc((it[2] ? t('nwNeed') : t('nwWant')) + ' — ' + it[3])}</p></div>` : ''}</div>
+    ${done ? `<button class="btn gold full" id="nwNext" type="button">${esc(j + 1 < N ? t('nwNext') : t('nwSee'))} ›</button>` : ''}`;
+  }
+  const R = nwA.filter((x, j) => x === L[j][2]).length, lv = R === N ? 2 : R >= Math.ceil(N * 0.6) ? 1 : 0, col = ['#D6453D', '#E8A000', '#1E9E62'][lv];
+  return `<div class="ptitle"><h1>🤔 ${esc(t('nwQ'))}</h1></div><div class="card hcres" id="nwRes"><div class="hbig"><span class="hr">${ring(R / N, col)}<b id="nwScore">${R}</b></span><div><b class="lv" id="nwMsg" style="color:${['var(--over)', '#B36B00', 'var(--ok)'][lv]}">${esc(t('nwMsg')[lv])}</b><small>${esc(t('nwScore', R, N))}</small>${d.nw ? `<small id="nwBest">⭐ ${esc(t('chBest', d.nw.b, N))}</small>` : ''}</div></div></div>
+  <div class="card hctip" id="nwTip"><h2>💡 ${esc(t('nwTipH'))}</h2><p>${esc(t('nwTip'))}</p></div>
+  <div class="btns"><button class="btn line" id="nwAgain" type="button">↻ ${esc(t('nwAgain'))}</button><a class="btn gold" href="#chal" id="nwBack">🏆 ${esc(t('chTitle'))}</a></div>`;
+}
+function chNwMount(r) {
+  const L = t('nwItems'), N = L.length;
+  r.querySelectorAll('#nwB button').forEach(b => b.onclick = () => { if (nwA[nwJ] !== undefined) return; nwA[nwJ] = Number(b.dataset.v); render() });
+  const nx = r.querySelector('#nwNext'); if (nx) nx.onclick = () => { nwJ++;
+    if (nwJ >= N) { const R = nwA.filter((x, i) => x === L[i][2]).length, d = chData(); if (!d.nw || R > d.nw.b) { d.nw = { b: R, at: today() }; chPut(d) } }
+    render(); scrollTo(0, 0) };
+  const ag = r.querySelector('#nwAgain'); if (ag) ag.onclick = () => { nwA = []; nwJ = 0; render(); scrollTo(0, 0) };
+}
 
 /* Stage E1: free offline money coach - tips from her own entries (C.coachTips) + 36 ready answers (js/coach.js, en/kn/hi). Nothing leaves the phone. */
 const CO = window.FMCO, COICON = { tStart: '✍️', tLate: '⏰', tOver: '🚨', tMinus: '📉', tDue: '🔔', tNear: '⚠️', tNoBud: '📊', tUp: '📈', tDown: '👏', tLowSave: '🐷', tGoodSave: '🌟', tBigCat: '🔍', tNoGoal: '🎯', tHc: '🩺', tOk: '✅' };
@@ -515,6 +615,7 @@ V.goals = () => {
   const G = D.goals();
   return `<div class="ptitle"><h1>${esc(t('goalsTitle'))}</h1><p>${esc(t('goalsSub'))}</p></div>
   <button class="btn gold full" id="gNew" type="button">＋ ${esc(t('newGoal'))}</button>
+  <a class="chban" href="#chal" id="gCh"><span class="ce">🏆</span><span class="tx"><b>${esc(t('chTitle'))}</b><small>${esc(chActiveLine() || t('chList'))}</small></span><span class="arr">›</span></a>
   ${G.length ? G.map(g => { const p = g.target > 0 ? g.saved / g.target : 0, plan = C.goalPlan(g.target, g.saved, g.due, today()); return `<div class="card"><div class="goal"><div class="ring">${ring(p, p >= 1 ? '#1E9E62' : '#F4A51C')}<div class="e">${esc(g.emoji || '🎯')}</div></div><div class="tx"><b>${esc(g.name)}</b><div class="amts"><b>${rupee(g.saved)}</b> / ${rupee(g.target)} · ${Math.round(p * 100)}%</div>${p >= 1 ? `<div class="plan">${esc(t('reached'))}</div>` : plan.late ? `<div class="plan" style="color:var(--over)">${esc(t('goalLate'))}</div>` : plan.perMonth ? `<div class="plan">${esc(t('perMonth', rupee(plan.perMonth)))}</div>` : ''}</div></div><div class="btns"><button class="btn line sm" data-gedit="${esc(g.id)}" type="button">${esc(t('edit'))}</button><button class="btn sm" data-gadd="${esc(g.id)}" type="button">＋ ${esc(t('addMoney'))}</button></div></div>` }).join('') : `<div class="card"><div class="empty"><span class="e">🐷</span>${esc(t('noGoals'))}</div></div>`}`;
 };
 V.goals.mount = r => { r.querySelector('#gNew').onclick = () => goalForm(); r.querySelectorAll('[data-gedit]').forEach(b => b.onclick = () => goalForm(b.dataset.gedit)); r.querySelectorAll('[data-gadd]').forEach(b => b.onclick = () => goalMoney(b.dataset.gadd)) };
@@ -534,7 +635,7 @@ function celebrate(g) {
   const box = document.createElement('div'); box.id = 'party'; box.className = 'party'; box.setAttribute('role', 'status');
   const cols = ['#FFC94A', '#F4A51C', '#18A39C', '#E25A7A', '#6A3FA0', '#1E9E62'];
   let bits = ''; for (let i = 0; i < 36; i++) bits += `<i style="left:${(i * 37 % 100)}%;background:${cols[i % cols.length]};animation-delay:${(i % 9) * 0.07}s;--dx:${(i % 7) * 12 - 36}px;--r:${(i * 53) % 360}deg"></i>`;
-  box.innerHTML = bits + `<div class="pcard"><span>${esc(g.emoji)}</span><b>${esc(t('reached'))}</b><small>${esc(g.name)} · ${rupee(g.target)}</small></div>`;
+  box.innerHTML = bits + `<div class="pcard"><span>${esc(g.emoji)}</span><b>${esc(g.title || t('reached'))}</b><small>${esc(g.sub != null ? g.sub : g.name + ' · ' + rupee(g.target))}</small></div>`;
   document.body.appendChild(box); box.onclick = () => box.remove(); setTimeout(() => box.remove(), 3200);
 }
 function goalMoney(id) {
@@ -759,7 +860,7 @@ V.more.mount = r => {
   r.querySelector('#mReset').onclick = async () => { if (await ask(t('resetAsk'), t('del'), true)) { KEYS.forEach(k => store.del(k)); toast(t('resetOk')); location.hash = '#home'; render() } };
 };
 async function backup() {
-  const data = { app: 'family-money', v: 1, at: new Date().toISOString() }; KEYS.forEach(k => data[k] = store.get(k, k === 'hc' || k === 'quiz' ? null : k === 'budgets' || k === 'meta' ? {} : []));
+  const data = { app: 'family-money', v: 1, at: new Date().toISOString() }; KEYS.forEach(k => data[k] = store.get(k, k === 'hc' || k === 'quiz' || k === 'chal' ? null : k === 'budgets' || k === 'meta' ? {} : []));
   const done = await saveBlob(new Blob([JSON.stringify(data)], { type: 'application/json' }), `family-budget-backup-${today()}.json`, true, 'Family Budget backup');
   if (done) { const m = D.meta(); m.lastBackup = Date.now(); store.set('meta', m); setTimeout(render, 300) }
 }
@@ -773,8 +874,8 @@ function cleanBackup(d) {
   const meta = obj(d.meta), seen = new Set();
   const mycats = arr(d.mycats).filter(c => c && /^u_[a-z0-9]{4,24}$/.test(c.id) && str(c.name, 20).trim() && !seen.has(c.id) && seen.add(c.id)).slice(0, MYMAX).map(c => ({ id: c.id, name: str(c.name, 20).trim(), emoji: MYEMO.includes(c.emoji) ? c.emoji : '📦' }));
   const hc = d.hc && typeof d.hc === 'object' && C.hcScore(d.hc.a) && isoOk(d.hc.at) ? { at: d.hc.at, a: d.hc.a.slice() } : null;
-  const quiz = C.qzClean(d.quiz, QIDS);
-  return { entries, budgets, goals, bills, mycats, hc, quiz, meta: { lastBackup: num(meta.lastBackup) || undefined, plusYes: num(meta.plusYes) || undefined } };
+  const quiz = C.qzClean(d.quiz, QIDS), chal = C.chClean(d.chal);
+  return { entries, budgets, goals, bills, mycats, hc, quiz, chal, meta: { lastBackup: num(meta.lastBackup) || undefined, plusYes: num(meta.plusYes) || undefined } };
 }
 $('#restoreFile').onchange = async e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return;
@@ -820,7 +921,7 @@ function applyLang() {
 $('#langBtn').onclick = () => setLang({ kn: 'hi', hi: 'en', en: 'kn' }[lang]);
 $('#back').onclick = () => history.length > 1 ? history.back() : (location.hash = '#home');
 const TOP = ['home', 'money', 'add', 'goals', 'learn'];
-const PARENT = { entries: 'money', budget: 'money', bills: 'money', report: 'money', more: 'money', calc: 'learn', whatif: 'learn', hcheck: 'learn', mtest: 'learn', coach: 'learn' };
+const PARENT = { entries: 'money', budget: 'money', bills: 'money', report: 'money', more: 'money', calc: 'learn', whatif: 'learn', hcheck: 'learn', mtest: 'learn', coach: 'learn', chal: 'goals' };
 function render() {
   closeSheet();
   const [name, arg] = (location.hash.slice(1) || 'home').split('/'); cur = V[name] ? name : 'home';
@@ -830,6 +931,6 @@ function render() {
   $('#back').hidden = TOP.includes(cur);
 }
 let lastRoute = '';
-addEventListener('hashchange', () => { const r = location.hash.split('/')[0]; if (r !== lastRoute) { scrollTo(0, 0); if (r === '#hcheck') { hcI = -1; hcA = [] } if (r === '#mtest') { mtMode = ''; mtA = [] } if (r === '#coach') { coTopic = 'all'; coQ = '' } if (!['#entries', '#budget', '#report'].includes(r)) monthSel = ym(today()) } lastRoute = r; render() });
+addEventListener('hashchange', () => { const r = location.hash.startsWith('#chal') ? location.hash : location.hash.split('/')[0]; if (r !== lastRoute) { scrollTo(0, 0); if (r === '#chal/nw') { nwA = []; nwJ = 0 } if (r === '#hcheck') { hcI = -1; hcA = [] } if (r === '#mtest') { mtMode = ''; mtA = [] } if (r === '#coach') { coTopic = 'all'; coQ = '' } if (!['#entries', '#budget', '#report'].includes(r)) monthSel = ym(today()) } lastRoute = r; render() });
 applyLang(); render();
 })();
