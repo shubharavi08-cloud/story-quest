@@ -867,6 +867,12 @@ V.entries.mount = r => { bindEntryRows(r); monthNav(r); const q = r.querySelecto
 function monthNav(r) { r.querySelector('#mPrev').onclick = () => { monthSel = shiftMonth(monthSel, -1); render() }; r.querySelector('#mNext').onclick = () => { monthSel = shiftMonth(monthSel, 1); render() } }
 
 /* budget */
+/* run 43: 'about ₹X a day' for the rest of this month (only the current month, only with a total budget) */
+function bdLine(left) {
+  const A = C.dayAllow(left, today());
+  const tx = A.over ? t('bdOver', A.days) : A.days === 1 ? t('bdLast', rupee(left)) : t('bdDay', A.days, rupee(A.perDay));
+  return `<div class="bday${A.over ? ' over' : ''}" id="bdDay"><span aria-hidden="true">${A.over ? '⚠️' : '📅'}</span><span>${esc(tx)}</span></div>`;
+}
 V.budget = () => {
   const m = monthSel, T = D.totals(m), B = D.budgetFor(m) || {}, prev = D.budgetFor(shiftMonth(m, -1));
   const btot = Object.values(B).reduce((a, b) => a + (Number(b) || 0), 0);
@@ -874,7 +880,7 @@ V.budget = () => {
   const bar = (sp, lim) => { const lv = C.budgetLevel(sp, lim), p = lim > 0 ? Math.min(100, sp / lim * 100) : 0; return `<div class="meter"><i class="${lv}" style="width:${lim > 0 ? p : 0}%"></i></div><div class="sub"><span>${esc(t('spent'))} ${rupee(sp)}</span>${lim > 0 ? (sp > lim ? `<span class="over">${esc(t('over'))} ${rupee(sp - lim)}</span>` : `<span>${esc(t('remain'))} ${rupee(lim - sp)}</span>`) : '<span></span>'}</div>` };
   return `<div class="ptitle"><h1>${esc(t('budgetTitle'))}</h1><p>${esc(t('budgetSub'))}</p></div>
   <div class="mnav"><button type="button" id="mPrev" aria-label="previous">‹</button><b>${esc(monName(m))}</b><button type="button" id="mNext" aria-label="next">›</button></div>
-  <div class="card"><div class="bud"><div class="top2"><div class="ci" style="background:var(--gold-soft)">💰</div><b>${esc(t('totalBudget'))}</b><b style="flex:0 0 auto;font-size:20px">${rupee(btot)}</b></div>${bar(T.sp, btot)}</div>
+  <div class="card"><div class="bud"><div class="top2"><div class="ci" style="background:var(--gold-soft)">💰</div><b>${esc(t('totalBudget'))}</b><b style="flex:0 0 auto;font-size:20px">${rupee(btot)}</b></div>${bar(T.sp, btot)}${btot > 0 && m === ym(today()) ? bdLine(btot - T.sp) : ''}</div>
   ${prev && !Object.keys(B).length ? `<button class="btn line full" id="copyB" type="button" style="margin-top:8px">📋 ${esc(t('copyLast'))}</button>` : ''}</div>
   <div class="card">${cats.map(c => `<div class="bud" data-c="${esc(c[0])}"><div class="top2"><div class="ci" style="background:${c[2]}">${esc(c[1])}</div><b>${esc(catName(c[0]))}</b><input data-money inputmode="numeric" aria-label="${esc(t('limit'))}" placeholder="${esc(t('limit'))}" value="${B[c[0]] > 0 ? fmtMoneyStr(B[c[0]]) : ''}" data-c="${esc(c[0])}"></div>${(B[c[0]] > 0 || T.by[c[0]] > 0) ? bar(T.by[c[0]] || 0, B[c[0]] || 0) : ''}</div>`).join('')}</div>`;
 };
