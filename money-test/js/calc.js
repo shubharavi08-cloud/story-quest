@@ -180,6 +180,23 @@
   // start (ISO, when it was added), paidFor (ISO of the last due date she marked paid), emi {total, paid}}
   // Returns the first due date after the last paid one (or on/after start) - it can be in the past (= overdue).
   // null when nothing is due any more (once-bill paid, loan fully paid).
+  /* run 48: yearly + one-time bills due in the next 12 calendar months (not this month); put-aside per month = sum(amt / months left), rounded up to 10 */
+  function bigAhead(bills, todayISO) {
+    const [ty, tm] = todayISO.split('-').map(Number), endM = `${ty}-${String(tm).padStart(2, '0')}-31`;
+    const rows = [];
+    (Array.isArray(bills) ? bills : []).forEach(b => {
+      if (!b || (b.repeat !== 'yearly' && b.repeat !== 'once')) return;
+      const a = Number(b.amt); if (!(Number.isFinite(a) && a > 0)) return;
+      const due = nextDue(b, todayISO); if (!due || due <= endM) return;
+      const [y, m] = due.split('-').map(Number), ml = (y - ty) * 12 + (m - tm); if (ml < 1 || ml > 12) return;
+      rows.push({ id: b.id, name: b.name, cat: b.cat, amt: Math.round(a * 100) / 100, due, ml });
+    });
+    rows.sort((p, q) => p.due < q.due ? -1 : p.due > q.due ? 1 : q.amt - p.amt);
+    const total = Math.round(rows.reduce((s, r) => s + r.amt, 0) * 100) / 100;
+    const raw = rows.reduce((s, r) => s + r.amt / Math.max(1, r.ml), 0);
+    return { rows, total, perMonth: rows.length ? Math.ceil(Math.round(raw * 100) / 100 / 10) * 10 : 0 };
+  }
+
   function nextDue(bill, todayISO) {
     const clamp = (y, m, d) => new Date(y, m, Math.min(d, new Date(y, m + 1, 0).getDate()));
     const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -367,6 +384,6 @@
   function csvText(rows) { return '﻿' + rows.map(r => r.map(csvCell).join(',')).join('\r\n') + '\r\n' }
   function kidGate(seed) { const s = Math.abs(Math.floor(Number(seed) || 0)); return [12 + s % 18, 3 + Math.floor(s / 18) % 7] }
 
-  const api = { emi, sip, fd, rd, simple, compound, inflation, goalSip, emergency, retirement, budgetLevel, dayAllow, goalPlan, nextDue, daysBetween, healthScore, savePct, weekStart, potSeries, whatCut, whatMore, whatPrepay, whatDelay, whatWait, hcScore, HCQ, HCAREAS, qzPerm, qzClean, qzSum, qzSet, qzPick, qzQuick, coachTips, CHN, CHK, NWN, chState, chClean, addDaysIso, KIDMAX, KIDITEMS, KIDEMO, KIN, KOUT, kidBal, kidsClean, inPeriod, periodSum, csvCell, csvText, kidGate };
+  const api = { emi, sip, fd, rd, simple, compound, inflation, goalSip, emergency, retirement, budgetLevel, dayAllow, goalPlan, nextDue, bigAhead, daysBetween, healthScore, savePct, weekStart, potSeries, whatCut, whatMore, whatPrepay, whatDelay, whatWait, hcScore, HCQ, HCAREAS, qzPerm, qzClean, qzSum, qzSet, qzPick, qzQuick, coachTips, CHN, CHK, NWN, chState, chClean, addDaysIso, KIDMAX, KIDITEMS, KIDEMO, KIN, KOUT, kidBal, kidsClean, inPeriod, periodSum, csvCell, csvText, kidGate };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.FMCalc = api;
 })(typeof self !== 'undefined' ? self : this);
