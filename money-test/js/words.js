@@ -26,6 +26,7 @@ en: {
     ['Does the family know where bank papers, policies and nominee details are kept?', ['Yes, all written down', 'Partly', 'Only one person knows', 'No']]
   ],
   myCat: 'Add new', myCatName: 'Name', myCatPh: 'e.g. Pet, Gym, Tiffin', catAdd: 'Add', myCats: 'My categories', noMyCats: 'None yet. On the Add screen, tap ➕ Add new to make your own.', catInUse: 'Already used in entries or bills — you can rename it', catDelAsk: 'Delete this category?', catMax: 'You can make up to 12 of your own', catSame: 'This name is already there',
+  nudgeT: 'Nothing added today', nudgeTx: "Note today's spends now, before you forget.", nudgeNone: 'No spending today', nudgeOk: 'Noted ✔ Today is done', nudgeOkN: n => `Noted ✔ ${n} days in a row 🔥`, streakN: n => `${n} days in a row — keep it going!`,
   oftenH: 'Often added · tap to fill', oftenFill: (c, a) => `Fill ${c} ${a}`,
   appName: 'Family Budget', appTag: 'Ghar ka hisaab, made easy',
   budgetLeft: 'Budget left', useLastBudget: (mo, a) => `Use ${mo} budget (${a})`, overBudget: 'Over budget', lastSaved: (mo, a) => `Last month (${mo}): saved ${a}`, lastOver: (mo, a) => `Last month (${mo}): spent ${a} more than income`, hello: 'Namaste', thisMonth: 'This month', spent: 'Spent', income: 'Income', left: 'Money left', budget: 'Budget', ofBudget: 'of budget used',
@@ -127,6 +128,7 @@ kn: {
     ['ಬ್ಯಾಂಕ್ ಕಾಗದಗಳು, ಪಾಲಿಸಿಗಳು, ನಾಮಿನಿ ವಿವರಗಳು ಎಲ್ಲಿವೆ ಎಂದು ಮನೆಯವರಿಗೆ ಗೊತ್ತೇ?', ['ಹೌದು, ಎಲ್ಲಾ ಬರೆದಿಟ್ಟಿದ್ದೇವೆ', 'ಸ್ವಲ್ಪ ಮಟ್ಟಿಗೆ', 'ಒಬ್ಬರಿಗೆ ಮಾತ್ರ ಗೊತ್ತು', 'ಇಲ್ಲ']]
   ],
   myCat: 'ಹೊಸ ವಿಧ', myCatName: 'ಹೆಸರು', myCatPh: 'ಉದಾ: ಸಾಕುಪ್ರಾಣಿ, ಜಿಮ್, ಟಿಫಿನ್', catAdd: 'ಸೇರಿಸಿ', myCats: 'ನನ್ನ ವಿಧಗಳು', noMyCats: 'ಇನ್ನೂ ಇಲ್ಲ. ಸೇರಿಸುವ ಪುಟದಲ್ಲಿ ➕ ಹೊಸ ವಿಧ ಒತ್ತಿ ನಿಮ್ಮದೇ ವಿಧ ಮಾಡಿ.', catInUse: 'ಲೆಕ್ಕ ಅಥವಾ ಬಿಲ್‌ನಲ್ಲಿ ಬಳಸಲಾಗಿದೆ — ಹೆಸರು ಬದಲಿಸಬಹುದು', catDelAsk: 'ಈ ವಿಧ ಅಳಿಸಬೇಕೇ?', catMax: 'ನಿಮ್ಮದೇ 12 ವಿಧಗಳವರೆಗೆ ಮಾಡಬಹುದು', catSame: 'ಈ ಹೆಸರು ಈಗಾಗಲೇ ಇದೆ',
+  nudgeT: 'ಇಂದಿನ ಲೆಕ್ಕ ಇನ್ನೂ ಬರೆದಿಲ್ಲ', nudgeTx: 'ಮರೆಯುವ ಮೊದಲು ಇಂದಿನ ಖರ್ಚು ಈಗಲೇ ಬರೆಯಿರಿ.', nudgeNone: 'ಇಂದು ಯಾವ ಖರ್ಚೂ ಆಗಿಲ್ಲ', nudgeOk: 'ಸರಿ ✔ ಇಂದಿನ ಲೆಕ್ಕ ಮುಗಿಯಿತು', nudgeOkN: n => `ಸರಿ ✔ ಸತತ ${n} ದಿನಗಳಿಂದ ಲೆಕ್ಕ ಬರೆಯುತ್ತಿದ್ದೀರಿ 🔥`, streakN: n => `ಸತತ ${n} ದಿನಗಳಿಂದ ಲೆಕ್ಕ ಬರೆಯುತ್ತಿದ್ದೀರಿ — ಹೀಗೇ ಮುಂದುವರಿಸಿ!`,
   oftenH: 'ಆಗಾಗ ಸೇರಿಸಿದವು · ಒತ್ತಿ, ತುಂಬುತ್ತದೆ', oftenFill: (c, a) => `${c} ${a} ತುಂಬಿಸಿ`,
   appName: 'ಮನೆ ಬಜೆಟ್', appTag: 'ಮನೆಯ ಹಣದ ಲೆಕ್ಕ, ಸುಲಭವಾಗಿ',
   budgetLeft: 'ಬಜೆಟ್‌ನಲ್ಲಿ ಉಳಿದಿದೆ', useLastBudget: (mo, a) => `${mo} ತಿಂಗಳ ಬಜೆಟ್ ಬಳಸಿ (${a})`, overBudget: 'ಬಜೆಟ್ ಮೀರಿದ ಖರ್ಚು', lastSaved: (mo, a) => `ಕಳೆದ ತಿಂಗಳು (${mo}): ${a} ಉಳಿತಾಯ`, lastOver: (mo, a) => `ಕಳೆದ ತಿಂಗಳು (${mo}): ಆದಾಯಕ್ಕಿಂತ ${a} ಹೆಚ್ಚು ಖರ್ಚು`, hello: 'ನಮಸ್ಕಾರ', thisMonth: 'ಈ ತಿಂಗಳು', spent: 'ಖರ್ಚು', income: 'ಆದಾಯ', left: 'ಉಳಿದ ಹಣ', budget: 'ಬಜೆಟ್', ofBudget: 'ಬಜೆಟ್ ಖರ್ಚಾಗಿದೆ',
@@ -228,6 +230,7 @@ hi: {
     ['क्या घरवालों को पता है कि बैंक के कागज़, पॉलिसी और नॉमिनी की जानकारी कहाँ रखी है?', ['हाँ, सब लिखा हुआ है', 'थोड़ा-बहुत', 'सिर्फ़ एक व्यक्ति को पता है', 'नहीं']]
   ],
   myCat: 'नया जोड़ें', myCatName: 'नाम', myCatPh: 'जैसे: पालतू, जिम, टिफ़िन', catAdd: 'जोड़ें', myCats: 'मेरी अपनी चीज़ें', noMyCats: 'अभी कोई नहीं। जोड़ने वाले पेज पर ➕ नया जोड़ें दबाकर अपनी चीज़ बनाएँ।', catInUse: 'हिसाब या बिल में इस्तेमाल हुआ है — नाम बदल सकते हैं', catDelAsk: 'इसे मिटाएँ?', catMax: 'आप अपनी 12 चीज़ें तक बना सकते हैं', catSame: 'यह नाम पहले से है',
+  nudgeT: 'आज का हिसाब अभी नहीं लिखा', nudgeTx: 'भूलने से पहले आज के खर्च अभी लिख लें।', nudgeNone: 'आज खर्च नहीं हुआ', nudgeOk: 'ठीक है ✔ आज का हिसाब पूरा', nudgeOkN: n => `ठीक है ✔ लगातार ${n} दिन से हिसाब लिख रहे हैं 🔥`, streakN: n => `लगातार ${n} दिन से हिसाब लिख रहे हैं — ऐसे ही लिखते रहें!`,
   oftenH: 'अक्सर जोड़े गए · दबाएँ, भर जाएगा', oftenFill: (c, a) => `${c} ${a} भरें`,
   appName: 'घर का बजट', appTag: 'घर के पैसों का हिसाब, आसानी से',
   budgetLeft: 'बजट में बचा', useLastBudget: (mo, a) => `${mo} वाला बजट लगाएँ (${a})`, overBudget: 'बजट से ज़्यादा खर्च', lastSaved: (mo, a) => `पिछला महीना (${mo}): ${a} की बचत`, lastOver: (mo, a) => `पिछला महीना (${mo}): आमदनी से ${a} ज़्यादा खर्च`, hello: 'नमस्ते', thisMonth: 'इस महीने', spent: 'खर्च', income: 'आमदनी', left: 'बचे पैसे', budget: 'बजट', ofBudget: 'बजट खर्च हुआ',

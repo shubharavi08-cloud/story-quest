@@ -156,6 +156,23 @@ function dashMount(r) {
   const h = box.querySelector('button#hBtn'); if (h) h.onclick = healthSheet;
 }
 
+/* run 35: gentle in-app evening nudge when nothing is noted today (no notifications). Shown from 5 pm, only for people who already use the app (3+ own entries). */
+const nsdList = () => { const v = D.meta().nsd; return Array.isArray(v) ? Array.from(new Set(v.filter(x => typeof x === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x) && isoOf(new Date(x + 'T00:00:00')) === x))).sort().slice(-60) : [] }; /* newest 60, oldest first */
+function streakTo(E, iso) { /* days in a row ending at iso that have an own entry or a 'no spends' mark; only looks at the last 400 days */
+  const from = addDays(iso, -400), S = new Set(nsdList()); E.forEach(e => { if (!e.sample && typeof e.date === 'string' && e.date > from && e.date <= iso) S.add(e.date) });
+  let n = 0, d = iso; while (S.has(d) && n < 400) { n++; d = addDays(d, -1) } return n }
+let nudgeKey = '';
+const nudgeState = () => today() + (new Date().getHours() >= 17 ? 'e' : 'm');
+function nudgeCard() {
+  nudgeKey = nudgeState(); const td = today(); if (new Date().getHours() < 17) return '';
+  const E = D.entries(); let own = 0, done = false; for (const e of E) { if (e.sample) continue; own++; if (e.date === td) { done = true; break } }
+  if (done || own < 3 || nsdList().includes(td)) return '';
+  const st = streakTo(E, addDays(td, -1));
+  return `<div class="nudge" id="nudge"><div class="nt"><span class="e">📝</span><span><b>${esc(t('nudgeT'))}</b><small>${esc(t('nudgeTx'))}</small></span></div>${st >= 2 ? `<div class="nst" id="nudgeSt">🔥 ${esc(t('streakN', st))}</div>` : ''}<div class="nb"><a class="btn sm" href="#add" id="nudgeAdd">➖ ${esc(t('qSpend'))}</a><button class="btn line sm" type="button" id="nudgeNone">✔ ${esc(t('nudgeNone'))}</button></div></div>`;
+}
+/* app reopened from the background later (e.g. after 5 pm or the next day): redraw Home so the card is right */
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && cur === 'home' && $('#sheet').hidden && nudgeKey && nudgeKey !== nudgeState()) render() });
+function markNoSpend() { const td = today(), m = D.meta(); m.nsd = nsdList().filter(x => x !== td).concat(td).slice(-60); if (!store.set('meta', m)) return; const n = streakTo(D.entries(), td); toast(n >= 2 ? t('nudgeOkN', n) : t('nudgeOk')); render() }
 V.home = () => {
   const m = ym(today()), T = D.totals(m), B = D.budgetFor(m), btot = B ? Object.values(B).reduce((a, b) => a + (Number(b) || 0), 0) : 0;
   const pct = btot ? Math.min(100, Math.round(T.sp / btot * 100)) : 0, lvl = C.budgetLevel(T.sp, btot);
@@ -177,6 +194,7 @@ V.home = () => {
     <div class="row3"><div class="pill"><small>${esc(t('spent'))}</small><b>${rupee(T.sp)}</b></div><div class="pill"><small>${esc(t('income'))}</small><b>${rupee(T.inc)}</b></div></div>
   </section>
   ${lastLine ? `<div class="lastm"><span class="e">${PT.inc >= PT.sp ? '🐷' : '⚠️'}</span><span id="heroLast">${esc(lastLine)}</span></div>` : ''}
+  ${nudgeCard()}
   ${needBk ? `<div class="banner" id="bkBan"><span class="e">💾</span><span>${esc(t('backupDue'))}</span></div>` : ''}
   <div class="tiles">
     <a class="tile" href="#add"><span class="ic c1">➖</span>${esc(t('qSpend'))}</a>
@@ -194,7 +212,7 @@ V.home = () => {
     ${recent.length ? recent.map(rowEntry).join('') : `<div class="empty"><span class="e">📝</span>${esc(t('noEntries'))}<div style="margin-top:10px"><button class="btn line sm" id="sampleBtn" type="button">${esc(t('sample'))}</button></div></div>`}
   </div>${lgFoot()}`;
 };
-V.home.mount = r => { bindEntryRows(r); dashMount(r); const b = r.querySelector('#bkBan'); if (b) b.onclick = backup; const s = r.querySelector('#sampleBtn'); if (s) s.onclick = addSample; const c = r.querySelector('#homeCopyB'); if (c) c.onclick = () => { const m = ym(today()), all = D.budgets(), pv = all[shiftMonth(m, -1)]; if (!pv) return; all[m] = Object.assign({}, pv); store.set('budgets', all); toast(t('saved') + ' ✔'); render() } };
+V.home.mount = r => { bindEntryRows(r); dashMount(r); const nn = r.querySelector('#nudgeNone'); if (nn) nn.onclick = markNoSpend; const b = r.querySelector('#bkBan'); if (b) b.onclick = backup; const s = r.querySelector('#sampleBtn'); if (s) s.onclick = addSample; const c = r.querySelector('#homeCopyB'); if (c) c.onclick = () => { const m = ym(today()), all = D.budgets(), pv = all[shiftMonth(m, -1)]; if (!pv) return; all[m] = Object.assign({}, pv); store.set('budgets', all); toast(t('saved') + ' ✔'); render() } };
 
 /* My Money hub (Stage B1): month summary + entries, budget, bills, report */
 V.money = () => {
@@ -1143,7 +1161,7 @@ function cleanBackup(d, heal) { /* heal = startup repair of this phone's own dat
   const mycats = arr(d.mycats).filter(c => c && /^u_[a-z0-9]{4,24}$/.test(c.id) && str(c.name, 20).trim() && !seen.has(c.id) && seen.add(c.id)).slice(0, MYMAX).map(c => ({ id: c.id, name: str(c.name, 20).trim(), emoji: MYEMO.includes(c.emoji) ? c.emoji : '📦' }));
   const hc = d.hc && typeof d.hc === 'object' && C.hcScore(d.hc.a) && isoOk(d.hc.at) ? { at: d.hc.at, a: d.hc.a.slice() } : null;
   const quiz = C.qzClean(d.quiz, QIDS), chal = C.chClean(d.chal), kids = C.kidsClean(d.kids); if (kids) { kids.on = ''; kids.lk = 0 }
-  return { entries, budgets, goals, bills, mycats, hc, quiz, chal, kids, meta: { lastBackup: num(meta.lastBackup) || undefined, plusYes: num(meta.plusYes) || undefined } };
+  return { entries, budgets, goals, bills, mycats, hc, quiz, chal, kids, meta: { lastBackup: num(meta.lastBackup) || undefined, plusYes: num(meta.plusYes) || undefined, nsd: Array.isArray(meta.nsd) ? Array.from(new Set(meta.nsd.filter(x => typeof x === 'string' && isoOk(x)))).sort().slice(-60) : undefined } };
 }
 $('#restoreFile').onchange = async e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return;
