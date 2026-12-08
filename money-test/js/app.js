@@ -13,7 +13,7 @@ const store = {
 let fullAt = 0; /* time of last 'storage full' message: shown 6 s, other toasts wait so 'Saved' never hides it */
 function fullMsg() { fullAt = 0; toast(t('storeFull')); fullAt = Date.now(); clearTimeout(toastT); toastT = setTimeout(() => $('#toast').classList.remove('show'), 6000) }
 const MAXAMT = 1e8; /* ₹10 crore: biggest amount for one entry, budget, goal or bill */
-const KEYS = ['entries', 'budgets', 'goals', 'bills', 'meta', 'mycats', 'hc', 'quiz', 'chal', 'kids', 'fest'];
+const KEYS = ['entries', 'budgets', 'goals', 'bills', 'meta', 'mycats', 'hc', 'quiz', 'chal', 'kids', 'fest', 'lend'];
 let lang = store.get('lang', null) || ((navigator.language || '').startsWith('hi') ? 'hi' : (navigator.language || '').startsWith('kn') ? 'kn' : 'en');
 const t = (k, ...a) => { const v = (W[lang] && W[lang][k] !== undefined) ? W[lang][k] : W.en[k]; return typeof v === 'function' ? v(...a) : v };
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
@@ -290,6 +290,7 @@ V.home.mount = r => { bindEntryRows(r); dashMount(r); r.querySelectorAll('[data-
 V.money = () => {
   const m = ym(today()), T = D.totals(m), B = D.budgetFor(m), btot = B ? Object.values(B).reduce((a, b) => a + (Number(b) || 0), 0) : 0, left = btot - T.sp;
   const nb = D.bills().map(billDue).filter(Boolean).sort()[0];
+  const LS = lnSum();
   const badge = D.bills().map(billDue).filter(d => d && C.daysBetween(today(), d) <= 3).reduce((a, d) => ({ n: a.n + 1, late: a.late || C.daysBetween(today(), d) <= 0 }), { n: 0, late: false });
   return `<div class="ptitle"><h1>${esc(t('moneyTitle'))}</h1><p>${esc(t('moneySub'))}</p></div>
   <section class="msum" id="mSum"><div class="mon">${esc(monName(m))}</div><div class="ms3">
@@ -301,7 +302,7 @@ V.money = () => {
     <a class="htile" href="#bills" id="hBil"><span class="ic c3">🧾${badge.n ? `<i class="badge ${badge.late ? 'late' : 'soon'}">${badge.n > 9 ? '9+' : badge.n}</i>` : ''}</span><b>${esc(t('qBills'))}</b><small>${esc(nb ? t('nextBill', dayLabel(nb)) : t('noBillsShort'))}</small></a>
     <a class="htile" href="#report" id="hRep"><span class="ic c5">📈</span><b>${esc(t('qReport'))}</b><small>${esc(t('seeReport'))}</small></a>
   </div>
-  <div class="card"><a class="mi" href="#more" id="hSet"><span class="ci c2">⚙️</span><span class="tx">${esc(t('settings'))}<small>${esc(t('setSub'))}</small></span><span class="arr">›</span></a></div>`;
+  <div class="card"><a class="mi" href="#lend" id="hLend"><span class="ci c4">🤝</span><span class="tx">${esc(t('lnT'))}<small>${esc(LS.get || LS.give ? t('lnHub', rupee(LS.get), rupee(LS.give)) : t('lnHub0'))}</small></span><span class="arr">›</span></a><a class="mi" href="#more" id="hSet"><span class="ci c2">⚙️</span><span class="tx">${esc(t('settings'))}<small>${esc(t('setSub'))}</small></span><span class="arr">›</span></a></div>`;
 };
 V.learn = () => `<div class="ptitle"><h1>${esc(t('learnTitle'))}</h1><p>${esc(t('learnSub'))}</p></div>
   <div class="card"><a class="mi" href="#calc" id="lCalc"><span class="ci c4">🧮</span><span class="tx">${esc(t('qCalc'))}<small>${esc(t('calcList'))}</small></span><span class="arr">›</span></a>
@@ -1409,6 +1410,62 @@ function legalView(k) {
 V.privacy = () => legalView('privacy');
 V.terms = () => legalView('terms');
 
+/* run 56: lent & borrowed (udhaar / kaisala) - money given to or taken from family and friends; kept apart from spending and income */
+const LMAX = 200;
+D.lend = () => arrO(store.get('lend', [])).filter(x => okN(x.amt) && (x.dir === 'gave' || x.dir === 'took') && typeof x.id === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x.date || ''));
+const lnLeft = x => Math.max(0, Math.round((x.amt - (Number(x.back) || 0)) * 100) / 100);
+function lnSum() { const L = D.lend(); let get = 0, give = 0; L.forEach(x => { const l = lnLeft(x); if (x.dir === 'gave') get += l; else give += l }); return { L, get: Math.round(get * 100) / 100, give: Math.round(give * 100) / 100 } }
+const lnWa = x => 'https://wa.me/?text=' + encodeURIComponent(t('lnWa', String(x.name || '').replace(/\s+/g, ' ').trim(), rupee(lnLeft(x), true), fullDate(x.date) + (x.date.slice(0, 4) !== today().slice(0, 4) ? ' ' + x.date.slice(0, 4) : '')));
+function lnRow(x) {
+  const l = lnLeft(x), back = Number(x.back) || 0, open = l > 0, gave = x.dir === 'gave';
+  const sub = t(gave ? 'lnRowGave' : 'lnRowTook', rupee(x.amt), dayLabel(x.date)) + (back > 0 && open ? ' · ' + t(gave ? 'lnGot' : 'lnPaid', rupee(back)) : '') + (x.note ? ' · ' + x.note : '');
+  const dd = open && x.by ? C.daysBetween(today(), x.by) : null;
+  return `<div class="row lnr${open ? '' : ' done'}" id="ln-${esc(x.id)}"><div class="ci" style="background:${gave ? '#DDF5E1' : '#FFE9D6'}">${gave ? '📤' : '📥'}</div><div class="tx tap" data-lnedit="${esc(x.id)}"><b>${esc(x.name)}</b><small>${esc(sub)}</small>${dd != null ? `<span class="due ${dd < 0 ? 'late' : dd <= 7 ? 'soon' : 'later'}">${esc(t(dd < 0 ? 'lnLate' : 'lnBy2', dayLabel(x.by)))}</span>` : ''}</div>
+  <div class="lact">${open ? `<div class="lam ${gave ? 'get' : 'give'}"><b>${rupee(l)}</b><small>${esc(t(gave ? 'lnToGet' : 'lnToGive'))}</small></div><div class="bbt">${gave ? `<a class="btn sm wa" data-lnwa="${esc(x.id)}" href="${esc(lnWa(x))}" target="_blank" rel="noopener noreferrer" aria-label="${esc(t('lnWaL', x.name))}" title="${esc(t('lnWaL', x.name))}"><span aria-hidden="true">💬</span></a>` : ''}<button class="btn sm" type="button" data-lnback="${esc(x.id)}">✔ ${esc(t(gave ? 'lnGotBtn' : 'lnPaidBtn'))}</button></div>` : `<div class="lam ok"><b>✔ ${rupee(x.amt)}</b><small>${esc(t('lnDoneS'))}</small></div>`}</div></div>`;
+}
+V.lend = () => {
+  const S = lnSum(), open = S.L.filter(x => lnLeft(x) > 0).sort((a, b) => (a.by || '9999') < (b.by || '9999') ? -1 : (a.by || '9999') > (b.by || '9999') ? 1 : a.date < b.date ? 1 : -1), done = S.L.filter(x => lnLeft(x) <= 0).sort((a, b) => (b.bd || b.date) < (a.bd || a.date) ? -1 : 1);
+  return `<div class="ptitle"><h1>🤝 ${esc(t('lnT'))}</h1><p>${esc(t('lnSub'))}</p></div>
+  <section class="lsum" id="lnSum"><div class="get"><small>${esc(t('lnOweMe'))}</small><b>${rupee(S.get)}</b></div><div class="give"><small>${esc(t('lnIOwe'))}</small><b>${rupee(S.give)}</b></div></section>
+  <div class="lbtns"><button class="btn gold" id="lnGave" type="button">📤 ${esc(t('lnGave'))}</button><button class="btn" id="lnTook" type="button">📥 ${esc(t('lnTook'))}</button></div>
+  <div class="card bills lnl" id="lnOpen">${open.length ? open.map(lnRow).join('') : `<div class="empty"><span class="e">🤝</span>${esc(S.L.length ? t('lnAllDone') : t('lnEmpty'))}</div>`}</div>
+  ${done.length ? `<details class="card lndone" id="lnDone"><summary><h2>✅ ${esc(t('lnSettled', done.length))}</h2></summary><div class="bills lnl">${done.map(lnRow).join('')}</div></details>` : ''}`;
+};
+V.lend.mount = r => {
+  r.querySelector('#lnGave').onclick = () => lnForm(null, 'gave'); r.querySelector('#lnTook').onclick = () => lnForm(null, 'took');
+  r.querySelectorAll('[data-lnedit]').forEach(b => b.onclick = () => lnForm(b.dataset.lnedit));
+  r.querySelectorAll('[data-lnback]').forEach(b => b.onclick = () => lnBack(b.dataset.lnback));
+};
+function lnForm(id, dir) {
+  const x = D.lend().find(y => y.id === id) || { name: '', amt: '', dir: dir || 'gave', date: today(), by: '', note: '', back: 0 }; let dv = x.dir;
+  sheet(`<h3>${esc(id ? t('edit') : t('lnNew'))}</h3><div class="seg" id="lnDir" style="margin-top:8px"><button type="button" data-v="gave" class="${dv === 'gave' ? 'on' : ''}">📤 ${esc(t('lnGave'))}</button><button type="button" data-v="took" class="${dv === 'took' ? 'on' : ''}">📥 ${esc(t('lnTook'))}</button></div>
+  <label class="f" for="lnN">${esc(t('lnWho'))}</label><input class="in" id="lnN" maxlength="30" placeholder="${esc(t('lnWhoPh'))}" value="${esc(x.name)}">
+  <label class="f" for="lnA">${esc(t('amount'))}</label><div class="amt" style="margin-top:0"><span>₹</span><input id="lnA" data-money inputmode="decimal" placeholder="0" value="${esc(fmtMoneyStr(x.amt))}"></div>
+  <div class="two"><div><label class="f" for="lnD">${esc(t('date'))}</label><input class="in" id="lnD" type="date" value="${esc(x.date)}"></div><div><label class="f" for="lnB">${esc(t('lnBy'))}</label><input class="in" id="lnB" type="date" value="${esc(x.by || '')}"></div></div>
+  <label class="f" for="lnO">${esc(t('note'))}</label><input class="in" id="lnO" maxlength="40" value="${esc(x.note || '')}">
+  ${id && (Number(x.back) || 0) > 0 ? `<p class="muted" style="margin:8px 0 0">${esc(t(x.dir === 'gave' ? 'lnGot' : 'lnPaid', rupee(x.back)))}</p>` : ''}
+  <div class="btns">${id ? `<button class="btn red" id="lnDel" type="button">${esc(t('del'))}</button>` : ''}<button class="btn gold" id="lnS" type="button">✔ ${esc(t('save'))}</button></div>`, s => {
+    s.querySelectorAll('#lnDir button').forEach(b => b.onclick = () => { dv = b.dataset.v; s.querySelectorAll('#lnDir button').forEach(y => y.classList.toggle('on', y === b)) });
+    s.querySelector('#lnS').onclick = () => {
+      const name = s.querySelector('#lnN').value.trim().replace(/\s+/g, ' ').slice(0, 30), amt = Math.round(parseFloat(s.querySelector('#lnA').value.replace(/[,₹\s]/g, '')) * 100) / 100, date = s.querySelector('#lnD').value || today(), by = s.querySelector('#lnB').value || '';
+      if (!name) return toast(t('needName')); if (!(amt > 0)) return toast(t('needAmount')); if (amt > MAXAMT) return toast(t('amtMax')); if (by && by < date) return toast(t('lnBadBy'));
+      const L = D.lend(); if (!id && L.length >= LMAX) return toast(t('lnMax'));
+      const rec = Object.assign({}, x, { id: x.id || uid(), name, amt, dir: dv, date, note: s.querySelector('#lnO').value.trim().replace(/\s+/g, ' ').slice(0, 40), back: Math.min(amt, Number(x.back) || 0) }); if (by) rec.by = by; else delete rec.by; if (!(rec.back > 0)) { delete rec.back; delete rec.bd }
+      const i = L.findIndex(y => y.id === rec.id); if (i >= 0) L[i] = rec; else L.push(rec); if (!store.set('lend', L)) return; closeSheet(); toast(t('saved') + ' ✔'); render();
+    };
+    const d = s.querySelector('#lnDel'); if (d) d.onclick = async () => { if (await ask(t('lnDelAsk'), t('del'), true)) { store.set('lend', D.lend().filter(y => y.id !== id)); render() } };
+    if (!id) setTimeout(() => { const n = s.querySelector('#lnN'); n && n.focus() }, 50);
+  });
+}
+function lnBack(id) {
+  const x = D.lend().find(y => y.id === id); if (!x) return; const l = lnLeft(x), gave = x.dir === 'gave';
+  sheet(`<h3>${esc(t(gave ? 'lnHowGot' : 'lnHowPaid'))}</h3><p class="muted" style="margin:4px 0 0">${esc(x.name)} · ${esc(t(gave ? 'lnToGet' : 'lnToGive'))} ${rupee(l)}</p><div class="amt"><span>₹</span><input id="lnR" data-money inputmode="decimal" value="${esc(fmtMoneyStr(l))}"></div><div class="btns"><button class="btn line" id="lnRX" type="button">${esc(t('cancel'))}</button><button class="btn gold" id="lnROk" type="button">✔ ${esc(t('save'))}</button></div>`, s => {
+    s.querySelector('#lnRX').onclick = closeSheet;
+    s.querySelector('#lnROk').onclick = () => { const a = Math.round(parseFloat(s.querySelector('#lnR').value.replace(/[,₹\s]/g, '')) * 100) / 100; if (!(a > 0)) return toast(t('needAmount')); if (a > l + 0.001) return toast(t('lnTooMuch', rupee(l, true))); const L = D.lend(), y = L.find(z => z.id === id); if (!y) return closeSheet(); y.back = Math.min(y.amt, Math.round(((Number(y.back) || 0) + a) * 100) / 100); y.bd = today(); if (!store.set('lend', L)) return; closeSheet(); toast(lnLeft(y) <= 0 ? t('lnSetOk') : t('saved') + ' ✔'); render() };
+    setTimeout(() => { const a = s.querySelector('#lnR'); if (a) { a.focus(); a.select && a.select() } }, 50);
+  });
+}
+
 /* more / settings */
 V.more = () => {
   const meta = D.meta();
@@ -1461,11 +1518,12 @@ function cleanBackup(d, heal) { /* heal = startup repair of this phone's own dat
   goals.forEach(g => { if (g.bl && !bills.some(b => b.id === g.bl && b.repeat !== 'monthly')) delete g.bl; if (g.bl === undefined) delete g.bl }); /* run 49: goal stays linked only to a big bill that came with it */
   const fseen = new Set(), fest = arr(d.fest).filter(f => f && okAmt(f.amt) && sid(f.id) && sid(f.id) === f.id && isoOk(f.from) && isoOk(f.to) && f.to >= f.from && str(f.name, 30).trim() && !fseen.has(f.id) && fseen.add(f.id)).slice(-FMAX).map(f => ({ id: f.id, name: str(f.name, 30).trim(), emo: FEMO.includes(f.emo) ? f.emo : '🎉', amt: heal ? num(f.amt) : Math.round(num(f.amt)), from: f.from, to: f.to }));
   const fids = new Set(fest.map(f => f.id)); entries.forEach(e => { if (!e.ev || !fids.has(e.ev)) delete e.ev }); /* run 50: spend stays tagged only to a festival that came with it */
+  const lseen = new Set(), lend = arr(d.lend).filter(x => x && (x.dir === 'gave' || x.dir === 'took') && okAmt(x.amt) && sid(x.id) && sid(x.id) === x.id && isoOk(x.date) && str(x.name, 30).trim() && !lseen.has(x.id) && lseen.add(x.id)).slice(-LMAX).map(x => { const amt = heal ? num(x.amt) : Math.round(num(x.amt) * 100) / 100, back = Math.min(amt, Math.max(0, num(x.back))), by = isoOk(x.by), r = { id: x.id, name: str(x.name, 30).trim(), dir: x.dir, amt, date: x.date, note: str(x.note, 40).trim() }; if (back > 0) { r.back = back; if (isoOk(x.bd)) r.bd = x.bd } if (by && by >= x.date) r.by = by; return r }); /* run 56 */
   const meta = obj(d.meta), seen = new Set();
   const mycats = arr(d.mycats).filter(c => c && /^u_[a-z0-9]{4,24}$/.test(c.id) && str(c.name, 20).trim() && !seen.has(c.id) && seen.add(c.id)).slice(0, MYMAX).map(c => ({ id: c.id, name: str(c.name, 20).trim(), emoji: MYEMO.includes(c.emoji) ? c.emoji : '📦' }));
   const hc = d.hc && typeof d.hc === 'object' && C.hcScore(d.hc.a) && isoOk(d.hc.at) ? { at: d.hc.at, a: d.hc.a.slice() } : null;
   const quiz = C.qzClean(d.quiz, QIDS), chal = C.chClean(d.chal), kids = C.kidsClean(d.kids); if (kids) { kids.on = ''; kids.lk = 0 }
-  return { entries, budgets, goals, bills, mycats, hc, quiz, chal, kids, fest, meta: { lastBackup: num(meta.lastBackup) || undefined, plusYes: num(meta.plusYes) || undefined, nsd: Array.isArray(meta.nsd) ? Array.from(new Set(meta.nsd.filter(x => typeof x === 'string' && isoOk(x)))).sort().slice(-60) : undefined, meh: typeof meta.meh === 'string' && /^\d{4}-(0[1-9]|1[0-2])$/.test(meta.meh) ? meta.meh : undefined, rgh: typeof meta.rgh === 'string' && /^\d{4}-(0[1-9]|1[0-2])$/.test(meta.rgh) ? meta.rgh : undefined } };
+  return { entries, budgets, goals, bills, mycats, hc, quiz, chal, kids, fest, lend, meta: { lastBackup: num(meta.lastBackup) || undefined, plusYes: num(meta.plusYes) || undefined, nsd: Array.isArray(meta.nsd) ? Array.from(new Set(meta.nsd.filter(x => typeof x === 'string' && isoOk(x)))).sort().slice(-60) : undefined, meh: typeof meta.meh === 'string' && /^\d{4}-(0[1-9]|1[0-2])$/.test(meta.meh) ? meta.meh : undefined, rgh: typeof meta.rgh === 'string' && /^\d{4}-(0[1-9]|1[0-2])$/.test(meta.rgh) ? meta.rgh : undefined } };
 }
 $('#restoreFile').onchange = async e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return;
@@ -1515,7 +1573,7 @@ function applyLang() {
 $('#langBtn').onclick = () => setLang({ kn: 'hi', hi: 'en', en: 'kn' }[lang]);
 $('#back').onclick = () => history.length > 1 ? history.back() : (location.hash = '#home');
 const TOP = ['home', 'money', 'add', 'goals', 'learn'];
-const PARENT = { entries: 'money', budget: 'money', bills: 'money', report: 'money', more: 'money', calc: 'learn', whatif: 'learn', hcheck: 'learn', mtest: 'learn', coach: 'learn', chal: 'goals', kids: 'goals', privacy: 'money', terms: 'money' };
+const PARENT = { entries: 'money', budget: 'money', bills: 'money', report: 'money', more: 'money', lend: 'money', calc: 'learn', whatif: 'learn', hcheck: 'learn', mtest: 'learn', coach: 'learn', chal: 'goals', kids: 'goals', privacy: 'money', terms: 'money' };
 function render() {
   closeSheet(); festMap = null;
   let [name, arg] = (location.hash.slice(1) || 'home').split('/');
