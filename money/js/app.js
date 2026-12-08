@@ -156,6 +156,44 @@ function dashMount(r) {
   const h = box.querySelector('button#hBtn'); if (h) h.onclick = healthSheet;
 }
 
+/* run 35: gentle in-app evening nudge when nothing is noted today (no notifications). Shown from 5 pm, only for people who already use the app (3+ own entries). */
+const nsdList = () => { const v = D.meta().nsd; return Array.isArray(v) ? Array.from(new Set(v.filter(x => typeof x === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x) && isoOf(new Date(x + 'T00:00:00')) === x))).sort().slice(-60) : [] }; /* newest 60, oldest first */
+function streakTo(E, iso) { /* days in a row ending at iso that have an own entry or a 'no spends' mark; only looks at the last 400 days */
+  const from = addDays(iso, -400), S = new Set(nsdList()); E.forEach(e => { if (!e.sample && typeof e.date === 'string' && e.date > from && e.date <= iso) S.add(e.date) });
+  let n = 0, d = iso; while (S.has(d) && n < 400) { n++; d = addDays(d, -1) } return n }
+let nudgeKey = '';
+const nudgeState = () => today() + (new Date().getHours() >= 17 ? 'e' : 'm');
+function nudgeCard() {
+  nudgeKey = nudgeState(); const td = today(); if (new Date().getHours() < 17) return '';
+  const E = D.entries(); let own = 0, done = false; for (const e of E) { if (e.sample) continue; own++; if (e.date === td) { done = true; break } }
+  if (done || own < 3 || nsdList().includes(td)) return '';
+  const st = streakTo(E, addDays(td, -1));
+  return `<div class="nudge" id="nudge"><div class="nt"><span class="e">📝</span><span><b>${esc(t('nudgeT'))}</b><small>${esc(t('nudgeTx'))}</small></span></div>${st >= 2 ? `<div class="nst" id="nudgeSt">🔥 ${esc(t('streakN', st))}</div>` : ''}<div class="nb"><a class="btn sm" href="#add" id="nudgeAdd">➖ ${esc(t('qSpend'))}</a><button class="btn line sm" type="button" id="nudgeNone">✔ ${esc(t('nudgeNone'))}</button></div></div>`;
+}
+/* app reopened from the background later (e.g. after 5 pm or the next day): redraw Home so the card is right */
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && cur === 'home' && $('#sheet').hidden && nudgeKey && nudgeKey !== nudgeState()) render() });
+function markNoSpend() { const td = today(), m = D.meta(); m.nsd = nsdList().filter(x => x !== td).concat(td).slice(-60); if (!store.set('meta', m)) return; const n = streakTo(D.entries(), td); toast(n >= 2 ? t('nudgeOkN', n) : t('nudgeOk')); render() }
+/* run 36: month-end check card on Home (last 3 days of the month; in-app only). Shows saved so far / budget left; one tap puts the savings in a goal. */
+const meAmt = sv => sv >= 100 ? Math.floor(sv / 100) * 100 : Math.floor(sv);
+function monthEndCard() {
+  const td = today(), m = ym(td), n = C.daysBetween(td, monEnd(m)); if (n > 2 || n < 0 || D.meta().meh === m) return '';
+  let own = 0; for (const e of D.entries()) if (!e.sample && typeof e.date === 'string' && e.date.slice(0, 7) === m) own++;
+  if (own < 3) return '';
+  const T = D.totals(m), B = D.budgetFor(m), btot = B ? Object.values(B).reduce((a, b) => a + (Number(b) || 0), 0) : 0, sv = T.inc - T.sp, put = T.inc > 0 ? meAmt(sv) : 0;
+  const L = []; if (T.inc > 0) L.push(sv >= 0 ? ['ok', t('meSaved', rupee(sv))] : ['bad', t('meOver', rupee(-sv))]);
+  if (btot) L.push(T.sp <= btot ? ['ok', t('meBud', rupee(btot - T.sp))] : ['bad', t('meBudOver', rupee(T.sp - btot))]);
+  const open = D.goals().filter(g => (Number(g.saved) || 0) < (Number(g.target) || 0));
+  return `<div class="mend" id="mEnd"><button class="mx" type="button" id="mEndX" aria-label="${esc(t('meHide'))}" title="${esc(t('meHide'))}">✕</button><div class="nt"><span class="e">🗓️</span><span><b id="mEndT">${esc(t('meT', t('months_')[Number(m.slice(5)) - 1], n))}</b><small>${esc(t('meTx'))}</small></span></div>
+  ${L.length ? `<ul class="ml" id="mEndL">${L.map(x => `<li class="${x[0]}">${x[0] === 'ok' ? '✔' : '⚠️'} ${esc(x[1])}</li>`).join('')}</ul>` : ''}
+  <div class="nb">${put >= 1 && open.length ? `<button class="btn gold sm" type="button" id="mEndG" data-amt="${put}">🐷 ${esc(t('meGoal', rupee(put)))}</button>` : ''}<a class="btn line sm" href="#report" id="mEndR">📈 ${esc(t('meRep'))}</a></div></div>`;
+}
+function meHide() { const m = D.meta(); m.meh = ym(today()); return store.set('meta', m) }
+function meGoal(amt) {
+  const open = D.goals().filter(g => (Number(g.saved) || 0) < (Number(g.target) || 0)); if (!open.length) return;
+  const done = (g, a) => { meHide(); toast(t('meDone', rupee(a), g.name)) };
+  if (open.length === 1) return goalMoney(open[0].id, amt, done);
+  sheet(`<h3>${esc(t('mePick'))}</h3><div class="mpick" id="mPick">${open.map(g => `<button class="mi" type="button" data-mg="${esc(g.id)}"><span class="ci c3">${esc(g.emoji || '🎯')}</span><span class="tx">${esc(g.name)}<small>${rupee(g.saved)} / ${rupee(g.target)}</small></span><span class="arr">›</span></button>`).join('')}</div>`, s => s.querySelectorAll('[data-mg]').forEach(b => b.onclick = () => goalMoney(b.dataset.mg, amt, done)));
+}
 V.home = () => {
   const m = ym(today()), T = D.totals(m), B = D.budgetFor(m), btot = B ? Object.values(B).reduce((a, b) => a + (Number(b) || 0), 0) : 0;
   const pct = btot ? Math.min(100, Math.round(T.sp / btot * 100)) : 0, lvl = C.budgetLevel(T.sp, btot);
@@ -177,6 +215,8 @@ V.home = () => {
     <div class="row3"><div class="pill"><small>${esc(t('spent'))}</small><b>${rupee(T.sp)}</b></div><div class="pill"><small>${esc(t('income'))}</small><b>${rupee(T.inc)}</b></div></div>
   </section>
   ${lastLine ? `<div class="lastm"><span class="e">${PT.inc >= PT.sp ? '🐷' : '⚠️'}</span><span id="heroLast">${esc(lastLine)}</span></div>` : ''}
+  ${monthEndCard()}
+  ${nudgeCard()}
   ${needBk ? `<div class="banner" id="bkBan"><span class="e">💾</span><span>${esc(t('backupDue'))}</span></div>` : ''}
   <div class="tiles">
     <a class="tile" href="#add"><span class="ic c1">➖</span>${esc(t('qSpend'))}</a>
@@ -194,7 +234,7 @@ V.home = () => {
     ${recent.length ? recent.map(rowEntry).join('') : `<div class="empty"><span class="e">📝</span>${esc(t('noEntries'))}<div style="margin-top:10px"><button class="btn line sm" id="sampleBtn" type="button">${esc(t('sample'))}</button></div></div>`}
   </div>${lgFoot()}`;
 };
-V.home.mount = r => { bindEntryRows(r); dashMount(r); const b = r.querySelector('#bkBan'); if (b) b.onclick = backup; const s = r.querySelector('#sampleBtn'); if (s) s.onclick = addSample; const c = r.querySelector('#homeCopyB'); if (c) c.onclick = () => { const m = ym(today()), all = D.budgets(), pv = all[shiftMonth(m, -1)]; if (!pv) return; all[m] = Object.assign({}, pv); store.set('budgets', all); toast(t('saved') + ' ✔'); render() } };
+V.home.mount = r => { bindEntryRows(r); dashMount(r); const mx = r.querySelector('#mEndX'); if (mx) mx.onclick = () => { if (meHide()) render() }; const mg = r.querySelector('#mEndG'); if (mg) mg.onclick = () => meGoal(Number(mg.dataset.amt)); const nn = r.querySelector('#nudgeNone'); if (nn) nn.onclick = markNoSpend; const b = r.querySelector('#bkBan'); if (b) b.onclick = backup; const s = r.querySelector('#sampleBtn'); if (s) s.onclick = addSample; const c = r.querySelector('#homeCopyB'); if (c) c.onclick = () => { const m = ym(today()), all = D.budgets(), pv = all[shiftMonth(m, -1)]; if (!pv) return; all[m] = Object.assign({}, pv); store.set('budgets', all); toast(t('saved') + ' ✔'); render() } };
 
 /* My Money hub (Stage B1): month summary + entries, budget, bills, report */
 V.money = () => {
@@ -563,14 +603,15 @@ V.hcheck.mount = r => {
   const sh = r.querySelector('#hcShare'); if (sh) sh.onclick = () => shareHc(C.hcScore(hcA));
 };
 
-/* Stage D2: money test — 12 topics x 5 questions (easy/medium/hard), instant answer + why, topic best + quick test kept in fm_quiz */
+/* Stage D2 (+run 28: 10 per topic, 2 sets that take turns): money test — 12 topics x 5 questions per try (easy/medium/hard), instant answer + why, topic best + quick test kept in fm_quiz */
 const Q = window.FMQ, QIDS = Q.T.map(x => x[0]);
 const qz = () => C.qzClean(store.get('quiz', null), QIDS) || { t: {}, q: null };
 const qT = id => (Q[lang] || Q.en)[id] || Q.en[id];
 function mtSub() { const S = C.qzSum(store.get('quiz', null), QIDS); return S.done ? t('mtSumTx', S.done, S.pct) : t('mtList') }
 // mtMode: '' (start) | 'quick' | topic id; mtL = list of [topicIndex, questionIndex]; mtA = picked original answer index (0 = right)
 let mtMode = '', mtL = [], mtI = 0, mtA = [];
-const mtStart = mode => { mtMode = mode; mtI = 0; mtA = []; const ti = QIDS.indexOf(mode); mtL = mode === 'quick' ? QIDS.map((_, i) => [i, i % 5]) : [0, 1, 2, 3, 4].map(k => [ti, k]) };
+const QSETS = Math.max(1, Math.floor(Q.en[QIDS[0]].q.length / 5)); // 10 questions per topic = 2 sets of 5
+const mtStart = mode => { mtMode = mode; mtI = 0; mtA = []; const R = qz().r || {}, ti = QIDS.indexOf(mode); mtL = mode === 'quick' ? C.qzQuick(QIDS.length, R.quick, QSETS) : C.qzPick(ti, R[mode], QSETS) };
 const mtRight = () => mtA.filter(x => x === 0).length;
 V.mtest = () => {
   const N = mtL.length;
@@ -622,6 +663,7 @@ V.mtest.mount = r => {
     if (mtI >= mtL.length) {
       const S = qz(), R = mtRight();
       if (mtMode === 'quick') S.q = { s: R, at: today() }; else S.t[mtMode] = { b: Math.max(R, S.t[mtMode] ? S.t[mtMode].b : 0), at: today() };
+      S.r = S.r || {}; S.r[mtMode] = Math.min(99999, (S.r[mtMode] || 0) + 1); // next try shows the other set
       store.set('quiz', S);
     }
     render(); top();
@@ -700,12 +742,22 @@ function shareMt() {
   return resultPic(o);
 }
 
+/* run 34: 'Often added' quick fill - spends/income she repeated (same category + amount, 2+ times in 60 days), top 4 */
+function quickPicks(type) {
+  const valid = new Set((type === 'in' ? ICATS : spCats()).map(c => c[0])), from = addDays(today(), -60), G = {};
+  D.entries().forEach(e => {
+    if (!e || e.type !== type || !valid.has(e.cat) || !(e.amt > 0) || !(e.date >= from)) return;
+    const k = e.cat + '|' + e.amt, g = G[k] || (G[k] = { cat: e.cat, amt: e.amt, n: 0, d: '', at: 0, pay: 'cash' }); g.n++;
+    if (e.date > g.d || (e.date === g.d && (e.at || 0) > g.at)) { g.d = e.date; g.at = e.at || 0; g.pay = ['cash', 'upi', 'card'].includes(e.pay) ? e.pay : 'cash' }
+  });
+  return Object.values(G).filter(g => g.n >= 2).sort((a, b) => b.n - a.n || (b.d > a.d ? 1 : b.d < a.d ? -1 : b.at - a.at)).slice(0, 4);
+}
 /* add / edit entry */
 function entryForm(e, presetType) {
   const isNew = !e; e = e || { type: presetType || 'sp', amt: '', cat: '', note: '', date: today(), pay: 'cash' };
   let type = e.type, cat = e.cat, pay = e.pay || 'cash';
   const html = `
-    <div class="seg ${type === 'in' ? 'inc' : 'sp'}" id="fType"><button type="button" data-v="sp" class="${type === 'sp' ? 'on' : ''}">➖ ${esc(t('addSpend'))}</button><button type="button" data-v="in" class="${type === 'in' ? 'on' : ''}">➕ ${esc(t('addIncome'))}</button></div>
+    <div class="seg ${type === 'in' ? 'inc' : 'sp'}" id="fType"><button type="button" data-v="sp" class="${type === 'sp' ? 'on' : ''}">➖ ${esc(t('addSpend'))}</button><button type="button" data-v="in" class="${type === 'in' ? 'on' : ''}">➕ ${esc(t('addIncome'))}</button></div>${isNew ? '<div class="qpick" id="fQuick" hidden></div>' : ''}
     <label class="f" for="fAmt">${esc(t('amount'))}</label>
     <div class="amt"><span>₹</span><input id="fAmt" data-money inputmode="decimal" autocomplete="off" placeholder="0" value="${e.amt === '' ? '' : esc(fmtMoneyStr(e.amt))}"></div>
     <label class="f">${esc(t('category'))}</label><div class="cats" id="fCats"></div><div class="newbox" id="fNewBox" hidden></div>
@@ -726,8 +778,19 @@ function entryForm(e, presetType) {
         box.querySelector('#fNewOk').onclick = () => { const c = addMyCat(box.querySelector('#fNewN').value, newEmo); if (c) { cat = c.id; drawCats(); toast(t('saved') + ' ✔') } };
       };
     };
-    drawCats();
-    root.querySelectorAll('#fType button').forEach(b => b.onclick = () => { if (type === b.dataset.v) return; type = b.dataset.v; cat = ''; root.querySelector('#fType').className = 'seg ' + (type === 'in' ? 'inc' : 'sp'); root.querySelectorAll('#fType button').forEach(x => x.classList.toggle('on', x === b)); drawCats() });
+    const drawQuick = () => {
+      const q = root.querySelector('#fQuick'); if (!q) return; const inc = type === 'in', P = quickPicks(type);
+      q.hidden = !P.length;
+      q.innerHTML = P.length ? `<label class="f">⚡ ${esc(t('oftenH'))}</label><div class="qchips">${P.map((p, i) => `<button type="button" class="qchip" data-i="${i}" aria-label="${esc(t('oftenFill', catName(p.cat, inc), rupee(p.amt, true)))}"><span class="qe" aria-hidden="true">${esc(catInfo(p.cat, inc)[1])}</span><span class="qn">${esc(catName(p.cat, inc))}</span><b>${rupee(p.amt, true)}</b></button>`).join('')}</div>` : '';
+      q.querySelectorAll('.qchip').forEach(b => b.onclick = () => {
+        const p = P[+b.dataset.i]; root.querySelector('#fAmt').value = fmtMoneyStr(p.amt); cat = p.cat; pay = p.pay;
+        root.querySelectorAll('#fCats .cat[data-v]').forEach(x => x.classList.toggle('on', x.dataset.v === cat));
+        root.querySelectorAll('#fPay .chip').forEach(x => x.classList.toggle('on', x.dataset.v === pay));
+        q.querySelectorAll('.qchip').forEach(x => x.classList.toggle('on', x === b));
+      });
+    };
+    drawCats(); drawQuick();
+    root.querySelectorAll('#fType button').forEach(b => b.onclick = () => { if (type === b.dataset.v) return; type = b.dataset.v; cat = ''; root.querySelector('#fType').className = 'seg ' + (type === 'in' ? 'inc' : 'sp'); root.querySelectorAll('#fType button').forEach(x => x.classList.toggle('on', x === b)); drawCats(); drawQuick() });
     root.querySelectorAll('#fPay .chip').forEach(b => b.onclick = () => { pay = b.dataset.v; root.querySelectorAll('#fPay .chip').forEach(x => x.classList.toggle('on', x === b)) });
     root.querySelector('#fSave').onclick = () => {
       const amt = Math.round(parseFloat(String(root.querySelector('#fAmt').value).replace(/[,₹\s]/g, '')) * 100) / 100;
@@ -808,11 +871,11 @@ function celebrate(g) {
   box.innerHTML = bits + `<div class="pcard"><span>${esc(g.emoji)}</span><b>${esc(g.title || t('reached'))}</b><small>${esc(g.sub != null ? g.sub : g.name + ' · ' + rupee(g.target))}</small></div>`;
   document.body.appendChild(box); box.onclick = () => box.remove(); setTimeout(() => box.remove(), 3200);
 }
-function goalMoney(id) {
+function goalMoney(id, pre, onDone) {
   const g = D.goals().find(x => x.id === id); if (!g) return; let sign = 1;
-  sheet(`<h3>${esc(g.emoji)} ${esc(g.name)}</h3><div class="seg" id="gm" style="margin-top:8px"><button type="button" class="on" data-v="1">＋ ${esc(t('addMoney'))}</button><button type="button" data-v="-1">− ${esc(t('takeOut'))}</button></div><div class="amt"><span>₹</span><input id="gA" data-money inputmode="decimal" placeholder="0"></div><div class="btns"><button class="btn gold" id="gOk" type="button">✔ ${esc(t('save'))}</button></div>`, s => {
+  sheet(`<h3>${esc(g.emoji)} ${esc(g.name)}</h3><div class="seg" id="gm" style="margin-top:8px"><button type="button" class="on" data-v="1">＋ ${esc(t('addMoney'))}</button><button type="button" data-v="-1">− ${esc(t('takeOut'))}</button></div><div class="amt"><span>₹</span><input id="gA" data-money inputmode="decimal" placeholder="0" value="${pre > 0 ? esc(fmtMoneyStr(pre)) : ''}"></div><div class="btns"><button class="btn gold" id="gOk" type="button">✔ ${esc(t('save'))}</button></div>`, s => {
     s.querySelectorAll('#gm button').forEach(b => b.onclick = () => { sign = Number(b.dataset.v); s.querySelectorAll('#gm button').forEach(x => x.classList.toggle('on', x === b)) });
-    s.querySelector('#gOk').onclick = () => { const a = parseFloat(s.querySelector('#gA').value.replace(/[,₹\s]/g, '')); if (!(a > 0)) return toast(t('needAmount')); if (a > MAXAMT) return toast(t('amtMax')); const L = D.goals(); const x = L.find(y => y.id === id); if ((Number(x.saved) || 0) + sign * a > MAXAMT) return toast(t('amtMax')); const was = x.saved; x.saved = Math.min(MAXAMT, Math.max(0, Math.round(((Number(x.saved) || 0) + sign * a) * 100) / 100)); store.set('goals', L); closeSheet(); toast(x.saved >= x.target ? t('reached') : t('saved') + ' ✔'); render(); if (was < x.target && x.saved >= x.target) celebrate(x) };
+    s.querySelector('#gOk').onclick = () => { const a = parseFloat(s.querySelector('#gA').value.replace(/[,₹\s]/g, '')); if (!(a > 0)) return toast(t('needAmount')); if (a > MAXAMT) return toast(t('amtMax')); const L = D.goals(); const x = L.find(y => y.id === id); if ((Number(x.saved) || 0) + sign * a > MAXAMT) return toast(t('amtMax')); const was = x.saved; x.saved = Math.min(MAXAMT, Math.max(0, Math.round(((Number(x.saved) || 0) + sign * a) * 100) / 100)); if (!store.set('goals', L)) return; closeSheet(); toast(x.saved >= x.target ? t('reached') : t('saved') + ' ✔'); if (onDone && sign > 0) onDone(x, a); render(); if (was < x.target && x.saved >= x.target) celebrate(x) };
     setTimeout(() => { const a = s.querySelector('#gA'); a && a.focus() }, 50);
   });
 }
@@ -868,9 +931,9 @@ function icsFor(b, nowISO) {
   const due = C.nextDue(b, nowISO) || nowISO, d = due.replace(/-/g, ''), stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
   const md = b.day >= 31 ? '-1' : b.day > 28 ? `28,29${b.day >= 30 ? ',30' : ''};BYSETPOS=-1` : b.day;
   const rr = b.repeat === 'monthly' ? `RRULE:FREQ=MONTHLY;BYMONTHDAY=${md}${b.emi && b.emi.total ? `;COUNT=${Math.max(1, b.emi.total - (b.emi.paid || 0))}` : ''}\r\n` : b.repeat === 'yearly' ? 'RRULE:FREQ=YEARLY\r\n' : '';
-  const txt = s => String(s).replace(/[\\;,]/g, m => '\\' + m).replace(/\n/g, ' ');
+  const txt = s => String(s).replace(/[\u0000-\u001f\u007f]+/g, ' ').replace(/[\\;,]/g, m => '\\' + m);
   const fold = line => { const enc = new TextEncoder(); let out = '', cur = ''; for (const ch of line) { if (enc.encode(cur + ch).length > 74) { out += cur + '\r\n '; cur = '' } cur += ch } return out + cur };
-  return `BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Family Budget//EN\r\nBEGIN:VEVENT\r\nUID:${b.id}@familymoney\r\nDTSTAMP:${stamp}\r\nDTSTART;VALUE=DATE:${d}\r\n${fold('SUMMARY:' + txt('₹' + b.amt + ' — ' + b.name))}\r\n${rr}BEGIN:VALARM\r\nACTION:DISPLAY\r\n${fold('DESCRIPTION:' + txt(b.name))}\r\nTRIGGER:-PT15H\r\nEND:VALARM\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n`;
+  return `BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Family Budget//EN\r\nBEGIN:VEVENT\r\nUID:${String(b.id).replace(/[^A-Za-z0-9_-]/g, '') || 'bill'}@familymoney\r\nDTSTAMP:${stamp}\r\nDTSTART;VALUE=DATE:${d}\r\n${fold('SUMMARY:' + txt('₹' + b.amt + ' — ' + b.name))}\r\n${rr}BEGIN:VALARM\r\nACTION:DISPLAY\r\n${fold('DESCRIPTION:' + txt(b.name))}\r\nTRIGGER:-PT15H\r\nEND:VALARM\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n`;
 }
 function calendarFile(b) { const blob = new Blob([icsFor(b, today())], { type: 'text/calendar' }); saveBlob(blob, (b.name.replace(/[^\wऀ-ॿಀ-೿]+/g, '-') || 'bill') + '.ics', false) }
 
@@ -952,14 +1015,17 @@ V.whatif.mount = r => {
 /* report */
 function donut(parts) { const tot = parts.reduce((a, p) => a + p[1], 0) || 1; let a0 = -Math.PI / 2; const R = 60, r0 = 36; return `<svg viewBox="0 0 140 140">${parts.length ? parts.map((p, i) => { const a1 = a0 + p[1] / tot * Math.PI * 2; const big = a1 - a0 > Math.PI ? 1 : 0; const P = (a, rr) => `${(70 + rr * Math.cos(a)).toFixed(2)} ${(70 + rr * Math.sin(a)).toFixed(2)}`; const d = parts.length === 1 ? `M70 10 A60 60 0 1 1 69.99 10 L69.99 34 A36 36 0 1 0 70 34Z` : `M${P(a0, R)} A${R} ${R} 0 ${big} 1 ${P(a1, R)} L${P(a1, r0)} A${r0} ${r0} 0 ${big} 0 ${P(a0, r0)}Z`; a0 = a1; return `<path d="${d}" fill="${COLORS[i % COLORS.length]}"/>` }).join('') : `<circle cx="70" cy="70" r="48" fill="none" stroke="#F1EADF" stroke-width="24"/>`}</svg>` }
 function reportParts(m) { const T = D.totals(m); let parts = Object.entries(T.by).sort((a, b) => b[1] - a[1]); if (parts.length > 8) { const keep = parts.filter(p => p[0] !== 'other').slice(0, 7); const rest = T.sp - keep.reduce((a, p) => a + p[1], 0); parts = keep.concat([['other*', rest]]) } return { T, parts } }
-function compareCard(m) {
+function cmpData(m) {
   const pm = shiftMonth(m, -1), mo = t('months_')[Number(pm.slice(5)) - 1], cur = m === ym(today()), d = Number(today().slice(8));
   const by = {}; let ps = 0; D.monthEntries(pm).forEach(e => { if (e.type === 'in' || (cur && Number(e.date.slice(8)) > d)) return; ps += e.amt; by[e.cat] = (by[e.cat] || 0) + e.amt });
-  if (!(ps > 0)) return '';
+  if (!(ps > 0)) return null;
   const T = D.totals(m), diff = Math.round(T.sp - ps);
   const ch = [...new Set(Object.keys(by).concat(Object.keys(T.by)))].map(k => [k, Math.round((T.by[k] || 0) - (by[k] || 0))]).filter(x => x[1] !== 0).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).slice(0, 3);
-  const cls = diff === 0 ? 'same' : diff < 0 ? 'down' : 'up', head = diff === 0 ? t('cmpSame') : diff < 0 ? t('cmpLess', rupee(-diff)) : t('cmpMore', rupee(diff));
-  return `<div class="card" id="cmpCard"><h2>📊 <span id="cmpTitle">${esc(cur ? t('cmpTitleD', mo, d) : t('cmpTitle', mo))}</span></h2><div class="cmph ${cls}" id="cmpHead">${esc(head)}</div>${ch.length ? `<div class="cmpl"><small>${esc(t('cmpBig'))}</small>${ch.map(([k, v]) => `<div><span>${esc(catInfo(k)[1] + ' ' + catName(k))}</span><b class="${v > 0 ? 'up' : 'down'}">${v > 0 ? '▲' : '▼'} ${rupee(Math.abs(v))}</b></div>`).join('')}</div>` : ''}</div>`;
+  return { diff, ch, cls: diff === 0 ? 'same' : diff < 0 ? 'down' : 'up', head: diff === 0 ? t('cmpSame') : diff < 0 ? t('cmpLess', rupee(-diff)) : t('cmpMore', rupee(diff)), title: cur ? t('cmpTitleD', mo, d) : t('cmpTitle', mo) };
+}
+function compareCard(m) {
+  const c = cmpData(m); if (!c) return '';
+  return `<div class="card" id="cmpCard"><h2>📊 <span id="cmpTitle">${esc(c.title)}</span></h2><div class="cmph ${c.cls}" id="cmpHead">${esc(c.head)}</div>${c.ch.length ? `<div class="cmpl"><small>${esc(t('cmpBig'))}</small>${c.ch.map(([k, v]) => `<div><span>${esc(catInfo(k)[1] + ' ' + catName(k))}</span><b class="${v > 0 ? 'up' : 'down'}">${v > 0 ? '▲' : '▼'} ${rupee(Math.abs(v))}</b></div>`).join('')}</div>` : ''}</div>`;
 }
 V.report = () => {
   const { T, parts } = reportParts(monthSel), sav = T.inc - T.sp;
@@ -1026,17 +1092,20 @@ async function shareReport() {
   const { T, parts } = reportParts(monthSel); const W1 = 1080, H1 = 1350; const cv = document.createElement('canvas'); cv.width = W1; cv.height = H1; const x = cv.getContext('2d');
   try { await document.fonts.ready } catch (e) {}
   const F = getComputedStyle(document.body).fontFamily;
+  const fit = (s, wt, px, maxW) => { while (px > 24) { x.font = `${wt} ${px}px ${F}`; if (x.measureText(s).width <= maxW) break; px -= 2 } x.font = `${wt} ${px}px ${F}` };
   const g = x.createLinearGradient(0, 0, W1, H1); g.addColorStop(0, '#0E7C7B'); g.addColorStop(1, '#08484A'); x.fillStyle = g; x.fillRect(0, 0, W1, H1);
   x.fillStyle = '#FFF9F0'; roundRect(x, 50, 300, W1 - 100, H1 - 420, 48); x.fill();
   x.fillStyle = '#FFC94A'; x.font = `800 64px ${F}`; x.fillText(t('reportTitle'), 70, 120); x.fillStyle = '#fff'; x.font = `600 46px ${F}`; x.fillText(monName(monthSel), 70, 190);
-  x.font = `600 40px ${F}`; x.fillText(`${t('income')}: ${rupee(T.inc)}    ${t('spent')}: ${rupee(T.sp)}`, 70, 262);
+  const ivl = `${t('income')}: ${rupee(T.inc)}    ${t('spent')}: ${rupee(T.sp)}`; fit(ivl, 600, 40, W1 - 140); x.fillText(ivl, 70, 262);
   const tot = parts.reduce((a, p) => a + p[1], 0) || 1; let a0 = -Math.PI / 2; const cx = 300, cy = 620;
   if (parts.length) parts.forEach((p, i) => { const a1 = a0 + p[1] / tot * Math.PI * 2; x.beginPath(); x.moveTo(cx, cy); x.arc(cx, cy, 200, a0, a1); x.closePath(); x.fillStyle = COLORS[i % COLORS.length]; x.fill(); a0 = a1 });
   else { x.beginPath(); x.arc(cx, cy, 200, 0, 7); x.fillStyle = '#F1EADF'; x.fill() }
-  x.beginPath(); x.arc(cx, cy, 115, 0, 7); x.fillStyle = '#FFF9F0'; x.fill(); x.fillStyle = '#1F2A2E'; x.font = `800 46px ${F}`; x.textAlign = 'center'; x.fillText(rupee(T.sp), cx, cy + 16); x.textAlign = 'left';
-  parts.slice(0, 8).forEach((p, i) => { const y = 450 + i * 62; x.fillStyle = COLORS[i % COLORS.length]; roundRect(x, 560, y - 30, 34, 34, 8); x.fill(); x.fillStyle = '#1F2A2E'; x.font = `600 31px ${F}`; const nm = p[0] === 'other*' ? catName('other') : catName(p[0]); x.fillText(nm.length > 20 ? nm.slice(0, 19) + '…' : nm, 610, y); x.font = `800 34px ${F}`; x.textAlign = 'right'; x.fillText(rupee(p[1]), 1010, y); x.textAlign = 'left' });
-  const sav = T.inc - T.sp; x.fillStyle = sav >= 0 ? '#1E9E62' : '#D6453D'; x.font = `800 48px ${F}`; x.fillText(`${sav >= 0 ? '🌱 ' + t('saving') : '⚠️ ' + t('overspent')}: ${rupee(Math.abs(sav))}`, 90, 1000);
-  x.fillStyle = '#5D6B6F'; x.font = `600 32px ${F}`; x.fillText('🔒 ' + t('appName') + ' — ' + t('appTag'), 90, 1150);
+  x.beginPath(); x.arc(cx, cy, 115, 0, 7); x.fillStyle = '#FFF9F0'; x.fill(); x.fillStyle = '#1F2A2E'; fit(rupee(T.sp), 800, 46, 210); x.textAlign = 'center'; x.fillText(rupee(T.sp), cx, cy + 16); x.textAlign = 'left';
+  parts.slice(0, 8).forEach((p, i) => { const y = 450 + i * 62; x.fillStyle = COLORS[i % COLORS.length]; roundRect(x, 560, y - 30, 34, 34, 8); x.fill(); x.fillStyle = '#1F2A2E'; const am = rupee(p[1]); fit(am, 800, 34, 260); const aw = x.measureText(am).width; x.textAlign = 'right'; x.fillText(am, 1010, y); x.textAlign = 'left'; x.font = `600 31px ${F}`; let nm = p[0] === 'other*' ? catName('other') : catName(p[0]); if (nm.length > 20) nm = nm.slice(0, 19) + '…'; const room = 1010 - aw - 20 - 610; while (nm.length > 2 && x.measureText(nm).width > room) nm = nm.replace(/…$/, '').slice(0, -1) + '…'; x.fillText(nm, 610, y) });
+  const sav = T.inc - T.sp; x.fillStyle = sav >= 0 ? '#1E9E62' : '#D6453D'; const svl = `${sav >= 0 ? '🌱 ' + t('saving') : '⚠️ ' + t('overspent')}: ${rupee(Math.abs(sav))}`; fit(svl, 800, 48, W1 - 180); x.fillText(svl, 90, 1000);
+  const cm = cmpData(monthSel);
+  if (cm) { x.fillStyle = '#5D6B6F'; fit('📊 ' + cm.title, 600, 32, W1 - 180); x.fillText('📊 ' + cm.title, 90, 1068); x.fillStyle = cm.cls === 'up' ? '#C23B33' : cm.cls === 'down' ? '#1A7F4E' : '#1F2A2E'; fit(cm.head, 800, 42, W1 - 180); x.fillText(cm.head, 90, 1122) }
+  x.fillStyle = '#5D6B6F'; fit('🔒 ' + t('appName') + ' — ' + t('appTag'), 600, 32, W1 - 180); x.fillText('🔒 ' + t('appName') + ' — ' + t('appTag'), 90, cm ? 1192 : 1150);
   x.fillStyle = '#FFC94A'; x.font = `700 34px ${F}`; x.fillText('worldofwondersstudio.com', 70, H1 - 50);
   cv.toBlob(b => saveBlob(b, 'family-budget-' + monthSel + '.png', true, t('shareMsg')), 'image/png');
 }
@@ -1101,17 +1170,20 @@ async function backup() {
   if (done) { const m = D.meta(); m.lastBackup = Date.now(); store.set('meta', m); setTimeout(render, 300) }
 }
 /* restore: accept only well-formed data */
+const MAXENT = 20000;
 function cleanBackup(d, heal) { /* heal = startup repair of this phone's own data: never drop big old amounts */
-  const arr = x => Array.isArray(x) ? x : [], obj = x => x && typeof x === 'object' && !Array.isArray(x) ? x : {}, num = x => { const n = Number(x); return isFinite(n) ? n : 0 }, okAmt = x => num(x) > 0 && (heal || num(x) <= MAXAMT), str = (x, n) => String(x == null ? '' : x).slice(0, n || 80), isoOk = x => /^\d{4}-\d{2}-\d{2}$/.test(String(x || '')) ? String(x) : '';
-  const entries = arr(d.entries).filter(e => e && (e.type === 'sp' || e.type === 'in') && okAmt(e.amt) && isoOk(e.date)).map(e => ({ id: str(e.id, 30) || uid(), at: num(e.at), type: e.type, amt: num(e.amt), cat: str(e.cat, 20), pay: ['cash', 'upi', 'card'].includes(e.pay) ? e.pay : '', date: e.date, note: str(e.note, 60), sample: e.sample ? 1 : undefined }));
+  const arr = x => Array.isArray(x) ? x : [], obj = x => x && typeof x === 'object' && !Array.isArray(x) ? x : {}, num = x => { const n = Number(x); return isFinite(n) ? n : 0 }, okAmt = x => num(x) > 0 && (heal || num(x) <= MAXAMT), str = (x, n) => String(x == null ? '' : x).replace(/[\u202a-\u202e\u2066-\u2069\u200e\u200f]/g, '').replace(/[\u0000-\u001f\u007f]+/g, ' ').slice(0, n || 80), sid = x => String(x == null ? '' : x).replace(/[^A-Za-z0-9_-]/g, '').slice(0, 30),
+    isoOk = x => { const v = String(x || ''); if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return ''; const [Y, Mo, Da] = v.split('-').map(Number), dt = new Date(Y, Mo - 1, Da); return dt.getFullYear() === Y && dt.getMonth() === Mo - 1 && dt.getDate() === Da && (heal || (Y >= 1990 && Y <= 2200)) ? v : '' }; /* heal never drops the phone's own odd-year entries */
+  let entries = arr(d.entries).filter(e => e && (e.type === 'sp' || e.type === 'in') && okAmt(e.amt) && isoOk(e.date)).map(e => ({ id: sid(e.id) || uid(), at: num(e.at), type: e.type, amt: num(e.amt), cat: str(e.cat, 20), pay: ['cash', 'upi', 'card'].includes(e.pay) ? e.pay : '', date: e.date, note: str(e.note, 60), sample: e.sample ? 1 : undefined }));
+  if (!heal && entries.length > MAXENT) entries = entries.sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0).slice(-MAXENT); /* a backup keeps the newest 20,000 */
   const budgets = {}; Object.entries(obj(d.budgets)).forEach(([m, B]) => { if (/^\d{4}-\d{2}$/.test(m)) { budgets[m] = {}; Object.entries(obj(B)).forEach(([c, v]) => { if (okAmt(v)) budgets[m][str(c, 20)] = heal ? num(v) : Math.round(num(v)) }) } });
-  const goals = arr(d.goals).filter(g => g && okAmt(g.target)).map(g => ({ id: str(g.id, 30) || uid(), name: str(g.name, 40), target: num(g.target), saved: heal ? Math.max(0, num(g.saved)) : Math.min(MAXAMT, Math.max(0, num(g.saved))), due: isoOk(g.due), emoji: str(g.emoji, 8) }));
-  const bills = arr(d.bills).filter(b => b && okAmt(b.amt) && ['monthly', 'yearly', 'once'].includes(b.repeat)).map(b => ({ id: str(b.id, 30) || uid(), name: str(b.name, 40), amt: num(b.amt), repeat: b.repeat, day: Math.min(31, Math.max(1, Math.round(num(b.day)) || 1)), date: isoOk(b.date), start: isoOk(b.start), paidFor: isoOk(b.paidFor) || undefined, cat: str(b.cat, 20), emi: b.emi ? { total: Math.round(num(b.emi.total)), paid: Math.round(num(b.emi.paid)) } : null }));
+  const goals = arr(d.goals).filter(g => g && okAmt(g.target)).map(g => ({ id: sid(g.id) || uid(), name: str(g.name, 40), target: num(g.target), saved: heal ? Math.max(0, num(g.saved)) : Math.min(MAXAMT, Math.max(0, num(g.saved))), due: isoOk(g.due), emoji: str(g.emoji, 8) }));
+  const bills = arr(d.bills).filter(b => b && okAmt(b.amt) && ['monthly', 'yearly', 'once'].includes(b.repeat)).map(b => ({ id: sid(b.id) || uid(), name: str(b.name, 40), amt: num(b.amt), repeat: b.repeat, day: Math.min(31, Math.max(1, Math.round(num(b.day)) || 1)), date: isoOk(b.date), start: isoOk(b.start), paidFor: isoOk(b.paidFor) || undefined, cat: str(b.cat, 20), emi: b.emi ? { total: Math.round(num(b.emi.total)), paid: Math.round(num(b.emi.paid)) } : null }));
   const meta = obj(d.meta), seen = new Set();
   const mycats = arr(d.mycats).filter(c => c && /^u_[a-z0-9]{4,24}$/.test(c.id) && str(c.name, 20).trim() && !seen.has(c.id) && seen.add(c.id)).slice(0, MYMAX).map(c => ({ id: c.id, name: str(c.name, 20).trim(), emoji: MYEMO.includes(c.emoji) ? c.emoji : '📦' }));
   const hc = d.hc && typeof d.hc === 'object' && C.hcScore(d.hc.a) && isoOk(d.hc.at) ? { at: d.hc.at, a: d.hc.a.slice() } : null;
   const quiz = C.qzClean(d.quiz, QIDS), chal = C.chClean(d.chal), kids = C.kidsClean(d.kids); if (kids) { kids.on = ''; kids.lk = 0 }
-  return { entries, budgets, goals, bills, mycats, hc, quiz, chal, kids, meta: { lastBackup: num(meta.lastBackup) || undefined, plusYes: num(meta.plusYes) || undefined } };
+  return { entries, budgets, goals, bills, mycats, hc, quiz, chal, kids, meta: { lastBackup: num(meta.lastBackup) || undefined, plusYes: num(meta.plusYes) || undefined, nsd: Array.isArray(meta.nsd) ? Array.from(new Set(meta.nsd.filter(x => typeof x === 'string' && isoOk(x)))).sort().slice(-60) : undefined, meh: typeof meta.meh === 'string' && /^\d{4}-(0[1-9]|1[0-2])$/.test(meta.meh) ? meta.meh : undefined } };
 }
 $('#restoreFile').onchange = async e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return;
