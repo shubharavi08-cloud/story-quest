@@ -51,8 +51,9 @@ const COLORS = ['#0E7C7B', '#F4A51C', '#E25A7A', '#6A3FA0', '#2F80ED', '#1E9E62'
 
 /* data */
 const arrO = v => Array.isArray(v) ? v.filter(x => x && typeof x === 'object' && !Array.isArray(x)) : [], objO = v => v && typeof v === 'object' && !Array.isArray(v) ? v : {};
+const okN = v => typeof v === 'number' && Number.isFinite(v) && v > 0; /* run 47: read-time guard - an amount that is not a real number (data changed outside the app after start) is skipped, never drawn as NaN */
 const D = {
-  entries: () => arrO(store.get('entries', [])), budgets: () => objO(store.get('budgets', {})), goals: () => arrO(store.get('goals', [])), bills: () => arrO(store.get('bills', [])), meta: () => objO(store.get('meta', {})),
+  entries: () => arrO(store.get('entries', [])).filter(e => okN(e.amt) && typeof e.date === 'string'), budgets: () => objO(store.get('budgets', {})), goals: () => arrO(store.get('goals', [])).filter(g => okN(g.target) && (g.saved == null || Number.isFinite(g.saved))), bills: () => arrO(store.get('bills', [])).filter(b => okN(b.amt)), meta: () => objO(store.get('meta', {})),
   monthEntries(m) { return D.entries().filter(e => ym(e.date) === m) },
   totals(m) { const L = D.monthEntries(m); let sp = 0, inc = 0; const by = {}; L.forEach(e => { if (e.type === 'in') inc += e.amt; else { sp += e.amt; by[e.cat] = (by[e.cat] || 0) + e.amt } }); return { sp, inc, by, n: L.length } },
   budgetFor(m) { const B = D.budgets(); return B[m] || null }
@@ -1000,6 +1001,17 @@ function billSum() {
   <div class="bsm" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="${esc(t('bsPaid') + ' ' + pct + '%')}"><i style="width:${pct}%"></i></div>
   ${!S.nl && S.np ? `<p class="bsok" id="bsAll">${esc(t('bsAll', S.mName))}</p>` : ''}</div>`;
 }
+/* run 48: big yearly / one-time bills in the next 12 months + how much to put aside each month */
+function bigAheadCard() {
+  const td = today(), R = C.bigAhead(D.bills(), td); if (!R.rows.length) return '';
+  const ty = td.slice(0, 4), mon = iso => { const [Y, M] = iso.split('-').map(Number); return t('months_')[M - 1] + (String(Y) !== ty ? ' ' + Y : '') };
+  const show = R.rows.slice(0, 4), more = R.rows.length - show.length;
+  return `<div class="bahead" id="baCard"><div class="bah"><span aria-hidden="true">🐷</span><div><b>${esc(t('baT'))}</b><small>${esc(t('baTx'))}</small></div></div>
+  ${show.map(r => `<button type="button" class="barow tap" data-baedit="${esc(r.id)}"><span class="ci" style="background:${catInfo(r.cat)[2]}" aria-hidden="true">${catInfo(r.cat)[1]}</span><span class="ban"><b>${esc(r.name)}</b><small>${esc(t('baIn', mon(r.due), r.ml))}</small></span><b class="baa">${rupee(r.amt, true)}</b></button>`).join('')}
+  ${more > 0 ? `<p class="bamore">${esc(t('baMore', more))}</p>` : ''}
+  <div class="batot"><span>${esc(t('baTot'))}</span><b id="baTot">${rupee(R.total, true)}</b></div>
+  <p class="baset" id="baSet">💡 ${esc(t('baSet', rupee(R.perMonth, true)))}</p></div>`;
+}
 const fullDate = iso => { const [, M, Dd] = iso.split('-').map(Number); return `${Dd} ${t('months_')[M - 1]}` };
 function waText(b, due) { const k = C.daysBetween(today(), due), nm = String(b.name || '').replace(/\s+/g, ' ').trim(); return t(k < 0 ? 'waLate' : k === 0 ? 'waToday' : 'waDue', nm, rupee(b.amt, true), fullDate(due)) }
 const waLink = (b, due) => 'https://wa.me/?text=' + encodeURIComponent(waText(b, due));
@@ -1008,9 +1020,10 @@ V.bills = () => {
   return `<div class="ptitle"><h1>${esc(t('billsTitle'))}</h1><p>${esc(t('billsSub'))}</p></div>
   ${billSum()}
   <button class="btn gold full" id="bNew" type="button">＋ ${esc(t('newBill'))}</button>
-  <div class="card bills">${L.length ? L.map(({ b, due }) => `<div class="row"><div class="ci" style="background:${catInfo(b.cat)[2]}">${catInfo(b.cat)[1]}</div><div class="tx tap" data-bedit="${esc(b.id)}"><b>${esc(b.name)}</b><small>${rupee(b.amt)}${due ? ' · ' + esc(dayLabel(due)) : b.gl && D.goals().some(g => g.id === b.gl) ? ' · ' + esc(t('gRemEnd')) : ' · ✔'}${esc(emiInfo(b))}</small></div>${due ? `<div class="bact">${dueChip(due)}<div class="bbt">${C.daysBetween(today(), due) <= 7 ? `<a class="btn sm wa" data-bwa="${esc(b.id)}" href="${esc(waLink(b, due))}" target="_blank" rel="noopener noreferrer" aria-label="${esc(t('waBtnL', b.name))}" title="${esc(t('waBtnL', b.name))}"><span aria-hidden="true">💬</span></a>` : ''}<button class="btn sm" data-bpay="${esc(b.id)}" type="button">✔ ${esc(t('markPaid'))}</button></div></div>` : ''}</div>`).join('') : `<div class="empty"><span class="e">🧾</span>${esc(t('noBills'))}</div>`}</div>`;
+  <div class="card bills">${L.length ? L.map(({ b, due }) => `<div class="row"><div class="ci" style="background:${catInfo(b.cat)[2]}">${catInfo(b.cat)[1]}</div><div class="tx tap" data-bedit="${esc(b.id)}"><b>${esc(b.name)}</b><small>${rupee(b.amt)}${due ? ' · ' + esc(dayLabel(due)) : b.gl && D.goals().some(g => g.id === b.gl) ? ' · ' + esc(t('gRemEnd')) : ' · ✔'}${esc(emiInfo(b))}</small></div>${due ? `<div class="bact">${dueChip(due)}<div class="bbt">${C.daysBetween(today(), due) <= 7 ? `<a class="btn sm wa" data-bwa="${esc(b.id)}" href="${esc(waLink(b, due))}" target="_blank" rel="noopener noreferrer" aria-label="${esc(t('waBtnL', b.name))}" title="${esc(t('waBtnL', b.name))}"><span aria-hidden="true">💬</span></a>` : ''}<button class="btn sm" data-bpay="${esc(b.id)}" type="button">✔ ${esc(t('markPaid'))}</button></div></div>` : ''}</div>`).join('') : `<div class="empty"><span class="e">🧾</span>${esc(t('noBills'))}</div>`}</div>
+  ${bigAheadCard()}`;
 };
-V.bills.mount = r => { r.querySelector('#bNew').onclick = () => billForm(); r.querySelectorAll('[data-bedit]').forEach(b => b.onclick = () => billForm(b.dataset.bedit)); r.querySelectorAll('[data-bpay]').forEach(b => b.onclick = () => payBill(b.dataset.bpay)) };
+V.bills.mount = r => { r.querySelector('#bNew').onclick = () => billForm(); r.querySelectorAll('[data-bedit]').forEach(b => b.onclick = () => billForm(b.dataset.bedit)); r.querySelectorAll('[data-baedit]').forEach(b => b.onclick = () => billForm(b.dataset.baedit)); r.querySelectorAll('[data-bpay]').forEach(b => b.onclick = () => payBill(b.dataset.bpay)) };
 function billForm(id, pre) {
   const b = D.bills().find(x => x.id === id) || pre || { name: '', amt: '', repeat: 'monthly', day: new Date().getDate(), date: today(), cat: 'power', emi: null }; let rep = b.repeat, cat = b.cat;
   const BC = ['power', 'phone', 'rent', 'gas', 'school', 'emi', 'savings', 'invest', 'medical', 'help', 'milk', 'other']; if (cat && !BC.includes(cat) && spCats().some(c => c[0] === cat)) BC.unshift(cat); /* her own or other category stays pickable */
