@@ -1370,11 +1370,17 @@ async function shareReport() {
   x.beginPath(); x.arc(cx, cy, 115, 0, 7); x.fillStyle = '#FFF9F0'; x.fill(); x.fillStyle = '#1F2A2E'; fit(rupee(T.sp), 800, 46, 210); x.textAlign = 'center'; x.fillText(rupee(T.sp), cx, cy + 16); x.textAlign = 'left';
   parts.slice(0, 8).forEach((p, i) => { const y = 450 + i * 62; x.fillStyle = COLORS[i % COLORS.length]; roundRect(x, 560, y - 30, 34, 34, 8); x.fill(); x.fillStyle = '#1F2A2E'; const am = rupee(p[1]); fit(am, 800, 34, 260); const aw = x.measureText(am).width; x.textAlign = 'right'; x.fillText(am, 1010, y); x.textAlign = 'left'; x.font = `600 31px ${F}`; let nm = p[0] === 'other*' ? catName('other') : catName(p[0]); if (nm.length > 20) nm = nm.slice(0, 19) + '…'; const room = 1010 - aw - 20 - 610; while (nm.length > 2 && x.measureText(nm).width > room) nm = nm.replace(/…$/, '').slice(0, -1) + '…'; x.fillText(nm, 610, y) });
   const cm = cmpData(monthSel), gs = monthSel === ym(today()) ? goalsSum() : null; /* run 41: goals line only on this month's picture (goal totals are today's) */
-  const sav = T.inc - T.sp; x.fillStyle = sav >= 0 ? '#1E9E62' : '#D6453D'; const svl = `${sav >= 0 ? '🌱 ' + t('saving') : '⚠️ ' + t('overspent')}: ${rupee(Math.abs(sav))}`; fit(svl, 800, 48, W1 - 180); x.fillText(svl, 90, cm && gs ? 950 : 1000);
-  let y = cm && gs ? 950 : 1000;
-  if (cm) { x.fillStyle = '#5D6B6F'; fit('📊 ' + cm.title, 600, 32, W1 - 180); x.fillText('📊 ' + cm.title, 90, y + 68); x.fillStyle = cm.cls === 'up' ? '#C23B33' : cm.cls === 'down' ? '#1A7F4E' : '#1F2A2E'; fit(cm.head, 800, 42, W1 - 180); x.fillText(cm.head, 90, y + 122); y += 122 }
-  if (gs) { const gl = '🐷 ' + t('rgPic', rupee(gs.sv), rupee(gs.tg)) + ` · ${Math.floor(gs.p * 100)}%`; x.fillStyle = '#0B6E6D'; fit(gl, 800, 40, W1 - 180); x.fillText(gl, 90, y + 66); y += 66 }
-  x.fillStyle = '#5D6B6F'; fit('🔒 ' + t('appName') + ' — ' + t('appTag'), 600, 32, W1 - 180); x.fillText('🔒 ' + t('appName') + ' — ' + t('appTag'), 90, y + (cm || gs ? 70 : 150));
+  /* run 53: festival line (this month's festival spends, same words + % as the Report card) when > ₹0; lower lines laid out as a list so 4 lines + footer still fit under the legend */
+  const FP = C.festPeriod(D.fests(), D.entries(), monthSel, today()), fe = FP.tot > 0 ? '🪔 ' + t('frMon', rupee(FP.tot), festPct(FP.tot, T.sp)) : null;
+  const sav = T.inc - T.sp, svl = `${sav >= 0 ? '🌱 ' + t('saving') : '⚠️ ' + t('overspent')}: ${rupee(Math.abs(sav))}`;
+  const LN = [{ s: svl, w: 800, px: 48, c: sav >= 0 ? '#1E9E62' : '#D6453D', g: 0 }];
+  if (cm) LN.push({ s: '📊 ' + cm.title, w: 600, px: 32, c: '#5D6B6F', g: 68 }, { s: cm.head, w: 800, px: 42, c: cm.cls === 'up' ? '#C23B33' : cm.cls === 'down' ? '#1A7F4E' : '#1F2A2E', g: 54 });
+  if (gs) LN.push({ s: '🐷 ' + t('rgPic', rupee(gs.sv), rupee(gs.tg)) + ` · ${Math.floor(gs.p * 100)}%`, w: 800, px: 40, c: '#0B6E6D', g: 66 });
+  if (fe) LN.push({ s: fe, w: 800, px: 38, c: '#9A4A12', g: 66 });
+  LN.push({ s: '🔒 ' + t('appName') + ' — ' + t('appTag'), w: 600, px: 32, c: '#5D6B6F', g: LN.length > 1 ? 70 : 150 });
+  const G = LN.reduce((a, l) => a + l.g, 0), nLeg = Math.min(8, parts.length), floor = Math.max(870, nLeg ? 450 + (nLeg - 1) * 62 + 52 : 0);
+  let y = Math.min(1000, 1208 - G); if (y < floor) { const k = (1208 - floor) / G; LN.forEach(l => l.g = Math.round(l.g * k)); y = floor }
+  LN.forEach((l, i) => { y += l.g; x.fillStyle = l.c; fit(l.s, l.w, l.px, W1 - 180); x.fillText(l.s, 90, Math.min(y, 1208)) });
   x.fillStyle = '#FFC94A'; x.font = `700 34px ${F}`; x.fillText('worldofwondersstudio.com', 70, H1 - 50);
   cv.toBlob(b => saveBlob(b, 'family-budget-' + monthSel + '.png', true, t('shareMsg')), 'image/png');
 }
