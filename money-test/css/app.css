@@ -595,3 +595,18 @@ body.kidm{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
 .nudge .nst{margin:8px 0 0 38px;font-size:15.5px;font-weight:700;color:#9A4A00;line-height:1.3}
 .nudge .nb{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .nudge .nb .btn{flex:1 1 130px;height:auto;min-height:42px;padding:6px 12px;white-space:normal;text-align:center;line-height:1.2}
+/* run 36: month-end check card on Home */
+.mend{position:relative;margin:12px 0;padding:12px 14px;border-radius:18px;background:linear-gradient(135deg,#F3ECFF,#FFF4DC);border:1.5px solid #D9C8F2;box-shadow:0 2px 10px rgba(106,63,160,.10)}
+.mend .nt{display:flex;gap:10px;align-items:flex-start;padding-right:34px}
+.mend .nt .e{font-size:28px;flex:none;line-height:1.1}
+.mend .nt b{display:block;font-size:17.5px;color:var(--ink);line-height:1.25}
+.mend .nt small{display:block;font-size:15.5px;color:#3F4A55;font-weight:600;line-height:1.3;margin-top:2px}
+.mend .mx{position:absolute;top:6px;right:6px;width:40px;height:40px;border:0;border-radius:50%;background:transparent;color:#5B4A75;font-size:18px;font-weight:700;cursor:pointer}
+.mend .mx:active{background:rgba(106,63,160,.12)}
+.mend .ml{list-style:none;margin:8px 0 0 38px;padding:0}
+.mend .ml li{font-size:16px;font-weight:700;line-height:1.35;margin-top:2px}
+.mend .ml li.ok{color:var(--ok)}
+.mend .ml li.bad{color:var(--over)}
+.mend .nb{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.mend .nb .btn{flex:1 1 130px;height:auto;min-height:42px;padding:6px 12px;white-space:normal;text-align:center;line-height:1.2}
+.mpick .mi{width:100%;background:none;border:0;text-align:left;font:inherit;cursor:pointer}
