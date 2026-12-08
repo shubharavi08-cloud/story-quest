@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://growealthloans.com/sitemap.xml
