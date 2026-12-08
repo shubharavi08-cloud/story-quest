@@ -925,11 +925,38 @@ function goalMoney(id, pre, onDone) {
 }
 
 /* bills & EMIs */
+/* run 39: this month's bills summary (paid vs still to pay) + WhatsApp reminder text for a due bill */
+const amtNum = v => Math.round((Number(v) || 0) * 100) / 100;
+function billMonth() {
+  const td = today(), mo = ym(td), [Y, M] = mo.split('-').map(Number), end = mo + '-' + String(new Date(Y, M, 0).getDate()).padStart(2, '0');
+  let paid = 0, np = 0, left = 0, nl = 0, late = 0; const E = D.entries();
+  D.bills().forEach(b => {
+    if (!b || !(Number(b.amt) > 0)) return;
+    const a = amtNum(b.amt), due = billDue(b);
+    const pe = E.filter(e => e && e.bill === b.id && e.type === 'sp' && typeof e.date === 'string' && ym(e.date) === mo); /* real payments this month (amount actually paid) */
+    if (pe.length) { paid += pe.reduce((s, e) => s + amtNum(e.amt), 0); np++ }
+    else if ((typeof b.paidOn === 'string' && ym(b.paidOn) === mo) || (typeof b.paidFor === 'string' && ym(b.paidFor) === mo)) { paid += a; np++ } /* paid before run 39 (no tagged entry) */
+    if (due && due <= end) { left += a; nl++; if (due < td) late++ }
+  });
+  return { paid: amtNum(paid), np, left: amtNum(left), nl, late, mName: t('months_')[M - 1] };
+}
+function billSum() {
+  const S = billMonth(); if (!S.np && !S.nl) return '';
+  const pct = Math.round(S.paid / ((S.paid + S.left) || 1) * 100);
+  return `<div class="bsum" id="bSum"><div class="bsh"><span aria-hidden="true">🗓️</span><b>${esc(t('bsT', S.mName))}</b></div>
+  <div class="bsr"><div class="bp"><small>✔ ${esc(t('bsPaid'))}</small><b id="bsPaid">${rupee(S.paid, true)}</b><i>${esc(t('bsN', S.np))}</i></div><div class="bl${S.late ? ' late' : ''}"><small>⏳ ${esc(t('bsLeft'))}</small><b id="bsLeft">${rupee(S.left, true)}</b><i>${esc(t('bsN', S.nl))}${S.late ? ' · ' + esc(t('bsLate', S.late)) : ''}</i></div></div>
+  <div class="bsm" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="${esc(t('bsPaid') + ' ' + pct + '%')}"><i style="width:${pct}%"></i></div>
+  ${!S.nl && S.np ? `<p class="bsok" id="bsAll">${esc(t('bsAll', S.mName))}</p>` : ''}</div>`;
+}
+const fullDate = iso => { const [, M, Dd] = iso.split('-').map(Number); return `${Dd} ${t('months_')[M - 1]}` };
+function waText(b, due) { const k = C.daysBetween(today(), due), nm = String(b.name || '').replace(/\s+/g, ' ').trim(); return t(k < 0 ? 'waLate' : k === 0 ? 'waToday' : 'waDue', nm, rupee(b.amt, true), fullDate(due)) }
+const waLink = (b, due) => 'https://wa.me/?text=' + encodeURIComponent(waText(b, due));
 V.bills = () => {
   const L = D.bills().map(b => ({ b, due: billDue(b) })).sort((a, b) => (a.due || '9999') < (b.due || '9999') ? -1 : 1);
   return `<div class="ptitle"><h1>${esc(t('billsTitle'))}</h1><p>${esc(t('billsSub'))}</p></div>
+  ${billSum()}
   <button class="btn gold full" id="bNew" type="button">＋ ${esc(t('newBill'))}</button>
-  <div class="card bills">${L.length ? L.map(({ b, due }) => `<div class="row"><div class="ci" style="background:${catInfo(b.cat)[2]}">${catInfo(b.cat)[1]}</div><div class="tx tap" data-bedit="${esc(b.id)}"><b>${esc(b.name)}</b><small>${rupee(b.amt)}${due ? ' · ' + esc(dayLabel(due)) : ' · ✔'}${esc(emiInfo(b))}</small></div>${due ? `<div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px">${dueChip(due)}<button class="btn sm" data-bpay="${esc(b.id)}" type="button">✔ ${esc(t('markPaid'))}</button></div>` : ''}</div>`).join('') : `<div class="empty"><span class="e">🧾</span>${esc(t('noBills'))}</div>`}</div>`;
+  <div class="card bills">${L.length ? L.map(({ b, due }) => `<div class="row"><div class="ci" style="background:${catInfo(b.cat)[2]}">${catInfo(b.cat)[1]}</div><div class="tx tap" data-bedit="${esc(b.id)}"><b>${esc(b.name)}</b><small>${rupee(b.amt)}${due ? ' · ' + esc(dayLabel(due)) : ' · ✔'}${esc(emiInfo(b))}</small></div>${due ? `<div class="bact">${dueChip(due)}<div class="bbt">${C.daysBetween(today(), due) <= 7 ? `<a class="btn sm wa" data-bwa="${esc(b.id)}" href="${esc(waLink(b, due))}" target="_blank" rel="noopener noreferrer" aria-label="${esc(t('waBtnL', b.name))}" title="${esc(t('waBtnL', b.name))}"><span aria-hidden="true">💬</span></a>` : ''}<button class="btn sm" data-bpay="${esc(b.id)}" type="button">✔ ${esc(t('markPaid'))}</button></div></div>` : ''}</div>`).join('') : `<div class="empty"><span class="e">🧾</span>${esc(t('noBills'))}</div>`}</div>`;
 };
 V.bills.mount = r => { r.querySelector('#bNew').onclick = () => billForm(); r.querySelectorAll('[data-bedit]').forEach(b => b.onclick = () => billForm(b.dataset.bedit)); r.querySelectorAll('[data-bpay]').forEach(b => b.onclick = () => payBill(b.dataset.bpay)) };
 function billForm(id, pre) {
@@ -954,7 +981,7 @@ function billForm(id, pre) {
       if (!name) return toast(t('needName')); if (!(amt > 0)) return toast(t('needAmount')); if (amt > MAXAMT) return toast(t('amtMax'));
       const rec = Object.assign({}, b, { id: b.id || uid(), name, amt: Math.round(amt * 100) / 100, repeat: rep, cat });
       if (rep === 'monthly') rec.day = Math.min(31, Math.max(1, parseInt(s.querySelector('#bD').value, 10) || 1)); else rec.date = s.querySelector('#bDt').value || today();
-      if (!b.id || rec.repeat !== b.repeat || rec.day !== b.day || rec.date !== b.date) { delete rec.paidFor; rec.start = !b.id && b.rg && rep === 'monthly' ? ym(today()) + '-01' : today() }
+      if (!b.id || rec.repeat !== b.repeat || rec.day !== b.day || rec.date !== b.date) { delete rec.paidFor; delete rec.paidOn; rec.start = !b.id && b.rg && rep === 'monthly' ? ym(today()) + '-01' : today() }
       if (!(rec.rg && rep === 'monthly')) delete rec.rg;
       rec.emi = cat === 'emi' ? { total: parseInt(s.querySelector('#bET').value, 10) || 0, paid: parseInt(s.querySelector('#bEP').value, 10) || 0 } : null;
       const L = D.bills(); const i = L.findIndex(x => x.id === rec.id); if (i >= 0) L[i] = rec; else L.push(rec); if (!store.set('bills', L)) return; closeSheet(); toast(!b.id && rec.rg ? t('rgBillOk', name) : t('saved') + ' ✔'); render();
@@ -967,9 +994,9 @@ async function payBill(id) {
   let L = D.bills(), b = L.find(x => x.id === id); if (!b) return; const due = billDue(b); if (!due) return;
   if (!(await ask(t('payAsk', b.name, rupee(b.amt), dayLabel(due)), t('markPaid')))) return;
   L = D.bills(); b = L.find(x => x.id === id); if (!b || billDue(b) !== due) return;
-  b.paidFor = due; if (b.emi && b.emi.total) b.emi.paid = Math.min(b.emi.total, (b.emi.paid || 0) + 1);
+  b.paidFor = due; b.paidOn = today(); if (b.emi && b.emi.total) b.emi.paid = Math.min(b.emi.total, (b.emi.paid || 0) + 1);
   store.set('bills', L);
-  const E = D.entries(); E.push({ id: uid(), at: Date.now(), type: 'sp', amt: b.amt, cat: b.cat, pay: '', date: today(), note: b.name }); store.set('entries', E);
+  const E = D.entries(); E.push({ id: uid(), at: Date.now(), type: 'sp', amt: b.amt, cat: b.cat, pay: '', date: today(), note: b.name, bill: b.id }); store.set('entries', E);
   toast(t('paidOk')); render();
 }
 /* .ics calendar reminder: repeats with an alarm 1 day before at 9 am */
@@ -1220,11 +1247,11 @@ const MAXENT = 20000;
 function cleanBackup(d, heal) { /* heal = startup repair of this phone's own data: never drop big old amounts */
   const arr = x => Array.isArray(x) ? x : [], obj = x => x && typeof x === 'object' && !Array.isArray(x) ? x : {}, num = x => { const n = Number(x); return isFinite(n) ? n : 0 }, okAmt = x => num(x) > 0 && (heal || num(x) <= MAXAMT), str = (x, n) => String(x == null ? '' : x).replace(/[\u202a-\u202e\u2066-\u2069\u200e\u200f]/g, '').replace(/[\u0000-\u001f\u007f]+/g, ' ').slice(0, n || 80), sid = x => String(x == null ? '' : x).replace(/[^A-Za-z0-9_-]/g, '').slice(0, 30),
     isoOk = x => { const v = String(x || ''); if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return ''; const [Y, Mo, Da] = v.split('-').map(Number), dt = new Date(Y, Mo - 1, Da); return dt.getFullYear() === Y && dt.getMonth() === Mo - 1 && dt.getDate() === Da && (heal || (Y >= 1990 && Y <= 2200)) ? v : '' }; /* heal never drops the phone's own odd-year entries */
-  let entries = arr(d.entries).filter(e => e && (e.type === 'sp' || e.type === 'in') && okAmt(e.amt) && isoOk(e.date)).map(e => ({ id: sid(e.id) || uid(), at: num(e.at), type: e.type, amt: num(e.amt), cat: str(e.cat, 20), pay: ['cash', 'upi', 'card'].includes(e.pay) ? e.pay : '', date: e.date, note: str(e.note, 60), sample: e.sample ? 1 : undefined }));
+  let entries = arr(d.entries).filter(e => e && (e.type === 'sp' || e.type === 'in') && okAmt(e.amt) && isoOk(e.date)).map(e => ({ id: sid(e.id) || uid(), at: num(e.at), type: e.type, amt: num(e.amt), cat: str(e.cat, 20), pay: ['cash', 'upi', 'card'].includes(e.pay) ? e.pay : '', date: e.date, note: str(e.note, 60), sample: e.sample ? 1 : undefined, bill: e.type === 'sp' && sid(e.bill) || undefined }));
   if (!heal && entries.length > MAXENT) entries = entries.sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0).slice(-MAXENT); /* a backup keeps the newest 20,000 */
   const budgets = {}; Object.entries(obj(d.budgets)).forEach(([m, B]) => { if (/^\d{4}-\d{2}$/.test(m)) { budgets[m] = {}; Object.entries(obj(B)).forEach(([c, v]) => { if (okAmt(v)) budgets[m][str(c, 20)] = heal ? num(v) : Math.round(num(v)) }) } });
   const goals = arr(d.goals).filter(g => g && okAmt(g.target)).map(g => ({ id: sid(g.id) || uid(), name: str(g.name, 40), target: num(g.target), saved: heal ? Math.max(0, num(g.saved)) : Math.min(MAXAMT, Math.max(0, num(g.saved))), due: isoOk(g.due), emoji: str(g.emoji, 8) }));
-  const bills = arr(d.bills).filter(b => b && okAmt(b.amt) && ['monthly', 'yearly', 'once'].includes(b.repeat)).map(b => ({ id: sid(b.id) || uid(), name: str(b.name, 40), amt: num(b.amt), repeat: b.repeat, day: Math.min(31, Math.max(1, Math.round(num(b.day)) || 1)), date: isoOk(b.date), start: isoOk(b.start), paidFor: isoOk(b.paidFor) || undefined, cat: str(b.cat, 20), rg: b.repeat === 'monthly' && typeof b.rg === 'string' && /^sp\|[\w-]{1,24}\|[\d.]{1,14}$/.test(b.rg) ? b.rg : undefined, emi: b.emi ? { total: Math.round(num(b.emi.total)), paid: Math.round(num(b.emi.paid)) } : null }));
+  const bills = arr(d.bills).filter(b => b && okAmt(b.amt) && ['monthly', 'yearly', 'once'].includes(b.repeat)).map(b => ({ id: sid(b.id) || uid(), name: str(b.name, 40), amt: num(b.amt), repeat: b.repeat, day: Math.min(31, Math.max(1, Math.round(num(b.day)) || 1)), date: isoOk(b.date), start: isoOk(b.start), paidFor: isoOk(b.paidFor) || undefined, paidOn: isoOk(b.paidFor) && isoOk(b.paidOn) || undefined, cat: str(b.cat, 20), rg: b.repeat === 'monthly' && typeof b.rg === 'string' && /^sp\|[\w-]{1,24}\|[\d.]{1,14}$/.test(b.rg) ? b.rg : undefined, emi: b.emi ? { total: Math.round(num(b.emi.total)), paid: Math.round(num(b.emi.paid)) } : null }));
   const meta = obj(d.meta), seen = new Set();
   const mycats = arr(d.mycats).filter(c => c && /^u_[a-z0-9]{4,24}$/.test(c.id) && str(c.name, 20).trim() && !seen.has(c.id) && seen.add(c.id)).slice(0, MYMAX).map(c => ({ id: c.id, name: str(c.name, 20).trim(), emoji: MYEMO.includes(c.emoji) ? c.emoji : '📦' }));
   const hc = d.hc && typeof d.hc === 'object' && C.hcScore(d.hc.a) && isoOk(d.hc.at) ? { at: d.hc.at, a: d.hc.a.slice() } : null;
