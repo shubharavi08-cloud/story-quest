@@ -263,6 +263,7 @@ V.home = () => {
     <div class="row3"><div class="pill"><small>${esc(t('spent'))}</small><b>${rupee(T.sp)}</b></div><div class="pill"><small>${esc(t('income'))}</small><b>${rupee(T.inc)}</b></div></div>
   </section>
   ${lastLine ? `<div class="lastm"><span class="e">${PT.inc >= PT.sp ? '🐷' : '⚠️'}</span><span id="heroLast">${esc(lastLine)}</span></div>` : ''}
+  ${festHome()}
   ${monthEndCard()}
   ${regularsCard()}
   ${nudgeCard()}
@@ -283,7 +284,7 @@ V.home = () => {
     ${recent.length ? recent.map(rowEntry).join('') : `<div class="empty"><span class="e">📝</span>${esc(t('noEntries'))}<div style="margin-top:10px"><button class="btn line sm" id="sampleBtn" type="button">${esc(t('sample'))}</button></div></div>`}
   </div>${lgFoot()}`;
 };
-V.home.mount = r => { bindEntryRows(r); dashMount(r); const mx = r.querySelector('#mEndX'); if (mx) mx.onclick = () => { if (meHide()) render() }; const mg = r.querySelector('#mEndG'); if (mg) mg.onclick = () => meGoal(Number(mg.dataset.amt)); const rx = r.querySelector('#rgX'); if (rx) rx.onclick = () => { if (rgHide()) render() }; r.querySelectorAll('[data-rg]').forEach(b => b.onclick = () => rgAdd(b.dataset.rg)); r.querySelectorAll('[data-rgb]').forEach(b => b.onclick = () => rgBill(b.dataset.rgb)); const nn = r.querySelector('#nudgeNone'); if (nn) nn.onclick = markNoSpend; const b = r.querySelector('#bkBan'); if (b) b.onclick = backup; const s = r.querySelector('#sampleBtn'); if (s) s.onclick = addSample; const c = r.querySelector('#homeCopyB'); if (c) c.onclick = () => { const m = ym(today()), all = D.budgets(), pv = all[shiftMonth(m, -1)]; if (!pv) return; all[m] = Object.assign({}, pv); store.set('budgets', all); toast(t('saved') + ' ✔'); render() } };
+V.home.mount = r => { bindEntryRows(r); dashMount(r); r.querySelectorAll('[data-fhome]').forEach(b => b.onclick = () => festOpen(b.dataset.fhome)); const mx = r.querySelector('#mEndX'); if (mx) mx.onclick = () => { if (meHide()) render() }; const mg = r.querySelector('#mEndG'); if (mg) mg.onclick = () => meGoal(Number(mg.dataset.amt)); const rx = r.querySelector('#rgX'); if (rx) rx.onclick = () => { if (rgHide()) render() }; r.querySelectorAll('[data-rg]').forEach(b => b.onclick = () => rgAdd(b.dataset.rg)); r.querySelectorAll('[data-rgb]').forEach(b => b.onclick = () => rgBill(b.dataset.rgb)); const nn = r.querySelector('#nudgeNone'); if (nn) nn.onclick = markNoSpend; const b = r.querySelector('#bkBan'); if (b) b.onclick = backup; const s = r.querySelector('#sampleBtn'); if (s) s.onclick = addSample; const c = r.querySelector('#homeCopyB'); if (c) c.onclick = () => { const m = ym(today()), all = D.budgets(), pv = all[shiftMonth(m, -1)]; if (!pv) return; all[m] = Object.assign({}, pv); store.set('budgets', all); toast(t('saved') + ' ✔'); render() } };
 
 /* My Money hub (Stage B1): month summary + entries, budget, bills, report */
 V.money = () => {
@@ -861,6 +862,7 @@ function entryForm(e, presetType, presetEv) {
       if (!cat) { toast(t('needCat')); return }
       const L = D.entries(), rec = { id: e.id || uid(), at: e.at || Date.now(), type, amt, cat, pay, date: root.querySelector('#fDate').value || today(), note: root.querySelector('#fNote').value.trim() };
       if (type === 'sp' && ev && festById(ev)) rec.ev = ev;
+      if (type === 'sp' && e.bill) rec.bill = e.bill; /* run 51: editing a bill payment keeps its bill link (Bills month card 'Paid') */
       const i = L.findIndex(x => x.id === rec.id); if (i >= 0) L[i] = rec; else L.push(rec);
       if (!store.set('entries', L)) return; keepSafe(); if (i >= 0) toast(t('saved') + ' ✔'); else toastUndo(t('saved') + ' ✔', () => { store.set('entries', D.entries().filter(x => x.id !== rec.id)); toast(t('undone')); render() }); done && done(rec);
     };
@@ -918,6 +920,11 @@ function bdLine(left) {
 function festList() { const td = today(), old = addDays(td, -60); const L = D.fests().map(f => ({ f, S: C.festStat(f, D.entries(), td) })); const rank = x => x.S.state === 'on' ? 0 : x.S.state === 'soon' ? 1 : 2; return L.filter(x => x.S.state !== 'done' || x.f.to >= old).sort((a, b) => rank(a) - rank(b) || (rank(a) === 2 ? (a.f.to < b.f.to ? 1 : -1) : (a.f.from < b.f.from ? -1 : a.f.from > b.f.from ? 1 : 0))) }
 const festWhen = (f, S) => `${fullDate(f.from)} – ${fullDate(f.to)} · ${S.state === 'on' ? t('fbOn', S.days) : S.state === 'soon' ? t('fbSoon', S.days) : t('fbDone')}`;
 function festMeter(S) { return `<div class="meter"><i class="${S.level}" style="width:${(S.p * 100).toFixed(1)}%"></i></div><div class="sub"><span>${esc(t('spent'))} ${rupee(S.sp)}</span>${S.over > 0 ? `<span class="over">${esc(t('over'))} ${rupee(S.over)}</span>` : `<span>${esc(t('remain'))} ${rupee(S.left)}</span>`}</div>` }
+/* run 51: Home strip while a festival budget is on (up to 2): name, days left, left/over + bar; tap opens its details */
+function festHome() {
+  const L = festList().filter(x => x.S.state === 'on').slice(0, 2); if (!L.length) return '';
+  return `<div class="fhome" id="fhCard">${L.map(({ f, S }) => `<button type="button" class="fhrow" data-fhome="${esc(f.id)}" aria-label="${esc(f.name + ' · ' + t('fbOn', S.days) + ' · ' + (S.over > 0 ? t('over') + ' ' + rupee(S.over) : t('remain') + ' ' + rupee(S.left)))}"><span class="ci" aria-hidden="true">${esc(f.emo)}</span><span class="fhn"><b>${esc(f.name)}</b><small>${esc(t('fbOn', S.days))}</small></span><span class="fha${S.over > 0 ? ' over' : ''}"><small>${esc(S.over > 0 ? t('over') : t('remain'))}</small><b>${rupee(S.over > 0 ? S.over : S.left)}</b></span><span class="fhm"><i class="${S.level}" style="width:${(S.p * 100).toFixed(1)}%"></i></span></button>`).join('')}</div>`;
+}
 function festCard() {
   const L = festList(), done = L.filter(x => x.S.state === 'done').slice(0, 2), show = L.filter(x => x.S.state !== 'done').concat(done);
   return `<div class="fest" id="fbCard"><div class="fh"><span aria-hidden="true">🪔</span><div><b>${esc(t('fbT'))}</b><small>${esc(t('fbTx'))}</small></div></div>
