@@ -702,12 +702,22 @@ function shareMt() {
   return resultPic(o);
 }
 
+/* run 34: 'Often added' quick fill - spends/income she repeated (same category + amount, 2+ times in 60 days), top 4 */
+function quickPicks(type) {
+  const valid = new Set((type === 'in' ? ICATS : spCats()).map(c => c[0])), from = addDays(today(), -60), G = {};
+  D.entries().forEach(e => {
+    if (!e || e.type !== type || !valid.has(e.cat) || !(e.amt > 0) || !(e.date >= from)) return;
+    const k = e.cat + '|' + e.amt, g = G[k] || (G[k] = { cat: e.cat, amt: e.amt, n: 0, d: '', at: 0, pay: 'cash' }); g.n++;
+    if (e.date > g.d || (e.date === g.d && (e.at || 0) > g.at)) { g.d = e.date; g.at = e.at || 0; g.pay = ['cash', 'upi', 'card'].includes(e.pay) ? e.pay : 'cash' }
+  });
+  return Object.values(G).filter(g => g.n >= 2).sort((a, b) => b.n - a.n || (b.d > a.d ? 1 : b.d < a.d ? -1 : b.at - a.at)).slice(0, 4);
+}
 /* add / edit entry */
 function entryForm(e, presetType) {
   const isNew = !e; e = e || { type: presetType || 'sp', amt: '', cat: '', note: '', date: today(), pay: 'cash' };
   let type = e.type, cat = e.cat, pay = e.pay || 'cash';
   const html = `
-    <div class="seg ${type === 'in' ? 'inc' : 'sp'}" id="fType"><button type="button" data-v="sp" class="${type === 'sp' ? 'on' : ''}">➖ ${esc(t('addSpend'))}</button><button type="button" data-v="in" class="${type === 'in' ? 'on' : ''}">➕ ${esc(t('addIncome'))}</button></div>
+    <div class="seg ${type === 'in' ? 'inc' : 'sp'}" id="fType"><button type="button" data-v="sp" class="${type === 'sp' ? 'on' : ''}">➖ ${esc(t('addSpend'))}</button><button type="button" data-v="in" class="${type === 'in' ? 'on' : ''}">➕ ${esc(t('addIncome'))}</button></div>${isNew ? '<div class="qpick" id="fQuick" hidden></div>' : ''}
     <label class="f" for="fAmt">${esc(t('amount'))}</label>
     <div class="amt"><span>₹</span><input id="fAmt" data-money inputmode="decimal" autocomplete="off" placeholder="0" value="${e.amt === '' ? '' : esc(fmtMoneyStr(e.amt))}"></div>
     <label class="f">${esc(t('category'))}</label><div class="cats" id="fCats"></div><div class="newbox" id="fNewBox" hidden></div>
@@ -728,8 +738,19 @@ function entryForm(e, presetType) {
         box.querySelector('#fNewOk').onclick = () => { const c = addMyCat(box.querySelector('#fNewN').value, newEmo); if (c) { cat = c.id; drawCats(); toast(t('saved') + ' ✔') } };
       };
     };
-    drawCats();
-    root.querySelectorAll('#fType button').forEach(b => b.onclick = () => { if (type === b.dataset.v) return; type = b.dataset.v; cat = ''; root.querySelector('#fType').className = 'seg ' + (type === 'in' ? 'inc' : 'sp'); root.querySelectorAll('#fType button').forEach(x => x.classList.toggle('on', x === b)); drawCats() });
+    const drawQuick = () => {
+      const q = root.querySelector('#fQuick'); if (!q) return; const inc = type === 'in', P = quickPicks(type);
+      q.hidden = !P.length;
+      q.innerHTML = P.length ? `<label class="f">⚡ ${esc(t('oftenH'))}</label><div class="qchips">${P.map((p, i) => `<button type="button" class="qchip" data-i="${i}" aria-label="${esc(t('oftenFill', catName(p.cat, inc), rupee(p.amt, true)))}"><span class="qe" aria-hidden="true">${esc(catInfo(p.cat, inc)[1])}</span><span class="qn">${esc(catName(p.cat, inc))}</span><b>${rupee(p.amt, true)}</b></button>`).join('')}</div>` : '';
+      q.querySelectorAll('.qchip').forEach(b => b.onclick = () => {
+        const p = P[+b.dataset.i]; root.querySelector('#fAmt').value = fmtMoneyStr(p.amt); cat = p.cat; pay = p.pay;
+        root.querySelectorAll('#fCats .cat[data-v]').forEach(x => x.classList.toggle('on', x.dataset.v === cat));
+        root.querySelectorAll('#fPay .chip').forEach(x => x.classList.toggle('on', x.dataset.v === pay));
+        q.querySelectorAll('.qchip').forEach(x => x.classList.toggle('on', x === b));
+      });
+    };
+    drawCats(); drawQuick();
+    root.querySelectorAll('#fType button').forEach(b => b.onclick = () => { if (type === b.dataset.v) return; type = b.dataset.v; cat = ''; root.querySelector('#fType').className = 'seg ' + (type === 'in' ? 'inc' : 'sp'); root.querySelectorAll('#fType button').forEach(x => x.classList.toggle('on', x === b)); drawCats(); drawQuick() });
     root.querySelectorAll('#fPay .chip').forEach(b => b.onclick = () => { pay = b.dataset.v; root.querySelectorAll('#fPay .chip').forEach(x => x.classList.toggle('on', x === b)) });
     root.querySelector('#fSave').onclick = () => {
       const amt = Math.round(parseFloat(String(root.querySelector('#fAmt').value).replace(/[,₹\s]/g, '')) * 100) / 100;
