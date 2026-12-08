@@ -1274,6 +1274,15 @@ function payCard(m) {
   <div class="pbl">${P.R.map(r => { const tap = r.k && pays; return `<${tap ? 'button type="button"' : 'div'} class="pbr${tap ? ' tap' : ''}" data-pb="${r.k || 'none'}"><span class="pbe" style="background:${r.c}22">${r.e}</span><span class="pbn">${esc(r.k ? t(r.k) : t('pbNo'))}</span><b>${esc(t('pbOf', rupee(r.v), r.ps))}</b>${tap ? '<span class="pbg" aria-hidden="true">›</span>' : ''}</${tap ? 'button' : 'div'}>` }).join('')}</div>
   ${pays && P.R.some(r => r.k) ? `<p class="muted pbtip">${esc(t('pbTap'))}</p>` : ''}</div>`;
 }
+/* run 52: festival budgets on the Report (festivals touching this month; tap -> its details sheet) */
+const festPct = (v, all) => !(all > 0) ? '0' : v / all * 100 < 1 ? '<1' : String(Math.min(100, Math.round(v / all * 100)));
+function festRepCard(m, sp) {
+  const FP = C.festPeriod(D.fests(), D.entries(), m, today()); if (!FP.L.length) return '';
+  return `<div class="fest" id="frCard"><div class="fh"><span aria-hidden="true">🪔</span><div><b>${esc(t('fbT'))}</b>${FP.tot > 0 ? `<small id="frSum">${esc(t('frMon', rupee(FP.tot), festPct(FP.tot, sp)))}</small>` : ''}</div></div>
+  ${FP.L.slice(0, 4).map(({ f, S, inP }) => `<div class="fw${S.state === 'done' ? ' fdone' : ''}" data-frid="${esc(f.id)}"><button type="button" class="frow" data-fropen="${esc(f.id)}"><span class="ci" aria-hidden="true">${esc(f.emo)}</span><span class="fn"><b>${esc(f.name)}</b><small>${esc(festWhen(f, S))}</small></span><b class="fa">${rupee(S.amt)}</b></button>
+  <div class="bud fm">${festMeter(S)}${inP !== S.sp ? `<div class="frin">${esc(t('frInP', rupee(inP)))}</div>` : ''}</div></div>`).join('')}
+  ${FP.L.length > 4 ? `<p class="muted frmore">${esc(t('frMore', FP.L.length - 4))}</p>` : ''}</div>`;
+}
 V.report = () => {
   const { T, parts } = reportParts(monthSel), sav = T.inc - T.sp;
   return `<div class="ptitle"><h1>${esc(t('reportTitle'))}</h1></div>
@@ -1282,6 +1291,7 @@ V.report = () => {
   <div class="banner" style="cursor:default;margin-bottom:0;background:${sav >= 0 ? '#E3F4F1' : '#FFE9E6'};border-color:${sav >= 0 ? '#BFE3DC' : '#F5C6C0'}"><span class="e">${sav >= 0 ? '🌱' : '⚠️'}</span><span>${esc(sav >= 0 ? t('saving') : t('overspent'))}: <b>${rupee(Math.abs(sav))}</b></span></div></div>
   ${compareCard(monthSel)}
   ${goalsRepCard()}
+  ${festRepCard(monthSel, T.sp)}
   <div class="card"><h2>🍩 ${esc(t('byCat'))}</h2><div class="donut" style="margin-top:8px">${donut(parts)}<div class="legend">${parts.length ? parts.map((p, i) => `<div><i style="background:${COLORS[i % COLORS.length]}"></i><span>${esc(p[0] === 'other*' ? catName('other') : catInfo(p[0])[1] + ' ' + catName(p[0]))}</span><b>${rupee(p[1])}</b></div>`).join('') : `<div class="muted">${esc(t('noMonth'))}</div>`}</div></div></div>
   ${payCard(monthSel)}
   <button class="btn gold full" id="rShare" type="button">📤 ${esc(t('shareReport'))}</button>
@@ -1293,6 +1303,7 @@ V.report = () => {
 let repP = 'm';
 const repPeriod = () => repP === 'y' ? monthSel.slice(0, 4) : monthSel;
 V.report.mount = r => { monthNav(r); r.querySelector('#rShare').onclick = shareReport;
+  r.querySelectorAll('[data-fropen]').forEach(b => b.onclick = () => festOpen(b.dataset.fropen));
   r.querySelectorAll('#pbCard .pbr.tap').forEach(b => b.onclick = () => { entC = 'all'; entQ = ''; entP = b.dataset.pb; location.hash = '#entries' });
   r.querySelectorAll('#pSeg button').forEach(b => b.onclick = () => { repP = b.dataset.pp; render() });
   r.querySelector('#pPdf').onclick = () => printReport(repPeriod()); r.querySelector('#pCsv').onclick = () => exportCsv(repPeriod()) };
@@ -1319,6 +1330,8 @@ function reportDoc(period) {
   if (cats.length) h += `<h3>🍩 ${esc(t('byCat'))}</h3>` + tbl([t('category'), t('rAmt'), t('rShare')], cats.map(([k, v]) => `<tr>${td(esc(catLbl(k)))}${td(rupee(v, 1), 'n')}${td(Math.round(v / S.sp * 100) + '%', 'n')}</tr>`), `<tr>${td(esc(t('rTotal')))}${td(rupee(S.sp, 1), 'n')}${td('100%', 'n')}</tr>`);
   const PD = payData(null, L); if (PD) /* run 46: 'How you paid' table = same numbers + % as the Report card */
     h += `<h3>💳 ${esc(t('pbH'))}</h3>` + tbl([t('payBy'), t('rAmt'), t('rShare')], PD.R.map(r => `<tr>${td(esc(r.e + ' ' + (r.k ? t(r.k) : t('pbNo'))))}${td(rupee(r.v, 1), 'n')}${td(esc(r.ps + '%'), 'n')}</tr>`), `<tr>${td(esc(t('rTotal')))}${td(rupee(Math.round(PD.tot * 100) / 100, 1), 'n')}${td('100%', 'n')}</tr>`);
+  const FP = C.festPeriod(D.fests(), D.entries(), period, today()); if (FP.L.length) /* run 52: festival budgets (whole-festival numbers) + share of this period's spending */
+    h += `<h3>🪔 ${esc(t('fbT'))}</h3>` + tbl([t('fbName'), t('budget'), t('spent'), t('left')], FP.L.map(({ f, S, inP }) => `<tr>${td(esc(f.emo + ' ' + f.name) + `<br><small>${esc(festWhen(f, S))}</small>` + (inP !== S.sp ? `<br><small class="pfin">${esc(t(yr ? 'frInY' : 'frInP', rupee(inP)))}</small>` : ''))}${td(rupee(S.amt), 'n')}${td(rupee(S.sp), 'n')}${td(esc(S.over > 0 ? t('rOver') : t('rLeft')) + ' ' + rupee(S.over > 0 ? S.over : S.left), 'n ' + (S.over > 0 ? 'neg' : 'pos'))}</tr>`)) + (FP.tot > 0 ? `<p class="pnote">🪔 ${esc(t(yr ? 'frYr' : 'frMon', rupee(FP.tot), festPct(FP.tot, S.sp)))}</p>` : '');
   if (!yr && L.length) h += `<h3>📒 ${esc(t('qEntries'))}</h3>` + tbl([t('date'), t('category'), t('rNote'), t('payBy'), t('rAmt')], L.map(e => { const inc = e.type === 'in'; return `<tr>${td(esc(dayShort(e.date)))}${td(esc(catLbl(e.cat, inc)))}${td(esc(e.note || ''), 'nt')}${td(e.pay ? esc(t(e.pay)) : '')}${td((inc ? '+' : '') + rupee(e.amt, 1), 'n ' + (inc ? 'pos' : ''))}</tr>` }), '', [1, 2, 3]);
   if (yr) h += `<p class="pnote">📊 ${esc(t('rYearNote'))}</p>`;
   const GS = goalsSum(); if (GS) { /* run 42: same safe numbers + order as the Report goals card (finA guard, each goal capped at its target, open goals first, total row, 'as of today') */

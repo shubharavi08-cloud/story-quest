@@ -208,6 +208,17 @@
     const days = state === 'on' ? daysBetween(todayISO, f.to) + 1 : state === 'soon' ? daysBetween(todayISO, f.from) : 0;
     return { amt: ok, sp, n: cnt, left: r2(Math.max(0, ok - sp)), over: r2(Math.max(0, sp - ok)), level: budgetLevel(sp, ok), p: ok > 0 ? Math.min(1, sp / ok) : 0, state, days };
   }
+  // run 52: festivals touching a period ('YYYY-MM' or 'YYYY') for the Report/PDF: dates overlap the period OR a tagged spend falls in it.
+  // inP = its spends dated inside the period; tot = all festival-tagged spends in the period (only festivals that still exist).
+  function festPeriod(fests, entries, period, todayISO) {
+    const P = String(period || ''), a = P.length === 4 ? P + '-01-01' : P + '-01', b = P.length === 4 ? P + '-12-31' : P + '-31', E = Array.isArray(entries) ? entries : [];
+    const L = []; let tot = 0;
+    (Array.isArray(fests) ? fests : []).forEach(f => { if (!f || typeof f.id !== 'string' || typeof f.from !== 'string' || typeof f.to !== 'string') return;
+      let inP = 0; E.forEach(e => { if (e && e.type === 'sp' && e.ev === f.id && inPeriod(e.date, P)) { const v = Number(e.amt); if (Number.isFinite(v) && v > 0) inP += v } });
+      inP = r2(inP); if (!(f.from <= b && f.to >= a) && !(inP > 0)) return; tot += inP; L.push({ f, S: festStat(f, E, todayISO), inP }) });
+    L.sort((x, y) => ((y.inP > 0) - (x.inP > 0)) || (x.f.from < y.f.from ? -1 : x.f.from > y.f.from ? 1 : 0)); /* festivals with spends in the period first */
+    return { L, tot: r2(tot) };
+  }
   // festivals whose dates cover iso (newest start first) - used to offer the festival chip on a spend
   function festOn(fests, iso) { return (Array.isArray(fests) ? fests : []).filter(f => f && typeof f.from === 'string' && typeof f.to === 'string' && iso >= f.from && iso <= f.to).sort((a, b) => a.from < b.from ? 1 : a.from > b.from ? -1 : 0) }
 
@@ -398,6 +409,6 @@
   function csvText(rows) { return '﻿' + rows.map(r => r.map(csvCell).join(',')).join('\r\n') + '\r\n' }
   function kidGate(seed) { const s = Math.abs(Math.floor(Number(seed) || 0)); return [12 + s % 18, 3 + Math.floor(s / 18) % 7] }
 
-  const api = { emi, sip, fd, rd, simple, compound, inflation, goalSip, emergency, retirement, budgetLevel, dayAllow, goalPlan, nextDue, bigAhead, festStat, festOn, daysBetween, healthScore, savePct, weekStart, potSeries, whatCut, whatMore, whatPrepay, whatDelay, whatWait, hcScore, HCQ, HCAREAS, qzPerm, qzClean, qzSum, qzSet, qzPick, qzQuick, coachTips, CHN, CHK, NWN, chState, chClean, addDaysIso, KIDMAX, KIDITEMS, KIDEMO, KIN, KOUT, kidBal, kidsClean, inPeriod, periodSum, csvCell, csvText, kidGate };
+  const api = { emi, sip, fd, rd, simple, compound, inflation, goalSip, emergency, retirement, budgetLevel, dayAllow, goalPlan, nextDue, bigAhead, festStat, festOn, festPeriod, daysBetween, healthScore, savePct, weekStart, potSeries, whatCut, whatMore, whatPrepay, whatDelay, whatWait, hcScore, HCQ, HCAREAS, qzPerm, qzClean, qzSum, qzSet, qzPick, qzQuick, coachTips, CHN, CHK, NWN, chState, chClean, addDaysIso, KIDMAX, KIDITEMS, KIDEMO, KIN, KOUT, kidBal, kidsClean, inPeriod, periodSum, csvCell, csvText, kidGate };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.FMCalc = api;
 })(typeof self !== 'undefined' ? self : this);
