@@ -19,7 +19,8 @@
       "namespace": "android_app",
       "package_name": "com.worldofwondersstudio.kittyparty",
       "sha256_cert_fingerprints": [
-        "91:48:7F:30:18:87:E1:63:7E:7B:00:D7:84:A5:27:6E:30:28:F0:C0:C2:02:08:92:EB:F1:47:C8:81:FC:F3:40"
+        "91:48:7F:30:18:87:E1:63:7E:7B:00:D7:84:A5:27:6E:30:28:F0:C0:C2:02:08:92:EB:F1:47:C8:81:FC:F3:40",
+        "00:4E:DD:DF:E5:CC:A7:C8:EE:7E:27:21:15:8E:65:22:41:B6:7F:B3:48:F7:20:EE:30:17:B7:6D:9F:EA:90:52"
       ]
     }
   }
