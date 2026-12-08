@@ -1165,6 +1165,22 @@ function goalsRepCard() {
   <div class="rgl">${top.map(({ g, p }) => `<div class="rgr${p >= 1 ? ' done' : ''}" data-rg="${esc(g.id)}"><span class="rge">${esc(g.emoji || '🎯')}</span><div class="rgx"><div class="rgn"><span>${esc(g.name)}</span><b>${p >= 1 ? '✔ ' : ''}${Math.floor(p * 100)}%</b></div><div class="rgbar"><i style="width:${(p * 100).toFixed(1)}%"></i></div><small>${esc(t('rGoalOf', rupee(finA(g.saved)), rupee(finA(g.target))))}</small></div></div>`).join('')}</div>
   <div class="rgf">${more > 0 ? `<span class="muted" id="rgMore">${esc(t('rgMore', more))}</span>` : '<span></span>'}<a class="btn line sm" href="#goals" id="rgSee">${esc(t('rgSee'))} ›</a></div></div>`;
 }
+/* run 45: 'How you paid' card - this month's spending split by cash / UPI / card (+ not noted); tap a line -> Entries filtered */
+const PB = [['cash', '💵', '#1E9E62'], ['upi', '📱', '#6A3FA0'], ['card', '💳', '#2F80ED'], ['', '📝', '#B8B0A3']];
+function payData(m) {
+  const by = { cash: 0, upi: 0, card: 0, '': 0 }; D.monthEntries(m).forEach(e => { if (e.type === 'in') return; const v = finA(e.amt); by[['cash', 'upi', 'card'].includes(e.pay) ? e.pay : ''] += v });
+  const tot = by.cash + by.upi + by.card + by['']; if (!(tot > 0) || !(by.cash + by.upi + by.card > 0)) return null;
+  const R = PB.filter(p => by[p[0]] > 0).map(p => ({ k: p[0], e: p[1], c: p[2], v: Math.round(by[p[0]] * 100) / 100, x: by[p[0]] / tot * 100 }));
+  R.forEach(r => r.p = Math.floor(r.x)); let left = 100 - R.reduce((s, r) => s + r.p, 0); [...R].sort((a, b) => (b.x - b.p) - (a.x - a.p)).forEach(r => { if (left > 0) { r.p++; left-- } }); /* % add up to 100 */
+  return { R, tot };
+}
+function payCard(m) {
+  const P = payData(m); if (!P) return '';
+  const pays = P.R.filter(r => r.k).length >= 2 || P.R.length >= 2; /* Entries shows the paid-by row only when it can split the month */
+  return `<div class="card" id="pbCard"><h2>💳 ${esc(t('pbH'))}</h2><div class="pbbar" role="img" aria-label="${esc(t('pbH'))}">${P.R.map(r => `<i style="width:${r.x.toFixed(2)}%;background:${r.c}"></i>`).join('')}</div>
+  <div class="pbl">${P.R.map(r => { const tap = r.k && pays; return `<${tap ? 'button type="button"' : 'div'} class="pbr${tap ? ' tap' : ''}" data-pb="${r.k || 'none'}"><span class="pbe" style="background:${r.c}22">${r.e}</span><span class="pbn">${esc(r.k ? t(r.k) : t('pbNo'))}</span><b>${esc(t('pbOf', rupee(r.v), r.p))}</b>${tap ? '<span class="pbg" aria-hidden="true">›</span>' : ''}</${tap ? 'button' : 'div'}>` }).join('')}</div>
+  ${pays && P.R.some(r => r.k) ? `<p class="muted pbtip">${esc(t('pbTap'))}</p>` : ''}</div>`;
+}
 V.report = () => {
   const { T, parts } = reportParts(monthSel), sav = T.inc - T.sp;
   return `<div class="ptitle"><h1>${esc(t('reportTitle'))}</h1></div>
@@ -1174,6 +1190,7 @@ V.report = () => {
   ${compareCard(monthSel)}
   ${goalsRepCard()}
   <div class="card"><h2>🍩 ${esc(t('byCat'))}</h2><div class="donut" style="margin-top:8px">${donut(parts)}<div class="legend">${parts.length ? parts.map((p, i) => `<div><i style="background:${COLORS[i % COLORS.length]}"></i><span>${esc(p[0] === 'other*' ? catName('other') : catInfo(p[0])[1] + ' ' + catName(p[0]))}</span><b>${rupee(p[1])}</b></div>`).join('') : `<div class="muted">${esc(t('noMonth'))}</div>`}</div></div></div>
+  ${payCard(monthSel)}
   <button class="btn gold full" id="rShare" type="button">📤 ${esc(t('shareReport'))}</button>
   <div class="card" id="expCard" style="margin-top:14px"><h2>🖨️ ${esc(t('pdfH'))}</h2>
   <div class="seg" id="pSeg" style="margin-top:8px">${[['m', monName(monthSel)], ['y', t('rpYear', monthSel.slice(0, 4))]].map(([k, w]) => `<button type="button" data-pp="${k}" class="${repP === k ? 'on' : ''}" aria-pressed="${repP === k}">${esc(w)}</button>`).join('')}</div>
@@ -1183,6 +1200,7 @@ V.report = () => {
 let repP = 'm';
 const repPeriod = () => repP === 'y' ? monthSel.slice(0, 4) : monthSel;
 V.report.mount = r => { monthNav(r); r.querySelector('#rShare').onclick = shareReport;
+  r.querySelectorAll('#pbCard .pbr.tap').forEach(b => b.onclick = () => { entC = 'all'; entQ = ''; entP = b.dataset.pb; location.hash = '#entries' });
   r.querySelectorAll('#pSeg button').forEach(b => b.onclick = () => { repP = b.dataset.pp; render() });
   r.querySelector('#pPdf').onclick = () => printReport(repPeriod()); r.querySelector('#pCsv').onclick = () => exportCsv(repPeriod()) };
 /* Stage F1: PDF report (phone's own print -> 'Save as PDF', free) + Excel (CSV) file */
