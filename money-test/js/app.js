@@ -51,8 +51,9 @@ const COLORS = ['#0E7C7B', '#F4A51C', '#E25A7A', '#6A3FA0', '#2F80ED', '#1E9E62'
 
 /* data */
 const arrO = v => Array.isArray(v) ? v.filter(x => x && typeof x === 'object' && !Array.isArray(x)) : [], objO = v => v && typeof v === 'object' && !Array.isArray(v) ? v : {};
+const okN = v => typeof v === 'number' && Number.isFinite(v) && v > 0; /* run 47: read-time guard - an amount that is not a real number (data changed outside the app after start) is skipped, never drawn as NaN */
 const D = {
-  entries: () => arrO(store.get('entries', [])), budgets: () => objO(store.get('budgets', {})), goals: () => arrO(store.get('goals', [])), bills: () => arrO(store.get('bills', [])), meta: () => objO(store.get('meta', {})),
+  entries: () => arrO(store.get('entries', [])).filter(e => okN(e.amt) && typeof e.date === 'string'), budgets: () => objO(store.get('budgets', {})), goals: () => arrO(store.get('goals', [])).filter(g => okN(g.target) && (g.saved == null || Number.isFinite(g.saved))), bills: () => arrO(store.get('bills', [])).filter(b => okN(b.amt)), meta: () => objO(store.get('meta', {})),
   monthEntries(m) { return D.entries().filter(e => ym(e.date) === m) },
   totals(m) { const L = D.monthEntries(m); let sp = 0, inc = 0; const by = {}; L.forEach(e => { if (e.type === 'in') inc += e.amt; else { sp += e.amt; by[e.cat] = (by[e.cat] || 0) + e.amt } }); return { sp, inc, by, n: L.length } },
   budgetFor(m) { const B = D.budgets(); return B[m] || null }
