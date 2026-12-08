@@ -576,3 +576,12 @@ body.kidm{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
 .lfoot a{display:inline-flex;align-items:center;min-height:40px;padding:0 8px;color:var(--muted);font-weight:700;text-decoration:none}
 .lfoot span{color:var(--muted)}
 @media print{.lfoot{display:none}}
+
+/* run 34: 'Often added' quick fill chips on the Add screen */
+.qpick{margin-top:12px}
+.qchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.qchip{display:inline-flex;align-items:center;gap:6px;max-width:100%;min-height:42px;padding:3px 14px 3px 8px;border-radius:999px;border:1.5px solid #F2C46B;background:#FFF7E3;color:var(--ink);font:inherit;font-size:16.5px;font-weight:700;line-height:1.2;cursor:pointer}
+.qchip .qe{font-size:20px;flex:none}
+.qchip .qn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.qchip b{color:#7A4A00;white-space:nowrap;flex:none}
+.qchip.on{background:var(--teal);border-color:var(--teal);color:#fff}.qchip.on b{color:#fff}
