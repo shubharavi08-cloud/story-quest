@@ -853,17 +853,39 @@ V.add.mount = r => { V.add._f.mount(r, () => { location.hash = '#home' }); setTi
 function openEntry(id) { const e = D.entries().find(x => x.id === id); if (!e) return; const f = entryForm(e); sheet(`<h3>${esc(t('edit'))}</h3>${f.html}`, s => f.mount(s, () => { closeSheet(); render() })) }
 
 /* entries list */
-let entQ = '';
+let entQ = '', entC = 'all', entP = 'all'; /* run 44: filter chips - category (or income) and paid-by; reset when leaving Entries */
+const entKey = e => e.type === 'in' ? '__in' : catInfo(e.cat, false)[0]; /* unknown/deleted category ids group as Other, so 'Other' shows once */
+function entOpts(M) {
+  const by = {}; let inc = false; M.forEach(e => { if (e.type === 'in') inc = true; else { const k = entKey(e); by[k] = (by[k] || 0) + (Number(e.amt) || 0) } });
+  const cats = Object.keys(by).sort((a, b) => by[b] - by[a] || (a < b ? -1 : 1)); if (inc) cats.push('__in');
+  const pays = ['cash', 'upi', 'card'].filter(p => M.some(e => e.pay === p)), payRow = pays.length >= 2 || (pays.length === 1 && M.some(e => e.pay !== pays[0]));
+  return { cats: cats.length >= 2 ? cats : [], pays: payRow ? pays : [] };
+}
 V.entries = () => {
-  const L = D.monthEntries(monthSel).filter(e => !entQ || (e.note + ' ' + catName(e.cat, e.type === 'in')).toLowerCase().includes(entQ.toLowerCase())).sort((a, b) => (b.date + b.at) > (a.date + a.at) ? 1 : -1);
+  const M = D.monthEntries(monthSel), O = entOpts(M);
+  if (!O.cats.includes(entC)) entC = 'all'; if (!O.pays.includes(entP)) entP = 'all';
+  const L = M.filter(e => (entC === 'all' || entKey(e) === entC) && (entP === 'all' || e.pay === entP) && (!entQ || (e.note + ' ' + catName(e.cat, e.type === 'in')).toLowerCase().includes(entQ.toLowerCase()))).sort((a, b) => (b.date + b.at) > (a.date + a.at) ? 1 : -1);
   const T = D.totals(monthSel); const days = {}; L.forEach(e => (days[e.date] = days[e.date] || []).push(e));
+  const on = entC !== 'all' || entP !== 'all' || !!entQ, fSp = L.filter(e => e.type !== 'in').reduce((a, e) => a + e.amt, 0), fIn = L.filter(e => e.type === 'in').reduce((a, e) => a + e.amt, 0);
+  const cLbl = k => k === '__in' ? '💰 ' + t('income') : catInfo(k, false)[1] + ' ' + catName(k, false);
+  const chip = (row, k, lbl, sel) => `<button type="button" class="chip${sel ? ' on' : ''}" data-${row}="${esc(k)}" aria-pressed="${sel}">${esc(lbl)}</button>`;
   return `<div class="ptitle"><h1>${esc(t('entries'))}</h1></div>
   <div class="mnav"><button type="button" id="mPrev" aria-label="previous">‹</button><b>${esc(monName(monthSel))}</b><button type="button" id="mNext" aria-label="next">›</button></div>
   <div class="ivs"><div style="background:#FFE9E6"><small>${esc(t('spent'))}</small><b>${rupee(T.sp)}</b></div><div style="background:#DDF5E7"><small>${esc(t('income'))}</small><b>${rupee(T.inc)}</b></div></div>
   <input class="in" id="eQ" placeholder="🔍 ${esc(t('search'))}" value="${esc(entQ)}" style="margin-top:10px">
-  <div class="card">${L.length ? Object.keys(days).map(d => `<div class="dayh"><span>${esc(dayLabel(d))}</span><span>${rupee(days[d].filter(e => e.type !== 'in').reduce((a, e) => a + e.amt, 0))}</span></div>${days[d].map(rowEntry).join('')}`).join('') : `<div class="empty"><span class="e">📭</span>${esc(t('noMonth'))}</div>`}</div>`;
+  ${O.cats.length ? `<div class="chips cochips efc" id="efC" role="group" aria-label="${esc(t('category'))}">${chip('c', 'all', t('coAll'), entC === 'all')}${O.cats.map(k => chip('c', k, cLbl(k), entC === k)).join('')}</div>` : ''}
+  ${O.pays.length ? `<div class="efp" id="efP" role="group" aria-label="${esc(t('payBy'))}"><span class="efl">${esc(t('payBy'))}</span>${chip('p', 'all', t('coAll'), entP === 'all')}${O.pays.map(p => chip('p', p, t(p), entP === p)).join('')}</div>` : ''}
+  ${on && L.length ? `<div class="efsum" id="efSum"><span>${esc([t('efN', L.length), fSp ? t('efSp', rupee(fSp)) : '', fIn ? t('efIn', rupee(fIn)) : ''].filter(Boolean).join(' · '))}</span><button type="button" class="efx" id="efX">${esc(t('efClear'))}</button></div>` : ''}
+  <div class="card">${L.length ? Object.keys(days).map(d => `<div class="dayh"><span>${esc(dayLabel(d))}</span><span>${rupee(days[d].filter(e => e.type !== 'in').reduce((a, e) => a + e.amt, 0))}</span></div>${days[d].map(rowEntry).join('')}`).join('') : on && M.length ? `<div class="empty" id="efNone"><span class="e">🔍</span>${esc(t('efNone'))}<div style="margin-top:10px"><button class="btn line sm" id="efX2" type="button">${esc(t('efClear'))}</button></div></div>` : `<div class="empty"><span class="e">📭</span>${esc(t('noMonth'))}</div>`}</div>`;
 };
-V.entries.mount = r => { bindEntryRows(r); monthNav(r); const q = r.querySelector('#eQ'); q.oninput = () => { entQ = q.value; const pos = q.selectionStart; render(); const n = $('#eQ'); n.focus(); try { n.setSelectionRange(pos, pos) } catch (e) {} } };
+V.entries.mount = r => {
+  bindEntryRows(r); monthNav(r); const q = r.querySelector('#eQ'); q.oninput = () => { entQ = q.value; const pos = q.selectionStart; render(); const n = $('#eQ'); n.focus(); try { n.setSelectionRange(pos, pos) } catch (e) {} };
+  const keep = (sel, b) => { const x = $(sel); if (x && b) { const c = x.querySelector('[data-c="' + b + '"]'); if (c) x.scrollLeft = Math.max(0, c.offsetLeft - 14 - (x.clientWidth - c.offsetWidth) / 2) } };
+  r.querySelectorAll('#efC .chip').forEach(b => b.onclick = () => { const sx = scrollY; entC = b.dataset.c; render(); scrollTo(0, sx); keep('#efC', entC) });
+  r.querySelectorAll('#efP .chip').forEach(b => b.onclick = () => { const sx = scrollY; entP = b.dataset.p; render(); scrollTo(0, sx) });
+  r.querySelectorAll('#efX, #efX2').forEach(b => b.onclick = () => { entC = 'all'; entP = 'all'; entQ = ''; render() });
+  keep('#efC', entC !== 'all' && entC);
+};
 function monthNav(r) { r.querySelector('#mPrev').onclick = () => { monthSel = shiftMonth(monthSel, -1); render() }; r.querySelector('#mNext').onclick = () => { monthSel = shiftMonth(monthSel, 1); render() } }
 
 /* budget */
@@ -1361,7 +1383,7 @@ function render() {
   const kid = kOn(); document.body.classList.toggle('kidm', !!kid);
   if (kid) { if (!(name === 'kid' || (name === 'chal' && arg === 'nw'))) { name = 'kid'; arg = undefined; if (location.hash !== '#kid') history.replaceState(null, '', '#kid') } } else if (name === 'kid') name = 'home';
   cur = V[name] ? name : 'home';
-  if (cur !== 'entries') entQ = '';
+  if (cur !== 'entries') { entQ = ''; entC = 'all'; entP = 'all' }
   const v = $('#view'); v.innerHTML = V[cur](arg); V[cur].mount && V[cur].mount(v, arg);
   $$('#tabs a').forEach(a => a.classList.toggle('on', a.dataset.t === (PARENT[cur] || cur)));
   $('#back').hidden = kid ? cur === 'kid' : TOP.includes(cur);
