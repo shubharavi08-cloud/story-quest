@@ -1126,6 +1126,17 @@ function compareCard(m) {
   const c = cmpData(m); if (!c) return '';
   return `<div class="card" id="cmpCard"><h2>📊 <span id="cmpTitle">${esc(c.title)}</span></h2><div class="cmph ${c.cls}" id="cmpHead">${esc(c.head)}</div>${c.ch.length ? `<div class="cmpl"><small>${esc(t('cmpBig'))}</small>${c.ch.map(([k, v]) => `<div><span>${esc(catInfo(k)[1] + ' ' + catName(k))}</span><b class="${v > 0 ? 'up' : 'down'}">${v > 0 ? '▲' : '▼'} ${rupee(Math.abs(v))}</b></div>`).join('')}</div>` : ''}</div>`;
 }
+/* run 41: savings goals card on the report (goals keep only a running total, so it shows today's position) */
+const finA = v => { v = Number(v); return Number.isFinite(v) && v > 0 ? Math.min(v, MAXAMT) : 0 };
+function goalsSum() { const G = D.goals().filter(g => finA(g.target) > 0); if (!G.length) return null; const sv = G.reduce((a, g) => a + finA(g.saved), 0), tg = G.reduce((a, g) => a + finA(g.target), 0), pc = G.reduce((a, g) => a + Math.min(finA(g.saved), finA(g.target)), 0); return { G, sv: Math.round(sv * 100) / 100, tg, p: tg > 0 ? Math.min(1, pc / tg) : 0 } } /* % counts each goal only up to its own target */
+function goalsRepCard() {
+  const S = goalsSum(); if (!S) return '';
+  const L = S.G.map(g => ({ g, p: Math.min(1, finA(g.saved) / finA(g.target)) })).sort((a, b) => (a.p >= 1) - (b.p >= 1)), top = L.slice(0, 4), more = L.length - top.length;
+  return `<div class="card" id="rgCard"><div class="rgh"><h2>🐷 ${esc(t('goalsTitle'))}</h2><span class="rgd" id="rgNow">${esc(t('rgNow', byDate(today())))}</span></div>
+  <div class="rgt" id="rgTot"><b>${esc(t('rgTot', rupee(S.sv), rupee(S.tg)))}</b><span>${Math.floor(S.p * 100)}%</span></div><div class="rgbar big" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.floor(S.p * 100)}" aria-label="${esc(t('goalsTitle'))}"><i style="width:${(S.p * 100).toFixed(1)}%"></i></div>
+  <div class="rgl">${top.map(({ g, p }) => `<div class="rgr${p >= 1 ? ' done' : ''}" data-rg="${esc(g.id)}"><span class="rge">${esc(g.emoji || '🎯')}</span><div class="rgx"><div class="rgn"><span>${esc(g.name)}</span><b>${p >= 1 ? '✔ ' : ''}${Math.floor(p * 100)}%</b></div><div class="rgbar"><i style="width:${(p * 100).toFixed(1)}%"></i></div><small>${esc(t('rGoalOf', rupee(finA(g.saved)), rupee(finA(g.target))))}</small></div></div>`).join('')}</div>
+  <div class="rgf">${more > 0 ? `<span class="muted" id="rgMore">${esc(t('rgMore', more))}</span>` : '<span></span>'}<a class="btn line sm" href="#goals" id="rgSee">${esc(t('rgSee'))} ›</a></div></div>`;
+}
 V.report = () => {
   const { T, parts } = reportParts(monthSel), sav = T.inc - T.sp;
   return `<div class="ptitle"><h1>${esc(t('reportTitle'))}</h1></div>
@@ -1133,6 +1144,7 @@ V.report = () => {
   <div class="card"><h2>⚖️ ${esc(t('incVsSp'))}</h2><div class="ivs" style="margin-top:8px"><div style="background:#DDF5E7"><small>${esc(t('income'))}</small><b>${rupee(T.inc)}</b></div><div style="background:#FFE9E6"><small>${esc(t('spent'))}</small><b>${rupee(T.sp)}</b></div></div>
   <div class="banner" style="cursor:default;margin-bottom:0;background:${sav >= 0 ? '#E3F4F1' : '#FFE9E6'};border-color:${sav >= 0 ? '#BFE3DC' : '#F5C6C0'}"><span class="e">${sav >= 0 ? '🌱' : '⚠️'}</span><span>${esc(sav >= 0 ? t('saving') : t('overspent'))}: <b>${rupee(Math.abs(sav))}</b></span></div></div>
   ${compareCard(monthSel)}
+  ${goalsRepCard()}
   <div class="card"><h2>🍩 ${esc(t('byCat'))}</h2><div class="donut" style="margin-top:8px">${donut(parts)}<div class="legend">${parts.length ? parts.map((p, i) => `<div><i style="background:${COLORS[i % COLORS.length]}"></i><span>${esc(p[0] === 'other*' ? catName('other') : catInfo(p[0])[1] + ' ' + catName(p[0]))}</span><b>${rupee(p[1])}</b></div>`).join('') : `<div class="muted">${esc(t('noMonth'))}</div>`}</div></div></div>
   <button class="btn gold full" id="rShare" type="button">📤 ${esc(t('shareReport'))}</button>
   <div class="card" id="expCard" style="margin-top:14px"><h2>🖨️ ${esc(t('pdfH'))}</h2>
@@ -1201,10 +1213,12 @@ async function shareReport() {
   else { x.beginPath(); x.arc(cx, cy, 200, 0, 7); x.fillStyle = '#F1EADF'; x.fill() }
   x.beginPath(); x.arc(cx, cy, 115, 0, 7); x.fillStyle = '#FFF9F0'; x.fill(); x.fillStyle = '#1F2A2E'; fit(rupee(T.sp), 800, 46, 210); x.textAlign = 'center'; x.fillText(rupee(T.sp), cx, cy + 16); x.textAlign = 'left';
   parts.slice(0, 8).forEach((p, i) => { const y = 450 + i * 62; x.fillStyle = COLORS[i % COLORS.length]; roundRect(x, 560, y - 30, 34, 34, 8); x.fill(); x.fillStyle = '#1F2A2E'; const am = rupee(p[1]); fit(am, 800, 34, 260); const aw = x.measureText(am).width; x.textAlign = 'right'; x.fillText(am, 1010, y); x.textAlign = 'left'; x.font = `600 31px ${F}`; let nm = p[0] === 'other*' ? catName('other') : catName(p[0]); if (nm.length > 20) nm = nm.slice(0, 19) + '…'; const room = 1010 - aw - 20 - 610; while (nm.length > 2 && x.measureText(nm).width > room) nm = nm.replace(/…$/, '').slice(0, -1) + '…'; x.fillText(nm, 610, y) });
-  const sav = T.inc - T.sp; x.fillStyle = sav >= 0 ? '#1E9E62' : '#D6453D'; const svl = `${sav >= 0 ? '🌱 ' + t('saving') : '⚠️ ' + t('overspent')}: ${rupee(Math.abs(sav))}`; fit(svl, 800, 48, W1 - 180); x.fillText(svl, 90, 1000);
-  const cm = cmpData(monthSel);
-  if (cm) { x.fillStyle = '#5D6B6F'; fit('📊 ' + cm.title, 600, 32, W1 - 180); x.fillText('📊 ' + cm.title, 90, 1068); x.fillStyle = cm.cls === 'up' ? '#C23B33' : cm.cls === 'down' ? '#1A7F4E' : '#1F2A2E'; fit(cm.head, 800, 42, W1 - 180); x.fillText(cm.head, 90, 1122) }
-  x.fillStyle = '#5D6B6F'; fit('🔒 ' + t('appName') + ' — ' + t('appTag'), 600, 32, W1 - 180); x.fillText('🔒 ' + t('appName') + ' — ' + t('appTag'), 90, cm ? 1192 : 1150);
+  const cm = cmpData(monthSel), gs = monthSel === ym(today()) ? goalsSum() : null; /* run 41: goals line only on this month's picture (goal totals are today's) */
+  const sav = T.inc - T.sp; x.fillStyle = sav >= 0 ? '#1E9E62' : '#D6453D'; const svl = `${sav >= 0 ? '🌱 ' + t('saving') : '⚠️ ' + t('overspent')}: ${rupee(Math.abs(sav))}`; fit(svl, 800, 48, W1 - 180); x.fillText(svl, 90, cm && gs ? 950 : 1000);
+  let y = cm && gs ? 950 : 1000;
+  if (cm) { x.fillStyle = '#5D6B6F'; fit('📊 ' + cm.title, 600, 32, W1 - 180); x.fillText('📊 ' + cm.title, 90, y + 68); x.fillStyle = cm.cls === 'up' ? '#C23B33' : cm.cls === 'down' ? '#1A7F4E' : '#1F2A2E'; fit(cm.head, 800, 42, W1 - 180); x.fillText(cm.head, 90, y + 122); y += 122 }
+  if (gs) { const gl = '🐷 ' + t('rgPic', rupee(gs.sv), rupee(gs.tg)) + ` · ${Math.floor(gs.p * 100)}%`; x.fillStyle = '#0B6E6D'; fit(gl, 800, 40, W1 - 180); x.fillText(gl, 90, y + 66); y += 66 }
+  x.fillStyle = '#5D6B6F'; fit('🔒 ' + t('appName') + ' — ' + t('appTag'), 600, 32, W1 - 180); x.fillText('🔒 ' + t('appName') + ' — ' + t('appTag'), 90, y + (cm || gs ? 70 : 150));
   x.fillStyle = '#FFC94A'; x.font = `700 34px ${F}`; x.fillText('worldofwondersstudio.com', 70, H1 - 50);
   cv.toBlob(b => saveBlob(b, 'family-budget-' + monthSel + '.png', true, t('shareMsg')), 'image/png');
 }
