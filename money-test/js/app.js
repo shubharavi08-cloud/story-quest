@@ -1381,7 +1381,11 @@ async function shareReport() {
   const G = LN.reduce((a, l) => a + l.g, 0), nLeg = Math.min(8, parts.length), floor = Math.max(870, nLeg ? 450 + (nLeg - 1) * 62 + 52 : 0);
   let y = Math.min(1000, 1208 - G); if (y < floor) { const k = (1208 - floor) / G; LN.forEach(l => l.g = Math.round(l.g * k)); y = floor }
   LN.forEach((l, i) => { y += l.g; x.fillStyle = l.c; fit(l.s, l.w, l.px, W1 - 180); x.fillText(l.s, 90, Math.min(y, 1208)) });
-  x.fillStyle = '#FFC94A'; x.font = `700 34px ${F}`; x.fillText('worldofwondersstudio.com', 70, H1 - 50);
+  /* run 54: wordmark footer = app icon + app name (gold) + site (white), one line at baseline 1300 in the teal band under the card */
+  const icon = await loadImg('icon-192.png'); let fx = 70;
+  if (icon) { x.save(); roundRect(x, 70, 1254, 62, 62, 15); x.clip(); x.drawImage(icon, 70, 1254, 62, 62); x.restore(); fx = 150 }
+  x.fillStyle = '#FFC94A'; fit(t('appName'), 800, 38, 400); x.fillText(t('appName'), fx, 1300); fx += x.measureText(t('appName')).width;
+  x.fillStyle = '#fff'; fit(' · worldofwondersstudio.com', 600, 30, W1 - 70 - fx); x.fillText(' · worldofwondersstudio.com', fx, 1300);
   cv.toBlob(b => saveBlob(b, 'family-budget-' + monthSel + '.png', true, t('shareMsg')), 'image/png');
 }
 function roundRect(x, X, Y, w, h, r) { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath() }
@@ -1494,7 +1498,7 @@ async function install() {
   const inApp = /Instagram|FBAN|FBAV|FB_IAB|FBIOS/i.test(UA), ios26 = isIOS && !iosOther && /OS (2[6-9]|[3-9]\d)_|Version\/(2[6-9]|[3-9]\d)/.test(UA);
   const k = inApp ? 'gInApp' : isIOS ? (iosOther ? 'gIosChrome' : ios26 ? 'gIos26' : 'gIos') : 'gAndroid';
   const G = { gIos26: ['dots', 'share', 'plus', 'add'], gIos: ['share', 'plus', 'add'], gIosChrome: ['share', 'plus', 'add'], gAndroid: ['vdots', 'plus', 'add'], gInApp: ['dots', 'open', 'plus'] }[k];
-  $('#gTitle').textContent = t('gTitle'); $('#gSteps').innerHTML = t(k).map((x, i) => `<li>${G[i] ? `<span class="gpic">${GPIC[G[i]]}</span>` : ''}<span class="gtx">${esc(x)}</span></li>`).join('');
+  $('#gApp').textContent = t('appName'); $('#gTag').textContent = t('appTag'); $('#gTitle').textContent = t('gTitle'); $('#gSteps').innerHTML = t(k).map((x, i) => `<li>${G[i] ? `<span class="gpic">${GPIC[G[i]]}</span>` : ''}<span class="gtx">${esc(x)}</span></li>`).join('');
   $('#guide').classList.toggle('br', ios26 && !inApp); $('#gNote').textContent = t('gNote'); $('#gClose').textContent = t('gOk');
   const a = $('#gArrow'), down = isIOS && !iosOther && !inApp; a.classList.toggle('down', down); a.classList.toggle('up', !down); $('#guide').hidden = false;
 }
