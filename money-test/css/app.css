@@ -541,6 +541,7 @@ body.kidm{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
   body.printing #printDoc{display:block!important;color:#1F2A2E;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   #printDoc .pdh{display:flex;align-items:center;gap:10px;border-bottom:3px solid #0E7C7B;padding-bottom:8px;margin-bottom:10px}
   #printDoc .pdh img{border-radius:10px}
+  #printDoc h3 .pgd{font-size:9.5pt;font-weight:600;color:#5D6B6F;margin-left:6px}
   #printDoc .pdn b{display:block;font-size:17pt;color:#0B5E5E;font-weight:800}
   #printDoc .pdn small,#printDoc .pdr small{display:block;font-size:9.5pt;color:#5D6B6F}
   #printDoc .pdr{margin-left:auto;text-align:right}
