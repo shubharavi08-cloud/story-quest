@@ -1167,18 +1167,19 @@ function goalsRepCard() {
 }
 /* run 45: 'How you paid' card - this month's spending split by cash / UPI / card (+ not noted); tap a line -> Entries filtered */
 const PB = [['cash', '💵', '#1E9E62'], ['upi', '📱', '#6A3FA0'], ['card', '💳', '#2F80ED'], ['', '📝', '#B8B0A3']];
-function payData(m) {
-  const by = { cash: 0, upi: 0, card: 0, '': 0 }; D.monthEntries(m).forEach(e => { if (e.type === 'in') return; const v = finA(e.amt); by[['cash', 'upi', 'card'].includes(e.pay) ? e.pay : ''] += v });
+function payData(m, L) { /* run 46: L = entry list (PDF year report); default = month m */
+  const by = { cash: 0, upi: 0, card: 0, '': 0 }; (L || D.monthEntries(m)).forEach(e => { if (e.type === 'in') return; const v = finA(e.amt); by[['cash', 'upi', 'card'].includes(e.pay) ? e.pay : ''] += v });
   const tot = by.cash + by.upi + by.card + by['']; if (!(tot > 0) || !(by.cash + by.upi + by.card > 0)) return null;
   const R = PB.filter(p => by[p[0]] > 0).map(p => ({ k: p[0], e: p[1], c: p[2], v: Math.round(by[p[0]] * 100) / 100, x: by[p[0]] / tot * 100 }));
   R.forEach(r => r.p = Math.floor(r.x)); let left = 100 - R.reduce((s, r) => s + r.p, 0); [...R].sort((a, b) => (b.x - b.p) - (a.x - a.p)).forEach(r => { if (left > 0) { r.p++; left-- } }); /* % add up to 100 */
+  R.forEach(r => r.ps = r.p === 0 ? '<1' : String(r.p)); /* run 46: a real amount never shows as 0% */
   return { R, tot };
 }
 function payCard(m) {
   const P = payData(m); if (!P) return '';
   const pays = P.R.filter(r => r.k).length >= 2 || P.R.length >= 2; /* Entries shows the paid-by row only when it can split the month */
   return `<div class="card" id="pbCard"><h2>💳 ${esc(t('pbH'))}</h2><div class="pbbar" role="img" aria-label="${esc(t('pbH'))}">${P.R.map(r => `<i style="width:${r.x.toFixed(2)}%;background:${r.c}"></i>`).join('')}</div>
-  <div class="pbl">${P.R.map(r => { const tap = r.k && pays; return `<${tap ? 'button type="button"' : 'div'} class="pbr${tap ? ' tap' : ''}" data-pb="${r.k || 'none'}"><span class="pbe" style="background:${r.c}22">${r.e}</span><span class="pbn">${esc(r.k ? t(r.k) : t('pbNo'))}</span><b>${esc(t('pbOf', rupee(r.v), r.p))}</b>${tap ? '<span class="pbg" aria-hidden="true">›</span>' : ''}</${tap ? 'button' : 'div'}>` }).join('')}</div>
+  <div class="pbl">${P.R.map(r => { const tap = r.k && pays; return `<${tap ? 'button type="button"' : 'div'} class="pbr${tap ? ' tap' : ''}" data-pb="${r.k || 'none'}"><span class="pbe" style="background:${r.c}22">${r.e}</span><span class="pbn">${esc(r.k ? t(r.k) : t('pbNo'))}</span><b>${esc(t('pbOf', rupee(r.v), r.ps))}</b>${tap ? '<span class="pbg" aria-hidden="true">›</span>' : ''}</${tap ? 'button' : 'div'}>` }).join('')}</div>
   ${pays && P.R.some(r => r.k) ? `<p class="muted pbtip">${esc(t('pbTap'))}</p>` : ''}</div>`;
 }
 V.report = () => {
@@ -1224,6 +1225,8 @@ function reportDoc(period) {
   }
   const cats = Object.entries(S.by).sort((a, b) => b[1] - a[1]);
   if (cats.length) h += `<h3>🍩 ${esc(t('byCat'))}</h3>` + tbl([t('category'), t('rAmt'), t('rShare')], cats.map(([k, v]) => `<tr>${td(esc(catLbl(k)))}${td(rupee(v, 1), 'n')}${td(Math.round(v / S.sp * 100) + '%', 'n')}</tr>`), `<tr>${td(esc(t('rTotal')))}${td(rupee(S.sp, 1), 'n')}${td('100%', 'n')}</tr>`);
+  const PD = payData(null, L); if (PD) /* run 46: 'How you paid' table = same numbers + % as the Report card */
+    h += `<h3>💳 ${esc(t('pbH'))}</h3>` + tbl([t('payBy'), t('rAmt'), t('rShare')], PD.R.map(r => `<tr>${td(esc(r.e + ' ' + (r.k ? t(r.k) : t('pbNo'))))}${td(rupee(r.v, 1), 'n')}${td(esc(r.ps + '%'), 'n')}</tr>`), `<tr>${td(esc(t('rTotal')))}${td(rupee(Math.round(PD.tot * 100) / 100, 1), 'n')}${td('100%', 'n')}</tr>`);
   if (!yr && L.length) h += `<h3>📒 ${esc(t('qEntries'))}</h3>` + tbl([t('date'), t('category'), t('rNote'), t('payBy'), t('rAmt')], L.map(e => { const inc = e.type === 'in'; return `<tr>${td(esc(dayShort(e.date)))}${td(esc(catLbl(e.cat, inc)))}${td(esc(e.note || ''), 'nt')}${td(e.pay ? esc(t(e.pay)) : '')}${td((inc ? '+' : '') + rupee(e.amt, 1), 'n ' + (inc ? 'pos' : ''))}</tr>` }), '', [1, 2, 3]);
   if (yr) h += `<p class="pnote">📊 ${esc(t('rYearNote'))}</p>`;
   const GS = goalsSum(); if (GS) { /* run 42: same safe numbers + order as the Report goals card (finA guard, each goal capped at its target, open goals first, total row, 'as of today') */
