@@ -49,13 +49,16 @@ a{color:inherit}.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px)}
 .hero .tag{letter-spacing:.14em;font-weight:700;color:#ffe59a;font-size:clamp(13px,1.5vw,16px);margin:4px 0 14px}
 .hero p.lead{font-size:clamp(18px,2vw,22px);max-width:34ch;margin:0 0 22px;color:#f7f2dc}
 .hero .cta{display:flex;flex-wrap:wrap;gap:12px}
+.lines{list-style:none;margin:2px 0 16px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.lines li{font-weight:700;font-size:clamp(14px,1.6vw,17px);color:#0b2e1d;background:linear-gradient(180deg,#fff6cf,#f0cf6a);border-radius:999px;padding:5px 14px;box-shadow:0 3px 10px #0006}
+@media(max-width:640px){.lines{justify-content:center}}
 .trust{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:22px;color:#e9dfb9;font-weight:600;font-size:15.5px}.trust span::before{content:"✦ ";color:var(--gold)}
 @media(max-width:640px){.hero .wrap{grid-template-columns:1fr;text-align:center;justify-items:center}.hero .cta,.trust{justify-content:center}.hero p.lead{margin-inline:auto}}
 </style>
 <header class="top"><div class="wrap"><img src="logo.png" alt="GroWealth crest"><b>GroWealth</b>
 <nav><a href="#services">Loans</a><a href="#how">How it works</a><a href="#eligibility">Eligibility</a><a href="#emi">EMI calculator</a><a href="#contact">Contact</a><a class="btn gold" href="https://wa.me/919916042020?text=Hi%20GroWealth%2C%20I%20need%20help%20with%20a%20loan." target="_blank" rel="noopener">WhatsApp</a></nav></div></header>
 <section class="hero"><div class="wrap"><img class="crest" src="logo.png" alt="GroWealth – Empower your finances">
-<div><h1>GroWealth</h1><div class="tag">EMPOWER YOUR FINANCES</div>
+<div><h1>GroWealth</h1><div class="tag">EMPOWER YOUR FINANCES</div><ul class="lines"><li>Business Loans</li><li>SME &amp; MSME Loans</li><li>Working Capital</li><li>Home Loans</li></ul>
 <p class="lead">The right loan, from the right bank, without the running around. Business, working capital and home loans – handled end to end.</p>
 <div class="cta"><a class="btn gold" href="#eligibility">Check my eligibility</a><a class="btn ghost" href="tel:+919916042020">Call 99160 42020</a></div>
 <div class="trust"><span>MSMEs & self-employed</span><span>Leading banks & NBFCs</span><span>One adviser, start to disbursal</span></div></div></div></section>
@@ -130,7 +133,7 @@ a{color:inherit}.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px)}
 </style>
 <section class="band elig" id="eligibility"><div class="wrap"><h2>Check your loan eligibility</h2><p class="intro">Fill in a few rough details. You get an instant estimate of how much you may be able to borrow – then send it to us on WhatsApp for a proper check.</p>
 <div class="eg"><form class="ef" id="ef" onsubmit="return false">
-<div class="full"><label for="e_lt">Loan you need</label><select id="e_lt"></select></div>
+<div class="full"><label for="e_nm">Your name</label><input id="e_nm" autocomplete="name" placeholder="So Ravi knows who is asking"></div><div class="full"><label for="e_lt">Loan you need</label><select id="e_lt"></select></div>
 <div><label for="e_ap">You are</label><select id="e_ap"><option value="biz">Business owner / self-employed</option><option value="sal">Salaried</option></select></div>
 <div><label for="e_age">Your age (years)</label><input id="e_age" type="number" inputmode="numeric" value="40"></div>
 <div class="bz"><label for="e_vin">Business running since (years)</label><input id="e_vin" type="number" inputmode="decimal" value="4"></div>
@@ -238,7 +241,7 @@ const run=()=>{const t=elt.value,c=R[t],ap=$('e_ap').value,age=+$('e_age').value
  (why.length?`<ul>${why.map(w=>`<li>${w}</li>`).join('')}</ul>`:'<ul><li>Your profile fits what most lenders look for.</li></ul>')+
  `<a class="btn gold" style="width:100%;justify-content:center;margin-top:6px" target="_blank" rel="noopener" id="e_wa" href="#">Send these details to Ravi</a><p class="note">An estimate only, from common bank rules. Actual loan amount, rate and approval are decided by the bank or NBFC after checking documents.</p>`;
  const cbt=$('e_cb').selectedOptions[0].text;
- last=`Hi GroWealth, eligibility check from your website:\nLoan: ${t}\nI am: ${biz?'Business owner':'Salaried'}, age ${age}\n`+(biz?`Business since: ${vin} yrs, turnover ₹${to} L/yr\n`:'')+`Monthly ${biz?'profit':'salary'}: ₹${inc} L, existing EMIs ₹${Math.round(ex*1e5)}/month\nCIBIL: ${cbt}`+(needA?`\n${c.a||'Asset value'}: ₹${av} L`:'')+`\nEstimate shown: ${amt>0?L2(lo)+' – '+L2(amt):'not eligible yet'}`;
+ const nm=$('e_nm').value.trim();last=`Hi GroWealth, ${nm?"I'm "+nm+". ":''}eligibility check from your website:\nLoan: ${t}\nI am: ${biz?'Business owner':'Salaried'}, age ${age}\n`+(biz?`Business since: ${vin} yrs, turnover ₹${to} L/yr\n`:'')+`Monthly ${biz?'profit':'salary'}: ₹${inc} L, existing EMIs ₹${Math.round(ex*1e5)}/month\nCIBIL: ${cbt}`+(needA?`\n${c.a||'Asset value'}: ₹${av} L`:'')+`\nEstimate shown: ${amt>0?L2(lo)+' – '+L2(amt):'not eligible yet'}`;
  $('e_wa').href='https://wa.me/919916042020?text='+encodeURIComponent(last);
  const ds=[...D[biz?'biz':'sal'],...(c.ltv&&t!=='Vehicle loan'&&t!=='Machinery loan'&&t!=='Project finance'||c.home?D.prop:[]),...(t==='Vehicle loan'?D.veh:[]),...(t==='Project finance'?D.proj:[]),...(t==='Machinery loan'?D.mach:[])];
  $('d_t').textContent='Documents usually needed for a '+t.toLowerCase();$('d_l').innerHTML=ds.map(x=>`<li>${x}</li>`).join('');
