@@ -811,3 +811,8 @@ select.inp.sm{flex:0 0 70px}
 
 /* shop on Amazon strip */
 .shop-strip{margin-top:18px;background:#FFF9F0;border:1px solid #F0DDBF}.shop-strip .sh-t{margin:0 0 8px;font:700 17px var(--f-body);color:#650B32}.sh-row{display:flex;flex-wrap:wrap;gap:8px}.sh-a{display:inline-flex;align-items:center;padding:8px 14px;border-radius:999px;background:#fff;border:1.5px solid var(--gold);color:#650B32;font:600 16px var(--f-body);text-decoration:none}.sh-a::after{content:'↗';margin-left:6px;font-size:13px;opacity:.7}.shop-strip .sh-n{margin:8px 0 0;font-size:13px}
+/* 8 Dec: phones set to large text — nav labels wrap inside their slot instead of widening the bar */
+.nav a{min-width:0}.nav a span{max-width:100%;overflow-wrap:anywhere}
+.brand>div{min-width:0}.brand b{overflow:hidden;text-overflow:ellipsis}
+.top-in>*{min-width:0}
+.card,.menu-card,.li .grow{overflow-wrap:anywhere}
