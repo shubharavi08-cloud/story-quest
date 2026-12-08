@@ -154,6 +154,16 @@
     return p > 1 ? 'over' : p >= 0.8 ? 'warn' : 'ok';
   }
 
+  // run 43: budget left per day for the rest of the month (today counted). Rounded DOWN (to ₹10 from ₹100) so it never promises more than is left.
+  function dayAllow(left, todayISO) {
+    const [Y, M, D] = String(todayISO).split('-').map(Number);
+    const dim = new Date(Y, M, 0).getDate(), days = Math.max(1, dim - D + 1);
+    const L = Number(left);
+    if (!isFinite(L) || L <= 0) return { days, perDay: 0, over: true };
+    let per = Math.floor(L / days); if (per >= 100) per = Math.floor(per / 10) * 10;
+    return { days, perDay: per, over: false };
+  }
+
   // goal: how much per month to reach target by date (from today)
   function goalPlan(target, saved, dueISO, todayISO) {
     const left = Math.max(0, n(target) - n(saved));
@@ -357,6 +367,6 @@
   function csvText(rows) { return '﻿' + rows.map(r => r.map(csvCell).join(',')).join('\r\n') + '\r\n' }
   function kidGate(seed) { const s = Math.abs(Math.floor(Number(seed) || 0)); return [12 + s % 18, 3 + Math.floor(s / 18) % 7] }
 
-  const api = { emi, sip, fd, rd, simple, compound, inflation, goalSip, emergency, retirement, budgetLevel, goalPlan, nextDue, daysBetween, healthScore, savePct, weekStart, potSeries, whatCut, whatMore, whatPrepay, whatDelay, whatWait, hcScore, HCQ, HCAREAS, qzPerm, qzClean, qzSum, qzSet, qzPick, qzQuick, coachTips, CHN, CHK, NWN, chState, chClean, addDaysIso, KIDMAX, KIDITEMS, KIDEMO, KIN, KOUT, kidBal, kidsClean, inPeriod, periodSum, csvCell, csvText, kidGate };
+  const api = { emi, sip, fd, rd, simple, compound, inflation, goalSip, emergency, retirement, budgetLevel, dayAllow, goalPlan, nextDue, daysBetween, healthScore, savePct, weekStart, potSeries, whatCut, whatMore, whatPrepay, whatDelay, whatWait, hcScore, HCQ, HCAREAS, qzPerm, qzClean, qzSum, qzSet, qzPick, qzQuick, coachTips, CHN, CHK, NWN, chState, chClean, addDaysIso, KIDMAX, KIDITEMS, KIDEMO, KIN, KOUT, kidBal, kidsClean, inPeriod, periodSum, csvCell, csvText, kidGate };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.FMCalc = api;
 })(typeof self !== 'undefined' ? self : this);
