@@ -96,7 +96,7 @@ function dueChip(iso) {
   if (d === 0) return `<span class="due today">${esc(t('dueToday'))}</span>`;
   return `<span class="due ${d <= 7 ? 'soon' : 'later'}">${esc(t('dueIn', d))}</span>`;
 }
-function billDue(b) { return C.nextDue(b, today()) }
+function billDue(b) { if (b && b.gl) { const g = D.goals().find(x => x && x.id === b.gl); if (g && ((Number(g.saved) || 0) >= (Number(g.target) || 0) || (g.due && today() > g.due))) return null } return C.nextDue(b, today()) } /* run 40: goal reminder ends when the goal is reached */
 function emiInfo(b) { if (!b.emi || !(b.emi.total > 0)) return ''; const left = Math.max(0, b.emi.total - (b.emi.paid || 0)); return ' · ' + t('emiLeft', left) }
 
 /* Stage B2: Home overview — Week / Month / Year, income vs spending bars, savings %, goals total, money health */
@@ -887,15 +887,39 @@ V.budget.mount = r => {
 /* goals */
 const GEM = ['🪔', '💍', '🎓', '✈️', '🏠', '🏍️', '📱', '🩺', '🎁', '🐷'];
 function ring(p, col) { const R = 31, Cc = 2 * Math.PI * R; return `<svg viewBox="0 0 74 74"><circle cx="37" cy="37" r="${R}" fill="none" stroke="#F1EADF" stroke-width="8"/><circle cx="37" cy="37" r="${R}" fill="none" stroke="${col}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${(Cc * Math.min(1, p)).toFixed(1)} ${Cc.toFixed(1)}"/></svg>` }
+/* run 40: time left + one-tap monthly saving reminder (a monthly bill linked to the goal: gl = goal id) */
+const goalBill = id => D.bills().find(b => b && b.gl === id && b.repeat === 'monthly');
+const byDate = iso => { const [Y, M, Dd] = iso.split('-').map(Number); return `${Dd} ${t('months_')[M - 1]}${Y !== Number(today().slice(0, 4)) ? ' ' + Y : ''}` };
+function goalLines(g, p, plan) {
+  if (p >= 1) return `<div class="plan">${esc(t('reached'))}</div>`;
+  if (plan.late) return `<div class="plan" style="color:var(--over)">${esc(t('goalLate'))}</div>`;
+  let h = '';
+  if (g.due) { const d = C.daysBetween(today(), g.due); h += `<div class="gtime" data-gtime="${esc(g.id)}">📅 ${esc(d <= 31 ? t('gDays', d, byDate(g.due)) : t('gMonths', plan.months, byDate(g.due)))}</div>` }
+  h += plan.perMonth ? `<div class="plan">${esc(t('perMonth', rupee(plan.perMonth)))}</div>` : `<div class="plan">${esc(t('gToGo', rupee(plan.left)))}</div>`;
+  const lb = goalBill(g.id);
+  if (lb) h += `<button class="grem on" type="button" data-grem-edit="${esc(lb.id)}">🔔 ${esc(t('gRemOn', rupee(lb.amt, true), lb.day))}</button>`;
+  else if (plan.perMonth) h += `<button class="grem" type="button" data-grem-new="${esc(g.id)}">🔔 ${esc(t('gRemBtn'))}</button>`;
+  return h;
+}
+function goalSync(old, g) { /* run 40: after a goal edit, its reminder follows the new plan and name */
+  const BL = D.bills(); let ch = false; const plan = C.goalPlan(g.target, g.saved, g.due, today());
+  BL.forEach(b => { if (!b || b.gl !== g.id) return; if (plan.perMonth && b.amt !== plan.perMonth) { b.amt = plan.perMonth; ch = true } if (old.name !== g.name && b.name === t('gRemName', old.name).slice(0, 40)) { b.name = t('gRemName', g.name).slice(0, 40); ch = true } });
+  if (ch) store.set('bills', BL);
+}
+function goalRemind(id) {
+  const g = D.goals().find(x => x.id === id); if (!g) return; const plan = C.goalPlan(g.target, g.saved, g.due, today()); if (!plan.perMonth) return;
+  const td = today(), [Y, M] = td.split('-').map(Number), next1 = M === 12 ? `${Y + 1}-01-01` : `${Y}-${String(M + 1).padStart(2, '0')}-01`, day = g.due && g.due < next1 ? Math.max(Number(td.slice(8, 10)), Math.min(28, Number(g.due.slice(8, 10)))) : 1;
+  billForm(null, { name: t('gRemName', g.name).slice(0, 40), amt: plan.perMonth, repeat: 'monthly', day, date: today(), cat: 'savings', emi: null, gl: g.id });
+}
 V.goals = () => {
   const G = D.goals();
   return `<div class="ptitle"><h1>${esc(t('goalsTitle'))}</h1><p>${esc(t('goalsSub'))}</p></div>
   <button class="btn gold full" id="gNew" type="button">＋ ${esc(t('newGoal'))}</button>
   <a class="chban" href="#chal" id="gCh"><span class="ce">🏆</span><span class="tx"><b>${esc(t('chTitle'))}</b><small>${esc(chActiveLine() || t('chList'))}</small></span><span class="arr">›</span></a>
   <a class="chban kban" href="#kids" id="gKids"><span class="ce">👧</span><span class="tx"><b>${esc(t('kTitle'))}</b><small>${esc(kidsLine() || t('kList'))}</small></span><span class="arr">›</span></a>
-  ${G.length ? G.map(g => { const p = g.target > 0 ? g.saved / g.target : 0, plan = C.goalPlan(g.target, g.saved, g.due, today()); return `<div class="card"><div class="goal"><div class="ring">${ring(p, p >= 1 ? '#1E9E62' : '#F4A51C')}<div class="e">${esc(g.emoji || '🎯')}</div></div><div class="tx"><b>${esc(g.name)}</b><div class="amts"><b>${rupee(g.saved)}</b> / ${rupee(g.target)} · ${Math.round(p * 100)}%</div>${p >= 1 ? `<div class="plan">${esc(t('reached'))}</div>` : plan.late ? `<div class="plan" style="color:var(--over)">${esc(t('goalLate'))}</div>` : plan.perMonth ? `<div class="plan">${esc(t('perMonth', rupee(plan.perMonth)))}</div>` : ''}</div></div><div class="btns"><button class="btn line sm" data-gedit="${esc(g.id)}" type="button">${esc(t('edit'))}</button><button class="btn sm" data-gadd="${esc(g.id)}" type="button">＋ ${esc(t('addMoney'))}</button></div></div>` }).join('') : `<div class="card"><div class="empty"><span class="e">🐷</span>${esc(t('noGoals'))}</div></div>`}`;
+  ${G.length ? G.map(g => { const p = g.target > 0 ? g.saved / g.target : 0, plan = C.goalPlan(g.target, g.saved, g.due, today()); return `<div class="card" id="g-${esc(g.id)}"><div class="goal"><div class="ring">${ring(p, p >= 1 ? '#1E9E62' : '#F4A51C')}<div class="e">${esc(g.emoji || '🎯')}</div></div><div class="tx"><b>${esc(g.name)}</b><div class="amts"><b>${rupee(g.saved)}</b> / ${rupee(g.target)} · ${Math.round(p * 100)}%</div>${goalLines(g, p, plan)}</div></div><div class="btns"><button class="btn line sm" data-gedit="${esc(g.id)}" type="button">${esc(t('edit'))}</button><button class="btn sm" data-gadd="${esc(g.id)}" type="button">＋ ${esc(t('addMoney'))}</button></div></div>` }).join('') : `<div class="card"><div class="empty"><span class="e">🐷</span>${esc(t('noGoals'))}</div></div>`}`;
 };
-V.goals.mount = r => { r.querySelector('#gNew').onclick = () => goalForm(); r.querySelectorAll('[data-gedit]').forEach(b => b.onclick = () => goalForm(b.dataset.gedit)); r.querySelectorAll('[data-gadd]').forEach(b => b.onclick = () => goalMoney(b.dataset.gadd)) };
+V.goals.mount = r => { r.querySelector('#gNew').onclick = () => goalForm(); r.querySelectorAll('[data-grem-new]').forEach(b => b.onclick = () => goalRemind(b.dataset.gremNew)); r.querySelectorAll('[data-grem-edit]').forEach(b => b.onclick = () => billForm(b.dataset.gremEdit)); r.querySelectorAll('[data-gedit]').forEach(b => b.onclick = () => goalForm(b.dataset.gedit)); r.querySelectorAll('[data-gadd]').forEach(b => b.onclick = () => goalMoney(b.dataset.gadd)) };
 function goalForm(id) {
   const G = D.goals(), g = G.find(x => x.id === id) || { name: '', target: '', saved: 0, due: '', emoji: '🪔' }; let em = g.emoji;
   sheet(`<h3>${esc(id ? t('edit') : t('newGoal'))}</h3><div class="emojis" id="gEm">${GEM.map(e => `<button type="button" class="${e === em ? 'on' : ''}">${e}</button>`).join('')}</div>
@@ -903,8 +927,8 @@ function goalForm(id) {
   <div class="two"><div><label class="f" for="gT">${esc(t('target'))}</label><input class="in" id="gT" data-money inputmode="numeric" value="${esc(fmtMoneyStr(g.target))}"></div><div><label class="f" for="gD">${esc(t('byDate'))}</label><input class="in" id="gD" type="date" value="${esc(g.due || '')}"></div></div>
   <div class="btns">${id ? `<button class="btn red" id="gDel" type="button">${esc(t('del'))}</button>` : ''}<button class="btn gold" id="gS" type="button">✔ ${esc(t('save'))}</button></div>`, s => {
     s.querySelectorAll('#gEm button').forEach(b => b.onclick = () => { em = b.textContent; s.querySelectorAll('#gEm button').forEach(x => x.classList.toggle('on', x === b)) });
-    s.querySelector('#gS').onclick = () => { const name = s.querySelector('#gN').value.trim(), target = Math.round(parseFloat(s.querySelector('#gT').value.replace(/[,₹\s]/g, ''))); if (!name) return toast(t('needName')); if (!(target > 0)) return toast(t('needAmount')); if (target > MAXAMT) return toast(t('amtMax')); const L = D.goals(); const rec = Object.assign({}, g, { id: g.id || uid(), name, target, due: s.querySelector('#gD').value, emoji: em }); const i = L.findIndex(x => x.id === rec.id); if (i >= 0) L[i] = rec; else L.push(rec); store.set('goals', L); closeSheet(); render() };
-    const d = s.querySelector('#gDel'); if (d) d.onclick = async () => { if (await ask(t('delAsk'), t('del'), true)) { store.set('goals', D.goals().filter(x => x.id !== id)); render() } };
+    s.querySelector('#gS').onclick = () => { const name = s.querySelector('#gN').value.trim(), target = Math.round(parseFloat(s.querySelector('#gT').value.replace(/[,₹\s]/g, ''))); if (!name) return toast(t('needName')); if (!(target > 0)) return toast(t('needAmount')); if (target > MAXAMT) return toast(t('amtMax')); const L = D.goals(); const rec = Object.assign({}, g, { id: g.id || uid(), name, target, due: s.querySelector('#gD').value, emoji: em }); const i = L.findIndex(x => x.id === rec.id); if (i >= 0) L[i] = rec; else L.push(rec); store.set('goals', L); if (g.id) goalSync(g, rec); closeSheet(); render() };
+    const d = s.querySelector('#gDel'); if (d) d.onclick = async () => { if (await ask(goalBill(id) ? t('gDelAsk') : t('delAsk'), t('del'), true)) { store.set('goals', D.goals().filter(x => x.id !== id)); store.set('bills', D.bills().filter(x => !(x && x.gl === id))); render() } };
   });
 }
 function celebrate(g) {
@@ -956,7 +980,7 @@ V.bills = () => {
   return `<div class="ptitle"><h1>${esc(t('billsTitle'))}</h1><p>${esc(t('billsSub'))}</p></div>
   ${billSum()}
   <button class="btn gold full" id="bNew" type="button">＋ ${esc(t('newBill'))}</button>
-  <div class="card bills">${L.length ? L.map(({ b, due }) => `<div class="row"><div class="ci" style="background:${catInfo(b.cat)[2]}">${catInfo(b.cat)[1]}</div><div class="tx tap" data-bedit="${esc(b.id)}"><b>${esc(b.name)}</b><small>${rupee(b.amt)}${due ? ' · ' + esc(dayLabel(due)) : ' · ✔'}${esc(emiInfo(b))}</small></div>${due ? `<div class="bact">${dueChip(due)}<div class="bbt">${C.daysBetween(today(), due) <= 7 ? `<a class="btn sm wa" data-bwa="${esc(b.id)}" href="${esc(waLink(b, due))}" target="_blank" rel="noopener noreferrer" aria-label="${esc(t('waBtnL', b.name))}" title="${esc(t('waBtnL', b.name))}"><span aria-hidden="true">💬</span></a>` : ''}<button class="btn sm" data-bpay="${esc(b.id)}" type="button">✔ ${esc(t('markPaid'))}</button></div></div>` : ''}</div>`).join('') : `<div class="empty"><span class="e">🧾</span>${esc(t('noBills'))}</div>`}</div>`;
+  <div class="card bills">${L.length ? L.map(({ b, due }) => `<div class="row"><div class="ci" style="background:${catInfo(b.cat)[2]}">${catInfo(b.cat)[1]}</div><div class="tx tap" data-bedit="${esc(b.id)}"><b>${esc(b.name)}</b><small>${rupee(b.amt)}${due ? ' · ' + esc(dayLabel(due)) : b.gl && D.goals().some(g => g.id === b.gl) ? ' · ' + esc(t('gRemEnd')) : ' · ✔'}${esc(emiInfo(b))}</small></div>${due ? `<div class="bact">${dueChip(due)}<div class="bbt">${C.daysBetween(today(), due) <= 7 ? `<a class="btn sm wa" data-bwa="${esc(b.id)}" href="${esc(waLink(b, due))}" target="_blank" rel="noopener noreferrer" aria-label="${esc(t('waBtnL', b.name))}" title="${esc(t('waBtnL', b.name))}"><span aria-hidden="true">💬</span></a>` : ''}<button class="btn sm" data-bpay="${esc(b.id)}" type="button">✔ ${esc(t('markPaid'))}</button></div></div>` : ''}</div>`).join('') : `<div class="empty"><span class="e">🧾</span>${esc(t('noBills'))}</div>`}</div>`;
 };
 V.bills.mount = r => { r.querySelector('#bNew').onclick = () => billForm(); r.querySelectorAll('[data-bedit]').forEach(b => b.onclick = () => billForm(b.dataset.bedit)); r.querySelectorAll('[data-bpay]').forEach(b => b.onclick = () => payBill(b.dataset.bpay)) };
 function billForm(id, pre) {
@@ -983,8 +1007,9 @@ function billForm(id, pre) {
       if (rep === 'monthly') rec.day = Math.min(31, Math.max(1, parseInt(s.querySelector('#bD').value, 10) || 1)); else rec.date = s.querySelector('#bDt').value || today();
       if (!b.id || rec.repeat !== b.repeat || rec.day !== b.day || rec.date !== b.date) { delete rec.paidFor; delete rec.paidOn; rec.start = !b.id && b.rg && rep === 'monthly' ? ym(today()) + '-01' : today() }
       if (!(rec.rg && rep === 'monthly')) delete rec.rg;
+      if (!(rec.gl && rep === 'monthly')) delete rec.gl;
       rec.emi = cat === 'emi' ? { total: parseInt(s.querySelector('#bET').value, 10) || 0, paid: parseInt(s.querySelector('#bEP').value, 10) || 0 } : null;
-      const L = D.bills(); const i = L.findIndex(x => x.id === rec.id); if (i >= 0) L[i] = rec; else L.push(rec); if (!store.set('bills', L)) return; closeSheet(); toast(!b.id && rec.rg ? t('rgBillOk', name) : t('saved') + ' ✔'); render();
+      const L = D.bills(); const i = L.findIndex(x => x.id === rec.id); if (i >= 0) L[i] = rec; else L.push(rec); if (!store.set('bills', L)) return; closeSheet(); toast(!b.id && rec.rg ? t('rgBillOk', name) : !b.id && rec.gl ? t('gRemOk', rec.day) : t('saved') + ' ✔'); render();
     };
     const d = s.querySelector('#bDel'); if (d) d.onclick = async () => { if (await ask(t('delAsk'), t('del'), true)) { store.set('bills', D.bills().filter(x => x.id !== id)); render() } };
     const cal = s.querySelector('#bCal'); if (cal) cal.onclick = () => calendarFile(b);
@@ -997,13 +1022,14 @@ async function payBill(id) {
   b.paidFor = due; b.paidOn = today(); if (b.emi && b.emi.total) b.emi.paid = Math.min(b.emi.total, (b.emi.paid || 0) + 1);
   store.set('bills', L);
   const E = D.entries(); E.push({ id: uid(), at: Date.now(), type: 'sp', amt: b.amt, cat: b.cat, pay: '', date: today(), note: b.name, bill: b.id }); store.set('entries', E);
-  toast(t('paidOk')); render();
+  let gx = null, was = 0; if (b.gl) { const G = D.goals(); gx = G.find(x => x && x.id === b.gl); if (gx) { was = Number(gx.saved) || 0; gx.saved = Math.min(MAXAMT, Math.round((was + amtNum(b.amt)) * 100) / 100); store.set('goals', G) } }
+  toast(gx ? t('gRemPaid', rupee(b.amt, true), gx.name) : t('paidOk')); render(); if (gx && was < gx.target && gx.saved >= gx.target) setTimeout(() => celebrate(gx), 50);
 }
 /* .ics calendar reminder: repeats with an alarm 1 day before at 9 am */
 function icsFor(b, nowISO) {
   const due = C.nextDue(b, nowISO) || nowISO, d = due.replace(/-/g, ''), stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
   const md = b.day >= 31 ? '-1' : b.day > 28 ? `28,29${b.day >= 30 ? ',30' : ''};BYSETPOS=-1` : b.day;
-  const rr = b.repeat === 'monthly' ? `RRULE:FREQ=MONTHLY;BYMONTHDAY=${md}${b.emi && b.emi.total ? `;COUNT=${Math.max(1, b.emi.total - (b.emi.paid || 0))}` : ''}\r\n` : b.repeat === 'yearly' ? 'RRULE:FREQ=YEARLY\r\n' : '';
+  const rr = b.repeat === 'monthly' ? `RRULE:FREQ=MONTHLY;BYMONTHDAY=${md}${b.emi && b.emi.total ? `;COUNT=${Math.max(1, b.emi.total - (b.emi.paid || 0))}` : (() => { const g = b.gl && D.goals().find(x => x.id === b.gl); return g && g.due ? `;UNTIL=${g.due.replace(/-/g, '')}` : '' })()}\r\n` : b.repeat === 'yearly' ? 'RRULE:FREQ=YEARLY\r\n' : '';
   const txt = s => String(s).replace(/[\u0000-\u001f\u007f]+/g, ' ').replace(/[\\;,]/g, m => '\\' + m);
   const fold = line => { const enc = new TextEncoder(); let out = '', cur = ''; for (const ch of line) { if (enc.encode(cur + ch).length > 74) { out += cur + '\r\n '; cur = '' } cur += ch } return out + cur };
   return `BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Family Budget//EN\r\nBEGIN:VEVENT\r\nUID:${String(b.id).replace(/[^A-Za-z0-9_-]/g, '') || 'bill'}@familymoney\r\nDTSTAMP:${stamp}\r\nDTSTART;VALUE=DATE:${d}\r\n${fold('SUMMARY:' + txt('₹' + b.amt + ' — ' + b.name))}\r\n${rr}BEGIN:VALARM\r\nACTION:DISPLAY\r\n${fold('DESCRIPTION:' + txt(b.name))}\r\nTRIGGER:-PT15H\r\nEND:VALARM\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n`;
@@ -1251,7 +1277,7 @@ function cleanBackup(d, heal) { /* heal = startup repair of this phone's own dat
   if (!heal && entries.length > MAXENT) entries = entries.sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0).slice(-MAXENT); /* a backup keeps the newest 20,000 */
   const budgets = {}; Object.entries(obj(d.budgets)).forEach(([m, B]) => { if (/^\d{4}-\d{2}$/.test(m)) { budgets[m] = {}; Object.entries(obj(B)).forEach(([c, v]) => { if (okAmt(v)) budgets[m][str(c, 20)] = heal ? num(v) : Math.round(num(v)) }) } });
   const goals = arr(d.goals).filter(g => g && okAmt(g.target)).map(g => ({ id: sid(g.id) || uid(), name: str(g.name, 40), target: num(g.target), saved: heal ? Math.max(0, num(g.saved)) : Math.min(MAXAMT, Math.max(0, num(g.saved))), due: isoOk(g.due), emoji: str(g.emoji, 8) }));
-  const bills = arr(d.bills).filter(b => b && okAmt(b.amt) && ['monthly', 'yearly', 'once'].includes(b.repeat)).map(b => ({ id: sid(b.id) || uid(), name: str(b.name, 40), amt: num(b.amt), repeat: b.repeat, day: Math.min(31, Math.max(1, Math.round(num(b.day)) || 1)), date: isoOk(b.date), start: isoOk(b.start), paidFor: isoOk(b.paidFor) || undefined, paidOn: isoOk(b.paidFor) && isoOk(b.paidOn) || undefined, cat: str(b.cat, 20), rg: b.repeat === 'monthly' && typeof b.rg === 'string' && /^sp\|[\w-]{1,24}\|[\d.]{1,14}$/.test(b.rg) ? b.rg : undefined, emi: b.emi ? { total: Math.round(num(b.emi.total)), paid: Math.round(num(b.emi.paid)) } : null }));
+  const bills = arr(d.bills).filter(b => b && okAmt(b.amt) && ['monthly', 'yearly', 'once'].includes(b.repeat)).map(b => ({ id: sid(b.id) || uid(), name: str(b.name, 40), amt: num(b.amt), repeat: b.repeat, day: Math.min(31, Math.max(1, Math.round(num(b.day)) || 1)), date: isoOk(b.date), start: isoOk(b.start), paidFor: isoOk(b.paidFor) || undefined, paidOn: isoOk(b.paidFor) && isoOk(b.paidOn) || undefined, cat: str(b.cat, 20), gl: b.repeat === 'monthly' && typeof b.gl === 'string' && sid(b.gl) === b.gl && goals.some(g => g.id === b.gl) ? b.gl : undefined, rg: b.repeat === 'monthly' && typeof b.rg === 'string' && /^sp\|[\w-]{1,24}\|[\d.]{1,14}$/.test(b.rg) ? b.rg : undefined, emi: b.emi ? { total: Math.round(num(b.emi.total)), paid: Math.round(num(b.emi.paid)) } : null }));
   const meta = obj(d.meta), seen = new Set();
   const mycats = arr(d.mycats).filter(c => c && /^u_[a-z0-9]{4,24}$/.test(c.id) && str(c.name, 20).trim() && !seen.has(c.id) && seen.add(c.id)).slice(0, MYMAX).map(c => ({ id: c.id, name: str(c.name, 20).trim(), emoji: MYEMO.includes(c.emoji) ? c.emoji : '📦' }));
   const hc = d.hc && typeof d.hc === 'object' && C.hcScore(d.hc.a) && isoOk(d.hc.at) ? { at: d.hc.at, a: d.hc.a.slice() } : null;
