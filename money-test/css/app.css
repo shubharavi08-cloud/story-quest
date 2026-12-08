@@ -627,3 +627,6 @@ body.kidm{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
 .regs .ri .tx small{display:block;font-size:15px;font-weight:700;color:#3F4A55;line-height:1.3}
 .regs .ri.inc .tx small{color:var(--ok)}
 .regs .ri .btn{flex:none;height:auto;min-height:40px;padding:6px 12px;white-space:nowrap}
+.regs .ri .rb{flex:none;display:flex;flex-direction:column;gap:5px;align-items:stretch}
+.regs .ri .rb .btn.line{background:#fff;border:1.5px solid #8CCFC1;color:#0E5E55}
+@media (max-width:374px){.regs .ri{flex-wrap:wrap}.regs .ri .rb{flex-direction:row;width:100%;padding-left:50px}.regs .ri .rb .btn{flex:1 1 0}.regs .ri.inc .rb .btn{flex:0 0 auto}}
