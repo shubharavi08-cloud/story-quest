@@ -710,3 +710,10 @@ body.kidm{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
 .bahead .batot b{font-size:21px;color:var(--ink);white-space:nowrap}
 .bahead .baset{margin:8px 0 0;padding:8px 10px;border-radius:12px;background:#FFF1C9;font-size:16px;font-weight:700;color:#5C3D00;line-height:1.35}
 @media (max-width:374px){.bahead{padding:10px}.bahead .barow{gap:8px;padding:6px 8px}.bahead .baa{font-size:16.5px}}
+/* run 49: 'Save for it' / goal line under each big bill */
+.bahead .barw{margin-top:8px;border-radius:14px;background:rgba(255,255,255,.85);overflow:hidden}
+.bahead .barw .barow{margin-top:0;background:transparent;border-radius:14px 14px 0 0}
+.bahead .bagl{display:flex;align-items:center;gap:6px;width:calc(100% - 16px);min-height:40px;margin:0 8px 8px;padding:6px 10px;border:1.5px dashed #B99BE3;border-radius:12px;background:#F6F0FF;font:inherit;font-size:15.5px;font-weight:700;color:#4E2A80;text-align:left;cursor:pointer;line-height:1.3}
+.bahead .bagl.have{border-style:solid;border-color:#CDB8EE;background:#EFE6FB}
+.bahead .bagl.done{border-color:#A8DCC1;background:#E6F6EE;color:#14623C}
+.bahead .bagl span:last-child{min-width:0;overflow-wrap:anywhere}
