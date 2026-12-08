@@ -1180,7 +1180,9 @@ function reportDoc(period) {
   if (cats.length) h += `<h3>🍩 ${esc(t('byCat'))}</h3>` + tbl([t('category'), t('rAmt'), t('rShare')], cats.map(([k, v]) => `<tr>${td(esc(catLbl(k)))}${td(rupee(v, 1), 'n')}${td(Math.round(v / S.sp * 100) + '%', 'n')}</tr>`), `<tr>${td(esc(t('rTotal')))}${td(rupee(S.sp, 1), 'n')}${td('100%', 'n')}</tr>`);
   if (!yr && L.length) h += `<h3>📒 ${esc(t('qEntries'))}</h3>` + tbl([t('date'), t('category'), t('rNote'), t('payBy'), t('rAmt')], L.map(e => { const inc = e.type === 'in'; return `<tr>${td(esc(dayShort(e.date)))}${td(esc(catLbl(e.cat, inc)))}${td(esc(e.note || ''), 'nt')}${td(e.pay ? esc(t(e.pay)) : '')}${td((inc ? '+' : '') + rupee(e.amt, 1), 'n ' + (inc ? 'pos' : ''))}</tr>` }), '', [1, 2, 3]);
   if (yr) h += `<p class="pnote">📊 ${esc(t('rYearNote'))}</p>`;
-  const G = D.goals(); if (G.length) h += `<h3>🌱 ${esc(t('goalsTitle'))}</h3>` + tbl([t('goalsTitle'), t('rSaved'), '%'], G.map(g => `<tr>${td(esc((g.emoji || '🎯') + ' ' + g.name))}${td(esc(t('rGoalOf', rupee(g.saved), rupee(g.target))), 'n')}${td(Math.min(100, Math.round((g.saved || 0) / g.target * 100)) + '%', 'n')}</tr>`));
+  const GS = goalsSum(); if (GS) { /* run 42: same safe numbers + order as the Report goals card (finA guard, each goal capped at its target, open goals first, total row, 'as of today') */
+    const GL = GS.G.map(g => ({ g, p: Math.min(1, finA(g.saved) / finA(g.target)) })).sort((a, b) => (a.p >= 1) - (b.p >= 1));
+    h += `<h3>🌱 ${esc(t('goalsTitle'))} <small class="pgd">${esc(t('rgNow', byDate(today())))}</small></h3>` + tbl([t('goalsTitle'), t('rSaved'), '%'], GL.map(({ g, p }) => `<tr>${td(esc((g.emoji || '🎯') + ' ' + g.name))}${td(esc(t('rGoalOf', rupee(finA(g.saved)), rupee(finA(g.target)))), 'n')}${td((p >= 1 ? '✔ ' : '') + Math.floor(p * 100) + '%', 'n' + (p >= 1 ? ' pos' : ''))}</tr>`), `<tr>${td(esc(t('rTotal')))}${td(esc(t('rGoalOf', rupee(GS.sv), rupee(GS.tg))), 'n')}${td(Math.floor(GS.p * 100) + '%', 'n')}</tr>`) }
   return h + `<div class="pdf">🔒 ${esc(t('rFoot'))}<br>worldofwondersstudio.com/money/</div>`;
 }
 function printReport(period) {
