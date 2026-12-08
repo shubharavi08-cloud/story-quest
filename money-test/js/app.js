@@ -194,6 +194,44 @@ function meGoal(amt) {
   if (open.length === 1) return goalMoney(open[0].id, amt, done);
   sheet(`<h3>${esc(t('mePick'))}</h3><div class="mpick" id="mPick">${open.map(g => `<button class="mi" type="button" data-mg="${esc(g.id)}"><span class="ci c3">${esc(g.emoji || '🎯')}</span><span class="tx">${esc(g.name)}<small>${rupee(g.saved)} / ${rupee(g.target)}</small></span><span class="arr">›</span></button>`).join('')}</div>`, s => s.querySelectorAll('[data-mg]').forEach(b => b.onclick = () => goalMoney(b.dataset.mg, amt, done)));
 }
+/* run 37: 'Every month' helper on Home. Spends/income she noted once in each of the last 2 months with the same category + amount
+   (rent, maid, milk bill, salary...) are offered again from the day of the month she added them last time; one tap adds it for today (Undo). In-app only. */
+const rgKey = e => e.type + '|' + e.cat + '|' + Number(e.amt);
+const rgDay = (iso) => { const d = Number(iso.slice(8)); return d >= 28 && d === Number(monEnd(iso.slice(0, 7)).slice(8)) ? 31 : d }; /* month's last day counts as 31 */
+function rgList() {
+  const td = today(), m = ym(td), p1 = shiftMonth(m, -1), p2 = shiftMonth(m, -2), day = Number(td.slice(8)), dim = Number(monEnd(m).slice(8));
+  if (D.meta().rgh === m) return [];
+  const A = {}, B = {}, cur = [];
+  for (const e of D.entries()) {
+    if (!e || e.sample || typeof e.date !== 'string' || !(Number(e.amt) > 0) || (e.type !== 'sp' && e.type !== 'in')) continue;
+    const mm = e.date.slice(0, 7);
+    if (mm === p1) (A[rgKey(e)] = A[rgKey(e)] || []).push(e); else if (mm === p2) (B[rgKey(e)] = B[rgKey(e)] || []).push(e); else if (mm === m) cur.push(e);
+  }
+  const bills = D.bills(), n1 = {}; for (const k in A) { const c = k.slice(0, k.lastIndexOf('|')); n1[c] = (n1[c] || 0) + A[k].length }
+  const out = [];
+  for (const k in A) {
+    if (A[k].length !== 1 || !B[k] || B[k].length !== 1) continue; /* once a month, both months: not daily/weekly things */
+    const e = A[k][0], f = B[k][0], usual = Number(e.date.slice(8)), en = String(e.note || '').trim(), fn = String(f.note || '').trim();
+    if (!(en && en === fn) && (Math.abs(rgDay(e.date) - rgDay(f.date)) > 5 || n1[e.type + '|' + e.cat] >= 4)) continue; /* same note, or about the same day both months in a not-busy category */
+    if (day < Math.min(usual, dim)) continue; /* not due yet this month */
+    if (e.type === 'sp' && bills.some(b => b && b.repeat === 'monthly' && b.cat === e.cat && Number(b.amt) === Number(e.amt))) continue; /* bills screen already reminds */
+    if (cur.some(x => x.type === e.type && x.cat === e.cat && Number(x.amt) >= e.amt * 0.8 && Number(x.amt) <= e.amt * 1.25 && (!en || String(x.note || '').trim() === en))) continue; /* already noted this month (maybe a new amount) */
+    out.push({ type: e.type, cat: e.cat, amt: Number(e.amt), pay: e.pay || '', note: typeof e.note === 'string' ? e.note.slice(0, 60) : '', last: e.date, usual });
+  }
+  return out.sort((a, b) => a.usual - b.usual || b.amt - a.amt).slice(0, 4);
+}
+function regularsCard() {
+  const rgShown = rgList(); if (!rgShown.length) return '';
+  return `<div class="regs" id="rg"><button class="mx" type="button" id="rgX" aria-label="${esc(t('rgHide'))}" title="${esc(t('rgHide'))}">✕</button><div class="nt"><span class="e">🔁</span><span><b id="rgT">${esc(t('rgT'))}</b><small>${esc(t('rgTx'))}</small></span></div>
+  <div class="rl" id="rgL">${rgShown.map(r => { const inc = r.type === 'in', nm = catName(r.cat, inc); return `<div class="ri${inc ? ' inc' : ''}"><span class="ci" style="background:${catInfo(r.cat, inc)[2]}" aria-hidden="true">${esc(catInfo(r.cat, inc)[1])}</span><span class="tx"><b>${esc(r.note && r.note !== nm ? r.note : nm)}</b><small>${inc ? '+' : ''}${rupee(r.amt, true)} · ${esc(t('rgLast', dayLabel(r.last)))}</small></span><button class="btn sm" type="button" data-rg="${esc(rgKey(r))}" aria-label="${esc(t('rgAddL', r.note || nm, rupee(r.amt, true)))}">➕ ${esc(t('rgAdd'))}</button></div>` }).join('')}</div></div>`;
+}
+function rgAdd(k) {
+  const r = rgList().find(x => rgKey(x) === k); if (!r) { render(); return } /* looked up again: a double tap or a new day never adds the wrong one */ const nm = r.note || catName(r.cat, r.type === 'in');
+  const L = D.entries(), rec = { id: uid(), at: Date.now(), type: r.type, amt: r.amt, cat: r.cat, pay: r.pay, date: today(), note: r.note };
+  L.push(rec); if (!store.set('entries', L)) return; keepSafe();
+  render(); toastUndo(t('rgDone', nm, rupee(r.amt, true)), () => { store.set('entries', D.entries().filter(x => x.id !== rec.id)); toast(t('undone')); render() });
+}
+function rgHide() { const m = D.meta(); m.rgh = ym(today()); return store.set('meta', m) }
 V.home = () => {
   const m = ym(today()), T = D.totals(m), B = D.budgetFor(m), btot = B ? Object.values(B).reduce((a, b) => a + (Number(b) || 0), 0) : 0;
   const pct = btot ? Math.min(100, Math.round(T.sp / btot * 100)) : 0, lvl = C.budgetLevel(T.sp, btot);
@@ -216,6 +254,7 @@ V.home = () => {
   </section>
   ${lastLine ? `<div class="lastm"><span class="e">${PT.inc >= PT.sp ? '🐷' : '⚠️'}</span><span id="heroLast">${esc(lastLine)}</span></div>` : ''}
   ${monthEndCard()}
+  ${regularsCard()}
   ${nudgeCard()}
   ${needBk ? `<div class="banner" id="bkBan"><span class="e">💾</span><span>${esc(t('backupDue'))}</span></div>` : ''}
   <div class="tiles">
@@ -234,7 +273,7 @@ V.home = () => {
     ${recent.length ? recent.map(rowEntry).join('') : `<div class="empty"><span class="e">📝</span>${esc(t('noEntries'))}<div style="margin-top:10px"><button class="btn line sm" id="sampleBtn" type="button">${esc(t('sample'))}</button></div></div>`}
   </div>${lgFoot()}`;
 };
-V.home.mount = r => { bindEntryRows(r); dashMount(r); const mx = r.querySelector('#mEndX'); if (mx) mx.onclick = () => { if (meHide()) render() }; const mg = r.querySelector('#mEndG'); if (mg) mg.onclick = () => meGoal(Number(mg.dataset.amt)); const nn = r.querySelector('#nudgeNone'); if (nn) nn.onclick = markNoSpend; const b = r.querySelector('#bkBan'); if (b) b.onclick = backup; const s = r.querySelector('#sampleBtn'); if (s) s.onclick = addSample; const c = r.querySelector('#homeCopyB'); if (c) c.onclick = () => { const m = ym(today()), all = D.budgets(), pv = all[shiftMonth(m, -1)]; if (!pv) return; all[m] = Object.assign({}, pv); store.set('budgets', all); toast(t('saved') + ' ✔'); render() } };
+V.home.mount = r => { bindEntryRows(r); dashMount(r); const mx = r.querySelector('#mEndX'); if (mx) mx.onclick = () => { if (meHide()) render() }; const mg = r.querySelector('#mEndG'); if (mg) mg.onclick = () => meGoal(Number(mg.dataset.amt)); const rx = r.querySelector('#rgX'); if (rx) rx.onclick = () => { if (rgHide()) render() }; r.querySelectorAll('[data-rg]').forEach(b => b.onclick = () => rgAdd(b.dataset.rg)); const nn = r.querySelector('#nudgeNone'); if (nn) nn.onclick = markNoSpend; const b = r.querySelector('#bkBan'); if (b) b.onclick = backup; const s = r.querySelector('#sampleBtn'); if (s) s.onclick = addSample; const c = r.querySelector('#homeCopyB'); if (c) c.onclick = () => { const m = ym(today()), all = D.budgets(), pv = all[shiftMonth(m, -1)]; if (!pv) return; all[m] = Object.assign({}, pv); store.set('budgets', all); toast(t('saved') + ' ✔'); render() } };
 
 /* My Money hub (Stage B1): month summary + entries, budget, bills, report */
 V.money = () => {
@@ -1183,7 +1222,7 @@ function cleanBackup(d, heal) { /* heal = startup repair of this phone's own dat
   const mycats = arr(d.mycats).filter(c => c && /^u_[a-z0-9]{4,24}$/.test(c.id) && str(c.name, 20).trim() && !seen.has(c.id) && seen.add(c.id)).slice(0, MYMAX).map(c => ({ id: c.id, name: str(c.name, 20).trim(), emoji: MYEMO.includes(c.emoji) ? c.emoji : '📦' }));
   const hc = d.hc && typeof d.hc === 'object' && C.hcScore(d.hc.a) && isoOk(d.hc.at) ? { at: d.hc.at, a: d.hc.a.slice() } : null;
   const quiz = C.qzClean(d.quiz, QIDS), chal = C.chClean(d.chal), kids = C.kidsClean(d.kids); if (kids) { kids.on = ''; kids.lk = 0 }
-  return { entries, budgets, goals, bills, mycats, hc, quiz, chal, kids, meta: { lastBackup: num(meta.lastBackup) || undefined, plusYes: num(meta.plusYes) || undefined, nsd: Array.isArray(meta.nsd) ? Array.from(new Set(meta.nsd.filter(x => typeof x === 'string' && isoOk(x)))).sort().slice(-60) : undefined, meh: typeof meta.meh === 'string' && /^\d{4}-(0[1-9]|1[0-2])$/.test(meta.meh) ? meta.meh : undefined } };
+  return { entries, budgets, goals, bills, mycats, hc, quiz, chal, kids, meta: { lastBackup: num(meta.lastBackup) || undefined, plusYes: num(meta.plusYes) || undefined, nsd: Array.isArray(meta.nsd) ? Array.from(new Set(meta.nsd.filter(x => typeof x === 'string' && isoOk(x)))).sort().slice(-60) : undefined, meh: typeof meta.meh === 'string' && /^\d{4}-(0[1-9]|1[0-2])$/.test(meta.meh) ? meta.meh : undefined, rgh: typeof meta.rgh === 'string' && /^\d{4}-(0[1-9]|1[0-2])$/.test(meta.rgh) ? meta.rgh : undefined } };
 }
 $('#restoreFile').onchange = async e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return;
