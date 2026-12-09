@@ -853,3 +853,5 @@ body.kidm{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
 @media(max-width:440px){.cats{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:360px){.cat{padding-left:1px;padding-right:1px}} /* run 73: Entertainment fits whole at 320 px */
 @media(max-width:360px){html[lang=en] .cat{letter-spacing:-.5px}}
+
+.fstb{margin-top:10px;display:flex;flex-direction:column;align-items:center;gap:8px}.fstb .btn.sm{height:auto;min-height:44px;max-width:100%;padding:6px 14px;white-space:normal;line-height:1.25}
