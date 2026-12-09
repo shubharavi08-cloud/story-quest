@@ -1156,7 +1156,18 @@ function icsFor(b, nowISO) {
   const fold = line => { const enc = new TextEncoder(); let out = '', cur = ''; for (const ch of line) { if (enc.encode(cur + ch).length > 74) { out += cur + '\r\n '; cur = '' } cur += ch } return out + cur };
   return `BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Family Budget//EN\r\nBEGIN:VEVENT\r\nUID:${String(b.id).replace(/[^A-Za-z0-9_-]/g, '') || 'bill'}@familymoney\r\nDTSTAMP:${stamp}\r\nDTSTART;VALUE=DATE:${d}\r\n${fold('SUMMARY:' + txt('₹' + b.amt + ' — ' + b.name))}\r\n${rr}BEGIN:VALARM\r\nACTION:DISPLAY\r\n${fold('DESCRIPTION:' + txt(b.name))}\r\nTRIGGER:-PT15H\r\nEND:VALARM\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n`;
 }
-function calendarFile(b) { const blob = new Blob([icsFor(b, today())], { type: 'text/calendar' }); saveBlob(blob, (b.name.replace(/[^\wऀ-ॿಀ-೿]+/g, '-') || 'bill') + '.ics', false) }
+/* run 59: .ics for a lent/borrowed return-by date (one day, alarm 9 am the day before; same UID on re-add so the phone updates it) */
+function lnIcs(x) {
+  const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, ''), gave = x.dir === 'gave', left = Math.max(0, Math.round(((Number(x.amt) || 0) - (Number(x.back) || 0)) * 100) / 100);
+  const txt = s => String(s).replace(/[\u0000-\u001f\u007f]+/g, ' ').replace(/[\\;,]/g, m => '\\' + m);
+  const fold = line => { const enc = new TextEncoder(); let out = '', cur = ''; for (const ch of line) { if (enc.encode(cur + ch).length > 74) { out += cur + '\r\n '; cur = '' } cur += ch } return out + cur };
+  const sum = t(gave ? 'lnCalGet' : 'lnCalGive', rupee(left, true), String(x.name || '').replace(/\s+/g, ' ').trim()), d = String(x.by).replace(/-/g, '');
+  return `BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Family Budget//EN\r\nBEGIN:VEVENT\r\nUID:ln-${String(x.id).replace(/[^A-Za-z0-9_-]/g, '') || 'lend'}@familymoney\r\nDTSTAMP:${stamp}\r\nDTSTART;VALUE=DATE:${d}\r\n${fold('SUMMARY:' + txt('🤝 ' + sum))}\r\nBEGIN:VALARM\r\nACTION:DISPLAY\r\n${fold('DESCRIPTION:' + txt(sum))}\r\nTRIGGER:-PT15H\r\nEND:VALARM\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n`;
+}
+/* run 59: phone browsers turn a Kannada/Hindi file name into 'download' (no .ics, calendar will not open it) -> ASCII name only, event text stays in her language */
+const icsName = (s, fb) => String(s || '').normalize('NFKD').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || fb;
+function lnCalFile(x) { const blob = new Blob([lnIcs(x)], { type: 'text/calendar' }); saveBlob(blob, icsName(x.name, 'lend-reminder') + '-' + x.by + '.ics', false) }
+function calendarFile(b) { const blob = new Blob([icsFor(b, today())], { type: 'text/calendar' }); saveBlob(blob, icsName(b.name, 'bill-reminder') + '.ics', false) }
 
 /* calculators */
 let calcTab = 'emi'; const calcVals = {};
@@ -1458,20 +1469,27 @@ V.lend.mount = r => {
   r.querySelectorAll('[data-lnback]').forEach(b => b.onclick = () => lnBack(b.dataset.lnback));
 };
 function lnForm(id, dir) {
-  const x = D.lend().find(y => y.id === id) || { name: '', amt: '', dir: dir || 'gave', date: today(), by: '', note: '', back: 0 }; let dv = x.dir;
+  const x = D.lend().find(y => y.id === id) || { name: '', amt: '', dir: dir || 'gave', date: today(), by: '', note: '', back: 0 }; let dv = x.dir; const xid = x.id || uid();
   sheet(`<h3>${esc(id ? t('edit') : t('lnNew'))}</h3><div class="seg" id="lnDir" style="margin-top:8px"><button type="button" data-v="gave" class="${dv === 'gave' ? 'on' : ''}">📤 ${esc(t('lnGave'))}</button><button type="button" data-v="took" class="${dv === 'took' ? 'on' : ''}">📥 ${esc(t('lnTook'))}</button></div>
   <label class="f" for="lnN">${esc(t('lnWho'))}</label><input class="in" id="lnN" maxlength="30" placeholder="${esc(t('lnWhoPh'))}" value="${esc(x.name)}">
   <label class="f" for="lnA">${esc(t('amount'))}</label><div class="amt" style="margin-top:0"><span>₹</span><input id="lnA" data-money inputmode="decimal" placeholder="0" value="${esc(fmtMoneyStr(x.amt))}"></div>
   <div class="two"><div><label class="f" for="lnD">${esc(t('date'))}</label><input class="in" id="lnD" type="date" value="${esc(x.date)}"></div><div><label class="f" for="lnB">${esc(t('lnBy'))}</label><input class="in" id="lnB" type="date" value="${esc(x.by || '')}"></div></div>
   <label class="f" for="lnO">${esc(t('note'))}</label><input class="in" id="lnO" maxlength="40" value="${esc(x.note || '')}">
   ${id && (Number(x.back) || 0) > 0 ? `<p class="muted" style="margin:8px 0 0">${esc(t(x.dir === 'gave' ? 'lnGot' : 'lnPaid', rupee(x.back)))}</p>` : ''}
+  <div id="lnCalW" hidden><button class="btn line full" id="lnCal" type="button" style="margin-top:10px">📅 ${esc(t('calAdd'))}</button><p class="muted lncn">${esc(t('lnCalNote'))}</p></div>
   <div class="btns">${id ? `<button class="btn red" id="lnDel" type="button">${esc(t('del'))}</button>` : ''}<button class="btn gold" id="lnS" type="button">✔ ${esc(t('save'))}</button></div>`, s => {
     s.querySelectorAll('#lnDir button').forEach(b => b.onclick = () => { dv = b.dataset.v; s.querySelectorAll('#lnDir button').forEach(y => y.classList.toggle('on', y === b)) });
+    const calW = s.querySelector('#lnCalW'), bIn = s.querySelector('#lnB'), calShow = () => { const v = bIn.value; calW.hidden = !(/^\d{4}-\d{2}-\d{2}$/.test(v) && v >= today() && !(id && lnLeft(x) <= 0)) }; bIn.addEventListener('input', calShow); bIn.addEventListener('change', calShow); calShow();
+    s.querySelector('#lnCal').onclick = () => {
+      const name = s.querySelector('#lnN').value.trim().replace(/\s+/g, ' ').slice(0, 30), amt = Math.round(parseFloat(s.querySelector('#lnA').value.replace(/[,₹\s]/g, '')) * 100) / 100, date = s.querySelector('#lnD').value || today(), by = bIn.value || '';
+      if (!name) return toast(t('needName')); if (!(amt > 0)) return toast(t('needAmount')); if (amt > MAXAMT) return toast(t('amtMax')); if (by && by < date) return toast(t('lnBadBy')); if (!by || by < today()) return;
+      lnCalFile({ id: xid, name, amt, back: Math.min(amt, Number(x.back) || 0), dir: dv, by });
+    };
     s.querySelector('#lnS').onclick = () => {
       const name = s.querySelector('#lnN').value.trim().replace(/\s+/g, ' ').slice(0, 30), amt = Math.round(parseFloat(s.querySelector('#lnA').value.replace(/[,₹\s]/g, '')) * 100) / 100, date = s.querySelector('#lnD').value || today(), by = s.querySelector('#lnB').value || '';
       if (!name) return toast(t('needName')); if (!(amt > 0)) return toast(t('needAmount')); if (amt > MAXAMT) return toast(t('amtMax')); if (by && by < date) return toast(t('lnBadBy'));
       const L = D.lend(); if (!id && L.length >= LMAX) return toast(t('lnMax'));
-      const rec = Object.assign({}, x, { id: x.id || uid(), name, amt, dir: dv, date, note: s.querySelector('#lnO').value.trim().replace(/\s+/g, ' ').slice(0, 40), back: Math.min(amt, Number(x.back) || 0) }); if (by) rec.by = by; else delete rec.by; if (!(rec.back > 0)) { delete rec.back; delete rec.bd }
+      const rec = Object.assign({}, x, { id: xid, name, amt, dir: dv, date, note: s.querySelector('#lnO').value.trim().replace(/\s+/g, ' ').slice(0, 40), back: Math.min(amt, Number(x.back) || 0) }); if (by) rec.by = by; else delete rec.by; if (!(rec.back > 0)) { delete rec.back; delete rec.bd }
       const i = L.findIndex(y => y.id === rec.id); if (i >= 0) L[i] = rec; else L.push(rec); if (!store.set('lend', L)) return; closeSheet(); toast(t('saved') + ' ✔'); render();
     };
     const d = s.querySelector('#lnDel'); if (d) d.onclick = async () => { if (await ask(t('lnDelAsk'), t('del'), true)) { store.set('lend', D.lend().filter(y => y.id !== id)); render() } };
@@ -1582,7 +1600,7 @@ async function install() {
   const a = $('#gArrow'), down = isIOS && !iosOther && !inApp; a.classList.toggle('down', down); a.classList.toggle('up', !down); $('#guide').hidden = false;
 }
 $('#gClose').onclick = () => { $('#guide').hidden = true };
-window.FMinstallGuide = install; window.FMics = icsFor;
+window.FMinstallGuide = install; window.FMics = icsFor; window.FMlnIcs = lnIcs;
 
 /* router */
 function setLang(l) { lang = l; store.set('lang', l); applyLang(); render() }
