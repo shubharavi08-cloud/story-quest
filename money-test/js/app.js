@@ -1712,9 +1712,14 @@ function render() {
   cur = V[name] ? name : 'home';
   if (cur !== 'entries') { entQ = ''; entC = 'all'; entP = 'all' }
   const v = $('#view'); v.innerHTML = V[cur](arg); V[cur].mount && V[cur].mount(v, arg);
+  fitAmts(v);
   $$('#tabs a').forEach(a => a.classList.toggle('on', a.dataset.t === (PARENT[cur] || cur)));
   $('#back').hidden = kid ? cur === 'kid' : TOP.includes(cur);
 }
+/* run 71: big amounts (lakhs) in small summary boxes shrink to fit, never cut with '...' */
+const FIT = '.hero .pill b, .msum .ms3 b, .lsum b';
+function fitAmts(root) { try { const rg = document.createRange(); (root || document).querySelectorAll(FIT).forEach(b => { b.style.fontSize = ''; for (let i = 0; i < 5; i++) { const cs = getComputedStyle(b), w = b.getBoundingClientRect().width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight); rg.selectNodeContents(b); const tw = rg.getBoundingClientRect().width; if (!w || tw <= w - 0.5) break; const f = parseFloat(cs.fontSize); if (f <= 11) break; b.style.fontSize = Math.max(11, Math.floor(f * (w - 1) / tw * 10) / 10) + 'px' } }) } catch (e) {} }
+addEventListener('resize', () => fitAmts()); try { document.fonts.ready.then(() => fitAmts()); document.fonts.addEventListener('loadingdone', () => fitAmts()) } catch (e) {}
 let lastRoute = '';
 addEventListener('hashchange', () => { const r = location.hash.startsWith('#chal') ? location.hash : location.hash.split('/')[0]; if (r !== lastRoute) { scrollTo(0, 0); if (r === '#chal/nw') { nwA = []; nwJ = 0 } if (r === '#hcheck') { hcI = -1; hcA = [] } if (r === '#mtest') { mtMode = ''; mtA = [] } if (r === '#coach') { coTopic = 'all'; coQ = '' } if (!['#entries', '#budget', '#report'].includes(r)) monthSel = ym(today()) } lastRoute = r; render() });
 function healStore() {
