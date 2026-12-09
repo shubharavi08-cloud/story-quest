@@ -204,6 +204,7 @@ label.f{display:block;margin:12px 0 0;font-size:15.5px;font-weight:700;color:var
 .langs button.on{background:var(--teal);border-color:var(--teal);color:#fff}
 .banner{display:flex;gap:10px;align-items:center;background:var(--gold-soft);border:1.5px solid #F7DFA6;border-radius:16px;padding:10px 12px;margin:12px 0;font-size:15.5px;font-weight:600;cursor:pointer}
 .banner .e{font-size:26px}
+button.banner{width:100%;text-align:start;line-height:inherit}
 
 /* sheet */
 .sheet-bg{position:fixed;inset:0;background:rgba(10,30,30,.45);z-index:60}
