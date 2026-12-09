@@ -579,6 +579,7 @@ body.kidm{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
   #printDoc thead{display:table-header-group}
   #printDoc tfoot td{font-weight:800;border-top:2px solid #0E7C7B;border-bottom:0;background:#FFF9F0}
   #printDoc .n{text-align:right;white-space:nowrap}
+#printDoc td.nw{white-space:nowrap}
   #printDoc td.nt{color:#5D6B6F;font-size:9.5pt}
   #printDoc .pos{color:#1A7F4E}#printDoc .neg{color:#C23B33}
   #printDoc .pnote{font-size:10pt;color:#5D6B6F;margin:10px 0 0}
