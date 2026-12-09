@@ -65,12 +65,14 @@ let festMap = null; const festById = id => { if (!id) return null; if (!festMap)
 
 /* toast, sheet, confirm */
 let toastT;
-function toast(msg) { if (Date.now() - fullAt < 6000) return; const el = $('#toast'); el.textContent = msg; el.classList.remove('act'); el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 2600) }
-function toastUndo(msg, fn) { if (Date.now() - fullAt < 6000) return; const el = $('#toast'); el.textContent = msg + ' '; const b = document.createElement('button'); b.type = 'button'; b.className = 'undo'; b.id = 'undoB'; b.textContent = t('undo'); b.onclick = () => { clearTimeout(toastT); el.classList.remove('show', 'act'); fn() }; el.appendChild(b); el.classList.add('show', 'act'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show', 'act'), 5000) }
+/* run 76: with a sheet open, the toast sits just above the sheet (or at the top if the sheet is tall) so it never covers the PIN box or the question being asked */
+function tPos() { const el = $('#toast'), s = $('#sheet'); if (s.hidden) { el.style.top = el.style.bottom = ''; return } const top = s.getBoundingClientRect().top, h = el.offsetHeight || 48; if (top >= h + 16) { el.style.top = ''; el.style.bottom = Math.round(innerHeight - top + 8) + 'px' } else { el.style.bottom = 'auto'; el.style.top = 'calc(8px + env(safe-area-inset-top))' } }
+function toast(msg) { if (Date.now() - fullAt < 6000) return; const el = $('#toast'); el.textContent = msg; el.classList.remove('act'); el.classList.add('show'); tPos(); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 2600) }
+function toastUndo(msg, fn) { if (Date.now() - fullAt < 6000) return; const el = $('#toast'); el.textContent = msg + ' '; const b = document.createElement('button'); b.type = 'button'; b.className = 'undo'; b.id = 'undoB'; b.textContent = t('undo'); b.onclick = () => { clearTimeout(toastT); el.classList.remove('show', 'act'); fn() }; el.appendChild(b); el.classList.add('show', 'act'); tPos(); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show', 'act'), 5000) }
 let askedPersist = false;
 function keepSafe() { if (askedPersist) return; askedPersist = true; try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(p => p || navigator.storage.persist()).catch(() => {}) } catch (e) {} }
-function sheet(html, onMount) { const s = $('#sheet'); s.innerHTML = '<div class="grab"></div>' + html; s.hidden = false; $('#sheetBg').hidden = false; s.scrollTop = 0; onMount && onMount(s); return s }
-function closeSheet() { $('#sheet').hidden = true; $('#sheetBg').hidden = true; $('#sheet').innerHTML = '' }
+function sheet(html, onMount) { const s = $('#sheet'); s.innerHTML = '<div class="grab"></div>' + html; s.hidden = false; $('#sheetBg').hidden = false; s.scrollTop = 0; onMount && onMount(s); tPos(); return s }
+function closeSheet() { $('#sheet').hidden = true; $('#sheetBg').hidden = true; $('#sheet').innerHTML = ''; tPos() }
 function ask(msg, yesLabel, danger) { return new Promise(res => { sheet(`<h3 style="margin-bottom:10px">${esc(msg)}</h3><div class="btns"><button class="btn line" id="aN" type="button">${esc(t('no'))}</button><button class="btn ${danger ? 'red' : ''}" id="aY" type="button">${esc(yesLabel || t('yes'))}</button></div>`, s => { s.querySelector('#aN').onclick = () => { closeSheet(); res(false) }; s.querySelector('#aY').onclick = () => { closeSheet(); res(true) } }) }) }
 $('#sheetBg').onclick = closeSheet;
 
