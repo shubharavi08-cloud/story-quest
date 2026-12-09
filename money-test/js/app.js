@@ -264,6 +264,7 @@ V.home = () => {
   </section>
   ${lastLine ? `<div class="lastm"><span class="e">${PT.inc >= PT.sp ? '🐷' : '⚠️'}</span><span id="heroLast">${esc(lastLine)}</span></div>` : ''}
   ${festHome()}
+  ${lnHome()}
   ${monthEndCard()}
   ${regularsCard()}
   ${nudgeCard()}
@@ -1422,6 +1423,12 @@ function lnRow(x) {
   const dd = open && x.by ? C.daysBetween(today(), x.by) : null;
   return `<div class="row lnr${open ? '' : ' done'}" id="ln-${esc(x.id)}"><div class="ci" style="background:${gave ? '#DDF5E1' : '#FFE9D6'}">${gave ? '📤' : '📥'}</div><div class="tx tap" data-lnedit="${esc(x.id)}"><b>${esc(x.name)}</b><small>${esc(sub)}</small>${dd != null ? `<span class="due ${dd < 0 ? 'late' : dd <= 7 ? 'soon' : 'later'}">${esc(t(dd < 0 ? 'lnLate' : 'lnBy2', dayLabel(x.by)))}</span>` : ''}</div>
   <div class="lact">${open ? `<div class="lam ${gave ? 'get' : 'give'}"><b>${rupee(l)}</b><small>${esc(t(gave ? 'lnToGet' : 'lnToGive'))}</small></div><div class="bbt">${gave ? `<a class="btn sm wa" data-lnwa="${esc(x.id)}" href="${esc(lnWa(x))}" target="_blank" rel="noopener noreferrer" aria-label="${esc(t('lnWaL', x.name))}" title="${esc(t('lnWaL', x.name))}"><span aria-hidden="true">💬</span></a>` : ''}<button class="btn sm" type="button" data-lnback="${esc(x.id)}">✔ ${esc(t(gave ? 'lnGotBtn' : 'lnPaidBtn'))}</button></div>` : `<div class="lam ok"><b>✔ ${rupee(x.amt)}</b><small>${esc(t('lnDoneS'))}</small></div>`}</div></div>`;
+}
+/* run 57: Home strip - lent/borrowed money with a return date passed or within 3 days (up to 2 rows, nearest first); tap opens Lent & borrowed */
+function lnHome() {
+  const L = D.lend().filter(x => lnLeft(x) > 0 && x.by && /^\d{4}-\d{2}-\d{2}$/.test(x.by)).map(x => ({ x, d: C.daysBetween(today(), x.by) })).filter(o => o.d <= 3).sort((a, b) => a.d - b.d || (a.x.date < b.x.date ? -1 : 1));
+  if (!L.length) return ''; const top = L.slice(0, 2), more = L.length - top.length;
+  return `<div class="fhome lhome" id="lnHome">${top.map(({ x, d }) => { const gave = x.dir === 'gave', s1 = d < 0 ? t('lnLate', dayLabel(x.by)) : d === 0 ? t('lnDueT') : t('lnDueIn', d); return `<a class="fhrow lhrow" href="#lend" data-lnh="${esc(x.id)}" aria-label="${esc(x.name + ' · ' + s1 + ' · ' + rupee(lnLeft(x)) + ' ' + t(gave ? 'lnToGet' : 'lnToGive'))}"><span class="ci" aria-hidden="true">${gave ? '📤' : '📥'}</span><span class="fhn"><b>${esc(x.name)}</b><small class="${d < 0 ? 'late' : ''}">${esc(s1)}</small></span><span class="fha ${gave ? 'get' : 'give'}"><small>${esc(t(gave ? 'lnToGet' : 'lnToGive'))}</small><b>${rupee(lnLeft(x))}</b></span></a>` }).join('')}${more > 0 ? `<a class="lhmore" href="#lend">${esc(t('lnHMore', more))} ›</a>` : ''}</div>`;
 }
 V.lend = () => {
   const S = lnSum(), open = S.L.filter(x => lnLeft(x) > 0).sort((a, b) => (a.by || '9999') < (b.by || '9999') ? -1 : (a.by || '9999') > (b.by || '9999') ? 1 : a.date < b.date ? 1 : -1), done = S.L.filter(x => lnLeft(x) <= 0).sort((a, b) => (b.bd || b.date) < (a.bd || a.date) ? -1 : 1);
