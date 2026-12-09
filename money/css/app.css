@@ -46,6 +46,16 @@ main{padding:14px 14px 20px;max-width:560px;margin:0 auto;outline:none}
 .hero .big.neg{color:#FFB4AB}
 .lastm{display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px 14px;border-radius:16px;background:#FFF6E0;border:1px solid #F3D9A4;color:#5A3E00;font-size:16px;font-weight:600;line-height:1.3}
 .lastm .e{font-size:22px;flex:none}
+/* run 64: same days last month line */
+.pace{display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px 12px 10px 14px;border-radius:16px;text-decoration:none;min-height:48px;line-height:1.3}
+.pace.down{background:#E8F7EF;border:1px solid #BFE5CF;color:#11633B}
+.pace.up{background:#FDECEF;border:1px solid #F5C2CC;color:#8A1C35}
+.pace .e{font-size:22px;flex:none}
+.pace .tx{flex:1;min-width:0;overflow-wrap:break-word}
+.pace b{display:block;font-size:16px;font-weight:700}
+.pace small{display:block;font-size:15px;font-weight:500;opacity:.85;margin-top:2px}
+.pace small span{white-space:nowrap}
+.pace .arr{flex:none;font-size:22px;opacity:.6}
 .hero .row3{display:flex;gap:8px;margin-top:12px;position:relative;z-index:1;max-width:calc(100% - 96px)}
 .hero .pill{background:rgba(255,255,255,.16);border-radius:14px;padding:6px 10px;flex:1;min-width:0}
 .hero .pill small{display:block;font-size:13.5px;opacity:.9}
