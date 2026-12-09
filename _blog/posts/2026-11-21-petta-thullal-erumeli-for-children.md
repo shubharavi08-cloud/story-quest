@@ -1,5 +1,5 @@
 ---
-title: "Petta Thullal at Erumeli: Why Ayyappa Pilgrims Dance With Colours, Explained for Children"
+title: "Petta Thullal Meaning: What the Erumeli Dance Is and Why Ayyappa Pilgrims Dance With Colours, Explained for Children"
 slug: petta-thullal-erumeli-for-children
 date: 2026-11-21
 description: What the Petta Thullal dance at Erumeli is, how it remembers Manikanta's victory over Mahishi, why pilgrims visit Vavar's shrine on the way, and what children can learn from it, explained for families.
