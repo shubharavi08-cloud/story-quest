@@ -579,6 +579,7 @@ body.kidm{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
   #printDoc thead{display:table-header-group}
   #printDoc tfoot td{font-weight:800;border-top:2px solid #0E7C7B;border-bottom:0;background:#FFF9F0}
   #printDoc .n{text-align:right;white-space:nowrap}
+#printDoc td.nw{white-space:nowrap}
   #printDoc td.nt{color:#5D6B6F;font-size:9.5pt}
   #printDoc .pos{color:#1A7F4E}#printDoc .neg{color:#C23B33}
   #printDoc .pnote{font-size:10pt;color:#5D6B6F;margin:10px 0 0}
@@ -795,7 +796,7 @@ body.kidm{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
 .lsum .get b{color:#B9F5D3}.lsum .give b{color:#FFD7A8}
 .lbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
 .lbtns .btn{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lnl .row .tx .due{display:inline-block;margin-top:3px}
+.lnl .row .tx .due{display:inline-block;margin-top:3px;white-space:normal;max-width:100%;line-height:1.3}
 .lnl .lact{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex:none;max-width:52%}
 .lnl .lam{text-align:right;line-height:1.1}
 .lnl .lam b{display:block;font-size:19px;font-weight:800;white-space:nowrap}
@@ -837,3 +838,7 @@ body.kidm{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
 .bhist .bhr.no>span{color:var(--muted)}
 .bhist .bhavg,.bhist .bhe{margin:8px 2px 0;font-size:15px;font-weight:600;color:#3F4A55;line-height:1.35}
 @media (max-width:374px){.bhist{padding:10px}.bhist .bhr{padding:8px}.bhist .bhr>b{font-size:15.5px}}
+/* run 70: Home row second lines (bill amount + due date) wrap instead of being cut with ...; at 320-374 px the 'See all' link wraps so card titles stay within 2 lines (Kannada was 3) */
+.row .tx small{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word;line-height:1.3}
+@media (max-width:374px){.card h2 .sp{min-width:0;line-height:1.2}.card h2 a{white-space:normal;max-width:5em;text-align:right;justify-content:flex-end;line-height:1.15}}
+.row .tx small .nwr{white-space:nowrap}
