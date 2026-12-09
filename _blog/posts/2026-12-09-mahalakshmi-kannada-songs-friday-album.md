@@ -5,10 +5,10 @@ date: 2026-12-09
 description: Our 28-minute Shukravara album of 7 Kannada Mahalakshmi songs, what each song says, the Mahagauri and Siddhidatri stories inside it, and three short Lakshmi and Devi prayers with meaning.
 series: Songs
 tags: Mahalakshmi songs Kannada, Lakshmi songs, Friday Lakshmi songs, Shukravara pooja, Kannada devotional songs, Kannada bhakti album, Dhanyalakshmi, Lakshmi Ashtottara, Kara Darshanam, Mahagauri, Siddhidatri, Lakshmi for kids
-video: gBK-SGv_CkM
+video: xNETKuFW1As
 page: index.html#songs
 ---
-Friday morning in a Karnataka home often sounds like this: the doorstep washed, turmeric on the threshold, a rangoli with a lotus in the middle, a ghee lamp lit, and a Lakshmi song playing while everyone gets ready. Our **Shukravara Special**, ***ಶುಕ್ರವಾರ ಮಹಾಲಕ್ಷ್ಮಿ ಕನ್ನಡ ಭಕ್ತಿ ಗೀತೆಗಳ ಆಲ್ಬಮ್***, puts seven of our Kannada Lakshmi and Devi songs into one 28-minute album you can leave playing through the Friday pooja. Below is what each song says, the two Devi stories hidden inside it, and three short prayers your children can learn.
+Friday morning in a Karnataka home often sounds like this: the doorstep washed, turmeric on the threshold, a rangoli with a lotus in the middle, a ghee lamp lit, and a Lakshmi song playing while everyone gets ready. Our **Shukravara Special**, ***ಶುಕ್ರವಾರ ಮಹಾಲಕ್ಷ್ಮಿ ಕನ್ನಡ ಭಕ್ತಿ ಗೀತೆಗಳ ಆಲ್ಬಮ್***, puts seven of our Kannada Lakshmi and Devi songs into one 28-minute album you can leave playing through the Friday pooja. The player above has the album's first song; the full album plays on YouTube: [watch the 28-minute Mahalakshmi Kannada album](https://www.youtube.com/watch?v=gBK-SGv_CkM). Below is what each song says, the two Devi stories hidden inside it, and three short prayers your children can learn.
 
 Join our WhatsApp Channel for daily updates: [World of Wonders on WhatsApp](https://whatsapp.com/channel/0029VbDbyex4o7qNAsIg0H21)
 
