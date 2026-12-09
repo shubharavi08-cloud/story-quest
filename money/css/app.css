@@ -802,3 +802,8 @@ body.kidm{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
 .lhrow .fhn small{color:#0B6B6A}.lhrow .fhn small.late{color:var(--over)}
 .lhrow .fha.get b{color:#14623C}.lhrow .fha.give b{color:#C25E00}
 .lhmore{display:block;text-align:right;padding:6px 10px 2px;font-size:15.5px;font-weight:700;color:var(--teal);text-decoration:none}
+
+/* run 58: Report lent & borrowed card */
+#lrCard .lrsum{margin:10px 0 8px}
+#lrCard .lrl{margin-top:0}
+#lrCard .lrn{margin:8px 2px 0;font-size:15px}
