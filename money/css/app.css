@@ -249,6 +249,7 @@ label.f{display:block;margin:12px 0 0;font-size:15.5px;font-weight:700;color:var
 .emos button.on{border-color:var(--teal2)}
 #myCatsCard .row .btn.sm{margin-left:6px;flex:0 0 auto}
 .cmph{margin-top:8px;padding:10px 14px;border-radius:14px;font-size:18px;font-weight:700;line-height:1.35}
+.cmps span{white-space:nowrap}.cmps{margin:6px 2px 0;font-size:15px;font-weight:600;color:#5B6B70;line-height:1.35}
 .cmph.down{background:#E3F4F1;color:#13684A}.cmph.up{background:#FFE9E6;color:#B3322B}.cmph.same{background:#F4F1EA;color:#1F2A2E}
 .cmpl{margin-top:10px;font-size:16px}.cmpl small{display:block;color:#5D6B6F;font-size:14.5px;margin-bottom:2px}
 .cmpl div{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid #F1EADF}
