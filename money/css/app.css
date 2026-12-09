@@ -807,3 +807,5 @@ body.kidm{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
 #lrCard .lrsum{margin:10px 0 8px}
 #lrCard .lrl{margin-top:0}
 #lrCard .lrn{margin:8px 2px 0;font-size:15px}
+.lncn{margin:6px 2px 0;font-size:.86em;text-align:center}
+#lnCal,#bCal{height:auto;min-height:44px;padding:8px 12px;line-height:1.25;white-space:normal}
