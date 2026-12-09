@@ -242,6 +242,20 @@ function rgBill(k) {
   const r = rgList().find(x => rgKey(x) === k && x.type === 'sp'); if (!r) { render(); return }
   billForm(null, { name: (r.note.trim() || catName(r.cat)).slice(0, 40), amt: r.amt, repeat: 'monthly', day: Math.min(31, Math.max(1, r.usual)), date: today(), cat: r.cat, emi: null, rg: k });
 }
+/* run 64: Home 'same days last month' line - spends from the 1st to today vs the same days last month (day clamped to last month's end).
+   Same thresholds + reviewed words as the coach tips tUp/tDown; hidden when last month has no spends in those days or this month has none. Tap = Report. */
+function paceData() {
+  const td = today(), m = ym(td), pm = shiftMonth(m, -1), d = Number(td.slice(8)), pd = Math.min(d, Number(monEnd(pm).slice(8)));
+  let sp = 0, lm = 0, n = 0;
+  for (const e of D.entries()) { if (e.type === 'in') continue; const mm = e.date.slice(0, 7), dd = Number(e.date.slice(8)); if (mm === m && e.date <= td) { sp += e.amt; n++ } else if (mm === pm && dd <= pd) lm += e.amt }
+  if (!(lm > 0) || !n) return null; const diff = sp - lm;
+  const k = diff > Math.max(500, lm * 0.2) ? 'tUp' : -diff > Math.max(500, lm * 0.1) ? 'tDown' : '';
+  return k ? { k, amt: Math.round(Math.abs(diff)), sp, lm, d, pd, m, pm } : null;
+}
+function paceLine() {
+  const P = paceData(); if (!P) return ''; const M = t('months_'), up = P.k === 'tUp';
+  return `<a class="pace ${up ? 'up' : 'down'}" id="pace" href="#report"><span class="e">${up ? '📈' : '👏'}</span><span class="tx"><b id="paceT">${esc(t(P.k, rupee(P.amt)))}</b><small id="paceS"><span>${esc(M[Number(P.m.slice(5)) - 1])} 1–${P.d}: ${rupee(P.sp)}</span> · <span>${esc(M[Number(P.pm.slice(5)) - 1])} 1–${P.pd}: ${rupee(P.lm)}</span></small></span><span class="arr">›</span></a>`;
+}
 V.home = () => {
   const m = ym(today()), T = D.totals(m), B = D.budgetFor(m), btot = B ? Object.values(B).reduce((a, b) => a + (Number(b) || 0), 0) : 0;
   const pct = btot ? Math.min(100, Math.round(T.sp / btot * 100)) : 0, lvl = C.budgetLevel(T.sp, btot);
@@ -263,6 +277,7 @@ V.home = () => {
     <div class="row3"><div class="pill"><small>${esc(t('spent'))}</small><b>${rupee(T.sp)}</b></div><div class="pill"><small>${esc(t('income'))}</small><b>${rupee(T.inc)}</b></div></div>
   </section>
   ${lastLine ? `<div class="lastm"><span class="e">${PT.inc >= PT.sp ? '🐷' : '⚠️'}</span><span id="heroLast">${esc(lastLine)}</span></div>` : ''}
+  ${paceLine()}
   ${festHome()}
   ${lnHome()}
   ${monthEndCard()}
