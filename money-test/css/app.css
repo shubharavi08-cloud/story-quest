@@ -795,7 +795,7 @@ body.kidm{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
 .lsum .get b{color:#B9F5D3}.lsum .give b{color:#FFD7A8}
 .lbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
 .lbtns .btn{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lnl .row .tx .due{display:inline-block;margin-top:3px}
+.lnl .row .tx .due{display:inline-block;margin-top:3px;white-space:normal;max-width:100%;line-height:1.3}
 .lnl .lact{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex:none;max-width:52%}
 .lnl .lam{text-align:right;line-height:1.1}
 .lnl .lam b{display:block;font-size:19px;font-weight:800;white-space:nowrap}
