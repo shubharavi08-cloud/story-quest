@@ -1163,6 +1163,31 @@ async function payBill(id) {
   let gx = null, was = 0; if (b.gl) { const G = D.goals(); gx = G.find(x => x && x.id === b.gl); if (gx) { was = Number(gx.saved) || 0; gx.saved = Math.min(MAXAMT, Math.round((was + amtNum(b.amt)) * 100) / 100); store.set('goals', G) } }
   toast(gx ? t('gRemPaid', rupee(b.amt, true), gx.name) : t('paidOk')); render(); if (gx && was < gx.target && gx.saved >= gx.target) setTimeout(() => celebrate(gx), 50);
 }
+/* run 66: one month's bills for the PDF report. Paid = spends tagged with the bill in that month (+ old paidOn/paidFor mark), same as billMonth(); this month also: date passed / due later this month (still to pay). Past months: every-month bills with no payment = 'No payment noted'. */
+function billPeriod(mo) {
+  const td = today(), cur = ym(td); if (typeof mo !== 'string' || !/^\d{4}-\d{2}$/.test(mo) || mo > cur) return null;
+  const [Y, M] = mo.split('-').map(Number), end = mo + '-' + pad(new Date(Y, M, 0).getDate()), E = D.entries(), iso = v => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v);
+  const R = []; let paid = 0, np = 0, left = 0, nl = 0, late = 0;
+  D.bills().forEach(b => {
+    if (!b || !(Number(b.amt) > 0)) return;
+    const a = amtNum(b.amt), pe = E.filter(e => e && e.bill === b.id && e.type === 'sp' && iso(e.date) && ym(e.date) === mo).sort((x, y) => x.date < y.date ? 1 : x.date > y.date ? -1 : 0);
+    let pd = null;
+    if (pe.length) pd = { amt: amtNum(pe.reduce((s, e) => s + amtNum(e.amt), 0)), date: pe[0].date, n: pe.length };
+    else if (iso(b.paidOn) && ym(b.paidOn) === mo) pd = { amt: a, date: b.paidOn, n: 1 };
+    else if (iso(b.paidFor) && ym(b.paidFor) === mo) pd = { amt: a, date: iso(b.paidOn) ? b.paidOn : b.paidFor, n: 1 };
+    const due = mo === cur ? billDue(b) : null, dueIn = !!due && due <= end;
+    if (dueIn) { left += a; nl++; if (due < td) late++ }
+    if (pd) { paid += pd.amt; np++ }
+    let st, tx;
+    if (pd) { st = 'ok'; tx = '✔ ' + t('bhPaid', rupee(pd.amt, true), fullDate(pd.date)) + (pd.n > 1 ? ' · ' + t('bhTimes', pd.n) : '') }
+    else if (dueIn) { st = due < td ? 'late' : 'due'; tx = st === 'late' ? '! ' + t('bhLate') : '⏳ ' + t('bhDue', fullDate(due)) }
+    else if (b.repeat === 'monthly' && !b.gl && !(iso(b.start) && ym(b.start) > mo) && !(b.emi && b.emi.total > 0 && (b.emi.paid || 0) >= b.emi.total)) { st = 'no'; tx = '– ' + t('bhNone') }
+    else return;
+    R.push({ b, st, tx, k: (pd && pd.date) || due || end });
+  });
+  const O = { late: 0, due: 1, ok: 2, no: 3 }; R.sort((x, y) => O[x.st] - O[y.st] || (x.k < y.k ? -1 : x.k > y.k ? 1 : 0));
+  return { R, paid: amtNum(paid), np, left: amtNum(left), nl, late, cur: mo === cur };
+}
 /* run 62: bill payment history (edit form) - monthly: last 6 months from the bill's start; yearly/once: last 6 payments. Payments = spends tagged with the bill (Mark paid) + old paidOn mark */
 function billHistData(b, td) {
   td = td || today(); const mo = ym(td), E = D.entries().filter(e => e && e.bill === b.id && e.type === 'sp' && typeof e.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(e.date) && e.date <= td && Number(e.amt) > 0);
@@ -1401,6 +1426,8 @@ function reportDoc(period) {
     h += `<h3>💳 ${esc(t('pbH'))}</h3>` + tbl([t('payBy'), t('rAmt'), t('rShare')], PD.R.map(r => `<tr>${td(esc(r.e + ' ' + (r.k ? t(r.k) : t('pbNo'))))}${td(rupee(r.v, 1), 'n')}${td(esc(r.ps + '%'), 'n')}</tr>`), `<tr>${td(esc(t('rTotal')))}${td(rupee(Math.round(PD.tot * 100) / 100, 1), 'n')}${td('100%', 'n')}</tr>`);
   const FP = C.festPeriod(D.fests(), D.entries(), period, today()); if (FP.L.length) /* run 52: festival budgets (whole-festival numbers) + share of this period's spending */
     h += `<h3>🪔 ${esc(t('fbT'))}</h3>` + tbl([t('fbName'), t('budget'), t('spent'), t('left')], FP.L.map(({ f, S, inP }) => `<tr>${td(esc(f.emo + ' ' + f.name) + `<br><small>${esc(festWhen(f, S))}</small>` + (inP !== S.sp ? `<br><small class="pfin">${esc(t(yr ? 'frInY' : 'frInP', rupee(inP)))}</small>` : ''))}${td(rupee(S.amt), 'n')}${td(rupee(S.sp), 'n')}${td(esc(S.over > 0 ? t('rOver') : t('rLeft')) + ' ' + rupee(S.over > 0 ? S.over : S.left), 'n ' + (S.over > 0 ? 'neg' : 'pos'))}</tr>`)) + (FP.tot > 0 ? `<p class="pnote">🪔 ${esc(t(yr ? 'frYr' : 'frMon', rupee(FP.tot), festPct(FP.tot, S.sp)))}</p>` : '');
+  const BP = yr ? null : billPeriod(period); if (BP && BP.R.length) /* run 66: the month's bills (paid / date passed / due / no payment noted); this month's totals = Bills month card */
+    h += `<h3>🗓️ ${esc(t('bsT', t('months_')[Number(period.slice(5, 7)) - 1]))}</h3>` + tbl([t('billName'), t('amount'), t('bhT')], BP.R.map(r => `<tr data-pb="${esc(r.st)}">${td(esc(r.b.name || ''))}${td(rupee(amtNum(r.b.amt), 1), 'n')}${td(esc(r.tx), r.st === 'ok' ? 'pos' : r.st === 'late' ? 'neg' : r.st === 'no' ? 'nt' : '')}</tr>`), `<tr>${td(esc(t('bsPaid') + ' · ' + t('bsN', BP.np)))}${td(rupee(BP.paid, 1), 'n pos')}${td('')}</tr>` + (BP.cur ? `<tr>${td(esc(t('bsLeft') + ' · ' + t('bsN', BP.nl)))}${td(rupee(BP.left, 1), 'n' + (BP.late ? ' neg' : ''))}${td(BP.late ? esc(t('bsLate', BP.late)) : '', BP.late ? 'neg' : '')}</tr>` : ''), [2]);
   if (!yr && L.length) h += `<h3>📒 ${esc(t('qEntries'))}</h3>` + tbl([t('date'), t('category'), t('rNote'), t('payBy'), t('rAmt')], L.map(e => { const inc = e.type === 'in'; return `<tr>${td(esc(dayShort(e.date)))}${td(esc(catLbl(e.cat, inc)))}${td(esc(e.note || ''), 'nt')}${td(e.pay ? esc(t(e.pay)) : '')}${td((inc ? '+' : '') + rupee(e.amt, 1), 'n ' + (inc ? 'pos' : ''))}</tr>` }), '', [1, 2, 3]);
   if (yr) h += `<p class="pnote">📊 ${esc(t('rYearNote'))}</p>`;
   const GS = goalsSum(); if (GS) { /* run 42: same safe numbers + order as the Report goals card (finA guard, each goal capped at its target, open goals first, total row, 'as of today') */
