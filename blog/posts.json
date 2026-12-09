@@ -1,6 +1,12 @@
 {
  "posts": [
   {
+   "title": "Mahalakshmi Kannada Songs: A 28-Minute Friday Album for the Family, with the Meaning of Every Song",
+   "url": "https://worldofwondersstudio.com/blog/mahalakshmi-kannada-songs-friday-album/",
+   "date": "2026-12-09",
+   "description": "Our 28-minute Shukravara album of 7 Kannada Mahalakshmi songs, what each song says, the Mahagauri and Siddhidatri stories inside it, and three short Lakshmi and Devi prayers with meaning."
+  },
+  {
    "title": "Monday Shiva Songs in Kannada: A 33-Minute Family Album, with Meanings and the Stories Behind Each Song",
    "url": "https://worldofwondersstudio.com/blog/monday-shiva-songs-kannada-album/",
    "date": "2026-12-07",
@@ -161,6 +167,10 @@
   {
    "path": "blog/index.html",
    "priority": 0.7
+  },
+  {
+   "path": "blog/mahalakshmi-kannada-songs-friday-album/index.html",
+   "priority": 0.6
   },
   {
    "path": "blog/monday-shiva-songs-kannada-album/index.html",
