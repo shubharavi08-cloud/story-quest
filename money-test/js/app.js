@@ -833,7 +833,7 @@ function entryForm(e, presetType, presetEv) {
     <label class="f">${esc(t('payBy'))}</label><div class="chips" id="fPay">${['cash', 'upi', 'card'].map(p => `<button type="button" class="chip ${pay === p ? 'on' : ''}" data-v="${p}">${esc(t(p))}</button>`).join('')}</div>
     <div class="two"><div><label class="f" for="fDate">${esc(t('date'))}</label><input class="in" type="date" id="fDate" value="${esc(e.date)}"></div><div><label class="f" for="fNote">${esc(t('note'))}</label><input class="in" id="fNote" maxlength="60" placeholder="${esc(t('notePh'))}" value="${esc(e.note || '')}"></div></div>
     <div id="fEvBox" hidden></div>
-    <div class="btns">${isNew ? '' : `<button class="btn red" id="fDel" type="button">${esc(t('del'))}</button>`}<button class="btn gold" id="fSave" type="button">✔ ${esc(t('save'))}</button></div>`;
+    <div class="btns stick">${isNew ? '' : `<button class="btn red" id="fDel" type="button">${esc(t('del'))}</button>`}<button class="btn gold" id="fSave" type="button">✔ ${esc(t('save'))}</button></div>`;
   return { html, mount(root, done) {
     let newEmo = MYEMO[0];
     const drawCats = () => {
@@ -888,7 +888,7 @@ function entryForm(e, presetType, presetEv) {
     const del = root.querySelector('#fDel'); if (del) del.onclick = async () => { if (await ask(t('delAsk'), t('del'), true)) { store.set('entries', D.entries().filter(x => x.id !== e.id)); render() } };
   } };
 }
-V.add = (arg) => { const f = entryForm(null, arg === 'in' ? 'in' : 'sp'); V.add._f = f; return `<div class="ptitle"><h1>${esc(arg === 'in' ? t('qIncome') : t('qSpend'))}</h1></div><div class="card">${f.html}</div>` };
+V.add = (arg) => { const f = entryForm(null, arg === 'in' ? 'in' : 'sp'); V.add._f = f; return `<div class="ptitle"><h1>${esc(arg === 'in' ? t('qIncome') : t('qSpend'))}</h1></div><div class="card addc">${f.html}</div>` };
 V.add.mount = r => { V.add._f.mount(r, () => { location.hash = '#home' }); setTimeout(() => { const a = r.querySelector('#fAmt'); a && a.focus() }, 50) };
 function openEntry(id) { const e = D.entries().find(x => x.id === id); if (!e) return; const f = entryForm(e); sheet(`<h3>${esc(t('edit'))}</h3>${f.html}`, s => f.mount(s, () => { closeSheet(); render() })) }
 
@@ -971,7 +971,7 @@ function festForm(id) {
   <label class="f" for="fbN">${esc(t('fbName'))}</label><div class="fnm"><span class="ci" id="fbE" aria-hidden="true">${esc(em)}</span><input class="in" id="fbN" maxlength="30" placeholder="${esc(t('fbNamePh'))}" value="${esc(f.name)}"></div>
   <label class="f" for="fbA">${esc(t('fbAmt'))}</label><div class="amt"><span>₹</span><input id="fbA" data-money inputmode="numeric" autocomplete="off" placeholder="0" value="${f.amt === '' ? '' : esc(fmtMoneyStr(f.amt))}"></div>
   <div class="two"><div><label class="f" for="fbF">${esc(t('fbFrom'))}</label><input class="in" type="date" id="fbF" value="${esc(f.from)}"></div><div><label class="f" for="fbT">${esc(t('fbTo'))}</label><input class="in" type="date" id="fbT" value="${esc(f.to)}"></div></div>
-  <div class="btns">${id ? `<button class="btn red" id="fbDel" type="button">${esc(t('del'))}</button>` : ''}<button class="btn gold" id="fbS" type="button">✔ ${esc(t('save'))}</button></div>`, s => {
+  <div class="btns stick">${id ? `<button class="btn red" id="fbDel" type="button">${esc(t('del'))}</button>` : ''}<button class="btn gold" id="fbS" type="button">✔ ${esc(t('save'))}</button></div>`, s => {
     s.querySelectorAll('#fbPre .qchip').forEach(b => b.onclick = () => { const p = FPRE.find(x => x[0] === b.dataset.p); em = p[1]; s.querySelector('#fbE').textContent = em; const n = s.querySelector('#fbN'); n.value = p[0] === 'other' ? '' : t('fbPre')[p[0]] + ' ' + today().slice(0, 4); s.querySelectorAll('#fbPre .qchip').forEach(x => x.classList.toggle('on', x === b)); n.focus() });
     s.querySelector('#fbS').onclick = () => {
       const name = s.querySelector('#fbN').value.replace(/\s+/g, ' ').trim(), amt = Math.round(parseFloat(String(s.querySelector('#fbA').value).replace(/[,₹\s]/g, ''))), from = s.querySelector('#fbF').value, to = s.querySelector('#fbT').value;
@@ -1048,7 +1048,7 @@ function goalForm(id, pre) {
   sheet(`<h3>${esc(id ? t('edit') : t('newGoal'))}</h3><div class="emojis" id="gEm">${GEM.map(e => `<button type="button" class="${e === em ? 'on' : ''}">${e}</button>`).join('')}</div>
   <label class="f" for="gN">${esc(t('goalName'))}</label><input class="in" id="gN" maxlength="40" placeholder="${esc(t('goalNamePh'))}" value="${esc(g.name)}">
   <div class="two"><div><label class="f" for="gT">${esc(t('target'))}</label><input class="in" id="gT" data-money inputmode="numeric" value="${esc(fmtMoneyStr(g.target))}"></div><div><label class="f" for="gD">${esc(t('byDate'))}</label><input class="in" id="gD" type="date" value="${esc(g.due || '')}"></div></div>
-  <div class="btns">${id ? `<button class="btn red" id="gDel" type="button">${esc(t('del'))}</button>` : ''}<button class="btn gold" id="gS" type="button">✔ ${esc(t('save'))}</button></div>`, s => {
+  <div class="btns stick">${id ? `<button class="btn red" id="gDel" type="button">${esc(t('del'))}</button>` : ''}<button class="btn gold" id="gS" type="button">✔ ${esc(t('save'))}</button></div>`, s => {
     s.querySelectorAll('#gEm button').forEach(b => b.onclick = () => { em = b.textContent; s.querySelectorAll('#gEm button').forEach(x => x.classList.toggle('on', x === b)) });
     s.querySelector('#gS').onclick = () => { const name = s.querySelector('#gN').value.trim(), target = Math.round(parseFloat(s.querySelector('#gT').value.replace(/[,₹\s]/g, ''))); if (!name) return toast(t('needName')); if (!(target > 0)) return toast(t('needAmount')); if (target > MAXAMT) return toast(t('amtMax')); const L = D.goals(); const rec = Object.assign({}, g, { id: g.id || uid(), name, target, due: s.querySelector('#gD').value, emoji: em }); const i = L.findIndex(x => x.id === rec.id); if (i >= 0) L[i] = rec; else L.push(rec); store.set('goals', L); if (g.id) goalSync(g, rec); closeSheet(); if (pre && !g.id && rec.bl) toast(t('baGoalOk', name)); render() };
     const d = s.querySelector('#gDel'); if (d) d.onclick = async () => { if (await ask(goalBill(id) ? t('gDelAsk') : t('delAsk'), t('del'), true)) { store.set('goals', D.goals().filter(x => x.id !== id)); store.set('bills', D.bills().filter(x => !(x && x.gl === id))); render() } };
@@ -1132,7 +1132,7 @@ function billForm(id, pre) {
   <div id="bWhen"></div>
   <label class="f">${esc(t('category'))}</label><div class="cats" id="bC">${BC.map(id => spCats().find(c => c[0] === id)).filter(Boolean).map(c => `<button type="button" class="cat ${cat === c[0] ? 'on' : ''}" data-v="${c[0]}"><span class="ci" style="background:${c[2]}">${c[1]}</span>${esc(catName(c[0]))}</button>`).join('')}</div>
   <div id="bEmi"></div>
-  <div class="btns">${id ? `<button class="btn red" id="bDel" type="button">${esc(t('del'))}</button>` : ''}<button class="btn gold" id="bS" type="button">✔ ${esc(t('save'))}</button></div>
+  <div class="btns stick">${id ? `<button class="btn red" id="bDel" type="button">${esc(t('del'))}</button>` : ''}<button class="btn gold" id="bS" type="button">✔ ${esc(t('save'))}</button></div>
   ${id ? `<button class="btn line full" id="bCal" type="button" style="margin-top:10px">📅 ${esc(t('calAdd'))}</button>` : ''}
   ${id ? billHist(b) : ''}`, s => {
     const when = () => { s.querySelector('#bWhen').innerHTML = rep === 'monthly' ? `<label class="f" for="bD">${esc(t('dueDay'))}</label><input class="in" id="bD" type="number" min="1" max="31" inputmode="numeric" value="${esc(b.day || 1)}">` : `<label class="f" for="bDt">${esc(t('dueDate'))}</label><input class="in" id="bDt" type="date" value="${esc(b.date || today())}">` };
@@ -1568,7 +1568,7 @@ function lnForm(id, dir) {
   <label class="f" for="lnO">${esc(t('note'))}</label><input class="in" id="lnO" maxlength="40" value="${esc(x.note || '')}">
   ${id && (Number(x.back) || 0) > 0 ? `<p class="muted" style="margin:8px 0 0">${esc(t(x.dir === 'gave' ? 'lnGot' : 'lnPaid', rupee(x.back)))}</p>` : ''}
   <div id="lnCalW" hidden><button class="btn line full" id="lnCal" type="button" style="margin-top:10px">📅 ${esc(t('calAdd'))}</button><p class="muted lncn">${esc(t('lnCalNote'))}</p></div>
-  <div class="btns">${id ? `<button class="btn red" id="lnDel" type="button">${esc(t('del'))}</button>` : ''}<button class="btn gold" id="lnS" type="button">✔ ${esc(t('save'))}</button></div>`, s => {
+  <div class="btns stick">${id ? `<button class="btn red" id="lnDel" type="button">${esc(t('del'))}</button>` : ''}<button class="btn gold" id="lnS" type="button">✔ ${esc(t('save'))}</button></div>`, s => {
     s.querySelectorAll('#lnDir button').forEach(b => b.onclick = () => { dv = b.dataset.v; s.querySelectorAll('#lnDir button').forEach(y => y.classList.toggle('on', y === b)) });
     const calW = s.querySelector('#lnCalW'), bIn = s.querySelector('#lnB'), calShow = () => { const v = bIn.value; calW.hidden = !(/^\d{4}-\d{2}-\d{2}$/.test(v) && v >= today() && !(id && lnLeft(x) <= 0)) }; bIn.addEventListener('input', calShow); bIn.addEventListener('change', calShow); calShow();
     s.querySelector('#lnCal').onclick = () => {
