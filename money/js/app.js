@@ -259,6 +259,7 @@ function paceLine() {
 V.home = () => {
   const m = ym(today()), T = D.totals(m), B = D.budgetFor(m), btot = B ? Object.values(B).reduce((a, b) => a + (Number(b) || 0), 0) : 0;
   const pct = btot ? Math.min(100, Math.round(T.sp / btot * 100)) : 0, lvl = C.budgetLevel(T.sp, btot);
+  const planAmt = T.sp - spTo(m, today()).sp; /* run 67: spends dated after today are already inside 'Spent' / budget left - say how much is planned, so it matches the 'same days' line below */
   const leftAmt = btot ? btot - T.sp : T.inc - T.sp;
   const heroAmt = btot ? Math.abs(leftAmt) : (T.inc ? Math.abs(leftAmt) : T.sp), heroNeg = leftAmt < 0 && (btot || T.inc);
   const heroLbl = btot ? (leftAmt < 0 ? t('overBudget') : t('budgetLeft')) : (T.inc ? (leftAmt < 0 ? t('overspent') : t('left')) : t('spent'));
@@ -275,6 +276,7 @@ V.home = () => {
     <div class="big${heroNeg ? ' neg' : ''}" id="heroLeft">${rupee(heroAmt)}</div><div class="lbl" id="heroLbl">${esc(heroLbl)}${btot && leftAmt >= 0 ? ' · ' + pct + '% ' + esc(t('ofBudget')) : ''}</div>
     ${btot ? `<div class="bar"><i class="${lvl}" style="width:${pct}%"></i></div>` : (pbTot > 0 ? `<button class="btn sm carry" id="homeCopyB" type="button">📋 ${esc(t('useLastBudget', pmName, rupee(pbTot)))}</button>` : `<div class="hint">${esc(t('noBudget'))} · <a class="hlink" href="#budget">${esc(t('setBudget'))} ›</a></div>`)}
     <div class="row3"><div class="pill"><small>${esc(t('spent'))}</small><b>${rupee(T.sp)}</b></div><div class="pill"><small>${esc(t('income'))}</small><b>${rupee(T.inc)}</b></div></div>
+    ${planAmt > 0 ? `<a class="plan" id="heroPlan" href="#entries"><span class="e">📅</span><span>${esc(t('plN', rupee(planAmt)))}</span></a>` : ''}
   </section>
   ${lastLine ? `<div class="lastm"><span class="e">${PT.inc >= PT.sp ? '🐷' : '⚠️'}</span><span id="heroLast">${esc(lastLine)}</span></div>` : ''}
   ${paceLine()}
@@ -294,7 +296,7 @@ V.home = () => {
   </div>
   ${dashCard()}
   <div class="card"><h2>🔔 <span class="sp">${esc(t('dueSoon'))}</span><a href="#bills">${esc(t('seeAll'))} ›</a></h2>
-    ${bills.length ? bills.map(x => `<div class="row"><div class="ci" style="background:${catInfo(x.b.cat)[2]}">${catInfo(x.b.cat)[1]}</div><div class="tx"><b>${esc(x.b.name)}</b><small>${rupee(x.b.amt)} · ${esc(dayLabel(x.due))}</small></div>${dueChip(x.due)}</div>`).join('') : `<div class="empty">${esc(t('noDue'))}</div>`}
+    ${bills.length ? bills.map(x => `<div class="row"><div class="ci" style="background:${catInfo(x.b.cat)[2]}">${catInfo(x.b.cat)[1]}</div><div class="tx"><b>${esc(x.b.name)}</b><small><span class="nwr">${rupee(x.b.amt)}</span> · <span class="nwr">${esc(dayLabel(x.due))}</span></small></div>${dueChip(x.due)}</div>`).join('') : `<div class="empty">${esc(t('noDue'))}</div>`}
   </div>
   <div class="card"><h2>🕘 <span class="sp">${esc(t('recent'))}</span><a href="#entries">${esc(t('seeAll'))} ›</a></h2>
     ${recent.length ? recent.map(rowEntry).join('') : `<div class="empty"><span class="e">📝</span>${esc(t('noEntries'))}<div style="margin-top:10px"><button class="btn line sm" id="sampleBtn" type="button">${esc(t('sample'))}</button></div></div>`}
@@ -1183,10 +1185,22 @@ function billPeriod(mo) {
     else if (dueIn) { st = due < td ? 'late' : 'due'; tx = st === 'late' ? '! ' + t('bhLate') : '⏳ ' + t('bhDue', fullDate(due)) }
     else if (b.repeat === 'monthly' && !b.gl && !(iso(b.start) && ym(b.start) > mo) && !(b.emi && b.emi.total > 0 && (b.emi.paid || 0) >= b.emi.total)) { st = 'no'; tx = '– ' + t('bhNone') }
     else return;
-    R.push({ b, st, tx, k: (pd && pd.date) || due || end });
+    R.push({ b, st, tx, k: (pd && pd.date) || due || end, pd });
   });
   const O = { late: 0, due: 1, ok: 2, no: 3 }; R.sort((x, y) => O[x.st] - O[y.st] || (x.k < y.k ? -1 : x.k > y.k ? 1 : 0));
   return { R, paid: amtNum(paid), np, left: amtNum(left), nl, late, cur: mo === cur };
+}
+/* run 68: year PDF bills table - each month of the year up to this month through billPeriod (same paid rule as the month PDF).
+   Every-month bills: 'Paid N of M months' + months with no payment / date passed; yearly/once: each payment. This month's not-yet-due bills are not counted. */
+function billYear(yr) {
+  const cur = ym(today()); if (typeof yr !== 'string' || !/^\d{4}$/.test(yr) || yr > cur.slice(0, 4)) return null;
+  const by = {}, ord = []; let paid = 0;
+  for (let i = 1; i <= 12; i++) { const mo = yr + '-' + pad(i); if (mo > cur) break; const P = billPeriod(mo); if (!P) continue;
+    P.R.forEach(r => { if (r.st === 'due') return; const id = r.b.id; if (!by[id]) { by[id] = { b: r.b, ok: 0, miss: [], pays: [], amt: 0 }; ord.push(id) } const X = by[id];
+      if (r.st === 'ok') { X.ok++; X.amt += r.pd.amt; X.pays.push(r.pd); paid += r.pd.amt } else X.miss.push(i) }) }
+  const R = ord.map(id => by[id]).filter(X => X.ok || X.b.repeat === 'monthly').map(X => ({ ...X, mon: X.b.repeat === 'monthly', amt: amtNum(X.amt) }));
+  R.sort((x, y) => (y.mon && y.miss.length) - (x.mon && x.miss.length) || y.miss.length - x.miss.length || y.amt - x.amt);
+  return { R, paid: amtNum(paid), np: R.filter(X => X.ok).length };
 }
 /* run 62: bill payment history (edit form) - monthly: last 6 months from the bill's start; yearly/once: last 6 payments. Payments = spends tagged with the bill (Mark paid) + old paidOn mark */
 function billHistData(b, td) {
@@ -1426,9 +1440,14 @@ function reportDoc(period) {
     h += `<h3>💳 ${esc(t('pbH'))}</h3>` + tbl([t('payBy'), t('rAmt'), t('rShare')], PD.R.map(r => `<tr>${td(esc(r.e + ' ' + (r.k ? t(r.k) : t('pbNo'))))}${td(rupee(r.v, 1), 'n')}${td(esc(r.ps + '%'), 'n')}</tr>`), `<tr>${td(esc(t('rTotal')))}${td(rupee(Math.round(PD.tot * 100) / 100, 1), 'n')}${td('100%', 'n')}</tr>`);
   const FP = C.festPeriod(D.fests(), D.entries(), period, today()); if (FP.L.length) /* run 52: festival budgets (whole-festival numbers) + share of this period's spending */
     h += `<h3>🪔 ${esc(t('fbT'))}</h3>` + tbl([t('fbName'), t('budget'), t('spent'), t('left')], FP.L.map(({ f, S, inP }) => `<tr>${td(esc(f.emo + ' ' + f.name) + `<br><small>${esc(festWhen(f, S))}</small>` + (inP !== S.sp ? `<br><small class="pfin">${esc(t(yr ? 'frInY' : 'frInP', rupee(inP)))}</small>` : ''))}${td(rupee(S.amt), 'n')}${td(rupee(S.sp), 'n')}${td(esc(S.over > 0 ? t('rOver') : t('rLeft')) + ' ' + rupee(S.over > 0 ? S.over : S.left), 'n ' + (S.over > 0 ? 'neg' : 'pos'))}</tr>`)) + (FP.tot > 0 ? `<p class="pnote">🪔 ${esc(t(yr ? 'frYr' : 'frMon', rupee(FP.tot), festPct(FP.tot, S.sp)))}</p>` : '');
+  const BY = yr ? billYear(period) : null; if (BY && BY.R.length) /* run 68: bills over the year (months paid per bill) */
+    h += `<h3>🗓️ ${esc(t('ybT', period))}</h3>` + tbl([t('billName'), t('bsPaid'), t('bhT')], BY.R.map(X => { const mo = t('months_'); let tx, cl = 'pos';
+      if (X.mon) { tx = esc((X.miss.length ? '' : '✔ ') + t('ybN', X.ok, X.ok + X.miss.length)) + (X.miss.length ? `<br><small>– ${esc(t('bhNone') + ': ' + X.miss.map(i => mo[i - 1]).join(', '))}</small>` : ''); cl = X.miss.length ? (X.ok ? '' : 'neg') : 'pos' }
+      else tx = X.pays.map(p => esc('✔ ' + t('bhPaid', rupee(p.amt, true), fullDate(p.date)))).join('<br>');
+      return `<tr data-yb="${X.mon ? X.miss.length ? 'miss' : 'all' : 'one'}">${td(esc(X.b.name || '') + `<br><small>${rupee(amtNum(X.b.amt), 1)}</small>`)}${td(rupee(X.amt, 1), 'n')}${td(tx, cl)}</tr>` }), `<tr>${td(esc(t('rTotal') + ' · ' + t('bsN', BY.np)))}${td(rupee(BY.paid, 1), 'n pos')}${td('')}</tr>`, [2]);
   const BP = yr ? null : billPeriod(period); if (BP && BP.R.length) /* run 66: the month's bills (paid / date passed / due / no payment noted); this month's totals = Bills month card */
     h += `<h3>🗓️ ${esc(t('bsT', t('months_')[Number(period.slice(5, 7)) - 1]))}</h3>` + tbl([t('billName'), t('amount'), t('bhT')], BP.R.map(r => `<tr data-pb="${esc(r.st)}">${td(esc(r.b.name || ''))}${td(rupee(amtNum(r.b.amt), 1), 'n')}${td(esc(r.tx), r.st === 'ok' ? 'pos' : r.st === 'late' ? 'neg' : r.st === 'no' ? 'nt' : '')}</tr>`), `<tr>${td(esc(t('bsPaid') + ' · ' + t('bsN', BP.np)))}${td(rupee(BP.paid, 1), 'n pos')}${td('')}</tr>` + (BP.cur ? `<tr>${td(esc(t('bsLeft') + ' · ' + t('bsN', BP.nl)))}${td(rupee(BP.left, 1), 'n' + (BP.late ? ' neg' : ''))}${td(BP.late ? esc(t('bsLate', BP.late)) : '', BP.late ? 'neg' : '')}</tr>` : ''), [2]);
-  if (!yr && L.length) h += `<h3>📒 ${esc(t('qEntries'))}</h3>` + tbl([t('date'), t('category'), t('rNote'), t('payBy'), t('rAmt')], L.map(e => { const inc = e.type === 'in'; return `<tr>${td(esc(dayShort(e.date)))}${td(esc(catLbl(e.cat, inc)))}${td(esc(e.note || ''), 'nt')}${td(e.pay ? esc(t(e.pay)) : '')}${td((inc ? '+' : '') + rupee(e.amt, 1), 'n ' + (inc ? 'pos' : ''))}</tr>` }), '', [1, 2, 3]);
+  if (!yr && L.length) h += `<h3>📒 ${esc(t('qEntries'))}</h3>` + tbl([t('date'), t('category'), t('rNote'), t('payBy'), t('rAmt')], L.map(e => { const inc = e.type === 'in'; return `<tr>${td(esc(dayShort(e.date)), 'nw')}${td(esc(catLbl(e.cat, inc)))}${td(esc(e.note || ''), 'nt')}${td(e.pay ? esc(t(e.pay)) : '')}${td((inc ? '+' : '') + rupee(e.amt, 1), 'n ' + (inc ? 'pos' : ''))}</tr>` }), '', [1, 2, 3]);
   if (yr) h += `<p class="pnote">📊 ${esc(t('rYearNote'))}</p>`;
   const GS = goalsSum(); if (GS) { /* run 42: same safe numbers + order as the Report goals card (finA guard, each goal capped at its target, open goals first, total row, 'as of today') */
     const GL = GS.G.map(g => ({ g, p: Math.min(1, finA(g.saved) / finA(g.target)) })).sort((a, b) => (a.p >= 1) - (b.p >= 1));
@@ -1693,9 +1712,14 @@ function render() {
   cur = V[name] ? name : 'home';
   if (cur !== 'entries') { entQ = ''; entC = 'all'; entP = 'all' }
   const v = $('#view'); v.innerHTML = V[cur](arg); V[cur].mount && V[cur].mount(v, arg);
+  fitAmts(v);
   $$('#tabs a').forEach(a => a.classList.toggle('on', a.dataset.t === (PARENT[cur] || cur)));
   $('#back').hidden = kid ? cur === 'kid' : TOP.includes(cur);
 }
+/* run 71: big amounts (lakhs) in small summary boxes shrink to fit, never cut with '...' */
+const FIT = '.hero .pill b, .msum .ms3 b, .lsum b';
+function fitAmts(root) { try { const rg = document.createRange(); (root || document).querySelectorAll(FIT).forEach(b => { b.style.fontSize = ''; for (let i = 0; i < 5; i++) { const cs = getComputedStyle(b), w = b.getBoundingClientRect().width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight); rg.selectNodeContents(b); const tw = rg.getBoundingClientRect().width; if (!w || tw <= w - 0.5) break; const f = parseFloat(cs.fontSize); if (f <= 11) break; b.style.fontSize = Math.max(11, Math.floor(f * (w - 1) / tw * 10) / 10) + 'px' } }) } catch (e) {} }
+addEventListener('resize', () => fitAmts()); try { document.fonts.ready.then(() => fitAmts()); document.fonts.addEventListener('loadingdone', () => fitAmts()) } catch (e) {}
 let lastRoute = '';
 addEventListener('hashchange', () => { const r = location.hash.startsWith('#chal') ? location.hash : location.hash.split('/')[0]; if (r !== lastRoute) { scrollTo(0, 0); if (r === '#chal/nw') { nwA = []; nwJ = 0 } if (r === '#hcheck') { hcI = -1; hcA = [] } if (r === '#mtest') { mtMode = ''; mtA = [] } if (r === '#coach') { coTopic = 'all'; coQ = '' } if (!['#entries', '#budget', '#report'].includes(r)) monthSel = ym(today()) } lastRoute = r; render() });
 function healStore() {
