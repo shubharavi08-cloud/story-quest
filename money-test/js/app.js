@@ -1116,7 +1116,8 @@ function billForm(id, pre) {
   <label class="f">${esc(t('category'))}</label><div class="cats" id="bC">${BC.map(id => spCats().find(c => c[0] === id)).filter(Boolean).map(c => `<button type="button" class="cat ${cat === c[0] ? 'on' : ''}" data-v="${c[0]}"><span class="ci" style="background:${c[2]}">${c[1]}</span>${esc(catName(c[0]))}</button>`).join('')}</div>
   <div id="bEmi"></div>
   <div class="btns">${id ? `<button class="btn red" id="bDel" type="button">${esc(t('del'))}</button>` : ''}<button class="btn gold" id="bS" type="button">✔ ${esc(t('save'))}</button></div>
-  ${id ? `<button class="btn line full" id="bCal" type="button" style="margin-top:10px">📅 ${esc(t('calAdd'))}</button>` : ''}`, s => {
+  ${id ? `<button class="btn line full" id="bCal" type="button" style="margin-top:10px">📅 ${esc(t('calAdd'))}</button>` : ''}
+  ${id ? billHist(b) : ''}`, s => {
     const when = () => { s.querySelector('#bWhen').innerHTML = rep === 'monthly' ? `<label class="f" for="bD">${esc(t('dueDay'))}</label><input class="in" id="bD" type="number" min="1" max="31" inputmode="numeric" value="${esc(b.day || 1)}">` : `<label class="f" for="bDt">${esc(t('dueDate'))}</label><input class="in" id="bDt" type="date" value="${esc(b.date || today())}">` };
     const emiBox = () => { s.querySelector('#bEmi').innerHTML = cat === 'emi' ? `<div class="two"><div><label class="f" for="bET">${esc(t('emiMonths'))}</label><input class="in" id="bET" inputmode="numeric" value="${esc(b.emi && b.emi.total || '')}"></div><div><label class="f" for="bEP">${esc(t('emiPaid'))}</label><input class="in" id="bEP" inputmode="numeric" value="${esc(b.emi && b.emi.paid || 0)}"></div></div>` : '' };
     when(); emiBox();
@@ -1146,6 +1147,33 @@ async function payBill(id) {
   const E = D.entries(); E.push({ id: uid(), at: Date.now(), type: 'sp', amt: b.amt, cat: b.cat, pay: '', date: today(), note: b.name, bill: b.id }); store.set('entries', E);
   let gx = null, was = 0; if (b.gl) { const G = D.goals(); gx = G.find(x => x && x.id === b.gl); if (gx) { was = Number(gx.saved) || 0; gx.saved = Math.min(MAXAMT, Math.round((was + amtNum(b.amt)) * 100) / 100); store.set('goals', G) } }
   toast(gx ? t('gRemPaid', rupee(b.amt, true), gx.name) : t('paidOk')); render(); if (gx && was < gx.target && gx.saved >= gx.target) setTimeout(() => celebrate(gx), 50);
+}
+/* run 62: bill payment history (edit form) - monthly: last 6 months from the bill's start; yearly/once: last 6 payments. Payments = spends tagged with the bill (Mark paid) + old paidOn mark */
+function billHistData(b, td) {
+  td = td || today(); const mo = ym(td), E = D.entries().filter(e => e && e.bill === b.id && e.type === 'sp' && typeof e.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(e.date) && e.date <= td && Number(e.amt) > 0);
+  const pays = E.map(e => ({ date: e.date, amt: amtNum(e.amt) }));
+  if (typeof b.paidOn === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(b.paidOn) && b.paidOn <= td && !E.some(e => ym(e.date) === ym(b.paidOn))) pays.push({ date: b.paidOn, amt: amtNum(b.amt), old: true }); /* marked paid before run 39 */
+  pays.sort((x, y) => x.date < y.date ? 1 : x.date > y.date ? -1 : 0);
+  if (b.repeat !== 'monthly') return { monthly: false, rows: pays.slice(0, 6).map(p => ({ mo: ym(p.date), paid: p.amt, date: p.date, n: 1 })), avg: 0 };
+  const first = [typeof b.start === 'string' && /^\d{4}-\d{2}/.test(b.start) ? ym(b.start) : null, pays.length ? ym(pays[pays.length - 1].date) : null].filter(Boolean).sort()[0] || mo;
+  const rows = []; let [Y, M] = mo.split('-').map(Number);
+  for (let i = 0; i < 6; i++) {
+    const k = `${Y}-${String(M).padStart(2, '0')}`; if (k < first) break;
+    const P = pays.filter(p => ym(p.date) === k), r = { mo: k, paid: amtNum(P.reduce((s, p) => s + p.amt, 0)), date: P.length ? P[0].date : '', n: P.length };
+    if (!P.length && k === mo) { const due = billDue(b); if (due && ym(due) === mo) r.due = due }
+    rows.push(r); M--; if (!M) { M = 12; Y-- }
+  }
+  const pm = rows.filter(r => r.n).map(r => r.paid);
+  return { monthly: true, rows, avg: pm.length >= 2 ? Math.round(pm.reduce((s, a) => s + a, 0) / pm.length) : 0 };
+}
+function billHist(b) {
+  if (!b || !b.id) return ''; const td = today(), H = billHistData(b, td), ty = td.slice(0, 4);
+  const mn = k => { const [Y, M] = k.split('-').map(Number); return t('months_')[M - 1] + (String(Y) !== ty ? ' ' + Y : '') };
+  if (!H.rows.length) return `<div class="bhist" id="bHist"><div class="bhh"><span aria-hidden="true">🧾</span><b>${esc(t('bhT'))}</b></div><p class="bhe" id="bhEmpty">${esc(t('bhEmpty'))}</p></div>`;
+  return `<div class="bhist" id="bHist"><div class="bhh"><span aria-hidden="true">🧾</span><b>${esc(t('bhT'))}</b></div>
+  ${H.rows.map(r => { const st = r.n ? 'ok' : r.due ? (r.due < td ? 'late' : 'due') : 'no'; const tx = r.n ? t('bhPaid', rupee(r.paid, true), fullDate(r.date))  : r.due ? (r.due < td ? t('bhLate') : t('bhDue', fullDate(r.due))) : t('bhNone');
+    return `<div class="bhr ${st}" data-bhmo="${esc(r.mo)}"><b>${esc(mn(r.mo))}</b><span><i aria-hidden="true">${st === 'ok' ? '✔' : st === 'late' ? '!' : st === 'due' ? '⏳' : '–'}</i>${esc(tx)}${r.n > 1 ? ` <em class="bht">· ${esc(t('bhTimes', r.n))}</em>` : ''}</span></div>` }).join('')}
+  ${H.avg ? `<p class="bhavg" id="bhAvg">💡 ${esc(t('bhAvg', rupee(H.avg, true)))}</p>` : ''}</div>`;
 }
 /* .ics calendar reminder: repeats with an alarm 1 day before at 9 am */
 function icsFor(b, nowISO) {
