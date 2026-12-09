@@ -340,7 +340,7 @@
     if (N(x.day) < N(x.days)) { const near = lim.map(c => [c, N(by[c]) / N(bud[c])]).filter(o => o[1] >= 0.8 && o[1] <= 1).sort((a, b) => b[1] - a[1]); if (near.length) add('tNear', [near[0][0], Math.round(near[0][1] * 100)], 'budget') }
     if (!lim.length && N(x.n) > 0) add('tNoBud', [], 'budget');
     const lm = N(x.lmSp);
-    if (lm > 0 && N(x.n) > 0) { const d = sp - lm; if (d > Math.max(500, lm * 0.2)) add('tUp', [Math.round(d)], 'report'); else if (-d > Math.max(500, lm * 0.1)) add('tDown', [Math.round(-d)], 'report') }
+    if (lm > 0 && N(x.n) > 0) { const d = (x.spD != null ? Math.max(0, N(x.spD)) : sp) - lm; /* run 65: spends up to today vs same days last month */ if (d > Math.max(500, lm * 0.2)) add('tUp', [Math.round(d)], 'report'); else if (-d > Math.max(500, lm * 0.1)) add('tDown', [Math.round(-d)], 'report') }
     if (inc > 0 && sp <= inc) { const p = Math.round((inc - sp) / inc * 100); if (p < 10) add('tLowSave', [p], 'goals'); else if (p >= 20) add('tGoodSave', [p], 'goals') }
     if (sp > 0 && N(x.n) >= 5) { const top = Object.keys(by).filter(c => !FIXEDCATS.includes(c)).map(c => [c, N(by[c]) / sp]).sort((a, b) => b[1] - a[1])[0]; if (top && top[1] >= 0.4) add('tBigCat', [top[0], Math.round(top[1] * 100)], 'report') }
     if (!(N(x.goals) > 0)) add('tNoGoal', [], 'goals');
