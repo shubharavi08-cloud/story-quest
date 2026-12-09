@@ -601,7 +601,7 @@ function coachInput() {
   const [y, mo] = m.split('-').map(Number), days = new Date(y, mo, 0).getDate();
   let late = 0, due = 0; D.bills().map(billDue).filter(Boolean).forEach(x => { const k = C.daysBetween(td, x); if (k < 0) late++; else if (k <= 3) due++ });
   let lmSp = 0; D.monthEntries(pm).forEach(e => { if (e.type !== 'in' && Number(e.date.slice(8)) <= d) lmSp += e.amt });
-  return { nAll: D.entries().length, n: T.n, sp: T.sp, inc: T.inc, by: T.by, bud: B, day: d, days, late, due, lmSp, goals: D.goals().length, hcDone: !!hcSaved() };
+  return { nAll: D.entries().length, n: T.n, sp: T.sp, spD: spTo(m, td).sp, inc: T.inc, by: T.by, bud: B, day: d, days, late, due, lmSp, goals: D.goals().length, hcDone: !!hcSaved() };
 }
 function coTipText(tp) { const a = tp.a.slice(); if (['tOver', 'tNear', 'tBigCat'].includes(tp.k)) a[0] = catName(a[0]); if (['tOver', 'tMinus', 'tUp', 'tDown'].includes(tp.k)) { const i = tp.k === 'tOver' ? 1 : 0; a[i] = rupee(a[i]) } return t(tp.k, ...a) }
 function coItems() {
@@ -1290,17 +1290,19 @@ V.whatif.mount = r => {
 /* report */
 function donut(parts) { const tot = parts.reduce((a, p) => a + p[1], 0) || 1; let a0 = -Math.PI / 2; const R = 60, r0 = 36; return `<svg viewBox="0 0 140 140">${parts.length ? parts.map((p, i) => { const a1 = a0 + p[1] / tot * Math.PI * 2; const big = a1 - a0 > Math.PI ? 1 : 0; const P = (a, rr) => `${(70 + rr * Math.cos(a)).toFixed(2)} ${(70 + rr * Math.sin(a)).toFixed(2)}`; const d = parts.length === 1 ? `M70 10 A60 60 0 1 1 69.99 10 L69.99 34 A36 36 0 1 0 70 34Z` : `M${P(a0, R)} A${R} ${R} 0 ${big} 1 ${P(a1, R)} L${P(a1, r0)} A${r0} ${r0} 0 ${big} 0 ${P(a0, r0)}Z`; a0 = a1; return `<path d="${d}" fill="${COLORS[i % COLORS.length]}"/>` }).join('') : `<circle cx="70" cy="70" r="48" fill="none" stroke="#F1EADF" stroke-width="24"/>`}</svg>` }
 function reportParts(m) { const T = D.totals(m); let parts = Object.entries(T.by).sort((a, b) => b[1] - a[1]); if (parts.length > 8) { const keep = parts.filter(p => p[0] !== 'other').slice(0, 7); const rest = T.sp - keep.reduce((a, p) => a + p[1], 0); parts = keep.concat([['other*', rest]]) } return { T, parts } }
+/* run 65: spends of month m dated up to td (same rule as the Home 'same days last month' line) */
+function spTo(m, td) { let sp = 0; const by = {}; D.monthEntries(m).forEach(e => { if (e.type === 'in' || e.date > td) return; sp += e.amt; by[e.cat] = (by[e.cat] || 0) + e.amt }); return { sp, by } }
 function cmpData(m) {
-  const pm = shiftMonth(m, -1), mo = t('months_')[Number(pm.slice(5)) - 1], cur = m === ym(today()), d = Number(today().slice(8));
+  const pm = shiftMonth(m, -1), mo = t('months_')[Number(pm.slice(5)) - 1], cur = m === ym(today()), d = Number(today().slice(8)), pd = Math.min(d, Number(monEnd(pm).slice(8))); /* run 65: 31 Mar -> 'February 1–28' */
   const by = {}; let ps = 0; D.monthEntries(pm).forEach(e => { if (e.type === 'in' || (cur && Number(e.date.slice(8)) > d)) return; ps += e.amt; by[e.cat] = (by[e.cat] || 0) + e.amt });
   if (!(ps > 0)) return null;
-  const T = D.totals(m), diff = Math.round(T.sp - ps);
+  const T = cur ? spTo(m, today()) : D.totals(m), diff = Math.round(T.sp - ps); /* run 65: this month counts spends up to today only (future-dated planned entries left out), same as the Home line and the coach */
   const ch = [...new Set(Object.keys(by).concat(Object.keys(T.by)))].map(k => [k, Math.round((T.by[k] || 0) - (by[k] || 0))]).filter(x => x[1] !== 0).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).slice(0, 3);
-  return { diff, ch, cls: diff === 0 ? 'same' : diff < 0 ? 'down' : 'up', head: diff === 0 ? t('cmpSame') : diff < 0 ? t('cmpLess', rupee(-diff)) : t('cmpMore', rupee(diff)), title: cur ? t('cmpTitleD', mo, d) : t('cmpTitle', mo) };
+  return { diff, ch, sub: cur ? `${t('months_')[Number(m.slice(5)) - 1]} 1–${d}: ${rupee(T.sp)} · ${mo} 1–${pd}: ${rupee(ps)}` : '', cls: diff === 0 ? 'same' : diff < 0 ? 'down' : 'up', head: diff === 0 ? t('cmpSame') : diff < 0 ? t('cmpLess', rupee(-diff)) : t('cmpMore', rupee(diff)), title: cur ? t('cmpTitleD', mo, pd) : t('cmpTitle', mo) };
 }
 function compareCard(m) {
   const c = cmpData(m); if (!c) return '';
-  return `<div class="card" id="cmpCard"><h2>📊 <span id="cmpTitle">${esc(c.title)}</span></h2><div class="cmph ${c.cls}" id="cmpHead">${esc(c.head)}</div>${c.ch.length ? `<div class="cmpl"><small>${esc(t('cmpBig'))}</small>${c.ch.map(([k, v]) => `<div><span>${esc(catInfo(k)[1] + ' ' + catName(k))}</span><b class="${v > 0 ? 'up' : 'down'}">${v > 0 ? '▲' : '▼'} ${rupee(Math.abs(v))}</b></div>`).join('')}</div>` : ''}</div>`;
+  return `<div class="card" id="cmpCard"><h2>📊 <span id="cmpTitle">${esc(c.title)}</span></h2><div class="cmph ${c.cls}" id="cmpHead">${esc(c.head)}</div>${c.sub ? `<p class="cmps" id="cmpSub">${c.sub.split(' · ').map(x => `<span>${esc(x)}</span>`).join(' · ')}</p>` : ''}${c.ch.length ? `<div class="cmpl"><small>${esc(t('cmpBig'))}</small>${c.ch.map(([k, v]) => `<div><span>${esc(catInfo(k)[1] + ' ' + catName(k))}</span><b class="${v > 0 ? 'up' : 'down'}">${v > 0 ? '▲' : '▼'} ${rupee(Math.abs(v))}</b></div>`).join('')}</div>` : ''}</div>`;
 }
 /* run 41: savings goals card on the report (goals keep only a running total, so it shows today's position) */
 const finA = v => { v = Number(v); return Number.isFinite(v) && v > 0 ? Math.min(v, MAXAMT) : 0 };
