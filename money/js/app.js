@@ -1259,6 +1259,16 @@ function goalsRepCard() {
   <div class="rgl">${top.map(({ g, p }) => `<div class="rgr${p >= 1 ? ' done' : ''}" data-rg="${esc(g.id)}"><span class="rge">${esc(g.emoji || '🎯')}</span><div class="rgx"><div class="rgn"><span>${esc(g.name)}</span><b>${p >= 1 ? '✔ ' : ''}${Math.floor(p * 100)}%</b></div><div class="rgbar"><i style="width:${(p * 100).toFixed(1)}%"></i></div><small>${esc(t('rGoalOf', rupee(finA(g.saved)), rupee(finA(g.target))))}</small></div></div>`).join('')}</div>
   <div class="rgf">${more > 0 ? `<span class="muted" id="rgMore">${esc(t('rgMore', more))}</span>` : '<span></span>'}<a class="btn line sm" href="#goals" id="rgSee">${esc(t('rgSee'))} ›</a></div></div>`;
 }
+/* run 58: Report 'Lent & borrowed' card - today's position (they owe you / you owe), up to 3 open records nearest return date first; tap -> Lent & borrowed. Not on the share picture (names/udhaar stay private) */
+function lnOpenSorted() { return D.lend().filter(x => lnLeft(x) > 0).sort((a, b) => { const A = /^\d{4}-\d{2}-\d{2}$/.test(a.by || '') ? a.by : '9999', B = /^\d{4}-\d{2}-\d{2}$/.test(b.by || '') ? b.by : '9999'; return A < B ? -1 : A > B ? 1 : a.date < b.date ? 1 : a.date > b.date ? -1 : 0 }) }
+function lnSubLine(x) { const gave = x.dir === 'gave', ok = /^\d{4}-\d{2}-\d{2}$/.test(x.by || ''), d = ok ? C.daysBetween(today(), x.by) : null; return { late: d != null && d < 0, s: d == null ? t(gave ? 'lnRowGave' : 'lnRowTook', rupee(x.amt), dayLabel(x.date)) : d < 0 ? t('lnLate', dayLabel(x.by)) : d === 0 ? t('lnDueT') : d <= 3 ? t('lnDueIn', d) : t('lnBy2', dayLabel(x.by)) } }
+function lnRepCard() {
+  const O = lnOpenSorted(); if (!O.length) return ''; const S = lnSum(), top = O.slice(0, 3), more = O.length - top.length;
+  return `<div class="card" id="lrCard"><div class="rgh"><h2>🤝 ${esc(t('lnT'))}</h2><span class="rgd" id="lrNow">${esc(t('rgNow', byDate(today())))}</span></div>
+  <section class="lsum lrsum" id="lrSum"><div class="get"><small>${esc(t('lnOweMe'))}</small><b>${rupee(S.get)}</b></div><div class="give"><small>${esc(t('lnIOwe'))}</small><b>${rupee(S.give)}</b></div></section>
+  <div class="fhome lhome lrl">${top.map(x => { const gave = x.dir === 'gave', L = lnSubLine(x); return `<a class="fhrow lhrow" href="#lend" data-lnr="${esc(x.id)}" aria-label="${esc(x.name + ' · ' + L.s + ' · ' + rupee(lnLeft(x)) + ' ' + t(gave ? 'lnToGet' : 'lnToGive'))}"><span class="ci" aria-hidden="true">${gave ? '📤' : '📥'}</span><span class="fhn"><b>${esc(x.name)}</b><small class="${L.late ? 'late' : ''}">${esc(L.s)}</small></span><span class="fha ${gave ? 'get' : 'give'}"><small>${esc(t(gave ? 'lnToGet' : 'lnToGive'))}</small><b>${rupee(lnLeft(x))}</b></span></a>` }).join('')}${more > 0 ? `<a class="lhmore" href="#lend" id="lrMore">${esc(t('lnHMore', more))} ›</a>` : ''}</div>
+  <p class="muted lrn" id="lrNote">${esc(t('lnRepN', O.length))}</p></div>`;
+}
 /* run 45: 'How you paid' card - this month's spending split by cash / UPI / card (+ not noted); tap a line -> Entries filtered */
 const PB = [['cash', '💵', '#1E9E62'], ['upi', '📱', '#6A3FA0'], ['card', '💳', '#2F80ED'], ['', '📝', '#B8B0A3']];
 function payData(m, L) { /* run 46: L = entry list (PDF year report); default = month m */
@@ -1293,6 +1303,7 @@ V.report = () => {
   <div class="banner" style="cursor:default;margin-bottom:0;background:${sav >= 0 ? '#E3F4F1' : '#FFE9E6'};border-color:${sav >= 0 ? '#BFE3DC' : '#F5C6C0'}"><span class="e">${sav >= 0 ? '🌱' : '⚠️'}</span><span>${esc(sav >= 0 ? t('saving') : t('overspent'))}: <b>${rupee(Math.abs(sav))}</b></span></div></div>
   ${compareCard(monthSel)}
   ${goalsRepCard()}
+  ${lnRepCard()}
   ${festRepCard(monthSel, T.sp)}
   <div class="card"><h2>🍩 ${esc(t('byCat'))}</h2><div class="donut" style="margin-top:8px">${donut(parts)}<div class="legend">${parts.length ? parts.map((p, i) => `<div><i style="background:${COLORS[i % COLORS.length]}"></i><span>${esc(p[0] === 'other*' ? catName('other') : catInfo(p[0])[1] + ' ' + catName(p[0]))}</span><b>${rupee(p[1])}</b></div>`).join('') : `<div class="muted">${esc(t('noMonth'))}</div>`}</div></div></div>
   ${payCard(monthSel)}
@@ -1339,6 +1350,9 @@ function reportDoc(period) {
   const GS = goalsSum(); if (GS) { /* run 42: same safe numbers + order as the Report goals card (finA guard, each goal capped at its target, open goals first, total row, 'as of today') */
     const GL = GS.G.map(g => ({ g, p: Math.min(1, finA(g.saved) / finA(g.target)) })).sort((a, b) => (a.p >= 1) - (b.p >= 1));
     h += `<h3>🌱 ${esc(t('goalsTitle'))} <small class="pgd">${esc(t('rgNow', byDate(today())))}</small></h3>` + tbl([t('goalsTitle'), t('rSaved'), '%'], GL.map(({ g, p }) => `<tr>${td(esc((g.emoji || '🎯') + ' ' + g.name))}${td(esc(t('rGoalOf', rupee(finA(g.saved)), rupee(finA(g.target)))), 'n')}${td((p >= 1 ? '✔ ' : '') + Math.floor(p * 100) + '%', 'n' + (p >= 1 ? ' pos' : ''))}</tr>`), `<tr>${td(esc(t('rTotal')))}${td(esc(t('rGoalOf', rupee(GS.sv), rupee(GS.tg))), 'n')}${td(Math.floor(GS.p * 100) + '%', 'n')}</tr>`) }
+  const LO = lnOpenSorted(); if (LO.length) { /* run 58: lent & borrowed (today's position, same order as the Report card) */
+    const LS = lnSum();
+    h += `<h3>🤝 ${esc(t('lnT'))} <small class="pgd">${esc(t('rgNow', byDate(today())))}</small></h3>` + tbl([t('lnWho'), t('lnByH'), t('lnLeftH')], LO.map(x => { const gave = x.dir === 'gave', ok = /^\d{4}-\d{2}-\d{2}$/.test(x.by || ''), late = ok && x.by < today(); return `<tr>${td(esc((gave ? '📤 ' : '📥 ') + x.name) + `<br><small>${esc(t(gave ? 'lnRowGave' : 'lnRowTook', rupee(x.amt, 1), dayShort(x.date) + ' ' + x.date.slice(0, 4)))}</small>`)}${td(ok ? esc(dayShort(x.by) + ' ' + x.by.slice(0, 4)) : '—', late ? 'neg' : '')}${td(rupee(lnLeft(x), 1) + `<br><small>${esc(t(gave ? 'lnToGet' : 'lnToGive'))}</small>`, 'n ' + (gave ? 'pos' : ''))}</tr>` }), `<tr>${td(esc(t('lnOweMe')))}${td('')}${td(rupee(LS.get, 1), 'n pos')}</tr><tr>${td(esc(t('lnIOwe')))}${td('')}${td(rupee(LS.give, 1), 'n')}</tr>`, [1]) + `<p class="pnote">🤝 ${esc(t('lnSub'))}</p>` }
   return h + `<div class="pdf">🔒 ${esc(t('rFoot'))}<br>worldofwondersstudio.com/money/</div>`;
 }
 function printReport(period) {
