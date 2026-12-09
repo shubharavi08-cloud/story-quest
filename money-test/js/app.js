@@ -67,12 +67,15 @@ let festMap = null; const festById = id => { if (!id) return null; if (!festMap)
 let toastT;
 /* run 76: with a sheet open, the toast sits just above the sheet (or at the top if the sheet is tall) so it never covers the PIN box or the question being asked */
 function tPos() { const el = $('#toast'), s = $('#sheet'); if (s.hidden) { el.style.top = el.style.bottom = ''; return } const top = s.getBoundingClientRect().top, h = el.offsetHeight || 48; if (top >= h + 16) { el.style.top = ''; el.style.bottom = Math.round(innerHeight - top + 8) + 'px' } else { el.style.bottom = 'auto'; el.style.top = 'calc(8px + env(safe-area-inset-top))' } }
-function toast(msg) { if (Date.now() - fullAt < 6000) return; const el = $('#toast'); el.textContent = msg; el.classList.remove('act'); el.classList.add('show'); tPos(); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 2600) }
-function toastUndo(msg, fn) { if (Date.now() - fullAt < 6000) return; const el = $('#toast'); el.textContent = msg + ' '; const b = document.createElement('button'); b.type = 'button'; b.className = 'undo'; b.id = 'undoB'; b.textContent = t('undo'); b.onclick = () => { clearTimeout(toastT); el.classList.remove('show', 'act'); fn() }; el.appendChild(b); el.classList.add('show', 'act'); tPos(); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show', 'act'), 5000) }
+function toast(msg) { if (Date.now() - fullAt < 6000) return; const el = $('#toast'); el.textContent = msg; el.dataset.w = ['needName', 'needAmount', 'amtMax'].some(k => t(k) === msg) ? '1' : ''; el.classList.remove('act'); el.classList.add('show'); tPos(); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 2600) }
+function toastUndo(msg, fn) { if (Date.now() - fullAt < 6000) return; const el = $('#toast'); el.textContent = msg + ' '; el.dataset.w = ''; const b = document.createElement('button'); b.type = 'button'; b.className = 'undo'; b.id = 'undoB'; b.textContent = t('undo'); b.onclick = () => { clearTimeout(toastT); el.classList.remove('show', 'act'); fn() }; el.appendChild(b); el.classList.add('show', 'act'); tPos(); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show', 'act'), 5000) }
+/* run 78: a 'please type a name/amount' warning goes away once she types, saves or moves on - it no longer stays over the next screen */
+function warnOff() { const el = $('#toast'); if (el.dataset.w === '1' && el.classList.contains('show')) { clearTimeout(toastT); el.classList.remove('show'); el.dataset.w = '' } }
+document.addEventListener('input', e => { if (e.target && e.target.matches && e.target.matches('input,textarea,select')) warnOff() }, true);
 let askedPersist = false;
 function keepSafe() { if (askedPersist) return; askedPersist = true; try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(p => p || navigator.storage.persist()).catch(() => {}) } catch (e) {} }
 function sheet(html, onMount) { const s = $('#sheet'); s.innerHTML = '<div class="grab"></div>' + html; s.hidden = false; $('#sheetBg').hidden = false; s.scrollTop = 0; onMount && onMount(s); tPos(); return s }
-function closeSheet() { $('#sheet').hidden = true; $('#sheetBg').hidden = true; $('#sheet').innerHTML = ''; tPos() }
+function closeSheet() { warnOff(); $('#sheet').hidden = true; $('#sheetBg').hidden = true; $('#sheet').innerHTML = ''; tPos() }
 function ask(msg, yesLabel, danger) { return new Promise(res => { sheet(`<h3 style="margin-bottom:10px">${esc(msg)}</h3><div class="btns"><button class="btn line" id="aN" type="button">${esc(t('no'))}</button><button class="btn ${danger ? 'red' : ''}" id="aY" type="button">${esc(yesLabel || t('yes'))}</button></div>`, s => { s.querySelector('#aN').onclick = () => { closeSheet(); res(false) }; s.querySelector('#aY').onclick = () => { closeSheet(); res(true) } }) }) }
 $('#sheetBg').onclick = closeSheet;
 
@@ -391,8 +394,8 @@ V.chal.mount = (r, arg) => {
     const upd = () => { if (gl) gl.textContent = t('chGoalLine', rupee((num() || 0) * C.CHN[k][0])); r.querySelectorAll('#chAm .chip').forEach(b => b.classList.toggle('on', Number(b.dataset.v) === num())) };
     r.querySelectorAll('#chAm .chip').forEach(b => b.onclick = () => { amt.value = b.dataset.v; upd() });
     if (amt) amt.addEventListener('input', upd);
-    go.onclick = () => { const a = num(); if (amt && !(a > 0 && a <= 100000)) return toast(t('needAmount')); const who = r.querySelector('#chWho'); const nm = who ? who.value.trim() : '';
-      if (who && !nm) return toast(t('needName'));
+    go.onclick = () => { const a = num(); if (amt && !(a > 0 && a <= 100000)) { toast(t('needAmount')); amt.focus(); return } const who = r.querySelector('#chWho'); const nm = who ? who.value.trim() : '';
+      if (who && !nm) { toast(t('needName')); who.focus(); return }
       const d = chData(); d.act[k] = { start: today(), amt: amt ? Math.round(a * 100) / 100 : 0, who: nm, ticks: [] }; chPut(d); keepSafe(); render(); scrollTo(0, 0) };
     return;
   }
@@ -1708,7 +1711,7 @@ $('#langBtn').onclick = () => setLang({ kn: 'hi', hi: 'en', en: 'kn' }[lang]);
 $('#back').onclick = () => history.length > 1 ? history.back() : (location.hash = '#home');
 const TOP = ['home', 'money', 'add', 'goals', 'learn'];
 const PARENT = { entries: 'money', budget: 'money', bills: 'money', report: 'money', more: 'money', lend: 'money', calc: 'learn', whatif: 'learn', hcheck: 'learn', mtest: 'learn', coach: 'learn', chal: 'goals', kids: 'goals', privacy: 'money', terms: 'money' };
-function render() {
+function render() { warnOff();
   closeSheet(); festMap = null;
   let [name, arg] = (location.hash.slice(1) || 'home').split('/');
   const kid = kOn(); document.body.classList.toggle('kidm', !!kid);
