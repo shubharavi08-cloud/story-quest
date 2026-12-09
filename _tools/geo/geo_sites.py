@@ -107,7 +107,7 @@ SITES["quad"] = {
                      "learningResourceType": "Game", "educationalLevel": "Class 10", "isAccessibleForFree": True,
                      "inLanguage": "en-IN", "publisher": {"@id": Q + "#org"}}]},
         {"path": "board-boost/index.html", "priority": 0.9,
-         "title": "QUAD Board Boost · CBSE Class 10 Maths & Science Live Batches 2027",
+         "title": "QUAD Board Boost (Board Booster) · CBSE Class 10 Maths & Science Live Batches 2027",
          "faq_from_details": True,
          "jsonld": [q_course("Maths", "Maths Standard 041", "Mon, Wed, Fri", 1499, 1999, SHWETHA),
                     q_course("Science", "Science 086", "Tue, Thu, Sat", 1499, 1999),
