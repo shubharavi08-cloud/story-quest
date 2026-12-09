@@ -285,7 +285,7 @@ V.home = () => {
   ${monthEndCard()}
   ${regularsCard()}
   ${nudgeCard()}
-  ${needBk ? `<div class="banner" id="bkBan"><span class="e">💾</span><span>${esc(t('backupDue'))}</span></div>` : ''}
+  ${needBk ? `<button class="banner" id="bkBan" type="button"><span class="e" aria-hidden="true">💾</span><span>${esc(t('backupDue'))}</span></button>` : ''}
   <div class="tiles">
     <a class="tile" href="#add"><span class="ic c1">➖</span>${esc(t('qSpend'))}</a>
     <a class="tile" href="#add/in"><span class="ic c2">➕</span>${esc(t('qIncome'))}</a>
