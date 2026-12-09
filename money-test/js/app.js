@@ -991,21 +991,26 @@ function festForm(id) {
     const d = s.querySelector('#fbDel'); if (d) d.onclick = async () => { if (await ask(t('fbDelAsk'), t('del'), true)) { store.set('fest', D.fests().filter(x => x.id !== id)); store.set('entries', D.entries().map(e => { if (e.ev === id) { const c = Object.assign({}, e); delete c.ev; return c } return e })); render() } };
   });
 }
+const budBar = (sp, lim) => { const lv = C.budgetLevel(sp, lim), p = lim > 0 ? Math.min(100, sp / lim * 100) : 0; return `<div class="meter"><i class="${lv}" style="width:${lim > 0 ? p : 0}%"></i></div><div class="sub"><span>${esc(t('spent'))} ${rupee(sp)}</span>${lim > 0 ? (sp > lim ? `<span class="over">${esc(t('over'))} ${rupee(sp - lim)}</span>` : `<span>${esc(t('remain'))} ${rupee(lim - sp)}</span>`) : '<span></span>'}</div>` };
+const budTot = (m, sp, btot) => `<div class="top2"><div class="ci" style="background:var(--gold-soft)">💰</div><b>${esc(t('totalBudget'))}</b><b id="bTot" style="flex:0 0 auto;font-size:20px">${rupee(btot)}</b></div>${budBar(sp, btot)}${btot > 0 && m === ym(today()) ? bdLine(btot - sp) : ''}`;
 V.budget = () => {
   const m = monthSel, T = D.totals(m), B = D.budgetFor(m) || {}, prev = D.budgetFor(shiftMonth(m, -1));
   const btot = Object.values(B).reduce((a, b) => a + (Number(b) || 0), 0);
   const AC = spCats(), cats = AC.filter(c => B[c[0]] > 0 || T.by[c[0]] > 0).concat(AC.filter(c => !(B[c[0]] > 0 || T.by[c[0]] > 0)));
-  const bar = (sp, lim) => { const lv = C.budgetLevel(sp, lim), p = lim > 0 ? Math.min(100, sp / lim * 100) : 0; return `<div class="meter"><i class="${lv}" style="width:${lim > 0 ? p : 0}%"></i></div><div class="sub"><span>${esc(t('spent'))} ${rupee(sp)}</span>${lim > 0 ? (sp > lim ? `<span class="over">${esc(t('over'))} ${rupee(sp - lim)}</span>` : `<span>${esc(t('remain'))} ${rupee(lim - sp)}</span>`) : '<span></span>'}</div>` };
+  const bar = budBar;
   return `<div class="ptitle"><h1>${esc(t('budgetTitle'))}</h1><p>${esc(t('budgetSub'))}</p></div>
   <div class="mnav"><button type="button" id="mPrev" aria-label="previous">‹</button><b>${esc(monName(m))}</b><button type="button" id="mNext" aria-label="next">›</button></div>
-  <div class="card"><div class="bud"><div class="top2"><div class="ci" style="background:var(--gold-soft)">💰</div><b>${esc(t('totalBudget'))}</b><b style="flex:0 0 auto;font-size:20px">${rupee(btot)}</b></div>${bar(T.sp, btot)}${btot > 0 && m === ym(today()) ? bdLine(btot - T.sp) : ''}</div>
+  <div class="card"><div class="bud" id="bTotBox">${budTot(m, T.sp, btot)}</div>
   ${prev && !Object.keys(B).length ? `<button class="btn line full" id="copyB" type="button" style="margin-top:8px">📋 ${esc(t('copyLast'))}</button>` : ''}</div>
   ${festCard()}
   <div class="card">${cats.map(c => `<div class="bud" data-c="${esc(c[0])}"><div class="top2"><div class="ci" style="background:${c[2]}">${esc(c[1])}</div><b>${esc(catName(c[0]))}</b><input data-money inputmode="numeric" aria-label="${esc(t('limit'))}" placeholder="${esc(t('limit'))}" value="${B[c[0]] > 0 ? fmtMoneyStr(B[c[0]]) : ''}" data-c="${esc(c[0])}"></div>${(B[c[0]] > 0 || T.by[c[0]] > 0) ? bar(T.by[c[0]] || 0, B[c[0]] || 0) : ''}</div>`).join('')}</div>`;
 };
 V.budget.mount = r => {
   monthNav(r);
-  r.querySelectorAll('.bud input').forEach(inp => inp.onchange = () => { const all = D.budgets(); const B = all[monthSel] || {}; const v = Math.round(parseFloat(inp.value.replace(/[,₹\s]/g, ''))); if (v > MAXAMT) { toast(t('amtMax')); inp.value = B[inp.dataset.c] ? fmtMoneyStr(B[inp.dataset.c]) : ''; return } if (v > 0) B[inp.dataset.c] = v; else delete B[inp.dataset.c]; all[monthSel] = B; store.set('budgets', all); render() });
+  /* run 79: typing box to box - saving one box no longer redraws the page while she taps the next box (the tap and the typed number were lost); redraw once she leaves the boxes */
+  let bPend = false; const inBud = () => { const a = document.activeElement; return !!(a && a.matches && a.matches('#view .bud input[data-c]')) };
+  const bLater = () => setTimeout(() => { if (!bPend || inBud() || !r.isConnected) return; bPend = false; render() }, 0);
+  r.querySelectorAll('.bud input').forEach(inp => { inp.onchange = () => { const all = D.budgets(); const B = all[monthSel] || {}; const v = Math.round(parseFloat(inp.value.replace(/[,₹\s]/g, ''))); if (v > MAXAMT) { toast(t('amtMax')); inp.value = B[inp.dataset.c] ? fmtMoneyStr(B[inp.dataset.c]) : ''; return } if (v > 0) B[inp.dataset.c] = v; else delete B[inp.dataset.c]; all[monthSel] = B; if (!store.set('budgets', all)) return; bPend = true; const TT = D.totals(monthSel), tb = r.querySelector('#bTotBox'), row = inp.closest('.bud'), c = inp.dataset.c; if (tb) tb.innerHTML = budTot(monthSel, TT.sp, Object.values(B).reduce((a, b) => a + (Number(b) || 0), 0)); if (row) { row.querySelectorAll(':scope > .meter, :scope > .sub').forEach(x => x.remove()); if (B[c] > 0 || TT.by[c] > 0) { const d = document.createElement('div'); d.innerHTML = budBar(TT.by[c] || 0, B[c] || 0); row.append(...d.childNodes) } } bLater() }; inp.addEventListener('blur', bLater) });
   r.querySelectorAll('[data-fopen]').forEach(b => b.onclick = () => festOpen(b.dataset.fopen));
   r.querySelectorAll('[data-fadd]').forEach(b => b.onclick = () => festAdd(b.dataset.fadd));
   r.querySelector('#fbNew').onclick = () => festForm(null);
