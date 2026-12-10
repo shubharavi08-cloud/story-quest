@@ -426,9 +426,11 @@ function chNw(d) {
   <div class="card hctip" id="nwTip"><h2>💡 ${esc(t('nwTipH'))}</h2><p>${esc(t('nwTip'))}</p></div>
   <div class="btns"><button class="btn line" id="nwAgain" type="button">↻ ${esc(t('nwAgain'))}</button><a class="btn gold" href="#chal" id="nwBack">🏆 ${esc(t('chTitle'))}</a></div>`;
 }
+/* run 83: after an answer, bring the answer box + Next button above the bottom bar (at 320 px Next sat under it) */
+function nwShow() { const nx = document.querySelector('#nwNext'), tb = document.querySelector('#tabs'); if (!nx) return; const lim = (tb && tb.getClientRects().length ? tb.getBoundingClientRect().top : innerHeight) - 12, b = nx.getBoundingClientRect().bottom; if (b > lim) scrollBy(0, b - lim) }
 function chNwMount(r) {
   const L = t('nwItems'), N = L.length;
-  r.querySelectorAll('#nwB button').forEach(b => b.onclick = () => { if (nwA[nwJ] !== undefined) return; nwA[nwJ] = Number(b.dataset.v); render() });
+  r.querySelectorAll('#nwB button').forEach(b => b.onclick = () => { if (nwA[nwJ] !== undefined) return; nwA[nwJ] = Number(b.dataset.v); render(); nwShow() });
   const nx = r.querySelector('#nwNext'); if (nx) nx.onclick = () => { nwJ++;
     if (nwJ >= N) { const R = nwA.filter((x, i) => x === L[i][2]).length, d = chData(); if (!d.nw || R > d.nw.b) { d.nw = { b: R, at: today() }; chPut(d) } }
     render(); scrollTo(0, 0) };
@@ -613,7 +615,9 @@ function coachInput() {
 function coTipText(tp) { const a = tp.a.slice(); if (['tOver', 'tNear', 'tBigCat'].includes(tp.k)) a[0] = catName(a[0]); if (['tOver', 'tMinus', 'tUp', 'tDown'].includes(tp.k)) { const i = tp.k === 'tOver' ? 1 : 0; a[i] = rupee(a[i]) } return t(tp.k, ...a) }
 function coItems() {
   const L = CO[lang] || CO.en, q = coQ.trim().toLowerCase(), out = [];
-  CO.T.forEach(([id, emo]) => { if (coTopic !== 'all' && coTopic !== id) return; L.items[id].forEach((qa, i) => { if (!q || (qa[0] + ' ' + qa[1]).toLowerCase().includes(q)) out.push({ id: id + '-' + i, emo, q: qa[0], a: qa[1] }) }) });
+  /* run 83: in kn/hi an English word ('gold', 'pension') also finds the same answer (many type English words); the answer stays in her language */
+  const has = (id, i, qa) => (qa[0] + ' ' + qa[1]).toLowerCase().includes(q) || (L !== CO.en && CO.en.items[id] && CO.en.items[id][i] && (CO.en.items[id][i][0] + ' ' + CO.en.items[id][i][1]).toLowerCase().includes(q));
+  CO.T.forEach(([id, emo]) => { if (coTopic !== 'all' && coTopic !== id) return; L.items[id].forEach((qa, i) => { if (!q || has(id, i, qa)) out.push({ id: id + '-' + i, emo, q: qa[0], a: qa[1] }) }) });
   return out;
 }
 function coList() { const L = coItems(); return L.length ? L.map(x => `<details class="coq" id="coq-${x.id}"><summary><span class="ce">${x.emo}</span><span class="qt">${esc(x.q)}</span></summary><p>${esc(x.a)}</p></details>`).join('') : `<p class="empty" id="coNone">${esc(t('coNone'))}</p>` }
