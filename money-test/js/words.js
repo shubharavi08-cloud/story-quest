@@ -1,6 +1,7 @@
 /* Family Money Manager — words in English, Kannada, Hindi */
 window.FMW = {
 en: {
+  back: 'Back', prevM: 'Previous month', nextM: 'Next month',
   plN: a => `Includes ${a} planned for later dates`,
   ybT: y => `Bills in ${y}`, ybN: (p, m) => m === 1 ? `Paid ${p} of 1 month` : `Paid ${p} of ${m} months`,
   bhT: 'Payment history', bhPaid: (a, d) => `Paid ${a} on ${d}`, bhTimes: n => `${n} payments`, bhNone: 'No payment noted', bhDue: d => `Due on ${d}`, bhLate: 'Date passed · not paid yet', bhAvg: a => `Usually about ${a} a month`, bhEmpty: 'No payment noted yet. When you pay, tap “Mark paid” on the bills list.',
@@ -113,6 +114,7 @@ en: {
   shareMsg: 'My family money this month — made with the free Family Budget app'
 },
 kn: {
+  back: 'ಹಿಂದೆ', prevM: 'ಹಿಂದಿನ ತಿಂಗಳು', nextM: 'ಮುಂದಿನ ತಿಂಗಳು',
   plN: a => `ಮುಂದಿನ ದಿನಾಂಕಗಳ ${a} ಇದರಲ್ಲಿ ಸೇರಿದೆ`,
   ybT: y => `${y}ರ ಬಿಲ್‌ಗಳು`, ybN: (p, m) => `${m} ತಿಂಗಳಲ್ಲಿ ${p} ತಿಂಗಳು ಕಟ್ಟಿದೆ`,
   bhT: 'ಕಟ್ಟಿದ ಲೆಕ್ಕ', bhPaid: (a, d) => `${d} ರಂದು ${a} ಕಟ್ಟಿದ್ದೀರಿ`, bhTimes: n => `${n} ಸಲ`, bhNone: 'ಕಟ್ಟಿದ್ದನ್ನು ಬರೆದಿಲ್ಲ', bhDue: d => `${d} ರಂದು ಕಟ್ಟಬೇಕು`, bhLate: 'ದಿನ ಮೀರಿದೆ · ಇನ್ನೂ ಕಟ್ಟಿಲ್ಲ', bhAvg: a => `ಸಾಮಾನ್ಯವಾಗಿ ತಿಂಗಳಿಗೆ ಸುಮಾರು ${a}`, bhEmpty: 'ಇನ್ನೂ ಏನೂ ಬರೆದಿಲ್ಲ. ಕಟ್ಟಿದಾಗ ಬಿಲ್ ಪಟ್ಟಿಯಲ್ಲಿ “ಕಟ್ಟಿದ್ದೇನೆ” ಒತ್ತಿ.',
@@ -225,6 +227,7 @@ kn: {
   shareMsg: 'ಈ ತಿಂಗಳ ನಮ್ಮ ಮನೆ ಲೆಕ್ಕ — ಉಚಿತ ಮನೆ ಬಜೆಟ್ ಆಪ್‌ನಿಂದ'
 },
 hi: {
+  back: 'वापस', prevM: 'पिछला महीना', nextM: 'अगला महीना',
   plN: a => `इसमें आगे की तारीखों के ${a} भी शामिल हैं`,
   ybT: y => `${y} के बिल`, ybN: (p, m) => `${m} में से ${p} महीने भरे`,
   bhT: 'भुगतान का हिसाब', bhPaid: (a, d) => `${d} को ${a} भरा`, bhTimes: n => `${n} बार`, bhNone: 'भुगतान दर्ज नहीं', bhDue: d => `${d} को भरना है`, bhLate: 'तारीख निकल गई · अभी नहीं भरा', bhAvg: a => `आमतौर पर महीने में लगभग ${a}`, bhEmpty: 'अभी कुछ दर्ज नहीं है। भरने पर बिलों की सूची में “भर दिया” दबाएँ।',
