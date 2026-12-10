@@ -915,7 +915,7 @@ V.entries = () => {
   const cLbl = k => k === '__in' ? '💰 ' + t('income') : catInfo(k, false)[1] + ' ' + catName(k, false);
   const chip = (row, k, lbl, sel) => `<button type="button" class="chip${sel ? ' on' : ''}" data-${row}="${esc(k)}" aria-pressed="${sel}">${esc(lbl)}</button>`;
   return `<div class="ptitle"><h1>${esc(t('entries'))}</h1></div>
-  <div class="mnav"><button type="button" id="mPrev" aria-label="previous">‹</button><b>${esc(monName(monthSel))}</b><button type="button" id="mNext" aria-label="next">›</button></div>
+  <div class="mnav"><button type="button" id="mPrev" aria-label="${esc(t('prevM'))}">‹</button><b>${esc(monName(monthSel))}</b><button type="button" id="mNext" aria-label="${esc(t('nextM'))}">›</button></div>
   <div class="ivs"><div style="background:#FFE9E6"><small>${esc(t('spent'))}</small><b>${rupee(T.sp)}</b></div><div style="background:#DDF5E7"><small>${esc(t('income'))}</small><b>${rupee(T.inc)}</b></div></div>
   <input class="in" id="eQ" placeholder="🔍 ${esc(t('search'))}" value="${esc(entQ)}" style="margin-top:10px">
   ${O.cats.length ? `<div class="chips cochips efc" id="efC" role="group" aria-label="${esc(t('category'))}">${chip('c', 'all', t('coAll'), entC === 'all')}${O.cats.map(k => chip('c', k, cLbl(k), entC === k)).join('')}</div>` : ''}
@@ -999,7 +999,7 @@ V.budget = () => {
   const AC = spCats(), cats = AC.filter(c => B[c[0]] > 0 || T.by[c[0]] > 0).concat(AC.filter(c => !(B[c[0]] > 0 || T.by[c[0]] > 0)));
   const bar = budBar;
   return `<div class="ptitle"><h1>${esc(t('budgetTitle'))}</h1><p>${esc(t('budgetSub'))}</p></div>
-  <div class="mnav"><button type="button" id="mPrev" aria-label="previous">‹</button><b>${esc(monName(m))}</b><button type="button" id="mNext" aria-label="next">›</button></div>
+  <div class="mnav"><button type="button" id="mPrev" aria-label="${esc(t('prevM'))}">‹</button><b>${esc(monName(m))}</b><button type="button" id="mNext" aria-label="${esc(t('nextM'))}">›</button></div>
   <div class="card"><div class="bud" id="bTotBox">${budTot(m, T.sp, btot)}</div>
   ${prev && !Object.keys(B).length ? `<button class="btn line full" id="copyB" type="button" style="margin-top:8px">📋 ${esc(t('copyLast'))}</button>` : ''}</div>
   ${festCard()}
@@ -1347,7 +1347,7 @@ function spTo(m, td) { let sp = 0; const by = {}; D.monthEntries(m).forEach(e =>
 function cmpData(m) {
   const pm = shiftMonth(m, -1), mo = t('months_')[Number(pm.slice(5)) - 1], cur = m === ym(today()), d = Number(today().slice(8)), pd = Math.min(d, Number(monEnd(pm).slice(8))); /* run 65: 31 Mar -> 'February 1–28' */
   const by = {}; let ps = 0; D.monthEntries(pm).forEach(e => { if (e.type === 'in' || (cur && Number(e.date.slice(8)) > d)) return; ps += e.amt; by[e.cat] = (by[e.cat] || 0) + e.amt });
-  if (!(ps > 0)) return null;
+  if (!(ps > 0) || m > ym(today())) return null; /* run 82: no compare card for a month that has not started (Jan showed 'Spent ₹450 less 👏') */
   const T = cur ? spTo(m, today()) : D.totals(m), diff = Math.round(T.sp - ps); /* run 65: this month counts spends up to today only (future-dated planned entries left out), same as the Home line and the coach */
   const ch = [...new Set(Object.keys(by).concat(Object.keys(T.by)))].map(k => [k, Math.round((T.by[k] || 0) - (by[k] || 0))]).filter(x => x[1] !== 0).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).slice(0, 3);
   return { diff, ch, sub: cur ? `${t('months_')[Number(m.slice(5)) - 1]} 1–${d}: ${rupee(T.sp)} · ${mo} 1–${pd}: ${rupee(ps)}` : '', cls: diff === 0 ? 'same' : diff < 0 ? 'down' : 'up', head: diff === 0 ? t('cmpSame') : diff < 0 ? t('cmpLess', rupee(-diff)) : t('cmpMore', rupee(diff)), title: cur ? t('cmpTitleD', mo, pd) : t('cmpTitle', mo) };
@@ -1406,7 +1406,7 @@ function festRepCard(m, sp) {
 V.report = () => {
   const { T, parts } = reportParts(monthSel), sav = T.inc - T.sp;
   return `<div class="ptitle"><h1>${esc(t('reportTitle'))}</h1></div>
-  <div class="mnav"><button type="button" id="mPrev" aria-label="previous">‹</button><b>${esc(monName(monthSel))}</b><button type="button" id="mNext" aria-label="next">›</button></div>
+  <div class="mnav"><button type="button" id="mPrev" aria-label="${esc(t('prevM'))}">‹</button><b>${esc(monName(monthSel))}</b><button type="button" id="mNext" aria-label="${esc(t('nextM'))}">›</button></div>
   <div class="card"><h2>⚖️ ${esc(t('incVsSp'))}</h2><div class="ivs" style="margin-top:8px"><div style="background:#DDF5E7"><small>${esc(t('income'))}</small><b>${rupee(T.inc)}</b></div><div style="background:#FFE9E6"><small>${esc(t('spent'))}</small><b>${rupee(T.sp)}</b></div></div>
   <div class="banner" style="cursor:default;margin-bottom:0;background:${sav >= 0 ? '#E3F4F1' : '#FFE9E6'};border-color:${sav >= 0 ? '#BFE3DC' : '#F5C6C0'}"><span class="e">${sav >= 0 ? '🌱' : '⚠️'}</span><span>${esc(sav >= 0 ? t('saving') : t('overspent'))}: <b>${rupee(Math.abs(sav))}</b></span></div></div>
   ${compareCard(monthSel)}
@@ -1710,7 +1710,7 @@ window.FMinstallGuide = install; window.FMics = icsFor; window.FMlnIcs = lnIcs;
 function setLang(l) { lang = l; store.set('lang', l); applyLang(); render() }
 function applyLang() {
   document.documentElement.lang = lang; $('#appName').textContent = t('appName'); $('#appTag').textContent = t('appTag'); document.title = t('appName');
-  $$('[data-w]').forEach(el => el.textContent = t(el.dataset.w)); $('#gearBtn').setAttribute('aria-label', t('settings'));
+  $$('[data-w]').forEach(el => el.textContent = t(el.dataset.w)); $('#gearBtn').setAttribute('aria-label', t('settings')); $('#back').setAttribute('aria-label', t('back')); $('#langBtn').setAttribute('aria-label', t('language')); /* run 82: screen-reader labels in her language */
   $('#langBtn').textContent = { kn: 'ಕನ್ನಡ', hi: 'हिंदी', en: 'English' }[lang];
 }
 $('#langBtn').onclick = () => setLang({ kn: 'hi', hi: 'en', en: 'kn' }[lang]);
