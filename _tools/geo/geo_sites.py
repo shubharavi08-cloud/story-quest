@@ -359,7 +359,7 @@ SITES["wow"] = {
          "jsonld": [WORG, {"@type": "WebSite", "name": "World of Wonders Studio", "url": W,
                            "inLanguage": LANGS, "publisher": {"@id": W + "#org"}}],
          "replace": [('<a href="books.html">Books</a> · <a href="',
-                      '<a href="books.html">Books</a> · <a href="about.html">About</a> · <a href="traditional-indian-games.html">Indian Games</a> · <a href="weekday-devotional-songs.html">Devotional Songs</a> · <a href="bhagavad-gita-stories-for-children.html">Gita Stories</a> · <a href="ayyappa.html">Ayyappa</a>')]},
+                      '<a href="books.html">Books</a> · <a href="traditional-indian-games.html">Indian Games</a> · <a href="weekday-devotional-songs.html">Devotional Songs</a> · <a href="bhagavad-gita-stories-for-children.html">Gita Stories</a> · <a href="ayyappa-stories.html">Ayyappa Stories</a> · <a href="')]},
         {"path": "about.html", "priority": 0.9, "jsonld": [faq_ld(FAQ)]},
         *[{"path": fn, "priority": 0.8, "jsonld": [faq_ld(d["faq"]), {"@type": "CollectionPage", "name": d["name"], "url": W + fn, "description": d["desc"], "inLanguage": LANGS, "publisher": {"@id": W + "#org"}}]} for fn, d in __import__("wow_hubs").HUBS.items()],
         {"path": "vedic-maths/index.html", "priority": 0.9,
