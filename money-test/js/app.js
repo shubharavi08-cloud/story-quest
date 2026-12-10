@@ -1715,7 +1715,13 @@ $('#gClose').onclick = () => { $('#guide').hidden = true };
 window.FMinstallGuide = install; window.FMics = icsFor; window.FMlnIcs = lnIcs;
 
 /* router */
-function setLang(l) { lang = l; store.set('lang', l); applyLang(); render() }
+/* run 86: switching language half-way through a form (Add spend: amount, category, note) wiped what she typed - keep typed boxes, picked chips and scroll */
+function keepForm() { const v = $('#view'), I = {}, O = []; if (!v) return null; v.querySelectorAll('input[id]:not([type=file]),textarea[id],select[id]').forEach(e => { I[e.id] = e.type === 'checkbox' || e.type === 'radio' ? e.checked : e.value }); v.querySelectorAll('[id]').forEach(c => { const o = c.querySelector(':scope > .on[data-v]'); if (o) O.push([c.id, o.dataset.v]) }); return { I, O, y: scrollY } }
+function keepBack(k) { if (!k) return; try {
+  k.O.forEach(([id, val]) => { const c = document.getElementById(id); if (!c || !$('#view').contains(c)) return; const o = [...c.children].find(x => x.dataset && x.dataset.v === val); if (o && !o.classList.contains('on')) o.click() });
+  Object.entries(k.I).forEach(([id, val]) => { const e = document.getElementById(id); if (!e || !$('#view').contains(e)) return; const ck = e.type === 'checkbox' || e.type === 'radio'; if ((ck ? e.checked : e.value) === val) return; if (ck) e.checked = val; else e.value = val; e.dispatchEvent(new Event('input', { bubbles: true })); e.dispatchEvent(new Event('change', { bubbles: true })) });
+  scrollTo(0, k.y) } catch (x) {} }
+function setLang(l) { const k = keepForm(); lang = l; store.set('lang', l); applyLang(); render(); keepBack(k) }
 function applyLang() {
   document.documentElement.lang = lang; $('#appName').textContent = t('appName'); $('#appTag').textContent = t('appTag'); document.title = t('appName');
   $$('[data-w]').forEach(el => el.textContent = t(el.dataset.w)); $('#gearBtn').setAttribute('aria-label', t('settings')); $('#back').setAttribute('aria-label', t('back')); $('#langBtn').setAttribute('aria-label', t('language')); /* run 82: screen-reader labels in her language */
