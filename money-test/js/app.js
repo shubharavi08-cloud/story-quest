@@ -1283,6 +1283,8 @@ const CALCS = {
 /* run 77: rate/years boxes - a phone keyboard comma decimal ('6,5') means 6.5, not 65 */
 const numF = (v, m) => { let x = String(v == null ? '' : v).replace(/[₹%\s]/g, ''); if (!m && /^\d*,\d{1,2}$/.test(x)) x = x.replace(',', '.'); return parseFloat(x.replace(/,/g, '')) };
 let calcJump = false;
+/* run 84: after Calculate, bring the answer box above the bottom bar (it sat under the bar at 320/360 px); never scroll its top under the header */
+function resShow(sel) { const o = document.querySelector(sel); if (!o) return; const tb = document.querySelector('#tabs'), hd = document.querySelector('header.top'), lim = (tb && tb.getClientRects().length ? tb.getBoundingClientRect().top : innerHeight) - 12, top = hd && hd.getClientRects().length ? hd.getBoundingClientRect().bottom + 8 : 8, r = o.getBoundingClientRect(); if (r.bottom > lim) scrollBy(0, Math.max(0, Math.min(r.bottom - lim, r.top - top))) }
 const CICON = { emi: '🏠', sip: '📈', goal: '🎯', fd: '🏦', rd: '🗓️', emg: '🛟', ret: '🧓', inf: '🛒', si: '➗', ci: '🔁' };
 const CNAME = { emi: 'cEmi', sip: 'cSip', goal: 'cGoal', fd: 'cFd', rd: 'cRd', emg: 'cEmg', ret: 'cRet', inf: 'cInf', si: 'cSi', ci: 'cCi' };
 V.calc = () => {
@@ -1296,7 +1298,7 @@ V.calc.mount = r => {
   r.querySelectorAll('#cT button').forEach(b => b.onclick = () => { calcTab = b.dataset.k; calcJump = true; render() });
   if (calcJump) { calcJump = false; const cd = r.querySelector('#cCard'), hd = document.querySelector('header.top'); scrollTo(0, Math.max(0, cd.getBoundingClientRect().top + scrollY - (hd ? hd.getBoundingClientRect().height : 0) - 10)) }
   const go = () => { const c = CALCS[calcTab], v = c.f.map((f, i) => numF(r.querySelector('#cv' + i).value, f[2] === 'm')); calcVals[calcTab] = v; const res = c.run(v); const box = r.querySelector('#cRes'); if (!res) { box.innerHTML = `<div class="res"><div class="say">${esc(t('needAmount'))}</div></div>`; return } const tot = res.split[0] + res.split[1]; box.innerHTML = `<div class="res" id="cOut"><div class="main">${esc(res.main[0])}<b>${esc(res.main[1])}</b></div><div class="grid">${res.grid.map(g => `<div>${esc(g[0])}<b>${esc(g[1])}</b></div>`).join('')}</div><div class="split"><i style="width:${(res.split[0] / tot * 100).toFixed(1)}%"></i><i style="width:${(res.split[1] / tot * 100).toFixed(1)}%"></i></div><div class="say">${esc(res.say)}</div></div>` };
-  r.querySelector('#cGo').onclick = go; r.querySelectorAll('.in').forEach(i => i.onkeydown = e => { if (e.key === 'Enter') go() }); go();
+  const goS = () => { go(); resShow('#cRes') }; r.querySelector('#cGo').onclick = goS; r.querySelectorAll('.in').forEach(i => i.onkeydown = e => { if (e.key === 'Enter') goS() }); go();
 };
 
 /* what-if planner (Stage C2) — 5 scenarios, line chart over the years; returns are assumptions */
@@ -1340,7 +1342,7 @@ V.whatif.mount = r => {
   r.querySelectorAll('#wT button').forEach(b => b.onclick = () => { wiTab = b.dataset.k; wiJump = true; render() });
   if (wiJump) { wiJump = false; const cd = r.querySelector('#wCard'), hd = document.querySelector('header.top'); scrollTo(0, Math.max(0, cd.getBoundingClientRect().top + scrollY - (hd ? hd.getBoundingClientRect().height : 0) - 10)) }
   const go = () => { const c = WHATIF[wiTab], v = c.f.map((f, i) => numF(r.querySelector('#wv' + i).value, f[2] === 'm')); wiVals[wiTab] = v; const res = c.run(v); const box = r.querySelector('#wRes'); if (!res) { box.innerHTML = `<div class="res"><div class="say">${esc(t('needAmount'))}</div></div>`; return } box.innerHTML = `<div class="res" id="wOut"><div class="main">${esc(res.main[0])}<b>${esc(res.main[1])}</b></div><div class="grid">${res.grid.map(g => `<div>${esc(g[0])}<b>${esc(g[1])}</b></div>`).join('')}</div>${res.chart}<div class="say">${esc(res.say)}</div></div>` };
-  r.querySelector('#wGo').onclick = go; r.querySelectorAll('.in').forEach(i => i.onkeydown = e => { if (e.key === 'Enter') go() }); go();
+  const goS = () => { go(); resShow('#wRes') }; r.querySelector('#wGo').onclick = goS; r.querySelectorAll('.in').forEach(i => i.onkeydown = e => { if (e.key === 'Enter') goS() }); go();
 };
 
 /* report */
