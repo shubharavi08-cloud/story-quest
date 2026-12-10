@@ -67,7 +67,7 @@ let festMap = null; const festById = id => { if (!id) return null; if (!festMap)
 let toastT;
 /* run 76: with a sheet open, the toast sits just above the sheet (or at the top if the sheet is tall) so it never covers the PIN box or the question being asked */
 function tPos() { const el = $('#toast'), s = $('#sheet'); if (s.hidden) { el.style.top = el.style.bottom = ''; return } const top = s.getBoundingClientRect().top, h = el.offsetHeight || 48; if (top >= h + 16) { el.style.top = ''; el.style.bottom = Math.round(innerHeight - top + 8) + 'px' } else { el.style.bottom = 'auto'; el.style.top = 'calc(8px + env(safe-area-inset-top))' } }
-function toast(msg) { if (Date.now() - fullAt < 6000) return; const el = $('#toast'); el.textContent = msg; el.dataset.w = ['needName', 'needAmount', 'amtMax'].some(k => t(k) === msg) ? '1' : ''; el.classList.remove('act'); el.classList.add('show'); tPos(); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 2600) }
+function toast(msg) { if (Date.now() - fullAt < 6000) return; const el = $('#toast'); el.textContent = msg; el.dataset.w = ['needName', 'needAmount', 'amtMax', 'emiMore'].some(k => t(k) === msg) ? '1' : ''; el.classList.remove('act'); el.classList.add('show'); tPos(); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 2600) }
 function toastUndo(msg, fn) { if (Date.now() - fullAt < 6000) return; const el = $('#toast'); el.textContent = msg + ' '; el.dataset.w = ''; const b = document.createElement('button'); b.type = 'button'; b.className = 'undo'; b.id = 'undoB'; b.textContent = t('undo'); b.onclick = () => { clearTimeout(toastT); el.classList.remove('show', 'act'); fn() }; el.appendChild(b); el.classList.add('show', 'act'); tPos(); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show', 'act'), 5000) }
 /* run 78: a 'please type a name/amount' warning goes away once she types, saves or moves on - it no longer stays over the next screen */
 function warnOff() { const el = $('#toast'); if (el.dataset.w === '1' && el.classList.contains('show')) { clearTimeout(toastT); el.classList.remove('show'); el.dataset.w = '' } }
@@ -1159,6 +1159,7 @@ function billForm(id, pre) {
       if (!(rec.rg && rep === 'monthly')) delete rec.rg;
       if (!(rec.gl && rep === 'monthly')) delete rec.gl;
       rec.emi = cat === 'emi' ? { total: parseInt(s.querySelector('#bET').value, 10) || 0, paid: parseInt(s.querySelector('#bEP').value, 10) || 0 } : null;
+      if (rec.emi && rec.emi.total > 0 && rec.emi.paid > rec.emi.total) { toast(t('emiMore')); const ep = s.querySelector('#bEP'); ep.focus(); ep.select && ep.select(); return } /* run 81: a typo (paid 30 of 24) silently ended the EMI reminder */
       const L = D.bills(); const i = L.findIndex(x => x.id === rec.id); if (i >= 0) L[i] = rec; else L.push(rec); if (!store.set('bills', L)) return; closeSheet(); toast(!b.id && rec.rg ? t('rgBillOk', name) : !b.id && rec.gl ? t('gRemOk', rec.day) : t('saved') + ' ✔'); render();
     };
     const d = s.querySelector('#bDel'); if (d) d.onclick = async () => { if (await ask(t('delAsk'), t('del'), true)) { store.set('bills', D.bills().filter(x => x.id !== id)); render() } };
