@@ -663,12 +663,14 @@ V.hcheck = () => {
   const last = hcSaved();
   return `<div class="ptitle"><h1>🩺 ${esc(t('hcTitle'))}</h1></div>
   <div class="card hcin" id="hcIntro"><div class="hcart" aria-hidden="true"><span>🩺</span><span>💰</span><span>❤️</span></div><p class="lead">${esc(t('hcIntro'))}</p>
-  <ul class="hcpts">${t('hcPts').map((x, i) => `<li><span>${['⏱️', '🔒', 'ℹ️'][i]}</span>${esc(x)}</li>`).join('')}</ul>
   <button class="btn gold full" id="hcStart" type="button">${esc(last ? t('hcAgain') : t('hcStart'))} ›</button>
-  ${last ? `<button class="btn line full" id="hcLast" type="button" style="margin-top:10px">${esc(t('hcSeeLast'))}</button><p class="hclast" id="hcLastTx">${esc(hcSub())}</p>` : ''}</div>`;
+  ${last ? `<button class="btn line full" id="hcLast" type="button" style="margin-top:10px">${esc(t('hcSeeLast'))}</button><p class="hclast" id="hcLastTx">${esc(hcSub())}</p>` : ''}
+  <ul class="hcpts aft">${t('hcPts').map((x, i) => `<li><span>${['⏱️', '🔒', 'ℹ️'][i]}</span>${esc(x)}</li>`).join('')}</ul></div>`;
 };
+/* run 85: a long question on a small phone (320 px kn/hi) put option D under the bottom bar; scroll just enough (never the question top under the header) */
+function hcShow() { const o = document.querySelectorAll('#hcOpts .hco'), cd = document.querySelector('#hcQ .hcard'); if (!o.length || !cd) return; const tb = document.querySelector('#tabs'), hd = document.querySelector('header.top'), lim = (tb && tb.getClientRects().length ? tb.getBoundingClientRect().top : innerHeight) - 12, tp = hd && hd.getClientRects().length ? hd.getBoundingClientRect().bottom + 8 : 8, b = o[o.length - 1].getBoundingClientRect().bottom; if (b > lim) scrollBy(0, Math.max(0, Math.min(b - lim, cd.getBoundingClientRect().top - tp))) }
 V.hcheck.mount = r => {
-  const N = t('hcQ').length, top = () => scrollTo(0, 0);
+  const N = t('hcQ').length, top = () => { scrollTo(0, 0); if (hcI >= 0 && hcI < N) hcShow() };
   const st = r.querySelector('#hcStart'); if (st) st.onclick = () => { hcA = []; hcI = 0; render(); top() };
   const ls = r.querySelector('#hcLast'); if (ls) ls.onclick = () => { hcA = hcSaved().a.slice(); hcI = N; render(); top() };
   r.querySelectorAll('#hcOpts .hco').forEach(b => b.onclick = () => {
