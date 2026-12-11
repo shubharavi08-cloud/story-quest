@@ -1738,10 +1738,11 @@ function keepBack(k) { if (!k) return; try {
 function setLang(l) { const k = keepForm(); lang = l; store.set('lang', l); applyLang(); render(); keepBack(k) }
 function applyLang() {
   document.documentElement.lang = lang; $('#appName').textContent = t('appName'); $('#appTag').textContent = t('appTag'); document.title = t('appName');
-  $$('[data-w]').forEach(el => el.textContent = t(el.dataset.w)); $('#gearBtn').setAttribute('aria-label', t('settings')); $('#back').setAttribute('aria-label', t('back')); $('#langBtn').setAttribute('aria-label', t('language')); /* run 82: screen-reader labels in her language */
+  $$('[data-w]').forEach(el => el.textContent = t(el.dataset.w)); $('#gearBtn').setAttribute('aria-label', t('settings')); $('#back').setAttribute('aria-label', t('back')); $('#tabs').setAttribute('aria-label', t('navLbl')); $('#langBtn').setAttribute('aria-label', t('language')); /* run 82: screen-reader labels in her language */
   $('#langBtn').textContent = { kn: 'ಕನ್ನಡ', hi: 'हिंदी', en: 'English' }[lang];
 }
 $('#langBtn').onclick = () => setLang({ kn: 'hi', hi: 'en', en: 'kn' }[lang]);
+$('#skipLink').onclick = e => { e.preventDefault(); const v = $('#view'); v.focus({ preventScroll: false }) };
 $('#back').onclick = () => history.length > 1 ? history.back() : (location.hash = '#home');
 const TOP = ['home', 'money', 'add', 'goals', 'learn'];
 const PARENT = { entries: 'money', budget: 'money', bills: 'money', report: 'money', more: 'money', lend: 'money', calc: 'learn', whatif: 'learn', hcheck: 'learn', mtest: 'learn', coach: 'learn', chal: 'goals', kids: 'goals', privacy: 'money', terms: 'money' };
@@ -1754,7 +1755,7 @@ function render() { warnOff();
   if (cur !== 'entries') { entQ = ''; entC = 'all'; entP = 'all' }
   const v = $('#view'); v.innerHTML = V[cur](arg); V[cur].mount && V[cur].mount(v, arg);
   fitAmts(v);
-  $$('#tabs a').forEach(a => a.classList.toggle('on', a.dataset.t === (PARENT[cur] || cur)));
+  $$('#tabs a').forEach(a => { const on = a.dataset.t === (PARENT[cur] || cur); a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current') }); /* run 88: screen readers hear which tab is open */
   $('#back').hidden = kid ? cur === 'kid' : TOP.includes(cur);
 }
 /* run 71: big amounts (lakhs) in small summary boxes shrink to fit, never cut with '...' */
