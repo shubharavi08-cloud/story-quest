@@ -65,12 +65,17 @@ let festMap = null; const festById = id => { if (!id) return null; if (!festMap)
 
 /* toast, sheet, confirm */
 let toastT;
-function toast(msg) { if (Date.now() - fullAt < 6000) return; const el = $('#toast'); el.textContent = msg; el.classList.remove('act'); el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 2600) }
-function toastUndo(msg, fn) { if (Date.now() - fullAt < 6000) return; const el = $('#toast'); el.textContent = msg + ' '; const b = document.createElement('button'); b.type = 'button'; b.className = 'undo'; b.id = 'undoB'; b.textContent = t('undo'); b.onclick = () => { clearTimeout(toastT); el.classList.remove('show', 'act'); fn() }; el.appendChild(b); el.classList.add('show', 'act'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show', 'act'), 5000) }
+/* run 76: with a sheet open, the toast sits just above the sheet (or at the top if the sheet is tall) so it never covers the PIN box or the question being asked */
+function tPos() { const el = $('#toast'), s = $('#sheet'); if (s.hidden) { el.style.top = el.style.bottom = ''; return } const top = s.getBoundingClientRect().top, h = el.offsetHeight || 48; if (top >= h + 16) { el.style.top = ''; el.style.bottom = Math.round(innerHeight - top + 8) + 'px' } else { el.style.bottom = 'auto'; el.style.top = 'calc(8px + env(safe-area-inset-top))' } }
+function toast(msg) { if (Date.now() - fullAt < 6000) return; const el = $('#toast'); el.textContent = msg; el.dataset.w = ['needName', 'needAmount', 'amtMax', 'emiMore'].some(k => t(k) === msg) ? '1' : ''; el.classList.remove('act'); el.classList.add('show'); tPos(); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 2600) }
+function toastUndo(msg, fn) { if (Date.now() - fullAt < 6000) return; const el = $('#toast'); el.textContent = msg + ' '; el.dataset.w = ''; const b = document.createElement('button'); b.type = 'button'; b.className = 'undo'; b.id = 'undoB'; b.textContent = t('undo'); b.onclick = () => { clearTimeout(toastT); el.classList.remove('show', 'act'); fn() }; el.appendChild(b); el.classList.add('show', 'act'); tPos(); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show', 'act'), 5000) }
+/* run 78: a 'please type a name/amount' warning goes away once she types, saves or moves on - it no longer stays over the next screen */
+function warnOff() { const el = $('#toast'); if (el.dataset.w === '1' && el.classList.contains('show')) { clearTimeout(toastT); el.classList.remove('show'); el.dataset.w = '' } }
+document.addEventListener('input', e => { if (e.target && e.target.matches && e.target.matches('input,textarea,select')) warnOff() }, true);
 let askedPersist = false;
 function keepSafe() { if (askedPersist) return; askedPersist = true; try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(p => p || navigator.storage.persist()).catch(() => {}) } catch (e) {} }
-function sheet(html, onMount) { const s = $('#sheet'); s.innerHTML = '<div class="grab"></div>' + html; s.hidden = false; $('#sheetBg').hidden = false; s.scrollTop = 0; onMount && onMount(s); return s }
-function closeSheet() { $('#sheet').hidden = true; $('#sheetBg').hidden = true; $('#sheet').innerHTML = '' }
+function sheet(html, onMount) { const s = $('#sheet'); s.innerHTML = '<div class="grab"></div>' + html; s.hidden = false; $('#sheetBg').hidden = false; s.scrollTop = 0; onMount && onMount(s); tPos(); return s }
+function closeSheet() { warnOff(); $('#sheet').hidden = true; $('#sheetBg').hidden = true; $('#sheet').innerHTML = ''; tPos() }
 function ask(msg, yesLabel, danger) { return new Promise(res => { sheet(`<h3 style="margin-bottom:10px">${esc(msg)}</h3><div class="btns"><button class="btn line" id="aN" type="button">${esc(t('no'))}</button><button class="btn ${danger ? 'red' : ''}" id="aY" type="button">${esc(yesLabel || t('yes'))}</button></div>`, s => { s.querySelector('#aN').onclick = () => { closeSheet(); res(false) }; s.querySelector('#aY').onclick = () => { closeSheet(); res(true) } }) }) }
 $('#sheetBg').onclick = closeSheet;
 
@@ -285,7 +290,7 @@ V.home = () => {
   ${monthEndCard()}
   ${regularsCard()}
   ${nudgeCard()}
-  ${needBk ? `<div class="banner" id="bkBan"><span class="e">💾</span><span>${esc(t('backupDue'))}</span></div>` : ''}
+  ${needBk ? `<button class="banner" id="bkBan" type="button"><span class="e" aria-hidden="true">💾</span><span>${esc(t('backupDue'))}</span></button>` : ''}
   <div class="tiles">
     <a class="tile" href="#add"><span class="ic c1">➖</span>${esc(t('qSpend'))}</a>
     <a class="tile" href="#add/in"><span class="ic c2">➕</span>${esc(t('qIncome'))}</a>
@@ -299,10 +304,10 @@ V.home = () => {
     ${bills.length ? bills.map(x => `<div class="row"><div class="ci" style="background:${catInfo(x.b.cat)[2]}">${catInfo(x.b.cat)[1]}</div><div class="tx"><b>${esc(x.b.name)}</b><small><span class="nwr">${rupee(x.b.amt)}</span> · <span class="nwr">${esc(dayLabel(x.due))}</span></small></div>${dueChip(x.due)}</div>`).join('') : `<div class="empty">${esc(t('noDue'))}</div>`}
   </div>
   <div class="card"><h2>🕘 <span class="sp">${esc(t('recent'))}</span><a href="#entries">${esc(t('seeAll'))} ›</a></h2>
-    ${recent.length ? recent.map(rowEntry).join('') : `<div class="empty"><span class="e">📝</span>${esc(t('noEntries'))}<div style="margin-top:10px"><button class="btn line sm" id="sampleBtn" type="button">${esc(t('sample'))}</button></div></div>`}
+    ${recent.length ? recent.map(rowEntry).join('') : `<div class="empty"><span class="e">📝</span>${esc(t('noEntries'))}<div class="fstb"><button class="btn line sm" id="sampleBtn" type="button">${esc(t('sample'))}</button>${D.entries().length || D.bills().length || D.goals().length ? '' : `<button class="btn line sm" id="homeRs" type="button"><span aria-hidden="true">📂</span> ${esc(t('restore'))}</button>`}</div></div>`}
   </div>${lgFoot()}`;
 };
-V.home.mount = r => { bindEntryRows(r); dashMount(r); r.querySelectorAll('[data-fhome]').forEach(b => b.onclick = () => festOpen(b.dataset.fhome)); const mx = r.querySelector('#mEndX'); if (mx) mx.onclick = () => { if (meHide()) render() }; const mg = r.querySelector('#mEndG'); if (mg) mg.onclick = () => meGoal(Number(mg.dataset.amt)); const rx = r.querySelector('#rgX'); if (rx) rx.onclick = () => { if (rgHide()) render() }; r.querySelectorAll('[data-rg]').forEach(b => b.onclick = () => rgAdd(b.dataset.rg)); r.querySelectorAll('[data-rgb]').forEach(b => b.onclick = () => rgBill(b.dataset.rgb)); const nn = r.querySelector('#nudgeNone'); if (nn) nn.onclick = markNoSpend; const b = r.querySelector('#bkBan'); if (b) b.onclick = backup; const s = r.querySelector('#sampleBtn'); if (s) s.onclick = addSample; const c = r.querySelector('#homeCopyB'); if (c) c.onclick = () => { const m = ym(today()), all = D.budgets(), pv = all[shiftMonth(m, -1)]; if (!pv) return; all[m] = Object.assign({}, pv); store.set('budgets', all); toast(t('saved') + ' ✔'); render() } };
+V.home.mount = r => { bindEntryRows(r); dashMount(r); r.querySelectorAll('[data-fhome]').forEach(b => b.onclick = () => festOpen(b.dataset.fhome)); const mx = r.querySelector('#mEndX'); if (mx) mx.onclick = () => { if (meHide()) render() }; const mg = r.querySelector('#mEndG'); if (mg) mg.onclick = () => meGoal(Number(mg.dataset.amt)); const rx = r.querySelector('#rgX'); if (rx) rx.onclick = () => { if (rgHide()) render() }; r.querySelectorAll('[data-rg]').forEach(b => b.onclick = () => rgAdd(b.dataset.rg)); r.querySelectorAll('[data-rgb]').forEach(b => b.onclick = () => rgBill(b.dataset.rgb)); const nn = r.querySelector('#nudgeNone'); if (nn) nn.onclick = markNoSpend; const b = r.querySelector('#bkBan'); if (b) b.onclick = backup; const s = r.querySelector('#sampleBtn'); if (s) s.onclick = addSample; const hr = r.querySelector('#homeRs'); if (hr) hr.onclick = () => $('#restoreFile').click(); const c = r.querySelector('#homeCopyB'); if (c) c.onclick = () => { const m = ym(today()), all = D.budgets(), pv = all[shiftMonth(m, -1)]; if (!pv) return; all[m] = Object.assign({}, pv); store.set('budgets', all); toast(t('saved') + ' ✔'); render() } };
 
 /* My Money hub (Stage B1): month summary + entries, budget, bills, report */
 V.money = () => {
@@ -389,8 +394,8 @@ V.chal.mount = (r, arg) => {
     const upd = () => { if (gl) gl.textContent = t('chGoalLine', rupee((num() || 0) * C.CHN[k][0])); r.querySelectorAll('#chAm .chip').forEach(b => b.classList.toggle('on', Number(b.dataset.v) === num())) };
     r.querySelectorAll('#chAm .chip').forEach(b => b.onclick = () => { amt.value = b.dataset.v; upd() });
     if (amt) amt.addEventListener('input', upd);
-    go.onclick = () => { const a = num(); if (amt && !(a > 0 && a <= 100000)) return toast(t('needAmount')); const who = r.querySelector('#chWho'); const nm = who ? who.value.trim() : '';
-      if (who && !nm) return toast(t('needName'));
+    go.onclick = () => { const a = num(); if (amt && !(a > 0 && a <= 100000)) { toast(t('needAmount')); amt.focus(); return } const who = r.querySelector('#chWho'); const nm = who ? who.value.trim() : '';
+      if (who && !nm) { toast(t('needName')); who.focus(); return }
       const d = chData(); d.act[k] = { start: today(), amt: amt ? Math.round(a * 100) / 100 : 0, who: nm, ticks: [] }; chPut(d); keepSafe(); render(); scrollTo(0, 0) };
     return;
   }
@@ -421,9 +426,11 @@ function chNw(d) {
   <div class="card hctip" id="nwTip"><h2>💡 ${esc(t('nwTipH'))}</h2><p>${esc(t('nwTip'))}</p></div>
   <div class="btns"><button class="btn line" id="nwAgain" type="button">↻ ${esc(t('nwAgain'))}</button><a class="btn gold" href="#chal" id="nwBack">🏆 ${esc(t('chTitle'))}</a></div>`;
 }
+/* run 83: after an answer, bring the answer box + Next button above the bottom bar (at 320 px Next sat under it) */
+function nwShow() { const nx = document.querySelector('#nwNext'), tb = document.querySelector('#tabs'); if (!nx) return; const lim = (tb && tb.getClientRects().length ? tb.getBoundingClientRect().top : innerHeight) - 12, b = nx.getBoundingClientRect().bottom; if (b > lim) scrollBy(0, b - lim) }
 function chNwMount(r) {
   const L = t('nwItems'), N = L.length;
-  r.querySelectorAll('#nwB button').forEach(b => b.onclick = () => { if (nwA[nwJ] !== undefined) return; nwA[nwJ] = Number(b.dataset.v); render() });
+  r.querySelectorAll('#nwB button').forEach(b => b.onclick = () => { if (nwA[nwJ] !== undefined) return; nwA[nwJ] = Number(b.dataset.v); render(); nwShow() });
   const nx = r.querySelector('#nwNext'); if (nx) nx.onclick = () => { nwJ++;
     if (nwJ >= N) { const R = nwA.filter((x, i) => x === L[i][2]).length, d = chData(); if (!d.nw || R > d.nw.b) { d.nw = { b: R, at: today() }; chPut(d) } }
     render(); scrollTo(0, 0) };
@@ -608,7 +615,9 @@ function coachInput() {
 function coTipText(tp) { const a = tp.a.slice(); if (['tOver', 'tNear', 'tBigCat'].includes(tp.k)) a[0] = catName(a[0]); if (['tOver', 'tMinus', 'tUp', 'tDown'].includes(tp.k)) { const i = tp.k === 'tOver' ? 1 : 0; a[i] = rupee(a[i]) } return t(tp.k, ...a) }
 function coItems() {
   const L = CO[lang] || CO.en, q = coQ.trim().toLowerCase(), out = [];
-  CO.T.forEach(([id, emo]) => { if (coTopic !== 'all' && coTopic !== id) return; L.items[id].forEach((qa, i) => { if (!q || (qa[0] + ' ' + qa[1]).toLowerCase().includes(q)) out.push({ id: id + '-' + i, emo, q: qa[0], a: qa[1] }) }) });
+  /* run 83: in kn/hi an English word ('gold', 'pension') also finds the same answer (many type English words); the answer stays in her language */
+  const has = (id, i, qa) => (qa[0] + ' ' + qa[1]).toLowerCase().includes(q) || (L !== CO.en && CO.en.items[id] && CO.en.items[id][i] && (CO.en.items[id][i][0] + ' ' + CO.en.items[id][i][1]).toLowerCase().includes(q));
+  CO.T.forEach(([id, emo]) => { if (coTopic !== 'all' && coTopic !== id) return; L.items[id].forEach((qa, i) => { if (!q || has(id, i, qa)) out.push({ id: id + '-' + i, emo, q: qa[0], a: qa[1] }) }) });
   return out;
 }
 function coList() { const L = coItems(); return L.length ? L.map(x => `<details class="coq" id="coq-${x.id}"><summary><span class="ce">${x.emo}</span><span class="qt">${esc(x.q)}</span></summary><p>${esc(x.a)}</p></details>`).join('') : `<p class="empty" id="coNone">${esc(t('coNone'))}</p>` }
@@ -654,12 +663,14 @@ V.hcheck = () => {
   const last = hcSaved();
   return `<div class="ptitle"><h1>🩺 ${esc(t('hcTitle'))}</h1></div>
   <div class="card hcin" id="hcIntro"><div class="hcart" aria-hidden="true"><span>🩺</span><span>💰</span><span>❤️</span></div><p class="lead">${esc(t('hcIntro'))}</p>
-  <ul class="hcpts">${t('hcPts').map((x, i) => `<li><span>${['⏱️', '🔒', 'ℹ️'][i]}</span>${esc(x)}</li>`).join('')}</ul>
   <button class="btn gold full" id="hcStart" type="button">${esc(last ? t('hcAgain') : t('hcStart'))} ›</button>
-  ${last ? `<button class="btn line full" id="hcLast" type="button" style="margin-top:10px">${esc(t('hcSeeLast'))}</button><p class="hclast" id="hcLastTx">${esc(hcSub())}</p>` : ''}</div>`;
+  ${last ? `<button class="btn line full" id="hcLast" type="button" style="margin-top:10px">${esc(t('hcSeeLast'))}</button><p class="hclast" id="hcLastTx">${esc(hcSub())}</p>` : ''}
+  <ul class="hcpts aft">${t('hcPts').map((x, i) => `<li><span>${['⏱️', '🔒', 'ℹ️'][i]}</span>${esc(x)}</li>`).join('')}</ul></div>`;
 };
+/* run 85: a long question on a small phone (320 px kn/hi) put option D under the bottom bar; scroll just enough (never the question top under the header) */
+function hcShow() { const o = document.querySelectorAll('#hcOpts .hco'), cd = document.querySelector('#hcQ .hcard'); if (!o.length || !cd) return; const tb = document.querySelector('#tabs'), hd = document.querySelector('header.top'), lim = (tb && tb.getClientRects().length ? tb.getBoundingClientRect().top : innerHeight) - 12, tp = hd && hd.getClientRects().length ? hd.getBoundingClientRect().bottom + 8 : 8, b = o[o.length - 1].getBoundingClientRect().bottom; if (b > lim) scrollBy(0, Math.max(0, Math.min(b - lim, cd.getBoundingClientRect().top - tp))) }
 V.hcheck.mount = r => {
-  const N = t('hcQ').length, top = () => scrollTo(0, 0);
+  const N = t('hcQ').length, top = () => { scrollTo(0, 0); if (hcI >= 0 && hcI < N) hcShow() };
   const st = r.querySelector('#hcStart'); if (st) st.onclick = () => { hcA = []; hcI = 0; render(); top() };
   const ls = r.querySelector('#hcLast'); if (ls) ls.onclick = () => { hcA = hcSaved().a.slice(); hcI = N; render(); top() };
   r.querySelectorAll('#hcOpts .hco').forEach(b => b.onclick = () => {
@@ -833,7 +844,7 @@ function entryForm(e, presetType, presetEv) {
     <label class="f">${esc(t('payBy'))}</label><div class="chips" id="fPay">${['cash', 'upi', 'card'].map(p => `<button type="button" class="chip ${pay === p ? 'on' : ''}" data-v="${p}">${esc(t(p))}</button>`).join('')}</div>
     <div class="two"><div><label class="f" for="fDate">${esc(t('date'))}</label><input class="in" type="date" id="fDate" value="${esc(e.date)}"></div><div><label class="f" for="fNote">${esc(t('note'))}</label><input class="in" id="fNote" maxlength="60" placeholder="${esc(t('notePh'))}" value="${esc(e.note || '')}"></div></div>
     <div id="fEvBox" hidden></div>
-    <div class="btns">${isNew ? '' : `<button class="btn red" id="fDel" type="button">${esc(t('del'))}</button>`}<button class="btn gold" id="fSave" type="button">✔ ${esc(t('save'))}</button></div>`;
+    <div class="btns stick">${isNew ? '' : `<button class="btn red" id="fDel" type="button">${esc(t('del'))}</button>`}<button class="btn gold" id="fSave" type="button">✔ ${esc(t('save'))}</button></div>`;
   return { html, mount(root, done) {
     let newEmo = MYEMO[0];
     const drawCats = () => {
@@ -888,7 +899,7 @@ function entryForm(e, presetType, presetEv) {
     const del = root.querySelector('#fDel'); if (del) del.onclick = async () => { if (await ask(t('delAsk'), t('del'), true)) { store.set('entries', D.entries().filter(x => x.id !== e.id)); render() } };
   } };
 }
-V.add = (arg) => { const f = entryForm(null, arg === 'in' ? 'in' : 'sp'); V.add._f = f; return `<div class="ptitle"><h1>${esc(arg === 'in' ? t('qIncome') : t('qSpend'))}</h1></div><div class="card">${f.html}</div>` };
+V.add = (arg) => { const f = entryForm(null, arg === 'in' ? 'in' : 'sp'); V.add._f = f; return `<div class="ptitle"><h1>${esc(arg === 'in' ? t('qIncome') : t('qSpend'))}</h1></div><div class="card addc">${f.html}</div>` };
 V.add.mount = r => { V.add._f.mount(r, () => { location.hash = '#home' }); setTimeout(() => { const a = r.querySelector('#fAmt'); a && a.focus() }, 50) };
 function openEntry(id) { const e = D.entries().find(x => x.id === id); if (!e) return; const f = entryForm(e); sheet(`<h3>${esc(t('edit'))}</h3>${f.html}`, s => f.mount(s, () => { closeSheet(); render() })) }
 
@@ -910,7 +921,7 @@ V.entries = () => {
   const cLbl = k => k === '__in' ? '💰 ' + t('income') : catInfo(k, false)[1] + ' ' + catName(k, false);
   const chip = (row, k, lbl, sel) => `<button type="button" class="chip${sel ? ' on' : ''}" data-${row}="${esc(k)}" aria-pressed="${sel}">${esc(lbl)}</button>`;
   return `<div class="ptitle"><h1>${esc(t('entries'))}</h1></div>
-  <div class="mnav"><button type="button" id="mPrev" aria-label="previous">‹</button><b>${esc(monName(monthSel))}</b><button type="button" id="mNext" aria-label="next">›</button></div>
+  <div class="mnav"><button type="button" id="mPrev" aria-label="${esc(t('prevM'))}">‹</button><b>${esc(monName(monthSel))}</b><button type="button" id="mNext" aria-label="${esc(t('nextM'))}">›</button></div>
   <div class="ivs"><div style="background:#FFE9E6"><small>${esc(t('spent'))}</small><b>${rupee(T.sp)}</b></div><div style="background:#DDF5E7"><small>${esc(t('income'))}</small><b>${rupee(T.inc)}</b></div></div>
   <input class="in" id="eQ" placeholder="🔍 ${esc(t('search'))}" value="${esc(entQ)}" style="margin-top:10px">
   ${O.cats.length ? `<div class="chips cochips efc" id="efC" role="group" aria-label="${esc(t('category'))}">${chip('c', 'all', t('coAll'), entC === 'all')}${O.cats.map(k => chip('c', k, cLbl(k), entC === k)).join('')}</div>` : ''}
@@ -971,7 +982,7 @@ function festForm(id) {
   <label class="f" for="fbN">${esc(t('fbName'))}</label><div class="fnm"><span class="ci" id="fbE" aria-hidden="true">${esc(em)}</span><input class="in" id="fbN" maxlength="30" placeholder="${esc(t('fbNamePh'))}" value="${esc(f.name)}"></div>
   <label class="f" for="fbA">${esc(t('fbAmt'))}</label><div class="amt"><span>₹</span><input id="fbA" data-money inputmode="numeric" autocomplete="off" placeholder="0" value="${f.amt === '' ? '' : esc(fmtMoneyStr(f.amt))}"></div>
   <div class="two"><div><label class="f" for="fbF">${esc(t('fbFrom'))}</label><input class="in" type="date" id="fbF" value="${esc(f.from)}"></div><div><label class="f" for="fbT">${esc(t('fbTo'))}</label><input class="in" type="date" id="fbT" value="${esc(f.to)}"></div></div>
-  <div class="btns">${id ? `<button class="btn red" id="fbDel" type="button">${esc(t('del'))}</button>` : ''}<button class="btn gold" id="fbS" type="button">✔ ${esc(t('save'))}</button></div>`, s => {
+  <div class="btns stick">${id ? `<button class="btn red" id="fbDel" type="button">${esc(t('del'))}</button>` : ''}<button class="btn gold" id="fbS" type="button">✔ ${esc(t('save'))}</button></div>`, s => {
     s.querySelectorAll('#fbPre .qchip').forEach(b => b.onclick = () => { const p = FPRE.find(x => x[0] === b.dataset.p); em = p[1]; s.querySelector('#fbE').textContent = em; const n = s.querySelector('#fbN'); n.value = p[0] === 'other' ? '' : t('fbPre')[p[0]] + ' ' + today().slice(0, 4); s.querySelectorAll('#fbPre .qchip').forEach(x => x.classList.toggle('on', x === b)); n.focus() });
     s.querySelector('#fbS').onclick = () => {
       const name = s.querySelector('#fbN').value.replace(/\s+/g, ' ').trim(), amt = Math.round(parseFloat(String(s.querySelector('#fbA').value).replace(/[,₹\s]/g, ''))), from = s.querySelector('#fbF').value, to = s.querySelector('#fbT').value;
@@ -986,21 +997,26 @@ function festForm(id) {
     const d = s.querySelector('#fbDel'); if (d) d.onclick = async () => { if (await ask(t('fbDelAsk'), t('del'), true)) { store.set('fest', D.fests().filter(x => x.id !== id)); store.set('entries', D.entries().map(e => { if (e.ev === id) { const c = Object.assign({}, e); delete c.ev; return c } return e })); render() } };
   });
 }
+const budBar = (sp, lim) => { const lv = C.budgetLevel(sp, lim), p = lim > 0 ? Math.min(100, sp / lim * 100) : 0; return `<div class="meter"><i class="${lv}" style="width:${lim > 0 ? p : 0}%"></i></div><div class="sub"><span>${esc(t('spent'))} ${rupee(sp)}</span>${lim > 0 ? (sp > lim ? `<span class="over">${esc(t('over'))} ${rupee(sp - lim)}</span>` : `<span>${esc(t('remain'))} ${rupee(lim - sp)}</span>`) : '<span></span>'}</div>` };
+const budTot = (m, sp, btot) => `<div class="top2"><div class="ci" style="background:var(--gold-soft)">💰</div><b>${esc(t('totalBudget'))}</b><b id="bTot" style="flex:0 0 auto;font-size:20px">${rupee(btot)}</b></div>${budBar(sp, btot)}${btot > 0 && m === ym(today()) ? bdLine(btot - sp) : ''}`;
 V.budget = () => {
   const m = monthSel, T = D.totals(m), B = D.budgetFor(m) || {}, prev = D.budgetFor(shiftMonth(m, -1));
   const btot = Object.values(B).reduce((a, b) => a + (Number(b) || 0), 0);
   const AC = spCats(), cats = AC.filter(c => B[c[0]] > 0 || T.by[c[0]] > 0).concat(AC.filter(c => !(B[c[0]] > 0 || T.by[c[0]] > 0)));
-  const bar = (sp, lim) => { const lv = C.budgetLevel(sp, lim), p = lim > 0 ? Math.min(100, sp / lim * 100) : 0; return `<div class="meter"><i class="${lv}" style="width:${lim > 0 ? p : 0}%"></i></div><div class="sub"><span>${esc(t('spent'))} ${rupee(sp)}</span>${lim > 0 ? (sp > lim ? `<span class="over">${esc(t('over'))} ${rupee(sp - lim)}</span>` : `<span>${esc(t('remain'))} ${rupee(lim - sp)}</span>`) : '<span></span>'}</div>` };
+  const bar = budBar;
   return `<div class="ptitle"><h1>${esc(t('budgetTitle'))}</h1><p>${esc(t('budgetSub'))}</p></div>
-  <div class="mnav"><button type="button" id="mPrev" aria-label="previous">‹</button><b>${esc(monName(m))}</b><button type="button" id="mNext" aria-label="next">›</button></div>
-  <div class="card"><div class="bud"><div class="top2"><div class="ci" style="background:var(--gold-soft)">💰</div><b>${esc(t('totalBudget'))}</b><b style="flex:0 0 auto;font-size:20px">${rupee(btot)}</b></div>${bar(T.sp, btot)}${btot > 0 && m === ym(today()) ? bdLine(btot - T.sp) : ''}</div>
+  <div class="mnav"><button type="button" id="mPrev" aria-label="${esc(t('prevM'))}">‹</button><b>${esc(monName(m))}</b><button type="button" id="mNext" aria-label="${esc(t('nextM'))}">›</button></div>
+  <div class="card"><div class="bud" id="bTotBox">${budTot(m, T.sp, btot)}</div>
   ${prev && !Object.keys(B).length ? `<button class="btn line full" id="copyB" type="button" style="margin-top:8px">📋 ${esc(t('copyLast'))}</button>` : ''}</div>
   ${festCard()}
   <div class="card">${cats.map(c => `<div class="bud" data-c="${esc(c[0])}"><div class="top2"><div class="ci" style="background:${c[2]}">${esc(c[1])}</div><b>${esc(catName(c[0]))}</b><input data-money inputmode="numeric" aria-label="${esc(t('limit'))}" placeholder="${esc(t('limit'))}" value="${B[c[0]] > 0 ? fmtMoneyStr(B[c[0]]) : ''}" data-c="${esc(c[0])}"></div>${(B[c[0]] > 0 || T.by[c[0]] > 0) ? bar(T.by[c[0]] || 0, B[c[0]] || 0) : ''}</div>`).join('')}</div>`;
 };
 V.budget.mount = r => {
   monthNav(r);
-  r.querySelectorAll('.bud input').forEach(inp => inp.onchange = () => { const all = D.budgets(); const B = all[monthSel] || {}; const v = Math.round(parseFloat(inp.value.replace(/[,₹\s]/g, ''))); if (v > MAXAMT) { toast(t('amtMax')); inp.value = B[inp.dataset.c] ? fmtMoneyStr(B[inp.dataset.c]) : ''; return } if (v > 0) B[inp.dataset.c] = v; else delete B[inp.dataset.c]; all[monthSel] = B; store.set('budgets', all); render() });
+  /* run 79: typing box to box - saving one box no longer redraws the page while she taps the next box (the tap and the typed number were lost); redraw once she leaves the boxes */
+  let bPend = false; const inBud = () => { const a = document.activeElement; return !!(a && a.matches && a.matches('#view .bud input[data-c]')) };
+  const bLater = () => setTimeout(() => { if (!bPend || inBud() || !r.isConnected) return; bPend = false; render() }, 0);
+  r.querySelectorAll('.bud input').forEach(inp => { inp.onchange = () => { const all = D.budgets(); const B = all[monthSel] || {}; const v = Math.round(parseFloat(inp.value.replace(/[,₹\s]/g, ''))); if (v > MAXAMT) { toast(t('amtMax')); inp.value = B[inp.dataset.c] ? fmtMoneyStr(B[inp.dataset.c]) : ''; return } if (v > 0) B[inp.dataset.c] = v; else delete B[inp.dataset.c]; all[monthSel] = B; if (!store.set('budgets', all)) return; bPend = true; const TT = D.totals(monthSel), tb = r.querySelector('#bTotBox'), row = inp.closest('.bud'), c = inp.dataset.c; if (tb) tb.innerHTML = budTot(monthSel, TT.sp, Object.values(B).reduce((a, b) => a + (Number(b) || 0), 0)); if (row) { row.querySelectorAll(':scope > .meter, :scope > .sub').forEach(x => x.remove()); if (B[c] > 0 || TT.by[c] > 0) { const d = document.createElement('div'); d.innerHTML = budBar(TT.by[c] || 0, B[c] || 0); row.append(...d.childNodes) } } bLater() }; inp.addEventListener('blur', bLater) });
   r.querySelectorAll('[data-fopen]').forEach(b => b.onclick = () => festOpen(b.dataset.fopen));
   r.querySelectorAll('[data-fadd]').forEach(b => b.onclick = () => festAdd(b.dataset.fadd));
   r.querySelector('#fbNew').onclick = () => festForm(null);
@@ -1048,7 +1064,7 @@ function goalForm(id, pre) {
   sheet(`<h3>${esc(id ? t('edit') : t('newGoal'))}</h3><div class="emojis" id="gEm">${GEM.map(e => `<button type="button" class="${e === em ? 'on' : ''}">${e}</button>`).join('')}</div>
   <label class="f" for="gN">${esc(t('goalName'))}</label><input class="in" id="gN" maxlength="40" placeholder="${esc(t('goalNamePh'))}" value="${esc(g.name)}">
   <div class="two"><div><label class="f" for="gT">${esc(t('target'))}</label><input class="in" id="gT" data-money inputmode="numeric" value="${esc(fmtMoneyStr(g.target))}"></div><div><label class="f" for="gD">${esc(t('byDate'))}</label><input class="in" id="gD" type="date" value="${esc(g.due || '')}"></div></div>
-  <div class="btns">${id ? `<button class="btn red" id="gDel" type="button">${esc(t('del'))}</button>` : ''}<button class="btn gold" id="gS" type="button">✔ ${esc(t('save'))}</button></div>`, s => {
+  <div class="btns stick">${id ? `<button class="btn red" id="gDel" type="button">${esc(t('del'))}</button>` : ''}<button class="btn gold" id="gS" type="button">✔ ${esc(t('save'))}</button></div>`, s => {
     s.querySelectorAll('#gEm button').forEach(b => b.onclick = () => { em = b.textContent; s.querySelectorAll('#gEm button').forEach(x => x.classList.toggle('on', x === b)) });
     s.querySelector('#gS').onclick = () => { const name = s.querySelector('#gN').value.trim(), target = Math.round(parseFloat(s.querySelector('#gT').value.replace(/[,₹\s]/g, ''))); if (!name) return toast(t('needName')); if (!(target > 0)) return toast(t('needAmount')); if (target > MAXAMT) return toast(t('amtMax')); const L = D.goals(); const rec = Object.assign({}, g, { id: g.id || uid(), name, target, due: s.querySelector('#gD').value, emoji: em }); const i = L.findIndex(x => x.id === rec.id); if (i >= 0) L[i] = rec; else L.push(rec); store.set('goals', L); if (g.id) goalSync(g, rec); closeSheet(); if (pre && !g.id && rec.bl) toast(t('baGoalOk', name)); render() };
     const d = s.querySelector('#gDel'); if (d) d.onclick = async () => { if (await ask(goalBill(id) ? t('gDelAsk') : t('delAsk'), t('del'), true)) { store.set('goals', D.goals().filter(x => x.id !== id)); store.set('bills', D.bills().filter(x => !(x && x.gl === id))); render() } };
@@ -1132,7 +1148,7 @@ function billForm(id, pre) {
   <div id="bWhen"></div>
   <label class="f">${esc(t('category'))}</label><div class="cats" id="bC">${BC.map(id => spCats().find(c => c[0] === id)).filter(Boolean).map(c => `<button type="button" class="cat ${cat === c[0] ? 'on' : ''}" data-v="${c[0]}"><span class="ci" style="background:${c[2]}">${c[1]}</span>${esc(catName(c[0]))}</button>`).join('')}</div>
   <div id="bEmi"></div>
-  <div class="btns">${id ? `<button class="btn red" id="bDel" type="button">${esc(t('del'))}</button>` : ''}<button class="btn gold" id="bS" type="button">✔ ${esc(t('save'))}</button></div>
+  <div class="btns stick">${id ? `<button class="btn red" id="bDel" type="button">${esc(t('del'))}</button>` : ''}<button class="btn gold" id="bS" type="button">✔ ${esc(t('save'))}</button></div>
   ${id ? `<button class="btn line full" id="bCal" type="button" style="margin-top:10px">📅 ${esc(t('calAdd'))}</button>` : ''}
   ${id ? billHist(b) : ''}`, s => {
     const when = () => { s.querySelector('#bWhen').innerHTML = rep === 'monthly' ? `<label class="f" for="bD">${esc(t('dueDay'))}</label><input class="in" id="bD" type="number" min="1" max="31" inputmode="numeric" value="${esc(b.day || 1)}">` : `<label class="f" for="bDt">${esc(t('dueDate'))}</label><input class="in" id="bDt" type="date" value="${esc(b.date || today())}">` };
@@ -1149,6 +1165,7 @@ function billForm(id, pre) {
       if (!(rec.rg && rep === 'monthly')) delete rec.rg;
       if (!(rec.gl && rep === 'monthly')) delete rec.gl;
       rec.emi = cat === 'emi' ? { total: parseInt(s.querySelector('#bET').value, 10) || 0, paid: parseInt(s.querySelector('#bEP').value, 10) || 0 } : null;
+      if (rec.emi && rec.emi.total > 0 && rec.emi.paid > rec.emi.total) { toast(t('emiMore')); const ep = s.querySelector('#bEP'); ep.focus(); ep.select && ep.select(); return } /* run 81: a typo (paid 30 of 24) silently ended the EMI reminder */
       const L = D.bills(); const i = L.findIndex(x => x.id === rec.id); if (i >= 0) L[i] = rec; else L.push(rec); if (!store.set('bills', L)) return; closeSheet(); toast(!b.id && rec.rg ? t('rgBillOk', name) : !b.id && rec.gl ? t('gRemOk', rec.day) : t('saved') + ' ✔'); render();
     };
     const d = s.querySelector('#bDel'); if (d) d.onclick = async () => { if (await ask(t('delAsk'), t('del'), true)) { store.set('bills', D.bills().filter(x => x.id !== id)); render() } };
@@ -1265,7 +1282,11 @@ const CALCS = {
   si: { f: [['principal', 50000, 'm'], ['ratePa', 8], ['years', 3]], run: v => { const r = C.simple(v[0], v[1], v[2]); return r && { main: [t('resIntEarn'), rupee(r.interest, 1)], grid: [[t('principal'), rupee(r.principal)], [t('total'), rupee(r.total, 1)]], split: [r.principal, r.interest], say: t('siSay', rupee(r.total, 1)) } } },
   ci: { f: [['principal', 50000, 'm'], ['ratePa', 8], ['years', 3]], run: v => { const r = C.compound(v[0], v[1], v[2]); return r && { main: [t('resIntEarn'), rupee(r.interest, 1)], grid: [[t('principal'), rupee(r.principal)], [t('total'), rupee(r.total, 1)]], split: [r.principal, r.interest], say: t('ciSay', rupee(r.total, 1)) } } }
 };
+/* run 77: rate/years boxes - a phone keyboard comma decimal ('6,5') means 6.5, not 65 */
+const numF = (v, m) => { let x = String(v == null ? '' : v).replace(/[₹%\s]/g, ''); if (!m && /^\d*,\d{1,2}$/.test(x)) x = x.replace(',', '.'); return parseFloat(x.replace(/,/g, '')) };
 let calcJump = false;
+/* run 84: after Calculate, bring the answer box above the bottom bar (it sat under the bar at 320/360 px); never scroll its top under the header */
+function resShow(sel) { const o = document.querySelector(sel); if (!o) return; const tb = document.querySelector('#tabs'), hd = document.querySelector('header.top'), lim = (tb && tb.getClientRects().length ? tb.getBoundingClientRect().top : innerHeight) - 12, top = hd && hd.getClientRects().length ? hd.getBoundingClientRect().bottom + 8 : 8, r = o.getBoundingClientRect(); if (r.bottom > lim) scrollBy(0, Math.max(0, Math.min(r.bottom - lim, r.top - top))) }
 const CICON = { emi: '🏠', sip: '📈', goal: '🎯', fd: '🏦', rd: '🗓️', emg: '🛟', ret: '🧓', inf: '🛒', si: '➗', ci: '🔁' };
 const CNAME = { emi: 'cEmi', sip: 'cSip', goal: 'cGoal', fd: 'cFd', rd: 'cRd', emg: 'cEmg', ret: 'cRet', inf: 'cInf', si: 'cSi', ci: 'cCi' };
 V.calc = () => {
@@ -1278,8 +1299,8 @@ V.calc = () => {
 V.calc.mount = r => {
   r.querySelectorAll('#cT button').forEach(b => b.onclick = () => { calcTab = b.dataset.k; calcJump = true; render() });
   if (calcJump) { calcJump = false; const cd = r.querySelector('#cCard'), hd = document.querySelector('header.top'); scrollTo(0, Math.max(0, cd.getBoundingClientRect().top + scrollY - (hd ? hd.getBoundingClientRect().height : 0) - 10)) }
-  const go = () => { const c = CALCS[calcTab], v = c.f.map((_, i) => parseFloat(String(r.querySelector('#cv' + i).value).replace(/[,₹%\s]/g, ''))); calcVals[calcTab] = v; const res = c.run(v); const box = r.querySelector('#cRes'); if (!res) { box.innerHTML = `<div class="res"><div class="say">${esc(t('needAmount'))}</div></div>`; return } const tot = res.split[0] + res.split[1]; box.innerHTML = `<div class="res" id="cOut"><div class="main">${esc(res.main[0])}<b>${esc(res.main[1])}</b></div><div class="grid">${res.grid.map(g => `<div>${esc(g[0])}<b>${esc(g[1])}</b></div>`).join('')}</div><div class="split"><i style="width:${(res.split[0] / tot * 100).toFixed(1)}%"></i><i style="width:${(res.split[1] / tot * 100).toFixed(1)}%"></i></div><div class="say">${esc(res.say)}</div></div>` };
-  r.querySelector('#cGo').onclick = go; r.querySelectorAll('.in').forEach(i => i.onkeydown = e => { if (e.key === 'Enter') go() }); go();
+  const go = () => { const c = CALCS[calcTab], v = c.f.map((f, i) => numF(r.querySelector('#cv' + i).value, f[2] === 'm')); calcVals[calcTab] = v; const res = c.run(v); const box = r.querySelector('#cRes'); if (!res) { box.innerHTML = `<div class="res"><div class="say">${esc(t('needAmount'))}</div></div>`; return } const tot = res.split[0] + res.split[1]; box.innerHTML = `<div class="res" id="cOut"><div class="main">${esc(res.main[0])}<b>${esc(res.main[1])}</b></div><div class="grid">${res.grid.map(g => `<div>${esc(g[0])}<b>${esc(g[1])}</b></div>`).join('')}</div><div class="split"><i style="width:${(res.split[0] / tot * 100).toFixed(1)}%"></i><i style="width:${(res.split[1] / tot * 100).toFixed(1)}%"></i></div><div class="say">${esc(res.say)}</div></div>` };
+  const goS = () => { go(); resShow('#cRes') }; r.querySelector('#cGo').onclick = goS; r.querySelectorAll('.in').forEach(i => i.onkeydown = e => { if (e.key === 'Enter') goS() }); go();
 };
 
 /* what-if planner (Stage C2) — 5 scenarios, line chart over the years; returns are assumptions */
@@ -1322,8 +1343,8 @@ V.whatif = () => {
 V.whatif.mount = r => {
   r.querySelectorAll('#wT button').forEach(b => b.onclick = () => { wiTab = b.dataset.k; wiJump = true; render() });
   if (wiJump) { wiJump = false; const cd = r.querySelector('#wCard'), hd = document.querySelector('header.top'); scrollTo(0, Math.max(0, cd.getBoundingClientRect().top + scrollY - (hd ? hd.getBoundingClientRect().height : 0) - 10)) }
-  const go = () => { const c = WHATIF[wiTab], v = c.f.map((_, i) => parseFloat(String(r.querySelector('#wv' + i).value).replace(/[,₹%\s]/g, ''))); wiVals[wiTab] = v; const res = c.run(v); const box = r.querySelector('#wRes'); if (!res) { box.innerHTML = `<div class="res"><div class="say">${esc(t('needAmount'))}</div></div>`; return } box.innerHTML = `<div class="res" id="wOut"><div class="main">${esc(res.main[0])}<b>${esc(res.main[1])}</b></div><div class="grid">${res.grid.map(g => `<div>${esc(g[0])}<b>${esc(g[1])}</b></div>`).join('')}</div>${res.chart}<div class="say">${esc(res.say)}</div></div>` };
-  r.querySelector('#wGo').onclick = go; r.querySelectorAll('.in').forEach(i => i.onkeydown = e => { if (e.key === 'Enter') go() }); go();
+  const go = () => { const c = WHATIF[wiTab], v = c.f.map((f, i) => numF(r.querySelector('#wv' + i).value, f[2] === 'm')); wiVals[wiTab] = v; const res = c.run(v); const box = r.querySelector('#wRes'); if (!res) { box.innerHTML = `<div class="res"><div class="say">${esc(t('needAmount'))}</div></div>`; return } box.innerHTML = `<div class="res" id="wOut"><div class="main">${esc(res.main[0])}<b>${esc(res.main[1])}</b></div><div class="grid">${res.grid.map(g => `<div>${esc(g[0])}<b>${esc(g[1])}</b></div>`).join('')}</div>${res.chart}<div class="say">${esc(res.say)}</div></div>` };
+  const goS = () => { go(); resShow('#wRes') }; r.querySelector('#wGo').onclick = goS; r.querySelectorAll('.in').forEach(i => i.onkeydown = e => { if (e.key === 'Enter') goS() }); go();
 };
 
 /* report */
@@ -1334,7 +1355,7 @@ function spTo(m, td) { let sp = 0; const by = {}; D.monthEntries(m).forEach(e =>
 function cmpData(m) {
   const pm = shiftMonth(m, -1), mo = t('months_')[Number(pm.slice(5)) - 1], cur = m === ym(today()), d = Number(today().slice(8)), pd = Math.min(d, Number(monEnd(pm).slice(8))); /* run 65: 31 Mar -> 'February 1–28' */
   const by = {}; let ps = 0; D.monthEntries(pm).forEach(e => { if (e.type === 'in' || (cur && Number(e.date.slice(8)) > d)) return; ps += e.amt; by[e.cat] = (by[e.cat] || 0) + e.amt });
-  if (!(ps > 0)) return null;
+  if (!(ps > 0) || m > ym(today())) return null; /* run 82: no compare card for a month that has not started (Jan showed 'Spent ₹450 less 👏') */
   const T = cur ? spTo(m, today()) : D.totals(m), diff = Math.round(T.sp - ps); /* run 65: this month counts spends up to today only (future-dated planned entries left out), same as the Home line and the coach */
   const ch = [...new Set(Object.keys(by).concat(Object.keys(T.by)))].map(k => [k, Math.round((T.by[k] || 0) - (by[k] || 0))]).filter(x => x[1] !== 0).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).slice(0, 3);
   return { diff, ch, sub: cur ? `${t('months_')[Number(m.slice(5)) - 1]} 1–${d}: ${rupee(T.sp)} · ${mo} 1–${pd}: ${rupee(ps)}` : '', cls: diff === 0 ? 'same' : diff < 0 ? 'down' : 'up', head: diff === 0 ? t('cmpSame') : diff < 0 ? t('cmpLess', rupee(-diff)) : t('cmpMore', rupee(diff)), title: cur ? t('cmpTitleD', mo, pd) : t('cmpTitle', mo) };
@@ -1393,7 +1414,7 @@ function festRepCard(m, sp) {
 V.report = () => {
   const { T, parts } = reportParts(monthSel), sav = T.inc - T.sp;
   return `<div class="ptitle"><h1>${esc(t('reportTitle'))}</h1></div>
-  <div class="mnav"><button type="button" id="mPrev" aria-label="previous">‹</button><b>${esc(monName(monthSel))}</b><button type="button" id="mNext" aria-label="next">›</button></div>
+  <div class="mnav"><button type="button" id="mPrev" aria-label="${esc(t('prevM'))}">‹</button><b>${esc(monName(monthSel))}</b><button type="button" id="mNext" aria-label="${esc(t('nextM'))}">›</button></div>
   <div class="card"><h2>⚖️ ${esc(t('incVsSp'))}</h2><div class="ivs" style="margin-top:8px"><div style="background:#DDF5E7"><small>${esc(t('income'))}</small><b>${rupee(T.inc)}</b></div><div style="background:#FFE9E6"><small>${esc(t('spent'))}</small><b>${rupee(T.sp)}</b></div></div>
   <div class="banner" style="cursor:default;margin-bottom:0;background:${sav >= 0 ? '#E3F4F1' : '#FFE9E6'};border-color:${sav >= 0 ? '#BFE3DC' : '#F5C6C0'}"><span class="e">${sav >= 0 ? '🌱' : '⚠️'}</span><span>${esc(sav >= 0 ? t('saving') : t('overspent'))}: <b>${rupee(Math.abs(sav))}</b></span></div></div>
   ${compareCard(monthSel)}
@@ -1568,7 +1589,7 @@ function lnForm(id, dir) {
   <label class="f" for="lnO">${esc(t('note'))}</label><input class="in" id="lnO" maxlength="40" value="${esc(x.note || '')}">
   ${id && (Number(x.back) || 0) > 0 ? `<p class="muted" style="margin:8px 0 0">${esc(t(x.dir === 'gave' ? 'lnGot' : 'lnPaid', rupee(x.back)))}</p>` : ''}
   <div id="lnCalW" hidden><button class="btn line full" id="lnCal" type="button" style="margin-top:10px">📅 ${esc(t('calAdd'))}</button><p class="muted lncn">${esc(t('lnCalNote'))}</p></div>
-  <div class="btns">${id ? `<button class="btn red" id="lnDel" type="button">${esc(t('del'))}</button>` : ''}<button class="btn gold" id="lnS" type="button">✔ ${esc(t('save'))}</button></div>`, s => {
+  <div class="btns stick">${id ? `<button class="btn red" id="lnDel" type="button">${esc(t('del'))}</button>` : ''}<button class="btn gold" id="lnS" type="button">✔ ${esc(t('save'))}</button></div>`, s => {
     s.querySelectorAll('#lnDir button').forEach(b => b.onclick = () => { dv = b.dataset.v; s.querySelectorAll('#lnDir button').forEach(y => y.classList.toggle('on', y === b)) });
     const calW = s.querySelector('#lnCalW'), bIn = s.querySelector('#lnB'), calShow = () => { const v = bIn.value; calW.hidden = !(/^\d{4}-\d{2}-\d{2}$/.test(v) && v >= today() && !(id && lnLeft(x) <= 0)) }; bIn.addEventListener('input', calShow); bIn.addEventListener('change', calShow); calShow();
     s.querySelector('#lnCal').onclick = () => {
@@ -1694,17 +1715,23 @@ $('#gClose').onclick = () => { $('#guide').hidden = true };
 window.FMinstallGuide = install; window.FMics = icsFor; window.FMlnIcs = lnIcs;
 
 /* router */
-function setLang(l) { lang = l; store.set('lang', l); applyLang(); render() }
+/* run 86: switching language half-way through a form (Add spend: amount, category, note) wiped what she typed - keep typed boxes, picked chips and scroll */
+function keepForm() { const v = $('#view'), I = {}, O = []; if (!v) return null; v.querySelectorAll('input[id]:not([type=file]),textarea[id],select[id]').forEach(e => { I[e.id] = e.type === 'checkbox' || e.type === 'radio' ? e.checked : e.value }); v.querySelectorAll('[id]').forEach(c => { const o = c.querySelector(':scope > .on[data-v]'); if (o) O.push([c.id, o.dataset.v]) }); return { I, O, y: scrollY } }
+function keepBack(k) { if (!k) return; try {
+  k.O.forEach(([id, val]) => { const c = document.getElementById(id); if (!c || !$('#view').contains(c)) return; const o = [...c.children].find(x => x.dataset && x.dataset.v === val); if (o && !o.classList.contains('on')) o.click() });
+  Object.entries(k.I).forEach(([id, val]) => { const e = document.getElementById(id); if (!e || !$('#view').contains(e)) return; const ck = e.type === 'checkbox' || e.type === 'radio'; if ((ck ? e.checked : e.value) === val) return; if (ck) e.checked = val; else e.value = val; e.dispatchEvent(new Event('input', { bubbles: true })); e.dispatchEvent(new Event('change', { bubbles: true })) });
+  scrollTo(0, k.y) } catch (x) {} }
+function setLang(l) { const k = keepForm(); lang = l; store.set('lang', l); applyLang(); render(); keepBack(k) }
 function applyLang() {
   document.documentElement.lang = lang; $('#appName').textContent = t('appName'); $('#appTag').textContent = t('appTag'); document.title = t('appName');
-  $$('[data-w]').forEach(el => el.textContent = t(el.dataset.w)); $('#gearBtn').setAttribute('aria-label', t('settings'));
+  $$('[data-w]').forEach(el => el.textContent = t(el.dataset.w)); $('#gearBtn').setAttribute('aria-label', t('settings')); $('#back').setAttribute('aria-label', t('back')); $('#langBtn').setAttribute('aria-label', t('language')); /* run 82: screen-reader labels in her language */
   $('#langBtn').textContent = { kn: 'ಕನ್ನಡ', hi: 'हिंदी', en: 'English' }[lang];
 }
 $('#langBtn').onclick = () => setLang({ kn: 'hi', hi: 'en', en: 'kn' }[lang]);
 $('#back').onclick = () => history.length > 1 ? history.back() : (location.hash = '#home');
 const TOP = ['home', 'money', 'add', 'goals', 'learn'];
 const PARENT = { entries: 'money', budget: 'money', bills: 'money', report: 'money', more: 'money', lend: 'money', calc: 'learn', whatif: 'learn', hcheck: 'learn', mtest: 'learn', coach: 'learn', chal: 'goals', kids: 'goals', privacy: 'money', terms: 'money' };
-function render() {
+function render() { warnOff();
   closeSheet(); festMap = null;
   let [name, arg] = (location.hash.slice(1) || 'home').split('/');
   const kid = kOn(); document.body.classList.toggle('kidm', !!kid);
