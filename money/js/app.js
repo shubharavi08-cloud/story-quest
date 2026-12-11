@@ -284,7 +284,8 @@ V.home = () => {
   const recent = D.entries().slice().sort((a, b) => (b.date + b.at) > (a.date + a.at) ? 1 : -1).slice(0, 5);
   const meta = D.meta(), E0 = D.entries().filter(e => !e.sample), oldest = E0.reduce((a, e) => Math.min(a, e.at || Date.now()), Date.now()), needBk = E0.length >= 5 && (meta.lastBackup ? (Date.now() - meta.lastBackup) > 14 * 864e5 : (Date.now() - oldest) > 7 * 864e5);
   /* run 87: gentle one-time nudge to put the app on the home screen (after 3 real entries and 2 days of use, never inside the installed app; 'x' or opening the guide hides it for 30 days) */
-  const needIn = !isStandalone() && E0.length >= 3 && (Date.now() - oldest) > 2 * 864e5 && !(meta.inAt && Date.now() - meta.inAt < 30 * 864e5);
+  /* run 90: on iPhone/iPad, records kept in the browser (not on the home screen) can be cleared by the phone after 7 days without opening the page -> show the card from the first real entry, with an iPhone line, and come back after 7 days (not 30) */
+  const inIos = isIOS && !isStandalone(), needIn = !isStandalone() && (inIos ? E0.length >= 1 : E0.length >= 3 && (Date.now() - oldest) > 2 * 864e5) && !(meta.inAt && Date.now() - meta.inAt < (inIos ? 7 : 30) * 864e5);
   return `
   <section class="hero">${heroArt()}
     <div class="hi" role="heading" aria-level="1">${esc(t('hello'))} 🙏</div><div class="mon">${esc(t('thisMonth'))} · ${esc(monName(m))}</div>
@@ -301,7 +302,7 @@ V.home = () => {
   ${regularsCard()}
   ${nudgeCard()}
   ${needBk ? `<button class="banner" id="bkBan" type="button"><span class="e" aria-hidden="true">💾</span><span>${esc(t('backupDue'))}</span></button>` : ''}
-  ${!needBk && needIn ? `<div class="banner inb" id="inBan"><button class="inbtn" id="inGo" type="button"><span class="e" aria-hidden="true">📲</span><span>${esc(t('inNudge'))}</span></button><button class="inx" id="inNo" type="button" aria-label="${esc(t('inNot'))}">✕</button></div>` : ''}
+  ${!needBk && needIn ? `<div class="banner inb" id="inBan"><button class="inbtn" id="inGo" type="button"><span class="e" aria-hidden="true">📲</span><span>${esc(t(inIos ? 'inNudgeIos' : 'inNudge'))}</span></button><button class="inx" id="inNo" type="button" aria-label="${esc(t('inNot'))}">✕</button></div>` : ''}
   <div class="tiles">
     <a class="tile" href="#add"><span class="ic c1">➖</span>${esc(t('qSpend'))}</a>
     <a class="tile" href="#add/in"><span class="ic c2">➕</span>${esc(t('qIncome'))}</a>
