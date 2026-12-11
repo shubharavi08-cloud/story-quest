@@ -857,3 +857,6 @@ body.kidm{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
 .fstb{margin-top:10px;display:flex;flex-direction:column;align-items:center;gap:8px}.fstb .btn.sm{height:auto;min-height:44px;max-width:100%;padding:6px 14px;white-space:normal;line-height:1.25}
 /* run 76: toast moves above an open sheet at once (no slide of top/bottom) */
 .toast{transition:opacity .25s,transform .25s}
+
+.banner.inb{padding:0;gap:0}.banner.inb .inbtn{flex:1;min-width:0;display:flex;gap:10px;align-items:center;padding:10px 4px 10px 12px;background:none;border:0;font:inherit;color:inherit;text-align:start;cursor:pointer;line-height:inherit}.banner.inb .inx{flex:0 0 auto;min-width:44px;min-height:44px;background:none;border:0;font-size:20px;color:var(--muted);cursor:pointer}
+#sheet:focus,#sheet:focus-visible{outline:none}
