@@ -860,3 +860,5 @@ body.kidm{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
 
 .banner.inb{padding:0;gap:0}.banner.inb .inbtn{flex:1;min-width:0;display:flex;gap:10px;align-items:center;padding:10px 4px 10px 12px;background:none;border:0;font:inherit;color:inherit;text-align:start;cursor:pointer;line-height:inherit}.banner.inb .inx{flex:0 0 auto;min-width:44px;min-height:44px;background:none;border:0;font-size:20px;color:var(--muted);cursor:pointer}
 #sheet:focus,#sheet:focus-visible{outline:none}
+.skip{position:absolute;left:-9999px;top:0;z-index:100;background:#fff;color:var(--teal);font-weight:800;padding:12px 16px;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,.2)}.skip:focus{left:8px;top:8px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
