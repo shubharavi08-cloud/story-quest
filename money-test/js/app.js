@@ -1155,7 +1155,7 @@ function billForm(id, pre) {
     const emiBox = () => { s.querySelector('#bEmi').innerHTML = cat === 'emi' ? `<div class="two"><div><label class="f" for="bET">${esc(t('emiMonths'))}</label><input class="in" id="bET" inputmode="numeric" value="${esc(b.emi && b.emi.total || '')}"></div><div><label class="f" for="bEP">${esc(t('emiPaid'))}</label><input class="in" id="bEP" inputmode="numeric" value="${esc(b.emi && b.emi.paid || 0)}"></div></div>` : '' };
     when(); emiBox();
     s.querySelectorAll('#bR .chip').forEach(x => x.onclick = () => { rep = x.dataset.v; s.querySelectorAll('#bR .chip').forEach(y => y.classList.toggle('on', y === x)); when() });
-    s.querySelectorAll('#bC .cat').forEach(x => x.onclick = () => { cat = x.dataset.v; s.querySelectorAll('#bC .cat').forEach(y => y.classList.toggle('on', y === x)); emiBox() });
+    s.querySelectorAll('#bC .cat').forEach(x => x.onclick = () => { cat = x.dataset.v; s.querySelectorAll('#bC .cat').forEach(y => y.classList.toggle('on', y === x)); emiBox(); if (cat === 'emi') { const eb = s.querySelector('#bET'); if (eb) eb.scrollIntoView({ block: 'center' }) } /* run 86: the EMI months boxes appeared below the visible sheet (320-360 px) while Save stayed in view */ });
     s.querySelector('#bS').onclick = () => {
       const name = s.querySelector('#bN').value.trim(), amt = parseFloat(s.querySelector('#bA').value.replace(/[,₹\s]/g, ''));
       if (!name) return toast(t('needName')); if (!(amt > 0)) return toast(t('needAmount')); if (amt > MAXAMT) return toast(t('amtMax'));
