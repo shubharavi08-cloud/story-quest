@@ -466,7 +466,8 @@ let kTries = 0;
 const pinBox = (id, lbl) => `<input class="in kpin" id="${id}" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="${esc(lbl)}">`;
 const onEnter = (s, inp, btn) => { const i = s.querySelector(inp); if (i) i.addEventListener('keydown', e => { if (e.key === 'Enter') s.querySelector(btn).click() }) };
 function kPinSheet(after) {
-  sheet(`<h3>🔒 ${esc(t('kPinSet'))}</h3><p class="note" style="margin-top:4px">${esc(t('kPinNote'))}</p>
+  /* run 91: when a PIN is already set this sheet changes it - title says 'Change PIN' (was 'Set parent PIN', measured in probe_first15) */
+  sheet(`<h3>🔒 ${esc(kData().pin ? t('kPinChange') : t('kPinSet'))}</h3><p class="note" style="margin-top:4px">${esc(t('kPinNote'))}</p>
   <label class="f" for="kP1">${esc(t('kPinNew'))}</label>${pinBox('kP1', t('kPinNew'))}<label class="f" for="kP2">${esc(t('kPinAgain'))}</label>${pinBox('kP2', t('kPinAgain'))}
   <div class="btns"><button class="btn line" id="kPX" type="button">${esc(t('cancel'))}</button><button class="btn gold" id="kPOk" type="button">✔ ${esc(t('save'))}</button></div>`, s => {
     s.querySelector('#kPX').onclick = closeSheet; onEnter(s, '#kP2', '#kPOk');
