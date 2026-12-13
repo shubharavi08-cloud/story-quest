@@ -1,8 +1,8 @@
 ---
-title: "Petta Thullal Meaning: What the Erumeli Dance Is and Why Ayyappa Pilgrims Dance With Colours, Explained for Children"
+title: "Petta Thullal Meaning: Why Pilgrims Dance at Erumeli (Ayyappa)"
 slug: petta-thullal-erumeli-for-children
 date: 2026-11-21
-description: What the Petta Thullal dance at Erumeli is, how it remembers Manikanta's victory over Mahishi, why pilgrims visit Vavar's shrine on the way, and what children can learn from it, explained for families.
+description: Petta Thullal meaning: the Erumeli dance of Ayyappa pilgrims remembers Manikanta's victory over Mahishi. Why they paint their faces, visit Vavar's shrine, and what children learn.
 series: Songs
 tags: Petta Thullal, Erumeli, Mahishi, Vavar, Ayyappa, Sabarimala, Peruvazhi, Ayyappa for kids, Ayyappa satsang, Kannada Ayyappa songs, Mandala season
 video: R9ikuXgBXDI

@@ -1,8 +1,8 @@
 ---
-title: "Kadutha Swamy: Who Is Kadutha Swami, the Guardian of Sabarimala's 18 Steps? Story for Children"
+title: "Who Is Kadutha Swami (Kadutha Swamy)? Guardian of Sabarimala's 18 Steps"
 slug: kadutha-swami-guardian-18-steps-for-children
 date: 2026-11-26
-description: Kadutha Swamy (Kadutha Swami) story for children: who he is, the brave warrior who fought beside Manikanta, why his shrine stands at the foot of the 18 holy steps at Sabarimala with Karuppa Swami on the other side, what the 18 steps mean, and a lesson in loyalty.
+description: Who is Kadutha Swami (Kadutha Swamy)? The brave warrior who guards the 18 holy steps of Sabarimala beside Manikanta's shrine, with Karuppa Swami opposite. Story and lesson for children.
 series: Songs
 tags: Kadutha Swami, Kadutha, Karuppa Swami, Pathinettam Padi, 18 steps, Sabarimala, Ayyappa, Manikanta, Ayyappa story for kids, Ayyappa Kannada, Mandala season, loyalty story for kids
 video: 5xRl-QcisL0
