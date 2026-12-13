@@ -909,7 +909,7 @@ function entryForm(e, presetType, presetEv) {
       const i = L.findIndex(x => x.id === rec.id); if (i >= 0) L[i] = rec; else L.push(rec);
       if (!store.set('entries', L)) return; keepSafe(); if (i >= 0) toast(t('saved') + ' ✔'); else toastUndo(t('saved') + ' ✔', () => { store.set('entries', D.entries().filter(x => x.id !== rec.id)); toast(t('undone')); render() }); done && done(rec);
     };
-    const del = root.querySelector('#fDel'); if (del) del.onclick = async () => { if (await ask(t('delAsk'), t('del'), true)) { store.set('entries', D.entries().filter(x => x.id !== e.id)); render() } };
+    const del = root.querySelector('#fDel'); if (del) del.onclick = async () => { if (await ask(t('delAsk'), t('del'), true)) { const old = D.entries().find(x => x.id === e.id); store.set('entries', D.entries().filter(x => x.id !== e.id)); render(); /* run 92: a deleted entry can be brought back for 5 s (before: no message at all) */ if (old) toastUndo(t('undone'), () => { const L = D.entries(); if (!L.some(x => x.id === old.id)) { L.push(old); store.set('entries', L) } toast(t('saved') + ' ✔'); render() }) } };
   } };
 }
 V.add = (arg) => { const f = entryForm(null, arg === 'in' ? 'in' : 'sp'); V.add._f = f; return `<div class="ptitle"><h1>${esc(arg === 'in' ? t('qIncome') : t('qSpend'))}</h1></div><div class="card addc">${f.html}</div>` };
@@ -925,12 +925,14 @@ function entOpts(M) {
   const pays = ['cash', 'upi', 'card'].filter(p => M.some(e => e.pay === p)), payRow = pays.length >= 2 || (pays.length === 1 && M.some(e => e.pay !== pays[0]));
   return { cats: cats.length >= 2 ? cats : [], pays: payRow ? pays : [] };
 }
+/* run 92: in kn/hi an English word ('milk', 'rent') also finds entries of that category (many type English words; same idea as the coach search, run 83) */
+const entHas = (e, q) => { const inc = e.type === 'in'; if ((e.note + ' ' + catName(e.cat, inc)).toLowerCase().includes(q)) return true; if (lang === 'en' || /^u_/.test(e.cat || '')) return false; const en = (inc ? W.en.icats : W.en.cats) || {}; return String(en[e.cat] || '').toLowerCase().includes(q) };
 V.entries = () => {
   const M = D.monthEntries(monthSel), O = entOpts(M);
   /* run 87: searching an amount (500, 1,250, ₹250, or Hindi/Kannada digits) now finds entries of that amount, not only notes and category names */
   const qd = String(entQ || '').replace(/[,₹\s]/g, '').replace(NATD, natD), qNum = /^\d+(\.\d+)?$/.test(qd) ? qd : '';
   if (!O.cats.includes(entC)) entC = 'all'; if (!O.pays.includes(entP)) entP = 'all';
-  const L = M.filter(e => (entC === 'all' || entKey(e) === entC) && (entP === 'all' || e.pay === entP) && (!entQ || (e.note + ' ' + catName(e.cat, e.type === 'in')).toLowerCase().includes(entQ.toLowerCase()) || (qNum && String(e.amt).includes(qNum)))).sort((a, b) => (b.date + b.at) > (a.date + a.at) ? 1 : -1);
+  const L = M.filter(e => (entC === 'all' || entKey(e) === entC) && (entP === 'all' || e.pay === entP) && (!entQ || entHas(e, entQ.toLowerCase()) || (qNum && String(e.amt).includes(qNum)))).sort((a, b) => (b.date + b.at) > (a.date + a.at) ? 1 : -1);
   const T = D.totals(monthSel); const days = {}; L.forEach(e => (days[e.date] = days[e.date] || []).push(e));
   const on = entC !== 'all' || entP !== 'all' || !!entQ, fSp = L.filter(e => e.type !== 'in').reduce((a, e) => a + e.amt, 0), fIn = L.filter(e => e.type === 'in').reduce((a, e) => a + e.amt, 0);
   const cLbl = k => k === '__in' ? '💰 ' + t('income') : catInfo(k, false)[1] + ' ' + catName(k, false);
@@ -945,7 +947,17 @@ V.entries = () => {
   <div class="card">${L.length ? Object.keys(days).map(d => `<div class="dayh"><span>${esc(dayLabel(d))}</span><span>${rupee(days[d].filter(e => e.type !== 'in').reduce((a, e) => a + e.amt, 0))}</span></div>${days[d].map(rowEntry).join('')}`).join('') : on && M.length ? `<div class="empty" id="efNone"><span class="e">🔍</span>${esc(t('efNone'))}<div style="margin-top:10px"><button class="btn line sm" id="efX2" type="button">${esc(t('efClear'))}</button></div></div>` : `<div class="empty"><span class="e">📭</span>${esc(t('noMonth'))}</div>`}</div>`;
 };
 V.entries.mount = r => {
-  bindEntryRows(r); monthNav(r); const q = r.querySelector('#eQ'); q.oninput = () => { entQ = q.value; const pos = q.selectionStart; render(); const n = $('#eQ'); n.focus(); try { n.setSelectionRange(pos, pos) } catch (e) {} };
+  entBind(r); const q = r.querySelector('#eQ');
+  /* run 92: typing in search no longer rebuilds the search box itself - phone keyboards (Gboard, Kannada/Hindi keyboards) build each word letter by letter, and a rebuilt box turned 'milk' into 'mmimilmilkmilk'. Only the list around the box is refreshed. */
+  q.oninput = () => { entQ = q.value; entSwap(r, q) };
+};
+function entSwap(r, q) {
+  const tmp = document.createElement('div'); tmp.innerHTML = V.entries(); const nq = tmp.querySelector('#eQ'), pre = [], post = []; let seen = false;
+  [...tmp.childNodes].forEach(n => { if (n === nq) { seen = true; return } (seen ? post : pre).push(n) });
+  [...r.childNodes].forEach(n => { if (n !== q) n.remove() }); q.before(...pre); q.after(...post); entBind(r); fitAmts(r);
+}
+function entBind(r) {
+  bindEntryRows(r); monthNav(r);
   const keep = (sel, b) => { const x = $(sel); if (x && b) { const c = x.querySelector('[data-c="' + b + '"]'); if (c) x.scrollLeft = Math.max(0, c.offsetLeft - 14 - (x.clientWidth - c.offsetWidth) / 2) } };
   r.querySelectorAll('#efC .chip').forEach(b => b.onclick = () => { const sx = scrollY; entC = b.dataset.c; render(); scrollTo(0, sx); keep('#efC', entC) });
   r.querySelectorAll('#efP .chip').forEach(b => b.onclick = () => { const sx = scrollY; entP = b.dataset.p; render(); scrollTo(0, sx) });
