@@ -280,7 +280,7 @@ V.home = () => {
   const PB = !btot ? D.budgetFor(pm) : null, pbTot = PB ? Object.values(PB).reduce((a, b) => a + (Number(b) || 0), 0) : 0;
   const lastLine = (PT.inc > 0 && PT.n) ? (PT.inc >= PT.sp ? t('lastSaved', pmName, rupee(PT.inc - PT.sp)) : t('lastOver', pmName, rupee(PT.sp - PT.inc))) : '';
   const billBadge = D.bills().map(billDue).filter(d => d && C.daysBetween(today(), d) <= 3).reduce((a, d) => ({ n: a.n + 1, late: a.late || C.daysBetween(today(), d) <= 0 }), { n: 0, late: false });
-  const bills = D.bills().map(b => ({ b, due: billDue(b) })).filter(x => x.due && C.daysBetween(today(), x.due) <= 7).sort((a, b) => a.due < b.due ? -1 : 1);
+  const bills = D.bills().map(b => ({ b, due: billDue(b) })).filter(x => x.due && C.daysBetween(today(), x.due) <= 7).sort((a, b) => a.due < b.due ? -1 : 1); /* run 94: Home shows the first HBILLS (late first); the rest via '+N more bills' (17 due bills made Home 3,000 px long) */
   const recent = D.entries().slice().sort((a, b) => (b.date + b.at) > (a.date + a.at) ? 1 : -1).slice(0, 5);
   const meta = D.meta(), E0 = D.entries().filter(e => !e.sample), oldest = E0.reduce((a, e) => Math.min(a, e.at || Date.now()), Date.now()), needBk = E0.length >= 5 && (meta.lastBackup ? (Date.now() - meta.lastBackup) > 14 * 864e5 : (Date.now() - oldest) > 7 * 864e5);
   /* run 87: gentle one-time nudge to put the app on the home screen (after 3 real entries and 2 days of use, never inside the installed app; 'x' or opening the guide hides it for 30 days) */
@@ -313,12 +313,13 @@ V.home = () => {
   </div>
   ${dashCard()}
   <div class="card"><h2>🔔 <span class="sp">${esc(t('dueSoon'))}</span><a href="#bills">${esc(t('seeAll'))} ›</a></h2>
-    ${bills.length ? bills.map(x => `<div class="row"><div class="ci" style="background:${catInfo(x.b.cat)[2]}">${catInfo(x.b.cat)[1]}</div><div class="tx"><b>${esc(x.b.name)}</b><small><span class="nwr">${rupee(x.b.amt)}</span> · <span class="nwr">${esc(dayLabel(x.due))}</span></small></div>${dueChip(x.due)}</div>`).join('') : `<div class="empty">${esc(t('noDue'))}</div>`}
+    ${bills.length ? bills.slice(0, HBILLS).map(x => `<div class="row"><div class="ci" style="background:${catInfo(x.b.cat)[2]}">${catInfo(x.b.cat)[1]}</div><div class="tx"><b>${esc(x.b.name)}</b><small><span class="nwr">${rupee(x.b.amt)}</span> · <span class="nwr">${esc(dayLabel(x.due))}</span></small></div>${dueChip(x.due)}</div>`).join('') + (bills.length > HBILLS ? `<a class="lhmore bhmore" id="billMore" href="#bills">${esc(t('billHMore', bills.length - HBILLS))} ›</a>` : '') : `<div class="empty">${esc(t('noDue'))}</div>`}
   </div>
   <div class="card"><h2>🕘 <span class="sp">${esc(t('recent'))}</span><a href="#entries">${esc(t('seeAll'))} ›</a></h2>
     ${recent.length ? recent.map(rowEntry).join('') : `<div class="empty"><span class="e">📝</span>${esc(t('noEntries'))}<div class="fstb"><button class="btn line sm" id="sampleBtn" type="button">${esc(t('sample'))}</button>${D.entries().length || D.bills().length || D.goals().length ? '' : `<button class="btn line sm" id="homeRs" type="button"><span aria-hidden="true">📂</span> ${esc(t('restore'))}</button>`}</div></div>`}
   </div>${lgFoot()}`;
 };
+const HBILLS = 5;
 V.home.mount = r => { bindEntryRows(r); const inGo = r.querySelector('#inGo'), inNo = r.querySelector('#inNo'), inSeen = () => { const m = D.meta(); m.inAt = Date.now(); store.set('meta', m) }; if (inGo) inGo.onclick = () => { inSeen(); install() }; if (inNo) inNo.onclick = () => { inSeen(); render() }; dashMount(r); r.querySelectorAll('[data-fhome]').forEach(b => b.onclick = () => festOpen(b.dataset.fhome)); const mx = r.querySelector('#mEndX'); if (mx) mx.onclick = () => { if (meHide()) render() }; const mg = r.querySelector('#mEndG'); if (mg) mg.onclick = () => meGoal(Number(mg.dataset.amt)); const rx = r.querySelector('#rgX'); if (rx) rx.onclick = () => { if (rgHide()) render() }; r.querySelectorAll('[data-rg]').forEach(b => b.onclick = () => rgAdd(b.dataset.rg)); r.querySelectorAll('[data-rgb]').forEach(b => b.onclick = () => rgBill(b.dataset.rgb)); const nn = r.querySelector('#nudgeNone'); if (nn) nn.onclick = markNoSpend; const b = r.querySelector('#bkBan'); if (b) b.onclick = backup; const s = r.querySelector('#sampleBtn'); if (s) s.onclick = addSample; const hr = r.querySelector('#homeRs'); if (hr) hr.onclick = () => $('#restoreFile').click(); const c = r.querySelector('#homeCopyB'); if (c) c.onclick = () => { const m = ym(today()), all = D.budgets(), pv = all[shiftMonth(m, -1)]; if (!pv) return; all[m] = Object.assign({}, pv); store.set('budgets', all); toast(t('saved') + ' ✔'); render() } };
 
 /* My Money hub (Stage B1): month summary + entries, budget, bills, report */
