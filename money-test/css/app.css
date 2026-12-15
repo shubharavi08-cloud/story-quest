@@ -865,3 +865,4 @@ body.kidm{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
 /* run 93: toast used only half the screen width (left:50% shrink-to-fit) -> words broke into 3-6 short lines at 320/360 px; now as wide as its words, up to 90% of the screen; Undo keeps one line */
 .toast{width:max-content;max-width:min(90vw,520px);box-sizing:border-box}
 .toast .undo{white-space:nowrap;flex-shrink:0}
+.bhmore{display:flex;align-items:center;justify-content:flex-end;min-height:44px;padding:4px 10px} /* run 94: '+N more bills' on Home, thumb-size */
