@@ -867,3 +867,4 @@ body.kidm{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
 .toast .undo{white-space:nowrap;flex-shrink:0}
 .bhmore{display:flex;align-items:center;justify-content:flex-end;min-height:44px;padding:4px 10px} /* run 94: '+N more bills' on Home, thumb-size */
 @media (max-width:340px){.bud .top2{gap:8px}.bud .top2 input{width:96px;padding:0 8px}} /* run 95: 320 px - category names no longer split mid-word (Entertainment, Investments, ಕಾರ್ ತೊಳೆಯುವುದು) */
+@media (max-width:340px){.donut{flex-direction:column;align-items:stretch;gap:10px}.donut svg{align-self:center}} /* run 96: small phones - legend under the donut, full width (names split mid-word in a 110 px column) */
