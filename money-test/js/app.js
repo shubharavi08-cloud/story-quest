@@ -521,10 +521,12 @@ function kGoalCard(k, b, kid) {
   return `<div class="card" id="kGoalC"><div class="goal"><div class="ring">${ring(Math.max(0, b) / g.amt, hit ? '#1E9E62' : '#F4A51C')}<div class="e">🎯</div></div><div class="tx"><small class="klbl">${esc(kid ? t('kMyGoal') : t('kGoal'))}</small><b class="kwrap" id="kGN0">${esc(g.name)}</b><div class="amts"><b>${kR(Math.max(0, Math.min(b, g.amt)))}</b> / ${kR(g.amt)} · ${kPct(b, g)}%</div><div class="plan${hit ? ' khit' : ''}" id="kGL">${esc(hit ? (kid ? t('kGoalReachedKid') : t('kGoalHit')) : t('kGoalLeft', kR(g.amt - Math.max(0, b))))}</div></div></div>
   <button class="btn sm line kged" id="kGs" type="button">✏️ ${esc(t('kGoalEdit'))}</button></div>`;
 }
+let kHN = 30, kHKey = ''; /* run 97: 30 newest first, 'Show older (N)' brings 30 more (older ones were hidden without a word) */
 function kHistory(k, canDel) {
-  const L = k.items.slice(-30).reverse(); if (!L.length) return `<p class="muted" style="margin:6px 0 0" id="kEmpty">${esc(t('kEmpty'))}</p>`;
-  return L.map(x => `<div class="row krow" data-kid="${esc(x.id)}"><div class="ci ${x.t === 'in' ? 'c3' : 'c1'}">${kIcon(x)}</div><div class="tx"><b>${esc(kCat(x))}</b><small>${esc(dayLabel(x.d))}</small></div><b class="am ${x.t === 'in' ? 'inamt' : 'kout'}">${x.t === 'in' ? '+' : '−'}${kR(x.amt).replace('−', '')}</b>${canDel ? `<button class="btn sm line" type="button" data-kdel="${esc(x.id)}" aria-label="${esc(t('del'))}">🗑</button>` : ''}</div>`).join('');
+  const L = k.items.slice(-kHN).reverse(), older = k.items.length - L.length; if (!L.length) return `<p class="muted" style="margin:6px 0 0" id="kEmpty">${esc(t('kEmpty'))}</p>`;
+  return L.map(x => `<div class="row krow" data-kid="${esc(x.id)}"><div class="ci ${x.t === 'in' ? 'c3' : 'c1'}">${kIcon(x)}</div><div class="tx"><b>${esc(kCat(x))}</b><small>${esc(dayLabel(x.d))}</small></div><b class="am ${x.t === 'in' ? 'inamt' : 'kout'}">${x.t === 'in' ? '+' : '−'}${kR(x.amt).replace('−', '')}</b>${canDel ? `<button class="btn sm line" type="button" data-kdel="${esc(x.id)}" aria-label="${esc(t('del'))}">🗑</button>` : ''}</div>`).join('') + (older > 0 ? `<button class="btn line full kold" id="kOlder" type="button">${esc(t('kOlder', older))}</button>` : '');
 }
+const kOldBind = r => { const b = r.querySelector('#kOlder'); if (b) b.onclick = () => { kHN += 30; const y = scrollY; render(); scrollTo(0, y) } };
 function kPocketLine(k, kid) {
   const c = chData().act.pocket4; if (!c || (c.who || '').toLowerCase() !== k.name.toLowerCase()) return '';
   const S = C.chState(c, 'pocket4', today()), inner = `<span class="ce">🧒</span><span class="tx"><b>${esc(t('chNames').pocket4)}</b><small>${esc(S.ended ? (S.full ? t('chDoneT') : t('chEndT')) : chStepLbl('pocket4', S.cur + 1, S.N))} · ${esc(t('chSaved', kR(S.saved)))}</small></span>`;
@@ -593,7 +595,9 @@ V.kids.mount = (r, arg) => {
   r.querySelector('#kGs').onclick = () => kGoalSheet(k.id, false);
   r.querySelector('#kHand').onclick = () => { const go = async () => { if (!(await ask(t('kHandAsk', k.name), t('kHandOk')))) return; const d = kData(); if (!d.pin || !d.kids.some(x => x.id === k.id)) return; d.on = k.id; kPut(d); location.hash = '#kid'; render() };
     if (!kData().pin) { toast(t('kNeedPin')); return kPinSheet(go) } go() };
-  r.querySelectorAll('[data-kdel]').forEach(b => b.onclick = async () => { if (!(await ask(t('kItemDelAsk'), t('del'), true))) return; const d = kData(), x = d.kids.find(y => y.id === k.id); if (x) { x.items = x.items.filter(i => i.id !== b.dataset.kdel); kPut(d) } render() });
+  r.querySelectorAll('[data-kdel]').forEach(b => b.onclick = async () => { if (!(await ask(t('kItemDelAsk'), t('del'), true))) return; const d = kData(), x = d.kids.find(y => y.id === k.id); if (!x) return render(); const iid = b.dataset.kdel, at = x.items.findIndex(i => i.id === iid), old = x.items[at]; x.items = x.items.filter(i => i.id !== iid); kPut(d); render();
+    /* run 97: Undo, like Entries */ if (old) toastUndo(t('undone'), () => { const d2 = kData(), y = d2.kids.find(z => z.id === k.id); if (y && !y.items.some(i => i.id === iid)) { y.items.splice(at, 0, old); kPut(d2) } toast(t('saved') + ' ✔'); render() }) });
+  kOldBind(r);
   r.querySelector('#kEd').onclick = () => kKidSheet(k.id);
   r.querySelector('#kDl').onclick = async () => { if (!(await ask(t('kDelAsk', k.name), t('del'), true))) return; const d = kData(); d.kids = d.kids.filter(x => x.id !== k.id); if (d.on === k.id) d.on = ''; kPut(d); location.hash = '#kids'; render() };
 };
@@ -612,7 +616,7 @@ V.kid = () => {
 V.kid.mount = r => {
   const k = kOn(); if (!k) return;
   r.querySelector('#kIn').onclick = () => kMoney(k.id, 'in', 'k'); r.querySelector('#kOut').onclick = () => kMoney(k.id, 'out', 'k');
-  r.querySelector('#kGs').onclick = () => kGoalSheet(k.id, true); r.querySelector('#kExit').onclick = kUnlock;
+  r.querySelector('#kGs').onclick = () => kGoalSheet(k.id, true); r.querySelector('#kExit').onclick = kUnlock; kOldBind(r);
 };
 
 /* Stage E1: free offline money coach - tips from her own entries (C.coachTips) + 36 ready answers (js/coach.js, en/kn/hi). Nothing leaves the phone. */
@@ -1579,7 +1583,7 @@ V.privacy = () => legalView('privacy');
 V.terms = () => legalView('terms');
 
 /* run 56: lent & borrowed (udhaar / kaisala) - money given to or taken from family and friends; kept apart from spending and income */
-const LMAX = 200;
+const LMAX = 200; let lnOpenD = false; /* run 97: Settled list stays open after an edit/delete on it (was thrown shut, row gone off screen) */
 D.lend = () => arrO(store.get('lend', [])).filter(x => okN(x.amt) && (x.dir === 'gave' || x.dir === 'took') && typeof x.id === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x.date || ''));
 const lnLeft = x => Math.max(0, Math.round((x.amt - (Number(x.back) || 0)) * 100) / 100);
 function lnSum() { const L = D.lend(); let get = 0, give = 0; L.forEach(x => { const l = lnLeft(x); if (x.dir === 'gave') get += l; else give += l }); return { L, get: Math.round(get * 100) / 100, give: Math.round(give * 100) / 100 } }
@@ -1603,9 +1607,10 @@ V.lend = () => {
   <section class="lsum" id="lnSum"><div class="get"><small>${esc(t('lnOweMe'))}</small><b>${rupee(S.get)}</b></div><div class="give"><small>${esc(t('lnIOwe'))}</small><b>${rupee(S.give)}</b></div></section>
   <div class="lbtns"><button class="btn gold" id="lnGave" type="button">📤 ${esc(t('lnGave'))}</button><button class="btn" id="lnTook" type="button">📥 ${esc(t('lnTook'))}</button></div>
   <div class="card bills lnl" id="lnOpen">${open.length ? open.map(lnRow).join('') : `<div class="empty"><span class="e">🤝</span>${esc(S.L.length ? t('lnAllDone') : t('lnEmpty'))}</div>`}</div>
-  ${done.length ? `<details class="card lndone" id="lnDone"><summary><h2>✅ ${esc(t('lnSettled', done.length))}</h2></summary><div class="bills lnl">${done.map(lnRow).join('')}</div></details>` : ''}`;
+  ${done.length ? `<details class="card lndone" id="lnDone"${lnOpenD ? ' open' : ''}><summary><h2>✅ ${esc(t('lnSettled', done.length))}</h2></summary><div class="bills lnl">${done.map(lnRow).join('')}</div></details>` : ''}`;
 };
 V.lend.mount = r => {
+  const dn = r.querySelector('#lnDone'); if (dn) dn.ontoggle = () => { if (dn.isConnected) lnOpenD = dn.open };
   r.querySelector('#lnGave').onclick = () => lnForm(null, 'gave'); r.querySelector('#lnTook').onclick = () => lnForm(null, 'took');
   r.querySelectorAll('[data-lnedit]').forEach(b => b.onclick = () => lnForm(b.dataset.lnedit));
   r.querySelectorAll('[data-lnback]').forEach(b => b.onclick = () => lnBack(b.dataset.lnback));
@@ -1634,7 +1639,7 @@ function lnForm(id, dir) {
       const rec = Object.assign({}, x, { id: xid, name, amt, dir: dv, date, note: s.querySelector('#lnO').value.trim().replace(/\s+/g, ' ').slice(0, 40), back: Math.min(amt, Number(x.back) || 0) }); if (by) rec.by = by; else delete rec.by; if (!(rec.back > 0)) { delete rec.back; delete rec.bd }
       const i = L.findIndex(y => y.id === rec.id); if (i >= 0) L[i] = rec; else L.push(rec); if (!store.set('lend', L)) return; closeSheet(); toast(t('saved') + ' ✔'); render();
     };
-    const d = s.querySelector('#lnDel'); if (d) d.onclick = async () => { if (await ask(t('lnDelAsk'), t('del'), true)) { store.set('lend', D.lend().filter(y => y.id !== id)); render() } };
+    const d = s.querySelector('#lnDel'); if (d) d.onclick = async () => { if (await ask(t('lnDelAsk'), t('del'), true)) { const L0 = D.lend(), at = L0.findIndex(y => y.id === id), old = L0[at]; if (!store.set('lend', L0.filter(y => y.id !== id))) return; render(); /* run 97: Undo, like Entries */ if (old) toastUndo(t('undone'), () => { const L = D.lend(); if (!L.some(y => y.id === id)) { L.splice(at, 0, old); if (!store.set('lend', L)) return } toast(t('saved') + ' ✔'); render() }) } };
     if (!id) setTimeout(() => { const n = s.querySelector('#lnN'); n && n.focus() }, 50);
   });
 }
@@ -1770,6 +1775,8 @@ function render() { warnOff();
   if (kid) { if (!(name === 'kid' || (name === 'chal' && arg === 'nw'))) { name = 'kid'; arg = undefined; if (location.hash !== '#kid') history.replaceState(null, '', '#kid') } } else if (name === 'kid') name = 'home';
   cur = V[name] ? name : 'home';
   if (cur !== 'entries') { entQ = ''; entC = 'all'; entP = 'all' }
+  if (cur !== 'lend') lnOpenD = false;
+  const kk = cur + '/' + (arg || ''); if (kk !== kHKey) { kHKey = kk; kHN = 30 }
   const v = $('#view'); v.innerHTML = V[cur](arg); V[cur].mount && V[cur].mount(v, arg);
   fitAmts(v);
   $$('#tabs a').forEach(a => { const on = a.dataset.t === (PARENT[cur] || cur); a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current') }); /* run 88: screen readers hear which tab is open */
