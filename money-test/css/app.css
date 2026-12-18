@@ -868,3 +868,7 @@ body.kidm{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
 .bhmore{display:flex;align-items:center;justify-content:flex-end;min-height:44px;padding:4px 10px} /* run 94: '+N more bills' on Home, thumb-size */
 @media (max-width:340px){.bud .top2{gap:8px}.bud .top2 input{width:96px;padding:0 8px}} /* run 95: 320 px - category names no longer split mid-word (Entertainment, Investments, ಕಾರ್ ತೊಳೆಯುವುದು) */
 @media (max-width:340px){.donut{flex-direction:column;align-items:stretch;gap:10px}.donut svg{align-self:center}} /* run 96: small phones - legend under the donut, full width (names split mid-word in a 110 px column) */
+.lndone summary{display:flex;align-items:center;min-height:44px}.lndone summary h2{flex:1;margin:0} /* run 97: Settled heading thumb-size (was 24 px) */
+.kold{margin-top:10px}
+@media (max-width:400px){#kPin .row{flex-wrap:wrap}#kPin .row .tx{flex:1 1 calc(100% - 70px)}#kPin .row .btn{margin-left:auto}} /* run 97: PIN line had a 35 px column (one letter per line in Hindi) */
+.card.hctip{padding:14px} /* run 97: tip cards (kids, challenges, needs-or-wants) had text touching the card edge */
