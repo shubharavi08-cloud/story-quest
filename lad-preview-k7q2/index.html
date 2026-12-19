@@ -990,6 +990,22 @@ main.home .homebox .lad-stbody>*{margin:0!important;border-radius:0!important;bo
 .lad-stbody .lad-demohint>.lad-hx{color:#3d2a05}
 .lad-stbody .lad-hint>.lad-i{width:26px;height:26px}`;document.head.appendChild(st)})();
 
+/* ---------- run92: new day while the app stays open (home-screen app left in the background overnight) ----------
+   planDate + calMonth were set only when the app was opened, so Home kept yesterday's tasks and month. Now they move to the
+   new day with the next redraw; Home redraws itself on return / each minute, but never over an open sheet, page or typed text.
+   A date the agent picked himself is kept. */
+let DAY92=null;
+function rollDay(){const t=today();if(DAY92===null)DAY92=t;if(t===DAY92)return false;
+ if(planDate===DAY92)planDate=t;if(calMonth===DAY92.slice(0,7))calMonth=t.slice(0,7);DAY92=t;return true}
+{const _r92=render;render=function(){rollDay();return _r92.apply(this,arguments)}}
+function newDay92(){try{if(DAY92===null||today()===DAY92)return;
+ const L=document.getElementById('layer');if(page||(L&&L.children.length))return;
+ const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return;
+ if([...document.querySelectorAll('#view input:not([type=date]):not([type=time]):not([type=checkbox]):not([type=radio]),#view textarea')].some(i=>i.value!==i.defaultValue))return;
+ render()}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)newDay92()});
+addEventListener('pageshow',newDay92);addEventListener('focus',newDay92);setInterval(newDay92,60000);
+
 /* ===== Loan Agent Desk i18n: English source strings -> Kannada / Hindi (draft v1, 6 Dec 2026; native check pending) =====
    Bank document names, loan types inside checklists, dates and people's names stay in English (banks use English names). */
 const I18N_ROWS=[
