@@ -1,8 +1,8 @@
 ---
-title: "Vavar Swami (Vavar Swamy): Ayyappa's Friend Story for Kids"
+title: "Vavar Swami (Vavar Swamy): Who Is Ayyappa's Friend Vavar?"
 slug: vavar-swami-story-for-children
 date: 2026-11-23
-description: Vavar Swami (Vavar Swamy) fought Manikanta, then became his lifelong friend. The Vavar mosque at Erumeli, Vavar Nada at Sabarimala, and a friendship lesson for children.
+description: Who is Vavar Swami (Vavar Swamy)? A warrior who fought Manikanta and became his friend. Vavar mosque at Erumeli, Vavar Nada at Sabarimala. Story for kids.
 series: Songs
 tags: Vavar Swami, Vavar, Vavar mosque, Vavar Nada, Erumeli, Ayyappa, Manikanta, Sabarimala, friendship story for kids, Ayyappa for kids, Ayyappa satsang, Kannada Ayyappa songs, Mandala season
 video: WnRnsxRZ348
