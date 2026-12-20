@@ -872,3 +872,6 @@ body.kidm{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
 .kold{margin-top:10px}
 @media (max-width:400px){#kPin .row{flex-wrap:wrap}#kPin .row .tx{flex:1 1 calc(100% - 70px)}#kPin .row .btn{margin-left:auto}} /* run 97: PIN line had a 35 px column (one letter per line in Hindi) */
 .card.hctip{padding:14px} /* run 97: tip cards (kids, challenges, needs-or-wants) had text touching the card edge */
+
+/* run 98: festival sheet buttons stay on screen; Add spend gets the wider share so kn fits one line at 320 px */
+.btns #fsAdd{flex:1.35}.btns #fsAdd,.btns #fsEdit{padding-left:8px;padding-right:8px;white-space:nowrap}
