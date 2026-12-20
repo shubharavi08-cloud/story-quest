@@ -75,6 +75,8 @@ function toastUndo(msg, fn) { if (Date.now() - fullAt < 6000) return; const el =
 /* run 78: a 'please type a name/amount' warning goes away once she types, saves or moves on - it no longer stays over the next screen */
 function warnOff() { const el = $('#toast'); if (el.dataset.w === '1' && el.classList.contains('show')) { clearTimeout(toastT); el.classList.remove('show'); el.dataset.w = '' } }
 document.addEventListener('input', e => { if (e.target && e.target.matches && e.target.matches('input,textarea,select')) warnOff() }, true);
+/* run 99: Undo after a delete - the same record goes back to its place (never twice) */
+function putBack(key, rec, at) { const L = store.get(key, []); if (L.some(x => x && x.id === rec.id)) return false; L.splice(Math.min(at, L.length), 0, rec); return store.set(key, L) }
 let askedPersist = false;
 function keepSafe() { if (askedPersist) return; askedPersist = true; try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(p => p || navigator.storage.persist()).catch(() => {}) } catch (e) {} }
 /* run 87: phone Back button while a sheet is open used to leave the screen (Add bill sheet -> Back = went to the previous screen). Opening a sheet now adds one history step; Back closes just the sheet. A leftover step is skipped on the next Back. */
@@ -115,7 +117,7 @@ function dueChip(iso) {
   return `<span class="due ${d <= 7 ? 'soon' : 'later'}">${esc(t('dueIn', d))}</span>`;
 }
 function billDue(b) { if (b && b.gl) { const g = D.goals().find(x => x && x.id === b.gl); if (g && ((Number(g.saved) || 0) >= (Number(g.target) || 0) || (g.due && today() > g.due))) return null } return C.nextDue(b, today()) } /* run 40: goal reminder ends when the goal is reached */
-function emiInfo(b) { if (!b.emi || !(b.emi.total > 0)) return ''; const left = Math.max(0, b.emi.total - (b.emi.paid || 0)); return ' · ' + t('emiLeft', left) }
+function emiInfo(b) { if (!b.emi || !(b.emi.total > 0)) return ''; const left = Math.max(0, b.emi.total - (b.emi.paid || 0)); return ' · ' + (left ? t('emiLeft', left) : t('emiAll')) /* run 99: a finished loan said '0 EMIs left' */ }
 
 /* Stage B2: Home overview — Week / Month / Year, income vs spending bars, savings %, goals total, money health */
 let dashP = 'm';
@@ -1106,7 +1108,10 @@ function goalForm(id, pre) {
   <div class="btns stick">${id ? `<button class="btn red" id="gDel" type="button">${esc(t('del'))}</button>` : ''}<button class="btn gold" id="gS" type="button">✔ ${esc(t('save'))}</button></div>`, s => {
     s.querySelectorAll('#gEm button').forEach(b => b.onclick = () => { em = b.textContent; s.querySelectorAll('#gEm button').forEach(x => x.classList.toggle('on', x === b)) });
     s.querySelector('#gS').onclick = () => { const name = s.querySelector('#gN').value.trim(), target = Math.round(parseFloat(s.querySelector('#gT').value.replace(/[,₹\s]/g, ''))); if (!name) return toast(t('needName')); if (!(target > 0)) return toast(t('needAmount')); if (target > MAXAMT) return toast(t('amtMax')); const L = D.goals(); const rec = Object.assign({}, g, { id: g.id || uid(), name, target, due: s.querySelector('#gD').value, emoji: em }); const i = L.findIndex(x => x.id === rec.id); if (i >= 0) L[i] = rec; else L.push(rec); store.set('goals', L); if (g.id) goalSync(g, rec); closeSheet(); if (pre && !g.id && rec.bl) toast(t('baGoalOk', name)); render() };
-    const d = s.querySelector('#gDel'); if (d) d.onclick = async () => { if (await ask(goalBill(id) ? t('gDelAsk') : t('delAsk'), t('del'), true)) { store.set('goals', D.goals().filter(x => x.id !== id)); store.set('bills', D.bills().filter(x => !(x && x.gl === id))); render() } };
+    const d = s.querySelector('#gDel'); if (d) d.onclick = async () => { if (await ask(goalBill(id) ? t('gDelAsk') : t('delAsk'), t('del'), true)) { const G0 = D.goals(), at = G0.findIndex(x => x.id === id), was = G0[at], B0 = D.bills(), rem = B0.map((x, i) => [x, i]).filter(([x]) => x && x.gl === id);
+      if (!store.set('goals', G0.filter(x => x.id !== id))) return; store.set('bills', B0.filter(x => !(x && x.gl === id))); render();
+      /* run 99: Undo brings back the goal and its monthly reminder */
+      if (was) toastUndo(t('undone'), () => { if (putBack('goals', was, at)) { rem.forEach(([x, i]) => putBack('bills', x, i)); toast(t('saved') + ' ✔') } render() }) } };
   });
 }
 function celebrate(g) {
@@ -1207,7 +1212,7 @@ function billForm(id, pre) {
       if (rec.emi && rec.emi.total > 0 && rec.emi.paid > rec.emi.total) { toast(t('emiMore')); const ep = s.querySelector('#bEP'); ep.focus(); ep.select && ep.select(); return } /* run 81: a typo (paid 30 of 24) silently ended the EMI reminder */
       const L = D.bills(); const i = L.findIndex(x => x.id === rec.id); if (i >= 0) L[i] = rec; else L.push(rec); if (!store.set('bills', L)) return; closeSheet(); toast(!b.id && rec.rg ? t('rgBillOk', name) : !b.id && rec.gl ? t('gRemOk', rec.day) : t('saved') + ' ✔'); render();
     };
-    const d = s.querySelector('#bDel'); if (d) d.onclick = async () => { if (await ask(t('delAsk'), t('del'), true)) { store.set('bills', D.bills().filter(x => x.id !== id)); render() } };
+    const d = s.querySelector('#bDel'); if (d) d.onclick = async () => { if (await ask(t('delAsk'), t('del'), true)) { const B0 = D.bills(), at = B0.findIndex(x => x.id === id), was = B0[at]; if (!store.set('bills', B0.filter(x => x.id !== id))) return; render(); if (was) toastUndo(t('undone'), () => { if (putBack('bills', was, at)) toast(t('saved') + ' ✔'); render() }) } }; /* run 99: Undo */
     const cal = s.querySelector('#bCal'); if (cal) cal.onclick = () => calendarFile(b);
   });
 }
@@ -1215,11 +1220,21 @@ async function payBill(id) {
   let L = D.bills(), b = L.find(x => x.id === id); if (!b) return; const due = billDue(b); if (!due) return;
   if (!(await ask(t('payAsk', b.name, rupee(b.amt), dayLabel(due)), t('markPaid')))) return;
   L = D.bills(); b = L.find(x => x.id === id); if (!b || billDue(b) !== due) return;
+  const b0 = { paidFor: b.paidFor, paidOn: b.paidOn, ep: b.emi && b.emi.paid }, eid = uid();
   b.paidFor = due; b.paidOn = today(); if (b.emi && b.emi.total) b.emi.paid = Math.min(b.emi.total, (b.emi.paid || 0) + 1);
   store.set('bills', L);
-  const E = D.entries(); E.push({ id: uid(), at: Date.now(), type: 'sp', amt: b.amt, cat: b.cat, pay: '', date: today(), note: b.name, bill: b.id }); store.set('entries', E);
+  const E = D.entries(); E.push({ id: eid, at: Date.now(), type: 'sp', amt: b.amt, cat: b.cat, pay: '', date: today(), note: b.name, bill: b.id }); store.set('entries', E);
   let gx = null, was = 0; if (b.gl) { const G = D.goals(); gx = G.find(x => x && x.id === b.gl); if (gx) { was = Number(gx.saved) || 0; gx.saved = Math.min(MAXAMT, Math.round((was + amtNum(b.amt)) * 100) / 100); store.set('goals', G) } }
-  toast(gx ? t('gRemPaid', rupee(b.amt, true), gx.name) : t('paidOk')); render(); if (gx && was < gx.target && gx.saved >= gx.target) setTimeout(() => celebrate(gx), 50);
+  const added = gx ? Math.round((gx.saved - was) * 100) / 100 : 0;
+  render();
+  /* run 99: wrong bill tapped - Undo makes it due again, takes out the spend (and the money put in the goal) */
+  toastUndo(gx ? t('gRemPaid', rupee(b.amt, true), gx.name) : t('paidOk'), () => {
+    const L2 = D.bills(), x = L2.find(y => y.id === id); if (!x || x.paidFor !== due || !D.entries().some(e => e.id === eid)) return render();
+    ['paidFor', 'paidOn'].forEach(k => { if (b0[k] === undefined) delete x[k]; else x[k] = b0[k] }); if (x.emi && x.emi.total) x.emi.paid = b0.ep || 0;
+    if (!store.set('bills', L2)) return; store.set('entries', D.entries().filter(e => e.id !== eid));
+    if (gx) { const G = D.goals(), g = G.find(y => y && y.id === gx.id); if (g) { g.saved = Math.max(0, Math.round(((Number(g.saved) || 0) - added) * 100) / 100); store.set('goals', G) } }
+    const pt = $('#party'); if (pt) pt.remove(); toast(t('undone')); render();
+  }); if (gx && was < gx.target && gx.saved >= gx.target) setTimeout(() => celebrate(gx), 50);
 }
 /* run 66: one month's bills for the PDF report. Paid = spends tagged with the bill in that month (+ old paidOn/paidFor mark), same as billMonth(); this month also: date passed / due later this month (still to pay). Past months: every-month bills with no payment = 'No payment noted'. */
 function billPeriod(mo) {
@@ -1674,7 +1689,7 @@ V.more = () => {
     <button class="mi" id="mRs" type="button"><span class="ci c6">📂</span><span class="tx">${esc(t('restore'))}</span></button>
     <button class="mi" id="mIn" type="button"><span class="ci c1">📲</span><span class="tx">${esc(t('install'))}</span></button>
   </div>
-  <div class="card" id="myCatsCard"><h2>🏷️ ${esc(t('myCats'))}</h2>${myCats().length ? myCats().map(c => `<div class="row"><div class="ci" style="background:#EFE8FF">${esc(c.emoji)}</div><div class="tx"><b>${esc(c.name)}</b></div><button class="btn sm line" type="button" data-cren="${esc(c.id)}">✏️ ${esc(t('edit'))}</button><button class="btn sm line" type="button" data-cdel="${esc(c.id)}" aria-label="${esc(t('del'))}">🗑</button></div>`).join('') : `<p class="muted" style="margin:6px 0 0">${esc(t('noMyCats'))}</p>`}</div>
+  <div class="card" id="myCatsCard"><h2>🏷️ ${esc(t('myCats'))}</h2>${myCats().length ? myCats().map(c => `<div class="row"><div class="ci" style="background:#EFE8FF">${esc(c.emoji)}</div><div class="tx"><b>${esc(c.name)}</b></div><button class="btn sm line" type="button" data-cren="${esc(c.id)}" aria-label="${esc(t('edit') + ': ' + c.name)}">✏️<span class="ct"> ${esc(t('edit'))}</span></button><button class="btn sm line" type="button" data-cdel="${esc(c.id)}" aria-label="${esc(t('del') + ': ' + c.name)}">🗑</button></div>`).join('') : `<p class="muted" style="margin:6px 0 0">${esc(t('noMyCats'))}</p>`}</div>
   <div class="card"><h2>⭐ ${esc(t('plusTitle'))}</h2><p style="margin:6px 0 0">${esc(t('plusTx'))}</p>${meta.plusYes ? `<p class="muted">✔ ${esc(t('plusThanks'))}</p>` : `<button class="btn gold full" id="mPlus" type="button" style="margin-top:10px">${esc(t('plusYes'))}</button>`}</div>
   <div class="card" id="privCard"><h2>🔒 ${esc(t('privacy'))}</h2><p style="margin:6px 0 4px">${esc(t('privacyTx'))}</p>${LG() ? `<a class="mi" href="#privacy" id="mPriv"><span class="ci c2">🔒</span><span class="tx">${esc(LG().lPriv)}<small>${esc(LG().lPrivSub)}</small></span><span class="arr">›</span></a><a class="mi" href="#terms" id="mTerms"><span class="ci c5">📜</span><span class="tx">${esc(LG().lTerms)}<small>${esc(LG().lTermsSub)}</small></span><span class="arr">›</span></a>` : ''}</div>
   <div class="card"><h2>ℹ️ ${esc(t('about'))}</h2><p style="margin:6px 0 10px">${esc(t('aboutTx'))}</p><button class="btn red full" id="mReset" type="button">🗑 ${esc(t('reset'))}</button></div>${lgFoot()}`;
@@ -1688,7 +1703,9 @@ V.more.mount = r => {
       s.querySelector('#cX').onclick = closeSheet;
       s.querySelector('#cOk').onclick = () => { const nm = s.querySelector('#cN').value.trim().replace(/\s+/g, ' ').slice(0, 20); if (!nm) return toast(t('needName')); if (spCats().some(x => x[0] !== id && catName(x[0]).toLowerCase() === nm.toLowerCase())) return toast(t('catSame')); const L = myCats(); L.find(x => x.id === id).name = nm; store.set('mycats', L); closeSheet(); toast(t('saved') + ' ✔'); render() };
     }) });
-  r.querySelectorAll('[data-cdel]').forEach(b => b.onclick = async () => { const id = b.dataset.cdel; if (catUsed(id)) return toast(t('catInUse')); if (!(await ask(t('catDelAsk'), t('del'), true))) return; store.set('mycats', myCats().filter(x => x.id !== id)); const all = D.budgets(); Object.values(all).forEach(B => delete B[id]); store.set('budgets', all); render() });
+  r.querySelectorAll('[data-cdel]').forEach(b => b.onclick = async () => { const id = b.dataset.cdel; if (catUsed(id)) return toast(t('catInUse')); if (!(await ask(t('catDelAsk'), t('del'), true))) return; const C0 = myCats(), at = C0.findIndex(x => x.id === id), was = C0[at], lim = []; if (!store.set('mycats', C0.filter(x => x.id !== id))) return; const all = D.budgets(); Object.entries(all).forEach(([m, B]) => { if (id in B) { lim.push([m, B[id]]); delete B[id] } }); store.set('budgets', all); render();
+    /* run 99: Undo brings back the category with its monthly limits */
+    if (was) toastUndo(t('undone'), () => { if (myCats().length >= MYMAX) return toast(t('catMax')); if (spCats().some(c => catName(c[0]).toLowerCase() === was.name.toLowerCase())) return toast(t('catSame')); if (putBack('mycats', was, at)) { const A = D.budgets(); lim.forEach(([m, v]) => { (A[m] = A[m] || {})[id] = v }); store.set('budgets', A); toast(t('saved') + ' ✔') } render() }) });
   r.querySelector('#mReset').onclick = async () => { if (await ask(t('resetAsk'), t('del'), true)) { KEYS.forEach(k => store.del(k)); toast(t('resetOk')); location.hash = '#home'; render() } };
 };
 async function backup() {
