@@ -731,7 +731,7 @@ body.kidm{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
 .bahead .batot{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:10px;padding:0 4px;font-size:16px;font-weight:700;color:#3F4A55}
 .bahead .batot b{font-size:21px;color:var(--ink);white-space:nowrap}
 .bahead .baset{margin:8px 0 0;padding:8px 10px;border-radius:12px;background:#FFF1C9;font-size:16px;font-weight:700;color:#5C3D00;line-height:1.35}
-@media (max-width:374px){.bahead{padding:10px}.bahead .barow{gap:8px;padding:6px 8px}.bahead .baa{font-size:16.5px}}
+@media (max-width:374px){.bahead{padding:10px}.bahead .barow{gap:8px;padding:6px 8px}.bahead .baa{font-size:15.5px}#myCatsCard .row{gap:6px}}
 /* run 49: 'Save for it' / goal line under each big bill */
 .bahead .barw{margin-top:8px;border-radius:14px;background:rgba(255,255,255,.85);overflow:hidden}
 .bahead .barw .barow{margin-top:0;background:transparent;border-radius:14px 14px 0 0}
@@ -875,3 +875,7 @@ body.kidm{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
 
 /* run 98: festival sheet buttons stay on screen; Add spend gets the wider share so kn fits one line at 320 px */
 .btns #fsAdd{flex:1.35}.btns #fsAdd,.btns #fsEdit{padding-left:8px;padding-right:8px;white-space:nowrap}
+
+/* run 99: own-category names had a 38 px column in Settings (kn 320 px: one letter group per line) - on phones the edit button is just the pencil */
+@media (max-width:420px){#myCatsCard .ct{display:none}#myCatsCard .row{flex-wrap:nowrap;gap:7px}#myCatsCard .row .tx{flex:1 1 0}#myCatsCard .btn.sm{min-width:44px;margin-left:0;padding:6px;text-align:center}}
+@media (max-width:340px){#myCatsCard .ci{width:32px;height:32px;font-size:18px;flex:0 0 32px}#myCatsCard .row .tx b{font-size:16.5px}#myCatsCard .row{gap:6px}}
