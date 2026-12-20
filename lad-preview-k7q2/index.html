@@ -1006,6 +1006,21 @@ function newDay92(){try{if(DAY92===null||today()===DAY92)return;
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)newDay92()});
 addEventListener('pageshow',newDay92);addEventListener('focus',newDay92);setInterval(newDay92,60000);
 
+/* ---------- run93: a backup saved while earnings are locked has no earnings in it (privacy) – on a new phone those fees were gone for good.
+   Now the app asks first: open earnings with the PIN and save everything, or save without them. Nothing is asked when there are no earnings. ---------- */
+const noEarn=r=>!r.earn||!Object.keys(r.earn).length;
+const BKASK={
+ en:['Your earnings are locked','This backup will not have your earnings in it. If you change or lose your phone, they cannot come back from this file.','Add earnings and save','Save without earnings'],
+ kn:['ನಿಮ್ಮ ಗಳಿಕೆ ಲಾಕ್ ಆಗಿದೆ','ಈ ಬ್ಯಾಕಪ್‌ನಲ್ಲಿ ನಿಮ್ಮ ಗಳಿಕೆ ಇರುವುದಿಲ್ಲ. ಫೋನ್ ಬದಲಾದರೆ ಅಥವಾ ಕಳೆದುಹೋದರೆ, ಈ ಫೈಲ್‌ನಿಂದ ಗಳಿಕೆ ಮರಳಿ ಸಿಗುವುದಿಲ್ಲ.','ಗಳಿಕೆ ಸೇರಿಸಿ ಉಳಿಸಿ','ಗಳಿಕೆ ಇಲ್ಲದೆ ಉಳಿಸಿ'],
+ hi:['आपकी कमाई लॉक है','इस बैकअप में आपकी कमाई नहीं होगी। फ़ोन बदलने या खोने पर कमाई इस फ़ाइल से वापस नहीं आएगी।','कमाई जोड़कर सेव करें','कमाई के बिना सेव करें'],
+ ml:['നിങ്ങളുടെ വരുമാനം ലോക്കാണ്','ഈ ബാക്കപ്പിൽ നിങ്ങളുടെ വരുമാനം ഉണ്ടാകില്ല. ഫോൺ മാറിയാലോ നഷ്ടപ്പെട്ടാലോ ഈ ഫയലിൽ നിന്ന് വരുമാനം തിരികെ കിട്ടില്ല.','വരുമാനം ചേർത്ത് സേവ് ചെയ്യുക','വരുമാനം ഇല്ലാതെ സേവ് ചെയ്യുക']};
+function bkAsk(){
+ const has=all('case').some(c=>!c.demo&&c.earn&&(+c.earn.exp||+c.earn.due||+c.earn.got||c.earn.note));
+ if(unlocked()||!has)return xbackup();
+ const L=BKASK[meta().lang]||BKASK.en;
+ const w=sheet(L[0],`<p class="mut" style="font-size:16px;line-height:1.5">${L[1]}</p><button type="button" class="btn ghost" id="bkno" style="width:100%;margin-top:6px">${L[3]}</button>`,()=>{askPin(()=>xbackup())},L[2]);
+ w.querySelector('#bkno').onclick=()=>{w.remove();xbackup()}}
+
 /* ===== Loan Agent Desk i18n: English source strings -> Kannada / Hindi (draft v1, 6 Dec 2026; native check pending) =====
    Bank document names, loan types inside checklists, dates and people's names stay in English (banks use English names). */
 const I18N_ROWS=[
@@ -2128,7 +2143,7 @@ function bindView(v){bindSwipe(v);
  v.querySelector('#wishset')?.addEventListener('click',()=>sheet('Your own birthday message',`<p class="mut">Added as a 7th choice beside the six ready wishes. Write {name} where the person’s first name should go.</p><textarea id="wm2">${esc(meta().wish)}</textarea>`,()=>{save({...meta(),wish:$('#wm2').value,wishCustom:true})}));
  v.querySelector('#bk')?.addEventListener('click',backup);bindDocs(v);v.querySelector('#profbtn')?.addEventListener('click',openProfile);
  v.querySelector('#bkcopy')?.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(JSON.stringify(dump()));toast('Backup copied – paste it in a note or email to yourself')}catch(e){toast('Copy not allowed here – use Save backup file')}});
- v.querySelector('#bkx')?.addEventListener('click',xbackup);v.querySelector('#rf')?.addEventListener('change',async e=>{try{const f=e.target.files[0];let d;if(/\.xlsx$/i.test(f.name)){const X=await loadX();const wb=X.read(await f.arrayBuffer());const ws=wb.Sheets['_restore'];if(!ws)throw 0;const rows=X.utils.sheet_to_json(ws,{header:1});d=JSON.parse(rows.map(r=>r[0]||'').join(''))}else d=JSON.parse(await f.text());let _n=0,_k=0;(d.records||[]).forEach(r=>{if(!(r&&r.id&&r.kind))return;const cur=R[r.id];if(cur&&(cur.updated||0)>(r.updated||0)){_k++;return}if(cur&&r.kind==='case'&&(!r.earn||!Object.keys(r.earn).length)&&cur.earn)r={...r,earn:cur.earn};save(r);_n++});toast(_n+' records restored'+(_k?' · '+_k+' newer on this phone kept':''));render()}catch(x){toast('That file is not a Loan Agent Desk backup')}})}
+ v.querySelector('#bkx')?.addEventListener('click',bkAsk);v.querySelector('#rf')?.addEventListener('change',async e=>{try{const f=e.target.files[0];let d;if(/\.xlsx$/i.test(f.name)){const X=await loadX();const wb=X.read(await f.arrayBuffer());const ws=wb.Sheets['_restore'];if(!ws)throw 0;const rows=X.utils.sheet_to_json(ws,{header:1});d=JSON.parse(rows.map(r=>r[0]||'').join(''))}else d=JSON.parse(await f.text());let _n=0,_k=0;(d.records||[]).forEach(r=>{if(!(r&&r.id&&r.kind))return;const cur=R[r.id];if(cur&&(cur.updated||0)>(r.updated||0)){if(r.kind==='case'&&noEarn(cur)&&!noEarn(r)){save({...cur,earn:r.earn});_n++;return}_k++;return}if(cur&&r.kind==='case'&&(!r.earn||!Object.keys(r.earn).length)&&cur.earn)r={...r,earn:cur.earn};save(r);_n++});toast(_n+' records restored'+(_k?' · '+_k+' newer on this phone kept':''));render()}catch(x){toast('That file is not a Loan Agent Desk backup')}})}
 let XL=null;function loadX(){if(window.XLSX)return Promise.resolve(window.XLSX);if(XL)return XL;XL=new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='xlsx.full.min.js';sc.onload=()=>ok(window.XLSX);sc.onerror=()=>{XL=null;no()};document.head.appendChild(sc)});return XL}
 const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 function sheetsData(){const _nd=k=>all(k).filter(r=>!r.demo),cs=_nd('case'),ct=_nd('contact'),bk=id=>R[id]||{};
