@@ -1711,7 +1711,7 @@ V.more.mount = r => {
 async function backup() {
   const data = { app: 'family-money', v: 1, at: new Date().toISOString() }; KEYS.forEach(k => data[k] = store.get(k, k === 'hc' || k === 'quiz' || k === 'chal' || k === 'kids' ? null : k === 'budgets' || k === 'meta' ? {} : []));
   const done = await saveBlob(new Blob([JSON.stringify(data)], { type: 'application/json' }), `family-budget-backup-${today()}.json`, true, 'Family Budget backup');
-  if (done) { const m = D.meta(); m.lastBackup = Date.now(); store.set('meta', m); setTimeout(render, 300) }
+  if (done) { const m = D.meta(); m.lastBackup = Date.now(); store.set('meta', m); setTimeout(() => { render(); toast(t('bkDone')) }, 300) } /* run 100: say the file was saved */
 }
 /* restore: accept only well-formed data */
 const MAXENT = 20000;
@@ -1735,7 +1735,7 @@ function cleanBackup(d, heal) { /* heal = startup repair of this phone's own dat
 }
 $('#restoreFile').onchange = async e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return;
-  if (f.size > 5 * 1024 * 1024) return toast(t('restoreBad'));
+  if (f.size > 16 * 1024 * 1024) return toast(t('restoreBad')); /* run 100: a full phone (20,000 entries with Kannada/Hindi notes) makes a 5-7 MB backup; 5 MB refused her own file */
   let data; try { data = JSON.parse(await f.text()) } catch (x) { data = null }
   if (!data || data.app !== 'family-money') return toast(t('restoreBad'));
   if (!(await ask(t('restoreAsk'), t('yes')))) return;
@@ -1807,7 +1807,9 @@ function render() { warnOff();
 /* run 71: big amounts (lakhs) in small summary boxes shrink to fit, never cut with '...' */
 const FIT = '.hero .pill b, .msum .ms3 b, .lsum b';
 /* run 87: an 8-digit amount (crore) was still cut with '...' in the two home tiles at 11 px - then it turns to a short form (₹10 Cr / ₹99.9 L), full amount kept in the tile's title */
-function fitAmts(root) { try { const rg = document.createRange(), run = b => { for (let i = 0; i < 5; i++) { const cs = getComputedStyle(b), w = b.getBoundingClientRect().width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight); rg.selectNodeContents(b); const tw = rg.getBoundingClientRect().width; if (!w || tw <= w - 0.5) return true; const f = parseFloat(cs.fontSize); if (f <= 11) return false; b.style.fontSize = Math.max(11, Math.floor(f * (w - 1) / tw * 10) / 10) + 'px' } return true }; (root || document).querySelectorAll(FIT).forEach(b => { if (b.dataset.full) { b.textContent = b.dataset.full; delete b.dataset.full; b.removeAttribute('title') } b.style.fontSize = ''; if (!run(b) && b.matches('.hero .pill b')) { const full = b.textContent, n = Number(full.replace(/[^\d.]/g, '')) * (/−/.test(full) ? -1 : 1); if (Number.isFinite(n)) { b.dataset.full = full; b.title = full; b.textContent = shortRs(n); b.style.fontSize = ''; run(b) } } }) } catch (e) {} }
+/* run 100: a very long one-word name (her own category, up to 20 letters, no space) split mid-word in the legend column beside the donut at 360-412 px -> then this card only puts the legend under the donut, full width */
+function fitLegend(root) { try { (root || document).querySelectorAll('.donut').forEach(d => { const L = d.querySelector('.legend'); if (!L) return; d.classList.remove('stk'); L.classList.add('mw'); const bad = [...L.querySelectorAll('span')].some(s => s.scrollWidth > s.clientWidth + 1); L.classList.remove('mw'); if (bad) d.classList.add('stk') }) } catch (e) {} }
+function fitAmts(root) { fitLegend(root); try { const rg = document.createRange(), run = b => { for (let i = 0; i < 5; i++) { const cs = getComputedStyle(b), w = b.getBoundingClientRect().width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight); rg.selectNodeContents(b); const tw = rg.getBoundingClientRect().width; if (!w || tw <= w - 0.5) return true; const f = parseFloat(cs.fontSize); if (f <= 11) return false; b.style.fontSize = Math.max(11, Math.floor(f * (w - 1) / tw * 10) / 10) + 'px' } return true }; (root || document).querySelectorAll(FIT).forEach(b => { if (b.dataset.full) { b.textContent = b.dataset.full; delete b.dataset.full; b.removeAttribute('title') } b.style.fontSize = ''; if (!run(b) && b.matches('.hero .pill b')) { const full = b.textContent, n = Number(full.replace(/[^\d.]/g, '')) * (/−/.test(full) ? -1 : 1); if (Number.isFinite(n)) { b.dataset.full = full; b.title = full; b.textContent = shortRs(n); b.style.fontSize = ''; run(b) } } }) } catch (e) {} }
 addEventListener('resize', () => fitAmts()); try { document.fonts.ready.then(() => fitAmts()); document.fonts.addEventListener('loadingdone', () => fitAmts()) } catch (e) {}
 let lastRoute = '';
 /* Back after a sheet was closed: skip the leftover step(s) (no timers, nothing runs unless she presses Back) */
