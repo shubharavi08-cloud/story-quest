@@ -879,3 +879,6 @@ body.kidm{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
 /* run 99: own-category names had a 38 px column in Settings (kn 320 px: one letter group per line) - on phones the edit button is just the pencil */
 @media (max-width:420px){#myCatsCard .ct{display:none}#myCatsCard .row{flex-wrap:nowrap;gap:7px}#myCatsCard .row .tx{flex:1 1 0}#myCatsCard .btn.sm{min-width:44px;margin-left:0;padding:6px;text-align:center}}
 @media (max-width:340px){#myCatsCard .ci{width:32px;height:32px;font-size:18px;flex:0 0 32px}#myCatsCard .row .tx b{font-size:16.5px}#myCatsCard .row{gap:6px}}
+
+.legend.mw span{overflow-wrap:normal!important;word-break:keep-all}.donut.stk{flex-direction:column;align-items:stretch;gap:10px}.donut.stk svg{align-self:center} /* run 100: legend under the donut only when one word would split */
+.lhmore{display:flex;align-items:center;justify-content:flex-end;min-height:44px;padding:4px 10px} /* run 100: '+N more' lend links were 29 px tall */
