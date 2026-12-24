@@ -660,7 +660,7 @@ const hcSaved = () => { const v = store.get('hc', null); return v && C.hcScore(v
 function hcSub() { const v = hcSaved(); if (!v) return t('hcList'); const r = C.hcScore(v.a); return t('hcLast', r.score, t('healthLv')[r.level], dayLabel(v.at)) }
 const HCICON = { spend: '🛒', save: '🐷', borrow: '🏦', protect: '🛡️', plan: '🎯' };
 const HCGO = { spend: ['#budget', 'budgetTitle'], save: ['#calc', 'cEmg'], borrow: ['#bills', 'qBills'], plan: ['#goals', 'tGoals'] };
-let hcI = -1, hcA = [];
+let hcI = -1, hcA = [], hcKeep = 0, hcMoves = 0, hcBackY = 0; /* run 101: Back from a tip link (Budget, Calc, Bills, Goals) shows the same result again, same place */
 V.hcheck = () => {
   const Q = t('hcQ'), N = Q.length;
   if (hcI >= 0 && hcI < N) {
@@ -701,6 +701,7 @@ V.hcheck.mount = r => {
   const ag = r.querySelector('#hcAgain'); if (ag) ag.onclick = () => { hcA = []; hcI = 0; render(); top() };
   const eg = r.querySelector('[data-go=save]'); if (eg) eg.onclick = () => { calcTab = 'emg'; calcJump = true };
   const sh = r.querySelector('#hcShare'); if (sh) sh.onclick = () => shareHc(C.hcScore(hcA));
+  r.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', () => { hcKeep = Math.max(1, Math.round(scrollY)); hcMoves = 0 }));
 };
 
 /* Stage D2 (+run 28: 10 per topic, 2 sets that take turns): money test — 12 topics x 5 questions per try (easy/medium/hard), instant answer + why, topic best + quick test kept in fm_quiz */
@@ -826,7 +827,7 @@ async function resultPic(o) {
   x.fillStyle = '#fff'; x.fillText(picFit(x, t('picFree'), 960, 32, 600, F, 22), 540, 1262);
   x.fillStyle = '#FFC94A'; x.font = `700 32px ${F}`; x.fillText('worldofwondersstudio.com', 540, 1314); x.textAlign = 'left';
   const blob = await new Promise(res => cv.toBlob(res, 'image/png'));
-  return saveBlob(blob, o.file, true, o.msg);
+  const r = await saveBlob(blob, o.file, true, o.msg); if (r === 'dl') toast(t('picDone')); return r; /* run 101: say the picture was saved */
 }
 function shareHc(R) {
   const A = t('hcArea');
@@ -1579,12 +1580,12 @@ async function shareReport() {
   if (icon) { x.save(); roundRect(x, 70, 1254, 62, 62, 15); x.clip(); x.drawImage(icon, 70, 1254, 62, 62); x.restore(); fx = 150 }
   x.fillStyle = '#FFC94A'; fit(t('appName'), 800, 38, 400); x.fillText(t('appName'), fx, 1300); fx += x.measureText(t('appName')).width;
   x.fillStyle = '#fff'; fit(' · worldofwondersstudio.com', 600, 30, W1 - 70 - fx); x.fillText(' · worldofwondersstudio.com', fx, 1300);
-  cv.toBlob(b => saveBlob(b, 'family-budget-' + monthSel + '.png', true, t('shareMsg')), 'image/png');
+  cv.toBlob(b => saveBlob(b, 'family-budget-' + monthSel + '.png', true, t('shareMsg')).then(r => { if (r === 'dl') toast(t('picDone')) }), 'image/png');
 }
 function roundRect(x, X, Y, w, h, r) { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath() }
 async function saveBlob(blob, name, share, text) {
   try { const f = new File([blob], name, { type: blob.type }); if (share && navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], text }); return true } } catch (e) { if (e && e.name === 'AbortError') return false }
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove() }, 1500); return true;
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove() }, 1500); return 'dl'; /* run 101: 'dl' = saved as a file (no share sheet), still truthy */
 }
 
 /* Stage F2: Privacy policy + Terms of use (text in js/legal.js, en/kn/hi) */
@@ -1814,7 +1815,7 @@ addEventListener('resize', () => fitAmts()); try { document.fonts.ready.then(() 
 let lastRoute = '';
 /* Back after a sheet was closed: skip the leftover step(s) (no timers, nothing runs unless she presses Back) */
 addEventListener('popstate', () => { try { const sh = $('#sheet'); if (sh && !sh.hidden) { shPush = false; skipA = ''; closeSheet() } else if (history.state && history.state.fmSheet) { history.back() } else if (skipA && skipA === (location.hash || '#')) { skipA = ''; history.back() } else skipA = '' } catch (x) {} });
-addEventListener('hashchange', () => { skipA = ''; const r = location.hash.startsWith('#chal') ? location.hash : location.hash.split('/')[0]; if (r !== lastRoute) { scrollTo(0, 0); fbAll = false; if (r === '#chal/nw') { nwA = []; nwJ = 0 } if (r === '#hcheck') { hcI = -1; hcA = [] } if (r === '#mtest') { mtMode = ''; mtA = [] } if (r === '#coach') { coTopic = 'all'; coQ = '' } if (!['#entries', '#budget', '#report'].includes(r)) monthSel = ym(today()) } lastRoute = r; render() });
+addEventListener('hashchange', () => { skipA = ''; const r = location.hash.startsWith('#chal') ? location.hash : location.hash.split('/')[0]; if (r !== lastRoute) { scrollTo(0, 0); fbAll = false; if (r === '#chal/nw') { nwA = []; nwJ = 0 } if (r === '#hcheck') { if (hcKeep && hcI >= t('hcQ').length) hcBackY = hcKeep; else { hcI = -1; hcA = [] } hcKeep = 0 } else if (hcKeep && ++hcMoves > 1) hcKeep = 0; if (r === '#mtest') { mtMode = ''; mtA = [] } if (r === '#coach') { coTopic = 'all'; coQ = '' } if (!['#entries', '#budget', '#report'].includes(r)) monthSel = ym(today()) } lastRoute = r; render(); if (hcBackY) { const y = hcBackY; hcBackY = 0; requestAnimationFrame(() => scrollTo(0, y)) } });
 function healStore() {
   try {
     if (!['en', 'kn', 'hi'].includes(lang)) { lang = 'en'; store.del('lang') }
