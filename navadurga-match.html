@@ -10,37 +10,65 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Mukta:wght@400;600;700&family=Baloo+Tamma+2:wght@600;800&family=Hind:wght@400;600&display=swap">
 <link rel="stylesheet" href="dasara.css?v=1">
 <link rel="stylesheet" href="family.css?v=20261105c">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rozha+One&display=swap">
+<link rel="stylesheet" href="wow2.css?v=1">
+<link rel="stylesheet" href="wow2-map.css?v=1">
+
 <style>
-.play{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:14px;background:linear-gradient(180deg,#24164f,#160f38)}
-.devis{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
-.devi{position:relative;width:62px;height:62px;border-radius:50%;border:3px solid #ffffff33;background:#2a1f5c center/cover no-repeat;cursor:pointer;padding:0;transition:transform .15s}
-.devi:hover{transform:scale(1.06)}
-.devi[aria-current="true"]{border-color:var(--flame);box-shadow:0 0 0 4px #ffd35a44,0 0 22px #ffb84a88}
-.devi i{position:absolute;right:-4px;bottom:-4px;font-style:normal;background:#2e7d32;color:#fff;border-radius:50%;width:22px;height:22px;display:grid;place-items:center;font-size:13px;border:2px solid #160f38}
-.devi b{position:absolute;left:-4px;top:-4px;background:#1c1442;color:#ffd35a;border:2px solid #ffd35a;border-radius:50%;width:22px;height:22px;display:grid;place-items:center;font:800 12px var(--body)}
-.nm{text-align:center;font-family:var(--display);font-size:clamp(20px,3.4vw,28px);line-height:1.1;color:var(--flame)}
-.nm small{display:block;font:600 14px var(--body);color:var(--muted)}
-.boardwrap{position:relative;width:min(100%,680px,calc((100vh - 170px)*4/3));margin:0 auto}
-.board{position:relative;width:100%;aspect-ratio:4/3;border-radius:16px;background:#0b0820;box-shadow:inset 0 0 0 3px #f6a72366,0 20px 40px -18px #000;overflow:hidden;touch-action:manipulation}
-.tile{position:absolute;left:0;top:0;padding:0;border:0;background:#000;cursor:pointer;transition:transform .16s ease-out,box-shadow .2s;border-radius:6px;overflow:hidden}
-.tile canvas{display:block;width:100%;height:100%;pointer-events:none}
-.tile::after{content:"";position:absolute;inset:0;border-radius:6px;box-shadow:inset 0 0 0 2px #00000088;pointer-events:none;transition:box-shadow .2s}
-.tile.home::after{box-shadow:inset 0 0 0 2px #ffd35acc}
-.tile:focus-visible{outline:3px solid var(--flame);outline-offset:-3px;z-index:2}
+.stage.play{display:block!important;padding:0!important;background:#3a0d24!important;user-select:none;-webkit-user-select:none}
+#nv{position:absolute;inset:0;overflow:hidden;background:center/cover no-repeat}
+#nv::after{content:"";position:absolute;inset:0;background:radial-gradient(90% 62% at 50% 46%,rgba(30,4,24,.0) 40%,rgba(24,3,28,.42) 100%);pointer-events:none}
+#fr{position:absolute;pointer-events:none;z-index:3}
+.nm{position:absolute;z-index:4;left:50%;transform:translateX(-50%);max-width:94%;white-space:nowrap;text-align:center;font-family:var(--display);font-weight:800;font-size:var(--nf,24px);line-height:1.12;color:#ffe08a;padding:6px 22px 7px;border-radius:999px;background:linear-gradient(180deg,#8d1238,#5a0a2e);box-shadow:0 0 0 2px #ffd35a,0 0 0 5px #6b0d30,0 8px 18px -6px #000a;text-shadow:0 2px 2px #3a0420}
+.nm small{display:none}
+.board{position:absolute;z-index:2;aspect-ratio:auto;width:auto;border-radius:0;background:radial-gradient(120% 90% at 50% 30%,#4a1030,#1c0418);box-shadow:inset 0 0 26px 8px #0009;overflow:hidden;touch-action:none}
+.tile{position:absolute;left:0;top:0;padding:0;border:0;background:none;cursor:grab;border-radius:9px;overflow:visible;transition:transform .19s cubic-bezier(.22,.9,.3,1.06);will-change:transform;touch-action:none;-webkit-tap-highlight-color:transparent}
+.tile.drag{transition:none;cursor:grabbing;z-index:3}
+.board.mix .tile{transition:transform .085s linear}
+.tile canvas{display:block;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 3px 3px rgba(10,0,10,.65))}
+.tile::after{content:"";position:absolute;inset:3px;border-radius:8px;box-shadow:inset 0 0 0 1.5px #ffffff30;pointer-events:none;transition:box-shadow .3s}
+.tile.home::after{box-shadow:inset 0 0 0 2.5px #ffd35a,0 0 8px #ffce5a70}
+.tile.hint::after{animation:nvh .8s ease-in-out infinite alternate}
+@keyframes nvh{from{box-shadow:inset 0 0 0 4px #fff,0 0 6px 2px #6ff3ff}to{box-shadow:inset 0 0 0 6px #7af5ff,0 0 22px 8px #4fe6ff}}
+.tile:focus-visible{outline:3px solid #fff;outline-offset:-5px;z-index:2}
 .board.solved .tile::after{box-shadow:none}
-.board.solved .tile{border-radius:0}
-.peek{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;transition:opacity .25s;pointer-events:none;z-index:5}
-.peek.on{opacity:1}
-.glow{position:absolute;inset:-4px;border-radius:18px;pointer-events:none;box-shadow:0 0 0 0 #ffd35a;opacity:0;z-index:6}
-.board.solved+.glow{animation:glow 1.6s ease-out}
-@keyframes glow{0%{opacity:1;box-shadow:0 0 0 0 #ffd35a}100%{opacity:0;box-shadow:0 0 0 26px #ffd35a00}}
-.tools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
-.tools .pill{min-height:42px;padding:8px 16px;font-size:15px}
-.loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-weight:700}
-@media (max-width:560px){.devi{width:48px;height:48px}.play{padding:10px}}
+.peek{position:absolute;inset:0;background:center/100% 100% no-repeat;opacity:0;transition:opacity .28s;pointer-events:none;z-index:5}.peek.on{opacity:1}
+.board.first .tile{opacity:0}.board .tile{transition-property:transform,opacity}
+.boardwrap{position:absolute;inset:0;width:auto;margin:0}
+.glow{position:absolute;z-index:1;border-radius:14px;opacity:0;pointer-events:none;box-shadow:0 0 60px 30px #ffcf6a,0 0 130px 60px #ff9d3a88;transition:opacity .9s;inset:auto}.glow.on{opacity:.9}
+.board.sweep::after{content:"";position:absolute;z-index:6;inset:-20% -60%;background:linear-gradient(105deg,transparent 42%,#fff6d055 50%,transparent 58%);animation:nvs 1.1s ease-in-out forwards;pointer-events:none}
+@keyframes nvs{from{transform:translateX(-45%)}to{transform:translateX(45%)}}
+.tools{position:absolute;z-index:4;left:0;right:0;display:flex;gap:var(--tg,16px);justify-content:center;flex-wrap:nowrap}
+.nvb{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:78px;padding:0;border:0;background:none;color:#fff5da;font:700 16px/1.1 Mukta,var(--body),system-ui,sans-serif;text-shadow:0 2px 3px #000c;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.nvb i{display:grid;place-items:center;width:var(--tb,58px);height:var(--tb,58px);border-radius:50%;background:radial-gradient(circle at 36% 28%,#ff7fa6,#c21650 55%,#7a0a36);box-shadow:0 0 0 3px #ffd35a,0 0 0 6px #7a0f35,0 8px 14px -4px #000b;transition:transform .12s;font-style:normal}
+.nvb:active i{transform:scale(.93)}.nvb i img{width:68%;height:68%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 2px 2px #0007)}
+.nvb em{position:absolute;right:4px;top:-5px;font:800 14px/1 var(--body);font-style:normal;background:#fff3d0;color:#8d1238;border-radius:99px;padding:4px 7px;text-shadow:none;box-shadow:0 2px 5px #0008}
+.nvs{position:absolute;pointer-events:none;z-index:7;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle,#fff7c8 0 25%,#ffd35a 45%,transparent 70%)}
+.loading{display:none!important}.w2-poster h2{font-size:clamp(38px,11vw,52px)}
+.tools.nolab .nvb{min-width:60px}.tools.nolab .nvb span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.tools.nolab .nvb em{right:-4px}
+/* wide screens: the whole painting on the left, words and Play on the right; the words never lie over it */
+.w2-poster .art:not(.blur){background-size:auto 100%}
+@media(max-width:759px) and (min-aspect-ratio:48/100){.w2-poster .art:not(.blur){-webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}.w2-poster h2{font-size:36px}}
+.w2-poster:has(.w2-opts) .in p{display:none}.w2-poster:has(.w2-opts) h2{font-size:36px}
+@media (min-width:700px) and (min-aspect-ratio:13/10){
+.w2-poster .art:not(.blur){left:27%!important;right:auto!important;width:46vw!important;transform:translateX(-50%)!important;animation:none!important;background-size:auto 160%!important;background-position:50% 0!important;-webkit-mask:linear-gradient(90deg,transparent 3%,#000 20%,#000 80%,transparent 97%)!important;mask:linear-gradient(90deg,transparent 3%,#000 20%,#000 80%,transparent 97%)!important}
+.w2-poster .shade{background:linear-gradient(90deg,rgba(21,15,51,0) 40%,rgba(21,15,51,.80) 64%,rgba(21,15,51,.92) 100%)}
+.w2-poster .in{position:absolute;right:4%;top:52%;transform:translateY(-46%);width:min(45%,560px);padding:0;gap:clamp(8px,2.2vh,18px)}
+.w2-poster h2,.w2-poster:has(.w2-opts) h2{font-size:clamp(32px,5vw,76px)}.w2-poster p{font-size:clamp(15px,1.55vw,22px)}
+}
+@media(max-height:700px){.w2-sheet canvas{height:118px!important;object-fit:cover}}
+@media(max-height:480px) and (min-width:600px){.w2-sheet canvas{height:84px!important;object-fit:cover}}
+/* the finished picture stands in its frame above the stars: never cut to a circle, never bouncing */
+.we .med{border-radius:0!important;background:none!important;box-shadow:none!important;width:190px;height:196px;margin-left:-95px;top:-118px;overflow:visible!important}
+.we .med img{animation:none!important;top:0!important;height:100%!important;filter:drop-shadow(0 10px 14px rgba(8,0,30,.7))}.w2-dim:has(.we){padding-top:134px}
+.wc-a img.fr{height:112%;width:auto;margin:-2% 0}
+@media (max-height:620px) and (min-width:700px),(max-height:520px){.w2-dim:has(.we){padding:14px}.we .med{left:auto;top:auto;margin:0 auto!important;height:210px}}
 </style>
 <script src="gate.js?v=5" data-key="navadurga-match" data-yt='{"hi": "IlBi-hGGF9E"}' data-back="index.html#ds-intro"></script>
 <script src="dasara-kit.js?v=6"></script>
+<script>window.W2={"key": "navadurga-match-levels", "poster": "img/navadurga-match/poster.jpg", "bg": "img/navadurga-match/bg1.jpg", "tall": 1, "ar": "9/15", "focus": "50% 0%", "side": 0, "icons": ["img/navadurga-match/ic_slide.webp", "img/climb/star.webp", "img/pandalam-palace/glass.webp"], "hook": {"en": "Slide the pieces and meet the nine forms of Maa Durga: 18 pictures to finish.", "hi": "टुकड़े सरकाइए और माँ दुर्गा के नौ रूपों से मिलिए: पूरे करने के लिए 18 चित्र।", "kn": "ತುಂಡುಗಳನ್ನು ಸರಿಸಿ, ದುರ್ಗಾ ಮಾತೆಯ ಒಂಬತ್ತು ರೂಪಗಳನ್ನು ಭೇಟಿಯಾಗಿ: ಪೂರ್ಣ ಮಾಡಲು 18 ಚಿತ್ರಗಳು."}}</script>
+<script src="wow2.js?v=1"></script>
+<script src="wow2-map.js?v=1"></script>
 <script src="reg.js?v=2"></script>
 <link rel="stylesheet" href="/cursor-wow.css?v=6"><!-- geo:start (generated by geo_build.py; edit geo_sites.py, not here) -->
 <link rel="canonical" href="https://worldofwondersstudio.com/navadurga-match.html">
@@ -60,17 +88,12 @@
   <button class="pill" id="sound" aria-pressed="true" aria-label="Sound and music">🔊</button>
 </header>
 <main class="wrap">
-  <div class="stage play">
-    <div class="devis" id="devis" role="group" aria-label="Choose a Devi"></div>
-    <div class="nm" id="nm"></div>
-    <div class="boardwrap"><div class="board" id="board" aria-label="Sliding picture puzzle"><div class="loading" id="loading">…</div></div><div class="glow"></div></div>
-    <div class="tools">
-      <button class="pill" id="peekBtn">👁 <span id="t-peek">Peek</span></button>
-      <button class="pill" id="mixBtn">🔀 <span id="t-mix">Mix again</span></button>
-      <button class="pill" id="sizeBtn">🧩 <span id="t-size">3 × 3</span></button>
-    </div>
-  </div>
-  <div class="hud"><span>👣 <i id="t-moves">Moves</i> <b id="moves">0</b></span><span>⏱ <b id="time">0:00</b></span><span>🌸 <i id="t-met">Devis met</i> <b id="met">0/9</b></span></div>
+  <div class="stage play"><div id="nv">
+    <div class="nm" id="nm"></div><div class="glow"></div>
+    <div class="board" id="board" aria-label="Sliding picture puzzle"><div class="peek"></div></div><canvas id="fr" aria-hidden="true"></canvas>
+    <div class="tools"><button class="nvb" id="peekBtn" type="button"><i><img src="img/pandalam-palace/glass.webp" alt=""></i><span id="t-peek"></span></button><button class="nvb" id="hintBtn" type="button"><i><img src="img/harihara-pairs/lamp.webp" alt=""></i><span id="t-hint"></span><em>+3</em></button><button class="nvb" id="mixBtn" type="button"><i><img src="img/navadurga-match/ic_slide.webp" alt=""></i><span id="t-mix"></span></button></div>
+  </div></div>
+  <div class="hud"><span><img src="img/w2map/m5.webp" alt="Level"> <b id="lvl">1/18</b></span><span><img src="img/navadurga-match/ic_slide.webp" alt="Moves"> <b id="moves">0</b></span></div><button id="newgame" hidden></button>
 </main>
 <p class="by">A game by <a href="https://www.youtube.com/@WorldofWondersstudio" target="_blank" rel="noopener">World of Wonders</a> Studio · Paintings and music from our Navratri videos</p>
 <div id="overlay"></div>
@@ -105,9 +128,11 @@ const L={
  story:{en:['Long ago, the demon <b>Mahishasura</b> troubled all three worlds. The gods joined their powers together, and from that great light rose <b>Maa Durga</b>.','In Navratri we honour her nine forms, one each night. A storm has broken their pictures into pieces. Slide the pieces back and meet all nine Devis!'],
   hi:['बहुत समय पहले <b>महिषासुर</b> नाम के राक्षस ने तीनों लोकों को सताया। सब देवताओं ने अपनी शक्तियाँ एक साथ मिलाईं, और उस महान तेज से <b>माँ दुर्गा</b> प्रकट हुईं।','नवरात्रि में हम हर रात उनके एक रूप की पूजा करते हैं। एक आँधी ने उनके चित्रों को टुकड़ों में बिखेर दिया है। टुकड़े सरकाकर जोड़िए और नौ देवियों से मिलिए!'],
   kn:['ಬಹಳ ಹಿಂದೆ <b>ಮಹಿಷಾಸುರ</b> ಎಂಬ ರಾಕ್ಷಸ ಮೂರು ಲೋಕಗಳನ್ನೂ ಕಾಡುತ್ತಿದ್ದ. ದೇವತೆಗಳೆಲ್ಲ ತಮ್ಮ ಶಕ್ತಿಯನ್ನು ಒಂದುಗೂಡಿಸಿದಾಗ, ಆ ಮಹಾ ತೇಜಸ್ಸಿನಿಂದ <b>ದುರ್ಗಾ ಮಾತೆ</b> ಅವತರಿಸಿದಳು.','ನವರಾತ್ರಿಯಲ್ಲಿ ಪ್ರತಿ ರಾತ್ರಿ ಅವಳ ಒಂದೊಂದು ರೂಪವನ್ನು ಪೂಜಿಸುತ್ತೇವೆ. ಬಿರುಗಾಳಿಯೊಂದು ಅವರ ಚಿತ್ರಗಳನ್ನು ತುಂಡು ಮಾಡಿದೆ. ತುಂಡುಗಳನ್ನು ಸರಿಸಿ ಜೋಡಿಸಿ, ಒಂಬತ್ತು ದೇವಿಯರನ್ನು ಭೇಟಿಯಾಗಿ!']},
- how:{en:[['👆','Tap a piece next to the empty space to slide it in. Tap a piece in the same row or column to slide a whole line.'],['✨','A piece glows gold when it is in its right place.'],['👁','Stuck? Hold Peek to see the full picture.']],
-  hi:[['👆','खाली जगह के पास वाले टुकड़े को छूकर सरकाइए। उसी पंक्ति या कॉलम का टुकड़ा छूने पर पूरी लाइन सरक जाती है।'],['✨','सही जगह पहुँचते ही टुकड़ा सुनहरा चमकता है।'],['👁','अटक गए? पूरा चित्र देखने के लिए "झाँकें" दबाकर रखिए।']],
-  kn:[['👆','ಖಾಲಿ ಜಾಗದ ಪಕ್ಕದ ತುಂಡನ್ನು ಮುಟ್ಟಿ ಸರಿಸಿ. ಅದೇ ಸಾಲು ಅಥವಾ ಕಾಲಮ್‌ನ ತುಂಡನ್ನು ಮುಟ್ಟಿದರೆ ಇಡೀ ಸಾಲು ಸರಿಯುತ್ತದೆ.'],['✨','ಸರಿಯಾದ ಜಾಗ ಸೇರಿದಾಗ ತುಂಡು ಚಿನ್ನದಂತೆ ಹೊಳೆಯುತ್ತದೆ.'],['👁','ಸಿಕ್ಕಿಹಾಕಿಕೊಂಡಿರಾ? ಪೂರ್ಣ ಚಿತ್ರ ನೋಡಲು "ಇಣುಕಿ" ಒತ್ತಿ ಹಿಡಿಯಿರಿ.']]},
+ how:{en:[['👆','Tap or push a piece next to the empty space to slide it in. A piece further away in the same row or column pushes the whole line.'],['✨','A piece glows gold when it is in its right place.'],['👁','Stuck? Hold Peek to see the full picture, or tap Hint: the right piece shines.']],
+  hi:[['👆','खाली जगह के पास वाले टुकड़े को छूकर या खींचकर सरकाइए। उसी पंक्ति या कॉलम का दूर वाला टुकड़ा पूरी लाइन सरका देता है।'],['✨','सही जगह पहुँचते ही टुकड़ा सुनहरा चमकता है।'],['👁','अटक गए? पूरा चित्र देखने के लिए "झाँकें" दबाकर रखिए, या "संकेत" छूइए: सही टुकड़ा चमकेगा।']],
+  kn:[['👆','ಖಾಲಿ ಜಾಗದ ಪಕ್ಕದ ತುಂಡನ್ನು ಮುಟ್ಟಿ ಅಥವಾ ತಳ್ಳಿ ಸರಿಸಿ. ಅದೇ ಸಾಲು ಅಥವಾ ಕಾಲಮ್‌ನ ದೂರದ ತುಂಡನ್ನು ಮುಟ್ಟಿದರೆ ಇಡೀ ಸಾಲು ಸರಿಯುತ್ತದೆ.'],['✨','ಸರಿಯಾದ ಜಾಗ ಸೇರಿದಾಗ ತುಂಡು ಚಿನ್ನದಂತೆ ಹೊಳೆಯುತ್ತದೆ.'],['👁','ಸಿಕ್ಕಿಹಾಕಿಕೊಂಡಿರಾ? ಪೂರ್ಣ ಚಿತ್ರ ನೋಡಲು "ಇಣುಕಿ" ಒತ್ತಿ ಹಿಡಿಯಿರಿ, ಅಥವಾ "ಸುಳಿವು" ಮುಟ್ಟಿ: ಸರಿಯಾದ ತುಂಡು ಹೊಳೆಯುತ್ತದೆ.']]},
+ hint:{en:'Hint',hi:'संकेत',kn:'ಸುಳಿವು'},w1:{en:'Nine nights · 3 × 3',hi:'नौ रातें · 3 × 3',kn:'ಒಂಬತ್ತು ರಾತ್ರಿ · 3 × 3'},w2:{en:'Nine nights · 4 × 4',hi:'नौ रातें · 4 × 4',kn:'ಒಂಬತ್ತು ರಾತ್ರಿ · 4 × 4'},
+ g1:{en:'Finish the picture',hi:'चित्र पूरा करें',kn:'ಚಿತ್ರ ಪೂರ್ಣ ಮಾಡಿ'},g:{en:n=>`In ${n} moves or fewer`,hi:n=>`${n} या कम चालों में`,kn:n=>`${n} ಅಥವಾ ಕಡಿಮೆ ಚಲನೆಯಲ್ಲಿ`},
  easy:{en:'🌱 3 × 3 (easy)',hi:'🌱 3 × 3 (आसान)',kn:'🌱 3 × 3 (ಸುಲಭ)'},hard:{en:'🔥 4 × 4 (hard)',hi:'🔥 4 × 4 (कठिन)',kn:'🔥 4 × 4 (ಕಠಿಣ)'},
  half:{en:'Halfway there!',hi:'आधा हो गया!',kn:'ಅರ್ಧ ಮುಗಿಯಿತು!'},
  metT:{en:'You met',hi:'आप मिले',kn:'ನೀವು ಭೇಟಿಯಾದಿರಿ'},
@@ -121,108 +146,113 @@ const L={
  next:{en:'🎬 Next: Day 1 · Watch & play →',hi:'🎬 आगे: पहला दिन · देखें और खेलें →',kn:'🎬 ಮುಂದೆ: ಮೊದಲ ದಿನ · ನೋಡಿ ಮತ್ತು ಆಡಿ →'},
  open:{en:'Open the puzzle',hi:'पहेली खोलें',kn:'ಒಗಟು ತೆರೆಯಿರಿ'}
 };
-/* ---------- state ---------- */
-let N=3, cur=0, tiles=[], empty, moves=0, t0=0, timer=null, solvedNow=false, halfShown=false, art=null;
-let met={}; try{met=JSON.parse(localStorage.getItem('ds-navadurga')||'{}')}catch(e){}
-try{N=+localStorage.getItem('ds-navadurga-n')===4?4:3}catch(e){}
-const board=$('#board');
+/* ---------- shared by the three picture puzzles: pictures, the carved frame, soft light ---------- */
+const PZI={};function pic(src){if(!PZI[src]){const i=PZI[src]=new Image();i.src=src}return PZI[src]}
+const okI=i=>i&&i.complete&&i.naturalWidth;
+function rngOf(a){a=(a*2654435761>>>0)||7;return()=>{a^=a<<13;a>>>=0;a^=a>>>17;a^=a<<5;a>>>=0;return a/4294967296}}
+/* golden frame round the box x,y,w,h; b = how thick. The sprite is a 400 px square: corner 83, inner edge 69, one flower of the border 65 px */
+function carvedFrame(cx,im,x,y,w,h,b){if(!okI(im))return;const F=im.naturalWidth/720,z=b/101,C=150*z,E=124.5*z,P=117.8,ov=.6,sc=150*F,sx=242.2*F,sw=P*F;
+ function side(L){const n=Math.max(1,Math.round(L/(P*z))),q=L/n;for(let i=0;i<n;i++)cx.drawImage(im,sx,0,sw,sc,C+i*q-ov/2,0,q+ov,C)}
+ const X=x-E,Y=y-E,W_=w+2*E,H_=h+2*E;
+ cx.save();cx.translate(X,Y);side(W_-2*C);cx.restore();cx.save();cx.translate(X+W_,Y+H_);cx.rotate(Math.PI);side(W_-2*C);cx.restore();
+ cx.save();cx.translate(X,Y+H_);cx.rotate(-Math.PI/2);side(H_-2*C);cx.restore();cx.save();cx.translate(X+W_,Y);cx.rotate(Math.PI/2);side(H_-2*C);cx.restore();
+ const n=im.naturalWidth;[[0,0,X,Y],[n-sc,0,X+W_-C,Y],[0,n-sc,X,Y+H_-C],[n-sc,n-sc,X+W_-C,Y+H_-C]].forEach(q=>cx.drawImage(im,q[0],q[1],sc,sc,q[2],q[3],C,C))}
+const easeO=u=>{u=u<0?0:u>1?1:u;return 1-Math.pow(1-u,3)},easeIO=u=>{u=u<0?0:u>1?1:u;return u*u*(3-2*u)};
+/* ---------- the board: golden frame, smooth tiles, hint, eighteen levels on a map ---------- */
+const D0='img/navadurga-match/',FRAME=pic(D0+'frame.webp'),board=$('#board'),NV=$('#nv');
+/* n = tiles on a side, s = how many legal moves it is mixed by, m3/m2 = moves for three and two stars (45/90 and 140/260 as before for a full mix) */
+const MIX=[[3,6],[3,10],[3,14],[3,18],[3,26],[3,36],[3,50],[3,80],[3,120],[4,14],[4,22],[4,32],[4,44],[4,58],[4,76],[4,110],[4,180],[4,300]];
+const LV=MIX.map(([n,s])=>{const top=n===3?45:140,m3=Math.min(top,Math.round(s*1.5)+5);return{n,s,m3,m2:Math.min(n===3?90:260,m3*2)}});
+let N=3,cur=0,lv=1,tiles=[],empty={r:2,c:2},moves=0,t0=0,sec0=0,phase='idle',halfShown=false,art=null,box={x:0,y:0,w:300,h:400},token=0,plan=null,met={};
+try{met=JSON.parse(localStorage.getItem('ds-navadurga')||'{}')||{}}catch(e){}
 function saveMet(){try{localStorage.setItem('ds-navadurga',JSON.stringify(met))}catch(e){}}
-function devis(){
-  $('#devis').innerHTML=DEVI.map((d,i)=>`<button class="devi" data-i="${i}" aria-current="${i===cur}" aria-label="${DK.esc(T(d.n))}"><b>${i+1}</b>${met[i]?'<i>✓</i>':''}</button>`).join('');
-  document.querySelectorAll('.devi').forEach(b=>{const d=DEVI[+b.dataset.i];DK.art(d.yt).then(a=>{if(a)Object.assign(b.style,DK.portraitCSS(d.yt,a.src))});b.onclick=()=>{DK.tone(660,.08,'triangle',.06);load(+b.dataset.i)}});
-  $('#met').textContent=Object.keys(met).length+'/9';
-}
-function label(){const d=DEVI[cur];$('#nm').innerHTML=`${DK.esc(T(d.n))}<small>${DK.esc(T(d.d))}</small>`}
 function fmt(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
-function secs(){return t0?Math.floor((Date.now()-t0)/1000):0}
-function startClock(){clearInterval(timer);timer=setInterval(()=>{$('#time').textContent=fmt(secs())},500)}
-/* ---------- build ---------- */
-function geom(){const r=board.getBoundingClientRect();return{w:r.width/N,h:r.height/N}}
-function place(tl){const g=geom();tl.el.style.width=g.w+'px';tl.el.style.height=g.h+'px';tl.el.style.transform=`translate(${tl.c*g.w}px,${tl.r*g.h}px)`;tl.el.classList.toggle('home',tl.r===tl.hr&&tl.c===tl.hc)}
-function paint(tl){
-  if(!art)return;const g=geom(),dpr=Math.min(2,window.devicePixelRatio||1),cv=tl.cv;cv.width=Math.round(g.w*dpr);cv.height=Math.round(g.h*dpr);
-  const cx=cv.getContext('2d'),c=art.crop,sw=c.sw/N,sh=c.sh/N;cx.drawImage(art.img,c.sx+tl.hc*sw,c.sy+tl.hr*sh,sw,sh,0,0,cv.width,cv.height);
-}
-function build(){
-  board.querySelectorAll('.tile').forEach(e=>e.remove());board.classList.remove('solved');tiles=[];
-  for(let r=0;r<N;r++)for(let c=0;c<N;c++){if(r===N-1&&c===N-1)continue;
-    const el=document.createElement('button');el.className='tile';el.type='button';const cv=document.createElement('canvas');el.appendChild(cv);
-    const tl={hr:r,hc:c,r,c,el,cv};el.onclick=()=>tap(tl);el.setAttribute('aria-label',`${r*N+c+1}`);board.appendChild(el);tiles.push(tl)}
-  empty={r:N-1,c:N-1};
-  /* mix by random legal moves from the solved picture: always solvable */
-  let last=null;const steps=N===3?120:300;
-  for(let k=0;k<steps;k++){const nb=tiles.filter(t=>Math.abs(t.r-empty.r)+Math.abs(t.c-empty.c)===1&&t!==last);const t=nb[(Math.random()*nb.length)|0];
-    const er=empty.r,ec=empty.c;empty={r:t.r,c:t.c};t.r=er;t.c=ec;last=t}
-  if(tiles.every(t=>t.r===t.hr&&t.c===t.hc))return build();
-  tiles.forEach(t=>{place(t);paint(t)});moves=0;$('#moves').textContent=0;t0=0;$('#time').textContent='0:00';clearInterval(timer);solvedNow=false;halfShown=false;
-}
-function load(i){
-  cur=i;devis();label();art=null;board.querySelectorAll('.tile').forEach(e=>e.remove());$('#loading').style.display='grid';
-  DK.art(DEVI[i].yt).then(a=>{if(cur!==i)return;art=a?Object.assign({},a,{crop:DK.puzzleCrop(a)}):a;$('#loading').style.display='none';
-    let pk=board.querySelector('.peek');if(!pk){pk=document.createElement('div');pk.className='peek';board.appendChild(pk)}pk.style.backgroundImage=a?`url("${a.src}")`:'';if(art&&art.img){const c=art.crop,W=art.img.naturalWidth,H=art.img.naturalHeight;pk.style.backgroundSize=`${W/c.sw*100}% ${H/c.sh*100}%`;pk.style.backgroundPosition=`${c.sx/Math.max(1,W-c.sw)*100}% ${c.sy/Math.max(1,H-c.sh)*100}%`}
-    build()});
-}
-/* ---------- play ---------- */
-function tap(tl){
-  if(solvedNow||DK.isOpen())return;
-  let line=[];
-  if(tl.r===empty.r){const d=Math.sign(empty.c-tl.c);for(let c=tl.c;c!==empty.c;c+=d)line.push(tiles.find(t=>t.r===tl.r&&t.c===c))}
-  else if(tl.c===empty.c){const d=Math.sign(empty.r-tl.r);for(let r=tl.r;r!==empty.r;r+=d)line.push(tiles.find(t=>t.c===tl.c&&t.r===r))}
-  else{DK.tone(180,.08,'sine',.04);tl.el.animate&&tl.el.animate([{filter:'brightness(1)'},{filter:'brightness(.6)'},{filter:'brightness(1)'}],{duration:200});return}
-  if(!t0){t0=Date.now();startClock()}
-  const er=tl.r,ec=tl.c;
-  /* shift every tile in the line one step toward the empty slot */
-  const dr=Math.sign(empty.r-tl.r),dc=Math.sign(empty.c-tl.c);
-  line.forEach(t=>{t.r+=dr;t.c+=dc;place(t)});empty={r:er,c:ec};
-  moves+=line.length;$('#moves').textContent=moves;
-  const home=line.filter(t=>t.r===t.hr&&t.c===t.hc).length;
-  DK.tone(home?880:520+Math.random()*80,.07,'triangle',.06);if(home)DK.tone(1320,.15,'sine',.04,0,.05);DK.vib(8);
-  const ok=tiles.filter(t=>t.r===t.hr&&t.c===t.hc).length;
-  if(!halfShown&&ok>=Math.ceil(tiles.length/2)&&moves>6){halfShown=true;DK.beat(T(DEVI[cur].f),DEVI[cur].yt,T(L.half))}
-  if(ok===tiles.length)solved();
-}
-function solved(){
-  solvedNow=true;clearInterval(timer);const s=secs();
-  const last=document.createElement('button');last.className='tile';const cv=document.createElement('canvas');last.appendChild(cv);const tl={hr:N-1,hc:N-1,r:N-1,c:N-1,el:last,cv};board.appendChild(last);
-  last.style.opacity=0;place(tl);paint(tl);requestAnimationFrame(()=>{last.style.transition='opacity .5s';last.style.opacity=1});tiles.push(tl);
-  board.classList.add('solved');DK.bell(660,.2,3);setTimeout(()=>DK.win(),350);
-  const par=N===3?[45,90]:[140,260],stars=moves<=par[0]?3:moves<=par[1]?2:1;
-  const first=!met[cur];met[cur]=Math.max(met[cur]||0,stars);saveMet();devis();
-  const all=Object.keys(met).length===9;
-  if(all&&first)DK.done('intro',3);
-  setTimeout(()=>{
-    const nextI=DEVI.findIndex((d,i)=>i>cur&&!met[i]),wrapI=DEVI.findIndex((d,i)=>!met[i]),ni=nextI>=0?nextI:wrapI;
-    if(all&&first){
-      DK.card({art:DEVI[8].yt,label:'9 / 9',stars:3,title:T(L.allT),paras:[T(L.allP)],buttons:[{label:T(L.next),href:'index.html#ds-d1'},{label:T(DK.ui.again),cls:'ghost',on:()=>{met={};saveMet();load(0)}}]});
-      return}
-    DK.card({art:DEVI[cur].yt,label:T(DEVI[cur].d),stars,title:T(L.metT)+' '+T(DEVI[cur].n),paras:[T(DEVI[cur].f),'<span class="dk-small">'+T(L.movesIn)(moves,fmt(s))+'</span>'],
-      buttons:[ni>=0?{label:T(L.nextDevi),on:()=>load(ni)}:{label:T(L.next),href:'index.html#ds-d1'},{label:T(L.stay),cls:'ghost',on:()=>{}}]});
-  },1300);
-}
-/* ---------- tools ---------- */
-const pk=()=>board.querySelector('.peek');
-['pointerdown'].forEach(ev=>$('#peekBtn').addEventListener(ev,e=>{e.preventDefault();if(pk())pk().classList.add('on')}));
-['pointerup','pointerleave','pointercancel'].forEach(ev=>$('#peekBtn').addEventListener(ev,()=>{if(pk())pk().classList.remove('on')}));
-$('#peekBtn').addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){if(pk())pk().classList.add('on')}});
-$('#peekBtn').addEventListener('keyup',()=>{if(pk())pk().classList.remove('on')});
-$('#mixBtn').onclick=()=>{if(art){DK.noise(.4,.15,1800);build()}};
-$('#sizeBtn').onclick=()=>{N=N===3?4:3;try{localStorage.setItem('ds-navadurga-n',N)}catch(e){}sizeLbl();if(art)build()};
-function sizeLbl(){$('#t-size').textContent=N+' × '+N}
-document.addEventListener('keydown',e=>{if(DK.isOpen()||solvedNow)return;const m={ArrowLeft:[0,1],ArrowRight:[0,-1],ArrowUp:[1,0],ArrowDown:[-1,0]}[e.key];if(!m)return;
-  const t=tiles.find(t=>t.r===empty.r+m[0]&&t.c===empty.c+m[1]);if(t){e.preventDefault();tap(t)}});
-let rz=null;const relayout=()=>{clearTimeout(rz);rz=setTimeout(()=>tiles.forEach(t=>{place(t);paint(t)}),60)};window.addEventListener('resize',relayout);if(window.ResizeObserver)new ResizeObserver(relayout).observe(board);
-/* ---------- language ---------- */
-function applyLang(){$('#t-eyebrow').textContent=T(L.eyebrow);$('#t-title').textContent=T(L.title);$('#back').textContent=T(DK.ui.back);document.title=T(L.title)+' · World of Wonders';
-  $('#t-peek').textContent=T(L.peek);$('#t-mix').textContent=T(L.mix);$('#t-moves').textContent=T(L.moves);$('#t-met').textContent=T(L.met);label();devis()}
-DK.onLang(()=>{applyLang();if(DK.isOpen()&&!solvedNow)intro()});
-function intro(){
-  DK.card({art:'IlBi-hGGF9E',label:T(L.eyebrow),title:T(L.storyT),paras:T(L.story),how:T(L.how),
-    opts:{items:[['3',T(L.easy)],['4',T(L.hard)]],value:String(N)},
-    buttons:[{label:T(L.open),on:v=>{const n=+v===4?4:3;if(n!==N){N=n;try{localStorage.setItem('ds-navadurga-n',N)}catch(e){}sizeLbl();if(art)build()}}}]});
-}
+let clock=0;setInterval(()=>{if(phase==='play'&&moves&&!DK.isOpen()&&!document.hidden)clock+=.5},500);
+/* the whole sharp painting (not its soft sides), never wider than .8 of its height */
+function cropOf(a){const W=a.img.naturalWidth,H=a.img.naturalHeight,sw=Math.min(W*(DK.PANEL[a.id]||.6),H*.8);return{sx:(W-sw)/2,sy:0,sw,sh:H}}
+function layout(){const st=NV.clientWidth,h=NV.clientHeight;if(!st||!h)return;const small=h<560,asp=art?art.crop.sw/art.crop.sh:.75,b=Math.max(13,Math.min(26,st*.055)),top=(small?52:66),nf=Math.max(19,Math.min(30,Math.min(st*.066,h*.034))),nmH=nf*1.12+13,tb=small?46:Math.min(64,Math.max(50,h*.07)),toolH=tb+(small?4:26),pad=small?8:14;
+ const availH=h-top-nmH-toolH-pad*3-b*2.4,availW=st-b*2.5-4;let bw=Math.min(availW,availH*asp),bh=bw/asp;const free=Math.max(0,h-top-nmH-toolH-bh-b*2.4),g=free/4;
+ box={x:Math.round((st-bw)/2),y:Math.round(top+g*.7+nmH+g*.9+b*1.2),w:Math.round(bw),h:Math.round(bh),b};
+ $('#nm').style.cssText='top:'+(top+g*.7)+'px;--nf:'+nf+'px';Object.assign(board.style,{left:box.x+'px',top:box.y+'px',width:box.w+'px',height:box.h+'px'});Object.assign($('.glow').style,{left:box.x-b+'px',top:box.y-b+'px',width:box.w+2*b+'px',height:box.h+2*b+'px'});
+ const tl=$('.tools');tl.classList.toggle('nolab',small);tl.style.setProperty('--tb',tb+'px');tl.style.setProperty('--tg',Math.min(34,st*.05)+'px');tl.style.top=box.y+box.h+b*1.2+g*.3+pad+'px';
+ const F=$('#fr'),dpr=Math.min(2,devicePixelRatio||1),o=b*1.4;Object.assign(F.style,{left:box.x-o+'px',top:box.y-o+'px',width:box.w+2*o+'px',height:box.h+2*o+'px'});F.width=(box.w+2*o)*dpr;F.height=(box.h+2*o)*dpr;const c=F.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.shadowColor='rgba(0,0,0,.55)';c.shadowBlur=14;c.shadowOffsetY=7;carvedFrame(c,FRAME,o,o,box.w,box.h,b);c.shadowColor='transparent';carvedFrame(c,FRAME,o,o,box.w,box.h,b);
+ tiles.forEach(t=>{place(t);paint(t)})}
+FRAME.onload=layout;let rz=0;function relayout(){clearTimeout(rz);rz=setTimeout(layout,60)}addEventListener('resize',relayout);if(window.ResizeObserver)new ResizeObserver(relayout).observe(NV);
+const cell=()=>({w:box.w/N,h:box.h/N});
+function place(t,dx,dy){const g=cell();t.el.style.width=g.w+'px';t.el.style.height=g.h+'px';t.el.style.transform=`translate3d(${t.c*g.w+(dx||0)}px,${t.r*g.h+(dy||0)}px,0)`;t.el.classList.toggle('home',phase!=='show'&&t.r===t.hr&&t.c===t.hc)}
+/* one tile: its part of the painting on a thick soft-edged block */
+function paint(t,whole){if(!art)return;const g=cell(),k=Math.min(2,devicePixelRatio||1),cv=t.cv,W=cv.width=Math.round(g.w*k),H=cv.height=Math.round(g.h*k),x=cv.getContext('2d'),c=art.crop,sw=c.sw/N,sh=c.sh/N,m=whole?0:1.6*k,r=whole?0:9*k;
+ x.save();x.beginPath();x.roundRect(m,m,W-2*m,H-2*m,r);x.clip();x.drawImage(art.img,c.sx+t.hc*sw,c.sy+t.hr*sh,sw,sh,0,0,W,H);
+ if(!whole){const e=5*k;let q=x.createLinearGradient(0,m,0,m+e);q.addColorStop(0,'rgba(255,255,255,.55)');q.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=q;x.fillRect(0,0,W,m+e);q=x.createLinearGradient(m,0,m+e*.8,0);q.addColorStop(0,'rgba(255,255,255,.32)');q.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=q;x.fillRect(0,0,m+e,H);q=x.createLinearGradient(0,H-m-e,0,H-m);q.addColorStop(0,'rgba(30,0,20,0)');q.addColorStop(1,'rgba(30,0,20,.6)');x.fillStyle=q;x.fillRect(0,H-m-e,W,e+m);q=x.createLinearGradient(W-m-e*.8,0,W-m,0);q.addColorStop(0,'rgba(30,0,20,0)');q.addColorStop(1,'rgba(30,0,20,.45)');x.fillStyle=q;x.fillRect(W-m-e,0,e+m,H)}
+ x.restore()}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function clearTiles(){board.querySelectorAll('.tile').forEach(e=>e.remove());tiles=[]}
+function mk(r,c){const el=document.createElement('button');el.className='tile';el.type='button';el.setAttribute('aria-label',String(r*N+c+1));const cv=document.createElement('canvas');el.appendChild(cv);const t={hr:r,hc:c,r,c,el,cv};el.addEventListener('click',e=>{if(e.detail===0)tap(t)});board.appendChild(el);tiles.push(t);return t}
+function peekOn(on){board.querySelector('.peek').classList.toggle('on',on)}
+/* a level: first the whole painting, then it is cut and mixed before your eyes */
+async function start(n){const me=++token;lv=n;cur=(n-1)%9;const L_=LV[n-1];N=L_.n;moves=0;clock=0;halfShown=false;plan=null;phase='show';board.className='board';$('.glow').classList.remove('on');clearTiles();$('#nv').style.backgroundImage='url("'+D0+(n>9?'bg2.jpg':'bg1.jpg')+'")';label();hud();
+ const a=await DK.art(DEVI[cur].yt);if(me!==token)return;art=a?Object.assign({},a,{crop:cropOf(a)}):null;if(!art)return;
+ const pk=board.querySelector('.peek'),c=art.crop,W=art.img.naturalWidth;pk.style.backgroundImage=`url("${a.src}")`;pk.style.backgroundSize=W/c.sw*100+'% 100%';pk.style.backgroundPosition='50% 0';peekOn(true);layout();
+ for(let r=0;r<N;r++)for(let q=0;q<N;q++)if(r<N-1||q<N-1)mk(r,q);empty={r:N-1,c:N-1};tiles.forEach(t=>{place(t);paint(t)});
+ DK.bell(660,.12,2.5);await wait(1500);while(DK.isOpen()&&me===token)await wait(120);if(me!==token)return;peekOn(false);DK.noise(.25,.12,1500);await wait(420);if(me!==token)return;
+ /* legal moves only, so it can always be solved; never straight back */
+ const seq=[];let last=null,e={...empty};const sim=tiles.map(t=>({t,r:t.r,c:t.c}));
+ do{seq.length=0;last=null;e={r:N-1,c:N-1};sim.forEach(o=>{o.r=o.t.hr;o.c=o.t.hc});for(let k=0;k<L_.s;k++){const nb=sim.filter(o=>Math.abs(o.r-e.r)+Math.abs(o.c-e.c)===1&&o!==last),o=nb[Math.random()*nb.length|0],q={r:o.r,c:o.c};o.r=e.r;o.c=e.c;e=q;last=o;seq.push(o.t)}}while(sim.filter(o=>o.r===o.t.hr&&o.c===o.t.hc).length>N*N-1-Math.min(4,L_.s-2));
+ board.classList.add('mix');const show=Math.min(seq.length,16);for(let k=0;k<seq.length;k++){const t=seq[k],q={r:t.r,c:t.c};t.r=empty.r;t.c=empty.c;empty=q;if(k<show){place(t);if(k%2===0)DK.tone(330+k*22,.05,'triangle',.035);await wait(74);if(me!==token)return}}
+ tiles.forEach(t=>place(t));await wait(110);if(me!==token)return;board.classList.remove('mix');phase='play';tiles.forEach(t=>place(t))}
+/* ---------- play: tap a tile, or push it with the finger ---------- */
+function lineOf(t){let l=[];if(t.r===empty.r&&t.c!==empty.c){const d=Math.sign(empty.c-t.c);for(let c=t.c;c!==empty.c;c+=d)l.push(tiles.find(q=>q.r===t.r&&q.c===c))}else if(t.c===empty.c&&t.r!==empty.r){const d=Math.sign(empty.r-t.r);for(let r=t.r;r!==empty.r;r+=d)l.push(tiles.find(q=>q.c===t.c&&q.r===r))}return l}
+function no(t){DK.tone(180,.08,'sine',.04);t.el.animate&&t.el.firstChild.animate([{transform:'translateX(0)'},{transform:'translateX(-3px)'},{transform:'translateX(3px)'},{transform:'translateX(0)'}],{duration:180})}
+function tap(t){if(phase!=='play'||DK.isOpen())return;const l=lineOf(t);if(!l.length){no(t);return}slide(t,l)}
+function slide(t,line){const er=t.r,ec=t.c,dr=Math.sign(empty.r-t.r),dc=Math.sign(empty.c-t.c);line.forEach(q=>{q.el.classList.remove('drag','hint');q.r+=dr;q.c+=dc;place(q)});tiles.forEach(q=>q.el.classList.remove('hint'));empty={r:er,c:ec};
+ if(plan&&line.length===1&&plan[0]===t)plan.shift();else plan=null;moves+=line.length;hud();
+ const home=line.filter(q=>q.r===q.hr&&q.c===q.hc);DK.tone(home.length?880:520+Math.random()*80,.07,'triangle',.06);DK.noise(.05,.05,700);if(home.length)DK.tone(1320,.15,'sine',.04,0,.05);DK.vib(8);
+ const ok=tiles.filter(q=>q.r===q.hr&&q.c===q.hc).length;if(ok===tiles.length){solved();return}
+ if(!halfShown&&ok>=Math.ceil(tiles.length/2)&&moves>6){halfShown=true;DK.beat(T(DEVI[cur].f),DEVI[cur].yt,T(L.half))}}
+let dg=null;
+board.addEventListener('pointerdown',e=>{if(phase!=='play'||DK.isOpen())return;DK.ac();const r=board.getBoundingClientRect(),g=cell(),c=Math.floor((e.clientX-r.left)/g.w),q=Math.floor((e.clientY-r.top)/g.h),t=tiles.find(o=>o.r===q&&o.c===c);if(!t)return;try{board.setPointerCapture(e.pointerId)}catch(x){}dg={t,x:e.clientX,y:e.clientY,l:lineOf(t),d:0,hv:t.r===empty.r,m:0}});
+board.addEventListener('pointermove',e=>{if(!dg||!dg.l.length)return;const g=cell(),dx=e.clientX-dg.x,dy=e.clientY-dg.y;dg.m=Math.max(dg.m,Math.hypot(dx,dy));if(dg.m<7)return;const s=dg.hv?Math.sign(empty.c-dg.t.c):Math.sign(empty.r-dg.t.r),z=dg.hv?g.w:g.h,d=Math.max(0,Math.min(z,(dg.hv?dx:dy)*s));dg.d=d/z;dg.l.forEach(q=>{q.el.classList.add('drag');place(q,dg.hv?d*s:0,dg.hv?0:d*s)})});
+function drop(e){const g=dg;dg=null;if(!g)return;g.l.forEach(q=>q.el.classList.remove('drag'));if(phase!=='play')return;if(g.m<10){tap(g.t);return}if(!g.l.length){no(g.t);return}if(g.d>.3)slide(g.t,g.l);else g.l.forEach(q=>place(q))}
+board.addEventListener('pointerup',drop);board.addEventListener('pointercancel',()=>{if(dg){dg.l.forEach(q=>{q.el.classList.remove('drag');place(q)});dg=null}});
+document.addEventListener('keydown',e=>{if(DK.isOpen()||phase!=='play')return;const m={ArrowLeft:[0,1],ArrowRight:[0,-1],ArrowUp:[1,0],ArrowDown:[-1,0]}[e.key];if(!m)return;const t=tiles.find(q=>q.r===empty.r+m[0]&&q.c===empty.c+m[1]);if(t){e.preventDefault();tap(t)}});
+/* ---------- hint: a real way to the finished picture, searched from where the tiles are now ---------- */
+function solve(){const n=N,Z=n*n,g0=new Array(Z).fill(0);tiles.forEach(t=>{g0[t.r*n+t.c]=t.hr*n+t.hc+1});const h1=(v,i)=>Math.abs(((v-1)/n|0)-(i/n|0))+Math.abs((v-1)%n-i%n);
+ function H(g){let s=0;for(let i=0;i<Z;i++)if(g[i])s+=h1(g[i],i);for(let r=0;r<n;r++)for(let a=0;a<n;a++)for(let b=a+1;b<n;b++){const p=g[r*n+a],q=g[r*n+b];if(p&&q&&((p-1)/n|0)===r&&((q-1)/n|0)===r&&p>q)s+=2;const u=g[a*n+r],v=g[b*n+r];if(u&&v&&(u-1)%n===r&&(v-1)%n===r&&u>v)s+=2}return s}
+ const w=n===3?1.2:2.4,bk=[],seen=new Set(),push=(o)=>{const f=Math.round(o.g+w*o.h);(bk[f]=bk[f]||[]).push(o)},key=g=>String.fromCharCode.apply(0,g);let best=null,cnt=0,T0=performance.now();
+ push({s:g0,z:g0.indexOf(0),g:0,h:H(g0),p:null,v:0});
+ for(let f=0;f<bk.length;){const q=bk[f];if(!q||!q.length){f++;continue}const o=q.pop(),k=key(o.s);if(seen.has(k))continue;seen.add(k);if(!best||o.h<best.h)best=o;if(!o.h)break;if((++cnt&255)===0&&performance.now()-T0>900)break;
+  const r=o.z/n|0,c=o.z%n;for(const[a,b]of[[r-1,c],[r+1,c],[r,c-1],[r,c+1]]){if(a<0||b<0||a>=n||b>=n)continue;const i=a*n+b,v=o.s[i];if(v===o.v)continue;const s=o.s.slice();s[o.z]=v;s[i]=0;const m={s,z:i,g:o.g+1,h:H(s),p:o,v};push(m);const F=Math.round(m.g+w*m.h);if(F<f)f=F}}
+ const out=[];for(let o=best;o&&o.p;o=o.p)out.unshift(tiles.find(t=>t.hr*n+t.hc+1===o.v));return out}
+function hint(){if(phase!=='play'||DK.isOpen()||tiles.some(t=>t.el.classList.contains('hint')))return;if(!plan||!plan.length)plan=solve();const t=plan[0];if(!t)return;t.el.classList.add('hint');moves+=3;hud();DK.tone(990,.25,'sine',.06);DK.tone(1320,.3,'sine',.05,0,.12)}
+/* ---------- done ---------- */
+function sparks(){const w=box.w,h=box.h;for(let i=0;i<34;i++){const s=document.createElement('span');s.className='nvs';const side=i%4,u=Math.random(),x=box.x+(side<2?u*w:side===2?-box.b*.5:w+box.b*.5),y=box.y+(side>1?u*h:side===0?-box.b*.5:h+box.b*.5);s.style.left=x+'px';s.style.top=y+'px';NV.appendChild(s);const a=s.animate([{transform:'scale(.3)',opacity:0},{transform:'scale(1.5)',opacity:1,offset:.25},{transform:`translate(${(x-box.x-w/2)*.18}px,${(y-box.y-h/2)*.16+26}px) scale(.2)`,opacity:0}],{duration:1100+Math.random()*900,delay:Math.random()*500,easing:'ease-out',fill:'both'});a.onfinish=()=>s.remove()}}
+function solved(){phase='done';const me=token,s=Math.round(clock),t=mk(N-1,N-1);t.el.style.opacity=0;place(t);board.classList.add('solved');
+ setTimeout(()=>{if(me!==token)return;tiles.forEach(q=>paint(q,1));t.el.style.transition='opacity .5s';t.el.style.opacity=1},200);setTimeout(()=>{if(me!==token)return;peekOn(true);$('.glow').classList.add('on');sparks()},650);DK.bell(660,.2,3);setTimeout(()=>DK.win(),350);
+ const L_=LV[lv-1],st=moves<=L_.m3?3:moves<=L_.m2?2:1,first=!met[cur];met[cur]=Math.max(met[cur]||0,st);saveMet();const all=Object.keys(met).length===9;if(all&&first)DK.done('intro',3);
+ setTimeout(()=>{if(me!==token||W2Map.at!==lv)return;W2Map.win(lv,{stars:[1,moves<=L_.m2,moves<=L_.m3],title:T(L.metT)+' '+T(DEVI[cur].n),text:T(DEVI[cur].f),stats:[[D0+'ic_slide.webp',T(L.movesIn)(moves,fmt(s)),st===3]]});
+  if(all&&first&&lv<18){W2Map.clear();allCard(lv,3)}},2600)}
+function allCard(n,st){DK.card({art:DEVI[8].yt,label:'9 / 9',stars:st,title:T(L.allT),paras:[T(L.allP),W2Map.totalHTML()],buttons:[{label:W2Map.mapLabel(),on:()=>W2Map.open()},{label:T(L.next),href:'index.html#ds-d1'},{label:T(DK.ui.again),on:()=>W2Map.play(n)}]})}
+/* ---------- buttons, words ---------- */
+$('#peekBtn').addEventListener('pointerdown',e=>{e.preventDefault();if(phase==='play'){peekOn(true);try{e.target.closest('button').setPointerCapture(e.pointerId)}catch(x){}}});
+['pointerup','pointercancel','lostpointercapture'].forEach(v=>$('#peekBtn').addEventListener(v,()=>{if(phase==='play')peekOn(false)}));
+$('#peekBtn').addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&phase==='play')peekOn(true)});$('#peekBtn').addEventListener('keyup',()=>{if(phase==='play')peekOn(false)});
+$('#hintBtn').onclick=hint;$('#mixBtn').onclick=()=>{if(phase==='play'&&!DK.isOpen()){DK.noise(.4,.15,1800);start(lv)}};
+$('#newgame').onclick=()=>{if(W2Map.at)W2Map.play(W2Map.at);else intro()};
+function hud(){$('#lvl').textContent=lv+'/18';$('#moves').textContent=moves}
+function label(){$('#nm').textContent=T(DEVI[cur].n)}
+function applyLang(){$('#t-eyebrow').textContent=T(L.eyebrow);$('#t-title').textContent=T(L.title);$('#back').textContent=T(DK.ui.back);document.title=T(L.title)+' · World of Wonders';$('#t-peek').textContent=T(L.peek);$('#t-mix').textContent=T(L.mix);$('#t-hint').textContent=T(L.hint);label()}
+DK.onLang(()=>{applyLang();if(DK.isOpen()&&phase==='idle'&&!document.querySelector('.wm'))intro()});
+function intro(){token++;phase='idle';DK.card({art:'IlBi-hGGF9E',label:T(L.eyebrow),title:T(L.storyT),paras:T(L.story),how:T(L.how),buttons:[{label:T(L.open),on:()=>W2Map.open()}]})}
 DK.music('navadurga',{sa:146.83,scale:[0,2,4,7,9,12,14],tempo:.9});
-applyLang();sizeLbl();
-const firstOpen=DEVI.findIndex((d,i)=>!met[i]);load(firstOpen>=0?firstOpen:0);
+/* Devis met before the map existed keep their stars */
+try{if(!localStorage.getItem('navadurga-match-levels')&&Object.keys(met).length){const s={};for(let i=0;i<9&&met[i];i++)s[i+1]=met[i]>2?7:met[i]>1?3:1;if(s[1])localStorage.setItem('navadurga-match-levels',JSON.stringify({s,cur:Math.min(18,Object.keys(s).length+1)}))}}catch(e){}
+const Lp='img/lotus-pond/',MD=[];for(let i=0;i<18;i++)MD.push([D0+'t'+(i%9+1)+'.webp',i+(i?0:.1),.345,.205,1,0,1]);for(let i=0;i<17;i+=1)MD.push(i%2?['img/harihara-pairs/lamp.webp',i+.52,.42,.11,0,1.5]:[Lp+'lot.webp',i+.52,.42,.10]);
+W2Map.init({key:'navadurga-match-levels',levels:18,perWorld:9,worlds:[{name:L.w1,bg:D0+'bg1.jpg',medal:'img/w2map/m5.webp',py:42},{name:L.w2,bg:D0+'bg2.jpg',medal:'img/w2map/m4.webp',py:42}],
+ path:{img:['r','l','r'].map(k=>'img/japa-mala/b_'+(k==='r'?'gold':'p')+'.webp'),w:.10,gap:.72,size:.72,edge:'50,6,30',ea:1.2,bed:'#c8952a',lit:'255,226,120'},deco:MD,joint:{img:[Lp+'lot.webp',Lp+'lotw.webp'],w:.20,n:7,v:18,a:1,dy:.03},
+ sky:['#2a1470','#5a0a2e'],fill:1,topH:1.0,topY:.75,top:{img:'img/deeparadhana/lamp5.webp',w:.34,dy:.03},air:'fly',walker:'img/cast/guru_namaste.webp',walkerW:.60,hero:false,poses:{win:Array.from({length:18},(_,i)=>D0+'t'+((i+8)%9+1)+'.webp'),world:D0+'t9.webp'},
+ title:n=>T(DEVI[(n-1)%9].n),line:n=>T(DEVI[(n-1)%9].f),goals:n=>[T(L.g1),T(L.g)(LV[n-1].m2),T(L.g)(LV[n-1].m3)],art:n=>'<img src="'+D0+'t'+((n-1)%9+1)+'.webp" class="fr">',
+ onPlay:start,onBack:()=>intro(),onMap:()=>{token++;phase='map'},final:(n,b,s)=>allCard(n,s)});
+applyLang();hud();label();DK.art(DEVI[0].yt);
 DK.whenUngated(intro);
 </script>
 <footer class="wow-foot"><div class="wf-in">

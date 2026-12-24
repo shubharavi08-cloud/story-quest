@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <title>Sabarigiri Climb · World of Wonders</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Sabarigiri Climb: a free Ayyappa season jumping game by World of Wonders Studio. Bounce from rock to rock up the hill of Sabari, ring the golden bells and reach the temple at the top. English, Kannada, Tamil and Telugu.">
+<meta name="description" content="Sabarigiri Climb: a free Ayyappa season game by World of Wonders Studio. Look after a line of swamis on the forest path: drop log bridges, stop rolling rocks, light the caves and walk the real forest route of the yatra, stop by stop. 15 levels. English, Kannada, Tamil and Telugu.">
 <meta property="og:title" content="Sabarigiri Climb · free Ayyappa game">
-<meta property="og:description" content="Bounce up the rocks of Sabarigiri to the temple. Swamiye Sharanam!">
+<meta property="og:description" content="Bring the swamis safely up the forest path to the temple. Swamiye Sharanam!">
 <meta property="og:image" content="https://worldofwondersstudio.com/img/games/sabarigiri-climb.jpg">
 <link rel="canonical" href="https://worldofwondersstudio.com/sabarigiri-climb.html">
 <link rel="icon" href="img/wow_logo.png">
@@ -14,6 +14,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Baloo+Tamma+2:wght@600;800&family=Baloo+Thambi+2:wght@600;800&family=Baloo+Tammudu+2:wght@600;800&family=Mukta:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="dasara.css?v=1">
 <link rel="stylesheet" href="family.css?v=20261105c">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rozha+One&display=swap">
+<link rel="stylesheet" href="wow2.css?v=1">
+
 <style>
 :root{--display:"Baloo 2","Baloo Tamma 2","Baloo Thambi 2","Baloo Tammudu 2",system-ui,sans-serif}
 body{background:linear-gradient(rgba(18,10,40,.8),rgba(18,10,40,.94)),url(img/ayyappa/hill_climb.jpg) center/cover fixed}
@@ -24,6 +27,8 @@ body{background:linear-gradient(rgba(18,10,40,.8),rgba(18,10,40,.94)),url(img/ay
 #hud{margin-bottom:10px}
 </style>
 <script src="dasara-kit.js?v=6"></script><script src="ayy-kit.js?v=7"></script><script src="ayy-game.js?v=1"></script>
+<script>window.W2={"key": "sabarigiri-climb", "poster": "img/sabarigiri-climb/b13.jpg", "bg": "img/sabarigiri-climb/b13.jpg", "focus": "58% 40%", "tall": 1, "ar": "9/15", "hero": [["img/sabarigiri-climb/s_sanni.webp", "left:50%;top:4%;width:min(72vw,310px);transform:translateX(-50%)"], ["img/sabarigiri-climb/p_gran.webp", "left:50%;top:calc(51% - min(13vw,56px));width:min(200vw,862px);transform:translateX(-50%);-webkit-mask:linear-gradient(90deg,transparent 17%,#000 24.5%,#000 75.5%,transparent 83%);mask:linear-gradient(90deg,transparent 17%,#000 24.5%,#000 75.5%,transparent 83%);filter:none"], ["img/pilgrim/side_4.webp", "left:calc(50% + max(-37vw,-159px));top:calc(51% - min(46vw,198px));width:min(32vw,138px);transform:translateX(-50%)"], ["img/pilgrim/side_1.webp", "left:calc(50% + max(-17vw,-73px));top:calc(51% - min(48vw,206px));width:min(33.5vw,144px);transform:translateX(-50%)"], ["img/pilgrim/side_6.webp", "left:calc(50% + min(4vw,17px));top:calc(51% - min(46vw,198px));width:min(32vw,138px);transform:translateX(-50%)"], ["img/sabarigiri-climb/elea.webp", "left:calc(50% + min(31vw,133px));top:calc(51% - min(40vw,172px));width:min(54vw,232px);transform:translateX(-50%)"]], "icons": ["img/sabarigiri-climb/ic_walk.webp", "img/sabarigiri-climb/ic_tap.webp", "img/sabarigiri-climb/ic_temple.webp"], "hook": {"en": "Walk the Sabarimala forest route with little Appu: fifteen real stops, from Erumeli to the eighteen steps.", "kn": "ಪುಟ್ಟ ಅಪ್ಪುವಿನ ಜೊತೆ ಶಬರಿಮಲೆಯ ಕಾಡುದಾರಿ ನಡೆಯಿರಿ: ಎರುಮೇಲಿಯಿಂದ ಹದಿನೆಂಟು ಮೆಟ್ಟಿಲವರೆಗೆ ಹದಿನೈದು ನಿಜ ತಾಣಗಳು.", "ta": "குட்டி அப்புவுடன் சபரிமலைக் காட்டுப் பாதையில் நடங்கள்: எருமேலி முதல் பதினெட்டுப் படி வரை பதினைந்து உண்மையான இடங்கள்.", "te": "చిన్న అప్పుతో శబరిమల అడవి దారిలో నడవండి: ఎరుమేలి నుంచి పద్దెనిమిది మెట్ల వరకు పదిహేను నిజమైన చోట్లు."}}</script>
+<script src="wow2.js?v=1"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Sabarigiri Climb", "url": "https://worldofwondersstudio.com/sabarigiri-climb.html", "genre": ["Action", "Casual"], "gamePlatform": "Web browser", "inLanguage": ["en", "kn", "ta", "te"], "isAccessibleForFree": true, "audience": {"@type": "Audience", "audienceType": "Children and families"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "Ayyappa season games"}, "publisher": {"@id": "https://worldofwondersstudio.com/#org"}}</script>
 <script>window.WOW_REG_LATER=1</script><script src="reg.js?v=3"></script>
 <link rel="stylesheet" href="/cursor-wow.css?v=6"></head>
@@ -38,7 +43,7 @@ body{background:linear-gradient(rgba(18,10,40,.8),rgba(18,10,40,.94)),url(img/ay
 </header>
 <main class="wrap">
  <div class="hud" id="hud"></div>
- <div class="stage"><canvas id="cv" width="480" height="760" aria-label="Sabarigiri Climb"></canvas></div>
+ <div class="stage"><canvas id="cv" width="480" height="880" aria-label="Sabarigiri Climb"></canvas></div>
  <div class="toast2" id="tip" aria-live="polite"></div>
 </main>
 <p class="by">A game by <a href="https://www.youtube.com/@WorldofWondersstudio" target="_blank" rel="noopener">World of Wonders</a> Studio · for the Sabarimala season · Swamiye Sharanam Ayyappa</p>
@@ -52,58 +57,436 @@ const L={
   kn:['ಶಬರಿಮಲೆಗೆ ರಾಮನಿಗಾಗಿ ಕಾದ ಕಾಡಿನ ಹಿರಿಯ ಭಕ್ತೆ <b>ಶಬರಿ</b>ಯ ಹೆಸರು. ಸಿಹಿ ಹಣ್ಣು ಮಾತ್ರ ರಾಮನಿಗೆ ಸಿಗಲೆಂದು ಆಕೆ ರುಚಿ ನೋಡಿ ಕೊಟ್ಟಳು.','ಶಬರಿಯ ಬೆಟ್ಟವನ್ನು ಕಲ್ಲಿನಿಂದ ಕಲ್ಲಿಗೆ ಹಾರಿ ದೇವಸ್ಥಾನದವರೆಗೆ ಏರಿ!'],
   ta:['சபரிமலைக்கு ராமருக்காகக் காத்திருந்த வயதான காட்டுப் பக்தை <b>சபரி</b>யின் பெயர். இனிய பழங்கள் மட்டுமே ராமருக்குச் சேர அவள் சுவைத்துப் பார்த்துக் கொடுத்தாள்.','சபரியின் மலையில் பாறையிலிருந்து பாறைக்குத் தாவி கோயில் வரை ஏறுங்கள்!'],
   te:['శబరిమలకు రాముని కోసం ఎదురుచూసిన వృద్ధ అడవి భక్తురాలు <b>శబరి</b> పేరు వచ్చింది. తియ్యని పళ్ళే రాముడికి చేరాలని ఆమె రుచి చూసి ఇచ్చింది.','శబరి కొండను రాయి నుండి రాయికి దూకుతూ ఆలయం వరకు ఎక్కండి!']},
- how:{en:['The swami jumps by himself each time he lands on a rock.','Hold the left or right side of the screen to move him.','Ring the golden bells 🔔. Fall and you start again from the last lamp. Reach the temple!'],
-  kn:['ಸ್ವಾಮಿ ಕಲ್ಲಿನ ಮೇಲೆ ಇಳಿದಾಗಲೆಲ್ಲ ತಾನೇ ಜಿಗಿಯುತ್ತಾನೆ.','ಅವನನ್ನು ಸರಿಸಲು ಪರದೆಯ ಎಡ ಅಥವಾ ಬಲ ಬದಿ ಒತ್ತಿ ಹಿಡಿಯಿರಿ.','ಚಿನ್ನದ ಗಂಟೆ 🔔 ಬಾರಿಸಿ. ಬಿದ್ದರೆ ಕೊನೆಯ ದೀಪದಿಂದ ಮತ್ತೆ. ದೇವಸ್ಥಾನ ತಲುಪಿ!'],
-  ta:['சாமி ஒவ்வொரு முறை பாறையில் இறங்கும்போதும் தானே தாவுவார்.','அவரை நகர்த்த திரையின் இடது அல்லது வலது பக்கத்தை அழுத்திப் பிடியுங்கள்.','பொன் மணிகளை 🔔 அடியுங்கள். விழுந்தால் கடைசி விளக்கிலிருந்து மீண்டும். கோயிலை அடையுங்கள்!'],
-  te:['స్వామి రాయి మీద దిగిన ప్రతిసారీ తానే దూకుతాడు.','అతన్ని జరపడానికి తెర ఎడమ లేదా కుడి వైపు నొక్కి పట్టండి.','బంగారు గంటలు 🔔 మోగించండి. పడితే చివరి దీపం నుండి మళ్ళీ. ఆలయం చేరండి!']},
- go:{en:'Climb! 🧗',kn:'ಏರಿ! 🧗',ta:'ஏறுங்கள்! 🧗',te:'ఎక్కండి! 🧗'},
- h:{en:'Height',kn:'ಎತ್ತರ',ta:'உயரம்',te:'ఎత్తు'},bells:{en:'Bells',kn:'ಗಂಟೆ',ta:'மணிகள்',te:'గంటలు'},
- fall:{en:'Oops! Back to the last lamp',kn:'ಅಯ್ಯೋ! ಕೊನೆಯ ದೀಪಕ್ಕೆ ಹಿಂದೆ',ta:'ஐயோ! கடைசி விளக்குக்குத் திரும்ப',te:'అయ్యో! చివరి దీపానికి తిరిగి'},
- lamp:{en:'Lamp lit: safe point',kn:'ದೀಪ ಬೆಳಗಿತು: ಸುರಕ್ಷಿತ ತಾಣ',ta:'விளக்கு ஏற்றப்பட்டது: பாதுகாப்பு இடம்',te:'దీపం వెలిగింది: సురక్షిత స్థానం'},
+ how:{"en": ["The swamis walk up the hill by themselves. You look after them.", "Tap the log, the rock or the lamp just in time to help them.", "Each level ends at the next real stop of the yatra. Reach it before the lamp burns out."], "kn": ["ಸ್ವಾಮಿಗಳು ತಾವೇ ಬೆಟ್ಟ ಏರುತ್ತಾರೆ. ನೀವು ಅವರನ್ನು ನೋಡಿಕೊಳ್ಳಿ.", "ದಿಮ್ಮಿ, ಬಂಡೆ, ದೀಪವನ್ನು ಸರಿಯಾದ ಸಮಯಕ್ಕೆ ಮುಟ್ಟಿ ಸಹಾಯ ಮಾಡಿ.", "ಪ್ರತಿ ಹಂತ ಯಾತ್ರೆಯ ಮುಂದಿನ ತಾಣದಲ್ಲಿ ಮುಗಿಯುತ್ತದೆ. ದೀಪ ಆರುವ ಮೊದಲು ತಲುಪಿಸಿ."], "ta": ["சாமிகள் தாங்களே மலை ஏறுவார்கள். நீங்கள் அவர்களைக் கவனித்துக் கொள்ளுங்கள்.", "மரக்கட்டை, பாறை, விளக்கைச் சரியான நேரத்தில் தொட்டு உதவுங்கள்.", "ஒவ்வொரு நிலையும் யாத்திரையின் அடுத்த இடத்தில் முடியும். விளக்கு அணையும் முன் சேருங்கள்."], "te": ["స్వాములు తామే కొండ ఎక్కుతారు. మీరు వారిని చూసుకోండి.", "దుంగ, బండ, దీపాన్ని సరైన సమయంలో తాకి సహాయం చేయండి.", "ప్రతి స్థాయి యాత్రలోని తర్వాతి చోట ముగుస్తుంది. దీపం ఆరిపోయేలోపు చేర్చండి."]},
+ go:{en:'Let us go!',kn:'ಹೊರಡೋಣ!',ta:'புறப்படுவோம்!',te:'బయలుదేరుదాం!'},
  endT:{en:'You reached the top of Sabarigiri!',kn:'ಶಬರಿಗಿರಿಯ ತುದಿ ತಲುಪಿದಿರಿ!',ta:'சபரிகிரியின் உச்சியை அடைந்தீர்கள்!',te:'శబరిగిరి శిఖరం చేరారు!'},
  endP:{en:'Sabarimala stands about 914 m (3,000 ft) above sea level, among 18 hills of the Periyar Tiger Reserve.',kn:'ಶಬರಿಮಲೆ ಸಮುದ್ರಮಟ್ಟದಿಂದ ಸುಮಾರು 914 ಮೀ (3,000 ಅಡಿ) ಎತ್ತರದಲ್ಲಿ, ಪೆರಿಯಾರ್ ಹುಲಿ ಮೀಸಲು ಪ್ರದೇಶದ 18 ಬೆಟ್ಟಗಳ ನಡುವೆ ಇದೆ.',ta:'சபரிமலை கடல் மட்டத்திலிருந்து சுமார் 914 மீ (3,000 அடி) உயரத்தில், பெரியார் புலிகள் காப்பகத்தின் 18 மலைகளுக்கு இடையே உள்ளது.',te:'శబరిమల సముద్ర మట్టానికి సుమారు 914 మీ (3,000 అడుగులు) ఎత్తులో, పెరియార్ టైగర్ రిజర్వ్‌లోని 18 కొండల మధ్య ఉంది.'},
  shareText:{en:'I climbed Sabarigiri all the way to the temple! Try it, Swamiye Sharanam:',kn:'ನಾನು ಶಬರಿಗಿರಿಯನ್ನು ದೇವಸ್ಥಾನದವರೆಗೆ ಏರಿದೆ! ನೀವೂ ಆಡಿ, ಸ್ವಾಮಿಯೇ ಶರಣಂ:',ta:'நான் சபரிகிரியில் கோயில் வரை ஏறினேன்! நீங்களும் விளையாடுங்கள், சுவாமியே சரணம்:',te:'నేను శబరిగిరి ఆలయం వరకు ఎక్కాను! మీరూ ఆడండి, స్వామియే శరణం:'}
 };
-const W=480,H=760,GOAL=9000,G=1500,JV=-860;
-function gen(S,from,to){let y=from;while(y>to){const lvl=Math.min(1,-y/GOAL),gap=AG.rnd(90,120)+lvl*50,w=AG.rnd(70,100)-lvl*20;y-=gap;
- const p={x:AG.rnd(30,W-30-w),y,w,mv:lvl>.35&&Math.random()<.3?AG.rnd(40,90):0,ph:Math.random()*6,brk:lvl>.5&&Math.random()<.12};S.plats.push(p);
- if(Math.random()<.22)S.bells.push({x:p.x+p.w/2,y:p.y-60});if(-y-S.lastLamp>1500){S.lastLamp=-y;p.lamp=true;p.brk=false;p.mv=0}}S.genTo=to}
-function rockDraw(cx,p,t){const x=p.x+(p.mv?Math.sin(t*1.4+p.ph)*p.mv:0);p.cx=x;cx.save();cx.translate(x,p.y);
- const g=cx.createLinearGradient(0,-6,0,22);g.addColorStop(0,p.brk?'#a8865a':'#9a9488');g.addColorStop(1,p.brk?'#5a3a1a':'#3a3634');cx.fillStyle=g;cx.beginPath();cx.moveTo(0,4);cx.quadraticCurveTo(-4,-8,10,-8);cx.lineTo(p.w-10,-8);cx.quadraticCurveTo(p.w+4,-6,p.w,4);cx.quadraticCurveTo(p.w*.6,26,p.w*.3,20);cx.quadraticCurveTo(4,22,0,4);cx.fill();
- cx.fillStyle=p.brk?'rgba(0,0,0,.25)':'#4a8a3a';cx.fillRect(6,-10,p.w-12,4);if(p.brk){cx.strokeStyle='rgba(30,15,5,.6)';cx.lineWidth=2;cx.beginPath();cx.moveTo(p.w*.4,-8);cx.lineTo(p.w*.5,6);cx.lineTo(p.w*.42,16);cx.stroke()}
- if(p.lamp)AY.deepam(cx,p.w/2,-10,10,t,true);cx.restore()}
-function demo(x,w,h,t){x.fillStyle='#24183e';x.fillRect(0,0,w,h);const P=[[.2,.85],[.55,.6],[.3,.35]];P.forEach(p=>rockDraw(x,{x:p[0]*w,y:p[1]*h,w:90},t));const c=t%1.6,u=c/1.6,i=Math.floor(t/1.6)%2;const a=P[i],b=P[i+1];
- const px=(a[0]+(b[0]-a[0])*u)*w+45,py=(a[1]+(b[1]-a[1])*u)*h-Math.sin(u*Math.PI)*60-8;AY.pilgrim(x,px,py,60,{t:0,still:true});AY.finger(x,b[0]>a[0]?w*.85:w*.15,h*.5,true)}
-const api=AG.game({key:'sabarigiri-climb',art:'img/ayyappa/hill_climb.jpg',L,W,H,demo,demoH:280,video:{en:'1Zo3yL76uYg',kn:'1Zo3yL76uYg',ta:'1Zo3yL76uYg',te:'1Zo3yL76uYg'},music:{sa:155.56,scale:[0,2,4,7,9,12,14,16],tempo:.8},
- init(S,a){S.H0=S.H0||AG.silhouette(51,'#5a4a7a',400,120,'hill');S.H1=S.H1||AG.silhouette(53,'#2e2444',520,140,'trees');
-  Object.assign(S,{x:W/2,y:620,vx:0,vy:JV,cam:0,best:0,dir:0,plats:[{x:W/2-80,y:660,w:160}],bells:[],nb:0,falls:0,lastLamp:0,safe:{x:W/2,y:620},face:1});gen(S,660,-1200);hud(S)},
- down(p,S){S.dir=p.x<W/2?-1:1},move(p,S){if(S.dir)S.dir=p.x<W/2?-1:1},up(p,S){S.dir=0},
- key_(e,S){if(e.key==='ArrowLeft')S.dir=-1;if(e.key==='ArrowRight')S.dir=1;addEventListener('keyup',()=>S.dir=0,{once:true})},
- update(dt,S,a){S.vx+=(S.dir*330-S.vx)*Math.min(1,dt*8);S.x+=S.vx*dt;if(S.x<-20)S.x=W+20;if(S.x>W+20)S.x=-20;if(S.dir)S.face=S.dir;
-  const py=S.y;S.vy+=G*dt;S.y+=S.vy*dt;
-  if(S.vy>0)for(const p of S.plats){if(p.gone)continue;const px=p.cx!=null?p.cx:p.x;if(py<=p.y-6&&S.y>=p.y-8&&S.x>px-6&&S.x<px+p.w+6){S.y=p.y-8;S.vy=JV;DK.tone(330+Math.min(400,-p.y*.04),.07,'triangle',.05);a.burst(S.x,p.y-4,'#cbb490',5,.4);
-    if(p.brk){p.gone=1;a.burst(px+p.w/2,p.y,'#8a6a3a',14,.7)}if(p.lamp&&!p.litOn){p.litOn=1;S.safe={x:px+p.w/2,y:p.y-8};a.tip('🪔 '+T(L.lamp),'good');DK.chime(5)}break}}
-  S.bells.forEach(b=>{if(!b.got&&Math.hypot(b.x-S.x,b.y-(S.y-40))<40){b.got=1;S.nb++;DK.bell(880,.1,1.6);a.burst(b.x,b.y,'#ffd35a',12,.6);a.float('🔔',b.x,b.y-20)}});
-  const target=S.y-H*.55;if(target<S.cam)S.cam+=(target-S.cam)*Math.min(1,dt*6);
-  S.best=Math.max(S.best,-(S.y-620));if(S.genTo>S.cam-900)gen(S,S.genTo,S.cam-1600);
-  S.plats=S.plats.filter(p=>p.y<S.cam+H+200);S.bells=S.bells.filter(b=>b.y<S.cam+H+100);
-  if(S.y>S.cam+H+60){S.falls++;a.bad();a.tip(T(L.fall),'bad');S.x=S.safe.x;S.y=S.safe.y;S.vy=JV;S.cam=S.y-H*.55;
-   if(!S.plats.some(p=>Math.abs(p.y-(S.safe.y+8))<2))S.plats.push({x:S.safe.x-50,y:S.safe.y+8,w:100,lamp:true,litOn:1})}
-  if(S.best>=GOAL&&!S.done){S.done=true;DK.win();a.burst(S.x,S.y-H*0+(-S.cam)*0,'#ffd35a',50);a.finish(S.falls===0?3:S.falls<=2?2:1,[`🔔 ${S.nb} ${T(L.bells)}`])}
-  hud(S)},
- draw(cx,t,S,a){const k=Math.min(1,S.best/GOAL);
-  AG.sky(cx,W,H,t,{sx:W*.3,sy:140,stops:[[0,k>.6?'#0e0c2a':'#2a3a7a'],[.6,k>.6?'#4a2a5a':'#8a7aa8'],[1,k>.6?'#e0805a':'#f0c08a']],stars:k>.5?40:0});
-  cx.save();cx.translate(0,((-S.cam)*.05)%200);AG.tile(cx,S.H0,0);cx.restore();cx.save();cx.translate(0,Math.min(300,(-S.cam)*.12));AG.tile(cx,S.H1,140);cx.restore();
-  cx.save();cx.translate(0,-S.cam);
-  /* the temple at the top */
-  const ty=-GOAL+600;if(S.cam<ty+H){cx.save();cx.translate(W/2,ty);cx.fillStyle='#ffd35a';cx.beginPath();cx.moveTo(-90,0);cx.lineTo(-60,-60);cx.lineTo(60,-60);cx.lineTo(90,0);cx.fill();cx.fillStyle='#e9c46a';cx.fillRect(-60,0,120,70);cx.fillStyle='#ffe9a0';cx.beginPath();cx.moveTo(0,-110);cx.lineTo(-12,-60);cx.lineTo(12,-60);cx.fill();for(let i=0;i<5;i++)AY.deepam(cx,-80+i*40,80,9,t+i,true);cx.restore()}
-  S.plats.forEach(p=>{if(!p.gone)rockDraw(cx,p,t)});S.bells.forEach(b=>{if(!b.got)AY.bellIcon(cx,b.x,b.y,15,t)});
-  cx.save();cx.translate(S.x,S.y);cx.scale(S.face,1);AY.pilgrim(cx,0,0,64,{t:0,still:true,climb:S.vy<0?.5:0,glow:S.best>=GOAL});cx.restore();
-  cx.restore();
-  /* height meter */
-  AG.panel(cx,W-44,90,24,H-200,12);const hh=(H-210)*Math.min(1,S.best/GOAL);const gg=cx.createLinearGradient(0,H-115,0,95);gg.addColorStop(0,'#f6a723');gg.addColorStop(1,'#ffe08a');cx.fillStyle=gg;cx.beginPath();cx.roundRect(W-39,H-115-hh,14,hh,7);cx.fill();AG.text(cx,'🛕',W-32,82,20,'#fff',{lw:0});
-  AG.text(cx,`${Math.round(S.best/10)} m`,70,50,24,'#ffe08a')}});
-function hud(S){api.hud([['⛰ '+T(L.h),Math.round(S.best/10)+' / '+GOAL/10+' m'],['🔔 '+T(L.bells),S.nb]])}
+/* ---------- "Bring the swamis up the hill" (Dec 2026). The line of swamis walks by itself; the player taps things in time. ---------- */
+const SMALL=innerWidth<760,W=480,H=AG.fitH(480,720,1040),D='img/sabarigiri-climb/',A={},M={"path": [451.4, 42.4, 0.5714], "cap": [57.2, 38.6, 0.5714], "stairs": [99.8, 367.1, 0.5714], "trunk": [126.0, 29.5, 0.5714], "boulder": [55.7, 55.1, 0.5714], "cave": [214.7, 267.0, 0.5714], "cavein": [158.4, 198.0, 0.5714], "hlamp": [34.3, -10.0, 0.5714], "leafp": [102.5, 104.5, 0.5714], "deck": [154.7, 85.3, 0.5714], "elea": [150.4, 193.1, 0.625], "eleb": [106.4, 205.1, 0.625], "bananas": [46.0, 16.6, 0.5714], "peel": [44.1, 42.6, 0.5714], "spout": [67.5, 65.1, 0.5714], "s_perur": [187.2, 234.7, 0.625], "s_kala": [187.2, 246.9, 0.625], "s_azhutha": [187.2, 201.9, 0.625], "s_kallid": [187.2, 258.0, 0.625], "s_inchi": [187.2, 267.1, 0.625], "s_mukkuzhi": [187.2, 191.3, 0.625], "s_kariyilam": [178.1, 273.6, 0.625], "s_aazhi": [187.2, 171.6, 0.625], "s_well": [187.2, 199.9, 0.625], "s_valiya": [187.2, 224.6, 0.625], "s_pamba": [173.1, 270.6, 0.625], "s_appachi": [187.2, 272.6, 0.625], "s_peedam": [187.2, 273.6, 0.625], "s_saram": [187.2, 272.6, 0.625], "s_sanni": [187.2, 383.2, 0.625], "u_rock": [99.8, 367.1, 0.5714], "u_bam": [99.8, 367.1, 0.5714], "u_root": [99.8, 366.1, 0.5714], "u_gran": [92.3, 367.1, 0.5714], "p_earth": [451.4, 42.4, 0.5714], "p_river": [451.4, 43.3, 0.5714], "p_gran": [451.4, 47.0, 0.5714], "x_boat": [124.6, 76.5, 0.5714], "x_heap": [71.9, 62.6, 0.5714], "x_fbase": [86.9, 51.5, 0.5714]};
+Object.keys(M).forEach(n=>A[n]=AG.img(D+n+'.webp'));['fly0','fly1','fly2','swami','conch','tassel','langur0','langur1','ledge1','ledge2'].forEach(n=>A[n]=AG.img(D+n+'.webp'));['bg2','bg3'].forEach(n=>A[n]=AG.img(D+n+'.jpg'));['x_rice','x_camp','x_pot','x_wood','x_leafl','x_ball'].forEach(n=>A[n]=AG.img(D+n+'.webp'));
+['coco','arrow','pebble'].forEach(n=>A['i_'+n]=AG.img('img/sabari-yatra/'+n+'.webp'));
+const needBg=n=>{for(const k of[n,n+1])if(k<15&&!A['b'+(k+1)])A['b'+(k+1)]=AG.img(D+'b'+(k+1)+'.jpg')};
+A.diya=AG.img('img/pandalam-palace/diya.webp');A.hand=AG.img('img/pandalam-palace/hand.webp');
+const ok=i=>i&&i.complete&&i.naturalWidth,cl=AG.clamp,ease=AG.ease,rnd=AG.rnd,mk=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);return c};
+/* ================= THE LEVELS (easy to edit; one line = one level) =================
+ need: swamis needed for one star (all = three stars). t: seconds the lamp burns. bg: picture 1..4. teach: the new thing, shown with a hand.
+ g: groups [start second, how many, 'k' = little swami who runs]. f: path floors, 0 is the lowest; floors go right, left, right, left.
+ th: things on the path [kind, floor, place 0..1 in walking direction, options]:
+   log (tap: falls over the gap) · rope (3 pulls) · cave (tap: light, burns 7 s) · spring (gushes by itself; per = seconds between, on = how long; blow the conch; floors 0 to 2) · ele (tap the bananas; floors 0 to 2) · monkey (throws peels; per = seconds between)
+ rk: rolling rocks [floor, first second, every, how many, 'b' = big rock, 3 taps]. ff: fireflies [first second, every]. */
+/* ================= THE ROAD: fifteen real stops of the forest route from Erumeli (names and customs checked on three pilgrim sites, 24 Dec 2026) =================
+ n: name. a: what little Appu says before the level. z: what happens at the stop. r: the words for the small offering there. */
+const RD=[
+{n:{en:'Perur Thodu',kn:'ಪೇರೂರು ತೋಡು',ta:'பேரூர் தோடு',te:'పేరూరు తోడు'},
+ a:{en:'I am Appu, and this is my first yatra! This morning we danced the Petta Thullal at Erumeli. Now we walk to the stream called Perur Thodu.',kn:'ನಾನು ಅಪ್ಪು, ಇದು ನನ್ನ ಮೊದಲ ಯಾತ್ರೆ! ಇಂದು ಬೆಳಿಗ್ಗೆ ಎರುಮೇಲಿಯಲ್ಲಿ ಪೇಟ ತುಳ್ಳಲ್ ಕುಣಿದೆವು. ಈಗ ಪೇರೂರು ತೋಡು ಎಂಬ ತೊರೆಗೆ ನಡೆಯುತ್ತೇವೆ.',ta:'நான் அப்பு, இது என் முதல் யாத்திரை! இன்று காலை எருமேலியில் பேட்டை துள்ளல் ஆடினோம். இப்போது பேரூர் தோடு ஓடைக்கு நடக்கிறோம்.',te:'నేను అప్పు, ఇది నా మొదటి యాత్ర! ఈ ఉదయం ఎరుమేలిలో పేట తుళ్ళల్ ఆడాం. ఇప్పుడు పేరూరు తోడు వాగుకు నడుస్తున్నాం.'},
+ z:{en:'Here pilgrims share food and give alms. After this stream the forest begins.',kn:'ಇಲ್ಲಿ ಯಾತ್ರಿಕರು ಅನ್ನ ಹಂಚಿ ದಾನ ಮಾಡುತ್ತಾರೆ. ಈ ತೊರೆ ದಾಟಿದರೆ ಕಾಡು ಶುರು.',ta:'இங்கே யாத்ரிகர்கள் உணவு பகிர்ந்து தானம் செய்கிறார்கள். இந்த ஓடைக்குப் பின் காடு தொடங்குகிறது.',te:'ఇక్కడ యాత్రికులు అన్నం పంచి దానం చేస్తారు. ఈ వాగు దాటితే అడవి మొదలు.'},
+ r:{en:'Serve the food',kn:'ಊಟ ಬಡಿಸಿ',ta:'உணவு பரிமாறுங்கள்',te:'భోజనం వడ్డించండి'}},
+{n:{en:'Kalaketti',kn:'ಕಾಳಕೆಟ್ಟಿ',ta:'காளகெட்டி',te:'కాళకెట్టి'},
+ a:{en:'Rocks roll down on this path, so watch us well! Grandfather says Lord Shiva tied his ox at Kalaketti and watched Ayyappa win over Mahishi.',kn:'ಈ ದಾರಿಯಲ್ಲಿ ಬಂಡೆಗಳು ಉರುಳುತ್ತವೆ, ನಮ್ಮನ್ನು ನೋಡಿಕೊಳ್ಳಿ! ಶಿವ ತನ್ನ ಎತ್ತನ್ನು ಕಾಳಕೆಟ್ಟಿಯಲ್ಲಿ ಕಟ್ಟಿ, ಅಯ್ಯಪ್ಪ ಮಹಿಷಿಯನ್ನು ಗೆದ್ದದ್ದನ್ನು ನೋಡಿದನಂತೆ. ಹೀಗೆ ತಾತ ಹೇಳುತ್ತಾರೆ.',ta:'இந்தப் பாதையில் பாறைகள் உருளும், எங்களைப் பார்த்துக் கொள்ளுங்கள்! சிவபெருமான் காளகெட்டியில் காளையைக் கட்டிவிட்டு, ஐயப்பன் மகிஷியை வென்றதைப் பார்த்தார் என்று தாத்தா சொல்கிறார்.',te:'ఈ దారిలో బండలు దొర్లుతాయి, మమ్మల్ని చూసుకోండి! శివుడు కాళకెట్టిలో ఎద్దును కట్టి, అయ్యప్ప మహిషిని గెలవడం చూశాడని తాతయ్య చెబుతారు.'},
+ z:{en:'We light camphor at the little shrine and walk deeper into the forest.',kn:'ಪುಟ್ಟ ಗುಡಿಯಲ್ಲಿ ಕರ್ಪೂರ ಹಚ್ಚಿ ಕಾಡಿನೊಳಗೆ ಮುಂದೆ ನಡೆಯುತ್ತೇವೆ.',ta:'சிறிய கோயிலில் கற்பூரம் ஏற்றி, காட்டுக்குள் மேலும் நடக்கிறோம்.',te:'చిన్న గుడిలో కర్పూరం వెలిగించి అడవిలోకి ముందుకు నడుస్తాం.'},
+ r:{en:'Light the camphor',kn:'ಕರ್ಪೂರ ಹಚ್ಚಿ',ta:'கற்பூரம் ஏற்றுங்கள்',te:'కర్పూరం వెలిగించండి'}},
+{n:{en:'Azhutha river',kn:'ಅಳುತಾ ನದಿ',ta:'அழுதா நதி',te:'అళుదా నది'},
+ a:{en:'The Azhutha river is cold and fast. A round basket boat takes three of us at a time. I must pick one pebble from the water.',kn:'ಅಳುತಾ ನದಿ ತಣ್ಣಗೆ, ವೇಗವಾಗಿ ಹರಿಯುತ್ತದೆ. ಹರಿಗೋಲು ಒಮ್ಮೆಗೆ ಮೂವರನ್ನು ದಾಟಿಸುತ್ತದೆ. ನಾನು ನೀರಿನಿಂದ ಒಂದು ಕಲ್ಲು ತೆಗೆದುಕೊಳ್ಳಬೇಕು.',ta:'அழுதா நதி குளிர்ச்சியானது, வேகமானது. பரிசல் ஒரு முறைக்கு மூன்று பேரை ஏற்றும். நான் நீரிலிருந்து ஒரு கூழாங்கல் எடுக்க வேண்டும்.',te:'అళుదా నది చల్లగా, వేగంగా ఉంటుంది. పుట్టి ఒకసారికి ముగ్గురిని దాటిస్తుంది. నేను నీటిలోంచి ఒక గులకరాయి తీసుకోవాలి.'},
+ z:{en:'Every pilgrim carries a pebble from this river up the next hill.',kn:'ಪ್ರತಿ ಯಾತ್ರಿಕನೂ ಈ ನದಿಯ ಕಲ್ಲನ್ನು ಮುಂದಿನ ಬೆಟ್ಟಕ್ಕೆ ಒಯ್ಯುತ್ತಾನೆ.',ta:'ஒவ்வொரு யாத்ரிகரும் இந்த நதியின் கூழாங்கல்லை அடுத்த மலைக்குக் கொண்டு செல்கிறார்கள்.',te:'ప్రతి యాత్రికుడూ ఈ నది గులకరాయిని తర్వాతి కొండకు తీసుకెళ్తాడు.'},
+ r:{en:'Pick a pebble',kn:'ಕಲ್ಲು ಆರಿಸಿ',ta:'கூழாங்கல் எடுங்கள்',te:'గులకరాయి తీసుకోండి'}},
+{n:{en:'Kallidumkunnu',kn:'ಕಲ್ಲಿಡುಂಕುನ್ನು',ta:'கல்லிடும் குன்று',te:'కల్లిడుంకున్ను'},
+ a:{en:'This hill is so steep that some of us sit down on the way. Give them water and they will walk again. My pebble is safe with me.',kn:'ಈ ಬೆಟ್ಟ ತುಂಬಾ ಕಡಿದು, ಕೆಲವರು ದಾರಿಯಲ್ಲೇ ಕುಳಿತುಬಿಡುತ್ತಾರೆ. ನೀರು ಕೊಟ್ಟರೆ ಮತ್ತೆ ನಡೆಯುತ್ತಾರೆ. ನನ್ನ ಕಲ್ಲು ಜೋಪಾನವಾಗಿದೆ.',ta:'இந்த மலை மிகவும் செங்குத்து, சிலர் வழியிலேயே உட்கார்ந்து விடுகிறார்கள். தண்ணீர் கொடுத்தால் மீண்டும் நடப்பார்கள். என் கூழாங்கல் பத்திரமாக இருக்கிறது.',te:'ఈ కొండ చాలా నిటారు, కొందరు దారిలోనే కూర్చుంటారు. నీళ్ళు ఇస్తే మళ్ళీ నడుస్తారు. నా గులకరాయి భద్రంగా ఉంది.'},
+ z:{en:'Here each of us leaves a pebble. It is said that Mahishi lies under these stones.',kn:'ಇಲ್ಲಿ ಪ್ರತಿಯೊಬ್ಬರೂ ಒಂದು ಕಲ್ಲು ಹಾಕುತ್ತಾರೆ. ಈ ಕಲ್ಲುಗಳ ಕೆಳಗೆ ಮಹಿಷಿ ಇದ್ದಾಳೆ ಎಂದು ಹೇಳುತ್ತಾರೆ.',ta:'இங்கே ஒவ்வொருவரும் ஒரு கல் போடுகிறோம். இந்தக் கற்களுக்குக் கீழே மகிஷி இருப்பதாகச் சொல்கிறார்கள்.',te:'ఇక్కడ ప్రతి ఒక్కరూ ఒక రాయి వేస్తారు. ఈ రాళ్ళ కింద మహిషి ఉందని చెబుతారు.'},
+ r:{en:'Leave your pebble',kn:'ನಿಮ್ಮ ಕಲ್ಲು ಹಾಕಿ',ta:'உங்கள் கல்லைப் போடுங்கள்',te:'మీ రాయి వేయండి'}},
+{n:{en:'Inchipparakotta',kn:'ಇಂಚಿಪ್ಪಾರಕೋಟ',ta:'இஞ்சிப்பாறைக் கோட்டை',te:'ఇంచిప్పారకోట'},
+ a:{en:'Now we go through dark caves in the rock. We walk only where a lamp is burning, so light them in time!',kn:'ಈಗ ಬಂಡೆಯೊಳಗಿನ ಕತ್ತಲ ಗುಹೆಗಳು. ದೀಪ ಉರಿಯುವ ಕಡೆ ಮಾತ್ರ ನಡೆಯುತ್ತೇವೆ, ಸಮಯಕ್ಕೆ ಹಚ್ಚಿ!',ta:'இப்போது பாறைக்குள் இருண்ட குகைகள். விளக்கு எரியும் இடத்தில்தான் நடப்போம், நேரத்துக்கு ஏற்றுங்கள்!',te:'ఇప్పుడు బండలోని చీకటి గుహలు. దీపం వెలిగే చోటే నడుస్తాం, సమయానికి వెలిగించండి!'},
+ z:{en:'We break coconuts at the shrine of Kotta Sastha. The path down is slippery.',kn:'ಕೋಟ ಶಾಸ್ತನ ಗುಡಿಯಲ್ಲಿ ತೆಂಗಿನಕಾಯಿ ಒಡೆಯುತ್ತೇವೆ. ಇಳಿಯುವ ದಾರಿ ಜಾರುತ್ತದೆ.',ta:'கோட்டை சாஸ்தா கோயிலில் தேங்காய் உடைக்கிறோம். இறங்கும் பாதை வழுக்கும்.',te:'కోట శాస్తా గుడిలో కొబ్బరికాయ కొడతాం. దిగే దారి జారుతుంది.'},
+ r:{en:'Break a coconut',kn:'ತೆಂಗಿನಕಾಯಿ ಒಡೆಯಿರಿ',ta:'தேங்காய் உடையுங்கள்',te:'కొబ్బరికాయ కొట్టండి'}},
+{n:{en:'Mukkuzhi',kn:'ಮುಕ್ಕುಳಿ',ta:'முக்குழி',te:'ముక్కుళి'},
+ a:{en:'Water bursts out of the hill here. Blow the conch and we all wait. But I am little, and I like to run!',kn:'ಇಲ್ಲಿ ಬೆಟ್ಟದಿಂದ ನೀರು ಚಿಮ್ಮುತ್ತದೆ. ಶಂಖ ಊದಿದರೆ ಎಲ್ಲರೂ ನಿಲ್ಲುತ್ತೇವೆ. ಆದರೆ ನಾನು ಪುಟ್ಟವನು, ಓಡುವುದು ಇಷ್ಟ!',ta:'இங்கே மலையிலிருந்து தண்ணீர் பாய்கிறது. சங்கு ஊதினால் எல்லோரும் நிற்போம். ஆனால் நான் குட்டி, ஓடுவது பிடிக்கும்!',te:'ఇక్కడ కొండలోంచి నీళ్ళు చిమ్ముతాయి. శంఖం ఊదితే అందరం ఆగుతాం. కానీ నేను చిన్నవాణ్ణి, పరుగెత్తడం ఇష్టం!'},
+ z:{en:'Two forest roads meet at Mukkuzhi. We rest here and drink cool water.',kn:'ಮುಕ್ಕುಳಿಯಲ್ಲಿ ಎರಡು ಕಾಡುದಾರಿ ಸೇರುತ್ತವೆ. ಇಲ್ಲಿ ವಿಶ್ರಾಂತಿ ಪಡೆದು ತಣ್ಣೀರು ಕುಡಿಯುತ್ತೇವೆ.',ta:'முக்குழியில் இரண்டு காட்டுப் பாதைகள் சேர்கின்றன. இங்கே ஓய்வெடுத்துக் குளிர்ந்த நீர் குடிக்கிறோம்.',te:'ముక్కుళిలో రెండు అడవి దారులు కలుస్తాయి. ఇక్కడ విశ్రాంతి తీసుకుని చల్లని నీళ్ళు తాగుతాం.'},
+ r:{en:'Give water',kn:'ನೀರು ಕೊಡಿ',ta:'தண்ணீர் கொடுங்கள்',te:'నీళ్ళు ఇవ్వండి'}},
+{n:{en:'Kariyilam Thodu',kn:'ಕರಿಯಿಲಾಂ ತೋಡು',ta:'கரியிலாம் தோடு',te:'కరియిలాం తోడు'},
+ a:{en:'So many dry leaves fall on the path, and we slip on them! Please brush each heap away before we reach it.',kn:'ದಾರಿ ಮೇಲೆ ಎಷ್ಟೊಂದು ಒಣ ಎಲೆಗಳು, ಅವುಗಳ ಮೇಲೆ ಜಾರುತ್ತೇವೆ! ನಾವು ಬರುವ ಮೊದಲೇ ರಾಶಿಯನ್ನು ಸರಿಸಿ.',ta:'பாதையில் எத்தனை காய்ந்த இலைகள், அவற்றில் வழுக்குகிறோம்! நாங்கள் வருமுன் குவியலை அகற்றுங்கள்.',te:'దారిలో ఎన్ని ఎండుటాకులు, వాటిపై జారిపోతాం! మేము వచ్చేలోపు కుప్పను తీసేయండి.'},
+ z:{en:'A stream runs under the old trees. We light a lamp for a safe night.',kn:'ಹಳೆಯ ಮರಗಳ ಕೆಳಗೆ ತೊರೆ ಹರಿಯುತ್ತದೆ. ರಾತ್ರಿ ಸುಖವಾಗಿರಲೆಂದು ದೀಪ ಹಚ್ಚುತ್ತೇವೆ.',ta:'பழைய மரங்களுக்குக் கீழே ஓடை ஓடுகிறது. நல்ல இரவுக்காக விளக்கு ஏற்றுகிறோம்.',te:'పాత చెట్ల కింద వాగు పారుతుంది. క్షేమమైన రాత్రి కోసం దీపం పెడతాం.'},
+ r:{en:'Light a lamp',kn:'ದೀಪ ಹಚ್ಚಿ',ta:'விளக்கு ஏற்றுங்கள்',te:'దీపం వెలిగించండి'}},
+{n:{en:'Foot of Karimala',kn:'ಕರಿಮಲೆಯ ತಪ್ಪಲು',ta:'கரிமலை அடிவாரம்',te:'కరిమల అడుగు'},
+ a:{en:'It is night, and elephants come to the stream to drink. The fire keeps wild animals away. Do not let it go out!',kn:'ರಾತ್ರಿಯಾಗಿದೆ, ಆನೆಗಳು ತೊರೆಗೆ ನೀರು ಕುಡಿಯಲು ಬರುತ್ತವೆ. ಬೆಂಕಿ ಕಾಡುಪ್ರಾಣಿಗಳನ್ನು ದೂರ ಇಡುತ್ತದೆ. ಅದು ಆರದಂತೆ ನೋಡಿ!',ta:'இரவு ஆகிவிட்டது, யானைகள் ஓடைக்கு நீர் குடிக்க வரும். நெருப்பு காட்டு விலங்குகளைத் தள்ளி வைக்கும். அதை அணைய விடாதீர்கள்!',te:'రాత్రి అయింది, ఏనుగులు వాగుకు నీళ్ళు తాగడానికి వస్తాయి. మంట అడవి జంతువులను దూరంగా ఉంచుతుంది. అది ఆరిపోనివ్వకండి!'},
+ z:{en:'We sit round the big fire, the aazhi, and sing sharanam till we sleep.',kn:'ದೊಡ್ಡ ಬೆಂಕಿ ಆಳಿಯ ಸುತ್ತ ಕುಳಿತು, ನಿದ್ದೆ ಬರುವವರೆಗೆ ಶರಣಂ ಹಾಡುತ್ತೇವೆ.',ta:'பெரிய நெருப்பான ஆழியைச் சுற்றி அமர்ந்து, தூங்கும் வரை சரணம் பாடுகிறோம்.',te:'పెద్ద మంట ఆళి చుట్టూ కూర్చుని, నిద్ర వచ్చే దాకా శరణం పాడతాం.'},
+ r:{en:'Add wood to the fire',kn:'ಬೆಂಕಿಗೆ ಕಟ್ಟಿಗೆ ಹಾಕಿ',ta:'நெருப்பில் விறகு போடுங்கள்',te:'మంటలో కట్టెలు వేయండి'}},
+{n:{en:'Top of Karimala',kn:'ಕರಿಮಲೆಯ ತುದಿ',ta:'கரிமலை உச்சி',te:'కరిమల శిఖరం'},
+ a:{en:'Karimala has seven climbs, one above another, and the mist hides the path. Pull the ropes to bring the bridges down for us.',kn:'ಕರಿಮಲೆಗೆ ಒಂದರ ಮೇಲೊಂದು ಏಳು ಏರುಗಳು, ಮಂಜು ದಾರಿಯನ್ನು ಮುಚ್ಚುತ್ತದೆ. ಹಗ್ಗ ಎಳೆದು ಸೇತುವೆ ಇಳಿಸಿ.',ta:'கரிமலையில் ஒன்றன்மேல் ஒன்றாக ஏழு ஏற்றங்கள், பனி பாதையை மறைக்கிறது. கயிற்றை இழுத்துப் பாலத்தை இறக்குங்கள்.',te:'కరిమలలో ఒకదానిపై ఒకటి ఏడు ఎక్కుళ్ళు, మంచు దారిని కప్పేస్తుంది. తాడు లాగి వంతెన దించండి.'},
+ z:{en:'On the top is Nazhikkinar, a well inside a well, with cool fresh water.',kn:'ತುದಿಯಲ್ಲಿ ನಾಳಿಕ್ಕಿಣರ್ ಇದೆ: ಬಾವಿಯೊಳಗೊಂದು ಬಾವಿ, ತಂಪಾದ ಸಿಹಿನೀರು.',ta:'உச்சியில் நாழிக்கிணறு இருக்கிறது: கிணற்றுக்குள் ஒரு கிணறு, குளிர்ந்த நல்ல நீர்.',te:'శిఖరంపై నాళిక్కిణర్ ఉంది: బావిలో బావి, చల్లని మంచినీళ్ళు.'},
+ r:{en:'Draw water',kn:'ನೀರು ಸೇದಿ',ta:'நீர் இறையுங்கள்',te:'నీళ్ళు తోడండి'}},
+{n:{en:'Valiyanavattam',kn:'ವಲಿಯಾನವಟ್ಟಂ',ta:'வலியானவட்டம்',te:'వలియానవట్టం'},
+ a:{en:'We are in elephant country now. They are gentle if we are polite. A bunch of bananas, and they let us pass!',kn:'ಈಗ ನಾವು ಆನೆಗಳ ನಾಡಿನಲ್ಲಿದ್ದೇವೆ. ಮೃದುವಾಗಿ ನಡೆದರೆ ಅವೂ ಮೃದು. ಒಂದು ಗೊನೆ ಬಾಳೆಹಣ್ಣು ಕೊಟ್ಟರೆ ದಾರಿ ಬಿಡುತ್ತವೆ!',ta:'இப்போது யானைகளின் நாட்டில் இருக்கிறோம். நாம் பணிவாக இருந்தால் அவையும் சாது. ஒரு சீப்பு வாழைப்பழம் கொடுத்தால் வழி விடும்!',te:'ఇప్పుడు మనం ఏనుగుల నాట్లో ఉన్నాం. మనం మర్యాదగా ఉంటే అవీ సాధువే. ఒక గెల అరటిపండ్లు ఇస్తే దారి ఇస్తాయి!'},
+ z:{en:'On this wide flat ground pilgrims cook, eat together and rest.',kn:'ಈ ವಿಶಾಲ ಬಯಲಿನಲ್ಲಿ ಯಾತ್ರಿಕರು ಅಡುಗೆ ಮಾಡಿ, ಒಟ್ಟಿಗೆ ಉಂಡು ವಿಶ್ರಾಂತಿ ಪಡೆಯುತ್ತಾರೆ.',ta:'இந்தப் பரந்த சமவெளியில் யாத்ரிகர்கள் சமைத்து, ஒன்றாகச் சாப்பிட்டு ஓய்வெடுக்கிறார்கள்.',te:'ఈ విశాలమైన మైదానంలో యాత్రికులు వండుకుని, కలిసి తిని విశ్రాంతి తీసుకుంటారు.'},
+ r:{en:'Serve the food',kn:'ಊಟ ಬಡಿಸಿ',ta:'உணவு பரிமாறுங்கள்',te:'భోజనం వడ్డించండి'}},
+{n:{en:'Pamba',kn:'ಪಂಪಾ',ta:'பம்பை',te:'పంబ'},
+ a:{en:'I can hear the holy Pamba! On its bank King Rajasekhara found the baby Manikantha. Boats and springs again, so be quick!',kn:'ಪವಿತ್ರ ಪಂಪೆಯ ಸದ್ದು ಕೇಳುತ್ತಿದೆ! ಅದರ ದಡದಲ್ಲೇ ರಾಜ ರಾಜಶೇಖರನಿಗೆ ಮಗು ಮಣಿಕಂಠ ಸಿಕ್ಕಿದ್ದು. ಮತ್ತೆ ಹರಿಗೋಲು, ಚಿಮ್ಮುವ ನೀರು, ಬೇಗ!',ta:'புனித பம்பையின் ஓசை கேட்கிறது! அதன் கரையில்தான் ராஜசேகர மன்னர் குழந்தை மணிகண்டனைக் கண்டார். மீண்டும் பரிசலும் ஊற்றும், சீக்கிரம்!',te:'పవిత్ర పంబ శబ్దం వినిపిస్తోంది! దాని ఒడ్డునే రాజశేఖర రాజుకు పసి మణికంఠుడు దొరికాడు. మళ్ళీ పుట్టి, ఊటలు, త్వరగా!'},
+ z:{en:'At sunset we float little lamps on the river. This is Pamba Vilakku.',kn:'ಸೂರ್ಯಾಸ್ತಕ್ಕೆ ಪುಟ್ಟ ದೀಪಗಳನ್ನು ನದಿಯಲ್ಲಿ ತೇಲಿಬಿಡುತ್ತೇವೆ. ಇದೇ ಪಂಪಾ ವಿಳಕ್ಕು.',ta:'சூரியன் மறையும்போது சிறு விளக்குகளை நதியில் மிதக்க விடுகிறோம். இதுவே பம்பா விளக்கு.',te:'సూర్యాస్తమయంలో చిన్న దీపాలను నదిలో వదులుతాం. ఇదే పంబా విళక్కు.'},
+ r:{en:'Float a lamp',kn:'ದೀಪ ತೇಲಿಬಿಡಿ',ta:'விளக்கை மிதக்க விடுங்கள்',te:'దీపం వదలండి'}},
+{n:{en:'Appachimedu',kn:'ಅಪ್ಪಾಚಿಮೇಡು',ta:'அப்பாச்சிமேடு',te:'అప్పాచిమేడు'},
+ a:{en:'Neelimala is the hardest climb of all. Very big rocks come down here, and tired swamis need water. Stay with us!',kn:'ನೀಲಿಮಲೆ ಎಲ್ಲಕ್ಕಿಂತ ಕಷ್ಟದ ಏರು. ಇಲ್ಲಿ ದೊಡ್ಡ ಬಂಡೆಗಳು ಬರುತ್ತವೆ, ದಣಿದ ಸ್ವಾಮಿಗಳಿಗೆ ನೀರು ಬೇಕು. ನಮ್ಮ ಜೊತೆಗಿರಿ!',ta:'நீலிமலைதான் எல்லாவற்றிலும் கடினமான ஏற்றம். இங்கே பெரிய பாறைகள் வரும், களைத்த சாமிகளுக்குத் தண்ணீர் வேண்டும். எங்களோடு இருங்கள்!',te:'నీలిమల అన్నిటికంటే కష్టమైన ఎక్కుడు. ఇక్కడ పెద్ద బండలు వస్తాయి, అలసిన స్వాములకు నీళ్ళు కావాలి. మాతోనే ఉండండి!'},
+ z:{en:'Pilgrims throw balls of rice into the two deep pits here, an old custom.',kn:'ಯಾತ್ರಿಕರು ಇಲ್ಲಿನ ಎರಡು ಆಳದ ಗುಂಡಿಗಳಿಗೆ ಅಕ್ಕಿ ಉಂಡೆ ಹಾಕುತ್ತಾರೆ. ಇದು ಹಳೆಯ ಪದ್ಧತಿ.',ta:'யாத்ரிகர்கள் இங்குள்ள இரண்டு ஆழமான குழிகளில் அரிசி உருண்டை போடுகிறார்கள், இது பழைய வழக்கம்.',te:'యాత్రికులు ఇక్కడి రెండు లోతైన గుంటల్లో బియ్యపు ఉండలు వేస్తారు, ఇది పాత ఆచారం.'},
+ r:{en:'Offer rice balls',kn:'ಅಕ್ಕಿ ಉಂಡೆ ಅರ್ಪಿಸಿ',ta:'அரிசி உருண்டை அர்ப்பணியுங்கள்',te:'బియ్యపు ఉండలు సమర్పించండి'}},
+{n:{en:'Sabari Peedam',kn:'ಶಬರಿ ಪೀಠ',ta:'சபரி பீடம்',te:'శబరి పీఠం'},
+ a:{en:'Monkeys throw banana peels at us! Clear them quickly. We are going to the place where old Sabari prayed and waited for Rama.',kn:'ಕೋತಿಗಳು ಬಾಳೆ ಸಿಪ್ಪೆ ಎಸೆಯುತ್ತಿವೆ! ಬೇಗ ತೆಗೆಯಿರಿ. ಹಿರಿಯಳಾದ ಶಬರಿ ಪ್ರಾರ್ಥಿಸುತ್ತಾ ರಾಮನಿಗಾಗಿ ಕಾದ ಜಾಗಕ್ಕೆ ಹೋಗುತ್ತಿದ್ದೇವೆ.',ta:'குரங்குகள் வாழைப்பழத் தோலை வீசுகின்றன! சீக்கிரம் அகற்றுங்கள். வயதான சபரி பிரார்த்தித்து ராமருக்காகக் காத்திருந்த இடத்துக்குப் போகிறோம்.',te:'కోతులు అరటి తొక్కలు విసురుతున్నాయి! త్వరగా తీసేయండి. వృద్ధురాలు శబరి ప్రార్థిస్తూ రాముని కోసం ఎదురుచూసిన చోటికి వెళ్తున్నాం.'},
+ z:{en:'Sabari kept the sweetest berries for Rama. The whole hill carries her name.',kn:'ಶಬರಿ ಅತಿ ಸಿಹಿಯಾದ ಹಣ್ಣುಗಳನ್ನು ರಾಮನಿಗಾಗಿ ಇಟ್ಟಳು. ಇಡೀ ಬೆಟ್ಟಕ್ಕೆ ಅವಳದೇ ಹೆಸರು.',ta:'சபரி மிக இனிய பழங்களை ராமருக்காக வைத்திருந்தாள். இந்த மலை முழுவதும் அவள் பெயரைத் தாங்குகிறது.',te:'శబరి అతి తియ్యని పళ్ళను రాముడి కోసం ఉంచింది. ఈ కొండంతా ఆమె పేరే.'},
+ r:{en:'Light the lamps',kn:'ದೀಪಗಳನ್ನು ಹಚ್ಚಿ',ta:'விளக்குகளை ஏற்றுங்கள்',te:'దీపాలు వెలిగించండి'}},
+{n:{en:'Saramkuthi',kn:'ಶರಂಕುತ್ತಿ',ta:'சரங்குத்தி',te:'శరంకుత్తి'},
+ a:{en:'I have carried a little wooden arrow all the way from Erumeli. First-time pilgrims leave it at Saramkuthi. We are almost there!',kn:'ಎರುಮೇಲಿಯಿಂದ ಪುಟ್ಟ ಮರದ ಬಾಣವನ್ನು ಹೊತ್ತು ತಂದಿದ್ದೇನೆ. ಮೊದಲ ಬಾರಿ ಬರುವವರು ಅದನ್ನು ಶರಂಕುತ್ತಿಯಲ್ಲಿ ಇಡುತ್ತಾರೆ. ಇನ್ನೇನು ತಲುಪಿದೆವು!',ta:'எருமேலியிலிருந்து ஒரு சிறிய மர அம்பைக் கொண்டு வந்திருக்கிறேன். முதல்முறை வருபவர்கள் அதைச் சரங்குத்தியில் விடுவார்கள். கிட்டத்தட்ட வந்துவிட்டோம்!',te:'ఎరుమేలి నుంచి చిన్న చెక్క బాణాన్ని మోసుకొచ్చాను. మొదటిసారి వచ్చేవారు దాన్ని శరంకుత్తిలో ఉంచుతారు. దాదాపు చేరిపోయాం!'},
+ z:{en:'Look at all the arrows! Each one is a pilgrim on a first yatra, like me.',kn:'ಎಷ್ಟೊಂದು ಬಾಣಗಳು ನೋಡಿ! ಪ್ರತಿ ಬಾಣವೂ ನನ್ನಂತೆ ಮೊದಲ ಯಾತ್ರೆಗೆ ಬಂದವರದು.',ta:'எத்தனை அம்புகள் பாருங்கள்! ஒவ்வொன்றும் என்னைப் போல முதல் யாத்திரை வந்தவருடையது.',te:'ఎన్ని బాణాలో చూడండి! ప్రతి ఒక్కటీ నాలాగే మొదటి యాత్రకు వచ్చినవారిది.'},
+ r:{en:'Leave your arrow',kn:'ನಿಮ್ಮ ಬಾಣ ಇಡಿ',ta:'உங்கள் அம்பை வையுங்கள்',te:'మీ బాణం ఉంచండి'}},
+{n:{en:'Sannidhanam',kn:'ಸನ್ನಿಧಾನ',ta:'சன்னிதானம்',te:'సన్నిధానం'},
+ a:{en:'The lamps of the temple are shining! One last climb in the night, all of us together, to the eighteen golden steps.',kn:'ದೇವಸ್ಥಾನದ ದೀಪಗಳು ಹೊಳೆಯುತ್ತಿವೆ! ರಾತ್ರಿಯಲ್ಲಿ ಕೊನೆಯ ಏರು, ಎಲ್ಲರೂ ಒಟ್ಟಿಗೆ, ಹದಿನೆಂಟು ಚಿನ್ನದ ಮೆಟ್ಟಿಲುಗಳತ್ತ.',ta:'கோயிலின் விளக்குகள் ஒளிர்கின்றன! இரவில் கடைசி ஏற்றம், எல்லோரும் சேர்ந்து, பதினெட்டுப் பொன் படிகளை நோக்கி.',te:'ఆలయ దీపాలు మెరుస్తున్నాయి! రాత్రిలో చివరి ఎక్కుడు, అందరం కలిసి, పద్దెనిమిది బంగారు మెట్ల వైపు.'},
+ z:{en:'Swamiye Sharanam Ayyappa! My first yatra is complete. Thank you for walking with us.',kn:'ಸ್ವಾಮಿಯೇ ಶರಣಂ ಅಯ್ಯಪ್ಪ! ನನ್ನ ಮೊದಲ ಯಾತ್ರೆ ಪೂರ್ಣವಾಯಿತು. ನಮ್ಮ ಜೊತೆ ನಡೆದಿದ್ದಕ್ಕೆ ಧನ್ಯವಾದ.',ta:'சுவாமியே சரணம் ஐயப்பா! என் முதல் யாத்திரை நிறைவடைந்தது. எங்களோடு நடந்ததற்கு நன்றி.',te:'స్వామియే శరణం అయ్యప్ప! నా మొదటి యాత్ర పూర్తయింది. మాతో నడిచినందుకు ధన్యవాదాలు.'},
+ r:{en:'Climb the 18 steps',kn:'18 ಮೆಟ್ಟಿಲು ಏರಿ',ta:'18 படிகள் ஏறுங்கள்',te:'18 మెట్లు ఎక్కండి'}}
+];
+/* pl: the landmark at the end. pt: path. up: way up. mir: 1 = the hill is the other way round. nt: night, mi: mist, am: what floats in the air. it: what is offered at the end.
+ More things on the path: boat (three can sit; tap to send it over) · fire (tap: more wood; if it dies, everybody stops).
+ lf: falling leaves [first second, every]. tr: tired swamis who need water [first second, every, how many]. */
+const LEVELS=[
+ {pl:'perur',pt:'p_earth',up:'u_root',am:'petal',it:'x_rice',need:4,t:52,g:[[0,2],[5,2],[10,2]],th:[['log',0,.5],['log',1,.5],['log',2,.5]],teach:'log'},
+ {pl:'kala',pt:'path',up:'stairs',mir:1,am:'leaf',it:'x_camp',need:5,t:50,g:[[0,3],[6,2],[12,2]],th:[['log',1,.5]],rk:[[0,2.2,6.2,3],[2,14,4.4,6],[3,24,5,5]],teach:'rock'},
+ {pl:'azhutha',pt:'p_river',up:'u_rock',am:'spark',it:'i_pebble',need:5,t:46,g:[[0,3],[7,2],[13,3]],th:[['boat',0,.52],['log',1,.5],['boat',2,.5]],rk:[[3,22,6,4]],ff:[8,8],teach:'boat'},
+ {pl:'kallid',pt:'p_earth',up:'u_root',mir:1,am:'leaf',it:'i_pebble',need:6,t:45,g:[[0,3],[6,2],[11,3]],th:[['log',0,.5],['log',2,.45]],rk:[[1,10,7,4],[3,22,6,4]],ff:[14,8],tr:[7.5,6.5,5],teach:'tired'},
+ {pl:'inchi',pt:'path',up:'u_rock',am:'mote',it:'i_coco',need:6,t:44,g:[[0,3],[6,2],[11,2],[15,2]],th:[['cave',0,.5],['log',1,.5],['cave',2,.5],['log',3,.36]],rk:[[1,12,8,3]],ff:[8,8],nt:.14,teach:'cave'},
+ {pl:'mukkuzhi',pt:'path',up:'u_bam',mir:1,am:'mote',it:'x_pot',need:6,t:47,g:[[0,3],[7,2],[12,1,'k'],[15,2]],th:[['spring',0,.52,{per:5.2,on:2}],['log',1,.5],['spring',2,.5,{per:5.6,on:1.8}]],rk:[[3,19,5,5]],ff:[9,8],teach:'conch'},
+ {pl:'kariyilam',pt:'p_earth',up:'u_root',am:'leaf',it:'x_camp',need:7,t:43,g:[[0,3],[5,1,'k'],[9,3],[14,2]],th:[['log',0,.5],['cave',1,.5],['log',2,.5]],rk:[[3,18,6,5]],ff:[10,8],lf:[2.6,3.6],teach:'leaf'},
+ {pl:'aazhi',pt:'p_earth',up:'u_rock',mir:1,am:'spark',it:'x_wood',need:7,t:43,g:[[0,3],[6,2],[11,2],[16,2]],th:[['log',0,.5],['fire',1,.5],['log',2,.5]],rk:[[3,20,6,4]],ff:[7,8],nt:.42,teach:'fire'},
+ {pl:'well',pt:'path',up:'u_bam',am:'mote',it:'x_pot',need:7,t:46,g:[[0,3],[7,3],[14,3]],th:[['rope',0,.52],['cave',1,.5],['rope',2,.5]],rk:[[3,24,6,5]],ff:[6,8],mi:1,teach:'rope'},
+ {pl:'valiya',pt:'p_earth',up:'stairs',mir:1,am:'petal',it:'x_rice',need:7,t:43,g:[[0,3],[7,2],[13,2],[17,2]],th:[['ele',0,.6],['log',1,.5],['ele',2,.58]],rk:[[3,17,4.8,7]],ff:[5,8],tr:[16,8,2],teach:'ele'},
+ {pl:'pamba',pt:'p_river',up:'u_gran',am:'petal',it:'x_leafl',need:7,t:42,g:[[0,3],[6,1,'k'],[9,3],[16,2]],th:[['boat',0,.5],['spring',1,.5,{per:5.4,on:1.8}],['boat',2,.5]],rk:[[3,22,6,5]],ff:[8,8]},
+ {pl:'appachi',pt:'path',up:'u_rock',mir:1,am:'mote',it:'x_ball',need:8,t:43,g:[[0,3],[6,3],[12,2],[17,3]],th:[['log',0,.5],['cave',2,.5]],rk:[[1,7,7,4,'b'],[3,21,6,5]],ff:[10,8],tr:[13,7,3],teach:'big'},
+ {pl:'peedam',pt:'p_earth',up:'u_bam',am:'petal',it:'x_camp',need:8,t:43,g:[[0,3],[6,3],[12,1,'k'],[14,3]],th:[['monkey',0,.5,{per:4.6}],['log',1,.5],['rope',2,.5],['monkey',3,.4,{per:5.4}]],ff:[12,8],teach:'peel'},
+ {pl:'saram',pt:'p_gran',up:'u_gran',mir:1,am:'leaf',it:'i_arrow',need:8,t:41,g:[[0,3],[5,1,'k'],[8,3],[14,3]],th:[['log',0,.5],['ele',1,.58],['boat',2,.5]],rk:[[3,18,5.5,6]],ff:[8,8],lf:[4,5.5]},
+ {pl:'sanni',pt:'p_gran',up:'u_gran',am:'spark',it:'x_camp',need:9,t:43,g:[[0,3],[5,3],[10,1,'k'],[13,3],[19,2]],th:[['log',0,.5],['fire',1,.5],['log',2,.5],['cave',3,.36]],rk:[[0,11,8,2],[2,18,8,4]],ff:[8,8],nt:.36}
+];
+/* ================= numbers ================= */
+const NF=4,TOPY=H<800?198:226,BOTY=H-100,K=Math.min(1,(BOTY-TOPY)/3/176),V=60,VC=68,HS=88*K,GW=92,RW=150,XS=W-46,CW=78*K,ES=96*K,BW=164,CX=56,CY=H-42;
+const EV=(()=>{const e={};return{on(k,f){e[k]=f},go(k,...a){e[k]&&e[k](...a)}}})();
+const snd={
+ log(){DK.noise(.16,.22,260);DK.tone(98,.22,'sine',.22,.5);DK.vib(14)},lift(){DK.tone(180,.16,'triangle',.03,1.5)},
+ crack(){DK.noise(.14,.2,900);DK.tone(150,.12,'square',.05,.5);DK.vib(18)},roll(){DK.noise(.5,.05,180);DK.tone(70,.5,'sine',.06,.9)},
+ lamp(){DK.tone(660,.4,'triangle',.07);DK.tone(990,.5,'sine',.05,0,.08)},fall(){DK.tone(620,.5,'sine',.06,.45)},sit(){DK.tone(260,.18,'triangle',.07,.6);DK.vib(24)},up(){DK.tone(520,.12,'triangle',.05,1.5)},
+ conch(){[0,.02].forEach((q,i)=>DK.tone([233,467][i],1.1,['sawtooth','sine'][i],[.035,.09][i],1.12,q))},water(){DK.noise(.9,.05,1500)},pull(k){DK.tone(200+k*90,.16,'triangle',.07,1.3);DK.noise(.05,.05,700)},munch(){[0,.2,.4].forEach(q=>DK.noise(.07,.09,600,q))},eleph(){DK.tone(330,.5,'sawtooth',.035,1.7)},peel(){DK.tone(700,.2,'sine',.05,1.7)},
+ boat(){DK.noise(.5,.06,700);DK.tone(240,.3,'sine',.05,.8)},fire(){DK.noise(.35,.10,1300);DK.tone(140,.2,'triangle',.07,1.4)},leaf(){DK.noise(.16,.10,3200)},drink(){DK.tone(520,.12,'sine',.06,1.4);DK.tone(700,.16,'sine',.05,1.3,.12)},dry(){DK.noise(.4,.08,420)},
+ bell(k){DK.bell([392,440,493.9,587.3,659.3,784,880,987.8,1174.7,1318.5,1568,1760][Math.min(11,k)],.12,2)},tick(){DK.tone(1200,.05,'square',.02)},no(){DK.tone(200,.08,'sine',.04)},land(){DK.noise(.05,.07,500)}};
+/* ================= drawing helpers ================= */
+function spr(cx,n,x,y,o){const i=A[n],m=M[n];if(!ok(i)||!m)return;o=o||{};const s=m[2]*(o.s||1);cx.save();cx.translate(x,y);if(o.rot)cx.rotate(o.rot);if(o.flip)cx.scale(-1,1);if(o.sy)cx.scale(1,o.sy);if(o.a!=null)cx.globalAlpha*=o.a;cx.drawImage(i,-m[0]*s,-m[1]*s,i.naturalWidth*s,i.naturalHeight*s);cx.restore()}
+const GC={};function glow(cx,x,y,r,c,a){let o=GC[c];if(!o)o=GC[c]=mk(96,96,q=>{const g=q.createRadialGradient(48,48,0,48,48,48);g.addColorStop(0,`rgba(${c},1)`);g.addColorStop(.45,`rgba(${c},.35)`);g.addColorStop(1,`rgba(${c},0)`);q.fillStyle=g;q.fillRect(0,0,96,96)});const b=cx.globalAlpha;cx.globalAlpha=b*cl(a,0,1);cx.drawImage(o,x-r,y-r,r*2,r*2);cx.globalAlpha=b}
+function flame(cx,x,y,s,t){const f=1+.12*Math.sin(t*13+x)+.07*Math.sin(t*23+x*2),h=s*2.3*f,g=cx.createLinearGradient(0,y,0,y-h);g.addColorStop(0,'#ff8a1c');g.addColorStop(.45,'#ffd34d');g.addColorStop(1,'#fffbe0');cx.fillStyle=g;cx.beginPath();cx.moveTo(x+Math.sin(t*9+x)*s*.2,y-h);cx.bezierCurveTo(x+s*.75,y-h*.45,x+s*.6,y,x,y);cx.bezierCurveTo(x-s*.6,y,x-s*.75,y-h*.45,x+Math.sin(t*9+x)*s*.2,y-h);cx.fill()}
+const SHD=mk(64,24,q=>{q.scale(1,24/64);const g=q.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(30,14,6,.55)');g.addColorStop(1,'rgba(30,14,6,0)');q.fillStyle=g;q.fillRect(0,0,64,64)});
+/* three swami dresses from one sheet: black, blue, saffron (all worn on this yatra) */
+const SW=[null,null,null];function sheets(){const i=A.swami;if(SW[0]||!ok(i))return;SW[0]=i;[[38,78,190],[226,96,24]].forEach((c,k)=>{try{SW[k+1]=mk(i.naturalWidth,i.naturalHeight,(q,w,h)=>{q.drawImage(i,0,0);const d=q.getImageData(0,0,w,h),p=d.data;for(let y=0;y<h;y++){const r=y%162;if(r<74)continue;for(let x=0;x<w;x++){const o=(y*w+x)*4;if(p[o+3]<8)continue;const R=p[o],G=p[o+1],B=p[o+2],mx=Math.max(R,G,B),l=(R+G+B)/3;const dark=cl((118-mx)/40,0,1)*cl((B-R*.72+14)/16,0,1);if(dark<=0)continue;const u=.42+l/88;p[o]=R+(cl(c[0]*u,0,255)-R)*dark;p[o+1]=G+(cl(c[1]*u,0,255)-G)*dark;p[o+2]=B+(cl(c[2]*u,0,255)-B)*dark}}q.putImageData(d,0,0)})}catch(e){SW[k+1]=i}})}
+const FR={front:16,pray:17,cheer:18,wave:19,fall:20,land:21,up:22,apex:23};
+function swami(cx,fr,x,y,o){sheets();o=o||{};const i=SW[o.v||0]||A.swami;if(!SW[0])return;const s=HS/146*(o.s||1),n=typeof fr==='string'?FR[fr]:fr;cx.save();cx.translate(x,y);if(o.rot)cx.rotate(o.rot);cx.scale((o.flip?-1:1)*s*(o.sx||1),s*(o.sy||1));if(o.a!=null)cx.globalAlpha*=o.a;cx.drawImage(i,(n%8)*116,(n>>3)*162,116,162,-58,-152,116,162);cx.restore()}
+function plate(cx,s,x,y,size,o){o=o||{};cx.save();cx.font=`800 ${size}px ${AG.FONT}`;const w=cx.measureText(s).width+size*1.2,h=size*1.7;x=cl(x,w/2+6,W-w/2-6);if(o.a!=null)cx.globalAlpha=o.a;cx.fillStyle=o.bg||'rgba(255,250,235,.96)';cx.beginPath();cx.roundRect(x-w/2,y-h/2,w,h,h/2);cx.fill();if(o.tail!=null){cx.beginPath();cx.moveTo(o.tail-7,y+h/2-1);cx.lineTo(o.tail+7,y+h/2-1);cx.lineTo(o.tail,y+h/2+11);cx.fill()}cx.fillStyle=o.col||'#4a1d10';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(s,x,y+size*.06);cx.restore()}
+/* ================= the level ================= */
+let MIR=1;const dirOf=f=>(f%2?-1:1)*MIR,ENT=()=>dirOf(0)>0?-30:W+30,ux=(f,u)=>dirOf(f)>0?u*W:W-u*W;
+function load(S,n){const L0=LEVELS[n];MIR=L0.mir?-1:1;needBg(n);S.rite=null;S.cold=0;S.lfn=(L0.lf||[0])[0];S.trn=(L0.tr||[0])[0];S.trc=0;S.n=n;S.L=L0;S.mode='play';S.intro=1.5;S.shown=0;S.tt=null;S.t1=0;S.time=L0.t;S.w=[];S.rocks=[];S.got=0;S.fx=[];S.say=[];S.slow=1;S.end=0;S.hold=0;S.shake=0;S.taps=0;S.falls=0;
+ S.fy=[];for(let i=0;i<NF;i++)S.fy.push(BOTY-(BOTY-TOPY)*i/(NF-1));S.gap=(BOTY-TOPY)/(NF-1);S.tx=ux(NF-1,.80);S.cool=0;S.peel=[];S.learn={};S.ban=0;S.gl=0;S.tot=L0.g.reduce((a,g)=>a+g[1],0);
+ S.q=[];let id=0;L0.g.forEach(g=>{for(let i=0;i<g[1];i++)S.q.push({at:g[0]+i*.66,id:id++,lead:i===0,k:g[2]==='k'})});
+ S.th=L0.th.map((t,i)=>Object.assign({k:t[0],f:t[1],x:ux(t[1],t[2]),d:dirOf(t[1]),y:S.fy[t[1]],a:0,st:t[0]==='ele'?'block':'up',tm:0,n:i,w:t[0]==='rope'?RW:t[0]==='log'?GW:t[0]==='boat'?BW:0,p:0,bs:'dock',fu:1,ban:1},t[3]||{}));S.has=k=>S.th.some(g=>g.k===k);
+ S.fly=[];S.ffn=(L0.ff||[0])[0];S.rkq=[];(L0.rk||[]).forEach(r=>{for(let i=0;i<r[3];i++)S.rkq.push({at:r[1]+i*r[2],f:r[0],b:r[4]==='b'})});S.rkq.sort((a,b)=>a.at-b.at);S.hes=n<3?1.5:n<6?1.1:n<10?.8:.5;S.rn=0;S.st=null;S.said=0;hud(S)}
+const solid=(S,f,x)=>{for(const g of S.th)if(g.w&&g.f===f&&Math.abs(x-g.x)<g.w/2-7&&!(g.k==='log'?g.st==='down'||g.st==='drop'&&g.a>.93:g.a>.93))return g;return null};
+function say(S,s,w,t){S.say.push({s,w,t:0,l:t||2})}
+function puff(S,x,y,n,c){for(let i=0;i<n;i++)S.fx.push({k:'p',x:x+rnd(-14,14),y:y+rnd(-8,4),vx:rnd(-50,50),vy:rnd(-50,-8),l:1,r:rnd(7,15),c:c||'222,204,172'})}
+function chips(S,x,y,n){for(let i=0;i<n;i++)S.fx.push({k:'c',x,y,vx:rnd(-190,190),vy:rnd(-260,-60),l:1,r:rnd(3,9),a:rnd(0,6),c:['#c9b79e','#9c8a76','#7fb23c','#e6d6b8'][i%4]})}
+function leaves(S,x,y,n){for(let i=0;i<n;i++)S.fx.push({k:'c',x:x+rnd(-18,18),y:y+rnd(-10,4),vx:rnd(-150,150),vy:rnd(-240,-60),l:1,r:rnd(6,11),a:rnd(0,6),c:['#e07a22','#f5a72e','#b8481a','#ffd35a'][i%4]})}
+function sparks(S,x,y,n){for(let i=0;i<n;i++){const a=rnd(0,6.28),v=rnd(40,170);S.fx.push({k:'s',x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-40,l:1,r:rnd(3,8)})}}
+function step(S,dt,a){
+ S.t1+=dt;S.time-=dt;S.hold=Math.max(0,S.hold-dt);S.cool=Math.max(0,S.cool-dt);if(S.hold<=0&&S.held){S.held=0;const w=S.w.find(w=>w.st==='walk');if(w)say(S,T(AY.ui.sharanam),w,1.6)}
+ while(S.q.length&&S.q[0].at<=S.t1){const q=S.q.shift(),r=(q.id*37%10)/10;S.w.push({id:q.id,k:q.k,v:q.k?2:q.id%3,s:q.k?.76:.95+r*.1,f:0,x:ENT(),y:S.fy[0],st:'walk',t:0,d:0,sp:q.k?1.5:1,off:(q.id%2?2.5:-1.5)});if(q.lead&&q.id===0)say(S,T(AY.ui.sharanam),S.w[S.w.length-1],2.6)}
+ /* things */
+ for(const g of S.th){g.tm+=dt;
+  if(g.k==='log'){const on=S.w.some(w=>w.f===g.f&&(w.st==='walk'||w.st==='sit')&&Math.abs(w.x-g.x)<GW/2+8);
+   if(g.st==='drop'){g.a=Math.min(1,g.a+dt*3.1);if(g.a>=1){g.st='down';g.hold=2.6;g.bn=1;snd.log();puff(S,g.x-g.d*GW*.55,g.y,5);puff(S,g.x+g.d*GW*.55,g.y,4)}}
+   else if(g.st==='down'){g.bn=Math.max(0,(g.bn||0)-dt*2.6);g.hold-=dt;if(on)g.hold=Math.max(g.hold,.95);if(g.hold<=0){g.st='lift';snd.lift()}}
+   else if(g.st==='lift'){g.a=Math.max(0,g.a-dt*2);if(g.a<=0)g.st='up'}}
+  if(g.k==='rope'){const on=S.w.some(w=>w.f===g.f&&(w.st==='walk'||w.st==='sit')&&Math.abs(w.x-g.x)<g.w/2+8);g.to=g.to||0;
+   if(g.st==='down'){g.hold-=dt;if(on)g.hold=Math.max(g.hold,.95);if(g.hold<=0){g.st='up';g.to=0;snd.lift()}}else if(!g.to&&g.a>0){}else if(g.to<1&&!S.tt)g.to=Math.max(0,g.to-dt*.09);
+   const sp=g.st==='down'||g.to>g.a?3.2:.9;g.a+=cl((g.st==='down'?1:g.to)-g.a,-sp*dt,sp*dt);if(g.st!=='down'&&g.to>=.99&&g.a>.97){g.st='down';g.hold=3;g.bn=1;snd.log();puff(S,g.x-g.w*.5,g.y,5);puff(S,g.x+g.w*.5,g.y,5)}g.bn=Math.max(0,(g.bn||0)-dt*2.4)}
+  if(g.k==='spring'){const c=(g.tm+(g.ph||0))%g.per,o=g.per-g.on,was=g.st;g.st=c>o?'on':c>o-.8?'warn':'up';if(g.st==='on'&&was!=='on')snd.water();g.a+=((g.st==='on'?1:0)-g.a)*Math.min(1,dt*11);
+   if(g.st==='on'&&c>o+.12)for(const w of S.w)if(w.f===g.f&&w.st==='walk'&&Math.abs(w.x-g.x)<25){w.st='sit';w.t=0;w.why='wet';snd.sit();S.falls++;for(let i=0;i<9;i++)S.fx.push({k:'p',x:w.x+rnd(-12,12),y:w.y-rnd(10,60),vx:rnd(-90,90),vy:rnd(-120,-20),l:1,r:rnd(5,10),c:'210,248,255'})}}
+  if(g.k==='ele'){if(g.st==='throw'&&g.tm>.55){g.st='eat';g.tm=0;snd.munch()}else if(g.st==='eat'&&g.tm>6.2&&!S.w.some(w=>w.f===g.f&&w.st!=='fall'&&(w.x-g.x)*g.d>-ES-14&&(w.x-g.x)*g.d<70)){g.st='block';g.tm=0;snd.eleph()}g.a+=((g.st==='eat'?1:0)-g.a)*Math.min(1,dt*4.5);g.ban=Math.min(1,g.ban+dt*(g.st==='block'?.6:0))}
+  if(g.k==='monkey'){if(g.nx==null)g.nx=1.2;if(S.t1>g.nx){g.nx=S.t1+g.per;g.act=.5;const fx=ux(g.f,g.f===3?[.30,.44,.52][g.c=((g.c||0)+1)%3]:[.36,.62,.48][g.c=((g.c||0)+1)%3]);if(S.peel.length<4)S.peel.push({id:Math.round(S.t1*10),f:g.f,x0:g.d>0?66:W-66,y0:g.y-S.gap*(g.f===3?.46:.62),x:fx,t:0,st:'fly',rot:0});snd.peel()}g.act=Math.max(0,(g.act||0)-dt)}
+  if(g.k==='cave'){g.lit=Math.max(0,(g.lit||0)-dt);g.a+=((g.lit>0?1:0)-g.a)*Math.min(1,dt*7)}
+  if(g.k==='boat'){const R=S.w.filter(w=>w.st==='ride'&&w.g===g),px=()=>g.x+g.d*(-BW/2+40+g.p*(BW-80));
+   if(g.bs==='go'){g.p=Math.min(1,g.p+dt/1.35);if(g.p>=1){R.forEach(w=>{w.st='walk';w.t=0;w.g=null;w.x=g.x+g.d*(BW/2+8+(2-w.seat)*23);w.y=S.fy[g.f]});g.bs='back';snd.up()}}else if(g.bs==='back'){g.p=Math.max(0,g.p-dt/1.15);if(g.p<=0){g.bs='dock';snd.land()}}
+   g.n=R.length;g.px=px();if(g.bs!=='back')R.forEach(w=>{w.x=g.px+g.d*(1-w.seat)*21;w.y=S.fy[g.f]+5+Math.sin(S.t1*3+w.seat)*1})}
+  if(g.k==='fire'){const f0=g.fu;g.fu=Math.max(0,g.fu-dt/(S.tt&&S.tt.c==='fire'?60:9.5));if(f0>0&&g.fu<=0)snd.dry();S.cold=g.fu<=0?1:0}}
+ if(S.L.lf&&S.t1>S.lfn){S.lfn+=S.L.lf[1];const f=S.lfc=((S.lfc||0)+[1,2,0,3][Math.floor(S.t1)%4]+1)%4;for(let k=0;k<6;k++){const x=ux(f,f===3?rnd(.28,.55):rnd(.24,.74));if(solid(S,f,x)||S.th.some(g=>g.f===f&&Math.abs(g.x-x)<(g.w?g.w/2+34:96))||S.peel.some(q=>q.f===f&&Math.abs(q.x-x)<70)||S.peel.length>4)continue;S.peel.push({k:'leaf',id:'L'+Math.round(S.t1*10),f,x0:x+rnd(-60,60),y0:S.fy[f]-S.gap*.8,x,t:0,st:'fly',rot:0});break}}
+ if(S.L.tr&&S.t1>S.trn&&S.trc<S.L.tr[2]){const c=S.w.filter(w=>w.st==='walk'&&w.f>0&&!w.bl&&!w.k&&!w.boost&&w.x>70&&w.x<W-70&&!S.th.some(g=>g.f===w.f&&Math.abs(g.x-w.x)<(g.w||110)/2+52)&&!S.rocks.some(r=>r.f===w.f&&Math.abs(r.x-w.x)<130));if(c.length){const w=c[c.length>1?1:0];w.st='tired';w.t=0;S.trc++;S.trn=S.t1+S.L.tr[1];snd.sit()}}
+ for(const q of S.peel){q.t+=dt;if(q.st==='fly'&&q.t>(q.k?1.1:.7)){q.st='lie';snd.land()}if(q.st==='go'&&q.t>.5)q.st='off';if(q.st==='lie')for(const w of S.w)if(w.f===q.f&&w.st==='walk'&&Math.abs(w.x-q.x)<11){w.st='sit';w.t=0;w.why='slip';q.st='go';q.t=0;q.vx=dirOf(w.f)*160;snd.sit();S.falls++;break}}S.peel=S.peel.filter(q=>q.st!=='off');
+ /* rocks */
+ while(S.rkq.length&&S.rkq[0].at<=S.t1){const r=S.rkq.shift(),d=-dirOf(r.f);S.rocks.push({id:S.rkq.length,b:r.b,r:r.b?36:24,f:r.f,d,x:d<0?W-20:20,y:S.fy[r.f]-S.gap*.9,vy:0,st:'warn',t:0,rot:0,hp:r.b?3:1,sp:r.b?64:104});snd.roll()}
+ for(const r of S.rocks){r.t+=dt;const fy=S.fy[r.f]-r.r+1;
+  if(r.st==='warn'){r.y=fy-S.gap*.72;if(r.t>.9)r.st='roll'}
+  else if(r.st==='roll'){r.kn=Math.max(0,(r.kn||0)-dt*3);r.x+=r.d*r.sp*(1-1.6*r.kn)*dt;r.rot+=r.d*r.sp*(1-1.6*r.kn)*dt/r.r;r.vy+=1500*dt;r.y+=r.vy*dt;const g=solid(S,r.f,r.x);if(!g||r.y<fy-30){if(r.y>fy&&!r.drop){if(r.vy>150){puff(S,r.x,fy+20,4);snd.land()}r.y=fy;r.vy=r.vy>120?-r.vy*.34:0}}else r.drop=1;
+   if(r.y>H+60||r.x<-50||r.x>W+50)r.st='gone';
+   if(!r.drop)for(const w of S.w)if(w.f===r.f&&w.st==='walk'&&Math.abs(w.x-r.x)<r.r+2&&r.y>fy-60){w.st='sit';w.t=0;w.why='rock';snd.sit();S.falls++;chips(S,r.x,r.y,12);puff(S,r.x,r.y,4);if(!r.b){r.st='gone';break}}}}
+ S.rocks=S.rocks.filter(r=>r.st!=='gone');
+ /* fireflies: a tap brings their light to the lamp */
+ if(S.L.ff&&S.t1>S.ffn){S.ffn+=S.L.ff[1];const s=Math.random()<.5?-1:1;S.fly.push({id:Math.round(S.t1*10),x:s<0?-20:W+20,y:rnd(S.fy[NF-1]+70,BOTY-60),vx:-s*rnd(46,62),p:rnd(0,6),t:0,st:'on'})}
+ for(const q of S.fly){q.t+=dt;if(q.st==='on'){q.x+=q.vx*dt;q.y+=Math.sin(q.t*2.3+q.p)*34*dt;if(q.x<-40||q.x>W+40)q.st='off'}else if(q.st==='go'){const u=Math.min(1,q.t/.6),e=u*u;q.x=q.x0+(27-q.x0)*e;q.y=q.y0+(74-q.y0)*e-Math.sin(u*3.14)*30;if(u>=1){q.st='off';S.time=Math.min(S.L.t,S.time+2.5);S.bump=1;snd.lamp()}}}S.fly=S.fly.filter(q=>q.st!=='off');
+ /* swamis, the first in line first */
+ const L0=S.L,prog=w=>w.f*2000+(w.st==='climb'?1000+w.t:dirOf(w.f)>0?w.x:W-w.x);S.w.sort((p,q)=>prog(q)-prog(p));
+ const hold=S.hold>0||S.cold;
+ S.w.forEach((w,i)=>{w.t+=dt;w.bl=false;const d=dirOf(w.f);
+  if(w.st==='walk'){let stop=S.cold?'dark':hold?'hold':null;if(w.boost)w.boost=Math.max(0,w.boost-dt);
+   for(const g of S.th)if(g.f===w.f&&g.k==='cave'&&!(g.lit>0)){const e=(w.x-g.x)*d;if(e>-CW-4&&e<CW-14)stop='dark'}else if(g.k==='ele'&&g.f===w.f&&g.st!=='eat'){const e=(w.x-g.x)*d;if(e>-ES&&e<-ES+22)stop='ele'}else if(g.k==='boat'&&g.f===w.f){const e=(w.x-g.x)*d;if(e>-BW/2-13&&e<0){const n=S.w.filter(o=>o.st==='ride'&&o.g===g).length;if(!stop&&g.bs==='dock'&&n<3&&(w.wt||0)>=0){w.st='ride';w.g=g;w.seat=n;w.t=0;g.n=n+1;snd.land();return}stop='boat'}}
+   for(let j=i-1;j>=0&&!stop;j--){const o=S.w[j];if(o.f===w.f&&o.st==='walk'&&o.bl&&(o.x-w.x)*d>0&&(o.x-w.x)*d<25)stop=o.bl}
+   if(!stop){if(solid(S,w.f,w.x+d*9)){w.eg=(w.eg||0)+dt;if(w.eg<S.hes){if(w.eg<=dt*1.01)DK.tone(480,.12,'triangle',.04,1.3);stop='edge'}}else w.eg=0}
+   w.bl=stop;if(stop){w.wt=(w.wt||0)+dt;return}w.wt=0;
+   const v=V*w.sp*(w.boost?1.4:1)*dt;w.x+=d*v;w.d+=v;
+   for(const o of S.w)if(o.st==='sit'&&o.f===w.f&&o!==w&&o.t>.5&&Math.abs(o.x-w.x)<20){o.st='rise';o.t=0;snd.up();sparks(S,o.x,o.y-50,5)}
+   const g=solid(S,w.f,w.x);if(g){w.st='fall';w.t=0;w.eg=0;w.vx=d*20;S.falls++;snd.fall();w.y=S.fy[w.f];return}
+   if(w.f<NF-1){const xs=d>0?XS:W-XS;if((w.x-xs)*d>=0){w.x=xs;w.st='climb';w.t=0}}
+   else if((w.x-S.tx)*d>=0){w.x=S.tx;w.st='in';w.t=0;S.got++;snd.bell(S.got-1);hud(S);sparks(S,S.tx,S.fy[NF-1]-44,12);S.gl=1;if(S.got===S.L.need)say(S,T(C.enough),w,1.8)}}
+  else if(w.st==='climb'){if(hold){w.t-=dt;w.bl='hold';return}const k=w.t*VC/S.gap;w.y=S.fy[w.f]-S.gap*Math.min(1,k);w.d+=VC*dt;if(k>=1){w.f++;w.y=S.fy[w.f];w.st='walk';w.t=0}}
+  else if(w.st==='fall'){const v=w.t<.22?-60+500*w.t:88;w.y+=v*dt;w.x=cl(w.x+(w.vx*Math.max(0,1-w.t)+Math.sin(w.t*3.4)*16)*dt,26,W-26);
+   if(w.f===0){if(w.y>H+70){w.st='away';w.t=0}}else if(w.y>=S.fy[w.f-1]&&!solid(S,w.f-1,w.x)){w.f--;w.y=S.fy[w.f];w.st='land';w.t=0;puff(S,w.x,w.y,4);snd.land()}else if(w.y>S.fy[w.f-1]+6){w.f--}}
+  else if(w.st==='away'){if(w.t>1){w.st='walk';w.f=0;w.x=ENT();w.y=S.fy[0]}}
+  else if(w.st==='land'){if(w.t>.4){w.st='walk'}}
+  else if(w.st==='sit'){if(w.why==='wet'&&w.t<.5)w.x-=d*96*dt;if(w.why==='slip'&&w.t<.35)w.x+=d*70*dt;if(w.t>(w.k?2.4:3.6)){w.st='rise';w.t=0}}
+  else if(w.st==='tired'){if(w.t>9){w.st='rise';w.t=0}}
+  else if(w.st==='rise'){if(w.t>.35){w.st='walk';w.why=null}}
+  else if(w.st==='in'){if(w.t>1.3)w.st='done'}});
+ S.w=S.w.filter(w=>w.st!=='done');
+ if(S.got===S.tot||S.time<=0&&!S.end){finishLevel(S,a)}
+}
+function finishLevel(S,a){if(S.end)return;S.end=.001;const L0=S.L,stars=S.got>=S.tot?3:S.got>=Math.ceil((S.tot+L0.need)/2)?2:S.got>=L0.need?1:0;S.stars=stars;if(stars){DK.win();for(let i=0;i<5;i++)sparks(S,S.tx+rnd(-60,60),S.fy[NF-1]-rnd(20,130),12)}else DK.oops()}
+/* what a tap means: the nearest thing that can use it */
+function tap(p,S,a){if(S.end)return;S.taps++;let best=null,bd=1e9;const add=(x,y,r,pr,f)=>{const d=Math.hypot(p.x-x,p.y-y);if(d<r&&d/r+pr<bd){bd=d/r+pr;best=f}};
+ for(const r of S.rocks)if(r.st==='roll'||r.st==='warn')add(r.x,r.y,r.r+36,-.6,()=>{S.learn[r.b?'big':'rock']=1;r.hp--;r.kn=1;S.shake=.5;chips(S,r.x,r.y,14);puff(S,r.x,r.y,4);snd.crack();if(r.hp<=0)r.st='gone'});
+ for(const q of S.fly)if(q.st==='on')add(q.x,q.y,50,-.1,()=>{S.learn.fly=1;q.st='go';q.t=0;q.x0=q.x;q.y0=q.y;DK.tone(880,.18,'sine',.06,1.4)});
+ for(const w of S.w)if(w.st==='sit')add(w.x,w.y-30,42,-.2,()=>{w.st='rise';w.t=0;snd.up();sparks(S,w.x,w.y-50,6)});
+ for(const w of S.w)if(w.st==='tired')add(w.x,w.y-34,50,-.25,()=>{S.learn.tired=1;w.st='rise';w.t=0;w.boost=4;snd.drink();sparks(S,w.x,w.y-56,7)});
+ for(const g of S.th){
+  if(g.k==='boat'&&g.bs==='dock')add(g.px||g.x,g.y-24,96,.02,()=>{if(!g.n){snd.no();return}S.learn.boat=1;g.bs='go';snd.boat()});
+  if(g.k==='fire')add(g.x,g.y-30,84,0,()=>{S.learn.fire=1;g.fu=Math.min(1,g.fu+.55);g.wd=1;S.cold=0;snd.fire();sparks(S,g.x,g.y-40,9)});
+  if(g.k==='log')add(g.x,g.y-34,92,0,()=>{S.learn.log=1;if(g.st==='up'||g.st==='lift')g.st='drop'});
+  if(g.k==='rope'&&g.st!=='down')add(g.x,g.y-S.gap*.45,96,0,()=>{g.to=Math.min(1,(g.to||0)+.36);if(g.to>.9)g.to=1,S.learn.rope=1;g.pl=1;snd.pull(g.to*3)});
+  if(g.k==='ele'&&g.st==='block'){const f=()=>{if(g.ban<1)return;S.learn.ele=1;g.st='throw';g.tm=0;g.ban=0;DK.tone(520,.2,'sine',.06,.7)};add(bx(g),g.y-S.gap*.60,62,-.1,f);add(g.x,g.y-56,82,.05,f)}
+  if(g.k==='monkey')add(g.d>0?48:W-48,g.y-S.gap*(g.f===3?.44:.60),48,.1,()=>{g.nx=Math.max(g.nx,S.t1+g.per*.8);g.act=.5;g.sh=1;snd.up()});
+  if(g.k==='cave')add(g.x,g.y-56,96,0,()=>{g.lit=7;S.learn.cave=1;snd.lamp();sparks(S,g.x,g.y-62,8)})}
+ for(const q of S.peel)if(q.st==='lie')add(q.x,S.fy[q.f]-8,50,-.3,()=>{S.learn[q.k||'peel']=1;q.st='go';q.t=0;if(q.k){snd.leaf();leaves(S,q.x,S.fy[q.f]-8,12)}q.vx=rnd(-120,120);DK.tone(480,.14,'triangle',.06,1.6);sparks(S,q.x,S.fy[q.f]-10,5)});
+ if(S.has('spring'))add(CX,CY,52,-.5,()=>{if(S.cool>0)return;S.learn.conch=1;S.hold=1.8;S.held=1;S.cool=2.8;snd.conch()});
+ if(best)best();S.fx.push({k:'r',x:p.x,y:p.y,vx:0,vy:0,l:1,r:best?34:20,c:best?'255,226,130':'255,255,255'});if(!best)snd.no()}
+/* ================= picture ================= */
+/* the parts that never move are painted once per level */
+function paintBg(S,cx,n,by,light){const b=A[n],s=Math.max((W+10)/b.naturalWidth,H/b.naturalHeight),bw=b.naturalWidth*s,bh=b.naturalHeight*s;const sm=mk(Math.round(W*.8),Math.round(H*.8),q=>{q.imageSmoothingQuality='high';q.scale(.8,.8);q.drawImage(b,(W-bw)/2,(H-bh)*by,bw,bh)});cx.drawImage(sm,0,0,W,H);cx.fillStyle=light;cx.fillRect(0,0,W,H);const g=cx.createLinearGradient(0,0,0,130);g.addColorStop(0,'rgba(12,24,30,.45)');g.addColorStop(1,'rgba(12,24,30,0)');cx.fillStyle=g;cx.fillRect(0,0,W,130)}
+function still(S,cv){const k=cv.width/W;const BG='b'+(S.n+1);for(const n of[S.L.pt,'cap',S.L.up,'spout',BG])if(!ok(A[n]))return null;return mk(cv.width,cv.height,cx=>{cx.scale(k,k);cx.imageSmoothingQuality='high';const L0=S.L;paintBg(S,cx,BG,.5,L0.nt>.3?'rgba(20,14,60,.10)':'rgba(255,248,232,.07)');
+  const p=A[L0.pt],m=M[L0.pt];for(let f=0;f<NF;f++){const y=S.fy[f],holes=S.th.filter(t=>t.f===f&&t.w).map(t=>[t.x-t.w/2,t.x+t.w/2]).sort((q,r)=>q[0]-r[0]);
+   const g=cx.createLinearGradient(0,y+4,0,y+92);g.addColorStop(0,'rgba(10,40,30,0)');g.addColorStop(.32,'rgba(10,40,30,.34)');g.addColorStop(1,'rgba(10,40,30,0)');let x0=-10;const seg=[];holes.forEach(h=>{seg.push([x0,h[0]]);x0=h[1]});seg.push([x0,W+10]);
+   cx.fillStyle=g;cx.fillRect(0,y+4,W,88);for(const[q,r]of seg){cx.save();cx.beginPath();cx.rect(q,y-60,r-q,140);cx.clip();if(dirOf(f)<0){cx.translate(W,0);cx.scale(-1,1)}cx.drawImage(p,W/2-m[0]*m[2]-(f*17%30),y-m[1]*m[2],p.naturalWidth*m[2]*1.03,p.naturalHeight*m[2]);cx.restore()}
+   holes.forEach(h=>{spr(cx,'cap',h[0]-15,y);spr(cx,'cap',h[1]+15,y,{flip:true})})}
+  for(const t of S.th)if(t.k==='spring')spr(cx,'spout',t.x,t.y-S.gap+(t.f===NF-1?S.gap-150*K:52),{s:.95});
+  for(let f=0;f<NF-1;f++){const x=dirOf(f)>0?XS:W-XS;spr(cx,L0.up,x,S.fy[f]+13,{sy:(S.gap+9)/206})}})}
+/* a thing that needs a tap soon glows stronger */
+function want(S,g){let b=0;for(const w of S.w)if(w.f===g.f&&(w.st==='walk'||w.st==='rise')){const e=(g.x-w.x)*g.d;if(e>-20&&e<230)b=Math.max(b,1-Math.max(0,e-60)/170)}return b}
+function ring(cx,x,y,r,t,b){if(b<=.02)return;const p=(t*1.3)%1;cx.lineWidth=4;cx.strokeStyle=`rgba(255,236,150,${(1-p)*b})`;cx.beginPath();cx.arc(x,y,r*(.7+.6*p),0,6.283);cx.stroke()}
+function drawLog(cx,g,S,t){const u=g.st==='drop'?g.a*g.a:ease(g.a),hx=g.x+g.d*(GW/2+16),hy=g.y+4,ln=.96;let an=(1-u)*(Math.PI/2)*.94;if(g.st==='down'){an=Math.sin(g.bn*9)*g.bn*.10;if(g.hold<.85)an+=Math.sin(t*46)*.018}
+ if(g.st==='up'||g.st==='lift'){const b=want(S,g);glow(cx,hx-g.d*4,hy-62,66,'255,226,130',.18+.5*b);ring(cx,hx-g.d*4,hy-62,44,t,b)}
+ cx.save();cx.translate(hx,hy);cx.scale(-g.d,1);cx.rotate(-an);const i=A.trunk,m=M.trunk,s=m[2]*ln;if(ok(i))cx.drawImage(i,-8,-m[1]*s,i.naturalWidth*s,i.naturalHeight*s);cx.restore()}
+function drawRope(cx,g,S,t){const up=S.gap*.40,y=g.y+5-(1-g.a)*up+(g.st==='down'?Math.sin(g.bn*9)*g.bn*7+(g.hold<.85?Math.sin(t*46)*1.2:0):Math.sin(t*2)*1.5),top=g.y-S.gap+(g.f===NF-1?20:34),b=g.st==='down'?0:want(S,g);
+ for(const s of[-1,1]){const x=g.x+s*78;cx.strokeStyle='#7a5526';cx.lineWidth=6;cx.beginPath();cx.moveTo(x,top);cx.lineTo(x,y-30);cx.stroke();cx.strokeStyle='#efcf8c';cx.lineWidth=3.5;cx.beginPath();cx.moveTo(x-.5,top);cx.lineTo(x-.5,y-30);cx.stroke()}
+ spr(cx,'deck',g.x,y,{s:.98});
+ if(g.st!=='down'){const i=A.tassel,pl=(g.pl=Math.max(0,(g.pl||0)-.06)),ty=g.y-S.gap*.62+Math.sin(pl*3.14)*16;cx.strokeStyle='#d8433a';cx.lineWidth=5;cx.beginPath();cx.moveTo(g.x,top);cx.lineTo(g.x,ty);cx.stroke();cx.strokeStyle='#ffd35a';cx.lineWidth=2;cx.setLineDash([5,6]);cx.beginPath();cx.moveTo(g.x,top);cx.lineTo(g.x,ty);cx.stroke();cx.setLineDash([]);glow(cx,g.x,ty+22,52,'255,226,130',.3+.6*b);if(ok(i))cx.drawImage(i,g.x-i.naturalWidth*.27,ty-4,i.naturalWidth*.54,i.naturalHeight*.54);ring(cx,g.x,ty+22,40,t,b);
+  const n=Math.round((g.to||0)*3-.12);for(let k=0;k<3;k++){cx.fillStyle=k<n?'#ffd35a':'rgba(16,11,42,.6)';cx.strokeStyle='#fff3c8';cx.lineWidth=2;cx.beginPath();cx.arc(g.x+34,ty+4+k*15,5.4,0,6.283);cx.fill();cx.stroke()}}}
+function drawCaveBack(cx,g,t){spr(cx,'cavein',g.x,g.y+3,{s:K});if(g.a>.02)glow(cx,g.x,g.y-66*K,92,'255,190,90',.55*g.a)}
+function drawCaveFront(cx,g,S,t){cx.save();cx.translate(g.x,g.y);cx.scale(K,K);if(g.a<.98){cx.save();cx.globalAlpha=.86*(1-g.a);cx.fillStyle='#0d0b22';cx.beginPath();cx.moveTo(-88,6);cx.lineTo(-86,-50);cx.quadraticCurveTo(-72,-104,0,-108);cx.quadraticCurveTo(72,-104,86,-50);cx.lineTo(88,6);cx.fill();cx.restore();
+  if(g.a<.4){const b=t%3.4<.14?.1:1;for(const[q,z,r]of[[-38,-40,3.4],[34,-30,2.8]]){cx.fillStyle='#ffe27a';for(const s of[-1,1]){cx.beginPath();cx.ellipse(q+s*r*1.7,z,r,r*b,0,0,6.283);cx.fill()}}}}
+ const b=g.lit>0?0:want(S,g);spr(cx,'hlamp',0,-104,{s:.72});const fy=-62;if(g.lit>0){const r=g.lit<1.8&&Math.sin(t*22)>0?.55:1;glow(cx,0,fy,50*r,'255,200,100',.9);for(const q of[-9,0,9])flame(cx,q,fy+5,4.6*r,t+q)}else glow(cx,0,fy,40,'255,226,130',.4+.6*b);
+ spr(cx,'cave',0,13);ring(cx,0,fy,40,t,b);if(g.lit>0){const u=g.lit/7;cx.lineWidth=5;cx.lineCap='round';cx.strokeStyle='rgba(20,12,40,.6)';cx.beginPath();cx.arc(0,fy-2,25,0,6.283);cx.stroke();cx.strokeStyle=u<.28?'#ff7a4a':'#ffd35a';cx.beginPath();cx.arc(0,fy-2,25,-1.57,-1.57+6.283*u);cx.stroke()}cx.restore()}
+function drawSpring(cx,g,S,t){const y1=g.y+4,y0=g.f===NF-1?g.y-146*K:g.y-S.gap+58,h=y1-y0;const dr=g.st==='warn';if(dr){for(let k=0;k<6;k++){const v=((k/6+t*1.6)%1);cx.fillStyle='rgba(190,245,255,.95)';cx.beginPath();cx.ellipse(g.x+Math.sin(k*2.1)*13,y0+h*v*v,2.8,6.5,0,0,6.283);cx.fill()}glow(cx,g.x,y0,40,'150,235,255',.5+.4*Math.sin(t*20))}
+ if(g.a>.02){const a=g.a,w=25;cx.save();cx.globalAlpha=a;const gr=cx.createLinearGradient(g.x-w,0,g.x+w,0);gr.addColorStop(0,'rgba(70,190,220,.55)');gr.addColorStop(.3,'rgba(190,245,255,.92)');gr.addColorStop(.55,'rgba(120,220,240,.88)');gr.addColorStop(.8,'rgba(225,252,255,.95)');gr.addColorStop(1,'rgba(70,190,220,.55)');cx.fillStyle=gr;cx.beginPath();cx.moveTo(g.x-w*.8,y0);cx.quadraticCurveTo(g.x-w,y0+h*.4,g.x-w*1.12,y1);cx.lineTo(g.x+w*1.12,y1);cx.quadraticCurveTo(g.x+w,y0+h*.4,g.x+w*.8,y0);cx.fill();
+  cx.fillStyle='rgba(255,255,255,.85)';for(let k=0;k<16;k++){const v=(k*.137+t*(1.5+.2*(k%4)))%1;cx.fillRect(g.x-w+4+((k*13)%43),y0+(h-26)*v,2.6,24)}
+  for(let k=0;k<9;k++){const v=(k/9+t*1.7)%1;glow(cx,g.x+Math.sin(k*2.7)*(14+34*v),y1-2-18*Math.sin(v*3.14),14+12*v,'240,253,255',.8*(1-v))}cx.restore()}}
+function drawEle(cx,g,S,t){const a=g.a,k=(.92-.14*a)*K,x=g.x+g.d*22*a,y=g.y+3-15*a,br=1+.012*Math.sin(t*2.2);cx.save();cx.globalAlpha=1;cx.drawImage(SHD,x-80*K,y-14,160*K,26);cx.restore();
+ if(a<.5)spr(cx,'elea',x,y,{s:k,flip:g.d>0,sy:br});else spr(cx,'eleb',x,y,{s:k,flip:g.d<0,sy:br});
+ if(g.st==='eat'){const u=(g.tm*2.4)%1;if(u<.5&&g.tm<5)for(let q=0;q<2;q++)glow(cx,x+g.d*60*K+q*6,y-52*K,8,'255,226,110',.7)}
+ /* the banana bunch hangs from the path above */
+ const X=bx(g),Y=g.y-S.gap*.60,top=g.f===NF-1?Y-46:g.y-S.gap+34,b=g.st==='block'?want(S,g):0;cx.strokeStyle='#5a7a2c';cx.lineWidth=5;cx.beginPath();cx.moveTo(X,top);cx.lineTo(X,Y-24);cx.stroke();
+ if(g.st==='throw'){const u=Math.min(1,g.tm/.55),hx=g.x-g.d*70*K,hy=g.y-34*K;spr(cx,'bananas',X+(hx-X)*u,Y-24+(hy-Y+24)*u*u-Math.sin(u*3.14)*22,{s:.62*K*(1-.35*u),rot:u*2.2*g.d})}else if(g.ban>.05){glow(cx,X,Y+2,48,'255,236,120',.25+.65*b);spr(cx,'bananas',X,Y-26,{s:.62*K*g.ban,rot:Math.sin(t*1.8)*.06});ring(cx,X,Y+4,42,t,b)}}
+function drawMonkey(cx,g,S,t){const i=A[g.act>0?'langur1':'langur0'];if(!ok(i))return;const w=128*K,h=w*i.naturalHeight/i.naturalWidth,y=g.y-S.gap*(g.f===3?.46:.62);cx.save();cx.translate(g.d>0?-20:W+20,y+h*.1);cx.scale(g.d>0?1:-1,1);cx.rotate(Math.sin(t*1.1)*.02-(g.act>0?Math.sin(g.act*12)*.06:0));cx.drawImage(i,0,-h*.55,w,h);cx.restore();const left=g.nx-S.t1;if(left<.8&&left>0){glow(cx,g.d>0?48:W-48,y,44,'255,236,120',.5+.4*Math.sin(t*18))}}
+function drawLeaf(cx,q,S,t){const y=S.fy[q.f]+3;if(q.st==='fly'){const u=q.t/1.1;for(let k=0;k<9;k++){const v=cl(u*1.25-k*.03,0,1);cx.save();cx.translate(q.x0+(q.x-q.x0)*v+Math.sin(v*7+k*1.3)*22*(1-v)+(k-4)*4,q.y0+(y-6-q.y0)*v);cx.rotate(v*6+k);cx.fillStyle=['#e07a22','#f5a72e','#b8481a'][k%3];cx.beginPath();cx.ellipse(0,0,8,3.8,0,0,6.283);cx.fill();cx.restore()}}
+ else if(q.st==='lie'){const b=S.w.some(w=>w.f===q.f&&w.st==='walk'&&(q.x-w.x)*dirOf(q.f)>0&&(q.x-w.x)*dirOf(q.f)<190)?1:.2;glow(cx,q.x,y-10,40,'255,226,110',.3+.5*b);spr(cx,'x_heap',q.x,y+2,{s:.86*K});ring(cx,q.x,y-10,32,t,b*.9)}}
+function drawBoat(cx,g,S,t,front){const y=g.y,x0=g.x-BW/2,x1=g.x+BW/2;
+ if(!front){const h=S.f3?40:46,q=cx.createLinearGradient(0,y+8,0,y+74);q.addColorStop(0,'rgba(120,226,240,.96)');q.addColorStop(.35,'rgba(36,150,190,.96)');q.addColorStop(1,'rgba(20,90,150,0)');cx.save();cx.beginPath();cx.moveTo(x0-6,y+10);for(let x=x0-6;x<=x1+6;x+=8)cx.lineTo(x,y+10+Math.sin(x*.07+t*2.2)*2);cx.lineTo(x1+2,y+40);cx.quadraticCurveTo(g.x,y+88,x0-2,y+40);cx.closePath();cx.fillStyle=q;cx.fill();cx.clip();
+  for(let k=0;k<9;k++){const v=(k*.23+t*.16*(k%2?1:.7))%1,X=x0+BW*(g.d>0?v:1-v),Y=y+17+(k*7)%30;cx.strokeStyle=`rgba(255,255,255,${.6*Math.sin(v*3.14)})`;cx.lineWidth=2.2;cx.lineCap='round';cx.beginPath();cx.moveTo(X-12,Y);cx.quadraticCurveTo(X,Y-4,X+12,Y);cx.stroke()}cx.restore();return}
+ const X=g.px||g.x,by=y+17+Math.sin(t*2.4)*1.6,b=g.bs==='dock'&&g.n?(g.n>2?1:.35):0;spr(cx,'x_boat',X,by,{s:.70,rot:Math.sin(t*2)*.02});
+ if(g.bs==='dock'){for(let k=0;k<3;k++){cx.fillStyle=k<(g.n||0)?'#ffd35a':'rgba(16,11,42,.6)';cx.strokeStyle='#fff3c8';cx.lineWidth=2;cx.beginPath();cx.arc(X-15+k*15,by+22,5.4,0,6.283);cx.fill();cx.stroke()}if(b){glow(cx,X+g.d*52,by-10,34,'255,236,120',.8*b);cx.save();cx.translate(X+g.d*(50+Math.sin(t*6)*4),by-12);cx.scale(g.d,1);cx.fillStyle='#ffd35a';cx.strokeStyle='#7a3a08';cx.lineWidth=2.5;cx.lineJoin='round';cx.beginPath();cx.moveTo(-8,-6);cx.lineTo(4,-6);cx.lineTo(4,-13);cx.lineTo(18,0);cx.lineTo(4,13);cx.lineTo(4,6);cx.lineTo(-8,6);cx.closePath();cx.fill();cx.stroke();cx.restore();ring(cx,X,by-14,48,t,b>.9?1:0)}}}
+function drawFire(cx,g,S,t){const u=g.fu,y=g.y+4;glow(cx,g.x,y-30,60+110*u,'255,150,50',u>0?.35+.35*u:.05);spr(cx,'x_fbase',g.x,y,{s:.9*K});if(u>0)for(const[q,z,k]of[[-15,1,.8],[14,2,.86],[0,0,1.25]])flame(cx,g.x+q,y-14,(7+15*u)*k,t+z);else for(let k=0;k<4;k++){const v=(k/4+t*.35)%1;glow(cx,g.x+Math.sin(v*5+k)*10,y-24-60*v,9+16*v,'190,190,205',.35*(1-v))}
+ g.wd=Math.max(0,(g.wd||0)-.05);const i=A.x_wood;if(g.wd>0&&ok(i)){const v=1-g.wd;cx.save();cx.translate(g.x-50*(1-v),y-70+50*v*v);cx.rotate(v*3);cx.drawImage(i,-20,-9,40,40*i.naturalHeight/i.naturalWidth);cx.restore()}
+ const low=u<.42;if(low&&ok(i)){const Y=y-88*K+Math.sin(t*5)*3;glow(cx,g.x,Y,44,'255,236,120',.8);cx.fillStyle='#fff';cx.beginPath();cx.arc(g.x,Y,21,0,6.283);cx.fill();cx.drawImage(i,g.x-16,Y-8,32,32*i.naturalHeight/i.naturalWidth);ring(cx,g.x,Y,26,t,1)}
+ cx.lineCap='round';cx.lineWidth=6;cx.strokeStyle='rgba(16,11,42,.6)';cx.beginPath();cx.moveTo(g.x-30,y+16);cx.lineTo(g.x+30,y+16);cx.stroke();if(u>.02){cx.lineWidth=4;cx.strokeStyle=low?'#ff7a4a':'#ffd35a';cx.beginPath();cx.moveTo(g.x-30,y+16);cx.lineTo(g.x-30+60*u,y+16);cx.stroke()}}
+/* night with pools of light; mist; things that float in the air */
+let NC=null,EYE=[[60,.30],[410,.45],[150,.62],[330,.18],[250,.80]];
+function night(cx,S,t){const n=(S.L.nt||0)+(S.cn=(S.cn||0)+((S.cold?.3:0)-(S.cn||0))*.08);if(n<=.02)return;NC=NC||mk(W>>1,Math.round(H/2),()=>{});const q=NC.getContext('2d');q.setTransform(.5,0,0,.5,0,0);q.globalCompositeOperation='source-over';q.clearRect(0,0,W,H);q.fillStyle=`rgba(10,8,44,${n})`;q.fillRect(0,0,W,H);q.globalCompositeOperation='destination-out';const c='0,0,0';glow(q,S.tx,S.fy[3]-60,190,c,1);for(const w of S.w)glow(q,w.x,w.y-36,64,c,.8);for(const g of S.th){if(g.k==='fire')glow(q,g.x,g.y-30,60+190*g.fu,c,1);if(g.k==='cave'&&g.lit>0)glow(q,g.x,g.y-60,120,c,1);if(g.k==='log')glow(q,g.x+g.d*40,g.y-50,70,c,.8)}for(const r of S.rocks)glow(q,r.x,r.y,70,c,.9);for(const f of S.fly)glow(q,f.x,f.y,80,c,1);if(S.rite)glow(q,W/2,H*.52,150,c,1);cx.drawImage(NC,0,0,W,H);
+ if(S.cn>.1)EYE.forEach((e,k)=>{if((t*.7+k*.37)%2<.16)return;const X=e[0],Y=S.fy[0]-(S.fy[0]-S.fy[3])*e[1]-34;for(const s of[-1,1]){glow(cx,X+s*8,Y,11,'255,220,90',.9*Math.min(1,S.cn*4));cx.fillStyle='#ffe66a';cx.beginPath();cx.ellipse(X+s*8,Y,4.6,3.4,s*.3,0,6.283);cx.fill();cx.fillStyle='#1c1008';cx.beginPath();cx.ellipse(X+s*8,Y,1.4,3,0,0,6.283);cx.fill()}})}
+function mist(cx,S,t){if(!S.L.mi)return;for(let k=0;k<7;k++){const f=[1,2,0,2,1,3,0][k],X=((k*173+t*(9+k*2))%(W+360))-180,Y=S.fy[f]-34-(k%3)*12;cx.save();cx.translate(X,Y);cx.scale(2.1,.62);glow(cx,0,0,100,'240,246,255',.62);cx.restore()}}
+function air(cx,S,t){const k=S.L.am;if(!k)return;const N=k==='leaf'?9:k==='petal'?10:12;for(let i=0;i<N;i++){const p=i*.618%1,v=((t*(k==='leaf'?.045:k==='petal'?.035:.02)*(1+.5*p)+p*7.3)%1),s=Math.sin(t*(.7+p)+i*2);if(k==='leaf'||k==='petal'){cx.save();cx.translate((i*97%W)+s*26,-20+v*(H+40));cx.rotate(t*(1+p)+i);cx.globalAlpha=.85;cx.fillStyle=(k==='leaf'?['#7fae3a','#e59a34','#c9702a']:['#ff9ab8','#ffd1dd','#ffb03a'])[i%3];cx.beginPath();cx.ellipse(0,0,k==='leaf'?7:5,k==='leaf'?3.2:3.4*Math.abs(Math.cos(t*2+i))+.8,0,0,6.283);cx.fill();cx.restore()}else glow(cx,(i*131%W)+s*22,H-v*(H+30),k==='spark'?6+3*p:4+3*p,k==='spark'?'255,214,120':'255,255,230',.75*Math.sin(v*3.14))}}
+/* the small offering at the end of each stop */
+function rite(cx,S,t,dt,a){const R=S.rite,i=A[S.L.it],y0=H*.52,ex=S.tx,ey=S.fy[3]-40,sn=S.L.pl==='sanni';if(!R)return;R.t+=dt;cx.fillStyle=`rgba(14,8,40,${.42*Math.min(1,R.t*3)*(R.go?Math.max(0,1-R.u*1.2):1)})`;cx.fillRect(0,0,W,H);
+ if(!R.go){const k=ease(Math.min(1,R.t*3))*(1+.03*Math.sin(t*5));glow(cx,W/2,y0,150*k,'255,226,130',.95);{const q=cx.createRadialGradient(W/2,y0-20,8,W/2,y0,70);q.addColorStop(0,'#ffe7a8');q.addColorStop(1,'#d9792b');cx.fillStyle=q}cx.beginPath();cx.arc(W/2,y0,64*k,0,6.283);cx.fill();cx.lineWidth=4;cx.strokeStyle='#fff3cf';cx.stroke();if(ok(i)){const z=Math.min(92/i.naturalWidth,92/i.naturalHeight)*k;cx.drawImage(i,W/2-i.naturalWidth*z/2,y0-i.naturalHeight*z/2,i.naturalWidth*z,i.naturalHeight*z)}ring(cx,W/2,y0,72,t,1);plate(cx,T(RD[S.n].r),W/2,y0-104,26);if(R.t>.7)hand(cx,W/2+26,y0+22,t);if(R.t>7)riteGo(S);return}
+ R.u=Math.min(1,R.u+dt/.75);if(R.u<1&&ok(i)){const e=R.u*R.u*(3-2*R.u),x=W/2+(ex-W/2)*e,y=y0+(ey-y0)*e-Math.sin(R.u*3.14)*70,z=(1-.55*e)*Math.min(92/i.naturalWidth,92/i.naturalHeight);glow(cx,x,y,50,'255,226,130',.8);cx.save();cx.translate(x,y);cx.rotate(Math.sin(R.u*3.14)*.5*MIR);cx.drawImage(i,-i.naturalWidth*z/2,-i.naturalHeight*z/2,i.naturalWidth*z,i.naturalHeight*z);cx.restore()}
+ else if(!R.hit){R.hit=.001;S.gl=1.4;snd.lamp();if(!sn){DK.win&&DK.chime(5);for(let k=0;k<4;k++)sparks(S,ex+rnd(-50,50),ey-rnd(-10,60),10)}}
+ if(R.hit){R.hit+=dt;S.gl=Math.max(S.gl,.9);if(sn){const n=Math.min(18,Math.floor(R.hit/.13));while((R.n||0)<n){R.n=(R.n||0)+1;snd.bell(Math.floor(R.n*.62));sparks(S,ex+rnd(-16,16),S.fy[3]-6-R.n*4.4,5)}glow(cx,ex,S.fy[3]-6-n*4.4,46,'255,240,170',.95);if(n)plate(cx,''+n,W/2,y0,44)}if(R.hit>(sn?3.4:1.25)&&!S.shown){S.shown=1;sheet(S,a)}}}
+function riteGo(S){const R=S.rite;if(R&&!R.go&&R.t>.35){R.go=1;R.u=0;S.L.pl==='aazhi'?snd.fire():DK.tone(520,.3,'sine',.07,1.6)}}
+function drawPeel(cx,q,S,t){if(q.k==='leaf'){drawLeaf(cx,q,S,t);return}const y=S.fy[q.f]+2;if(q.st==='fly'){const u=q.t/.7;spr(cx,'peel',q.x0+(q.x-q.x0)*u,q.y0+(y-q.y0)*u*u-Math.sin(u*3.14)*24,{s:.95*K,rot:u*6})}else if(q.st==='lie'){const b=S.w.some(w=>w.f===q.f&&w.st==='walk'&&(q.x-w.x)*dirOf(q.f)>0&&(q.x-w.x)*dirOf(q.f)<190)?1:.2;glow(cx,q.x,y-8,34,'255,236,120',.3+.5*b);spr(cx,'peel',q.x,y,{s:.95*K});ring(cx,q.x,y-8,30,t,b*.9)}else spr(cx,'peel',q.x+q.vx*q.t,y-190*q.t+330*q.t*q.t,{s:.95*K,rot:q.t*12,a:1-q.t*1.8})}
+function drawW(cx,w,S,t){const d=dirOf(w.f),flip=d<0,o={v:w.v,s:w.s,flip};let y=w.y+w.off;if(w.st==='away'||w.st==='done')return;
+ if(w.st!=='fall'&&w.st!=='climb')cx.drawImage(SHD,w.x-22,y-8,44,16);
+ if(S.end&&S.time<=0&&w.st!=='in'&&w.st!=='ride'){swami(cx,'pray',w.x,y,Object.assign(o,{flip:false}));return}
+ const fr=Math.floor(w.d/(6.6*K*w.s))%8;
+ if(w.st==='walk'){if(w.bl){const q=w.wt||0;if(w.bl==='hold')swami(cx,'pray',w.x,y,o);else if(w.bl==='edge'&&w.eg>0)swami(cx,'up',w.x,y,Object.assign(o,{rot:Math.sin(t*17)*.13+d*.05}));else if(w.bl==='dark')swami(cx,q%4<2.4?'front':'wave',w.x+(q<1.2?Math.sin(t*30+w.id)*1.2:0),y,Object.assign(o,{flip:false}));else swami(cx,q%3.4<2.2?'front':'wave',w.x,y,o)}else{if(w.boost)glow(cx,w.x,y-40,34,'170,240,255',.4);swami(cx,fr,w.x,y,o)}}
+ else if(w.st==='ride')swami(cx,'front',w.x,w.y,Object.assign(o,{flip:false}));
+ else if(w.st==='tired'){const j=Math.max(0,1-w.t*3);swami(cx,'land',w.x,y+5,Object.assign(o,{sy:.95+.02*Math.sin(t*5)}));const X=w.x,Y=y-HS*w.s-22-j*8+Math.sin(t*4)*2,i=A.x_pot;glow(cx,X,Y,40,'170,240,255',.7);cx.fillStyle='#fff';cx.beginPath();cx.arc(X,Y,19,0,6.283);cx.fill();cx.beginPath();cx.moveTo(X-6,Y+16);cx.lineTo(X+6,Y+16);cx.lineTo(X,Y+26);cx.fill();if(ok(i))cx.drawImage(i,X-13,Y-15,26,26*i.naturalHeight/i.naturalWidth);ring(cx,X,Y,24,t,.8)}
+ else if(w.st==='climb')S.hold>0?swami(cx,8,w.x,w.y+4,o):swami(cx,8+fr,w.x,w.y+4,o);
+ else if(w.st==='fall'){const k=ease((w.t-.1)/.35),r=Math.sin(w.t*3.4)*.12;cx.save();cx.translate(w.x,y);cx.rotate(r);swami(cx,'fall',0,0,o);if(k>0)spr(cx,'leafp',4,-HS*.62*w.s,{s:.86*k*K*w.s});cx.restore()}
+ else if(w.st==='land')swami(cx,'land',w.x,y,o);
+ else if(w.st==='sit'){const j=Math.max(0,1-w.t*3);swami(cx,'land',w.x-d*j*10,y+5-Math.sin(Math.min(1,w.t*3)*3.14)*16,Object.assign(o,{rot:-d*.16*(1-j),sy:.95}));for(let i=0;i<3;i++){const q=t*4+i*2.1;star(cx,w.x+Math.cos(q)*19,y-HS*w.s*.86+Math.sin(q)*6,5.5,'#ffe066')}if(w.why==='wet')for(let i=0;i<3;i++){const u=(t*1.4+i/3)%1;cx.fillStyle=`rgba(170,240,255,${1-u})`;cx.beginPath();cx.ellipse(w.x+(i-1)*13,y-40+34*u,2.6,5,0,0,6.283);cx.fill()}}
+ else if(w.st==='rise')swami(cx,'cheer',w.x,y-Math.sin(w.t/.35*3.14)*10,Object.assign(o,{flip:false}));
+ else if(w.st==='in'){const u=w.t/1.3;swami(cx,u<.45?'cheer':8+Math.floor(w.t*9)%8,w.x,y-(u<.45?Math.abs(Math.sin(u*14))*12:(u-.45)*(S.L.pl==='sanni'?46:14)),Object.assign(o,{flip:false,s:w.s*(1-.25*cl((u-.45)/.5,0,1)),a:1-cl((u-.72)/.28,0,1)}))}}
+function star(cx,x,y,r,c){cx.fillStyle=c;cx.beginPath();for(let q=0;q<10;q++){const a=q*Math.PI/5-1.57,R=q%2?r*.45:r;cx.lineTo(x+Math.cos(a)*R,y+Math.sin(a)*R)}cx.fill()}
+function bigStar(cx,x,y,r,on){star(cx,x,y+1.5,r+3,on?'#7a3a08':'rgba(20,14,46,.75)');star(cx,x,y,r,on?'#ffc933':'rgba(255,255,255,.35)');if(on)star(cx,x-r*.12,y-r*.14,r*.5,'#fff2b0')}
+function templeDraw(cx,S,t,dt){const y=S.fy[NF-1],x=S.tx;S.gl=Math.max(0,(S.gl||0)-dt*.8);const sn=S.L.pl==='sanni';glow(cx,x,y-64*K,130+40*S.gl,'255,214,120',.38+.4*S.gl);spr(cx,'s_'+S.L.pl,x,y+3,{s:(sn?Math.min(.66,(y-88)/242):.82)*K,flip:MIR<0});
+ /* one small lamp for each swami: it lights when he arrives; the star marks how many are needed */
+ const n=S.tot,st=Math.min(21,232/n),i=A.diya;if(ok(i))for(let k=0;k<n;k++){const lx=x+(96+k*st)*MIR,ly=y+31,on=k<S.got,w=Math.min(21,st+1),h=w*i.naturalHeight/i.naturalWidth;if(on)glow(cx,lx,ly-9,20,'255,200,90',.85);cx.save();if(!on)cx.globalAlpha=.78;cx.drawImage(i,lx-w/2,ly-h*.6,w,h);cx.restore();if(on)flame(cx,lx,ly-7,4.6,t+k);if(k===S.L.need-1)bigStar(cx,lx,ly+19,7.5,on)}}
+function lampBar(cx,S,t,dt){const x=46,y=80,w=W-74,u=cl(S.time/S.L.t,0,1),low=S.time<10&&!S.end;S.bump=Math.max(0,(S.bump||0)-dt*2);cx.fillStyle='rgba(16,11,42,.62)';cx.beginPath();cx.roundRect(x-8,y-9,w+16,18,9);cx.fill();const g=cx.createLinearGradient(x,0,x+w,0);g.addColorStop(0,'#ff9a2e');g.addColorStop(1,'#ffe07a');cx.fillStyle=S.bump>0?'#fff6c8':low&&Math.sin(t*9)>0?'#ff6a3d':g;if(u>0){cx.beginPath();cx.roundRect(x-4,y-5,Math.max(10,(w+8)*u),10,5);cx.fill()}const i=A.diya,f=(.7+.5*u)*(1+.5*S.bump);if(ok(i)){if(u>0)glow(cx,27,y-8,30*f,'255,190,90',.8);cx.drawImage(i,10,y-6,34,34*i.naturalHeight/i.naturalWidth);if(u>0)flame(cx,27,y-2,8*f*(low?.8+.3*Math.sin(t*14):1),t)}}
+function fxDraw(cx,S,dt){S.fx=S.fx.filter(p=>p.l>0);for(const p of S.fx){p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.k==='p'){p.l-=dt*1.8;glow(cx,p.x,p.y,p.r*(2-p.l),p.c,.55*p.l)}
+  else if(p.k==='c'){p.l-=dt*1.4;p.vy+=720*dt;p.a+=dt*7;cx.save();cx.globalAlpha=cl(p.l*2,0,1);cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;cx.beginPath();cx.roundRect(-p.r/2,-p.r/2,p.r,p.r*.8,2);cx.fill();cx.restore()}
+  else if(p.k==='s'){p.l-=dt*1.5;p.vy+=120*dt;cx.save();cx.globalAlpha=cl(p.l*1.6,0,1);cx.globalCompositeOperation='lighter';star(cx,p.x,p.y,Math.max(1,p.r*p.l+1),'#ffe48a');cx.restore()}
+  else if(p.k==='r'){p.l-=dt*3;cx.strokeStyle=`rgba(${p.c},${Math.max(0,p.l)})`;cx.lineWidth=4*Math.max(0,p.l)+1;cx.beginPath();cx.arc(p.x,p.y,p.r*(1.25-p.l*.7),0,6.283);cx.stroke()}}}
+function firefly(cx,q,t){const p=.8+.2*Math.sin(t*6+q.p),b=Math.sin(t*38)*.5+.6;glow(cx,q.x,q.y,56*p,'255,224,90',.95);glow(cx,q.x,q.y+3,26,'255,255,220',1);cx.save();cx.translate(q.x,q.y);cx.scale((q.vx>0?1:-1)*1.35,1.35);cx.fillStyle='rgba(255,255,255,.8)';for(const s of[-.55,.25]){cx.save();cx.translate(-1,-5);cx.rotate(s);cx.scale(1,b);cx.beginPath();cx.ellipse(-3,-9,5.5,11,0,0,6.283);cx.fill();cx.restore()}let g=cx.createRadialGradient(-8,0,1,-6,2,10);g.addColorStop(0,'#fffbd0');g.addColorStop(.5,'#ffe04a');g.addColorStop(1,'#f0a020');cx.fillStyle=g;cx.beginPath();cx.ellipse(-6,2,9,7.5,0,0,6.283);cx.fill();g=cx.createRadialGradient(2,-4,1,4,-1,7);g.addColorStop(0,'#a8683a');g.addColorStop(1,'#4a2410');cx.fillStyle=g;cx.beginPath();cx.ellipse(4,-1,6,5.5,0,0,6.283);cx.fill();cx.fillStyle='#fff';cx.beginPath();cx.arc(6.5,-2.5,2.4,0,6.283);cx.fill();cx.fillStyle='#1c0d08';cx.beginPath();cx.arc(7.2,-2.3,1.2,0,6.283);cx.fill();cx.restore()}
+function warn(cx,r,S,t){const y=S.fy[r.f]-(r.f===NF-1?56:S.gap*.5),x=r.d<0?W-30:30,k=(r.b?1.3:1)*(1+.12*Math.sin(t*16));cx.save();cx.translate(x,y);cx.scale(k,k);cx.fillStyle='#ff5a3c';cx.beginPath();cx.arc(0,0,19,0,6.283);cx.fill();cx.lineWidth=3;cx.strokeStyle='#fff';cx.stroke();cx.fillStyle='#fff';cx.beginPath();cx.roundRect(-3,-11,6,13,3);cx.fill();cx.beginPath();cx.arc(0,8,3.4,0,6.283);cx.fill();cx.restore()}
+function rockDraw(cx,r,S,t){if(r.st==='warn'){warn(cx,r,S,t);return}if(!r.drop)cx.drawImage(SHD,r.x-r.r*1.1,S.fy[r.f]-8,r.r*2.2,18);const s=r.r/27;cx.save();cx.translate(r.x,r.y);if(r.kn>0)cx.scale(1+.12*r.kn,1-.08*r.kn);spr(cx,'boulder',0,0,{rot:r.rot,s});
+ /* the light stays on top while the rock turns */const g=cx.createLinearGradient(0,-r.r,0,r.r);g.addColorStop(0,'rgba(255,246,214,.34)');g.addColorStop(.45,'rgba(255,246,214,0)');g.addColorStop(1,'rgba(40,20,30,.40)');cx.fillStyle=g;cx.beginPath();cx.arc(0,0,r.r*.93,0,6.283);cx.fill();cx.restore();
+ if(r.b)for(let k=0;k<3;k++){cx.fillStyle=k<r.hp?'#ff7a4a':'rgba(16,11,42,.6)';cx.strokeStyle='#fff';cx.lineWidth=2;cx.beginPath();cx.arc(r.x-15+k*15,r.y-r.r-12,5,0,6.283);cx.fill();cx.stroke()}}
+function hand(cx,x,y,t,s){const i=A.hand;if(!ok(i))return;const p=(t*1.5)%1,b=p<.35?1-.16*Math.sin(p/.35*3.14):1;cx.lineWidth=5;cx.strokeStyle=`rgba(255,240,180,${1-p})`;cx.beginPath();cx.arc(x,y,14+34*p,0,6.283);cx.stroke();cx.save();cx.translate(x+4,y+2);cx.scale(b,b);if(y>H-100){cx.translate(-4,-2);cx.rotate(2.6)}cx.drawImage(i,-10,-4,54,54*i.naturalHeight/i.naturalWidth);cx.restore();if(s)plate(cx,s,x,y>H-100?y-150:y-58,20)}
+function conchBtn(cx,S,t){if(!S.has('spring'))return;const i=A.conch,r=34,rd=S.cool<=0,b=rd&&S.w.some(w=>w.st==='walk'&&S.th.some(g=>g.k==='spring'&&g.f===w.f&&(g.x-w.x)*g.d>24&&(g.x-w.x)*g.d<90))?1:.25;cx.save();cx.translate(CX,CY);if(S.hold>0)cx.scale(1+.06*Math.sin(t*22),1+.06*Math.sin(t*22));if(rd)glow(cx,0,0,60,'255,214,110',.35+.5*b);const g=cx.createLinearGradient(0,-r,0,r);g.addColorStop(0,'#ffe9a6');g.addColorStop(.5,'#f3a62c');g.addColorStop(1,'#c4611a');cx.fillStyle=g;cx.beginPath();cx.arc(0,0,r,0,6.283);cx.fill();cx.fillStyle=rd?'#2f8f8a':'#46506a';cx.beginPath();cx.arc(0,0,r-5,0,6.283);cx.fill();if(ok(i)){const w=54;cx.globalAlpha=rd?1:.55;cx.drawImage(i,-w/2,-w*i.naturalHeight/i.naturalWidth/2,w,w*i.naturalHeight/i.naturalWidth);cx.globalAlpha=1}if(!rd){cx.lineWidth=5;cx.strokeStyle='#ffe9a6';cx.beginPath();cx.arc(0,0,r-3,-1.57,-1.57+6.283*(1-S.cool/2.8));cx.stroke()}cx.restore();ring(cx,CX,CY,44,t,rd?b-.25:0);
+ if(S.hold>0)for(let k=0;k<3;k++){const p=((1.8-S.hold)*.9+k/3)%1;cx.lineWidth=5*(1-p);cx.strokeStyle=`rgba(255,240,190,${(1-p)*.7})`;cx.beginPath();cx.arc(CX,CY,40+p*190,-1.5,.1);cx.stroke()}}
+function mapBtn(cx){cx.save();cx.translate(34,36);cx.fillStyle='rgba(16,11,42,.55)';cx.beginPath();cx.arc(0,0,25,0,6.283);cx.fill();cx.lineWidth=1.8;cx.strokeStyle='rgba(255,255,255,.3)';cx.stroke();cx.lineWidth=3;cx.lineJoin='round';cx.strokeStyle='#fff';cx.beginPath();cx.moveTo(-12,-7);cx.lineTo(-4,-11);cx.lineTo(4,-7);cx.lineTo(12,-11);cx.lineTo(12,7);cx.lineTo(4,11);cx.lineTo(-4,7);cx.lineTo(-12,11);cx.closePath();cx.moveTo(-4,-11);cx.lineTo(-4,7);cx.moveTo(4,-7);cx.lineTo(4,11);cx.stroke();cx.restore()}
+/* first meeting with a new thing: time slows down until the player taps it */
+const LEAD=(S,g,far)=>S.w.some(w=>w.f===g.f&&w.st==='walk'&&(g.x-w.x)*g.d>0&&(g.x-w.x)*g.d<far);
+function teach(S){const k=S.L.teach;if(!k||S.end||S.learn[k])return null;
+ if(k==='rock'||k==='big'){for(const r of S.rocks)if(r.st==='roll'&&!r.drop&&!!r.b===(k==='big')&&S.w.some(w=>w.f===r.f&&w.st==='walk'&&(w.x-r.x)*r.d>0&&(w.x-r.x)*r.d<(k==='big'?190:150)))return{x:r.x,y:r.y,c:k};return null}
+ if(k==='fly'){for(const q of S.fly)if(q.st==='on'&&q.x>70&&q.x<W-70)return{x:q.x,y:q.y,c:k};return null}
+ if(k==='tired'){const w=S.w.find(w=>w.st==='tired'&&w.t>.5);return w?{x:w.x,y:w.y-HS*w.s-22,c:k}:null}
+ if(k==='boat'){const g=S.th.find(g=>g.k==='boat'&&g.bs==='dock'&&g.n>2);return g?{x:g.px,y:g.y-14,c:k}:null}
+ if(k==='fire'){const g=S.th.find(g=>g.k==='fire'&&g.fu<.45);return g?{x:g.x,y:g.y-88*K,c:k}:null}
+ if(k==='peel'||k==='leaf'){for(const q of S.peel)if((q.k||'peel')===k&&q.st==='lie'&&S.w.some(w=>w.f===q.f&&w.st==='walk'&&(q.x-w.x)*dirOf(q.f)>0&&(q.x-w.x)*dirOf(q.f)<85))return{x:q.x,y:S.fy[q.f]-8,c:k};return null}
+ if(k==='kutti'){const w=S.w.find(w=>w.k&&w.x>50);if(w&&!S.said){S.said=1;say(S,T(C.kutti),w,2.6);S.learn.kutti=1}return null}
+ if(!S.kd&&S.w.some(w=>w.k&&w.x>50&&w.x<W-50)&&k==='conch'){S.kd=1}
+ for(const g of S.th){if(k==='log'&&g.k==='log'&&g.st==='up'&&LEAD(S,g,GW/2+66))return{x:g.x+g.d*GW*.5,y:g.y-70,c:k};
+  if(k==='cave'&&g.k==='cave'&&!(g.lit>0)&&LEAD(S,g,CW+34))return{x:g.x,y:g.y-62*K,c:k};
+  if(k==='rope'&&g.k==='rope'&&g.st!=='down'&&LEAD(S,g,RW/2+110))return{x:g.x,y:g.y-S.gap*.62+22,c:k};
+  if(k==='conch'&&g.k==='spring'&&(g.st!=='up')&&LEAD(S,g,72)&&!LEAD(S,g,26)&&S.cool<=0)return{x:CX,y:CY,c:k};
+  if(k==='ele'&&g.k==='ele'&&g.st==='block'&&g.ban>=1&&LEAD(S,g,ES+40))return{x:bx(g),y:g.y-S.gap*.6+6,c:k}}
+ return null}
+const bx=g=>g.x-g.d*(ES+8);
+/* ================= the hill map ================= */
+const KEY='wow-sabarigiri-lv';let SV=[];try{SV=JSON.parse(localStorage.getItem(KEY)||'[]')||[];if(!Array.isArray(SV))SV=[]}catch(e){SV=[]}
+const starOf=n=>Math.max(0,Math.min(3,SV[n]|0)),total=()=>LEVELS.reduce((a,_,n)=>a+starOf(n),0),opened=()=>{let n=0;while(n<LEVELS.length-1&&starOf(n)>0)n++;return n};
+function keep(n,st){if(st>starOf(n)){for(let i=0;i<n;i++)SV[i]=SV[i]|0;SV[n]=st;try{localStorage.setItem(KEY,JSON.stringify(SV))}catch(e){}}}
+const MT=H<800?214:248,MB=H-76,NODE=LEVELS.map((_,n)=>{const r=Math.floor(n/3),c=n%3,q=r%2?2-c:c,dy=(MB-MT)/4.35;return{x:[86,240,394][q],y:MB-r*dy-c*dy*.08}});
+function openMap(S,n){S.mode='map';S.st=null;S.cur=n==null?opened():n;S.mt=0;S.shut=0;HT='';hud(S)}
+function mapStill(S,cv){const k=cv.width/W;for(const n of['bg3','ledge1','ledge2'].concat(LEVELS.map(l=>'s_'+l.pl)))if(!ok(A[n]))return null;return mk(cv.width,cv.height,cx=>{cx.scale(k,k);cx.imageSmoothingQuality='high';paintBg(S,cx,'bg3',.35,'rgba(255,250,225,.10)');
+  /* plank path from rock to rock, up to the temple */
+  const P=NODE.map(p=>[p.x,p.y+4]);const Q=[];for(let i=0;i<P.length-1;i++){const p0=P[Math.max(0,i-1)],p1=P[i],p2=P[i+1],p3=P[Math.min(P.length-1,i+2)];for(let q=0;q<20;q++){const t=q/20,c=j=>.5*(2*p1[j]+(p2[j]-p0[j])*t+(2*p0[j]-5*p1[j]+4*p2[j]-p3[j])*t*t+(3*p1[j]-p0[j]-3*p2[j]+p3[j])*t*t*t);Q.push([c(0),c(1)+Math.sin(t*3.14)*9])}}
+  for(const o of[-10,10]){cx.beginPath();Q.forEach((q,i)=>{const r=Q[Math.min(Q.length-1,i+1)],z=Q[Math.max(0,i-1)],a=Math.atan2(r[1]-z[1],r[0]-z[0]);cx.lineTo(q[0]-Math.sin(a)*o,q[1]+Math.cos(a)*o)});cx.lineWidth=5;cx.strokeStyle='#6b4520';cx.stroke();cx.lineWidth=2.6;cx.strokeStyle='#efcf8c';cx.stroke()}
+  let acc=0;for(let i=1;i<Q.length;i++){const dx=Q[i][0]-Q[i-1][0],dy=Q[i][1]-Q[i-1][1],l=Math.hypot(dx,dy);acc+=l;if(acc<10.5)continue;acc=0;cx.save();cx.translate(Q[i][0],Q[i][1]);cx.rotate(Math.atan2(dy,dx));cx.fillStyle='rgba(20,30,20,.35)';cx.beginPath();cx.roundRect(-5,-11+4,10,24,3);cx.fill();const g=cx.createLinearGradient(-5,0,5,0);g.addColorStop(0,'#e2ab68');g.addColorStop(1,'#9a5f2c');cx.fillStyle=g;cx.beginPath();cx.roundRect(-5,-12,10,23,3);cx.fill();cx.fillStyle='rgba(255,240,200,.5)';cx.fillRect(-4,-11,2,21);cx.restore()}
+  NODE.forEach((p,n)=>{const i=A[n%2?'ledge1':'ledge2'],w=n%2?130:134,h=w*i.naturalHeight/i.naturalWidth;cx.drawImage(i,p.x-w/2,p.y-h*.27,w,h);if(n<14){const z='s_'+LEVELS[n].pl,m=M[z];glow(cx,p.x,p.y-40,70,'255,244,200',.55);spr(cx,z,p.x,p.y+3,{s:.44})}});
+  const q=NODE[14];glow(cx,q.x,q.y-70,150,'255,226,140',.95);spr(cx,'s_sanni',q.x,q.y+4,{s:.62})})}
+function coin(cx,x,y,r,n,open,hot,t){cx.save();cx.translate(x,y);cx.fillStyle='rgba(30,20,10,.35)';cx.beginPath();cx.ellipse(0,r*.94,r*.9,r*.26,0,0,6.283);cx.fill();let g=cx.createLinearGradient(0,-r,0,r);if(open){g.addColorStop(0,'#fff2b8');g.addColorStop(.5,'#ffc23a');g.addColorStop(1,'#c9691a')}else{g.addColorStop(0,'#dfe3ea');g.addColorStop(1,'#6d7688')}cx.fillStyle=g;cx.beginPath();cx.arc(0,0,r,0,6.283);cx.fill();g=cx.createLinearGradient(0,-r,0,r);if(open){g.addColorStop(0,hot?'#d63a4a':'#2f9a5a');g.addColorStop(1,hot?'#8f1230':'#0f5a3a')}else{g.addColorStop(0,'#8a93a6');g.addColorStop(1,'#565f73')}cx.fillStyle=g;cx.beginPath();cx.arc(0,0,r*.80,0,6.283);cx.fill();cx.fillStyle='rgba(255,255,255,.22)';cx.beginPath();cx.ellipse(0,-r*.42,r*.56,r*.26,0,0,6.283);cx.fill();
+ if(open)AG.text(cx,''+n,0,r*.36,r*1.05,'#fffdf2',{lw:0});else{cx.strokeStyle='#eef1f6';cx.lineWidth=r*.15;cx.beginPath();cx.arc(0,-r*.14,r*.24,Math.PI,0);cx.stroke();cx.fillStyle='#eef1f6';cx.beginPath();cx.roundRect(-r*.36,-r*.14,r*.72,r*.52,r*.1);cx.fill();cx.fillStyle='#565f73';cx.beginPath();cx.arc(0,r*.09,r*.09,0,6.283);cx.fill()}cx.restore()}
+function drawMap(cx,S,t,dt){if(!S.st)S.st=mapStill(S,cx.canvas);if(!S.st){cx.fillStyle='#4f9a55';cx.fillRect(0,0,W,H);return}S.mt+=dt;cx.drawImage(S.st,0,0,W,H);bird(cx,t);const top=opened();
+ NODE.forEach((p,n)=>{const open=n<=top,st=starOf(n),hot=n===S.cur,y=p.y+13;if(hot){glow(cx,p.x,y,70,'255,232,140',.7+.25*Math.sin(t*4));ring(cx,p.x,y,30,t,.9)}coin(cx,p.x,y,hot?22:18,n+1,open,hot,t);if(st||n<top)for(let k=0;k<3;k++)bigStar(cx,p.x-17+k*17,p.y+40+(k===1?3:0),8,k<st)});
+ const c=NODE[S.cur],sd=c.x>300?-1:1,a=ease(S.mt*2);plate(cx,(S.cur+1)+'. '+T(RD[S.cur].n),c.x,c.y-(S.cur===14?156:104),19,{tail:cl(c.x,30,W-30),a});cx.drawImage(SHD,c.x+sd*46-20,c.y-14,40,15);swami(cx,S.mt%5<3.6?'wave':'cheer',c.x+sd*46,c.y-6-(1-a)*20-Math.abs(Math.sin(t*3))*2,{flip:sd>0,s:.62/K*Math.min(1,K+.08)})}
+function bird(cx,t){const c=t%14;if(c>7)return;const i=A[['fly0','fly1','fly2','fly1'][Math.floor(t*7)%4]],dir=Math.floor(t/14)%2?1:-1,x=dir>0?-60+c*88:W+60-c*88,y=H*.2+Math.sin(c*1.3)*22;if(!ok(i))return;cx.save();cx.translate(x,y);cx.scale(dir,1);cx.drawImage(i,-34,-20,68,68*i.naturalHeight/i.naturalWidth);cx.restore()}
+/* ================= words ================= */
+const C={
+ boat:{en:'3 are in. Send the boat!',kn:'ಮೂವರು ಕುಳಿತರು. ಹರಿಗೋಲು ಬಿಡಿ!',ta:'3 பேர் ஏறிவிட்டார்கள். பரிசலை விடுங்கள்!',te:'ముగ్గురు ఎక్కారు. పుట్టి వదలండి!'},
+ fire:{en:'Add wood to the fire',kn:'ಬೆಂಕಿಗೆ ಕಟ್ಟಿಗೆ ಹಾಕಿ',ta:'நெருப்பில் விறகு போடுங்கள்',te:'మంటలో కట్టెలు వేయండి'},
+ leaf:{en:'Brush the leaves away',kn:'ಎಲೆಗಳನ್ನು ಸರಿಸಿ',ta:'இலைகளை அகற்றுங்கள்',te:'ఆకులను తీసేయండి'},
+ tired:{en:'Give water',kn:'ನೀರು ಕೊಡಿ',ta:'தண்ணீர் கொடுங்கள்',te:'నీళ్ళు ఇవ్వండి'},
+ enough:{en:'We made it!',kn:'ತಲುಪಿದೆವು!',ta:'வந்துவிட்டோம்!',te:'చేరుకున్నాం!'},
+ go:{en:'Let us go',kn:'ಹೊರಡೋಣ',ta:'புறப்படுவோம்',te:'బయలుదేరుదాం'},
+ nextp:{en:'Next: {p}',kn:'ಮುಂದೆ: {p}',ta:'அடுத்து: {p}',te:'తర్వాత: {p}'},
+ again:{en:'Walk the yatra again',kn:'ಮತ್ತೆ ಯಾತ್ರೆ ಮಾಡಿ',ta:'மீண்டும் யாத்திரை செல்லுங்கள்',te:'మళ్ళీ యాత్ర చేయండి'},
+ log:{en:'Tap the log',kn:'ದಿಮ್ಮಿ ಮುಟ್ಟಿ',ta:'மரக்கட்டையைத் தொடுங்கள்',te:'దుంగను తాకండి'},
+ rock:{en:'Tap the rock',kn:'ಬಂಡೆ ಮುಟ್ಟಿ',ta:'பாறையைத் தொடுங்கள்',te:'బండను తాకండి'},
+ fly:{en:'Catch it: more light',kn:'ಹಿಡಿಯಿರಿ: ಹೆಚ್ಚು ಬೆಳಕು',ta:'பிடியுங்கள்: அதிக ஒளி',te:'పట్టుకోండి: ఎక్కువ వెలుగు'},
+ cave:{en:'Light the lamp',kn:'ದೀಪ ಹಚ್ಚಿ',ta:'விளக்கை ஏற்றுங்கள்',te:'దీపం వెలిగించండి'},
+ conch:{en:'Blow the conch: they wait',kn:'ಶಂಖ ಊದಿ: ಅವರು ನಿಲ್ಲುತ್ತಾರೆ',ta:'சங்கு ஊதுங்கள்: அவர்கள் நிற்பார்கள்',te:'శంఖం ఊదండి: వారు ఆగుతారు'},
+ kutti:{en:'I am little, I run!',kn:'ನಾನು ಪುಟ್ಟ ಸ್ವಾಮಿ, ಓಡುತ್ತೇನೆ!',ta:'நான் குட்டிச் சாமி, ஓடுவேன்!',te:'నేను చిన్న స్వామిని, పరుగెడతా!'},
+ rope:{en:'Pull 3 times',kn:'3 ಬಾರಿ ಎಳೆಯಿರಿ',ta:'3 முறை இழுங்கள்',te:'3 సార్లు లాగండి'},
+ ele:{en:'Bananas for the elephant',kn:'ಆನೆಗೆ ಬಾಳೆಹಣ್ಣು',ta:'யானைக்கு வாழைப்பழம்',te:'ఏనుగుకు అరటిపండ్లు'},
+ peel:{en:'Clear the peel',kn:'ಸಿಪ್ಪೆ ತೆಗೆಯಿರಿ',ta:'தோலை அகற்றுங்கள்',te:'తొక్క తీసేయండి'},
+ big:{en:'Big rock: tap 3 times',kn:'ದೊಡ್ಡ ಬಂಡೆ: 3 ಬಾರಿ ಮುಟ್ಟಿ',ta:'பெரிய பாறை: 3 முறை தொடுங்கள்',te:'పెద్ద బండ: 3 సార్లు తాకండి'},
+ level:{en:'Level',kn:'ಹಂತ',ta:'நிலை',te:'స్థాయి'},
+ goal:{en:'Level {l}: bring {n} swamis',kn:'ಹಂತ {l}: {n} ಸ್ವಾಮಿಗಳನ್ನು ತಲುಪಿಸಿ',ta:'நிலை {l}: {n} சாமிகளைச் சேருங்கள்',te:'స్థాయి {l}: {n} స్వాములను చేర్చండి'},
+ all:{en:'All the swamis are here!',kn:'ಎಲ್ಲ ಸ್ವಾಮಿಗಳೂ ತಲುಪಿದರು!',ta:'எல்லா சாமிகளும் வந்துவிட்டார்கள்!',te:'స్వాములందరూ చేరుకున్నారు!'},
+ won:{en:'We reached {p}!',kn:'{p} ತಲುಪಿದೆವು!',ta:'{p} வந்துவிட்டோம்!',te:'{p} చేరుకున్నాం!'},
+ lost:{en:'The lamp went out',kn:'ದೀಪ ಆರಿತು',ta:'விளக்கு அணைந்தது',te:'దీపం ఆరిపోయింది'},
+ count:{en:'{a} of {b} swamis came up. Needed: {n}.',kn:'{b} ಸ್ವಾಮಿಗಳಲ್ಲಿ {a} ಮಂದಿ ಬಂದರು. ಬೇಕಾದವರು: {n}.',ta:'{b} சாமிகளில் {a} பேர் வந்தார்கள். தேவை: {n}.',te:'{b} స్వాముల్లో {a} మంది వచ్చారు. కావాల్సింది: {n}.'},
+ rest:{en:'The others rest by the path tonight.',kn:'ಉಳಿದವರು ಇಂದು ರಾತ್ರಿ ದಾರಿಯಲ್ಲೇ ವಿಶ್ರಾಂತಿ ಪಡೆಯುತ್ತಾರೆ.',ta:'மற்றவர்கள் இன்றிரவு வழியில் ஓய்வெடுப்பார்கள்.',te:'మిగతావారు ఈ రాత్రి దారిలో విశ్రాంతి తీసుకుంటారు.'},
+ next:{en:'Next level',kn:'ಮುಂದಿನ ಹಂತ',ta:'அடுத்த நிலை',te:'తర్వాతి స్థాయి'},
+ retry:{en:'Try again',kn:'ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ',ta:'மீண்டும் முயலுங்கள்',te:'మళ్ళీ ప్రయత్నించండి'},
+ map:{en:'Yatra map',kn:'ಯಾತ್ರೆಯ ನಕ್ಷೆ',ta:'யாத்திரை வரைபடம்',te:'యాత్ర పటం'},
+ stars:{en:'{a} of {b} stars',kn:'{b} ರಲ್ಲಿ {a} ನಕ್ಷತ್ರ',ta:'{b} இல் {a} நட்சத்திரங்கள்',te:'{b} లో {a} నక్షత్రాలు'}
+};
+const fill=(o,v)=>T(o).replace(/\{(\w)\}/g,(_,k)=>v[k]);
+let HT='';function hud(S){const e=document.getElementById('hud');const k=S.mode==='play'?'p'+S.got+'/'+S.tot+S.n:'m'+total();if(k===HT)return;const p=HT[0]===k[0]&&document.getElementById('hN');HT=k;
+ if(S.mode==='play'){if(p&&p.dataset.n===''+S.n){p.textContent=S.got+' / '+S.tot;return}e.innerHTML=`<span><img src="${D}ic_swami.webp" alt=""> <b id="hN" data-n="${S.n}">${S.got} / ${S.tot}</b></span>`}
+ else e.innerHTML=`<span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#ffc933" stroke="#a85a10" stroke-width="1.4" stroke-linejoin="round" d="M12 1.900l3.050 6.400 7 .9-5.150 4.850 1.300 6.950L12 17.600 5.800 21l1.300-6.950L1.950 9.200l7-.9z"/></svg> <b id="hN">${total()} / ${LEVELS.length*3}</b></span>`}
+/* the story before a level, and what happens after it */
+const PIC=n=>D+'sc'+(n+1)+'.jpg',lock=()=>document.body.classList.add('w2-lock');
+function story(S,n){needBg(n);const go=()=>{lock();load(S,n)};S.mode='map';S.cur=n;S.st=null;HT='';hud(S);DK.card({art:PIC(n),label:fill(C.level,{})+' '+(n+1),title:T(RD[n].n),paras:[T(RD[n].a)],buttons:[{label:T(C.go),on:go}],noClose:true});
+ const h=[...document.querySelectorAll('.w2-sheet h2,.w2-card h2,h2,h3')].find(e=>e.offsetParent&&e.textContent.trim()===T(RD[n].n));if(h){const i=new Image();i.src=PIC(n);i.alt='';i.style.cssText='display:block;width:100%;aspect-ratio:720/430;object-fit:cover;border-radius:16px;margin:0 0 14px;box-shadow:0 6px 18px rgba(0,0,0,.35)';h.before(i);h.textContent=(n+1)+'. '+h.textContent;const q=h.parentNode.querySelector('p');if(q)q.style.cssText='font-size:17.5px;line-height:1.5'}}
+const begin=(S,n)=>starOf(n)?load(S,n):story(S,n);
+function sheet(S,a){const L0=S.L,n=S.n,st=S.stars,last=n===LEVELS.length-1,p=T(RD[n].n);if(st)keep(n,st);const cnt=fill(C.count,{a:S.got,b:S.tot,n:L0.need});
+ if(st&&last){a.finish(st,[T(RD[n].z),cnt+' '+fill(C.stars,{a:total(),b:LEVELS.length*3})]);return}
+ const go=f=>()=>{lock();f()},again={label:T(C.retry),on:go(()=>load(S,n))},map={label:T(C.map),on:go(()=>openMap(S,st?Math.min(n+1,opened()):n))};
+ DK.card({art:PIC(n),stars:st,title:st?fill(C.won,{p}):T(C.lost),paras:st?[T(RD[n].z),cnt]:[cnt,T(C.rest)],buttons:st?[{label:fill(C.nextp,{p:T(RD[n+1].n)}),on:go(()=>begin(S,n+1))},again,map]:[again,map]})}
+/* small moving picture for "How to play" */
+const DS={fy:[0]};function demo(x,w,h,t){const b=A.bg2;if(!ok(b)||!ok(A.path)){x.fillStyle='#4f9a55';x.fillRect(0,0,w,h);return}const s=w/b.naturalWidth;x.drawImage(b,0,-b.naturalHeight*s*.52,w,b.naturalHeight*s);const z=w/400,c=t%6.4;x.save();x.scale(z,z);const y=h/z-52,gx=212;x.save();const m=M.path,p=A.path;for(const[q,r]of[[-5,gx-46],[gx+46,405]]){x.save();x.beginPath();x.rect(q,y-60,r-q,140);x.clip();x.drawImage(p,-60,y-m[1]*m[2],p.naturalWidth*m[2],p.naturalHeight*m[2]);x.restore()}spr(x,'cap',gx-61,y);spr(x,'cap',gx+61,y,{flip:true});x.restore();
+ const T0=1.25,a=c<T0?0:c<T0+.35?(c-T0)/.35:c<5.4?1:Math.max(0,1-(c-5.4)*2),g={x:gx,y,d:1,f:0,st:a>=1?'down':'drop',a,bn:Math.max(0,1-(c-T0-.35)*2.6),hold:2};drawLog(x,g,{w:[],gap:180},t);for(let i=0;i<3;i++){const X=c*66-10-i*42+36;swami(x,Math.floor(X/6.6+80)%8,X,y+(i%2?2:-1),{v:i})}if(c<T0+.3&&c>.25)hand(x,gx+44,y-66,t*1.3+.2);x.restore()}
+let LT=0;
+const api=AG.game({key:'sabarigiri-climb',art:PIC(14),L,W,H,demo,demoH:300,bokeh:false,endDelay:300,video:{en:'1Zo3yL76uYg',kn:'1Zo3yL76uYg',ta:'1Zo3yL76uYg',te:'1Zo3yL76uYg'},music:{sa:155.56,scale:[0,2,4,7,9,12,14,16],tempo:.8},
+ init(S,a){S.ck=0;S.w=[];HT='';openMap(S)},start(S,a){if(!total())story(S,0);else openMap(S)},lang(S){HT='';hud(S)},
+ down(p,S,a){if(!S.run||DK.isOpen())return;if(S.mode==='play'){if(Math.hypot(p.x-34,p.y-36)<34){DK.tone(520,.1,'triangle',.05);openMap(S,S.n);return}if(S.rite){if(Math.hypot(p.x-W/2,p.y-H*.52)<120)riteGo(S);return}tap(p,S,a)}
+  else{let b=-1,bd=52;NODE.forEach((q,n)=>{const d=Math.hypot(p.x-q.x,p.y-q.y+8);if(d<bd){bd=d;b=n}});if(b>=0&&b<=opened()){DK.chime(b%8);begin(S,b)}else if(b>=0)snd.no()}},
+ update(dt,S,a){if(DK.isOpen()||S.mode!=='play')return;if(S.intro>0){S.intro-=dt;return}S.tt=teach(S);S.slow+=((S.tt?.05:1)-S.slow)*Math.min(1,dt*11);
+  if(S.end){S.end+=dt;for(const w of S.w){w.t+=dt;if(w.st==='in'&&w.t>1.3)w.st='done'}if(S.stars){if(S.end>1.5&&!S.rite)S.rite={t:0}}else if(S.end>1.6&&!S.shown){S.shown=1;sheet(S,a)}}else step(S,dt*S.slow,a)},
+ draw(cx,t0,S,a){const now=performance.now()/1000,dt=DK.isOpen()&&!S.end?0:Math.min(.05,now-LT);LT=now;S.ck+=dt;const t=S.ck;if(S.mode==='map'){drawMap(cx,S,t,dt);return}
+  S.shake=Math.max(0,S.shake-dt*3);cx.save();if(S.shake)cx.translate(Math.sin(t*70)*5*S.shake,Math.cos(t*83)*4*S.shake);
+  if(!S.st)S.st=still(S,cx.canvas);if(!S.st){cx.fillStyle='#4f9a55';cx.fillRect(0,0,W,H);cx.restore();return}cx.drawImage(S.st,0,0,W,H);
+  templeDraw(cx,S,t,dt);for(const g of S.th){if(g.k==='boat')drawBoat(cx,g,S,t);else if(g.k==='fire')drawFire(cx,g,S,t);else if(g.k==='log')drawLog(cx,g,S,t);else if(g.k==='rope')drawRope(cx,g,S,t);else if(g.k==='cave')drawCaveBack(cx,g,t);else if(g.k==='ele')drawEle(cx,g,S,t);else if(g.k==='monkey')drawMonkey(cx,g,S,t)}
+  for(const q of S.peel)drawPeel(cx,q,S,t);
+  for(let i=S.w.length-1;i>=0;i--)if(S.w[i].st!=='fall')drawW(cx,S.w[i],S,t);
+  for(const g of S.th){if(g.k==='boat')drawBoat(cx,g,S,t,1);else if(g.k==='cave')drawCaveFront(cx,g,S,t);else if(g.k==='spring')drawSpring(cx,g,S,t)}
+  for(const r of S.rocks)rockDraw(cx,r,S,t);
+  for(const w of S.w)if(w.st==='fall')drawW(cx,w,S,t);for(const q of S.fly)firefly(cx,q,t);mist(cx,S,t);air(cx,S,t);night(cx,S,t);fxDraw(cx,S,dt*(S.tt?.3:1));
+  for(const s of S.say){s.t+=dt;const u=Math.min(1,s.t*6,(s.l-s.t)*4);if(u>0&&!S.tt)plate(cx,s.s,s.w.x,s.w.y-HS*s.w.s-22,20,{a:u,tail:cl(s.w.x,24,W-24)})}S.say=S.say.filter(s=>s.t<s.l);
+  if(S.time<10&&!S.end){const v=cx.createRadialGradient(W/2,H/2,H*.3,W/2,H/2,H*.7);v.addColorStop(0,'rgba(30,8,40,0)');v.addColorStop(1,`rgba(30,8,40,${.5*(1-Math.max(0,S.time)/10)})`);cx.fillStyle=v;cx.fillRect(0,0,W,H);const s=Math.ceil(S.time);if(s!==S.sec&&s<=5&&s>0){S.sec=s;snd.tick()}}
+  conchBtn(cx,S,t);if(S.rite)rite(cx,S,t,dt,a);lampBar(cx,S,t,dt);mapBtn(cx);if(S.intro>0)banner(cx,S,t);if(S.tt)hand(cx,S.tt.x,S.tt.y,t,T(C[S.tt.c]));cx.restore()}});
+function banner(cx,S,t){const u=S.intro,a=Math.min(1,u*4,(1.5-u)*5);if(a<=0)return;cx.save();cx.globalAlpha=a;const y=H*.42,k=.9+.1*ease((1.5-u)*5);cx.translate(W/2,y);cx.scale(k,k);cx.fillStyle='rgba(28,16,58,.92)';cx.beginPath();cx.roundRect(-206,-58,412,120,28);cx.fill();cx.lineWidth=3;cx.strokeStyle='#ffd35a';cx.stroke();{const p=T(RD[S.n].n);let q=36;cx.font='800 36px '+AG.FONT;const v=cx.measureText(p).width;if(v>380)q=36*380/v;AG.text(cx,p,0,-10,q,'#ffe08a',{lw:0})}const s=fill(C.goal,{l:S.n+1,n:S.L.need});let z=21;cx.font='800 21px '+AG.FONT;const w=cx.measureText(s).width;if(w>376)z=21*376/w;AG.text(cx,s,0,34,z,'#fff',{lw:0});cx.restore()}
+/* "Start again" in the pause sheet restarts the level at once */
+{const b=document.getElementById('newgame'),old=b.onclick;b.onclick=()=>{const S=api.S;if(S&&S.run&&!S.over&&S.mode==='play')load(S,S.n);else old()}}
+/* sharp picture on phones: more pixels behind the same 480-wide drawing */
+(function(){const cv=document.getElementById('cv'),b=cv.parentNode.getBoundingClientRect(),k=Math.min(b.width/W,b.height/H)||1,q=Math.min(2,Math.max(1,(devicePixelRatio||1)*k));cv.width=Math.round(W*q);cv.height=Math.round(H*q);api.cx.setTransform(cv.width/W,0,0,cv.height/H,0,0);api.cx.imageSmoothingQuality='high'})();
+/* test helpers (used only by our own checking script): what would a careful player tap now? */
+window.__want=S=>{const o=[];if(S.end||S.intro>0)return o;S.w.forEach(w=>{if(w.st==='tired')o.push(['tired'+w.id,w.x,w.y-34])});for(const g of S.th){if(g.k==='fire'&&g.fu<.46)o.push(['fire'+(g.fu>0),g.x,g.y-30]);if(g.k==='boat'&&g.bs==='dock'&&g.n&&(g.n>2||!S.w.some(w=>w.f===g.f&&w.st==='walk'&&(g.x-w.x)*g.d>0&&(g.x-w.x)*g.d<BW/2+120)))o.push(['boat'+g.n,g.px,g.y-24])}S.rocks.forEach(r=>{if(r.st==='roll'&&!r.drop&&S.w.some(w=>w.f===r.f&&w.st==='walk'&&(w.x-r.x)*r.d>0&&(w.x-r.x)*r.d<(r.b?260:170)))o.push(['rock'+r.id+'.'+r.hp,r.x+r.d*6,r.y])});S.w.forEach(w=>{if(w.st==='sit'&&w.t>.3)o.push(['sit'+w.id,w.x,w.y-30])});S.fly.forEach(q=>{if(q.st==='on'&&q.x>40&&q.x<W-40)o.push(['fly'+q.id,q.x+q.vx*.06,q.y])});S.peel.forEach(q=>{if(q.st==='lie')o.push(['peel'+q.id,q.x,S.fy[q.f]-8])});
+ for(const g of S.th){const n=q=>LEAD(S,g,q);if(g.k==='log'&&g.st==='up'&&n(GW/2+75))o.push(['log'+g.n,g.x,g.y-34]);if(g.k==='cave'&&g.lit<1.2&&(n(CW+50)||S.w.some(w=>w.f===g.f&&Math.abs(w.x-g.x)<CW)))o.push(['cave'+g.n,g.x,g.y-56]);if(g.k==='rope'&&g.st!=='down'&&n(RW/2+130)&&g.to<1)o.push(['rope'+g.n+'.'+Math.round(g.to*3),g.x,g.y-S.gap*.45]);if(g.k==='ele'&&g.st==='block'&&g.ban>=1&&n(ES+50))o.push(['ele'+g.n,bx(g),g.y-S.gap*.6]);
+  if(g.k==='spring'&&S.cool<=0&&!(S.hold>0)){const c=(g.tm+(g.ph||0))%g.per,to=g.per-g.on-c,lead=S.w.filter(w=>w.f===g.f&&w.st==='walk'&&(g.x-w.x)*g.d>25&&(g.x-w.x)*g.d<62),inn=S.w.some(w=>w.f===g.f&&w.st==='walk'&&Math.abs(w.x-g.x)<=25);if(lead.length&&!inn&&(to<1.1))o.push(['conch'+g.n+Math.floor(g.tm/g.per),CX,CY])}}return o};
+window.__load=n=>{const S=api.S;load(S,n);S.run=true};
+/* plays a level without drawing, as fast as it can */
+window.__sim=(n,react,miss)=>{const S=api.S;load(S,n);S.intro=0;S.run=true;const pend={},L1=[],dt=1/60;let last=-9;for(let i=0;i<60*150&&!S.end;i++){S.tt=teach(S);S.slow+=((S.tt?.05:1)-S.slow)*Math.min(1,dt*11);step(S,dt*S.slow,api);const w=window.__want(S),ids={};w.forEach(q=>ids[q[0]]=1);for(const k in pend)if(!ids[k])delete pend[k];const now=i*dt;for(const q of w){if(pend[q[0]]==null)pend[q[0]]=Math.random()<(miss||0)?now+1.6:now;else if(now-pend[q[0]]>=react&&now-last>.22){last=now;tap({x:q[1],y:q[2]},S,api);delete pend[q[0]];L1.push([+S.t1.toFixed(1),q[0]]);break}}}
+ const g=L1.map((q,i)=>i?q[0]-L1[i-1][0]:0);const r={n:n+1,got:S.got,tot:S.tot,need:S.L.need,st:S.stars,left:Math.round(S.time),t1:Math.round(S.t1),falls:S.falls,taps:L1.length,each:+(S.t1/L1.length).toFixed(1),gap:+Math.max(...g).toFixed(1)};openMap(S);return r};
+
+/* plays on by itself for some seconds without drawing, then hands back to the screen (for pictures) */
+window.__ff=(sec,react)=>{const S=api.S,pend={},dt=1/60;react=react||.35;S.intro=0;let last=-9;for(let i=0;S.t1<sec&&!S.end&&i<9000;i++){S.tt=teach(S);S.slow+=((S.tt?.05:1)-S.slow)*Math.min(1,dt*11);step(S,dt*S.slow,api);const w=window.__want(S),ids={},now=i*dt;w.forEach(q=>ids[q[0]]=1);for(const k in pend)if(!ids[k])delete pend[k];for(const q of w){if(pend[q[0]]==null)pend[q[0]]=now;else if(now-pend[q[0]]>=react&&now-last>.22){last=now;tap({x:q[1],y:q[2]},S,api);delete pend[q[0]];break}}}S.fx=[];S.say=[];S.bump=0};
+window.__node=n=>NODE[n];
 </script>
 <footer class="wow-foot"><div class="wf-in">
 <a class="wf-brand" href="index.html"><img src="img/wow_logo.png" alt=""><span><b>World of Wonders Studio</b><small>Music · Stories · Creation · Inspiration</small></span></a>

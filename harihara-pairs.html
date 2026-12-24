@@ -4,16 +4,21 @@
 <meta charset="utf-8">
 <title>Harihara Pairs · World of Wonders</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Harihara Pairs: a free Ayyappa season memory game by World of Wonders Studio. Turn the cards and match the symbols of Hari (Vishnu), Hara (Shiva) and their son Ayyappa, and learn what each one means. English, Kannada, Tamil and Telugu.">
+<meta name="description" content="Harihara Pairs: a free Ayyappa season sorting game by World of Wonders Studio. Send the symbols of Hari (Vishnu), Hara (Shiva) and their son Ayyappa to the right temple gate, and learn what each one means. 18 levels. English, Kannada, Tamil and Telugu.">
 <meta property="og:title" content="Harihara Pairs · free Ayyappa game">
-<meta property="og:description" content="Conch, trident, crescent moon, tiger… match the symbols of Hari, Hara and Ayyappa. Swamiye Sharanam!">
+<meta property="og:description" content="Conch, trident, crescent moon, tiger… sort the symbols of Hari, Hara and Ayyappa. Swamiye Sharanam!">
 <meta property="og:image" content="https://worldofwondersstudio.com/img/games/harihara-pairs.jpg">
 <link rel="canonical" href="https://worldofwondersstudio.com/harihara-pairs.html">
 <link rel="icon" href="img/wow_logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Baloo+Tamma+2:wght@600;800&family=Baloo+Thambi+2:wght@600;800&family=Baloo+Tammudu+2:wght@600;800&family=Mukta:wght@400;600;700&display=swap">
+<link rel="preload" as="image" href="img/harihara-pairs/bg.jpg">
 <link rel="stylesheet" href="dasara.css?v=1">
 <link rel="stylesheet" href="family.css?v=20261105c">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rozha+One&display=swap">
+<link rel="stylesheet" href="wow2.css?v=1">
+<link rel="stylesheet" href="wow2-map.css?v=1">
+
 <style>
 :root{--display:"Baloo 2","Baloo Tamma 2","Baloo Thambi 2","Baloo Tammudu 2",system-ui,sans-serif}
 body{background:linear-gradient(rgba(18,10,40,.8),rgba(18,10,40,.94)),url(img/ayyappa/kid_prayer.jpg) center/cover fixed}
@@ -24,9 +29,12 @@ body{background:linear-gradient(rgba(18,10,40,.8),rgba(18,10,40,.94)),url(img/ay
 #hud{margin-bottom:10px}
 </style>
 <script src="dasara-kit.js?v=6"></script><script src="ayy-kit.js?v=7"></script><script src="ayy-game.js?v=1"></script>
+<script>window.W2={"key": "harihara-pairs-sort", "poster": "img/harihara-pairs/bg.jpg", "bg": "img/harihara-pairs/bg3.jpg", "focus": "50% 20%", "tall": 1, "ar": "480/900", "icons": ["img/harihara-pairs/ic_flick.webp", "img/harihara-pairs/gate_ayy.webp", "img/harihara-pairs/ic_lamp.webp"], "hero": [["img/harihara-pairs/gate_hari.webp", "left:calc(50% - min(47vw,206px));top:15.5%;width:min(33vw,146px);filter:drop-shadow(0 16px 20px #0009)"], ["img/harihara-pairs/gate_hara.webp", "left:calc(50% + min(14vw,60px));top:15.5%;width:min(33vw,146px);filter:drop-shadow(0 16px 20px #0009)"], ["img/harihara-pairs/gate_ayy.webp", "left:50%;top:10.5%;width:min(40vw,176px);transform:translateX(-50%);filter:drop-shadow(0 16px 20px #0009)"], ["img/harihara-pairs/o0.webp", "left:calc(50% - min(38vw,166px));top:37%;width:min(13vw,56px);filter:drop-shadow(0 16px 20px #0009)", "w2-float"], ["img/harihara-pairs/o3.webp", "left:calc(50% + min(27vw,118px));top:36.5%;width:min(10vw,44px);filter:drop-shadow(0 16px 20px #0009)", "w2-float"], ["img/harihara-pairs/o6.webp", "left:calc(50% - min(9vw,38px));top:38.5%;width:min(18vw,78px);filter:drop-shadow(0 16px 20px #0009)", "w2-float"]], "hook": {"en": "Flick each sacred symbol to its gate: Hari, Hara or Ayyappa.", "kn": "ಪ್ರತಿ ಪವಿತ್ರ ಚಿಹ್ನೆಯನ್ನು ಅದರ ಬಾಗಿಲಿಗೆ ಸರಿಸಿ: ಹರಿ, ಹರ ಅಥವಾ ಅಯ್ಯಪ್ಪ.", "ta": "ஒவ்வொரு புனிதச் சின்னத்தையும் அதன் வாசலுக்குத் தள்ளுங்கள்: ஹரி, ஹரன் அல்லது ஐயப்பன்.", "te": "ప్రతి పవిత్ర చిహ్నాన్ని దాని ద్వారానికి పంపండి: హరి, హర లేదా అయ్యప్ప."}};if(innerWidth/innerHeight>=1.2)delete W2.tall</script>
+<script src="wow2.js?v=1"></script>
+<script src="wow2-map.js?v=1"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Harihara Pairs", "url": "https://worldofwondersstudio.com/harihara-pairs.html", "genre": ["Puzzle", "Educational"], "gamePlatform": "Web browser", "inLanguage": ["en", "kn", "ta", "te"], "isAccessibleForFree": true, "audience": {"@type": "Audience", "audienceType": "Children and families"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "Ayyappa season games"}, "publisher": {"@id": "https://worldofwondersstudio.com/#org"}}</script>
 <script>window.WOW_REG_LATER=1</script><script src="reg.js?v=3"></script>
-<link rel="stylesheet" href="/cursor-wow.css?v=6"></head>
+<link rel="stylesheet" href="/cursor-wow.css?v=6"><style>.w2-poster h2{padding-top:.2em!important}.w2 .hud{flex-wrap:nowrap!important}.w2 .hud span{white-space:nowrap}.w2-sheet.w2-end{align-items:start}.wc-a img{filter:drop-shadow(0 6px 8px #0007)}</style></head>
 <body>
 <a class="wow-top" href="index.html" aria-label="World of Wonders home"><img src="img/wow_banner.jpg?v=2" alt="World of Wonders · Music · Stories · Creation · Inspiration"></a>
 <header class="top">
@@ -38,7 +46,7 @@ body{background:linear-gradient(rgba(18,10,40,.8),rgba(18,10,40,.94)),url(img/ay
 </header>
 <main class="wrap">
  <div class="hud" id="hud"></div>
- <div class="stage"><canvas id="cv" width="480" height="760" aria-label="Harihara Pairs"></canvas></div>
+ <div class="stage"><canvas id="cv" width="480" height="900" aria-label="Harihara Pairs"></canvas></div>
  <div class="toast2" id="tip" aria-live="polite"></div>
 </main>
 <p class="by">A game by <a href="https://www.youtube.com/@WorldofWondersstudio" target="_blank" rel="noopener">World of Wonders</a> Studio · for the Sabarimala season · Swamiye Sharanam Ayyappa</p>
@@ -73,39 +81,230 @@ const L={
  endP:{en:'Ayyappa brings together Vishnu and Shiva, and at Sabarimala people of every background stand together as equals. Every pilgrim is called Swami, and so is Ayyappa.',kn:'ಅಯ್ಯಪ್ಪ ವಿಷ್ಣು-ಶಿವರನ್ನು ಒಂದುಗೂಡಿಸುತ್ತಾನೆ. ಶಬರಿಮಲೆಯಲ್ಲಿ ಎಲ್ಲ ಹಿನ್ನೆಲೆಯ ಜನರೂ ಸಮಾನರು. ಪ್ರತಿ ಭಕ್ತನನ್ನೂ ಸ್ವಾಮಿ ಎನ್ನುತ್ತಾರೆ, ಅಯ್ಯಪ್ಪನನ್ನೂ ಸ್ವಾಮಿ ಎನ್ನುತ್ತಾರೆ.',ta:'ஐயப்பன் விஷ்ணுவையும் சிவனையும் இணைக்கிறார். சபரிமலையில் எல்லாப் பின்னணி மக்களும் சமமாக நிற்கிறார்கள். ஒவ்வொரு பக்தரும் சாமி, ஐயப்பனும் சாமி.',te:'అయ్యప్ప విష్ణు శివులను కలుపుతాడు. శబరిమలలో అన్ని నేపథ్యాల ప్రజలూ సమానులు. ప్రతి భక్తుడూ స్వామి, అయ్యప్పా స్వామి.'},
  shareText:{en:'I matched all the symbols of Hari, Hara and Ayyappa! Try it, Swamiye Sharanam:',kn:'ನಾನು ಹರಿ, ಹರ, ಅಯ್ಯಪ್ಪನ ಎಲ್ಲ ಚಿಹ್ನೆಗಳ ಜೋಡಿ ಹುಡುಕಿದೆ! ನೀವೂ ಆಡಿ, ಸ್ವಾಮಿಯೇ ಶರಣಂ:',ta:'நான் ஹரி, ஹரன், ஐயப்பனின் எல்லாச் சின்னங்களையும் பொருத்தினேன்! நீங்களும் விளையாடுங்கள், சுவாமியே சரணம்:',te:'నేను హరి, హర, అయ్యప్ప చిహ్నాలన్నీ జతచేశాను! మీరూ ఆడండి, స్వామియే శరణం:'}
 };
-const W=480,H=760,BOARDS=[[3,4,6],[4,5,10]];
-const COL={hari:['#2a5aa8','#163266'],hara:['#5a5a6a','#2a2a36'],ayy:['#b8742a','#6a3a10']};
-function deal(S,b){const [c,r,np]=BOARDS[b];S.b=b;S.c=c;S.r=r;const pick=SYM.map((s,i)=>i).sort(()=>Math.random()-.5).slice(0,np);let cards=[];pick.forEach(i=>{cards.push({s:i,flip:0,open:false,done:false});cards.push({s:i,flip:0,open:false,done:false})});
- cards.sort(()=>Math.random()-.5);S.cards=cards;S.sel=[];S.found=0;S.np=np;const cw=Math.min(100,(W-60)/c),chh=Math.min(126,(560)/r);S.cw=cw;S.ch=chh;S.ox=(W-c*cw)/2;S.oy=140+(560-r*chh)/2}
-function card(cx,C,x,y,w,h,t){const f=C.flip,sx=Math.abs(Math.cos(f*Math.PI)),front=f>.5;cx.save();cx.translate(x+w/2,y+h/2);cx.scale(Math.max(.02,sx),1);
- const sh=cx.createRadialGradient(0,8,4,0,8,w*.7);sh.addColorStop(0,'rgba(0,0,0,.4)');sh.addColorStop(1,'rgba(0,0,0,0)');cx.fillStyle=sh;cx.fillRect(-w/2,-h/2+8,w,h);
- if(!front){const g=cx.createLinearGradient(-w/2,-h/2,w/2,h/2);g.addColorStop(0,'#6a1a2a');g.addColorStop(1,'#2a0a14');cx.fillStyle=g;cx.beginPath();cx.roundRect(-w/2+4,-h/2+4,w-8,h-8,12);cx.fill();
-  cx.strokeStyle='#e8b84a';cx.lineWidth=2.5;cx.beginPath();cx.roundRect(-w/2+9,-h/2+9,w-18,h-18,9);cx.stroke();
-  cx.strokeStyle='rgba(232,184,74,.7)';cx.lineWidth=1.5;for(let k=0;k<8;k++){cx.save();cx.rotate(k*Math.PI/4);cx.beginPath();cx.ellipse(0,-12,5,12,0,0,6.283);cx.stroke();cx.restore()}cx.fillStyle='#e8b84a';cx.beginPath();cx.arc(0,0,4,0,6.283);cx.fill()}
- else{const s=SYM[C.s],c=COL[s.o];const g=cx.createLinearGradient(0,-h/2,0,h/2);g.addColorStop(0,'#fff8e6');g.addColorStop(1,'#efd9a8');cx.fillStyle=g;cx.beginPath();cx.roundRect(-w/2+4,-h/2+4,w-8,h-8,12);cx.fill();
-  cx.strokeStyle=C.done?'#e8a92e':c[0];cx.lineWidth=C.done?4:3;cx.stroke();cx.fillStyle=c[0];cx.beginPath();cx.roundRect(-w/2+4,h/2-26,w-8,22,[0,0,12,12]);cx.fill();
-  cx.font=`${Math.round(w*.48)}px "Apple Color Emoji","Segoe UI Emoji",sans-serif`;cx.textAlign='center';cx.textBaseline='middle';cx.fillText(s.i,0,-10);
-  cx.font=`700 12px ${AG.FONT}`;cx.fillStyle='#fff';cx.fillText(T(ORIG[s.o]),0,h/2-15);
-  if(C.done){cx.save();cx.globalCompositeOperation='lighter';cx.fillStyle=`rgba(255,220,130,${.12+.08*Math.sin(t*4)})`;cx.beginPath();cx.roundRect(-w/2+4,-h/2+4,w-8,h-8,12);cx.fill();cx.restore()}}
+/* ---------- words of the sorting game (en, kn, ta, te) ---------- */
+const X={
+ worlds:[{en:'Temple courtyard',kn:'ದೇವಸ್ಥಾನದ ಅಂಗಳ',ta:'கோயில் முற்றம்',te:'గుడి ప్రాంగణం'},{en:'Hall of lamps',kn:'ದೀಪಗಳ ಮಂಟಪ',ta:'விளக்கு மண்டபம்',te:'దీపాల మండపం'},{en:'Golden shrine',kn:'ಚಿನ್ನದ ಗುಡಿ',ta:'பொன் கோயில்',te:'బంగారు గుడి'}],
+ cards:{en:'Cards',kn:'ಕಾರ್ಡ್',ta:'அட்டை',te:'కార్డులు'},score:{en:'Score',kn:'ಅಂಕ',ta:'மதிப்பெண்',te:'స్కోరు'},
+ g1:{en:'Sort all the cards',kn:'ಎಲ್ಲ ಕಾರ್ಡ್‌ಗಳನ್ನು ಸರಿಯಾದ ಬಾಗಿಲಿಗೆ ಕಳಿಸಿ',ta:'எல்லா அட்டைகளையும் சரியான வாசலுக்கு அனுப்புங்கள்',te:'అన్ని కార్డులనూ సరైన ద్వారానికి పంపండి'},
+ g2:{en:'No more than 1 mistake',kn:'ಒಂದಕ್ಕಿಂತ ಹೆಚ್ಚು ತಪ್ಪು ಬೇಡ',ta:'ஒரு தவறுக்கு மேல் கூடாது',te:'ఒకటి కంటే ఎక్కువ తప్పులు వద్దు'},
+ g3:{en:n=>`Score ${n}`,kn:n=>`${n} ಅಂಕ ಗಳಿಸಿ`,ta:n=>`${n} மதிப்பெண் எடுங்கள்`,te:n=>`${n} స్కోరు సాధించండి`},
+ line:{en:'Flick each card to its gate, or tap the gate.',kn:'ಪ್ರತಿ ಕಾರ್ಡನ್ನು ಅದರ ಬಾಗಿಲ ಕಡೆ ಸರಿಸಿ, ಇಲ್ಲವೇ ಬಾಗಿಲು ಮುಟ್ಟಿ.',ta:'ஒவ்வொரு அட்டையையும் அதன் வாசலுக்குத் தள்ளுங்கள், அல்லது வாசலைத் தொடுங்கள்.',te:'ప్రతి కార్డును దాని ద్వారం వైపు నెట్టండి, లేదా ద్వారాన్ని తాకండి.'},
+ newS:{en:'New symbols join the pack. You will see what they mean first.',kn:'ಹೊಸ ಚಿಹ್ನೆಗಳು ಬಂದಿವೆ. ಮೊದಲು ಅವುಗಳ ಅರ್ಥ ತಿಳಿಯಿರಿ.',ta:'புதிய சின்னங்கள் வந்துள்ளன. முதலில் அவற்றின் பொருளைப் பாருங்கள்.',te:'కొత్త చిహ్నాలు వచ్చాయి. ముందు వాటి అర్థం తెలుసుకోండి.'},
+ new1:{en:'A new symbol joins the pack. You will see what it means first.',kn:'ಹೊಸ ಚಿಹ್ನೆ ಬಂದಿದೆ. ಮೊದಲು ಅದರ ಅರ್ಥ ತಿಳಿಯಿರಿ.',ta:'புதிய சின்னம் வந்துள்ளது. முதலில் அதன் பொருளைப் பாருங்கள்.',te:'కొత్త చిహ్నం వచ్చింది. ముందు దాని అర్థం తెలుసుకోండి.'},
+ mid:{en:'The middle gate opens! It is Ayyappa\'s gate.',kn:'ನಡುವಿನ ಬಾಗಿಲು ತೆರೆಯಿತು! ಅದು ಅಯ್ಯಪ್ಪನ ಬಾಗಿಲು.',ta:'நடு வாசல் திறந்தது! அது ஐயப்பனின் வாசல்.',te:'మధ్య ద్వారం తెరుచుకుంది! అది అయ్యప్ప ద్వారం.'},
+ tap:{en:'Tap to send it to its gate',kn:'ಅದರ ಬಾಗಿಲಿಗೆ ಕಳಿಸಲು ಮುಟ್ಟಿ',ta:'அதன் வாசலுக்கு அனுப்பத் தொடுங்கள்',te:'దాని ద్వారానికి పంపడానికి తాకండి'},
+ closed:{en:'This gate is still closed',kn:'ಈ ಬಾಗಿಲು ಇನ್ನೂ ಮುಚ್ಚಿದೆ',ta:'இந்த வாசல் இன்னும் மூடியுள்ளது',te:'ఈ ద్వారం ఇంకా మూసి ఉంది'},
+ gold:{t:{en:'Golden cards',kn:'ಚಿನ್ನದ ಕಾರ್ಡ್‌ಗಳು',ta:'தங்க அட்டைகள்',te:'బంగారు కార్డులు'},p:{en:'A golden card gives double points. Five right cards in a row double them again!',kn:'ಚಿನ್ನದ ಕಾರ್ಡ್‌ಗೆ ಎರಡು ಪಟ್ಟು ಅಂಕ. ಸತತ ಐದು ಸರಿಯಾದರೆ ಮತ್ತೆ ಎರಡು ಪಟ್ಟು!',ta:'தங்க அட்டைக்கு இரட்டை மதிப்பெண். தொடர்ந்து ஐந்து சரியானால் மீண்டும் இரட்டை!',te:'బంగారు కార్డుకు రెట్టింపు స్కోరు. వరుసగా ఐదు సరైతే మళ్ళీ రెట్టింపు!'}},
+ two:{t:{en:'Hari and Hara together',kn:'ಹರಿ ಮತ್ತು ಹರ ಒಟ್ಟಿಗೆ',ta:'ஹரியும் ஹரனும் சேர்ந்து',te:'హరి హరులు కలిసి'},p:{en:'A symbol of Hari and a symbol of Hara on one card? Ayyappa is their son: send it to the middle gate.',kn:'ಒಂದೇ ಕಾರ್ಡಿನಲ್ಲಿ ಹರಿಯ ಚಿಹ್ನೆ ಮತ್ತು ಹರನ ಚಿಹ್ನೆ? ಅಯ್ಯಪ್ಪ ಅವರ ಮಗ: ನಡುವಿನ ಬಾಗಿಲಿಗೆ ಕಳಿಸಿ.',ta:'ஒரே அட்டையில் ஹரியின் சின்னமும் ஹரனின் சின்னமுமா? ஐயப்பன் அவர்களின் மகன்: நடு வாசலுக்கு அனுப்புங்கள்.',te:'ఒకే కార్డులో హరి చిహ్నం, హరుని చిహ్నం ఉన్నాయా? అయ్యప్ప వారి కుమారుడు: మధ్య ద్వారానికి పంపండి.'}},
+ turn:{t:{en:'Hidden cards',kn:'ಮುಚ್ಚಿದ ಕಾರ್ಡ್‌ಗಳು',ta:'மறைந்த அட்டைகள்',te:'దాగిన కార్డులు'},p:{en:'Some cards come face down. Wait for them to turn, then be quick!',kn:'ಕೆಲವು ಕಾರ್ಡ್‌ಗಳು ಕವುಚಿ ಬರುತ್ತವೆ. ತಿರುಗುವವರೆಗೆ ಕಾಯಿರಿ, ಆಮೇಲೆ ಬೇಗ ಕಳಿಸಿ!',ta:'சில அட்டைகள் கவிழ்ந்து வரும். திரும்பும் வரை காத்திருந்து, பிறகு வேகமாக அனுப்புங்கள்!',te:'కొన్ని కార్డులు బోర్లా వస్తాయి. తిరిగే వరకు ఆగి, తర్వాత త్వరగా పంపండి!'}},
+ word:{t:{en:'Cards with words',kn:'ಹೆಸರಿನ ಕಾರ್ಡ್‌ಗಳು',ta:'பெயர் அட்டைகள்',te:'పేర్ల కార్డులు'},p:{en:'Some cards show only the name. Read it and think of the picture.',kn:'ಕೆಲವು ಕಾರ್ಡ್‌ಗಳಲ್ಲಿ ಹೆಸರು ಮಾತ್ರ ಇದೆ. ಓದಿ, ಚಿತ್ರ ನೆನಪಿಸಿಕೊಳ್ಳಿ.',ta:'சில அட்டைகளில் பெயர் மட்டும் இருக்கும். படித்து, படத்தை நினைத்துப் பாருங்கள்.',te:'కొన్ని కార్డుల మీద పేరు మాత్రమే ఉంటుంది. చదివి బొమ్మను గుర్తు చేసుకోండి.'}},
+ swap:{t:{en:'Gates that move',kn:'ಜಾಗ ಬದಲಿಸುವ ಬಾಗಿಲುಗಳು',ta:'இடம் மாறும் வாசல்கள்',te:'చోటు మారే ద్వారాలు'},p:{en:'The gates of Hari and Hara change places now and then. Look at the names!',kn:'ಹರಿ ಮತ್ತು ಹರನ ಬಾಗಿಲುಗಳು ಆಗಾಗ ಜಾಗ ಬದಲಿಸುತ್ತವೆ. ಹೆಸರು ನೋಡಿ!',ta:'ஹரி, ஹரன் வாசல்கள் அவ்வப்போது இடம் மாறும். பெயர்களைப் பாருங்கள்!',te:'హరి, హరుల ద్వారాలు అప్పుడప్పుడు చోటు మారతాయి. పేర్లు చూడండి!'}},
+ none:{t:{en:'Empty cards',kn:'ಖಾಲಿ ಕಾರ್ಡ್‌ಗಳು',ta:'காலி அட்டைகள்',te:'ఖాళీ కార్డులు'},p:{en:'An empty card belongs to no gate. Flick it down, or let it go.',kn:'ಖಾಲಿ ಕಾರ್ಡ್ ಯಾವ ಬಾಗಿಲಿಗೂ ಸೇರದು. ಕೆಳಗೆ ಸರಿಸಿ, ಅಥವಾ ಸುಮ್ಮನೆ ಬಿಡಿ.',ta:'காலி அட்டை எந்த வாசலுக்கும் சேராது. கீழே தள்ளுங்கள், அல்லது விட்டுவிடுங்கள்.',te:'ఖాళీ కార్డు ఏ ద్వారానికీ చెందదు. కిందికి నెట్టండి, లేదా వదిలేయండి.'}},
+ dark:{t:{en:'Shadow cards',kn:'ನೆರಳಿನ ಕಾರ್ಡ್‌ಗಳು',ta:'நிழல் அட்டைகள்',te:'నీడ కార్డులు'},p:{en:'Some cards show only a shadow. Can you tell what it is?',kn:'ಕೆಲವು ಕಾರ್ಡ್‌ಗಳಲ್ಲಿ ನೆರಳು ಮಾತ್ರ ಇದೆ. ಅದು ಏನೆಂದು ಹೇಳಬಲ್ಲಿರಾ?',ta:'சில அட்டைகளில் நிழல் மட்டும் இருக்கும். அது என்னவென்று சொல்ல முடியுமா?',te:'కొన్ని కార్డుల మీద నీడ మాత్రమే ఉంటుంది. అది ఏమిటో చెప్పగలరా?'}},
+ mix:{t:{en:'Everything together',kn:'ಎಲ್ಲವೂ ಒಟ್ಟಿಗೆ',ta:'எல்லாம் சேர்ந்து',te:'అన్నీ కలిసి'},p:{en:'Shadows, pairs and moving gates in one level. Stay calm!',kn:'ನೆರಳು, ಜೋಡಿ, ಜಾಗ ಬದಲಿಸುವ ಬಾಗಿಲು: ಎಲ್ಲವೂ ಒಂದೇ ಹಂತದಲ್ಲಿ. ಶಾಂತವಾಗಿ ಆಡಿ!',ta:'நிழல்கள், ஜோடிகள், இடம் மாறும் வாசல்கள்: எல்லாம் ஒரே நிலையில். அமைதியாக ஆடுங்கள்!',te:'నీడలు, జంటలు, చోటు మారే ద్వారాలు: అన్నీ ఒకే స్థాయిలో. ప్రశాంతంగా ఆడండి!'}},
+ fast:{t:{en:'Quick hands',kn:'ಚುರುಕು ಕೈಗಳು',ta:'வேகமான கைகள்',te:'చురుకైన చేతులు'},p:{en:'The cards come faster now. How long can your streak grow?',kn:'ಈಗ ಕಾರ್ಡ್‌ಗಳು ಬೇಗ ಬರುತ್ತವೆ. ಸತತ ಎಷ್ಟು ಸರಿ ಮಾಡಬಲ್ಲಿರಿ?',ta:'இப்போது அட்டைகள் வேகமாக வரும். தொடர்ந்து எத்தனை சரியாகச் செய்வீர்கள்?',te:'ఇప్పుడు కార్డులు వేగంగా వస్తాయి. వరుసగా ఎన్ని సరిగ్గా చేయగలరు?'}},
+ last:{t:{en:'The great festival',kn:'ಮಹಾ ಉತ್ಸವ',ta:'பெருந்திருவிழா',te:'మహా ఉత్సవం'},p:{en:'All the symbols and all the surprises, one last time.',kn:'ಎಲ್ಲ ಚಿಹ್ನೆಗಳು, ಎಲ್ಲ ಅಚ್ಚರಿಗಳು, ಕೊನೆಯ ಬಾರಿ.',ta:'எல்லாச் சின்னங்களும் எல்லா ஆச்சரியங்களும், கடைசியாக ஒரு முறை.',te:'అన్ని చిహ్నాలు, అన్ని ఆశ్చర్యాలు, చివరిసారి.'}},
+ swapNow:{en:'The gates change places!',kn:'ಬಾಗಿಲುಗಳು ಜಾಗ ಬದಲಿಸುತ್ತಿವೆ!',ta:'வாசல்கள் இடம் மாறுகின்றன!',te:'ద్వారాలు చోటు మారుతున్నాయి!'},
+ noGate:{en:'An empty card goes to no gate',kn:'ಖಾಲಿ ಕಾರ್ಡ್ ಯಾವ ಬಾಗಿಲಿಗೂ ಹೋಗದು',ta:'காலி அட்டை எந்த வாசலுக்கும் போகாது',te:'ఖాళీ కార్డు ఏ ద్వారానికీ వెళ్ళదు'},
+ loseT:{en:'The three lamps went out',kn:'ಮೂರೂ ದೀಪಗಳು ಆರಿದವು',ta:'மூன்று விளக்குகளும் அணைந்தன',te:'మూడు దీపాలూ ఆరిపోయాయి'},
+ stat:{en:(a,b)=>`${a} of ${b} right`,kn:(a,b)=>`${b}ರಲ್ಲಿ ${a} ಸರಿ`,ta:(a,b)=>`${b}இல் ${a} சரி`,te:(a,b)=>`${b}లో ${a} సరి`},
+ sum:{en:(a,b,s)=>`${a} of ${b} right · Score ${s}`,kn:(a,b,s)=>`${b}ರಲ್ಲಿ ${a} ಸರಿ · ${s} ಅಂಕ`,ta:(a,b,s)=>`${b}இல் ${a} சரி · ${s} மதிப்பெண்`,te:(a,b,s)=>`${b}లో ${a} సరి · స్కోరు ${s}`}};
+/* the four old lines that spoke about turning pairs */
+L.story.en[1]='Each card shows a symbol of Hari, Hara or Ayyappa. Send it to the right gate and learn what it means!';
+L.story.kn[1]='ಪ್ರತಿ ಕಾರ್ಡಿನಲ್ಲಿ ಹರಿ, ಹರ ಅಥವಾ ಅಯ್ಯಪ್ಪನ ಒಂದು ಚಿಹ್ನೆ ಇದೆ. ಸರಿಯಾದ ಬಾಗಿಲಿಗೆ ಕಳಿಸಿ, ಅರ್ಥ ಕಲಿಯಿರಿ!';
+L.story.ta[1]='ஒவ்வொரு அட்டையிலும் ஹரி, ஹரன் அல்லது ஐயப்பனின் ஒரு சின்னம் உள்ளது. சரியான வாசலுக்கு அனுப்பி, அர்த்தம் கற்றுக்கொள்ளுங்கள்!';
+L.story.te[1]='ప్రతి కార్డు మీద హరి, హర లేదా అయ్యప్ప చిహ్నం ఒకటి ఉంది. సరైన ద్వారానికి పంపి, అర్థం నేర్చుకోండి!';
+L.how={en:['A symbol comes on a card. Flick the card to its gate, or tap the gate.','Each gate has a name: Hari, Hara or Ayyappa. A new symbol is shown first, with its meaning.','Be quick for more points. Three lamps burn for you, and a wrong gate puts one out.'],
+ kn:['ಕಾರ್ಡಿನಲ್ಲಿ ಒಂದು ಚಿಹ್ನೆ ಬರುತ್ತದೆ. ಕಾರ್ಡನ್ನು ಅದರ ಬಾಗಿಲ ಕಡೆ ಸರಿಸಿ, ಅಥವಾ ಬಾಗಿಲು ಮುಟ್ಟಿ.','ಪ್ರತಿ ಬಾಗಿಲಿಗೂ ಹೆಸರಿದೆ: ಹರಿ, ಹರ, ಅಯ್ಯಪ್ಪ. ಹೊಸ ಚಿಹ್ನೆ ಬಂದಾಗ ಮೊದಲು ಅದರ ಅರ್ಥ ಕಾಣುತ್ತದೆ.','ಬೇಗ ಆಡಿದರೆ ಹೆಚ್ಚು ಅಂಕ. ನಿಮಗಾಗಿ ಮೂರು ದೀಪ ಉರಿಯುತ್ತವೆ, ತಪ್ಪು ಬಾಗಿಲಿಗೆ ಒಂದು ಆರುತ್ತದೆ.'],
+ ta:['ஒரு அட்டையில் ஒரு சின்னம் வரும். அட்டையை அதன் வாசலுக்குத் தள்ளுங்கள், அல்லது வாசலைத் தொடுங்கள்.','ஒவ்வொரு வாசலுக்கும் பெயர் உண்டு: ஹரி, ஹரன், ஐயப்பன். புதிய சின்னம் வந்தால் முதலில் அதன் பொருள் தெரியும்.','வேகமாக ஆடினால் அதிக மதிப்பெண். உங்களுக்காக மூன்று விளக்குகள் எரியும், தவறான வாசலுக்கு ஒன்று அணையும்.'],
+ te:['కార్డు మీద ఒక చిహ్నం వస్తుంది. కార్డును దాని ద్వారం వైపు నెట్టండి, లేదా ద్వారాన్ని తాకండి.','ప్రతి ద్వారానికీ పేరు ఉంది: హరి, హర, అయ్యప్ప. కొత్త చిహ్నం వస్తే ముందు దాని అర్థం కనిపిస్తుంది.','త్వరగా ఆడితే ఎక్కువ స్కోరు. మీ కోసం మూడు దీపాలు వెలుగుతాయి, తప్పు ద్వారానికి ఒకటి ఆరిపోతుంది.']};
+L.endT={en:'Every symbol found its gate!',kn:'ಎಲ್ಲ ಚಿಹ್ನೆಗಳೂ ತಮ್ಮ ಬಾಗಿಲು ಸೇರಿದವು!',ta:'எல்லாச் சின்னங்களும் தம் வாசலை அடைந்தன!',te:'అన్ని చిహ్నాలూ తమ ద్వారాలకు చేరాయి!'};
+/*LEVELS-BEGIN*/
+/* 18 levels. s = symbols in play, n = cards, T = seconds for one card, nw = new symbols shown first, k = twist cards and how often, sw = after how many cards the outer gates change places */
+const LV=[
+ {s:[0,3],n:10,T:9,nw:[0,3]},
+ {s:[0,3,1,4],n:12,T:8,nw:[1,4]},
+ {s:[0,3,1,4,6],n:14,T:7.5,nw:[6]},
+ {s:[0,3,1,4,6,7],n:16,T:7,nw:[7]},
+ {s:[0,3,1,4,6,7,2],n:18,T:6.2,nw:[2]},
+ {s:[0,3,1,4,6,7,2],n:20,T:5.6,k:{gold:.16}},
+ {s:[0,3,1,4,6,7,2,5],n:20,T:5.2,nw:[5],k:{gold:.10}},
+ {s:[0,3,1,4,6,7,2,5,8],n:22,T:4.8,nw:[8],k:{gold:.10}},
+ {s:[0,1,2,3,4,5,6,7,8,9],n:24,T:4.5,nw:[9],k:{gold:.12}},
+ {s:[0,1,2,3,4,5,6,7,8,9],n:24,T:4.4,k:{two:.26,gold:.08}},
+ {s:[0,1,2,3,4,5,6,7,8,9],n:24,T:4.4,k:{turn:.40,gold:.08}},
+ {s:[0,1,2,3,4,5,6,7,8,9],n:24,T:4.6,k:{word:.40,gold:.08}},
+ {s:[0,1,2,3,4,5,6,7,8,9],n:26,T:4.0,k:{gold:.12},sw:7},
+ {s:[0,1,2,3,4,5,6,7,8,9],n:26,T:3.8,k:{none:.22,gold:.08}},
+ {s:[0,1,2,3,4,5,6,7,8,9],n:28,T:3.6,k:{dark:.36,gold:.08}},
+ {s:[0,1,2,3,4,5,6,7,8,9],n:28,T:3.4,k:{two:.18,dark:.18,gold:.08},sw:8},
+ {s:[0,1,2,3,4,5,6,7,8,9],n:32,T:2.7,k:{none:.12,turn:.12,gold:.10}},
+ {s:[0,1,2,3,4,5,6,7,8,9],n:36,T:3.0,k:{two:.14,none:.10,dark:.14,word:.12,gold:.08},sw:9}];
+/* a fair pack: every symbol comes about equally often, never three gates alike in a row, twist cards spread out, the first card is plain */
+function pack(l,own,R){R=R||Math.random;const o=[];let bag=[];const kinds=[];for(const k in l.k||{})for(let i=0;i<Math.round(l.n*l.k[k]);i++)kinds.push(k);while(kinds.length<l.n-1)kinds.push("");for(let i=kinds.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[kinds[i],kinds[j]]=[kinds[j],kinds[i]]}kinds.length=l.n-1;kinds.unshift("");
+ for(let i=0;i<l.n;i++){if(!bag.length){bag=l.s.slice();for(let q=bag.length-1;q>0;q--){const j=Math.floor(R()*(q+1));[bag[q],bag[j]]=[bag[j],bag[q]]}}let q=bag.length-1;const a=o[i-1],b=o[i-2];if(a&&b&&a.g===b.g)while(q>0&&own(bag[q])===a.g)q--;const s=bag.splice(q,1)[0],k=kinds[i];
+  if(k==="two"){const A=l.s.filter(x=>own(x)==="hari"),B=l.s.filter(x=>own(x)==="hara");o.push({k,s:A[Math.floor(R()*A.length)],s2:B[Math.floor(R()*B.length)],g:"ayy"})}else if(k==="none")o.push({k,s:-1,g:"none"});else o.push({k,s,g:own(s)})}return o}
+/* points: 10 for a right card, up to 10 more for speed, golden cards twice as much, everything times the streak (x2 from 5, x3 from 12) */
+const mult=st=>st>=12?3:st>=5?2:1;
+const points=(left,T,st,gold)=>Math.round((10+10*Math.max(0,left/T))*(gold?2:1))*mult(st);
+/* score for the third star */
+const goalOf=l=>{let v=0,st=0;for(let i=0;i<l.n;i++){v+=points(l.T*.62,l.T,st,false);st++}return Math.round(v*.86/50)*50};
+/*LEVELS-END*/
+/* ---------- Harihara Pairs v3: a quick sorting game with three temple gates ---------- */
+const LAND=innerWidth/innerHeight>=1.2,H=LAND?640:AG.fitH(480,690,900),W=LAND?Math.round(H*Math.max(1.25,Math.min(2.1,innerWidth/innerHeight))):480,DIR='img/harihara-pairs/',PIC=n=>AY.img(DIR+n);
+/* small drawing helpers shared by Lamp of Dharma and Harihara Pairs */
+const ok=i=>i&&i.complete&&i.naturalWidth,cl=(v,a,b)=>v<a?a:v>b?b:v,mix=(a,b,u)=>a+(b-a)*u,ez=u=>{u=cl(u,0,1);return u*u*(3-2*u)},back=u=>{u=cl(u,0,1);return 1+2.2*Math.pow(u-1,3)+1.2*Math.pow(u-1,2)};
+const mk=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);return c};
+const GLOW=mk(128,128,x=>{const g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(255,232,170,.95)');g.addColorStop(.18,'rgba(255,190,90,.5)');g.addColorStop(.5,'rgba(255,150,50,.15)');g.addColorStop(1,'rgba(255,130,40,0)');x.fillStyle=g;x.fillRect(0,0,128,128)});
+const SPARK=mk(64,64,x=>{x.translate(32,32);const g=x.createRadialGradient(0,0,0,0,0,30);g.addColorStop(0,'rgba(255,255,240,1)');g.addColorStop(.15,'rgba(255,236,160,.8)');g.addColorStop(.5,'rgba(255,200,90,.16)');g.addColorStop(1,'rgba(255,180,60,0)');x.fillStyle=g;x.fillRect(-32,-32,64,64);x.fillStyle='rgba(255,250,220,.95)';for(let i=0;i<4;i++){x.rotate(Math.PI/2);x.beginPath();x.moveTo(-2,0);x.quadraticCurveTo(0,-6,0,-29);x.quadraticCurveTo(0,-6,2,0);x.fill()}});
+/* a soft painted flame, 60 x 120, its foot at (30,104) */
+const FLAME=mk(120,240,x=>{x.scale(2,2);const p=(w,h,y)=>{x.beginPath();x.moveTo(30,y-h);x.bezierCurveTo(30+w*.35,y-h*.62,30+w,y-h*.42,30+w*.82,y-h*.14);x.bezierCurveTo(30+w*.6,y+h*.05,30-w*.6,y+h*.05,30-w*.82,y-h*.14);x.bezierCurveTo(30-w,y-h*.42,30-w*.35,y-h*.62,30,y-h)};
+ x.filter='blur(1.6px)';let g=x.createLinearGradient(0,10,0,106);g.addColorStop(0,'#ff7a12');g.addColorStop(.5,'#ff9d1f');g.addColorStop(1,'#ffb63a');x.fillStyle=g;p(17,92,104);x.fill();g=x.createLinearGradient(0,34,0,104);g.addColorStop(0,'#ffc22e');g.addColorStop(1,'#ffe37a');x.fillStyle=g;p(12,68,102);x.fill();x.fillStyle='#fffbe2';p(7,44,99);x.fill()});
+const FLAME2=mk(40,80,x=>{x.imageSmoothingQuality='high';x.drawImage(FLAME,0,0,40,80)}),GLOW2=mk(48,48,x=>{x.imageSmoothingQuality='high';x.drawImage(GLOW,0,0,48,48)});
+/* foot at x,y; h = height; lean = how far the wind pushes the tip sideways (in heights) */
+function flame(cx,x,y,h,t,seed,lean,a){const f=1+.09*Math.sin(t*13+seed*5)+.05*Math.sin(t*23+seed*9),l=(lean||0)+.07*Math.sin(t*6+seed*3),k=h/92,A=cx.globalAlpha;cx.save();cx.globalAlpha=A*(a==null?1:a);cx.transform(k,0,-l*k,k*f*(1-.28*Math.min(1,Math.abs(l))),x,y);cx.drawImage(h<34?FLAME2:FLAME,-30,-104,60,120);cx.restore()}
+function glow(cx,x,y,r,a){if(a<=0)return;const o=cx.globalCompositeOperation,A=cx.globalAlpha;cx.globalCompositeOperation='lighter';cx.globalAlpha=A*Math.min(1,a);cx.drawImage(r<60?GLOW2:GLOW,x-r,y-r,r*2,r*2);cx.globalAlpha=A;cx.globalCompositeOperation=o}
+/* stretch a framed picture without stretching its corners. b = corner in picture pixels, k = picture pixel to canvas unit */
+function nine(cx,im,x,y,w,h,b,k){if(!ok(im))return;const W0=im.naturalWidth||im.width,H0=im.naturalHeight||im.height,d=Math.min(b*k,w/2,h/2),sx=[0,b,W0-b],sw=[b,W0-2*b,b],sy=[0,b,H0-b],sh=[b,H0-2*b,b],dx=[x,x+d,x+w-d],dw=[d,w-2*d,d],dy=[y,y+d,y+h-d],dh=[d,h-2*d,d];
+ for(let i=0;i<3;i++)for(let j=0;j<3;j++)if(dw[i]>.3&&dh[j]>.3)cx.drawImage(im,sx[i],sy[j],sw[i],sh[j],dx[i]-(i===1?.4:0),dy[j]-(j===1?.4:0),dw[i]+(i===1?.8:0),dh[j]+(j===1?.8:0))}
+/* text lines kept until the words, the width or the language change */
+const LN={};function lines(cx,s,w,size,wt){const k=size+'|'+w+'|'+(wt||700)+'|'+s;if(LN[k]&&LN[k].f===FONTS)return LN[k];cx.save();cx.font=(wt||700)+' '+size+'px '+AG.FONT;const a=[];let cur='';String(s).split(' ').forEach(q=>{const t=cur?cur+' '+q:q;if(cx.measureText(t).width>w&&cur){a.push(cur);cur=q}else cur=t});if(cur)a.push(cur);
+ /* no single short word left alone on the last line */
+ if(a.length>1){const n=a.length,l=a[n-1],p=a[n-2].split(' ');if(cx.measureText(l).width<w*.24&&p.length>2){const m=p.pop();if(cx.measureText(m+' '+l).width<=w){a[n-2]=p.join(' ');a[n-1]=m+' '+l}}}
+ cx.restore();a.f=FONTS;return LN[k]=a}
+let FONTS=0;if(document.fonts){document.fonts.ready.then(()=>FONTS++);document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',()=>FONTS++)}
+function put(cx,s,x,y,size,col,o){o=o||{};cx.font=(o.w||700)+' '+size+'px '+AG.FONT;cx.textAlign=o.al||'left';cx.textBaseline='alphabetic';if(o.st){cx.lineJoin='round';cx.lineWidth=o.lw||4;cx.strokeStyle=o.st;cx.strokeText(s,x,y)}cx.fillStyle=col;cx.fillText(s,x,y)}
+/* gold sparks that fall, with glow */
+const FX=[];function spray(x,y,n,v,o){o=o||{};for(let i=0;i<n;i++){const a=o.a==null?Math.random()*6.283:o.a+(Math.random()-.5)*(o.sp||1),q=v*(.35+Math.random()*.8);FX.push({x,y,vx:Math.cos(a)*q,vy:Math.sin(a)*q-(o.up||0),g:o.g==null?220:o.g,l:1,d:o.d||(.9+Math.random()*.7),r:(o.r||9)*(.5+Math.random()*.8),k:o.k||0,h:o.hue})}if(FX.length>260)FX.splice(0,FX.length-260)}
+function stepFX(dt){for(let i=FX.length-1;i>=0;i--){const p=FX[i];p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=p.g*dt;p.vx*=1-dt*.8;p.l-=dt*p.d;if(p.l<=0)FX.splice(i,1)}}
+function drawFX(cx,t){cx.save();cx.globalCompositeOperation='lighter';FX.forEach(p=>{cx.globalAlpha=Math.min(1,p.l*1.6)*(.7+.3*Math.sin(t*20+p.r*9));const r=p.r*(.5+p.l*.6);cx.drawImage(SPARK,p.x-r,p.y-r,r*2,r*2)});cx.restore();cx.globalAlpha=1}
+
+const BGS=[PIC('bg.jpg'),PIC('bg2.jpg'),PIC('bg3.jpg')],PANEL=PIC('panel.webp'),FRAME=PIC('frame.webp'),BACK=PIC('back.webp'),FACE=PIC('card.webp'),GOLDF=PIC('f_ayy.webp'),GT={hari:PIC('gate_hari.webp'),hara:PIC('gate_hara.webp'),ayy:PIC('gate_ayy.webp')},OB=SYM.map((s,i)=>PIC('o'+i+'.webp')),HAND=PIC('hand.webp'),LMP=PIC('lamp.webp'),PAINT=['img/ayyappa_lamps.jpg','img/ayyappa_hero.jpg'].map(AY.img);
+const COL={hari:['#1c55d8','#d7ebff'],hara:['#6a3fd0','#ece4ff'],ayy:['#c4500a','#ffe9bd']},own=i=>SYM[i].o;
+const SHD=mk(64,64,x=>{const g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(6,20,40,1)');g.addColorStop(.55,'rgba(6,20,40,.5)');g.addColorStop(1,'rgba(6,20,40,0)');x.fillStyle=g;x.fillRect(0,0,64,64)});
+const RAYS=mk(300,300,x=>{x.translate(150,150);for(let i=0;i<16;i++){x.rotate(6.2832/16);const g=x.createLinearGradient(0,0,0,-148);g.addColorStop(0,'rgba(255,236,150,.85)');g.addColorStop(1,'rgba(255,220,110,0)');x.fillStyle=g;x.beginPath();x.moveTo(0,0);x.lineTo(-17,-148);x.lineTo(17,-148);x.fill()}});
+/* sizes: gates above, the card below them */
+const GA=.75,GW=LAND?Math.min(226,W*.25):158,GH=GW/GA*1.0,GY=LAND?56:Math.max(64,H*.082),GX=LAND?[W/2-GW*1.16,W/2,W/2+GW*1.16]:[81,240,399];
+const CH=LAND?210:cl(H*.292,196,264),CW=CH*300/389,CX=W/2,CY=LAND?GY+GH+(H-GY-GH)*.47:GY+GH+(H-GY-GH)*.44,TS=LAND?1.16:1,BOT=H-(LAND?10:12);
+const gx=(S,g)=>{const k=S.pos.indexOf(g),j=S.sw?S.sw.from.indexOf(g):k;if(!S.sw)return GX[k];return mix(GX[j],GX[k],ez(S.sw.t/.9))};
+const gateAt=(S,x,y)=>{if(y<GY||y>GY+GH+14)return null;return S.pos.find(g=>Math.abs(x-gx(S,g))<GW*.52)||null};
+function small(im,w,h,fl){const k=im.src+Math.round(w)+(fl||'');small.c=small.c||{};if(small.c[k])return small.c[k];if(!ok(im))return null;const z=Math.max(1,document.getElementById('cv').width/W);return small.c[k]=mk(Math.round(w*z),Math.round(h*z),(x,a,b)=>{x.imageSmoothingQuality='high';if(fl==='off'){x.drawImage(im,0,0,a,b);x.globalCompositeOperation='saturation';x.fillStyle='#777';x.globalAlpha=.8;x.fillRect(0,0,a,b);x.globalCompositeOperation='multiply';x.fillStyle='#8d84a0';x.globalAlpha=1;x.fillRect(0,0,a,b);x.globalCompositeOperation='destination-in'}x.drawImage(im,0,0,a,b)})}
+document.getElementById('cv').addEventListener('refit',()=>{small.c={}});
+function thing(x,k,cx_,cy,size,sc,a,dark){let im=OB[k];if(!ok(im))return;const m=size*sc/Math.max(im.naturalWidth,im.naturalHeight),w=im.naturalWidth*m,h=im.naturalHeight*m;if(dark)im=shadowOf(k);if(a!==0){const A=x.globalAlpha;x.globalAlpha=A*.38;x.drawImage(SHD,cx_-w*.46,cy+h*.40,w*.92,h*.18);x.globalAlpha=A}x.drawImage(im,cx_-w/2,cy-h/2,w,h)}
+const DK_={};function shadowOf(k){if(DK_[k])return DK_[k];const i=OB[k];return DK_[k]=mk(i.naturalWidth,i.naturalHeight,(x,w,h)=>{x.drawImage(i,0,0);x.globalCompositeOperation='source-in';const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#3a2058');g.addColorStop(1,'#1c0c30');x.fillStyle=g;x.fillRect(0,0,w,h)})}
+function fitText(cx,s,x,y,size,max,col,o){cx.font='800 '+size+'px '+AG.FONT;const m=cx.measureText(s).width;if(m>max)size*=max/m;put(cx,s,x,y,size,col,Object.assign({al:'center',w:800},o||{}))}
+/* ---------- a card ---------- */
+function card(cx,c,x,y,w,o){o=o||{};const h=w*389/300,t=o.t||0;cx.save();cx.translate(x,y);cx.save();cx.globalAlpha*=.5;cx.drawImage(SHD,-w*.60+5,-h*.44+12+(o.lift||0)*14,w*1.2,h*1.04);cx.restore();if(o.rot)cx.rotate(o.rot);if(o.sc)cx.scale(o.sc,o.sc);
+ if(c.k==='gold'&&o.gl!==0)glow(cx,0,0,w*1.05,.75+.2*Math.sin(t*5));
+ let f=c.k==='turn'?(o.turn==null?1:o.turn):1;const sx=Math.abs(Math.cos((1-f)*Math.PI));cx.scale(Math.max(.03,sx),1);
+ if(f<=.5){const b=small(BACK,w,h);b&&cx.drawImage(b,-w/2,-h/2,w,h)}
+ else{const im=small(c.k==='gold'?GOLDF:FACE,w,h);if(im)cx.drawImage(im,-w/2,-h/2,w,h);const py=-h*.09,str=h*.372,nm=c.s>=0?T(SYM[c.s].n):'';
+  if(c.k==='word'){const ls=lines(cx,nm.replace(/\s*\(.*\)/,''),w*.74,w*.17,800);ls.forEach((l,i)=>fitText(cx,l,0,py+w*.055+(i-(ls.length-1)/2)*w*.20,w*.17,w*.78,'#7a1238'))}
+  else if(c.k==='two'){thing(cx,c.s,-w*.17,py-h*.10,h*.42,1);thing(cx,c.s2,w*.18,py+h*.08,h*.44,1);fitText(cx,'+',0,h*.372+w*.05,w*.17,w*.5,'#ffe08a')}
+  else if(c.s>=0)thing(cx,c.s,0,py,h*.57,o.pop||1,1,c.k==='dark')
+  else{cx.save();cx.globalAlpha=.35;cx.strokeStyle='#a8763a';cx.lineWidth=3;cx.setLineDash([7,8]);cx.beginPath();cx.ellipse(0,py,w*.26,h*.22,0,0,6.283);cx.stroke();cx.restore()}
+  if(c.k==='gold')fitText(cx,'×2',w*.30,-h*.335,w*.15,w*.3,'#8a1238',{st:'#fff6cc',lw:5});
+  if(c.s>=0&&c.k!=='two'&&c.k!=='dark'&&c.k!=='word')fitText(cx,nm,0,str+w*.035,w*.108,w*.80,'#fff',{st:'rgba(40,6,20,.6)',lw:3})
+  else if(c.k==='dark')fitText(cx,'?',0,str+w*.05,w*.15,w*.5,'#ffe08a')}
  cx.restore()}
-function demo(x,w,h,t){x.fillStyle='#1c1442';x.fillRect(0,0,w,h);const c=t%4;const A={s:3,flip:c>.5?Math.min(1,(c-.5)*3):0,done:c>2},B={s:3,flip:c>1.2?Math.min(1,(c-1.2)*3):0,done:c>2},C={s:0,flip:0};
- card(x,A,w/2-160,40,100,126,t);card(x,C,w/2-50,40,100,126,t);card(x,B,w/2+60,40,100,126,t);AY.finger(x,c<1.2?w/2-110:w/2+110,180,(c%1.2)<.3)}
-const api=AG.game({key:'harihara-pairs',art:'img/ayyappa/kid_prayer.jpg',L,W,H,demo,demoH:230,video:{en:'UOGXzfLW8vc',kn:'UOGXzfLW8vc',ta:'UOGXzfLW8vc',te:'UOGXzfLW8vc'},music:{sa:146.83,scale:[0,2,4,7,9,12,14,16],tempo:.5},
- init(S,a){S.turns=0;deal(S,0);hud(S)},
- down(p,S,a){if(S.lock)return;const i=S.cards.findIndex((C,k)=>{const x=S.ox+(k%S.c)*S.cw,y=S.oy+Math.floor(k/S.c)*S.ch;return p.x>x&&p.x<x+S.cw&&p.y>y&&p.y<y+S.ch});if(i<0)return;const C=S.cards[i];if(C.open||C.done)return;
-  C.open=true;S.sel.push(i);DK.tone(500,.06,'triangle',.05);
-  if(S.sel.length===2){S.turns++;const [p1,p2]=S.sel.map(k=>S.cards[k]);S.lock=true;
-   if(p1.s===p2.s){setTimeout(()=>{p1.done=p2.done=true;S.found++;S.sel=[];S.lock=false;DK.chime(S.found);const sy=SYM[p1.s];a.tip(`${sy.i} <b>${T(sy.n)}</b> · ${T(ORIG[sy.o])}: ${T(sy.f)}`,'good');
-     const k=S.cards.indexOf(p1);a.burst(S.ox+(k%S.c+.5)*S.cw,S.oy+(Math.floor(k/S.c)+.5)*S.ch,'#ffd35a',14,.6);hud(S);
-     if(S.found===S.np){if(S.b===0)setTimeout(()=>{deal(S,1);hud(S);DK.beat(T(L.board)+' 2 / 2','ayy-lamps',T(L.title))},1600);else{DK.win();a.finish(S.turns<=26?3:S.turns<=36?2:1,[`🃏 ${S.turns} ${T(L.turns)}`])}}},380)}
-   else setTimeout(()=>{p1.open=p2.open=false;S.sel=[];S.lock=false},900)}hud(S)},
- update(dt,S){S.cards.forEach(C=>{const want=C.open||C.done?1:0;C.flip+=(want-C.flip)*Math.min(1,dt*10)})},
- draw(cx,t,S,a){AG.sky(cx,W,H,t,{sy:70,sr:140,stops:[[0,'#2a0e22'],[.6,'#1e1032'],[1,'#120a22']]});
-  /* temple wall pattern */
-  cx.strokeStyle='rgba(232,184,74,.07)';cx.lineWidth=1;for(let y=120;y<H;y+=40)for(let x=0;x<W;x+=40){cx.beginPath();cx.arc(x+20,y+20,14,0,6.283);cx.stroke()}
-  S.cards.forEach((C,k)=>card(cx,C,S.ox+(k%S.c)*S.cw,S.oy+Math.floor(k/S.c)*S.ch,S.cw,S.ch,t));
-  AG.text(cx,`${T(L.board)} ${S.b+1} / 2`,W/2,62,28,'#ffe08a');AG.text(cx,`${T(L.pairs)} ${S.found}/${S.np}   ·   ${T(L.turns)} ${S.turns}`,W/2,98,17,'#f3e4c4',{w:700})}});
-function hud(S){api.hud([['🃏 '+T(L.pairs),S.found+'/'+S.np],['🔄 '+T(L.turns),S.turns]])}
+/* the time left burns round the card */
+function rim(cx,x,y,w,u,t){const h=w*389/300,p=7,rw=w+p*2,rh=h+p*2,r=26,L_=2*(rw+rh)-8*r+6.283*r;cx.save();cx.translate(x-rw/2,y-rh/2);cx.lineCap='round';cx.lineWidth=7;cx.strokeStyle='rgba(12,20,44,.55)';cx.beginPath();cx.roundRect(0,0,rw,rh,r);cx.stroke();cx.strokeStyle=u>.5?'#7dff9e':u>.25?'#ffd23f':'#ff5a3c';cx.setLineDash([Math.max(.1,L_*u),L_]);cx.beginPath();cx.moveTo(rw/2,0);cx.lineTo(rw-r,0);cx.arcTo(rw,0,rw,r,r);cx.lineTo(rw,rh-r);cx.arcTo(rw,rh,rw-r,rh,r);cx.lineTo(r,rh);cx.arcTo(0,rh,0,rh-r,r);cx.lineTo(0,r);cx.arcTo(0,0,r,0,r);cx.lineTo(rw/2,0);cx.stroke();cx.restore();if(u<.25)glow(cx,x,y,w*.95,.35+.25*Math.sin(t*16))}
+/* ---------- a gate ---------- */
+function gate(cx,S,g,t){const x=gx(S,g),q=S.g[g],cl_=g==='ayy'&&!S.mid,b=q.b>0?Math.sin(q.b*3.14)*.07:0,w=GW,h=GH,im=small(GT[g],w,h,cl_?'off':'');cx.save();cx.translate(x,GY+h);if(S.sw){const k=S.pos.indexOf(g)-S.sw.from.indexOf(g);if(k){const u=Math.sin(ez(S.sw.t/.9)*3.14);cx.scale(1+(k>0?.12:-.14)*u,1+(k>0?.12:-.14)*u);cx.translate(0,(k>0?16:-8)*u)}}
+ cx.globalAlpha=.5;cx.drawImage(SHD,-w*.6,-h*.12,w*1.2,h*.2);cx.globalAlpha=1;cx.scale(1+b,1-b*.6);if(q.gl>0)glow(cx,0,-h*.45,w*.95,q.gl);
+ if(im)cx.drawImage(im,-w/2,-h,w,h);
+ if(q.s!=null&&!cl_){const u=Math.min(1,q.st*3),k=u<1?1+.4*Math.sin(u*3.14):1;if(q.s2!=null){thing(cx,q.s,-w*.13,-h*.39,h*.22,k);thing(cx,q.s2,w*.13,-h*.36,h*.22,k)}else thing(cx,q.s,0,-h*.375,h*.30,k)}
+ if(cl_){cx.save();cx.translate(0,-h*.36);cx.fillStyle='rgba(30,14,44,.8)';cx.beginPath();cx.arc(0,0,w*.13,0,6.283);cx.fill();cx.strokeStyle='#ffd35a';cx.lineWidth=3;cx.stroke();cx.fillStyle='#ffd35a';cx.beginPath();cx.roundRect(-w*.055,-w*.02,w*.11,w*.085,4);cx.fill();cx.lineWidth=4;cx.beginPath();cx.arc(0,-w*.02,w*.035,3.14,6.283);cx.stroke();cx.restore()}
+ fitText(cx,T(ORIG[g]),0,-h*.052,w*.135,w*.66,cl_?'#d8c8e8':'#fff',{st:'rgba(20,6,50,.65)',lw:4});
+ if(q.no>0){cx.globalAlpha=q.no;cx.strokeStyle='#ff4a3c';cx.lineWidth=9;cx.lineCap='round';const r=w*.17;cx.beginPath();cx.moveTo(-r,-h*.37-r);cx.lineTo(r,-h*.37+r);cx.moveTo(r,-h*.37-r);cx.lineTo(-r,-h*.37+r);cx.stroke();cx.globalAlpha=1}
+ if(q.hi>0){cx.globalAlpha=q.hi;cx.strokeStyle='#fff6cc';cx.lineWidth=6;cx.beginPath();cx.roundRect(-w*.47,-h*.80,w*.94,h*.80,16);cx.stroke();cx.globalAlpha=1}
+ cx.restore()}
+/* ---------- play ---------- */
+let api=null;
+function makeLevel(S,n){const l=LV[n];S.lv=n;S.deck=pack(l,own);S.i=0;S.right=0;S.miss=0;S.score=0;S.shown=0;S.streak=0;S.best=0;S.lamps=[1,1,1];S.pos=['hari','ayy','hara'];S.sw=null;S.mid=l.s.some(i=>own(i)==='ayy');S.g={};for(const g of S.pos)S.g[g]={gl:0,b:0,st:9,s:null,no:0,hi:0};S.c=null;S.fly=[];S.drag=null;S.note=null;S.over_=0;S.show=null;S.hold=.35;S.teach=l.nw?{l:l.nw,j:0,t:0,go:0}:null;S.hint=n<2?2:0;S.lt=0;FX.length=0}
+const slow=()=>window.__SLOW||1;
+function next(S){const c=S.deck[S.i];if(!c)return;const l=LV[S.lv];if(l.sw&&S.i&&S.i%l.sw===0&&S.swd!==S.i){S.swd=S.i;S.sw={from:S.pos.slice(),t:0};S.pos=[S.pos[2],S.pos[1],S.pos[0]];S.note={s:T(X.swapNow),t:0,d:1.5};DK.tone(300,.5,'triangle',.07,2);S.hold=1.0;return}
+ S.c={c,t:0,in:0,x:CX,y:CY,left:l.T*slow(),T:l.T*slow(),turn:c.k==='turn'?0:1};DK.noise&&DK.noise(.06,.05,2200)}
+function send(S,g,a){/* g = a gate, or 'none' for down */const q=S.c;if(!q||q.done||q.turn<1||S.sw)return;if(g==='ayy'&&!S.mid){S.note={s:T(X.closed),t:0,d:1.4};DK.tone(200,.1,'sine',.05);q.back=1;return}
+ const c=q.c,good=g===c.g;q.done=1;const x1=c.g==='none'?CX:gx(S,c.g);S.hint=Math.max(0,S.hint-(good?1:0));
+ if(good){S.right++;S.streak++;S.best=Math.max(S.best,S.streak);const m=mult(S.streak),p=points(q.left,q.T,S.streak,c.k==='gold');S.score+=p;S.fly.push({c,x0:q.x,y0:q.y,x1,g,t:0,ok:1,turn:1});DK.chime(Math.min(9,S.streak-1));DK.vib(12);S.note=null;
+  a.float('+'+p,cl(c.g==='none'?CX+90:x1,60,W-60),c.g==='none'?CY:GY+GH+30,m>1?'#ffb84a':'#ffe08a');if(S.streak===5||S.streak===12){S.mu=1.4;spray(CX,CY,26,260,{up:80,r:12});DK.chime(9)}}
+ else{S.miss++;S.streak=0;const k=S.lamps.lastIndexOf(1);if(k>=0)S.lamps[k]=0;S.lo={k,t:1};DK.oops();DK.vib(50);S.sh=.5;if(g&&g!=='none')S.g[g].no=1;if(c.g!=='none')S.g[c.g].hi=1.6;S.fly.push({c,x0:q.x,y0:q.y,x1,g:c.g,t:-.55,ok:0,turn:1});
+  S.note={s:c.g==='none'?T(X.noGate):c.k==='two'?T(X.two.t)+' → '+T(ORIG.ayy):T(SYM[c.s].n).replace(/\s*\(.*\)/,'')+' → '+T(ORIG[c.g]),t:0,d:2.4,bad:1}}
+ S.c=null;S.i++;S.hold=good?.10:1.0;hud(S);
+ if(!S.lamps.some(v=>v)){S.over_=1.5;S.lost=1}else if(S.i>=S.deck.length){S.over_=1.25;S.lost=0}}
+function timeUp(S,a){const q=S.c;if(q.c.g==='none')send(S,'none',a);else send(S,null,a)}
+function flick(S,dx,dy,a){const ax=Math.abs(dx),ay=Math.abs(dy);if(dy>0&&ay>ax*1.1)return send(S,'none',a);if(dy<0&&ay>ax*1.25)return send(S,S.pos[1],a);send(S,dx<0?S.pos[0]:S.pos[2],a)}
+api=AG.game({key:'harihara-pairs',art:'img/ayyappa/kid_prayer.jpg',L,W,H,bokeh:false,demo,demoH:230,endDelay:200,video:{en:'UOGXzfLW8vc',kn:'UOGXzfLW8vc',ta:'UOGXzfLW8vc',te:'UOGXzfLW8vc'},music:{sa:146.83,scale:[0,2,4,7,9,12,14,16],tempo:.5},
+ init(S,a){makeLevel(S,0);hud(S)},start(){W2Map.open()},lang(S){hud(S)},
+ key_(e,S,a){const k={ArrowLeft:0,ArrowUp:1,ArrowRight:2}[e.key];if(S.teach&&(k!=null||e.key==='Enter'||e.key===' ')){tapTeach(S);return}if(k!=null){e.preventDefault();send(S,S.pos[k],a)}else if(e.key==='ArrowDown'){e.preventDefault();send(S,'none',a)}},
+ down(p,S,a){if(!S.run||DK.paused()||S.over_)return;if(S.show){S.show.t=Math.max(S.show.t,S.show.d-.3);return}if(S.teach)return tapTeach(S);S.drag={x:p.x,y:p.y,t:S.t,px:p.x,py:p.y}},
+ move(p,S,a){const d=S.drag;if(!d||!S.c)return;d.px=p.x;d.py=p.y;if(S.c.in>=.5){S.c.x=CX+(p.x-d.x);S.c.y=CY+(p.y-d.y)}},
+ up(p,S,a){const d=S.drag;S.drag=null;if(!d||!p||!S.c)return;const dx=p.x-d.x,dy=p.y-d.y,m=Math.hypot(dx,dy);if(m<14){const g=gateAt(S,p.x,p.y);if(g)send(S,g,a);return}if(m>34){const g=gateAt(S,p.x,p.y);if(g&&m>120)return send(S,g,a);flick(S,dx,dy,a);if(S.c)S.c.back=1}else S.c.back=1},
+ update(dt,S,a){if(DK.paused())return;stepFX(dt);S.lt+=dt;S.sh=Math.max(0,(S.sh||0)-dt);S.mu=Math.max(0,(S.mu||0)-dt);if(S.lo)S.lo.t-=dt;S.shown+=(S.score-S.shown)*Math.min(1,dt*9);
+  for(const k in S.g){const q=S.g[k];q.gl=Math.max(0,q.gl-dt*1.1);q.b=Math.max(0,q.b-dt*2.6);q.no=Math.max(0,q.no-dt*1.1);q.hi=Math.max(0,q.hi-dt);q.st+=dt}
+  if(S.note){S.note.t+=dt;if(S.note.t>S.note.d)S.note=null}
+  if(S.sw){S.sw.t+=dt;if(S.sw.t>=.9)S.sw=null}
+  S.fly=S.fly.filter(f=>{f.t+=dt/(f.ok?.34:.5);if(f.t>.1&&f.t<1&&f.ok){const q=fpos(f);spray(q.x,q.y,1,30,{r:9,g:50})}if(f.t>=1){if(f.g!=='none'){const q=S.g[f.g];q.s=f.c.s;q.s2=f.c.k==='two'?f.c.s2:null;q.st=0;q.gl=f.ok?1.1:.4;q.b=1;if(f.ok)spray(f.x1,GY+GH*.62,14,170,{up:50,r:10})}return false}return true});
+  if(S.teach){S.teach.t+=dt;const q=S.teach;if(q.go){q.go+=dt;if(q.go>.55){const i=q.l[q.j];S.g[own(i)].s=i;S.g[own(i)].s2=null;S.g[own(i)].st=0;S.g[own(i)].gl=1.2;S.g[own(i)].b=1;q.j++;q.t=0;q.go=0;if(q.j>=q.l.length){S.teach=null;S.hold=.5}}}return}
+  if(S.show){S.show.t+=dt;if(Math.random()<dt*7)spray(CX-220+Math.random()*440,H*.3+Math.random()*H*.4,8,120,{r:9});if(S.show.t>=S.show.d&&!S.show.x){S.show.x=1;endLevel(S)}return}
+  if(S.over_){S.over_-=dt;if(S.over_<=0){S.over_=0;if(S.lost){S.run=false;const n=S.lv+1;setTimeout(()=>{if(W2Map.at===n)W2Map.lose(n,{title:T(X.loseT),text:S.why||'',stats:[[DIR+'ic_card.webp',T(X.stat)(S.right,S.deck.length)]]})},200)}else if((S.lv+1)%6===0){S.show={t:0,d:3.4};DK.win();for(let i=0;i<5;i++)spray(CX-180+i*90,H*.5,14,220,{up:90,r:11})}else endLevel(S)}return}
+  if(!S.c){S.hold-=dt;if(S.hold<=0&&!S.sw)next(S);return}
+  const q=S.c;q.t+=dt;q.in=Math.min(1,q.in+dt*4.6);if(q.c.k==='turn'&&q.turn<1&&q.t>.62){if(!q.tn){q.tn=1;DK.noise&&DK.noise(.1,.05,1800)}q.turn=Math.min(1,q.turn+dt*4)}
+  if(q.back&&!S.drag){q.x+=(CX-q.x)*Math.min(1,dt*14);q.y+=(CY-q.y)*Math.min(1,dt*14);if(Math.hypot(q.x-CX,q.y-CY)<1)q.back=0}
+  if(q.in>=1&&q.turn>=1&&!(S.hint>0&&S.lv===0&&S.i<1)){q.left-=dt;if(q.left<=0)timeUp(S,a)}},
+ draw(cx,t,S,a){const w=Math.floor(S.lv/6),bg=BGS[w];cx.save();if(S.sh>0)cx.translate(Math.sin(S.sh*60)*7*S.sh,0);
+  if(ok(bg)){const s=Math.max(W/bg.naturalWidth,H/bg.naturalHeight),bw=bg.naturalWidth*s,bh=bg.naturalHeight*s;cx.drawImage(bg,(W-bw)/2,LAND?(H-bh)*.80:H-bh,bw,bh)}else{cx.fillStyle='#0b4a68';cx.fillRect(-10,0,W+20,H)}
+  if(S.map){cx.restore();return}
+  /* the light on the card's place, a carpet for the gates */
+  glow(cx,CX,CY,CH*1.05,.34);
+  const ord=S.pos.slice().sort((p,q)=>S.sw?(S.pos.indexOf(p)-S.sw.from.indexOf(p))-(S.pos.indexOf(q)-S.sw.from.indexOf(q)):0);ord.forEach(g=>gate(cx,S,g,t));
+  if(S.teach){teach(cx,S,t);cx.restore();drawFX(cx,t);return}
+  /* the pack that is still to come */
+  const left=S.deck.length-S.i-(S.c?1:0);for(let i=Math.min(3,left);i>0;i--){const b=small(BACK,CW*.9,CH*.9);if(b)cx.drawImage(b,CX-CW*.45+(i%2?1:-1)*i*2.2,CY-CH*.45+i*6,CW*.9,CH*.9)}
+  const q=S.c;if(q){const u=q.in<1?back(q.in):1;if(q.in>=1&&q.turn>=1&&!q.back&&!S.drag)rim(cx,CX,CY,CW,Math.max(0,q.left/q.T),t);const dx=q.x-CX;card(cx,q.c,q.x,q.y,CW,{t,turn:q.turn,rot:dx*.0016+(q.in<1?(1-u)*.3:0),sc:q.in<1?.72+.28*u:1+(S.drag?.05:0),lift:S.drag?1:0});
+   if(S.drag&&Math.hypot(q.x-CX,q.y-CY)>34){const dy=q.y-CY,g=dy>0&&dy>Math.abs(dx)*1.1?null:dy<0&&-dy>Math.abs(dx)*1.25?S.pos[1]:dx<0?S.pos[0]:S.pos[2];if(g&&!(g==='ayy'&&!S.mid))S.g[g].gl=Math.max(S.g[g].gl,.7)}
+   if(S.hint>0&&q.in>=1&&!S.drag&&ok(HAND)&&q.c.g!=='none'){const u2=(t*.7)%1,x1=gx(S,q.c.g),k=ez(u2*1.25),x=mix(CX,x1,k*.8),y=mix(CY+CH*.12,GY+GH*.75,k*.8);cx.globalAlpha=u2>.8?(1-u2)*5:1;cx.drawImage(HAND,x-20,y,62,62*HAND.naturalHeight/HAND.naturalWidth);cx.globalAlpha=1;S.g[q.c.g].gl=Math.max(S.g[q.c.g].gl,.5+.3*Math.sin(t*6))}
+   if(q.c.g==='none'&&q.in>=1&&S.lv===13&&S.i<16){cx.save();cx.globalAlpha=.6+.4*Math.sin(t*7);const y=CY+CH*.62+Math.sin(t*7)*5;cx.fillStyle='#ffe08a';cx.strokeStyle='#5a2408';cx.lineWidth=4;cx.beginPath();cx.moveTo(CX-26,y);cx.lineTo(CX+26,y);cx.lineTo(CX,y+26);cx.closePath();cx.stroke();cx.fill();cx.restore()}}
+  S.fly.forEach(f=>{if(f.t<0){card(cx,f.c,f.x0,f.y0,CW,{t,gl:0,rot:Math.sin(f.t*40)*.05});return}const p=fpos(f);card(cx,f.c,p.x,p.y,CW*p.s,{t,gl:0,rot:p.r})});
+  side(cx,S,t);if(S.show)picture(cx,t,S);cx.restore();drawFX(cx,t);
+  if(S.note&&!S.show){const n=S.note,u=back(Math.min(1,n.t*4))*(n.t>n.d-.2?Math.max(0,(n.d-n.t)*5):1),size=(LAND?25:22)*1;cx.save();cx.font='800 '+size+'px '+AG.FONT;const tw=Math.min(W-24,cx.measureText(n.s).width+54),y=LAND?CY+CH*.5+22:BOT-(H-CY-CH/2)*.5;cx.translate(CX,Math.min(y,H-34));cx.scale(u,u);cx.fillStyle=n.bad?'#8a1424':'#3a1a6a';cx.strokeStyle='#ffd98a';cx.lineWidth=3;cx.beginPath();cx.roundRect(-tw/2,-26,tw,52,26);cx.fill();cx.stroke();fitText(cx,n.s,0,size*.34,size,tw-30,'#fff');cx.restore()}}});
+function fpos(f){const u=ez(cl(f.t,0,1)),down=f.g==='none';return{x:mix(f.x0,f.x1,u),y:down?mix(f.y0,H+CH,u):mix(f.y0,GY+GH*.62,u)-Math.sin(u*3.14)*36,s:down?1-.3*u:mix(1,.30,u),r:(f.x1-f.x0)*.0012*Math.sin(u*3.14)}}
+/* lamps (tries left) and the streak, beside the card */
+function side(cx,S,t){const x0=LAND?CX-CW*1.55:44,x1=LAND?CX+CW*1.55:W-46,y0=CY-CH*.30,dy=CH*.32,lw=LAND?62:54;S.lamps.forEach((v,i)=>{const y=y0+i*dy;cx.save();cx.globalAlpha=.5;cx.drawImage(SHD,x0-lw*.62,y+lw*.10,lw*1.24,lw*.4);cx.globalAlpha=1;{const li=ok(LMP)&&small(LMP,lw,lw*LMP.naturalHeight/LMP.naturalWidth,v?'':'off');if(li)cx.drawImage(li,x0-lw/2,y-lw*.25,lw,lw*LMP.naturalHeight/LMP.naturalWidth)}if(v){glow(cx,x0,y-lw*.40,lw*.9,.7);flame(cx,x0,y-lw*.10,lw*.62,t,i*3,0)}else if(S.lo&&S.lo.k===i&&S.lo.t>0){cx.globalAlpha=S.lo.t*.7;cx.fillStyle='#d8d0e8';for(let k=0;k<4;k++){cx.beginPath();cx.arc(x0+Math.sin(k*2+S.lo.t*5)*5,y-20-(1-S.lo.t)*36-k*6,5+k*2,0,6.283);cx.fill()}}cx.restore()});
+ const m=mult(S.streak),nx=S.streak<5?5:12,p=S.streak>=12?1:S.streak<5?S.streak/5:(S.streak-5)/7,r=LAND?46:36,y=CY-CH*.06;cx.save();cx.translate(x1,y);const pop=1+(S.mu>0?.25*Math.sin(Math.min(1,(1.4-S.mu)*3)*3.14):0);cx.scale(pop,pop);if(m>1)glow(cx,0,0,r*2.1,.6+.2*Math.sin(t*6));cx.fillStyle='rgba(30,14,60,.88)';cx.beginPath();cx.arc(0,0,r,0,6.283);cx.fill();cx.lineWidth=8;cx.strokeStyle='rgba(255,255,255,.2)';cx.beginPath();cx.arc(0,0,r-5,0,6.283);cx.stroke();if(p>0){cx.strokeStyle=m===3?'#ff7a3c':m===2?'#ffb83a':'#7dff9e';cx.lineCap='round';cx.beginPath();cx.arc(0,0,r-5,-1.571,-1.571+6.283*p);cx.stroke()}
+ fitText(cx,'×'+m,0,r*.26,r*.80,r*1.4,m>1?'#ffe08a':'#fff');cx.restore()}
+/* ---------- a new symbol is shown with its meaning ---------- */
+function tapTeach(S){const q=S.teach;if(q.t<.7||q.go)return;q.go=.001;DK.chime(3)}
+function teach(cx,S,t){const q=S.teach,i=q.l[q.j];if(i==null)return;const s=SYM[i],g=s.o,u=back(Math.min(1,q.t*2.6)),v=q.go?ez(q.go/.5):0,fs=(LAND?22:H<780?19:23),lh=fs*1.24;
+ S.g[g].gl=Math.max(S.g[g].gl,.55+.25*Math.sin(t*5));const y0=GY+GH+10,ph=H-y0-10,pw=LAND?Math.min(W-420,820):W-16;
+ cx.save();cx.globalAlpha=1-v;cx.translate(CX,y0+ph/2);cx.scale(.94+.06*u,.94+.06*u);cx.globalAlpha*=.6;cx.drawImage(SHD,-pw*.56,-ph*.5,pw*1.12,ph*1.1);cx.globalAlpha=1-v;nine(cx,PANEL,-pw/2,-ph/2,pw,ph,100,.46);cx.restore();
+ const cw=LAND?Math.min(ph*.62,190):Math.min(ph*.44,200),cy0=LAND?y0+ph*.5:y0+(H<780?22:34)+cw*.65,cx0=LAND?CX-pw/2+cw*.5+44:CX,tw=LAND?pw-cw-120:pw-70,tx=LAND?cx0+cw*.5+30+tw/2:CX,ls=lines(cx,T(s.f),tw,fs,600);
+ let ty=LAND?y0+ph*.5-(ls.length*lh+fs*3.6)/2+fs*1.1:cy0+cw*.65+fs*(H<780?1.5:1.9);cx.globalAlpha=(1-v)*Math.min(1,q.t*3);fitText(cx,T(s.n),tx,ty,fs*1.35,tw,'#8a1238');ty+=fs*.55;const on=T(ORIG[g]);cx.font='800 '+fs+'px '+AG.FONT;const ow=cx.measureText(on).width+34;cx.fillStyle=COL[g][0];cx.beginPath();cx.roundRect(tx-ow/2,ty,ow,fs*1.5,fs*.75);cx.fill();put(cx,on,tx,ty+fs*1.08,fs,'#fff',{al:'center',w:800});ty+=fs*1.5+lh*.95;ls.forEach((l,k)=>put(cx,l,tx,ty+k*lh,fs,'#43122a',{w:600,al:'center'}));
+ if(q.t>.9){cx.globalAlpha=(1-v)*(.65+.35*Math.sin(t*5));fitText(cx,T(X.tap),LAND?CX+cw*.5:CX,y0+ph-(LAND?24:26),fs*.92,pw-90,'#b03408')}cx.globalAlpha=1;
+ const x1=gx(S,g),yy=mix(cy0,GY+GH*.62,v)-Math.sin(v*3.14)*30;card(cx,{s:i},mix(cx0,x1,v),yy,mix(cw,cw*.4,v)*Math.max(.05,u),{t,rot:Math.sin(t*1.6)*.02})}
+/* a painting comes out at the end of each world */
+function picture(cx,t,S){const s=S.show,u=back(Math.min(1,s.t/.55)),k=S.lv===17?1:0,im=PAINT[k],pw=LAND?Math.min(W-80,620):W-50,ph=LAND?H-130:Math.min(H*.56,440),y=LAND?H/2+18:H*.5;cx.save();cx.globalAlpha=Math.min(1,s.t*3);cx.fillStyle='rgba(6,20,52,.5)';cx.fillRect(-20,0,W+40,H);cx.translate(CX,y);cx.scale(Math.max(.01,u),Math.max(.01,u));cx.save();cx.rotate(t*.18);cx.globalCompositeOperation='lighter';cx.globalAlpha*=.75;cx.drawImage(RAYS,-380,-380,760,760);cx.restore();
+ cx.globalAlpha=Math.min(1,s.t*3);cx.drawImage(SHD,-pw*.6,-ph*.5+16,pw*1.2,ph*1.12);cx.save();cx.beginPath();cx.roundRect(-pw/2+8,-ph/2+8,pw-16,ph-16,16);cx.clip();cx.fillStyle='#3a1a10';cx.fillRect(-pw/2,-ph/2,pw,ph);if(ok(im)){const q=Math.max(pw/im.naturalWidth,ph/im.naturalHeight)*(1.03+.02*Math.sin(t*.6)),iw=im.naturalWidth*q,ih=im.naturalHeight*q,fx=k?.47:.78;cx.drawImage(im,-pw/2-(iw-pw)*fx,-ph/2-(ih-ph)*.25,iw,ih)}cx.restore();nine(cx,FRAME,-pw/2,-ph/2,pw,ph,100,.55);cx.restore()}
+function demo(x,w,h,t){const c=t%3.2,k=Math.floor(t/3.2)%3,g=['hari','ayy','hara'][k],i=[0,6,3][k],X_=[w/2-190,w/2,w/2+190];if(ok(BGS[0]))x.drawImage(BGS[0],0,BGS[0].naturalHeight*.3,BGS[0].naturalWidth,BGS[0].naturalWidth*h/w,0,0,w,h);const gw=120,gh=gw/GA;['hari','ayy','hara'].forEach((q,j)=>{if(q===g)glow(x,X_[j],90,110,c>1.5?.9:.3);if(ok(GT[q]))x.drawImage(GT[q],X_[j]-gw/2,6,gw,gh);fitText(x,T(ORIG[q]),X_[j],6+gh*.948,17,80,'#fff',{st:'rgba(20,6,50,.65)',lw:4})});const v=ez((c-1)*2.4),y=mix(h-50,100,v);card(x,{s:i},mix(w/2,X_[k],v),y,mix(96,34,v),{t});if(ok(HAND)&&c<1.7)x.drawImage(HAND,mix(w/2,X_[k],v*.9)-10,y+10,52,52*HAND.naturalHeight/HAND.naturalWidth)}
+function hud(S){api&&api.hud([[`<img src="${DIR}ic_card.webp" alt="${T(X.cards)}">`,Math.max(0,S.deck.length-S.i)],[T(X.score),S.score]])}
+/* ---------- the level map ---------- */
+const newG=document.getElementById('newgame').onclick;document.getElementById('newgame').onclick=()=>{if(W2Map.at)W2Map.play(W2Map.at)};
+function playLevel(n){const S=api.S;S.map=0;S.over=false;S.run=true;makeLevel(S,n-1);hud(S);if(n===3)S.note={s:T(X.mid),t:0,d:2.6}}
+function endLevel(S){const n=S.lv+1;if(W2Map.at!==n)return;S.run=false;const l=LV[S.lv],g=goalOf(l);S.sum=T(X.sum)(S.right,S.deck.length,S.score);W2Map.win(n,{stars:[1,S.miss<=1,S.score>=g],stats:[[DIR+'ic_card.webp',T(X.stat)(S.right,S.deck.length),S.miss<=1],['',T(X.score)+' '+S.score,S.score>=g]]})}
+function finalWin(n,bits,s){const dc=DK.card;DK.card=c=>{c.buttons.unshift({label:W2Map.mapLabel(),on:()=>W2Map.open({at:n})});dc(c)};try{AY.end({key:'harihara-pairs',stars:s,title:T(L.endT),art:'img/ayyappa/kid_prayer.jpg',paras:[W2Map.totalHTML()+(api.S.sum?' · '+api.S.sum:''),T(L.endP)],shareText:L.shareText,again:()=>W2Map.play(n)})}finally{DK.card=dc}}
+const TW=[null,null,null,null,null,'gold',null,null,null,'two','turn','word','swap','none','dark','mix','fast','last'],nmOf=i=>T(SYM[i].n).replace(/\s*\(.*\)/,'');
+const IMO=(i,w,f)=>`<img src="${DIR}o${i}.webp" style="height:${w}px;width:auto;${f||''}">`,IMF=(n,w)=>`<img src="${DIR}${n}.webp" style="height:${w}px;width:auto">`;
+const artOf=n=>{const l=LV[n-1],k=TW[n-1];if(l.nw)return l.nw.map(i=>IMO(i,92)).join('');return{gold:()=>IMF('f_ayy',110)+'<b style="font:800 46px/1 var(--w2-body);color:#ffe08a;text-shadow:0 3px 0 #5a2a08">×2</b>',two:()=>IMO(0,84)+IMO(3,84),turn:()=>IMF('back',110),word:()=>`<b style="font:800 30px/1.1 var(--w2-body);color:#7a1238;background:#fff3d8;border:4px solid #e0a030;border-radius:14px;padding:16px 18px">${nmOf(6)}</b>`,swap:()=>IMF('gate_hara',104)+IMF('gate_hari',104),none:()=>IMF('card',110),dark:()=>IMO(7,96,'filter:brightness(0) opacity(.8)'),mix:()=>IMO(5,84,'filter:brightness(0) opacity(.8)')+IMO(1,60)+IMO(4,70),fast:()=>IMF('back',80)+IMO(8,92)+IMF('back',80),last:()=>IMF('gate_hari',92)+IMF('gate_ayy',104)+IMF('gate_hara',92)}[k]()};
+const Pi='img/pilgrim/',DEC=[];for(let i=0;i<18;i++){if(i%3===0)DEC.push([DIR+'o9.webp',i+.55,.34,.13,0,1.1]);else if(i%3===1)DEC.push([DIR+['gate_hari','gate_ayy','gate_hara'][Math.floor(i/3)%3]+'.webp',i+.5,.36,.25]);else DEC.push([DIR+'o'+[1,8,2,6,5,0][Math.floor(i/3)%6]+'.webp',i+.5,.35,.13])}
+W2Map.init({key:'harihara-pairs-levels',levels:18,perWorld:6,worlds:X.worlds.map((n,i)=>({name:n,bg:DIR+['bg.jpg','bg2.jpg','bg3.jpg'][i],medal:'img/w2map/m'+[3,5,1][i]+'.webp',crop:[.10,.80],py:55})),
+ path:{img:[0,1,2].map(k=>'img/w2map/slab_b'+k+'.webp'),w:.128,gap:.47,size:1.06,turn:1,edge:'30,14,50',ea:1.3,bed:'#7a5a8a',lit:'255,214,110'},deco:DEC,joint:{img:[DIR+'o1.webp'],w:.17,n:7,v:10,a:1,dy:.02},
+ sky:['#1a1046','#0a4a5a'],topH:1.30,topY:.95,top:{img:DIR+'gate_ayy.webp',w:.46,dy:.03},air:'fly',walker:Pi+'front.webp',walkerW:.72,poses:{win:[Pi+'cheer.webp',Pi+'wave.webp'],world:Pi+'cheer.webp',lose:Pi+'front.webp'},
+ title:n=>{const l=LV[n-1],k=TW[n-1];return k?T(X[k].t):l.nw.map(nmOf).join(' · ')},line:n=>{const k=TW[n-1],l=LV[n-1];return k?T(X[k].p):T(l.nw.length>1?X.newS:X.new1)},goals:n=>[T(X.g1),T(X.g2),T(X.g3)(goalOf(LV[n-1]))],isNew:()=>true,art:artOf,onPlay:playLevel,onMap:()=>{if(api.S){api.S.run=false;api.S.map=1}},onBack:()=>newG(),final:finalWin});
+window.HH={get S(){return api.S},send:g=>send(api.S,g,api),GX,GY,GH,CX,CY,W,H,LV,goalOf};
+/* sharp picture on every screen: the canvas keeps its own units (W x H) but gets as many real pixels as the phone can show */
+(function(){const cv=document.getElementById('cv'),st=cv.parentNode;let K=0;function fit(){const w=st.clientWidth,h=st.clientHeight;if(!w||!h)return;const s=Math.min(w/W,h/H),k=Math.max(1,Math.min(2.2,(window.devicePixelRatio||1)*s));cv.style.width=Math.round(W*s)+'px';cv.style.height=Math.round(H*s)+'px';if(Math.abs(k-K)>.04){K=k;cv.width=Math.round(W*k);cv.height=Math.round(H*k);cv.getContext('2d').setTransform(cv.width/W,0,0,cv.height/H,0,0);cv.dispatchEvent(new Event('refit'))}}
+fit();addEventListener('resize',fit);if(window.ResizeObserver)new ResizeObserver(fit).observe(st)})();
 </script>
 <footer class="wow-foot"><div class="wf-in">
 <a class="wf-brand" href="index.html"><img src="img/wow_logo.png" alt=""><span><b>World of Wonders Studio</b><small>Music · Stories · Creation · Inspiration</small></span></a>

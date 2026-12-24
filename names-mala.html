@@ -14,6 +14,22 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Baloo+Tamma+2:wght@600;800&family=Baloo+Thambi+2:wght@600;800&family=Baloo+Tammudu+2:wght@600;800&family=Mukta:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="dasara.css?v=1">
 <link rel="stylesheet" href="family.css?v=20261105c">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rozha+One&display=swap">
+<link rel="stylesheet" href="wow2.css?v=1">
+<style>/* wide screens: the whole painting on the left, words and Play on the right; the words never lie over it */
+.w2-poster .art:not(.blur){background-size:auto 100%}
+@media(max-width:759px) and (min-aspect-ratio:48/100){.w2-poster .art:not(.blur){-webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}.w2-poster h2{font-size:36px}}
+.w2-poster:has(.w2-opts) .in p{display:none}.w2-poster:has(.w2-opts) h2{font-size:36px}
+@media (min-width:700px) and (min-aspect-ratio:13/10){
+.w2-poster .art:not(.blur){left:27%!important;right:auto!important;width:46vw!important;transform:translateX(-50%)!important;animation:none!important;background-size:auto 176%!important;background-position:50% 0!important;-webkit-mask:linear-gradient(90deg,transparent 3%,#000 20%,#000 80%,transparent 97%)!important;mask:linear-gradient(90deg,transparent 3%,#000 20%,#000 80%,transparent 97%)!important}
+.w2-poster .shade{background:linear-gradient(90deg,rgba(21,15,51,0) 40%,rgba(21,15,51,.80) 64%,rgba(21,15,51,.92) 100%)}
+.w2-poster .in{position:absolute;right:4%;top:52%;transform:translateY(-46%);width:min(45%,560px);padding:0;gap:clamp(8px,2.2vh,18px)}
+.w2-poster h2,.w2-poster:has(.w2-opts) h2{font-size:clamp(32px,5vw,76px)}.w2-poster p{font-size:clamp(15px,1.55vw,22px)}
+}
+@media(max-height:700px){.w2-sheet canvas{height:118px!important;object-fit:cover}}
+@media(max-height:480px) and (min-width:600px){.w2-sheet canvas{height:84px!important;object-fit:cover}}
+.w2-opts{flex-direction:column}.w2-opts button{min-height:46px;font-size:17px}</style>
+
 <style>
 :root{--display:"Baloo 2","Baloo Tamma 2","Baloo Thambi 2","Baloo Tammudu 2",system-ui,sans-serif}
 body{background:linear-gradient(rgba(18,10,40,.8),rgba(18,10,40,.94)),url(img/ayyappa/kid_prayer.jpg) center/cover fixed}
@@ -24,6 +40,8 @@ body{background:linear-gradient(rgba(18,10,40,.8),rgba(18,10,40,.94)),url(img/ay
 #hud{margin-bottom:10px}
 </style>
 <script src="dasara-kit.js?v=6"></script><script src="ayy-kit.js?v=7"></script><script src="ayy-game.js?v=1"></script>
+<script>window.W2={"key": "names-mala", "poster": "img/names-mala/poster.jpg", "bg": "img/names-mala/bg.jpg", "focus": "50% 0%", "side": 0, "tall": 1, "ar": "9/15", "icons": ["img/names-mala/ic_bead.webp", "img/names-mala/ic_mala.webp", "img/names-mala/ic_gold.webp"], "hook": {"en": "Chant the 108 names of Ayyappa, one bead at a time. Your place is kept.", "kn": "ಅಯ್ಯಪ್ಪನ 108 ನಾಮಗಳನ್ನು ಒಂದೊಂದೇ ಮಣಿ ಸರಿಸಿ ಜಪಿಸಿ. ನಿಲ್ಲಿಸಿದ ಜಾಗ ನೆನಪಿರುತ್ತದೆ.", "ta": "ஐயப்பனின் 108 நாமங்களை ஒவ்வொரு மணியாக ஜபியுங்கள். விட்ட இடம் நினைவில் இருக்கும்.", "te": "అయ్యప్ప 108 నామాలను ఒక్కో పూస జరుపుతూ జపించండి. ఆపిన చోటు గుర్తుంటుంది."}}</script>
+<script src="wow2.js?v=1"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "108 Names Mala", "url": "https://worldofwondersstudio.com/names-mala.html", "genre": ["Educational", "Music"], "gamePlatform": "Web browser", "inLanguage": ["en", "kn", "ta", "te"], "isAccessibleForFree": true, "audience": {"@type": "Audience", "audienceType": "Children and families"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "Ayyappa season games"}, "publisher": {"@id": "https://worldofwondersstudio.com/#org"}}</script>
 <script>window.WOW_REG_LATER=1</script><script src="reg.js?v=3"></script>
 <link rel="stylesheet" href="/cursor-wow.css?v=6"></head>
@@ -65,38 +83,82 @@ const L={
  endP:{en:'The mala is worn for the whole 41-day vrata and removed only after the pilgrimage, back home. Names are from the Mahashastre Ashtottara as traditionally printed (name 84 repeats name 60).',kn:'ಮಾಲೆಯನ್ನು 41 ದಿನದ ವ್ರತ ಪೂರ್ತಿ ಧರಿಸಿ, ಯಾತ್ರೆ ಮುಗಿಸಿ ಮನೆಗೆ ಬಂದ ಮೇಲೆಯೇ ತೆಗೆಯುತ್ತಾರೆ. ನಾಮಗಳು ಸಾಂಪ್ರದಾಯಿಕವಾಗಿ ಮುದ್ರಿತ ಮಹಾಶಾಸ್ತ್ರೇ ಅಷ್ಟೋತ್ತರದಿಂದ (84ನೇ ನಾಮ 60ನೇದರ ಪುನರಾವರ್ತನೆ).',ta:'மாலை 41 நாள் விரதம் முழுவதும் அணியப்பட்டு, யாத்திரை முடிந்து வீடு திரும்பிய பிறகே கழற்றப்படுகிறது. நாமங்கள் பாரம்பரியமாக அச்சிடப்பட்ட மகாசாஸ்த்ரே அஷ்டோத்தரத்திலிருந்து (84வது நாமம் 60வதின் மறுபதிவு).',te:'మాలను 41 రోజుల దీక్ష అంతా ధరించి, యాత్ర ముగించి ఇంటికి వచ్చాకే తీస్తారు. నామాలు సంప్రదాయంగా ముద్రించిన మహాశాస్త్రే అష్టోత్తరం నుండి (84వ నామం 60వ దాని పునరావృతం).'},
  shareText:{en:'I chanted the 108 names of Ayyappa on the mala! Try it, Swamiye Sharanam:',kn:'ನಾನು ಮಾಲೆಯಲ್ಲಿ ಅಯ್ಯಪ್ಪನ 108 ನಾಮ ಜಪಿಸಿದೆ! ನೀವೂ ಮಾಡಿ, ಸ್ವಾಮಿಯೇ ಶರಣಂ:',ta:'நான் மாலையில் ஐயப்பனின் 108 நாமங்களை ஜபித்தேன்! நீங்களும் செய்யுங்கள், சுவாமியே சரணம்:',te:'నేను మాలపై అయ్యప్ప 108 నామాలు జపించాను! మీరూ చేయండి, స్వామియే శరణం:'}
 };
-const W=480,H=760,CX=240,CY=540,RR=170,VIS=36;
-function bead(cx,x,y,r,cur,done,t){const g=cx.createRadialGradient(x-r*.35,y-r*.35,1,x,y,r);g.addColorStop(0,cur?'#ffe9a8':done?'#d89a5a':'#a86a3a');g.addColorStop(1,cur?'#c8801a':done?'#6a3a14':'#3a1e0c');cx.fillStyle=g;cx.beginPath();cx.arc(x,y,r,0,6.283);cx.fill();
- cx.strokeStyle='rgba(40,20,5,.45)';cx.lineWidth=1;for(let k=0;k<3;k++){cx.beginPath();cx.arc(x,y,r*.75,k*2.1+.3,k*2.1+1.2);cx.stroke()}if(cur){cx.save();cx.globalCompositeOperation='lighter';const gl=cx.createRadialGradient(x,y,2,x,y,r*2.6);gl.addColorStop(0,'rgba(255,220,130,.6)');gl.addColorStop(1,'rgba(255,220,130,0)');cx.fillStyle=gl;cx.beginPath();cx.arc(x,y,r*2.6,0,6.283);cx.fill();cx.restore()}}
+/* ---------- v2: a real mala of 108 rudraksha beads lies on temple silk; it moves bead by bead (img/names-mala) ---------- */
+const W=480,H=AG.fitH(480,690,1040),TOP=Math.round((1040-H)*.45),D='img/names-mala/',A={},TAU=6.2832,cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,ok=i=>i&&i.complete&&i.naturalWidth;
+A.bg=AG.img(D+'bg.jpg');A.beads=AG.img(D+'beads.webp');A.meru=AG.img(D+'meru.webp');A.panel=AG.img(D+'panel.webp');A.diya=AG.img(D+'diya.webp');A.lot=AG.img(D+'lotus.webp');A.hand=AG.img('img/mountain-path/hand.webp');
+const FLM=[[14.8,508.8,10.9,5],[36.1,476.4,9.9,6],[53.7,449.6,9.0,7],[68.5,427.1,8.4,8],[81.2,407.9,7.7,9],[92.1,391.4,7.2,10],[101.6,376.9,6.7,11],[465.2,508.8,10.9,5],[443.9,476.4,9.9,6],[426.3,449.6,9.0,7],[411.5,427.1,8.4,8],[398.8,407.9,7.7,9],[387.9,391.4,7.2,10],[378.4,376.9,6.7,11],[11.2,239.7,6.6],[2.2,237.1,6.4],[29.8,194.4,5.2],[72.1,193.9,5.1],[62.7,193.1,5.0],[16.6,193.1,5.0],[-4.8,193.9,5.1],[477.8,237.1,6.4],[468.9,239.7,6.6],[450.3,194.4,5.2],[484.8,193.9,5.1],[463.3,193.1,5.0],[417.2,193.1,5.0],[407.9,193.9,5.1]],X={carry:{en:n=>`Carry on from name ${n}`,kn:n=>`${n}ನೇ ನಾಮದಿಂದ ಮುಂದುವರಿಸಿ`,ta:n=>`${n}வது நாமத்திலிருந்து தொடருங்கள்`,te:n=>`${n}వ నామం నుండి కొనసాగించండి`},first:{en:'From the first name',kn:'ಮೊದಲ ನಾಮದಿಂದ',ta:'முதல் நாமத்திலிருந்து',te:'మొదటి నామం నుండి'},
+ half:{en:'54 names! Half of the mala',kn:'54 ನಾಮ! ಮಾಲೆಯ ಅರ್ಧ ಭಾಗ',ta:'54 நாமங்கள்! மாலையின் பாதி',te:'54 నామాలు! మాలలో సగం'},three:{en:'81 names! Only 27 more',kn:'81 ನಾಮ! ಇನ್ನು 27 ಮಾತ್ರ',ta:'81 நாமங்கள்! இன்னும் 27 மட்டுமே',te:'81 నామాలు! ఇంకా 27 మాత్రమే'},back:{en:'One name back',kn:'ಒಂದು ನಾಮ ಹಿಂದೆ',ta:'ஒரு நாமம் பின்னால்',te:'ఒక నామం వెనక్కి'}};
+/* saved place: closing the page and coming back carries on at the same name */
+const KEY='names-mala-at',saved=()=>{try{const n=+localStorage.getItem(KEY);return n>0&&n<108?Math.floor(n):0}catch(e){return 0}},keep=n=>{try{n>0&&n<108?localStorage.setItem(KEY,n):localStorage.removeItem(KEY)}catch(e){}};
+let PICK='go';
+/* ---- the silk floor of the picture: metres on the floor to units on the screen */
+const PX=(x,y)=>240+x*1500.7/y,PY=(y,z)=>166.4+1500.7*(3.2-z)/y,SC=y=>1500.7/y;
+const BD=.262,HW=.92,YN=1500.7*3.02/(TOP+H-150-166.4),LL=(109*BD-TAU*HW)/2;
+/* s = beads away from the one in the fingers (0 = nearest, at the front); + goes to the left */
+function spot(s){let d=((s%109)+109)%109*BD;const q=Math.PI*HW/2;let x,y;if(d<q){const a=d/HW;x=-HW*Math.sin(a);y=HW*(1-Math.cos(a))}else if(d<q+LL){x=-HW;y=HW+d-q}else if(d<3*q+LL){const a=(d-q-LL)/HW;x=-HW*Math.cos(a);y=HW+LL+HW*Math.sin(a)}else if(d<3*q+2*LL){x=HW;y=HW+LL-(d-3*q-LL)}else{const a=(d-3*q-2*LL)/HW;x=HW*Math.cos(a);y=HW*(1-Math.sin(a))}
+ x*=1+.10*Math.sin(y*.55+.6)*(y>HW?1:y/HW);return[x,y+YN]}
+const GC={};function glow(cx,x,y,r,c,a,sq){if(a<=0)return;let o=GC[c];if(!o){o=GC[c]=document.createElement('canvas');o.width=o.height=96;const q=o.getContext('2d'),g=q.createRadialGradient(48,48,0,48,48,48);g.addColorStop(0,`rgba(${c},1)`);g.addColorStop(.35,`rgba(${c},.42)`);g.addColorStop(1,`rgba(${c},0)`);q.fillStyle=g;q.fillRect(0,0,96,96)}const b=cx.globalAlpha,h=r*(sq||1);cx.globalAlpha=b*Math.min(1,a);cx.drawImage(o,x-r,y-h,r*2,h*2);cx.globalAlpha=b}
+const FL=[];for(let i=0;i<14;i++){const c=document.createElement('canvas');c.width=40;c.height=72;const x=c.getContext('2d'),u=i/14*TAU,sw=Math.sin(u)*3.2,h=54+5*Math.sin(u*2+1);for(const[s,col]of[[1,['#ff6a10','#ffb52e']],[.70,['#ffb42a','#ffe37a']],[.40,['#fff0b0','#ffffff']]]){const g=x.createLinearGradient(0,66,0,66-h);g.addColorStop(0,col[0]);g.addColorStop(1,col[1]);x.fillStyle=g;x.beginPath();x.moveTo(20+sw*s,66-h*s);x.bezierCurveTo(20+16*s,66-h*s*.45,20+13*s,66,20,66);x.bezierCurveTo(20-13*s,66,20-16*s,66-h*s*.45,20+sw*s,66-h*s);x.fill()}FL.push(c)}
+function flame(cx,x,y,s,t,n){cx.drawImage(FL[Math.floor(t*15+n*3.7)%14],x-s*1.5,y-s*3.6,s*3,s*5.4)}
+/* one bead, turned the way its thread runs: rows of the sheet are 0/1 rudraksha, 2 golden with light */
+function bead(cx,x,y,r,row,an){const k=((Math.round((an-Math.PI/2)/(Math.PI/8))%8)+8)%8;cx.drawImage(A.beads,k*150,row*150,150,150,x-r*1.18,y-r*1.18,r*2.36,r*2.36)}
+function mala(cx,rot,n,t,pull){/* far beads first */
+ const Q=[];for(let i=0;i<109;i++){let s=i-rot;const p=spot(s),q=spot(s+.5),e=spot(s-.5),sc=SC(p[1]),x=PX(p[0],p[1]),y=PY(p[1],.19);Q.push({i,x,y,r:sc*BD*.5,yw:p[1],an:Math.atan2(PY(q[1],.19)-PY(e[1],.19),PX(q[0],q[1])-PX(e[0],e[1])),nx:PX(q[0],q[1]),ny:PY(q[1],.19),s})}
+ Q.sort((a,b)=>b.yw-a.yw);cx.save();cx.globalAlpha=1;Q.forEach(q=>glow(cx,q.x+q.r*.25,q.y+q.r*.85,q.r*1.7,'10,6,34',.62,.42));cx.restore();
+ cx.strokeStyle='#c81f30';cx.lineCap='round';for(let i=0;i<Q.length;i++){const q=Q[i];cx.lineWidth=Math.max(1.5,q.r*.2);cx.beginPath();cx.moveTo(q.x-(q.nx-q.x),q.y-(q.ny-q.y));cx.lineTo(q.nx,q.ny);cx.stroke()}
+ Q.forEach(q=>{if(q.i===108){if(!ok(A.meru))return;const w=q.r*2.5,h=w*A.meru.naturalHeight/A.meru.naturalWidth,p=spot(q.s),cxx=PX(0,p[1]),top=p[1]>YN+HW+LL-.4,a=top?Math.PI:p[1]<YN+HW*.7?(q.x-cxx)/170*-.9:(q.x<cxx?1.15:-1.15);cx.save();cx.translate(q.x,q.y);cx.rotate(a);cx.drawImage(A.meru,-w/2,-w*.44,w,h*(top?.6:1));cx.restore();return}
+  const cur=q.i===n,done=q.i<n,r=q.r*(cur?1.12+.10*pull:1),y=q.y-(cur?pull*13+3:0);if(cur){cx.save();cx.globalCompositeOperation='lighter';glow(cx,q.x,y,r*3.4,'255,206,100',.62+.10*Math.sin(t*2.4));cx.restore()}else if(done&&q.r>9){cx.save();cx.globalCompositeOperation='lighter';glow(cx,q.x,y,q.r*1.7,'255,190,80',.20);cx.restore()}
+  bead(cx,q.x,y,r,cur||done?2:q.i%2,q.an);if(cur){cx.strokeStyle='rgba(255,240,180,.95)';cx.lineWidth=2.5;cx.beginPath();cx.arc(q.x,y,r*1.2,0,TAU);cx.stroke()}})}
+function panel(cx,x,y,w,h){const i=A.panel;if(!ok(i)){AG.panel(cx,x,y,w,h,22,{fill:'#fff3dc'});return}const s=96,d=56,iw=i.naturalWidth,ih=i.naturalHeight;for(let a=0;a<3;a++)for(let b=0;b<3;b++){const sx=[0,s,iw-s][a],sw=[s,iw-2*s,s][a],sy=[0,s,ih-s][b],sh=[s,ih-2*s,s][b],dx=[0,d,w-d][a],dw=[d,w-2*d,d][a],dy=[0,d,h-d][b],dh=[d,h-2*d,d][b];cx.drawImage(i,sx,sy,sw,sh,x+dx-.3,y+dy-.3,dw+.6,dh+.6)}}
 function nameText(n){const l=DK.lang();return l==='kn'?n.k:l==='te'?n.t:n.d}
-function demo(x,w,h,t){x.fillStyle='#1c1442';x.fillRect(0,0,w,h);const u=(t%1.5)/1.5;for(let i=0;i<14;i++){const a=Math.PI*.15+(i-u)*.2;bead(x,w/2+Math.cos(a)*150,h*.1+Math.sin(a)*150,11,i===3,i<3,t)}AG.text(x,'ॐ महाशास्त्रे नमः',w/2,h*.5,26,'#ffe08a');AY.finger(x,w/2+30,h*.86,u<.25)}
-const api=AG.game({key:'names-mala',art:'img/ayyappa/kid_prayer.jpg',L,W,H,demo,demoH:260,video:{en:'UOGXzfLW8vc',kn:'UOGXzfLW8vc',ta:'UOGXzfLW8vc',te:'UOGXzfLW8vc'},muted:false,music:{sa:146.83,scale:[0,2,4,7,9,12,14,16],tempo:.35},
- init(S,a){Object.assign(S,{n:0,rot:0,auto:false,autoT:0,cool:0,sy:null});hud(S)},
- down(p,S,a){if(p.y>H-90&&Math.abs(p.x-CX)<110){S.auto=!S.auto;S.autoT=.4;DK.tone(520,.06,'triangle',.05);return}S.sy=p.y;S.sx=p.x;S.moved=false},
- move(p,S,a){if(S.sy==null)return;if(Math.hypot(p.x-S.sx,p.y-S.sy)>40){S.sx=p.x;S.sy=p.y;S.moved=true;step(S,a)}},
- up(p,S,a){if(S.sy!=null&&!S.moved)step(S,a);S.sy=null},
- update(dt,S,a){S.rot+=(S.n-S.rot)*Math.min(1,dt*8);S.cool=Math.max(0,S.cool-dt);if(S.auto){S.autoT-=dt;if(S.autoT<=0){S.autoT=2.4;step(S,a)}}},
- draw(cx,t,S,a){const bg=cx.createRadialGradient(CX,300,40,CX,300,560);bg.addColorStop(0,'#3a2412');bg.addColorStop(1,'#0e0814');cx.fillStyle=bg;cx.fillRect(0,0,W,H);
-  /* the name card */
-  const i=Math.min(S.n,107),nm=NAMES[i];AG.panel(cx,30,60,420,250,26,{fill:'rgba(30,14,6,.7)'});
-  AG.text(cx,`${T(L.name)} ${i+1} / 108`,W/2,100,18,'#e8c070',{w:700});
-  const big=nameText(nm);cx.font=`800 30px ${AG.FONT}`;let fs=34;while(fs>18){cx.font=`800 ${fs}px "Baloo 2","Baloo Tamma 2","Baloo Tammudu 2",sans-serif`;if(cx.measureText('ॐ '+big+' ').width<400)break;fs-=2}
-  AG.text(cx,(DK.lang()==='kn'?'ಓಂ ':DK.lang()==='te'?'ఓం ':'ॐ ')+big,W/2,170,fs,'#ffe08a');
-  AG.text(cx,(DK.lang()==='kn'?'ನಮಃ':DK.lang()==='te'?'నమః':'नमः'),W/2,214,24,'#ffd35a');
-  AG.text(cx,`Om ${nm.r} Namah`,W/2,262,17,'#f3e4c4',{w:700});
-  if(DK.lang()==='kn'||DK.lang()==='te')AG.text(cx,nm.d,W/2,292,15,'rgba(243,228,196,.7)',{w:600,lw:2});
-  /* the mala: an arc of beads on a red thread, with the meru bead */
-  cx.strokeStyle='#a8201a';cx.lineWidth=2;cx.beginPath();cx.arc(CX,CY,RR,Math.PI*.95,Math.PI*2.05);cx.stroke();
-  for(let k=-VIS/2;k<=VIS/2;k++){const idx=Math.round(S.rot)+k,off=k-(S.rot-Math.round(S.rot));const an=-Math.PI/2+off*.085;if(an<-Math.PI*1.05||an>Math.PI*.05)continue;if(idx<0||idx>108)continue;
-   const x=CX+Math.cos(an)*RR,y=CY+Math.sin(an)*RR;if(idx===108){cx.fillStyle='#d2283a';cx.beginPath();cx.moveTo(x,y-14);cx.lineTo(x-6,y+18);cx.lineTo(x+6,y+18);cx.fill();bead(cx,x,y,15,false,false,t);continue}bead(cx,x,y,k===0?13:11,k===0,idx<S.n,t)}
-  /* tassel and counter in the centre */
-  const pr=S.n/108;cx.lineWidth=10;cx.strokeStyle='rgba(255,255,255,.08)';cx.beginPath();cx.arc(CX,CY,80,0,6.283);cx.stroke();cx.strokeStyle='#ffd35a';cx.lineCap='round';cx.beginPath();cx.arc(CX,CY,80,-Math.PI/2,-Math.PI/2+pr*6.283);cx.stroke();
-  AG.text(cx,String(S.n),CX,CY+14,44,'#fff');AG.text(cx,'/ 108',CX,CY+42,16,'#e8c070',{w:700});
-  AG.panel(cx,CX-110,H-80,220,52,26,{fill:S.auto?'#f6a723':'rgba(255,255,255,.1)',stroke:'#ffe08a'});AG.text(cx,(S.auto?'⏸ '+T(L.stop):'▶ '+T(L.auto)),CX,H-46,19,S.auto?'#2a1503':'#fff',{lw:S.auto?0:4})}});
-function step(S,a){if(S.n>=108||S.cool>0)return;S.cool=.25;S.n++;DK.tone(392*Math.pow(2,((S.n%8))/12),.25,'sine',.07);DK.vib(8);
- if(S.n%27===0&&S.n<108){DK.bell(784,.1,2.4);a.tip('🔔 '+T(L.quarter),'good');a.burst(CX,CY,'#ffd35a',24)}
- if(S.n>=108){S.auto=false;DK.bell(660,.12,3);AY.chant();a.burst(CX,CY,'#ffd35a',60);a.finish(3,[`📿 108 / 108`])}hud(S)}
-function hud(S){api.hud([['📿 '+T(L.name),S.n+'/108']])}
+const OM=()=>DK.lang()==='kn'?'ಓಂ':DK.lang()==='te'?'ఓం':'ॐ',NAMAH=()=>DK.lang()==='kn'?'ನಮಃ':DK.lang()==='te'?'నమః':'नमः',NF='"Baloo 2","Baloo Tamma 2","Baloo Tammudu 2","Baloo Thambi 2",sans-serif';
+/* a long name is written in two parts of the page's own text only where it has a space; otherwise it is made a little smaller */
+function line(cx,s,y,size,max,col,w){let z=size;cx.font=`${w||800} ${z}px ${NF}`;const m=cx.measureText(s).width;if(m>max)z=z*max/m;cx.font=`${w||800} ${z}px ${NF}`;cx.textAlign='center';cx.textBaseline='alphabetic';cx.fillStyle=col;cx.fillText(s,240,y+(size-z)*-.3)}
+const CARD={y:H>820?Math.round(68+(H-820)*.45):68,h:252};
+function card(cx,S,t){const i=Math.min(S.n,107),nm=NAMES[i],u=AG.ease(S.nt/.38),y=CARD.y,h=CARD.h,two=DK.lang()==='kn'||DK.lang()==='te';cx.save();cx.fillStyle='rgba(12,6,40,.5)';cx.filter='none';glow(cx,240,y+h+4,250,'10,4,40',.55,.16);panel(cx,14,y,452,h);
+ cx.save();cx.beginPath();cx.rect(30,y+14,420,h-28);cx.clip();glow(cx,240,y+h*.44,190,'255,214,120',.55+.35*(1-u),.5);cx.globalAlpha=u;cx.translate(0,(1-u)*14);
+ line(cx,`${T(L.name)} ${i+1} / 108`,y+44,20,300,'#a3541c',800);
+ line(cx,OM(),y+(two?76:83),two?28:32,300,'#c2410c');line(cx,nameText(nm),y+(two?121:138),two?46:56,398,'#6d0f1e');line(cx,NAMAH(),y+(two?160:176),two?27:32,300,'#c2410c');
+ line(cx,`Om ${nm.r} Namah`,y+(two?192:214),23,404,'#3b2358',700);if(two)line(cx,nm.d,y+220,21,398,'#7a4a2a',700);cx.restore();cx.restore()}
+const BT={y:H-66,h:52,x:150,w:300};
+function demo(x,w,h,t){if(!ok(A.bg)||!ok(A.beads)){x.fillStyle='#1c1442';x.fillRect(0,0,w,h);return}const u=t%1.7/1.7,m=Math.floor(t/1.7)%40+3,e=AG.ease(u/.4);x.save();const k=w/480;x.scale(k,k);const oy=PY(YN,.2)-h/k*.66;x.translate(0,-oy);x.drawImage(A.bg,0,0,480,1040);mala(x,m-1+e,m-1+(e>.5?1:0),t,Math.sin(Math.PI*cl(u/.4)));if(ok(A.hand))x.drawImage(A.hand,232,PY(YN,.2)+(u<.14?4:16),52,52*A.hand.naturalHeight/A.hand.naturalWidth);x.restore()}
+const ico=n=>'<img alt="" src="'+D+n+'">';
+/* the start screen offers to carry on where the japa stopped */
+const dc0=DK.card;DK.card=c=>{if(c.how&&!c.opts&&saved()){const on=c.buttons[0].on,n=saved();PICK='go';c.opts={value:'go',items:[['go',T(X.carry)(n+1)],['new',T(X.first)]],on:v=>{PICK=v}};c.buttons[0].on=v=>{PICK=v||PICK;on&&on(v)}}return dc0(c)};
+const api=AG.game({key:'names-mala',art:'img/ayyappa/kid_prayer.jpg',L,W,H,demo,demoH:290,bokeh:false,video:{en:'UOGXzfLW8vc',kn:'UOGXzfLW8vc',ta:'UOGXzfLW8vc',te:'UOGXzfLW8vc'},muted:false,music:{sa:146.83,scale:[0,2,4,7,9,12,14,16],tempo:.35},
+ init(S,a){const n=0;Object.assign(S,{n,rot:n,auto:false,autoT:0,cool:0,sy:null,nt:1,pull:0,lit:n/108,mot:[],spark:[],win:0,idle:0});hud(S)},
+ start(S,a){const n=PICK==='go'?saved():0;if(!n)keep(0);S.n=n;S.rot=n-2.5;S.lit=n/108;S.nt=0;S.on=true;PICK='go';hud(S)},
+ down(p,S,a){if(!S.on||DK.isOpen())return;if(p.y>BT.y-8&&p.y<BT.y+BT.h+14){if(p.x>BT.x-6&&p.x<BT.x+BT.w+6){S.auto=!S.auto;S.autoT=.3;S.bp=1;DK.tone(520,.06,'triangle',.05);return}if(p.x>24&&p.x<136){back(S);return}}S.sy=p.y;S.sx=p.x;S.moved=false},
+ move(p,S,a){if(S.sy==null)return;if(Math.hypot(p.x-S.sx,p.y-S.sy)>46){S.sx=p.x;S.sy=p.y;S.moved=true;step(S,a)}},
+ up(p,S,a){if(S.sy!=null&&!S.moved&&p)step(S,a);S.sy=null},
+ key_(e,S,a){if(e.key===' '||e.key==='ArrowRight'||e.key==='Enter'){e.preventDefault();step(S,a)}else if(e.key==='ArrowLeft')back(S)},
+ update(dt,S,a){if(DK.isOpen())return;S.rot+=(S.n-S.rot)*(1-Math.exp(-dt*9));S.cool=Math.max(0,S.cool-dt);S.nt+=dt;S.pull=Math.max(0,S.pull-dt*2.6);S.bp=Math.max(0,(S.bp||0)-dt*4);S.lit+=(S.n/108-S.lit)*Math.min(1,dt*3);S.idle+=dt;if(S.win)S.win+=dt;if(S.auto){S.autoT-=dt;if(S.autoT<=0){S.autoT=2.3+NAMES[Math.min(107,S.n+1)].r.length*.055;step(S,a)}}},
+ draw(cx,t,S,a){const dt=Math.min(.05,Math.max(0,t-(S.t0||t)));S.t0=t;if(!ok(A.bg)||!ok(A.beads)){cx.fillStyle='#1c1442';cx.fillRect(0,0,W,H);return}
+  cx.save();cx.translate(0,-TOP);cx.drawImage(A.bg,0,0,480,1040);const w=S.win?AG.ease(S.win/1.4):0;
+  /* the temple door and the lamps beside the silk grow brighter with the names */
+  cx.save();cx.globalCompositeOperation='lighter';glow(cx,240,250,150+90*S.lit+80*w,'255,206,110',.22+.40*S.lit+.35*w);const N=FLM.length;FLM.forEach((f,i)=>{const q=f[3]!=null?cl(S.lit*13-f[3]+1.4):1;glow(cx,f[0],f[1]-f[2],f[2]*6.4*(1+.3*w),'255,164,60',(.42+.05*Math.sin(t*3+i))*q)});cx.restore();
+  FLM.forEach((f,i)=>{const q=f[3]!=null?cl(S.lit*13-f[3]+1.4):1;if(q>0)flame(cx,f[0],f[1]+f[2]*.6,f[2]*q,t,i)});
+  if(ok(A.diya)&&ok(A.lot)){const y=YN+2.35,X0=PX(0,y),Y0=PY(y,.05),k=SC(y)/150;glow(cx,X0,Y0+4*k,96*k,'8,20,40',.6,.36);for(let i=0;i<7;i++){const an=i/7*TAU+.3,z=1+.12*Math.sin(an);cx.drawImage(A.lot,X0+Math.cos(an)*66*k-24*k*z,Y0+Math.sin(an)*25*k-26*k*z,48*k*z,34*k*z)}cx.save();cx.globalCompositeOperation='lighter';glow(cx,X0,Y0-34*k,130*k,'255,170,70',.62+.06*Math.sin(t*4));cx.restore();cx.drawImage(A.diya,X0-52*k,Y0-46*k,104*k,60*k);flame(cx,X0,Y0-34*k,11*k,t,3)}
+  mala(cx,S.rot,S.n,t,Math.sin(Math.PI*cl(S.pull)));
+  /* soft lights rise from the bead to the name */
+  if(S.mot.length<16&&Math.random()<dt*5)S.mot.push({x:40+Math.random()*400,y:TOP+H-90,l:1,v:16+Math.random()*22,a:Math.random()*6});cx.save();cx.globalCompositeOperation='lighter';S.mot.forEach(p=>{p.l-=dt*.16;p.y-=p.v*dt;glow(cx,p.x+Math.sin(t+p.a)*14,p.y,9,'255,214,130',.55*Math.sin(Math.PI*cl(p.l)))});S.mot=S.mot.filter(p=>p.l>0);
+  S.spark.forEach(p=>{p.u+=dt*1.7;const e=AG.ease(p.u),y0=PY(YN,.2),x=240+Math.sin(p.u*Math.PI)*p.k*60,y=y0+(TOP+CARD.y+CARD.h-20-y0)*e;glow(cx,x,y,26,'255,220,130',.9*(1-p.u*.5));glow(cx,x,y,9,'255,255,240',1)});S.spark=S.spark.filter(p=>p.u<1);cx.restore();cx.restore();
+  card(cx,S,t);
+  if(S.ms){S.ms[1]+=dt;const u=S.ms[1],k=cl(u*4)*cl((3.8-u)*3);if(u>3.8)S.ms=null;else{const s=T(S.ms[0]),y=PY(YN,.2)-TOP-96;cx.save();cx.globalAlpha=k;cx.font='800 24px '+AG.FONT;const m=cx.measureText(s).width,q=Math.min(1,400/m),ww=m*q+44;cx.fillStyle='rgba(120,20,50,.94)';cx.strokeStyle='#ffe08a';cx.lineWidth=2.5;cx.beginPath();cx.roundRect(240-ww/2,y-25,ww,50,25);cx.fill();cx.stroke();AG.text(cx,s,240,y+8,24*q,'#fff3cf',{lw:0});cx.restore()}}
+  /* large buttons: one name back, chant for me */
+  const b=BT,g=cx.createLinearGradient(0,b.y,0,b.y+b.h);g.addColorStop(0,S.auto?'#fff2c0':'#ffd76a');g.addColorStop(1,S.auto?'#ffd35a':'#f59a1a');cx.save();cx.shadowColor='rgba(10,4,40,.6)';cx.shadowBlur=14;cx.shadowOffsetY=4;cx.fillStyle=g;cx.beginPath();cx.roundRect(b.x,b.y+(S.bp||0)*3,b.w,b.h,26);cx.fill();cx.fillStyle='rgba(30,16,84,.92)';cx.beginPath();cx.roundRect(28,b.y,104,b.h,26);cx.fill();cx.restore();cx.strokeStyle='#ffe08a';cx.lineWidth=2;cx.beginPath();cx.roundRect(28,b.y,104,b.h,26);cx.stroke();
+  cx.strokeStyle='#fff3cf';cx.lineWidth=5;cx.lineCap=cx.lineJoin='round';cx.beginPath();cx.moveTo(86,b.y+15);cx.lineTo(74,b.y+26);cx.lineTo(86,b.y+37);cx.stroke();
+  const s=T(S.auto?L.stop:L.auto),yy=b.y+(S.bp||0)*3;cx.font='800 24px '+AG.FONT;const q=Math.min(1,216/cx.measureText(s).width),tw=cx.measureText(s).width*q,x0=b.x+b.w/2-(tw+32)/2;cx.fillStyle='#4a1a04';if(S.auto){cx.fillRect(x0,yy+16,7,21);cx.fillRect(x0+12,yy+16,7,21)}else{cx.beginPath();cx.moveTo(x0,yy+14);cx.lineTo(x0+20,yy+26);cx.lineTo(x0,yy+38);cx.closePath();cx.fill()}AG.text(cx,s,x0+32+tw/2,yy+35,24*q,'#4a1a04',{lw:0});
+  if(S.on&&S.idle>4&&!S.auto&&S.n<108&&ok(A.hand)){const z=PY(YN,.2)-TOP,b2=Math.abs(Math.sin(t*3))*9;cx.drawImage(A.hand,232,z+16+b2,34,34*A.hand.naturalHeight/A.hand.naturalWidth)}}});
+function back(S){if(S.n<=0||S.n>=108||S.cool>0)return;S.cool=.2;S.n--;S.nt=0;S.idle=0;S.auto=false;keep(S.n);DK.tone(330,.12,'sine',.05);hud(S)}
+function step(S,a){if(!S.on||S.n>=108||S.cool>0||DK.isOpen())return;S.cool=.25;S.n++;S.nt=S.n<108?0:1;S.pull=1;S.idle=0;keep(S.n);S.spark.push({u:0,k:S.n%2?1:-1});DK.tone(392*Math.pow(2,((S.n%8))/12),.25,'sine',.07);DK.vib(8);
+ if(S.n%27===0&&S.n<108){DK.bell(784,.1,2.4);S.ms=[S.n===27?L.quarter:S.n===54?X.half:X.three,0];a.burst(240,PY(YN,.2)-TOP,'#ffd35a',24)}
+ if(S.n>=108){S.auto=false;S.on=false;S.win=.01;DK.bell(660,.12,3);AY.chant();a.burst(240,PY(YN,.2)-TOP,'#ffd35a',60);a.finish(3,[`108 / 108`])}hud(S)}
+function hud(S){api.hud([[ico('ic_mala.webp')+'<i style="font-style:normal">'+T(L.name)+'</i>',S.n+' / 108']])}
+const newG=document.getElementById('newgame').onclick;document.getElementById('newgame').onclick=()=>{keep(0);newG()};
+/* sharp picture on every screen: the canvas keeps its own units (W x H) but gets as many real pixels as the phone can show */
+(function(){const cv=document.getElementById('cv'),st=cv.parentNode;let K=0;function fit(){const w=st.clientWidth,h=st.clientHeight;if(!w||!h)return;const s=Math.min(w/W,h/H),k=Math.max(1,Math.min(2.2,(window.devicePixelRatio||1)*s));cv.style.width=Math.round(W*s)+'px';cv.style.height=Math.round(H*s)+'px';if(Math.abs(k-K)>.04){K=k;cv.width=Math.round(W*k);cv.height=Math.round(H*k);cv.getContext('2d').setTransform(cv.width/W,0,0,cv.height/H,0,0);cv.dispatchEvent(new Event('refit'))}}
+fit();addEventListener('resize',fit);if(window.ResizeObserver)new ResizeObserver(fit).observe(st)})();
 </script>
 <footer class="wow-foot"><div class="wf-in">
 <a class="wf-brand" href="index.html"><img src="img/wow_logo.png" alt=""><span><b>World of Wonders Studio</b><small>Music · Stories · Creation · Inspiration</small></span></a>

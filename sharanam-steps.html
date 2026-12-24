@@ -14,15 +14,19 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Baloo+Tamma+2:wght@600;800&family=Baloo+Thambi+2:wght@600;800&family=Baloo+Tammudu+2:wght@600;800&family=Mukta:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="dasara.css?v=1">
 <link rel="stylesheet" href="family.css?v=20261105c">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rozha+One&display=swap">
+<link rel="stylesheet" href="wow2.css?v=1">
+
 <style>
 :root{--display:"Baloo 2","Baloo Tamma 2","Baloo Thambi 2","Baloo Tammudu 2",system-ui,sans-serif}
-.stage{margin:0 auto;width:100%}
-canvas.st{cursor:pointer}
-.tapbtn{display:block;margin:0 auto;width:min(420px,100%);font:800 24px var(--display);background:linear-gradient(#f6a723,#d8861a);color:#2b1700;border:0;border-radius:18px;padding:16px;cursor:pointer;touch-action:manipulation;box-shadow:0 8px 0 #8a4f10}
-.tapbtn:active{transform:translateY(4px);box-shadow:0 4px 0 #8a4f10}
+.w2 .w2-poster h2{padding-bottom:.16em}
+#cv{cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 </style>
 <script src="dasara-kit.js?v=6"></script>
 <script src="ayy-kit.js?v=7"></script>
+<script src="ayy-game.js?v=1"></script>
+<script>window.W2={"key": "sharanam-steps", "poster": "img/sharanam-steps/poster.jpg", "bg": "img/sharanam-steps/poster.jpg", "focus": "50% 0%", "tall": 1, "ar": "9/15", "icons": ["img/sharanam-steps/lamp.webp", "img/sharanam-steps/thorn.webp", "img/saranam-echo/ic_steps.webp"], "hero": [["img/pilgrim/back_2.webp", "left:50%;top:28%;height:23%;transform:translateX(-50%)", ""]], "hook": {"en": "Answer the temple drum and light all 18 golden steps.", "kn": "ಡೋಲಿನ ತಾಳಕ್ಕೆ ಉತ್ತರಿಸಿ, ಹದಿನೆಂಟು ಚಿನ್ನದ ಮೆಟ್ಟಿಲು ಬೆಳಗಿಸಿ.", "ta": "மேளத் தாளத்துக்குப் பதில் சொல்லி, பதினெட்டு பொற்படிகளை ஒளிரச் செய்யுங்கள்.", "te": "డోలు తాళానికి జవాబిస్తూ, పద్దెనిమిది బంగారు మెట్లను వెలిగించండి."}}</script>
+<script src="wow2.js?v=1"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Sharanam Steps","url":"https://worldofwondersstudio.com/sharanam-steps.html","genre":["Music","Rhythm","Educational"],"gamePlatform":"Web browser","inLanguage":["en","kn","ta","te"],"isAccessibleForFree":true,"audience":{"@type":"Audience","audienceType":"Children and families"},"isPartOf":{"@type":"CreativeWorkSeries","name":"Ayyappa season games"},"publisher":{"@id":"https://worldofwondersstudio.com/#org"}}</script>
 <script>window.WOW_REG_LATER=1</script><script src="reg.js?v=3"></script>
 <link rel="stylesheet" href="/cursor-wow.css?v=6"></head>
@@ -36,13 +40,14 @@ canvas.st{cursor:pointer}
   <button class="pill" id="newgame" aria-label="New game">↻</button>
 </header>
 <main class="wrap">
-  <div class="stage" id="stage"><canvas class="st" id="st" aria-label="The 18 golden steps of Sabarimala at night. Lamps slide along the bottom towards a golden ring in time with the drum. Tap when a lamp reaches the ring to answer Sharanam and climb a step."></canvas></div>
-  <button class="tapbtn" id="tap">🙏 Sharanam!</button>
+ <div class="hud" id="hud"></div>
+ <div class="stage"><canvas id="cv" width="480" height="880" aria-label="The 18 golden steps of Sabarimala in the evening. Lamps slide along a golden channel towards a ring in time with the drum. Tap when a lamp reaches the ring to answer Sharanam and light the step."></canvas></div>
+ <div class="toast2" id="tip" aria-live="polite"></div>
 </main>
 <p class="by">A game by <a href="https://www.youtube.com/@WorldofWondersstudio" target="_blank" rel="noopener">World of Wonders</a> Studio · for the Sabarimala season · Swamiye Sharanam Ayyappa</p>
 <div id="overlay"></div>
 <script>
-const T=DK.t,$=s=>document.querySelector(s);
+const T=DK.t;
 const L={
  eyebrow:{en:'Ayyappa season game',kn:'ಅಯ್ಯಪ್ಪ ಸೀಸನ್ ಆಟ',ta:'ஐயப்பன் சீசன் விளையாட்டு',te:'అయ్యప్ప సీజన్ ఆట'},
  title:{en:'Sharanam Steps',kn:'ಶರಣಂ ಮೆಟ್ಟಿಲು',ta:'சரணம் படிகள்',te:'శరణం మెట్లు'},
@@ -51,10 +56,10 @@ const L={
   kn:['ಬೆಟ್ಟ ಹತ್ತುವಾಗ ಒಬ್ಬ ಸ್ವಾಮಿ <b>"ಸ್ವಾಮಿಯೇ!"</b> ಎಂದು ಕರೆದರೆ, ಎಲ್ಲರೂ <b>"ಶರಣಂ ಅಯ್ಯಪ್ಪ!"</b> ಎಂದು ಉತ್ತರಿಸುತ್ತಾರೆ.','<b>ಹದಿನೆಂಟು ಮೆಟ್ಟಿಲು</b>ಗಳಲ್ಲಿ ಪ್ರತಿಯೊಂದೂ ನಾವು ಬಿಟ್ಟು ಹೋಗುವ ಒಂದನ್ನು ಸೂಚಿಸುತ್ತದೆ: ಐದು ಇಂದ್ರಿಯಗಳು, ಎಂಟು ಭಾವಗಳು, ಮೂರು ಗುಣಗಳು, ವಿದ್ಯೆ ಮತ್ತು ಅವಿದ್ಯೆ. ಡೋಲಿನ ತಾಳಕ್ಕೆ ಸರಿಯಾಗಿ ಉತ್ತರಿಸಿ ಹತ್ತಿ!'],
   ta:['மலை ஏறும் வழியெல்லாம் ஒரு சாமி <b>"சுவாமியே!"</b> என்று அழைக்க, எல்லோரும் <b>"சரணம் ஐயப்பா!"</b> என்று பதில் சொல்கிறார்கள்.','<b>பதினெட்டு படி</b>களில் ஒவ்வொன்றும் நாம் விட்டுச் செல்லும் ஒன்றைக் குறிக்கிறது: ஐந்து புலன்கள், எட்டு உணர்வுகள், மூன்று குணங்கள், வித்யை, அவித்யை. மேளத்தின் தாளத்தோடு பதில் சொல்லி ஏறுங்கள்!'],
   te:['కొండ ఎక్కే దారంతా ఒక స్వామి <b>"స్వామియే!"</b> అని పిలిస్తే, అందరూ <b>"శరణం అయ్యప్ప!"</b> అని జవాబిస్తారు.','<b>పద్దెనిమిది మెట్ల</b>లో ప్రతిదీ మనం వదిలేసే ఒకదాన్ని సూచిస్తుంది: ఐదు ఇంద్రియాలు, ఎనిమిది భావాలు, మూడు గుణాలు, విద్య, అవిద్య. డోలు తాళానికి సరిగ్గా జవాబిచ్చి ఎక్కండి!']},
- how:{en:[['🪔','Lamps slide in from the right. When a lamp is inside the golden ring, tap the big Sharanam button (or anywhere on the picture, or press space).'],['🌿','Do NOT tap when a thorn is in the ring: you slip one step down. A golden bell gives you a free step.'],['⬆️','Answer in time and you climb one step. The higher you go, the faster the lamps. Reach all 18!']],
-  kn:[['🪔','ದೀಪಗಳು ಬಲದಿಂದ ಜಾರಿ ಬರುತ್ತವೆ. ದೀಪ ಚಿನ್ನದ ಉಂಗುರದೊಳಗೆ ಬಂದಾಗ ದೊಡ್ಡ ಶರಣಂ ಗುಂಡಿಯನ್ನು (ಅಥವಾ ಚಿತ್ರವನ್ನು) ಮುಟ್ಟಿ.'],['🌿','ಉಂಗುರದಲ್ಲಿ ಮುಳ್ಳು ಇದ್ದಾಗ ಮುಟ್ಟಬೇಡಿ: ಒಂದು ಮೆಟ್ಟಿಲು ಕೆಳಗೆ ಜಾರುತ್ತೀರಿ. ಚಿನ್ನದ ಗಂಟೆ ಒಂದು ಮೆಟ್ಟಿಲು ಉಚಿತ.'],['⬆️','ಸರಿಯಾದ ಹೊತ್ತಿಗೆ ಉತ್ತರಿಸಿದರೆ ಒಂದು ಮೆಟ್ಟಿಲು ಹತ್ತುವಿರಿ. ಮೇಲೆ ಹೋದಂತೆ ದೀಪಗಳ ವೇಗ ಹೆಚ್ಚು. ಹದಿನೆಂಟೂ ತಲುಪಿ!']],
-  ta:[['🪔','விளக்குகள் வலப்பக்கத்திலிருந்து நகர்ந்து வரும். விளக்கு தங்க வளையத்துக்குள் வந்ததும் பெரிய சரணம் பொத்தானை (அல்லது படத்தை) தட்டுங்கள்.'],['🌿','வளையத்தில் முள் இருக்கும்போது தட்டாதீர்கள்: ஒரு படி கீழே சறுக்குவீர்கள். தங்க மணி ஒரு இலவசப் படி.'],['⬆️','சரியான நேரத்தில் பதில் சொன்னால் ஒரு படி ஏறுவீர்கள். உயரே போகப் போக விளக்குகள் வேகமாகும். பதினெட்டையும் அடையுங்கள்!']],
-  te:[['🪔','దీపాలు కుడి వైపు నుండి జారుతూ వస్తాయి. దీపం బంగారు వలయంలోకి రాగానే పెద్ద శరణం బటన్ (లేదా చిత్రం) తాకండి.'],['🌿','వలయంలో ముల్లు ఉన్నప్పుడు తాకవద్దు: ఒక మెట్టు కిందికి జారుతారు. బంగారు గంట ఒక ఉచిత మెట్టు.'],['⬆️','సమయానికి జవాబిస్తే ఒక మెట్టు ఎక్కుతారు. పైకి వెళ్ళే కొద్దీ దీపాల వేగం పెరుగుతుంది. పద్దెనిమిదీ చేరుకోండి!']]},
+ how:{en:[['🪔','Lamps slide in from the right. When a lamp is inside the golden ring, tap the big Sharanam button (or anywhere on the picture, or press space).'],['🌿','Do NOT tap when a thorn is in the ring: you slip one step down. A golden bell gives you a free step.'],['⬆️','Light all the small lamps of a step and you climb it. Every step brings something new. Reach all 18!']],
+  kn:[['🪔','ದೀಪಗಳು ಬಲದಿಂದ ಜಾರಿ ಬರುತ್ತವೆ. ದೀಪ ಚಿನ್ನದ ಉಂಗುರದೊಳಗೆ ಬಂದಾಗ ದೊಡ್ಡ ಶರಣಂ ಗುಂಡಿಯನ್ನು (ಅಥವಾ ಚಿತ್ರವನ್ನು) ಮುಟ್ಟಿ.'],['🌿','ಉಂಗುರದಲ್ಲಿ ಮುಳ್ಳು ಇದ್ದಾಗ ಮುಟ್ಟಬೇಡಿ: ಒಂದು ಮೆಟ್ಟಿಲು ಕೆಳಗೆ ಜಾರುತ್ತೀರಿ. ಚಿನ್ನದ ಗಂಟೆ ಒಂದು ಮೆಟ್ಟಿಲು ಉಚಿತ.'],['⬆️','ಮೆಟ್ಟಿಲಿನ ಪುಟ್ಟ ದೀಪಗಳೆಲ್ಲ ಬೆಳಗಿದರೆ ಅದನ್ನು ಹತ್ತುವಿರಿ. ಪ್ರತಿ ಮೆಟ್ಟಿಲಲ್ಲೂ ಒಂದು ಹೊಸ ವಿಷಯ. ಹದಿನೆಂಟೂ ತಲುಪಿ!']],
+  ta:[['🪔','விளக்குகள் வலப்பக்கத்திலிருந்து நகர்ந்து வரும். விளக்கு தங்க வளையத்துக்குள் வந்ததும் பெரிய சரணம் பொத்தானை (அல்லது படத்தை) தட்டுங்கள்.'],['🌿','வளையத்தில் முள் இருக்கும்போது தட்டாதீர்கள்: ஒரு படி கீழே சறுக்குவீர்கள். தங்க மணி ஒரு இலவசப் படி.'],['⬆️','படியின் சிறு விளக்குகள் எல்லாம் எரிந்தால் அதில் ஏறுவீர்கள். ஒவ்வொரு படியிலும் ஒரு புதுமை. பதினெட்டையும் அடையுங்கள்!']],
+  te:[['🪔','దీపాలు కుడి వైపు నుండి జారుతూ వస్తాయి. దీపం బంగారు వలయంలోకి రాగానే పెద్ద శరణం బటన్ (లేదా చిత్రం) తాకండి.'],['🌿','వలయంలో ముల్లు ఉన్నప్పుడు తాకవద్దు: ఒక మెట్టు కిందికి జారుతారు. బంగారు గంట ఒక ఉచిత మెట్టు.'],['⬆️','మెట్టుపై చిన్న దీపాలన్నీ వెలిగితే దాన్ని ఎక్కుతారు. ప్రతి మెట్టుపై ఒక కొత్త విషయం. పద్దెనిమిదీ చేరుకోండి!']]},
  easy:{en:'🐢 Gentle',kn:'🐢 ನಿಧಾನ',ta:'🐢 மெதுவாக',te:'🐢 నెమ్మది'},fast:{en:'🐅 Tiger pace',kn:'🐅 ಹುಲಿ ವೇಗ',ta:'🐅 புலி வேகம்',te:'🐅 పులి వేగం'},
  go:{en:'Start climbing 🙏',kn:'ಹತ್ತಲು ಶುರು 🙏',ta:'ஏறத் தொடங்கு 🙏',te:'ఎక్కడం మొదలు 🙏'},
  tap:{en:'🙏 Sharanam!',kn:'🙏 ಶರಣಂ!',ta:'🙏 சரணம்!',te:'🙏 శరణం!'},
@@ -64,7 +69,7 @@ const L={
  thorn:{en:'Thorn! One step down',kn:'ಮುಳ್ಳು! ಒಂದು ಮೆಟ್ಟಿಲು ಕೆಳಗೆ',ta:'முள்! ஒரு படி கீழே',te:'ముల్లు! ఒక మెట్టు కిందికి'},
  gold:{en:'Golden bell! +1 step',kn:'ಚಿನ್ನದ ಗಂಟೆ! +1 ಮೆಟ್ಟಿಲು',ta:'தங்க மணி! +1 படி',te:'బంగారు గంట! +1 మెట్టు'},
  harder:{en:'The steps get steeper: faster lamps, and thorns!',kn:'ಮೆಟ್ಟಿಲು ಕಡಿದಾಗುತ್ತಿದೆ: ವೇಗದ ದೀಪಗಳು, ಮುಳ್ಳುಗಳು!',ta:'படிகள் செங்குத்தாகின்றன: வேக விளக்குகள், முட்கள்!',te:'మెట్లు నిటారుగా మారుతున్నాయి: వేగమైన దీపాలు, ముళ్ళు!'},
- hardest:{en:'Last steps: two answers in every beat-set to climb!',kn:'ಕೊನೆಯ ಮೆಟ್ಟಿಲುಗಳು: ಹತ್ತಲು ಪ್ರತಿ ತಾಳದಲ್ಲಿ ಎರಡು ಉತ್ತರ!',ta:'கடைசி படிகள்: ஏற ஒவ்வொரு தாளத்திலும் இரண்டு பதில்கள்!',te:'చివరి మెట్లు: ఎక్కడానికి ప్రతి తాళంలో రెండు జవాబులు!'},
+ hardest:{en:'The last six steps: stay calm, listen to the drum!',kn:'ಕೊನೆಯ ಆರು ಮೆಟ್ಟಿಲು: ಶಾಂತವಾಗಿರಿ, ಡೋಲನ್ನು ಕೇಳಿ!',ta:'கடைசி ஆறு படிகள்: அமைதியாக மேளத்தைக் கேளுங்கள்!',te:'చివరి ఆరు మెట్లు: ప్రశాంతంగా డోలును వినండి!'},
  endT:{en:'All 18 steps climbed!',kn:'ಹದಿನೆಂಟೂ ಮೆಟ್ಟಿಲು ಹತ್ತಿದಿರಿ!',ta:'பதினெட்டு படிகளையும் ஏறினீர்கள்!',te:'పద్దెనిమిది మెట్లూ ఎక్కారు!'},
  acc:{en:'Answers in time',kn:'ಸರಿಯಾದ ಹೊತ್ತಿನ ಉತ್ತರಗಳು',ta:'சரியான நேரப் பதில்கள்',te:'సమయానికి జవాబులు'},
  endP:{en:'Above the shrine are the words Tat Tvam Asi, "You are That": what we look for at the top was within us all along.',kn:'ಗುಡಿಯ ಮೇಲೆ "ತತ್ ತ್ವಮ್ ಅಸಿ", ಅಂದರೆ "ಅದೇ ನೀನು" ಎಂದು ಬರೆದಿದೆ: ಮೇಲೆ ನಾವು ಹುಡುಕುವುದು ನಮ್ಮೊಳಗೇ ಇದೆ.',ta:'சன்னதியின் மேல் "தத் த்வம் அஸி", அதாவது "அது நீயே" என்று எழுதியிருக்கிறது: மேலே நாம் தேடுவது நமக்குள்ளேயே இருக்கிறது.',te:'సన్నిధి పైన "తత్ త్వమ్ అసి", అంటే "అది నీవే" అని రాసి ఉంది: పైన మనం వెతికేది మనలోనే ఉంది.'},
@@ -77,89 +82,179 @@ const STEPS=[
  {en:'Pride (Mada)',kn:'ಮದ',ta:'மதம்',te:'మదం'},{en:'Rivalry (Matsarya)',kn:'ಮಾತ್ಸರ್ಯ',ta:'மாத்சர்யம்',te:'మాత్సర్యం'},{en:'Envy (Asuya)',kn:'ಅಸೂಯೆ',ta:'அசூயை',te:'అసూయ'},{en:'Showing off (Dambha)',kn:'ಡಂಭ',ta:'டம்பம்',te:'దంభం'},
  {en:'Sattva',kn:'ಸತ್ವ',ta:'சத்வம்',te:'సత్వం'},{en:'Rajas',kn:'ರಜಸ್',ta:'ரஜஸ்',te:'రజస్సు'},{en:'Tamas',kn:'ತಮಸ್',ta:'தமஸ்',te:'తమస్సు'},
  {en:'Knowledge (Vidya)',kn:'ವಿದ್ಯೆ',ta:'வித்யை',te:'విద్య'},{en:'Ignorance (Avidya)',kn:'ಅವಿದ್ಯೆ',ta:'அவித்யை',te:'అవిద్య'}];
-const W=480,H=760,RX=78,RY=H*.94;
-const cv=$('#st'),cx=cv.getContext('2d');let dpr=1;
-function layout(){const st=$('#stage'),maxW=Math.min(st.parentElement.clientWidth,(innerHeight-210)*W/H);const w=Math.max(260,Math.min(maxW,520));
- st.style.maxWidth=w+'px';dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;cv.style.width=w+'px';cv.style.height=(w*H/W)+'px';cx.setTransform(dpr,0,0,dpr,0,0)}
-addEventListener('resize',layout);
-const FONT='"Baloo 2","Baloo Tamma 2","Baloo Thambi 2","Baloo Tammudu 2",sans-serif';
-function rnd(n){const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)}
-let G=null,mode='easy';
-function newGame(){G={run:false,over:false,steps:0,notes:[],bpm:mode==='fast'?108:88,t0:0,hits:0,total:0,combo:0,pops:[],barHit:{},barNeed:{},lastBar:0,callT:-9,t:0,label:'',labelT:0,celebrate:0,genBar:1,soundUpTo:0,tierSeen:0,seed:Math.random()*999}}
-function now(){const a=DK.ac();return a?a.currentTime:performance.now()/1000}
-function bl(){return 60/G.bpm}
-function tier(){return G.steps<6?0:G.steps<12?1:2}
-function speedFor(k){const r=rnd(G.seed+k*13.7);return tier()===0?215+r*40:tier()===1?175+r*175:160+r*260}
-/* write the notes of one bar: lamps on beats 3 and 4, more lamps, thorns and the odd golden bell higher up */
-function genBar(bar){const b=bl(),t0=G.t0+bar*4*b,tr=tier(),k=bar*7+G.seed;const add=(at,ty)=>{G.notes.push({at,ty,spd:speedFor(at*10+bar),bar,done:false,res:null});if(ty!=='thorn'){G.total++;G.barNeed[bar]=(G.barNeed[bar]||0)+1}};
- const bell=bar>2&&rnd(k)<.13;add(t0+2*b,'lamp');add(t0+3*b,bell?'bell':'lamp');
- if(tr>=1&&rnd(k+1)<.55)add(t0+2.5*b,'lamp');if(mode==='fast'&&rnd(k+5)<.5)add(t0+3.5*b,'lamp');
- if(tr>=1&&rnd(k+2)<(tr===1?.4:.6))add(t0+(rnd(k+3)<.5?1.5:.5)*b,'thorn');
- if(tr>=2&&rnd(k+4)<.35)add(t0+1*b,'thorn');
- G.barNeed[bar]=Math.min(G.barNeed[bar]||1,tr===2?2:1)}
+L.how=Object.fromEntries(Object.entries(L.how).map(([k,v])=>[k,v.map(x=>x[1])]));
+/* ---------- v2: one long golden stair, drawn as two rendered strips (evening and lit). Eighteen steps, each with its own touch in the timing ---------- */
+const W=480,H=AG.fitH(480,720,1040),D='img/sharanam-steps/',A={},TAU=6.2832,cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,ok=i=>i&&i.complete&&i.naturalWidth,rnd=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+const ME={"lamps":[[1,-1,85.8,2041.8],[1,1,394.2,2041.8],[2,-1,85.8,1962.6],[2,1,394.2,1962.6],[3,-1,85.8,1883.3],[3,1,394.2,1883.3],[4,-1,85.8,1804.0],[4,1,394.2,1804.0],[5,-1,85.8,1724.8],[5,1,394.2,1724.8],[6,-1,85.8,1645.5],[6,1,394.2,1645.5],[7,-1,85.8,1566.2],[7,1,394.2,1566.2],[8,-1,85.8,1486.9],[8,1,394.2,1486.9],[9,-1,85.8,1407.7],[9,1,394.2,1407.7],[10,-1,85.8,1328.4],[10,1,394.2,1328.4],[11,-1,85.8,1249.1],[11,1,394.2,1249.1],[12,-1,85.8,1169.9],[12,1,394.2,1169.9],[13,-1,85.8,1090.6],[13,1,394.2,1090.6],[14,-1,85.8,1011.3],[14,1,394.2,1011.3],[15,-1,85.8,932.0],[15,1,394.2,932.0],[16,-1,85.8,852.8],[16,1,394.2,852.8],[17,-1,85.8,773.5],[17,1,394.2,773.5],[18,-1,85.8,694.2],[18,1,394.2,694.2]],"feet":[[240,2080.0],[240,2000.7],[240,1921.5],[240,1842.2],[240,1762.9],[240,1683.6],[240,1604.4],[240,1525.1],[240,1445.8],[240,1366.6],[240,1287.3],[240,1208.0],[240,1128.7],[240,1049.5],[240,970.2],[240,890.9],[240,811.7],[240,732.4]],"big":[[24.0,2179.6],[456.0,2179.6],[75.0,2066.8],[405.0,2066.8],[6.0,541.5],[474.0,541.5],[84.0,536.2],[396.0,536.2]],"door":[150.6,382.9,178.79999999999998,159.39999999999998],"foot":[240,2195.1],"pitch":79.27},SH=2520,LY=H-150,FY=LY-108,RY=LY,BY=H-54;/* strip height, lane, feet line on the screen, the big button */
+for(const k of ['dim.jpg','lit.jpg','lamp.webp','thorn.webp','bell.webp','ring.webp','lane.webp','btn.webp','plaque.webp'])A[k.split('.')[0]]=AG.img(D+k);
+for(let i=0;i<8;i++)A['b'+i]=AG.img('img/pilgrim/back_'+i+'.webp');A.pray=AG.img('img/pilgrim/pray.webp');A.hand=AG.img('img/mountain-path/hand.webp');A.art=AG.img('img/ayyappa_hero.jpg');
+/* ---- words of the eighteen touches */
+const X={
+ light:{en:'Light every lamp on the step',kn:'ಮೆಟ್ಟಿಲ ಎಲ್ಲ ದೀಪ ಬೆಳಗಿ',ta:'படியின் எல்லா விளக்கையும் ஏற்றுங்கள்',te:'మెట్టుపై అన్ని దీపాలూ వెలిగించండి'},
+ cold:{en:'That lamp had no flame',kn:'ಆ ದೀಪದಲ್ಲಿ ಜ್ವಾಲೆ ಇರಲಿಲ್ಲ',ta:'அந்த விளக்கில் சுடர் இல்லை',te:'ఆ దీపంలో జ్యోతి లేదు'},
+ keep:{en:'Hold…',kn:'ಹಿಡಿದಿರಿ…',ta:'பிடித்திருங்கள்…',te:'పట్టుకోండి…'},
+ top:{en:'The shrine opens',kn:'ಸನ್ನಿಧಿ ತೆರೆಯಿತು',ta:'சன்னதி திறக்கிறது',te:'సన్నిధి తెరుచుకుంది'}};
+const N3={en:'New',kn:'ಹೊಸದು',ta:'புதியது',te:'కొత్తది'};
+/* n lamps on the step · b the bars, [beat, kind, length] with l lamp, b golden bell, t thorn, u lamp without a flame, h long lamp · m how the lamps move · w the words */
+const TW=[
+ {n:3,b:[[[2,'l']],[[3,'l']]],w:{en:'One lamp at a time',kn:'ಒಂದೊಂದೇ ದೀಪ',ta:'ஒவ்வொரு விளக்காக',te:'ఒక్కొక్క దీపం'}},
+ {n:4,b:[[[2,'l'],[3,'l']]],w:{en:'Two lamps, one after the other',kn:'ಒಂದರ ಹಿಂದೆ ಒಂದು, ಎರಡು ದೀಪ',ta:'ஒன்றன் பின் ஒன்றாக இரண்டு',te:'ఒకదాని వెనుక ఒకటి, రెండు'}},
+ {n:4,m:'smoke',b:[[[2,'l'],[3,'l']]],w:{en:'Lamps that float like smoke',kn:'ಹೊಗೆಯಂತೆ ತೇಲುವ ದೀಪಗಳು',ta:'புகை போல மிதக்கும் விளக்குகள்',te:'పొగలా తేలే దీపాలు'}},
+ {n:5,b:[[[2,'l'],[3,'l']],[[2,'l'],[3,'b']]],w:{en:'The golden bell lights the whole step',kn:'ಚಿನ್ನದ ಗಂಟೆ ಇಡೀ ಮೆಟ್ಟಿಲನ್ನು ಬೆಳಗುತ್ತದೆ',ta:'தங்க மணி முழுப் படியையும் ஒளிரவைக்கும்',te:'బంగారు గంట మెట్టంతా వెలిగిస్తుంది'}},
+ {n:6,b:[[[2,'h',1.5]],[[1.5,'h',2]]],w:{en:'A long flame: press and hold',kn:'ಉದ್ದ ಜ್ವಾಲೆ: ಒತ್ತಿ ಹಿಡಿಯಿರಿ',ta:'நீளமான சுடர்: அழுத்திப் பிடியுங்கள்',te:'పొడవైన జ్యోతి: నొక్కి పట్టండి'}},
+ {n:4,b:[[[1,'t'],[2,'l'],[3,'l']],[[2,'l'],[3,'t']]],w:{en:'A thorn! Let it pass',kn:'ಮುಳ್ಳು! ಅದನ್ನು ಹೋಗಲು ಬಿಡಿ',ta:'முள்! அதைப் போக விடுங்கள்',te:'ముల్లు! దాన్ని పోనివ్వండి'}},
+ {n:5,m:'dash',b:[[[2,'l'],[3,'l']],[[1,'t'],[2,'l'],[3,'l']]],w:{en:'One lamp comes in a hurry',kn:'ಒಂದು ದೀಪ ಅವಸರದಲ್ಲಿ ಬರುತ್ತದೆ',ta:'ஒரு விளக்கு அவசரமாக வரும்',te:'ఒక దీపం తొందరగా వస్తుంది'}},
+ {n:6,b:[[[2,'l'],[2.5,'l'],[3,'l']]],w:{en:'Three quick lamps',kn:'ಮೂರು ಚುರುಕು ದೀಪಗಳು',ta:'மூன்று விரைவு விளக்குகள்',te:'మూడు చురుకైన దీపాలు'}},
+ {n:5,m:'hide',b:[[[2,'l'],[3,'l']]],w:{en:'Lamps hide for a moment. Trust the drum',kn:'ದೀಪ ಕ್ಷಣ ಮರೆಯಾಗುತ್ತದೆ. ಡೋಲನ್ನು ನಂಬಿ',ta:'மறையும் விளக்கு. மேளத்தை நம்புங்கள்',te:'దీపం క్షణం దాగుతుంది. డోలును నమ్మండి'}},
+ {n:5,c:1,m:'sides',b:[[[2,'l'],[3,'l']]],w:{en:'Lamps from the left and the right',kn:'ಎಡದಿಂದಲೂ ಬಲದಿಂದಲೂ ದೀಪಗಳು',ta:'இடமிருந்தும் வலமிருந்தும் விளக்குகள்',te:'ఎడమ నుండి, కుడి నుండి దీపాలు'}},
+ {n:5,c:1,m:'pair',b:[[[2,'l'],[3,'l']],[[1,'t'],[2,'l'],[3,'l']]],w:{en:'Two lamps meet: one tap for both',kn:'ಎರಡು ದೀಪ ಸೇರುವಾಗ ಒಂದೇ ಸ್ಪರ್ಶ',ta:'இரு விளக்குகள் சேரும்போது ஒரே தட்டு',te:'రెండు దీపాలు కలిసినప్పుడు ఒకే తాకు'}},
+ {n:5,b:[[[1,'l'],[1.5,'t'],[3,'l']],[[2,'l'],[2.5,'t'],[3.5,'l']]],w:{en:'A thorn hides right behind a lamp',kn:'ದೀಪದ ಹಿಂದೆಯೇ ಮುಳ್ಳು',ta:'விளக்கின் பின்னாலேயே ஒரு முள்',te:'దీపం వెనుకే ఒక ముల్లు'}},
+ {n:5,m:'hop',b:[[[2,'l'],[3,'l']]],w:{en:'Lamps that hop and jump',kn:'ಕುಪ್ಪಳಿಸುವ ದೀಪಗಳು',ta:'துள்ளிக் குதிக்கும் விளக்குகள்',te:'గెంతే దీపాలు'}},
+ {n:8,m:'calm',b:[[[0,'l'],[1,'l'],[2,'l'],[3,'l']]],w:{en:'Slow and even: one on every beat',kn:'ನಿಧಾನ, ಸಮ: ಪ್ರತಿ ತಾಳಕ್ಕೆ ಒಂದು',ta:'ஒவ்வொரு தாளத்துக்கும் ஒன்று',te:'నెమ్మదిగా, సమంగా: ప్రతి తాళానికి ఒకటి'}},
+ {n:6,m:'rush',b:[[[2,'l'],[3,'l']],[[1,'l'],[2,'l'],[3,'l']]],w:{en:'Lamps that run faster and faster',kn:'ವೇಗ ಹೆಚ್ಚಿಸುತ್ತಾ ಓಡುವ ದೀಪಗಳು',ta:'வேகம் கூட்டி ஓடும் விளக்குகள்',te:'వేగం పెంచుతూ పరుగెత్తే దీపాలు'}},
+ {n:6,m:'dark',b:[[[2,'l'],[3,'l']],[[1,'t'],[2,'l'],[3,'l']]],w:{en:'In the dark, only the ring shines',kn:'ಕತ್ತಲಲ್ಲಿ ಉಂಗುರ ಮಾತ್ರ ಬೆಳಗುತ್ತದೆ',ta:'இருளில் வளையம் மட்டும் ஒளிரும்',te:'చీకటిలో వలయం మాత్రమే వెలుగుతుంది'}},
+ {n:6,b:[[[1,'l'],[2,'u'],[3,'l']],[[1,'u'],[2,'l'],[3,'l']]],w:{en:'A lamp with no flame: do not tap',kn:'ಜ್ವಾಲೆ ಇಲ್ಲದ ದೀಪ: ಮುಟ್ಟಬೇಡಿ',ta:'சுடர் இல்லாத விளக்கு: தட்டாதீர்கள்',te:'జ్యోతి లేని దీపం: తాకవద్దు'}},
+ {n:9,m:'all',b:[[[2,'l'],[2.5,'l'],[3,'l']],[[1,'t'],[2,'l'],[3,'l']],[[1.5,'h',2]],[[1,'u'],[2,'l'],[3,'l']]],w:{en:'The last step: everything together',kn:'ಕೊನೆಯ ಮೆಟ್ಟಿಲು: ಎಲ್ಲವೂ ಒಟ್ಟಿಗೆ',ta:'கடைசிப் படி: எல்லாம் சேர்ந்து',te:'చివరి మెట్టు: అన్నీ కలిసి'}}];
+const SK='sharanam-steps-v2',saved=()=>{try{const q=JSON.parse(localStorage.getItem(SK)||'null');return q&&q.s>0&&q.s<18?q:null}catch(e){return null}},keep=S=>{try{S.steps>0&&S.steps<18?localStorage.setItem(SK,JSON.stringify({s:S.steps,h:S.hits,t:S.total,m:mode})):localStorage.removeItem(SK)}catch(e){}};
+let mode=(saved()||{}).m==='fast'?'fast':'easy',gap=0;
+/* the clock of the drum. It stands still while the game is paused */
+const raw=()=>{const a=DK.ac();return a?a.currentTime:performance.now()/1000},now=()=>raw()-gap,bl=()=>60/(mode==='fast'?108:88);
+AY.musicOn=function(){};DK.startMusic=function(){};/* the drum is the music here */
+/* ---- drawing helpers */
+const GC={};function glow(cx,x,y,r,c,a,sq){if(a<=0)return;let o=GC[c];if(!o){o=GC[c]=document.createElement('canvas');o.width=o.height=96;const q=o.getContext('2d'),g=q.createRadialGradient(48,48,0,48,48,48);g.addColorStop(0,`rgba(${c},1)`);g.addColorStop(.35,`rgba(${c},.42)`);g.addColorStop(1,`rgba(${c},0)`);q.fillStyle=g;q.fillRect(0,0,96,96)}const b=cx.globalAlpha,h=r*(sq||1);cx.globalAlpha=b*Math.min(1,a);cx.drawImage(o,x-r,y-h,r*2,h*2);cx.globalAlpha=b}
+const FL=(()=>{const R=[];for(let i=0;i<14;i++){const c=document.createElement('canvas');c.width=40;c.height=72;const x=c.getContext('2d'),u=i/14*TAU,sw=Math.sin(u)*3.2,h=54+5*Math.sin(u*2+1);for(const[s,col]of[[1,['#ff6a10','#ffb52e']],[.70,['#ffb42a','#ffe37a']],[.40,['#fff0b0','#ffffff']]]){const g=x.createLinearGradient(0,66,0,66-h);g.addColorStop(0,col[0]);g.addColorStop(1,col[1]);x.fillStyle=g;x.beginPath();x.moveTo(20+sw*s,66-h*s);x.bezierCurveTo(20+16*s,66-h*s*.45,20+13*s,66,20,66);x.bezierCurveTo(20-13*s,66,20-16*s,66-h*s*.45,20+sw*s,66-h*s);x.fill()}R.push(c)}return R})();
+function flame(cx,x,y,s,t,n){const f=FL[((Math.floor(t*15+n*3.7)%14)+14)%14||0];if(f)cx.drawImage(f,x-s*1.5,y-s*3.6,s*3,s*5.4)}
+/* a little lamp, w wide, its foot at y */
+function diya(cx,x,y,w,t,n,lit){const i=A.lamp;if(!ok(i))return;const h=w*i.naturalHeight/i.naturalWidth;if(lit>0){cx.save();cx.globalCompositeOperation='lighter';glow(cx,x,y-h,w*1.25,'255,170,60',.62*lit);cx.restore()}cx.drawImage(i,x-w/2,y-h,w,h);if(lit>0)flame(cx,x,y-h*.80,w*.145*(.5+.5*lit),t,n)}
+function fit(cx,s,x,y,max,size,col,o){cx.font='800 '+size+'px '+AG.FONT;const k=Math.min(1,max/cx.measureText(s).width);AG.text(cx,s,x,y,Math.round(size*k*2)/2,col,o)}
+const spd=()=>mode==='fast'?122:112;/* units the lamps travel in one beat */
+/* where a lamp is, u beats before its beat */
+function place(S,n,u){const RX=S.rx,m=n.m;let q=u,y=0,a=1;
+ if(m==='smoke')y=Math.sin(u*2.1)*15;
+ else if(m==='dash')q=n.i%2?u*2.05:u*.9;
+ else if(m==='hide'&&u>0)a=u>1.9?1:u>1.45?(u-1.45)/.45:u>.62?0:1-(u/.62)*.95;
+ else if(m==='hop'){const v=u*2,f=Math.floor(v),z=v-f,e=z*z*z;q=(f+e)/2;y=u>0?-Math.sin(e*Math.PI)*24:0}
+ else if(m==='calm')q=u*.72;
+ else if(m==='rush'&&u>0)q=u*.42+u*u*.34;
+ else if(m==='all')y=Math.sin(u*2.1)*10;
+ const side=(m==='sides'&&n.i%2)?-1:1;return[RX+side*q*spd(),y,a,m==='pair'&&n.ty==='l'?RX-q*spd():null]}
+/* ---- the run */
+const cur=S=>TW[Math.min(17,S.steps)];
+function addBar(S,bar){const b=bl(),t0=S.t0+bar*4*b,w=cur(S),p=w.b[S.pat%w.b.length];S.pat++;
+ for(const[bt,ty,len]of p){if(mode==='fast'&&ty==='l'&&w.b.length===1&&p.length===2&&!w.m&&bt===3&&S.pat%2===0)S.notes.push(note(S,t0+2.5*b,'l',w));S.notes.push(Object.assign(note(S,t0+bt*b,ty,w),len?{len:len*b}:{}))}}
+const note=(S,at,ty,w)=>({at,ty,i:S.nn++,m:w.m,st:0,k:0});
 function drum(when,beat){DK.tone(beat===0?82:96,.18,'sine',beat===0?.32:.2,.5,when);DK.noise(.07,beat===0?.22:.12,beat===0?220:420,when);if(beat%2===1)DK.noise(.03,.06,2600,when+bl()/2)}
-function callTone(when,i){const f=i===0?[293.66,349.23]:[392,349.23];DK.tone(f[0],.22,'triangle',.06,1.02,when);DK.tone(f[1],.3,'triangle',.06,1,when+.2);if(i===0)G.callT=now()+when}
-function schedule(){const a=DK.ac();if(!a||!G.run)return;const b=bl();
- while(G.soundUpTo<a.currentTime+.25){const k=Math.round((G.soundUpTo-G.t0)/b),bar=Math.floor(k/4),beat=((k%4)+4)%4,when=G.soundUpTo-a.currentTime;
-  if(k>=-4){drum(when,beat);if(bar>=1){if(beat===0)callTone(when,0);if(beat===1)callTone(when,1)}else if(k<0)DK.tone(660,.08,'sine',.05,1,when)}G.soundUpTo+=b}
- /* notes are written ~3 s ahead so every lamp enters from the far right edge */
- while(G.steps<18&&G.t0+G.genBar*4*b<a.currentTime+3.4){genBar(G.genBar);G.genBar++}}
-function pop(txt,x,y,c,big){G.pops.push({txt,x,y,c,k:0,big:big||1})}
-function judge(){if(!G||!G.run)return;const t=now();let best=null,bd=9;for(const n of G.notes){if(n.done)continue;const d=Math.abs(n.at-t);if(d<bd){bd=d;best=n}}
- if(best&&best.ty==='thorn'&&bd<.16){best.done=true;best.res='t';G.combo=0;if(G.steps>0)G.steps--;G.label=T(L.thorn);G.labelT=1.8;DK.oops();DK.noise(.15,.12,300);DK.vib(90);pop('🌿 −1',RX+30,RY-56,'#ff9a8a',1.1);return}
- if(best&&best.ty!=='thorn'&&bd<.2){best.done=true;best.res=bd<.08?'p':'g';G.hits++;G.combo++;G.barHit[best.bar]=(G.barHit[best.bar]||0)+1;
-  DK.bell(best.res==='p'?880:740,.12,1.3);pop(T(best.res==='p'?L.perfect:L.good),RX+30,RY-56,best.res==='p'?'#ffe08a':'#fff');
-  if(best.ty==='bell'&&G.steps<18){G.steps++;G.label=T(L.gold);G.labelT=1.8;DK.bell(1046,.14,2);stepUp()}
-  if(G.combo>0&&G.combo%8===0){pop(T(AY.ui.sharanam),W/2,H*.3,'#ffd35a',1.1);AY.chant()}}
+function callTone(S,when,i){const f=i===0?[293.66,349.23]:[392,349.23];DK.tone(f[0],.22,'triangle',.06,1.02,when);DK.tone(f[1],.3,'triangle',.06,1,when+.2);if(i===0)S.callT=now()+when}
+function schedule(S){const t=now(),b=bl();
+ while(S.snd<t+.25){const k=Math.round((S.snd-S.t0)/b),bar=Math.floor(k/4),beat=((k%4)+4)%4,when=Math.max(0,S.snd-t);if(k>=-4&&S.snd>t-.05){drum(when,beat);if(bar>=0&&!S.win){if(beat===0)callTone(S,when,0);if(beat===1)callTone(S,when,1)}else if(k<0)DK.tone(660,.08,'sine',.05,1,when)}S.snd+=b}
+ if(S.win||S.climb)return;while(S.t0+S.bar*4*b<t+4.6*b){addBar(S,S.bar);S.bar++}}
+/* a new step: the old lamps leave, the new ones begin with the next call */
+function fresh(S,lit){S.lit=lit||0;S.litA=[];for(let i=0;i<S.lit;i++)S.litA.push(1);S.pat=0;S.nn=0;const t=now(),b=bl();S.notes.forEach(n=>{if(!n.st&&n.at>t-.1){n.st=9;n.k=0}});S.bar=Math.max(0,Math.ceil((t+1.5*b-S.t0)/(4*b)));if(S.t0+(S.bar*4+cur(S).b[0][0][0])*b-t<2.6*b)S.bar++;S.newT=5.2}
+function begin(S,s){S.steps=s;S.t0=now()+4*bl();S.snd=S.t0-4*bl();S.bar=0;S.go=true;S.pos=s;S.reveal=s;S.cam=null;S.rx=cur(S).c?240:126;fresh(S,0);S.bar=s?1:0;hud(S)}
+function miss(S,n){n.st=2;S.combo=0;pop(S,T(L.miss),'#ffb0a0')}
+function pop(S,s,c,big){S.pops.push({s,c,k:0,b:big||1})}
+function good(S,n,p,k){S.hits++;S.combo++;S.ringF=1;S.ringC=p?'255,226,120':'255,255,255';DK.bell(p?880:740,.12,1.3);DK.vib(10);pop(S,T(p?L.perfect:L.good),p?'#ffe08a':'#ffffff');if(S.combo%8===0){S.shout=1.6;AY.chant()}light(S,k||1);hud(S)}
+/* a spark flies from the ring to the next small lamp of the step */
+function light(S,k){const w=cur(S);for(let i=0;i<k&&S.lit<w.n;i++){S.spk.push({i:S.lit,k:-.09*i});S.lit++}if(S.lit>=w.n&&!S.climb){S.climb=.001;S.notes.forEach(n=>{if(!n.st){n.st=9;n.k=0}})}}
+function press(S){S.down=true;if(!S.go||S.win||DK.isOpen())return;S.btn=1;const t=now();let best=null,bd=9;for(const n of S.notes){if(n.st)continue;const d=Math.abs(n.at-t);if(d<bd){bd=d;best=n}}
+ if(best&&best.ty==='t'&&bd<.16){best.st=3;S.combo=0;DK.oops();DK.noise(.15,.12,300);DK.vib(90);S.shake=1;S.plate={s:T(L.thorn),k:0,bad:1};if(S.steps>0){S.steps--;S.slip=1;keep(S);fresh(S,Math.max(0,cur(S).n-2))}else fresh(S,0);hud(S);return}
+ if(best&&best.ty==='u'&&bd<.16){best.st=3;S.combo=0;DK.tone(170,.2,'sine',.08,.7);S.shake=.5;pop(S,T(X.cold),'#cfd6ff',.8);if(S.lit>0&&!S.climb){S.lit--;S.litA[S.lit]=0}hud(S);return}
+ if(best&&best.ty!=='t'&&best.ty!=='u'&&bd<.2){const p=bd<.08;S.total++;if(best.ty==='h'){best.st=4;best.p=p;S.hold=best;S.ringF=1;S.ringC='255,226,120';DK.bell(p?660:587,.1,1.2);return}
+  best.st=1;if(best.ty==='b'){S.plate={s:T(L.gold),k:0};DK.bell(1046,.14,2);good(S,best,p,99)}else good(S,best,p)}
  else DK.tone(200,.08,'sine',.03)}
-function stepUp(){if(G.steps>=18&&!G.celebrate){G.celebrate=.01;AY.chant();setTimeout(()=>DK.win(),600);setTimeout(finish,3600)}
- const tr=tier();if(tr>G.tierSeen){G.tierSeen=tr;DK.beat(T(tr===1?L.harder:L.hardest),'ayy-steps',T(L.title))}}
-function update(dt){if(!G)return;G.t+=dt;for(const p of G.pops)p.k+=dt;G.pops=G.pops.filter(p=>p.k<1.2);if(G.labelT>0)G.labelT-=dt;if(G.celebrate)G.celebrate+=dt;
- if(!G.run)return;schedule();const t=now(),b=bl();
- for(const n of G.notes)if(!n.done&&t-n.at>.2){n.done=true;if(n.ty==='thorn'){n.res='ok'}else{n.res='m';G.combo=0;pop(T(L.miss),RX+30,RY-56,'#ff9a8a')}}
- const bar=Math.floor((t-G.t0)/b/4);
- if(bar>G.lastBar){for(let k=G.lastBar;k<bar;k++){if(k>=1&&G.steps<18&&(G.barHit[k]||0)>=(G.barNeed[k]||1)){G.steps++;const m=STEPS[G.steps-1];G.label=`${T(L.step)} ${G.steps} · ${T(m)} ${T(L.left)}`;G.labelT=2.4;DK.tone(293.66*Math.pow(2,(G.steps-1)/12),.4,'triangle',.07);stepUp()}}G.lastBar=bar}
- G.notes=G.notes.filter(n=>t-n.at<1.2)}
-function drawNote(n,x,y){if(n.ty==='lamp')AY.deepam(cx,x,y+8,13,G.t+n.at,true);
- else if(n.ty==='bell'){const g=cx.createRadialGradient(x,y,2,x,y,30);g.addColorStop(0,'rgba(255,230,120,.8)');g.addColorStop(1,'rgba(255,230,120,0)');cx.fillStyle=g;cx.beginPath();cx.arc(x,y,30,0,6.283);cx.fill();AY.bellIcon(cx,x,y,15,G.t)}
- else{cx.save();cx.translate(x,y);cx.fillStyle='#2f5a22';cx.beginPath();cx.arc(0,0,15,0,6.283);cx.fill();cx.strokeStyle='#e7dfb0';cx.lineWidth=2;for(let a=0;a<12;a++){const an=a/12*6.283;cx.beginPath();cx.moveTo(Math.cos(an)*9,Math.sin(an)*9);cx.lineTo(Math.cos(an)*21,Math.sin(an)*21);cx.stroke()}cx.restore()}}
-function draw(){if(!G)return;const t=now();
- const pos=AY.stepsBg(cx,W,H,G.steps,G.t);G.vis=(G.vis==null?G.steps:G.vis);G.vis+=(Math.min(G.steps,18)-G.vis)*.1;if(Math.abs(G.vis-G.steps)<.01)G.vis=Math.min(G.steps,18);const a=AY.footAt(pos,G.vis);
- AY.pilgrim(cx,a.x,a.y,a.w*.95,{t:0,still:true,climb:a.climb,glow:G.steps>=18});
- if(G.run&&t-G.callT<.9&&t>=G.callT){cx.globalAlpha=1-(t-G.callT)/.9;cx.font=`800 26px ${FONT}`;cx.textAlign='center';cx.lineWidth=6;cx.strokeStyle='#1c1442';cx.strokeText(T(L.call),W/2,H*.2);cx.fillStyle='#fff';cx.fillText(T(L.call),W/2,H*.2);cx.globalAlpha=1}
- if(G.labelT>0){cx.globalAlpha=Math.min(1,G.labelT);cx.font=`800 20px ${FONT}`;cx.textAlign='center';cx.lineWidth=6;cx.strokeStyle='#1c1442';cx.strokeText(G.label,W/2,H*.8);cx.fillStyle='#ffe08a';cx.fillText(G.label,W/2,H*.8);cx.globalAlpha=1}
- /* the lamp lane */
- cx.fillStyle='rgba(12,8,30,.84)';cx.beginPath();cx.roundRect(8,RY-34,W-16,62,22);cx.fill();cx.strokeStyle='rgba(255,211,90,.45)';cx.lineWidth=2;cx.stroke();
- const pulse=G.run?Math.max(0,1-(((t-G.t0)%bl())+bl())%bl()/bl()):0;cx.strokeStyle='#ffd35a';cx.lineWidth=4+pulse*3;cx.beginPath();cx.arc(RX,RY-4,25+pulse*4,0,6.283);cx.stroke();
- cx.save();cx.beginPath();cx.roundRect(8,RY-34,W-16,62,22);cx.clip();
- for(const n of G.notes){if(n.done&&n.res!=='m')continue;const x=RX+(n.at-t)*n.spd;if(x>W+30||x<-30)continue;cx.globalAlpha=n.res==='m'?.35:1;drawNote(n,x,RY-4);cx.globalAlpha=1}cx.restore();
- if(G.run&&t<G.t0){const c=Math.ceil((G.t0-t)/bl());cx.font=`900 64px ${FONT}`;cx.textAlign='center';cx.lineWidth=8;cx.strokeStyle='#1c1442';cx.strokeText(c,W/2,H*.5);cx.fillStyle='#ffe08a';cx.fillText(c,W/2,H*.5)}
- cx.fillStyle='rgba(15,10,40,.72)';cx.beginPath();cx.roundRect(10,10,W-20,44,14);cx.fill();cx.font=`800 18px ${FONT}`;cx.textBaseline='middle';cx.textAlign='left';cx.fillStyle='#fff';cx.fillText(`${T(L.step)} ${G.steps}/18`,24,32);
- cx.textAlign='right';cx.fillStyle='#ffd35a';cx.fillText(`🔔 ${G.hits}`+(G.combo>2?`  ×${G.combo}`:''),W-24,32);
- for(const q of G.pops){cx.globalAlpha=Math.max(0,1-q.k/1.2);cx.font=`900 ${Math.round(22*q.big)}px ${FONT}`;cx.textAlign='center';cx.lineWidth=5;cx.strokeStyle='#1c1442';cx.strokeText(q.txt,q.x,q.y-q.k*30);cx.fillStyle=q.c;cx.fillText(q.txt,q.x,q.y-q.k*30)}cx.globalAlpha=1;
- if(G.celebrate){for(let i=0;i<46;i++){const x=rnd(i)*W,y=(rnd(i+9)*H+G.celebrate*90*(0.5+rnd(i+3)))%H;cx.fillStyle=['#ffd35a','#f6a723','#ffffff','#e0405a'][i%4];cx.beginPath();cx.ellipse(x+Math.sin(G.celebrate*2+i)*12,y,4,2.5,i,0,6.283);cx.fill()}}
-}
-function start(){newGame();const a=DK.ac();G.t0=(a?a.currentTime:0)+4*bl();G.soundUpTo=G.t0-4*bl();G.run=true}
-function finish(){G.run=false;G.over=true;const acc=G.total?Math.min(1,G.hits/G.total):0,stars=acc>=.75?3:acc>=.5?2:1;
- AY.end({key:'sharanam-steps',stars,title:T(L.endT),art:'img/ayyappa/steps_v.jpg',paras:[`🔔 ${T(L.acc)}: <b>${Math.round(acc*100)}%</b>`,T(L.endP)],shareText:L.shareText,again:()=>{intro()}})}
-let last=0;function loop(nw){const dt=Math.min(.05,(nw-last)/1000||0);last=nw;update(dt);draw();requestAnimationFrame(loop)}
-cv.addEventListener('pointerdown',e=>{e.preventDefault();judge()});$('#tap').addEventListener('pointerdown',e=>{e.preventDefault();judge()});
-addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'||e.key==='ArrowUp'){if(G&&G.run){e.preventDefault();judge()}}});
-function demo(x,w,h,t){/* a lamp slides into the ring: tap. A thorn: don't. */
- x.fillStyle='#120c30';x.fillRect(0,0,w,h);AY.cover(x,'img/ayyappa/steps_v.jpg',0,0,w,h,.55);x.fillStyle='rgba(10,6,30,.45)';x.fillRect(0,0,w,h);
- const ly=h*.62,rx=110;x.fillStyle='rgba(12,8,30,.85)';x.beginPath();x.roundRect(20,ly-38,w-40,76,24);x.fill();x.strokeStyle='#ffd35a';x.lineWidth=5;x.beginPath();x.arc(rx,ly,30,0,6.283);x.stroke();
- const c=t%6,isThorn=c>=3,p=(c%3)/3;const nx=w-40-(w-40-rx)*Math.min(1,p/.7);
- x.save();x.translate(nx,ly);if(isThorn){x.fillStyle='#2f5a22';x.beginPath();x.arc(0,0,17,0,6.283);x.fill();x.strokeStyle='#e7dfb0';x.lineWidth=2;for(let a=0;a<12;a++){const an=a/12*6.283;x.beginPath();x.moveTo(Math.cos(an)*10,Math.sin(an)*10);x.lineTo(Math.cos(an)*24,Math.sin(an)*24);x.stroke()}}else AY.deepam(x,0,10,15,t,true);x.restore();
- const at=p>.68&&p<.85;x.font='900 30px sans-serif';x.textAlign='center';
- if(!isThorn){AY.finger(x,rx+10,ly+70,at);if(at){x.fillStyle='#9dff9d';x.fillText('✓',rx,ly-52)}}else{AY.finger(x,rx+10,ly+70,false);if(at){x.fillStyle='#ff8a8a';x.fillText('✗',rx+40,ly+62)}}}
-function intro(){if(G)G.run=false;AY.how({art:'img/ayyappa/steps_v.jpg',label:T(L.eyebrow),title:T(L.storyT),paras:T(L.story).slice(0,1),steps:T(L.how).map(x=>x[1]),demo,demoH:260,opts:{items:[['easy',T(L.easy)],['fast',T(L.fast)]],value:mode,on:v=>mode=v},go:T(L.go),video:{en:'_Ig9Mpqf9hc',kn:'_Ig9Mpqf9hc',ta:'_Ig9Mpqf9hc',te:'_Ig9Mpqf9hc'},muted:true,on:v=>{mode=v||mode;start()}})}
-function applyLang(){$('#t-eyebrow').textContent=T(L.eyebrow);$('#t-title').textContent=T(L.title);$('#back').textContent=T(AY.ui.back);$('#tap').textContent=T(L.tap);document.title=T(L.title)+' · World of Wonders'}
-DK.onLang(()=>{applyLang();if(DK.isOpen()&&G&&!G.run&&!G.over)intro()});
-$('#newgame').onclick=()=>{newGame();intro()};
-AY.musicOn=function(){}; /* the drum is the music here */
-AY.pills($('#langs'));layout();applyLang();newGame();requestAnimationFrame(loop);
-DK.whenUngated(()=>{layout();intro()});
-window.__G=()=>G;
+function release(S){S.down=false;const n=S.hold;if(!n)return;S.hold=null;const t=now();if(t>=n.at+n.len-.22){n.st=1;good(S,n,n.p,2)}else if(t>n.at+n.len*.4){n.st=1;good(S,n,false,1)}else miss(S,n)}
+const api=AG.game({key:'sharanam-steps',art:'img/ayyappa/steps_v.jpg',L,W,H,demo,demoH:270,bokeh:false,muted:true,video:{en:'_Ig9Mpqf9hc',kn:'_Ig9Mpqf9hc',ta:'_Ig9Mpqf9hc',te:'_Ig9Mpqf9hc'},
+ init(S,a){Object.assign(S,{steps:0,pos:0,reveal:0,lit:0,litA:[],notes:[],pops:[],spk:[],pet:[],hits:0,total:0,combo:0,t0:0,snd:0,bar:0,pat:0,nn:0,callT:-9,climb:0,win:0,ringF:0,ringC:'255,226,120',shake:0,btn:0,newT:0,shout:0,plate:null,hold:null,cam:null,rx:126,dk:0,go:false,door:0,tier:0,slip:0});const q=saved();if(q){S.steps=S.pos=S.reveal=q.s;S.res=q}hud(S)},
+ start(S){gap=0;const q=S.res;if(q){S.hits=q.h|0;S.total=q.t|0}if(S.steps)S.plate={s:T(L.step)+' '+S.steps+' / 18',k:0};begin(S,S.steps)},
+ down(p,S){press(S)},up(p,S){release(S)},key_(e,S){if([' ','Enter','ArrowUp'].includes(e.key)&&S.go){e.preventDefault();if(!e.repeat)press(S)}},
+ update(dt0,S,a){const r=raw(),dt=Math.min(.05,dt0);if(DK.isOpen()){if(S.r0!=null)gap+=r-S.r0;S.r0=r;S.hold&&(S.hold.st=2,S.hold=null);return}if(S.r0!=null&&r-S.r0>.6)gap+=r-S.r0;S.r0=r;if(!S.go)return;
+  schedule(S);const t=now();
+  for(const n of S.notes){if(n.st)n.k+=dt;else if(t-n.at>.2){if(n.ty==='t'||n.ty==='u')n.st=1;else{S.total++;miss(S,n)}}}
+  if(S.hold&&t>S.hold.at+S.hold.len){const n=S.hold;S.hold=null;n.st=1;good(S,n,n.p,2)}
+  S.notes=S.notes.filter(n=>t-n.at<1.6+(n.len||0)&&!(n.st===9&&n.k>.4));
+  if(S.climb){if(S.climb<1&&!S.spk.length)S.climb=1;if(S.climb>=1){S.climb=0;S.steps++;keep(S);const m=STEPS[S.steps-1];S.plate={s:`${T(L.step)} ${S.steps} · ${T(m)}`,s2:T(L.left),k:0};DK.tone(293.66*Math.pow(2,(S.steps-1)/12),.4,'triangle',.07);DK.bell(587+S.steps*18,.08,1.6);
+    if(S.steps>=18){S.win=.01;S.notes=[];AY.chant();setTimeout(()=>DK.win(),700)}else{fresh(S,0);const tr=S.steps<6?0:S.steps<12?1:2;if(tr>S.tier&&(S.steps===6||S.steps===12))S.hint={s:T(tr===1?L.harder:L.hardest),k:0};S.tier=tr}hud(S)}}
+  if(S.win){S.win+=dt;if(S.pet.length<80)petal(S,2);if(S.win>3.2&&!S.said2){S.said2=1;AY.chant();S.plate={s:T(X.top),k:0}}if(S.win>7.6&&!S.said){S.said=1;finish(S)}}},
+ draw(cx,t,S,a){const dt=Math.min(.05,Math.max(0,t-(S.t1||t)));S.t1=t;if(!ok(A.dim)||!ok(A.lit)){cx.fillStyle='#2a1c5a';cx.fillRect(0,0,W,H);return}
+  const run=!DK.isOpen(),w=cur(S),tm=S.go?now():0,P=S.steps;
+  if(run){S.pos+=cl(P-S.pos,-dt*3,dt*(S.win?.8:2.6));S.reveal+=(S.steps-S.reveal)*Math.min(1,dt*3);S.rx+=((w.c?240:126)-S.rx)*Math.min(1,dt*3);S.dk+=((w.m==='dark'&&!S.win?1:0)-S.dk)*Math.min(1,dt*3);S.ringF=Math.max(0,S.ringF-dt*2.6);S.shake=Math.max(0,S.shake-dt*2.4);S.btn=Math.max(S.down?.7:0,S.btn-dt*4);S.shout=Math.max(0,S.shout-dt);S.newT=Math.max(0,S.newT-dt);S.slip=Math.max(0,S.slip-dt*1.6);if(S.win>3.1)S.door+=(1-S.door)*Math.min(1,dt*1.5)}
+  const f0=Math.floor(S.pos),u=S.pos-f0,f=k=>k>=18?[240,ME.feet[17][1]-(k-18)*46]:k<=0?ME.foot:ME.feet[k-1],p0=f(f0),p1=f(f0+1),e=u*u*(3-2*u),fy=p0[1]+(p1[1]-p0[1])*e-Math.sin(u*Math.PI)*(f0<18?9:0);
+  let want=fy-FY;if(S.win>1)want=Math.min(want,ME.door[1]-H*.20);want=cl(want,0,SH-H);S.cam=S.cam==null?want:S.cam+(want-S.cam)*Math.min(1,dt*5);const C=S.cam,sx=Math.sin(t*70)*6*S.shake;
+  cx.save();cx.translate(sx,-C);const iw=A.dim.naturalWidth,k=iw/W,put=(i,y,h)=>{if(h>0)cx.drawImage(i,0,y*k,iw,h*k,0,y,W,h)};put(A.dim,C,H);
+  /* the light climbs with you */
+  const yl=S.win?-120:(S.reveal<=0?ME.foot[1]+46:ME.feet[0][1]-(S.reveal-1)*ME.pitch-40),top=Math.max(C,yl),q0=S.win?cl(S.win/2.2):1;cx.save();
+  if(S.win){const y1=ME.feet[17][1]-60;put(A.lit,Math.max(C,y1),C+H-Math.max(C,y1));cx.globalAlpha=q0;put(A.lit,C,Math.min(H,y1-C))}else{put(A.lit,top,C+H-top);for(let i=0;i<12;i++){const y=yl-(i+1)*9;if(y>C-9&&y<C+H){cx.globalAlpha=1-(i+1)/13;put(A.lit,Math.max(0,y),9)}}}cx.restore();
+  /* flames of the stair */
+  cx.save();cx.globalCompositeOperation='lighter';ME.lamps.forEach(l=>{if(l[3]>C-40&&l[3]<C+H+40){const a=cl(S.reveal-l[0]+1);if(a>0)glow(cx,l[2],l[3],64,'255,160,56',.62*a+.05*Math.sin(t*4+l[0]))}});ME.big.forEach((b,i)=>{if((i<4||S.win)&&b[1]>C-60&&b[1]<C+H+60)glow(cx,b[0],b[1],96,'255,160,60',.55*(i<4?1:q0))});cx.restore();
+  ME.lamps.forEach((l,i)=>{if(l[3]>C-30&&l[3]<C+H+30){const a=cl(S.reveal-l[0]+1);if(a>.02)flame(cx,l[2],l[3]+5,8.2*a,t,i)}});ME.big.forEach((b,i)=>{if((i<4||S.win)&&b[1]>C-60&&b[1]<C+H+60)for(let j=-1;j<2;j++)flame(cx,b[0]+j*(i<4?14:9),b[1]+5+(j?0:4),(i<4?9:6.5)*(i<4?1:q0),t,i*3+j)});
+  /* the shrine: the red curtain moves aside, the painting shows whole */
+  if(S.door>.01&&ok(A.art)){const d=ME.door,o=S.door,x=d[0]+d[2]/2*(1-o),ww=d[2]*o,ih=A.art.naturalHeight,sw=ih*d[2]/d[3];cx.save();cx.beginPath();cx.rect(x,d[1],ww,d[3]);cx.clip();cx.drawImage(A.art,A.art.naturalWidth*.5-sw/2,0,sw,ih,d[0],d[1],d[2],d[3]);cx.restore();cx.strokeStyle='#ffd35a';cx.lineWidth=5;cx.strokeRect(x,d[1],ww,d[3]);cx.strokeStyle='rgba(90,20,10,.6)';cx.lineWidth=2;cx.strokeRect(x+3.5,d[1]+3.5,ww-7,d[3]-7);const g=cx.createLinearGradient(0,d[1]+d[3],0,d[1]+d[3]-26);g.addColorStop(0,'rgba(255,190,90,.35)');g.addColorStop(1,'rgba(255,190,90,0)');cx.fillStyle=g;cx.fillRect(x,d[1]+d[3]-26,ww,26);
+   cx.save();cx.globalCompositeOperation='lighter';cx.beginPath();cx.rect(-10,0,500,SH);cx.rect(d[0],d[1],d[2],d[3]);cx.clip('evenodd');glow(cx,240,d[1]+d[3]*.5,260,'255,190,90',.55*o);cx.restore()}
+  /* the small lamps: rows on the steps behind, and on the step that waits */
+  const row=(st,n,fn)=>{const p=st>18?0:ME.feet[st-1],wd=Math.min(222,n*40);for(let i=0;i<n;i++)fn(i,240-wd/2+wd*(i+.5)/n,p[1]+13)};
+  for(let st=Math.max(1,f0-3);st<=S.steps;st++)row(st,TW[st-1].n,(i,x,y)=>{if(y>C-30&&y<C+H+30&&!(st===S.steps&&Math.abs(x-240)<0))diya(cx,x,y,30,t,i+st,1)});
+  if(S.go&&!S.win&&S.steps<18)row(S.steps+1,w.n,(i,x,y)=>{const a=S.litA[i]||0;S.litA[i]=i<S.lit&&!S.spk.some(s=>s.i===i)?Math.min(1,a+dt*5):a&&i<S.lit?a:0;{cx.fillStyle='rgba(40,8,40,.42)';cx.beginPath();cx.ellipse(x,y-6,19,12,0,0,TAU);cx.fill();if(i===S.lit){cx.strokeStyle=`rgba(255,244,190,${.55+.35*Math.sin(t*6)})`;cx.lineWidth=2.5;cx.stroke()}}diya(cx,x,y+2,35,t,i,S.litA[i])});
+  /* pilgrims at the foot of the stair, and ours */
+  [[92,2262,5],[392,2256,1],[52,2330,3],[436,2326,6]].forEach(([x,y,i])=>{const im=A['b'+(S.go&&S.steps<2&&S.shout>0?i:0)];if(y>C-20&&y<C+H+190&&ok(im)){const z=.30,h=Math.abs(Math.sin(t*2+i))*2;sh(cx,x,y,34);cx.drawImage(im,x-200*z,y-526*z-h,400*z,560*z)}});
+  const gx=S.win?240-112*AG.ease((S.win-.9)/1.8):240,mv=Math.abs(P-S.pos)>.02||S.win>.9&&S.win<2.7,im=S.win>5&&!mv?A.b0:A['b'+(mv?(S.win?Math.floor(t*9):Math.floor(S.pos*8))%8:0)],z=.385;sh(cx,gx,fy,42);
+  if(ok(im)){const gl=.35+.25*S.ringF;cx.save();cx.globalCompositeOperation='lighter';glow(cx,gx,fy-90,130,'255,200,110',gl*.6);cx.restore();cx.drawImage(im,gx-200*z,fy-526*z+(mv?0:Math.sin(t*2)*1.2),400*z,560*z)}
+  /* sparks from the ring to the lamps */
+  if(S.go&&S.steps<18)S.spk.forEach(s=>{if(run)s.k+=dt*2.4;if(s.k<0)return;const p=ME.feet[S.steps],wd=Math.min(222,w.n*40),x1=240-wd/2+wd*(s.i+.5)/w.n,y1=p[1]+2,x0=S.rx,y0=C+RY-6,v=cl(s.k),mx=(x0+x1)/2+(s.i%2?70:-70),my=Math.min(y0,y1)-40;for(let j=0;j<9;j++){const q=cl(v-j*.028),x=(1-q)*(1-q)*x0+2*q*(1-q)*mx+q*q*x1,y=(1-q)*(1-q)*y0+2*q*(1-q)*my+q*q*y1;cx.save();cx.globalCompositeOperation='lighter';glow(cx,x,y,20-j*1.8,j?'255,170,60':'255,240,190',.95-j*.1);cx.restore()}if(s.k>=1){a.burst(x1,y1-C,'#ffd35a',7,.4);DK.tone(520+s.i*40,.12,'triangle',.05)}});S.spk=S.spk.filter(s=>s.k<1);
+  if(S.win>3){cx.save();cx.globalCompositeOperation='lighter';cx.beginPath();cx.rect(-10,0,500,SH);const d=ME.door;cx.rect(d[0]-14,d[1]-14,d[2]+28,d[3]+28);cx.clip('evenodd');cx.translate(240,d[1]+d[3]*.45);for(let j=0;j<18;j++){cx.save();cx.rotate(j/18*TAU+t*.06);const g=cx.createLinearGradient(0,0,0,-420);g.addColorStop(0,`rgba(255,226,140,${.30*S.door})`);g.addColorStop(1,'rgba(255,200,90,0)');cx.fillStyle=g;cx.beginPath();cx.moveTo(0,0);cx.lineTo(-34,-420);cx.lineTo(34,-420);cx.fill();cx.restore()}cx.restore()}
+  cx.restore();
+  S.pet.forEach(p=>{if(run){p.y+=p.v*dt;p.x+=Math.sin(t*p.w+p.a)*20*dt}cx.save();cx.translate(p.x,p.y);cx.rotate(p.a+t*p.w);cx.scale(1,.5+.45*Math.sin(t*p.w*1.7+p.a));cx.fillStyle=p.c;cx.beginPath();cx.moveTo(0,-p.s);cx.bezierCurveTo(p.s,-p.s*.6,p.s*.8,p.s*.8,0,p.s);cx.bezierCurveTo(-p.s*.8,p.s*.8,-p.s,-p.s*.6,0,-p.s);cx.fill();cx.restore()});S.pet=S.pet.filter(p=>p.y<H+20);if(S.go&&S.pet.length<9&&Math.random()<dt*2)petal(S,1);
+  if(S.win){plate(cx,S,dt);return}
+  lane(cx,S,t,tm);
+  /* the call */
+  if(S.go&&tm-S.callT<.95&&tm>=S.callT){const v=(tm-S.callT)/.95;AG.text(cx,T(L.call),240,H*.285-v*8,34,'#fff6da',{alpha:1-v*v*v,lw:8})}
+  if(S.shout>0){const v=1.6-S.shout;AG.text(cx,T(AY.ui.sharanam).replace(/[^\p{L}\p{M}\s!.]/gu,'').trim(),240,H*.36,Math.min(34,30+v*3),'#ffd35a',{alpha:cl(S.shout*1.6),lw:8})}
+  if(S.go&&tm<S.t0){const c=Math.ceil((S.t0-tm)/bl()),z=((S.t0-tm)/bl())%1;AG.text(cx,String(c),240,H*.44,70+34*z,'#ffe08a',{lw:12})}
+  plate(cx,S,dt);
+  S.pops.forEach(p=>{p.k+=dt});S.pops=S.pops.filter(p=>p.k<.9);S.pops.slice(-1).forEach(p=>{const z=1+.35*Math.exp(-p.k*9);fit(cx,p.s,240,LY-62-p.k*14,430,Math.round(30*p.b*z),p.c,{alpha:cl((.9-p.k)*3),lw:8})})}});
+function sh(cx,x,y,r){cx.save();cx.fillStyle='rgba(50,12,20,.34)';cx.beginPath();cx.ellipse(x,y+3,r,r*.30,0,0,TAU);cx.fill();cx.restore()}
+function petal(S,n){for(let i=0;i<n;i++)S.pet.push({x:Math.random()*W,y:-20-Math.random()*120,v:60+Math.random()*80,a:Math.random()*6,w:Math.random()*3+1,s:4+Math.random()*4,c:['#ff8a1c','#ffc22e','#ff5f9a','#fff2dc','#e8283c'][i*3%5|0]})}
+/* the plate with the meaning of the step */
+function plate(cx,S,dt){let y=74;const one=(p,big)=>{p.k+=dt;const L_=big?3.2:4,a=cl(p.k*5)*cl((L_-p.k)*3);if(a<=0)return false;const q=1+.10*Math.exp(-p.k*8)*Math.cos(p.k*22);cx.save();cx.globalAlpha=a;const h=big?(p.s2?92:66):54;cx.translate(240,y+h/2);cx.scale(q,q);const i=A.plaque;if(big&&ok(i))cx.drawImage(i,-215,-h/2,430,h);else{cx.fillStyle='rgba(30,10,60,.86)';cx.beginPath();cx.roundRect(-215,-h/2,430,h,18);cx.fill()}
+  if(p.s2){fit(cx,p.s,0,2,338,30,'#7a1024',{lw:0});fit(cx,p.s2,0,30,340,21,'#7a4a16',{lw:0})}else fit(cx,p.s,0,9,big?370:405,big?26:19,big?(p.bad?'#b01024':'#7a1024'):'#fff0c8',{lw:0});cx.restore();y+=h+6;return p.k<L_};
+ if(S.plate&&!one(S.plate,1))S.plate=null;if(S.hint&&!one(S.hint,0))S.hint=null}
+/* the golden channel with its lamps, the ring, and the big button */
+function lane(cx,S,t,tm){const w=cur(S),y=RY,b=bl(),i=A.lane;
+ if(ok(i))cx.drawImage(i,4,y-49,472,98);
+ cx.save();cx.beginPath();cx.roundRect(22,y-36,436,72,34);cx.clip();
+ if(S.go){/* beats run along the channel */const ph=((tm-S.t0)/b);for(let k=Math.ceil(ph-3);k<ph+4;k++){for(const s of(w.c?[-1,1]:[1])){const x=S.rx+s*(k-ph)*spd();if(x>20&&x<460&&s*(x-S.rx)>-4){cx.fillStyle=k%4===0?'rgba(255,220,130,.40)':'rgba(255,220,130,.18)';cx.beginPath();cx.roundRect(x-1.5,y-26,3,52,2);cx.fill()}}}}
+ cx.save();cx.globalCompositeOperation='lighter';glow(cx,S.rx,y,90,'255,190,80',.35+.10*Math.sin(t*4));cx.restore();
+ const list=S.notes.slice().sort((p,q)=>q.at-p.at);for(const n of list){const u=(n.at-tm)/b,p=place(S,n,Math.max(n.st===2||n.st===1&&n.ty!=='l'?u:0,u));if(n.ty!=='h'&&n.st===1&&(n.ty==='l'||n.ty==='b'))continue;let a=p[2];if(n.st===9)a*=cl(1-n.k*3);if(n.st===2)a*=cl(.6-n.k);if(n.st===3)a*=cl(1-n.k*3);if(n.st===1)a*=cl(1-n.k*2);if(a<=0)continue;const xs=[u<0&&n.ty!=='h'?S.rx+(n.m==='sides'&&n.i%2?-1:1)*u*spd():p[0]];if(p[3]!=null&&u>0)xs.push(p[3]);
+  for(const x of xs){if(x>500||x<-20)continue;cx.save();cx.globalAlpha=a;if(n.ty==='h'){const x0=n.st===4?S.rx:x,x1=S.rx+(n.at+n.len-tm)/b*spd();if(x1>x0){cx.lineCap='round';cx.strokeStyle='rgba(255,110,20,.55)';cx.lineWidth=34;ln(cx,x0,y,x1);cx.strokeStyle='#ffa52a';cx.lineWidth=20;ln(cx,x0,y,x1);cx.strokeStyle='#fff0b0';cx.lineWidth=8;ln(cx,x0,y+Math.sin(t*20)*1.5,x1)}if(n.st!==4&&n.st!==1)diya(cx,x,y+19,54,t,n.i,1);else if(n.st===4){cx.globalCompositeOperation='lighter';glow(cx,S.rx,y,70,'255,220,120',.9)}diyaEnd(cx,x1,y)}
+   else if(n.ty==='l'||n.ty==='u')diya(cx,x,y+p[1]+19,54,t,n.i,n.ty==='l'?1:0);
+   else if(n.ty==='b'){cx.globalCompositeOperation='lighter';glow(cx,x,y,56,'255,226,120',.8);cx.globalCompositeOperation='source-over';if(ok(A.bell)){cx.translate(x,y-26);cx.rotate(Math.sin(t*7)*.22);cx.drawImage(A.bell,-26,-2,52,52*A.bell.naturalHeight/A.bell.naturalWidth)}}
+   else if(ok(A.thorn)){glow(cx,x,y,44,'255,60,60',.42+.14*Math.sin(t*9));const z=62;cx.drawImage(A.thorn,x-z/2,y-z/2,z,z*A.thorn.naturalHeight/A.thorn.naturalWidth)}cx.restore()}}
+ if(S.dk>.01){const g=cx.createRadialGradient(S.rx,y,52,S.rx,y,128);g.addColorStop(0,'rgba(10,4,30,0)');g.addColorStop(1,`rgba(10,4,30,${.965*S.dk})`);cx.fillStyle=g;cx.fillRect(0,y-50,W,100)}
+ cx.restore();
+ /* the ring */
+ const ph=S.go?((((tm-S.t0)/b)%1)+1)%1:0,pu=S.go?Math.exp(-ph*5):0,R=42+pu*4+S.ringF*5,g=A.ring;cx.save();if(S.ringF>0){cx.globalCompositeOperation='lighter';glow(cx,S.rx,y,50+60*S.ringF,S.ringC,S.ringF);cx.strokeStyle=`rgba(${S.ringC},${S.ringF})`;cx.lineWidth=6*S.ringF;cx.beginPath();cx.arc(S.rx,y,44+(1-S.ringF)*52,0,TAU);cx.stroke();cx.globalCompositeOperation='source-over'}if(ok(g))cx.drawImage(g,S.rx-R*1.2,y-R*1.2,R*2.4,R*2.4);cx.restore();
+ /* what is new on this step */
+ if(S.go&&S.newT>0&&!S.pops.length){const s=T(w.w),a=cl(S.newT*2)*cl((5.2-S.newT)*4);cx.save();cx.globalAlpha=a;cx.font='800 21px '+AG.FONT;const tw=Math.min(436,cx.measureText(s).width+44),yy=LY-77;cx.fillStyle='rgba(38,10,66,.90)';cx.beginPath();cx.roundRect(240-tw/2,yy-19,tw,38,19);cx.fill();cx.strokeStyle='#ffcf5c';cx.lineWidth=2.5;cx.stroke();fit(cx,s,240,yy+7,tw-34,21,'#fff3cf',{lw:0});cx.restore()}
+ /* the button */
+ const bt=A.btn,pr=S.btn*5;if(ok(bt)){const bw=330,bh=bw*bt.naturalHeight/bt.naturalWidth;cx.drawImage(bt,240-bw/2+pr,BY-bh/2+pr*.6,bw-pr*2,bh-pr);fit(cx,S.hold?T(X.keep):T(L.tap).replace(/[^\p{L}\p{M}\s!]/gu,'').trim(),240,BY+9+pr*.3,260,31,'#5a1206',{lw:0})}
+ if(S.combo>2)AG.text(cx,'×'+S.combo,432,BY+10,28,'#ffd35a',{lw:7});
+ if(S.go&&S.steps===0&&S.hits<2&&ok(A.hand)){const n=S.notes.find(n=>!n.st&&n.ty==='l'),u=n?(n.at-tm)/b:9,d=u<.16&&u>-.3?0:14;cx.drawImage(A.hand,300,BY-2+d,46,46*A.hand.naturalHeight/A.hand.naturalWidth)}}
+function ln(cx,a,y,b){cx.beginPath();cx.moveTo(a,y);cx.lineTo(b,y);cx.stroke()}
+function diyaEnd(cx,x,y){cx.fillStyle='#fff6d0';cx.beginPath();cx.arc(x,y,9,0,TAU);cx.fill();cx.strokeStyle='#e08a10';cx.lineWidth=3;cx.stroke()}
+/* the small moving picture inside "How to play" */
+function demo(x,w,h,t){const k=w/480;x.save();x.scale(k,k);const hh=h/k;if(ok(A.lit))x.drawImage(A.lit,0,1880*A.lit.naturalWidth/480,A.lit.naturalWidth,hh*A.lit.naturalWidth/480,0,0,480,hh);const y=hh*.66,rx=126,c=t%6,th=c>=3,p=(c%3)/3,u=(1-p/.72)*3.2;
+ if(ok(A.lane))x.drawImage(A.lane,4,y-49,472,98);x.save();x.beginPath();x.roundRect(22,y-36,436,72,34);x.clip();const nx=rx+u*105,hit=!th&&u<=.05;if(!hit){if(th){if(ok(A.thorn))x.drawImage(A.thorn,nx-31,y-31,62,62*A.thorn.naturalHeight/A.thorn.naturalWidth)}else diya(x,nx,y+19,54,t,0,1)}x.restore();
+ if(hit){glow(x,rx,y,100*(1-p*.6),'255,226,120',cl(1.6-(p-.72)*6))}if(ok(A.ring))x.drawImage(A.ring,rx-50,y-50,100,100);const at=Math.abs(u)<.35;if(ok(A.hand)&&!th)x.drawImage(A.hand,rx+6,y+(at?8:26),50,50*A.hand.naturalHeight/A.hand.naturalWidth);
+ const mark=(g,c1)=>{x.strokeStyle='#fff';x.lineWidth=15;x.lineCap=x.lineJoin='round';for(const q of[['#fff',14],[c1,8]]){x.strokeStyle=q[0];x.lineWidth=q[1];x.beginPath();g.forEach((v,i)=>v[2]?x.moveTo(v[0],v[1]):x.lineTo(v[0],v[1]));x.stroke()}};
+ if(hit)mark([[rx-14,y-72,1],[rx-3,y-62],[rx+18,y-86]],'#1f9a4a');if(th&&at)mark([[rx-13,y-86,1],[rx+13,y-62],[rx+13,y-86,1],[rx-13,y-62]],'#d8242c');x.restore()}
+const ic=n=>'<img alt="" src="'+(n.includes('/')?n:D+n)+'">';
+function hud(S){api&&api.hud([[ic('img/saranam-echo/ic_steps.webp'),S.steps+'/18'],[ic('img/ring-the-bell/ic_bell.webp'),S.hits]])}
+function finish(S){keep(S);const acc=S.total?Math.min(1,S.hits/S.total):0;api.finish(acc>=.75?3:acc>=.5?2:1,[`${T(L.acc)}: <b>${Math.round(acc*100)}%</b>`])}
+/* gentle or tiger pace, chosen on the start screen; "start again" begins at the foot of the stair */
+const how0=AY.how;AY.how=c=>{c.opts={items:[['easy',T(L.easy)],['fast',T(L.fast)]],value:mode,on:v=>mode=v};const on=c.on;c.on=v=>{mode=v||mode;on()};how0(c)};
+const ng=document.getElementById('newgame'),ng0=ng.onclick;ng.onclick=()=>{try{localStorage.removeItem(SK)}catch(e){}ng0()};
+/* sharp picture on every screen: the canvas keeps its own units (W x H) but gets as many real pixels as the phone can show */
+(function(){const cv=document.getElementById('cv'),st=cv.parentNode;let K=0;function fit(){const w=st.clientWidth,h=st.clientHeight;if(!w||!h)return;const s=Math.min(w/W,h/H),k=Math.max(1,Math.min(2.2,(window.devicePixelRatio||1)*s));cv.style.width=Math.round(W*s)+'px';cv.style.height=Math.round(H*s)+'px';if(Math.abs(k-K)>.04){K=k;cv.width=Math.round(W*k);cv.height=Math.round(H*k);cv.getContext('2d').setTransform(cv.width/W,0,0,cv.height/H,0,0);cv.dispatchEvent(new Event('refit'))}}
+fit();addEventListener('resize',fit);if(window.ResizeObserver)new ResizeObserver(fit).observe(st)})();
 </script>
 <footer class="wow-foot"><div class="wf-in">
 <a class="wf-brand" href="index.html"><img src="img/wow_logo.png" alt=""><span><b>World of Wonders Studio</b><small>Music · Stories · Creation · Inspiration</small></span></a>

@@ -12,8 +12,13 @@
 <link rel="icon" href="img/wow_logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Baloo+Tamma+2:wght@600;800&family=Baloo+Thambi+2:wght@600;800&family=Baloo+Tammudu+2:wght@600;800&family=Mukta:wght@400;600;700&display=swap">
+<link rel="preload" as="image" href="img/mountain-path/poster.jpg">
 <link rel="stylesheet" href="dasara.css?v=1">
 <link rel="stylesheet" href="family.css?v=20261105c">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rozha+One&display=swap">
+<link rel="stylesheet" href="wow2.css?v=1">
+<link rel="stylesheet" href="wow2-map.css?v=1">
+
 <style>
 :root{--display:"Baloo 2","Baloo Tamma 2","Baloo Thambi 2","Baloo Tammudu 2",system-ui,sans-serif}
 body{background:linear-gradient(rgba(18,10,40,.8),rgba(18,10,40,.94)),url(img/ayyappa/river_trail.jpg) center/cover fixed}
@@ -24,6 +29,9 @@ body{background:linear-gradient(rgba(18,10,40,.8),rgba(18,10,40,.94)),url(img/ay
 #hud{margin-bottom:10px}
 </style>
 <script src="dasara-kit.js?v=6"></script><script src="ayy-kit.js?v=7"></script><script src="ayy-game.js?v=1"></script>
+<script>window.W2={"key": "mountain-path-levels", "poster": "img/mountain-path/poster.jpg", "bg": "img/mountain-path/poster.jpg", "focus": "50% 30%", "tall": 1, "ar": "480/880", "icons": ["img/mountain-path/turn.webp", "img/mountain-path/lamp_i.webp", "img/mountain-path/hill.webp"], "hook": {"en": "25 hills: turn the path stones and lead the swami from the Pamba up to the temple.", "kn": "25 ಬೆಟ್ಟಗಳು: ದಾರಿಯ ಕಲ್ಲುಗಳನ್ನು ತಿರುಗಿಸಿ, ಸ್ವಾಮಿಯನ್ನು ಪಂಪೆಯಿಂದ ದೇವಸ್ಥಾನಕ್ಕೆ ತಲುಪಿಸಿ.", "ta": "25 குன்றுகள்: பாதைக் கற்களைத் திருப்பி, சாமியைப் பம்பையிலிருந்து கோயிலுக்கு அழைத்துச் செல்லுங்கள்.", "te": "25 కొండలు: దారి రాళ్ళను తిప్పి, స్వామిని పంబ నుండి ఆలయానికి చేర్చండి."}}</script>
+<script src="wow2.js?v=1"></script>
+<script src="wow2-map.js?v=1"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Mountain Path", "url": "https://worldofwondersstudio.com/mountain-path.html", "genre": ["Puzzle", "Educational"], "gamePlatform": "Web browser", "inLanguage": ["en", "kn", "ta", "te"], "isAccessibleForFree": true, "audience": {"@type": "Audience", "audienceType": "Children and families"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "Ayyappa season games"}, "publisher": {"@id": "https://worldofwondersstudio.com/#org"}}</script>
 <script>window.WOW_REG_LATER=1</script><script src="reg.js?v=3"></script>
 <link rel="stylesheet" href="/cursor-wow.css?v=6"></head>
@@ -38,7 +46,7 @@ body{background:linear-gradient(rgba(18,10,40,.8),rgba(18,10,40,.94)),url(img/ay
 </header>
 <main class="wrap">
  <div class="hud" id="hud"></div>
- <div class="stage"><canvas id="cv" width="480" height="760" aria-label="Mountain Path"></canvas></div>
+ <div class="stage"><canvas id="cv" width="480" height="880" aria-label="Mountain Path"></canvas></div>
  <div class="toast2" id="tip" aria-live="polite"></div>
 </main>
 <p class="by">A game by <a href="https://www.youtube.com/@WorldofWondersstudio" target="_blank" rel="noopener">World of Wonders</a> Studio · for the Sabarimala season · Swamiye Sharanam Ayyappa</p>
@@ -52,73 +60,203 @@ const L={
   kn:['ಶಬರಿಮಲೆ ಪಶ್ಚಿಮ ಘಟ್ಟದ ದಟ್ಟ ಕಾಡಿನ ಬೆಟ್ಟದ ಮೇಲಿದೆ. ಭಕ್ತರು <b>ಪಂಪಾ</b> ನದಿಯಿಂದ ದೇವಸ್ಥಾನದವರೆಗೆ ಕೊನೆಯ ದಾರಿಯನ್ನು ಕಾಲ್ನಡಿಗೆಯಲ್ಲೇ ಹತ್ತುತ್ತಾರೆ.','ದಾರಿಯ ಕಲ್ಲುಗಳು ತಿರುಗಿಹೋಗಿವೆ. ಸ್ವಾಮಿ ಮೇಲೆ ನಡೆಯುವಂತೆ ಅವನ್ನು ಸರಿಯಾಗಿ ಜೋಡಿಸಿ!'],
   ta:['சபரிமலை மேற்குத் தொடர்ச்சி மலையின் அடர்ந்த காட்டில் ஒரு குன்றின் மேல் உள்ளது. பக்தர்கள் <b>பம்பை</b> நதியிலிருந்து கோயில் வரை கடைசிப் பகுதியை நடந்தே ஏறுகிறார்கள்.','பாதைக் கற்கள் திரும்பிவிட்டன. சாமி மேலே நடக்கும்படி அவற்றைச் சரியாக அமையுங்கள்!'],
   te:['శబరిమల పడమటి కనుమల దట్టమైన అడవిలో ఒక కొండ మీద ఉంది. భక్తులు <b>పంబ</b> నది నుండి ఆలయం వరకు చివరి దారిని కాలినడకనే ఎక్కుతారు.','దారి రాళ్ళు తిరిగిపోయాయి. స్వామి పైకి నడిచేలా వాటిని సరిగ్గా అమర్చండి!']},
- how:{en:['Tap a path stone to turn it.','Join the path from the river (bottom left) to the temple (top right). Joined stones glow gold.','Three hills, each bigger. Fewer turns earn more stars.'],
-  kn:['ದಾರಿಯ ಕಲ್ಲನ್ನು ಮುಟ್ಟಿ ತಿರುಗಿಸಿ.','ನದಿಯಿಂದ (ಕೆಳಗೆ ಎಡ) ದೇವಸ್ಥಾನದವರೆಗೆ (ಮೇಲೆ ಬಲ) ದಾರಿ ಜೋಡಿಸಿ. ಜೋಡಿಸಿದ ಕಲ್ಲುಗಳು ಚಿನ್ನದಂತೆ ಹೊಳೆಯುತ್ತವೆ.','ಮೂರು ಬೆಟ್ಟ, ಒಂದಕ್ಕಿಂತ ಒಂದು ದೊಡ್ಡದು. ಕಡಿಮೆ ತಿರುವುಗಳಿಗೆ ಹೆಚ್ಚು ನಕ್ಷತ್ರ.'],
-  ta:['பாதைக் கல்லைத் தட்டித் திருப்புங்கள்.','நதியிலிருந்து (கீழே இடது) கோயில் வரை (மேலே வலது) பாதையை இணையுங்கள். இணைந்த கற்கள் பொன்னாக ஒளிரும்.','மூன்று குன்றுகள், ஒவ்வொன்றும் பெரியது. குறைந்த திருப்பங்களுக்கு அதிக நட்சத்திரங்கள்.'],
-  te:['దారి రాయిని తాకి తిప్పండి.','నది (కింద ఎడమ) నుండి ఆలయం (పైన కుడి) వరకు దారి కలపండి. కలిసిన రాళ్ళు బంగారంలా మెరుస్తాయి.','మూడు కొండలు, ఒకదానికంటే ఒకటి పెద్దది. తక్కువ తిప్పులకు ఎక్కువ నక్షత్రాలు.']},
+ how:{en:['Tap a path stone to turn it.','Join the path from the river (bottom left) to the temple (top right). Joined stones glow gold.','25 hills with new surprises. Fewer turns earn more stars.'],
+  kn:['ದಾರಿಯ ಕಲ್ಲನ್ನು ಮುಟ್ಟಿ ತಿರುಗಿಸಿ.','ನದಿಯಿಂದ (ಕೆಳಗೆ ಎಡ) ದೇವಸ್ಥಾನದವರೆಗೆ (ಮೇಲೆ ಬಲ) ದಾರಿ ಜೋಡಿಸಿ. ಜೋಡಿಸಿದ ಕಲ್ಲುಗಳು ಚಿನ್ನದಂತೆ ಹೊಳೆಯುತ್ತವೆ.','25 ಬೆಟ್ಟಗಳು, ಹೊಸ ಹೊಸ ಅಚ್ಚರಿಗಳು. ಕಡಿಮೆ ತಿರುವುಗಳಿಗೆ ಹೆಚ್ಚು ನಕ್ಷತ್ರ.'],
+  ta:['பாதைக் கல்லைத் தட்டித் திருப்புங்கள்.','நதியிலிருந்து (கீழே இடது) கோயில் வரை (மேலே வலது) பாதையை இணையுங்கள். இணைந்த கற்கள் பொன்னாக ஒளிரும்.','25 குன்றுகள், புதுப்புது ஆச்சரியங்கள். குறைந்த திருப்பங்களுக்கு அதிக நட்சத்திரங்கள்.'],
+  te:['దారి రాయిని తాకి తిప్పండి.','నది (కింద ఎడమ) నుండి ఆలయం (పైన కుడి) వరకు దారి కలపండి. కలిసిన రాళ్ళు బంగారంలా మెరుస్తాయి.','25 కొండలు, కొత్త కొత్త ఆశ్చర్యాలు. తక్కువ తిప్పులకు ఎక్కువ నక్షత్రాలు.']},
  hill:{en:'Hill',kn:'ಬೆಟ್ಟ',ta:'குன்று',te:'కొండ'},turns:{en:'Turns',kn:'ತಿರುವು',ta:'திருப்பம்',te:'తిప్పులు'},
  joined:{en:'The path is joined! Swamiye Sharanam',kn:'ದಾರಿ ಜೋಡಣೆಯಾಯಿತು! ಸ್ವಾಮಿಯೇ ಶರಣಂ',ta:'பாதை இணைந்தது! சுவாமியே சரணம்',te:'దారి కలిసింది! స్వామియే శరణం'},
  endT:{en:'The swami reached the temple!',kn:'ಸ್ವಾಮಿ ದೇವಸ್ಥಾನ ತಲುಪಿದ!',ta:'சாமி கோயிலை அடைந்தார்!',te:'స్వామి ఆలయం చేరాడు!'},
  endP:{en:'The traditional forest path from Erumeli runs for over 40 km, across streams and hills. Many pilgrims walk the shorter path from Pamba, about 5 km uphill.',kn:'ಎರುಮೇಲಿಯಿಂದ ಹೋಗುವ ಸಾಂಪ್ರದಾಯಿಕ ಕಾಡಿನ ದಾರಿ 40 ಕಿ.ಮೀಗೂ ಹೆಚ್ಚು ಉದ್ದ, ಹಳ್ಳ-ಬೆಟ್ಟಗಳನ್ನು ದಾಟುತ್ತದೆ. ಅನೇಕರು ಪಂಪಾದಿಂದ ಸುಮಾರು 5 ಕಿ.ಮೀ ಏರುದಾರಿ ನಡೆಯುತ್ತಾರೆ.',ta:'எருமேலியிலிருந்து செல்லும் பாரம்பரியக் காட்டுப் பாதை 40 கி.மீக்கும் மேல், ஓடைகளையும் குன்றுகளையும் கடக்கிறது. பலர் பம்பையிலிருந்து சுமார் 5 கி.மீ ஏற்றப் பாதையில் நடக்கிறார்கள்.',te:'ఎరుమేలి నుండి సంప్రదాయ అడవి దారి 40 కి.మీ కంటే ఎక్కువ, వాగులు, కొండలు దాటుతుంది. చాలామంది పంబ నుండి సుమారు 5 కి.మీ ఎగువ దారిలో నడుస్తారు.'},
  shareText:{en:'I joined the forest path to Sabarimala! Try it, Swamiye Sharanam:',kn:'ನಾನು ಶಬರಿಮಲೆಯ ಕಾಡಿನ ದಾರಿ ಜೋಡಿಸಿದೆ! ನೀವೂ ಆಡಿ, ಸ್ವಾಮಿಯೇ ಶರಣಂ:',ta:'நான் சபரிமலைக் காட்டுப் பாதையை இணைத்தேன்! நீங்களும் விளையாடுங்கள், சுவாமியே சரணம்:',te:'నేను శబరిమల అడవి దారిని కలిపాను! మీరూ ఆడండి, స్వామియే శరణం:'}
 };
-const W=480,H=760,N=1,E=2,S_=4,Wd=8,DIRS=[[0,-1,N,S_],[1,0,E,Wd],[0,1,S_,N],[-1,0,Wd,E]];
-const LEVELS=[[4,5],[5,6],[6,7]];
-const rot=m=>((m<<1)|(m>>3))&15;
-let BG0,BG1;
-function makeLevel(S,lv){const [c,r]=LEVELS[lv];S.lv=lv;S.c=c;S.r=r;S.ts=Math.min(96,Math.floor(400/c));S.ox=(W-S.ts*c)/2;S.oy=150+(520-S.ts*r)/2;
- /* a winding path by random depth-first search from bottom-left to top-right */
- const start=[0,r-1],end=[c-1,0];let path=null;
- for(let tries=0;tries<200&&!path;tries++){const seen=new Set(),st=[[start]];const k=p=>p[0]+','+p[1];
-  const dfs=(p,acc)=>{if(p[0]===end[0]&&p[1]===end[1])return acc;seen.add(k(p));const ds=DIRS.slice().sort(()=>Math.random()-.5);
-   for(const d of ds){const q=[p[0]+d[0],p[1]+d[1]];if(q[0]<0||q[1]<0||q[0]>=c||q[1]>=r||seen.has(k(q)))continue;const res=dfs(q,acc.concat([q]));if(res)return res}return null};
-  const res=dfs(start,[start]);if(res&&res.length>=c+r-1&&res.length<=c*r*.75)path=res}
- const g=[];for(let y=0;y<r;y++){g.push([]);for(let x=0;x<c;x++)g[y].push({m:Math.random()<.5?(N|S_):(N|E),on:false,path:false,spin:0})}
- path.forEach((p,i)=>{let m=0;const prev=i?path[i-1]:[p[0],p[1]+1],next=i<path.length-1?path[i+1]:[p[0],p[1]-1];
-  for(const q of [prev,next])for(const d of DIRS)if(p[0]+d[0]===q[0]&&p[1]+d[1]===q[1])m|=d[2];g[p[1]][p[0]].m=m;g[p[1]][p[0]].sol=m;g[p[1]][p[0]].path=true});
- g.forEach(row=>row.forEach(t=>{const n=1+Math.floor(Math.random()*3);for(let i=0;i<n;i++)t.m=rot(t.m)}));
- S.g=g;S.walk=null;S.solved=false;flow(S)}
-function flow(S){S.g.forEach(row=>row.forEach(t=>t.on=false));let x=0,y=S.r-1,from=S_,steps=[];const seen=new Set();
- while(x>=0&&y>=0&&x<S.c&&y<S.r){const t=S.g[y][x];if(!(t.m&from)||seen.has(x+','+y))break;seen.add(x+','+y);t.on=true;steps.push([x,y]);const out=t.m&~from;let moved=false;
-  for(const d of DIRS)if(out&d[2]){if(x===S.c-1&&y===0&&d[2]===N){S.route=steps;return true}x+=d[0];y+=d[1];from=d[3];moved=true;break}if(!moved)break}
- S.route=steps;return false}
-function tile(cx,t,x,y,s,tm){cx.save();cx.translate(x+s/2,y+s/2);cx.rotate(-t.spin*Math.PI/2);
- const g=cx.createLinearGradient(-s/2,-s/2,s/2,s/2);g.addColorStop(0,'#5a7a3a');g.addColorStop(1,'#2e4a22');cx.fillStyle=g;cx.beginPath();cx.roundRect(-s/2+2,-s/2+2,s-4,s-4,12);cx.fill();
- cx.fillStyle='rgba(255,255,255,.05)';for(let i=0;i<5;i++){cx.beginPath();cx.arc(((i*37)%s)-s/2,((i*53)%s)-s/2,3,0,6.283);cx.fill()}
- const w=s*.34;cx.lineCap='round';
- const arms=[[0,-1,N],[1,0,E],[0,1,S_],[-1,0,Wd]].filter(a=>t.m&a[2]);
- const drawArms=(col,lw)=>{cx.strokeStyle=col;cx.lineWidth=lw;cx.beginPath();if(arms.length===2&&(arms[0][0]!==-arms[1][0]||arms[0][1]!==-arms[1][1])){const a=arms[0],b=arms[1];cx.moveTo(a[0]*s/2,a[1]*s/2);cx.quadraticCurveTo(0,0,b[0]*s/2,b[1]*s/2)}else arms.forEach(a=>{cx.moveTo(0,0);cx.lineTo(a[0]*s/2,a[1]*s/2)});cx.stroke()};
- drawArms('#3a2a18',w+6);drawArms(t.on?'#ffd35a':'#c9a476',w);if(t.on){cx.save();cx.globalCompositeOperation='lighter';drawArms('rgba(255,220,120,.35)',w+12);cx.restore()}
- cx.fillStyle='rgba(90,60,30,.35)';for(let i=0;i<4;i++){cx.beginPath();cx.arc(Math.sin(i*2.1)*w*.3,Math.cos(i*1.7)*w*.3,2.5,0,6.283);cx.fill()}
+/* 25 boards, made and checked by build/mountain-path.make.mjs. c columns, r rows, b fewest turns, lim turns allowed */
+const LV=[
+{"p":["s1 c0 s3","c1 c1 s0","c1 s1 c2","s3 c2 s0"],"c":3,"r":4,"b":3},
+{"p":["s2 s1 s0","c0 c0 s0","s0 c3 c3","s0 s3 s0"],"c":3,"r":4,"b":4},
+{"p":["s2 c0 c0 c2","s1 s1 c3 c2","c1 c0 c1 c2","s2 s2 s3 c0","c0 s1 c2 s0"],"c":4,"r":5,"b":7},
+{"p":["s2 c0 s1 c1","c0 s0 # #","c3 c2 s3 s0","c3 c2 # #","c0 c2 s3 s3"],"c":4,"r":5,"b":9},
+{"p":["s3 s3 s1 s3","c3 # s2 s3","c2 c1 s2 s3","s0 s0 c0 c3","s3 c3 c1 #"],"c":4,"r":5,"b":12},
+{"p":["s2 c3 c1F c2","c1F c3 s0F s3","s3 c1 c0 c0","s3 c1 c1 s1","s3 s3 s2 s0"],"c":4,"r":5,"b":13},
+{"p":["c3 c3 c0 c3 c2","s0F s3 c1F c2 #","s3 c0F c1 # s0","c0F c0 c2 s1 c1","c3 c0 c0 c0 s2","s3 s2 s1 # c1"],"c":5,"r":6,"b":21},
+{"p":["c3 c0 s0 s0 c0","c0 s3 c0 s1 c2","s1 c1 c1 c0 s0F","c3 s0 s1F s1 c3F","c3 c0 s2 s1 #","c1 c2 s2 # c3"],"c":5,"r":6,"b":20},
+{"p":["s3 c2 c0 c3 s0","c0 c0 x c0 s3","s1 s0 s3 s3 s3","c3 s0 s3 c3 c1","s3 c2 c1 c3 s0","c2 c1 s3 c2 s3"],"c":5,"r":6,"b":25},
+{"p":["# c1F c0 c1 c1","s0 s3 c2 x c1","c1 c3 c2F c2 c1","c3 s1 c2 c1 #","c0 c2 s0 c0 c1","c3 c3F # c2 c2"],"c":5,"r":6,"b":18},
+{"p":["c3 c0 c1 s3","s3P s3 c3 c2","s3 c3 c3 c3","s3 s2 s0 s1","s3 s3 c3 s1"],"c":4,"r":5,"b":14},
+{"p":["c0 s0 c1P c2 s0","s3 s1 c2 c2 s0","c2 c1 s0 c2 c3P","s1 s3 c3 s0 s1","c0 c1 # s2 s1","s3 # s1 # s2"],"c":5,"r":6,"b":16},
+{"p":["c3 s0 c2 c3 c2","c3 c0 s3 s3 c2","c1 c2 c3P x c3","s0F s0 c1 c0F c0","s0 s2 c0 c2 c3","s3 s3 c2 s1 s3"],"c":5,"r":6,"b":20},
+{"p":["c3 s0 c1 s3","s0 c3a c2 s3","s0 c2 s0 c1a","s3 c0 c2 s1","s3 s2 c2 c0"],"c":4,"r":5,"b":14},
+{"p":["c3 # c3a s1 c2","c3 c0 c3 c2 s1","c2 # c2 c1 c0","# s0 c3 c0 s0F","c3a c2F s3b s3 s3b","s3 c3 c2 c1 c2"],"c":5,"r":6,"b":22},
+{"p":["c3 c0 c2 c3 s3","c0 c0 d0 c1 s3","s3 s3 s3 s3 s3","s3 c2 s3 c2 c2","s0 c3 c3 c3 c0","c2 s0 s0 c1 s1"],"c":5,"r":6,"b":22},
+{"p":["c0 c3 c2 # s3","s3 c0 s1 c1 s3","s3 s0 c3 c2 s3","c3 c1 c3 s1 c2","# s3 # s3 c2","c2 c1 c0 s0 c1"],"c":5,"r":6,"b":23,"lim":39},
+{"p":["c1 c1 # c3 s1P c0","# s1 c3 c3 s0 c0","c0 c3 s3 # c2 s3","c0 c3 c1 c2 c1 s3","c3 c3 x c0 c0 c2","c3 s1 s3 s3 s3 s3","c3 s0 c1 c3 c2 c1"],"c":6,"r":7,"b":29,"lim":49},
+{"p":["c2 c3 c3 c2 c3a c0","s2 s3 s3b c3a d0 c2","s3 s3 s3 s3 c0F c3","c2 s3 s0F s3 c0 c0","c1 s3 s3 s3 c3 c2","s0 s3b c3 c1 c1 s1","c0 c3F c2 s3 s3 s3"],"c":6,"r":7,"b":24},
+{"p":["s1 c0 s1 c1 c0 s3","s1 s3 c0 d1 c1P s3","# s3 c2 x c1 s3","c3 c1 # c1 s0 c2","c1 s0 c1 c1 c2 s1","c1 # s3 s3 c2 c1","c0 s0 c1 c1 s2 #"],"c":6,"r":7,"b":32,"lim":54},
+{"p":["s3 s1 # c3 s0 c2","c1 c0 s2 s3 s2 s0","c3 s2 c3 c2 c0b #","c3 c3 c0b # c2a c0","c2 c2 c2a s1 c1 s3","s0P c2 s0 s0 c2 s0","s3 c2 s0 s0 s0 c3P"],"c":6,"r":7,"b":33},
+{"p":["s2 c0 c3 s0 s0 s3","c1 c1F s1 s0 c1 s0F","c0 x s0 s1F c2 s3","s0 s0 c1 c2 s2 s3","s3 s0F c3 s3 c0 c0","c3 x s0 c2 s0 c2","c0 c1 s2 c2 c1 s3"],"c":6,"r":7,"b":22,"lim":37},
+{"p":["c3 c0 s0 s1 c3 s3","c0 d0 c1b c2 c1 s3","s3 s0 s0 s3 c0b c2","c3a d0 c2a s3 s3 #","c0 s3 # c2 c2 s3","c0 c2 s0 c1 c3 s1","s0 # c0 s0 c2 #"],"c":6,"r":7,"b":25},
+{"p":["c1 c3 c2 c0a c2 c2","c2 c2F s0 s3P s3 c3","s3 c3 c3 c3 d1 c2F","s3 c0 c0 c1 s3 s3","s0 s0 s2a c2b x c3F","s2b c0 c3 s0 c2P c1","s3 s2 s1 s2 c2 c3"],"c":6,"r":7,"b":29},
+{"p":["s0 # c0P s0 c2 c0 c1","# s1 c2a s0 x x c1","c1 s0 c1 # c0F c3F s3","s1 # s0 c2 c3 c1F c1b","s1 c0 s1 c3 c2 d1 c1P","c2 c2F # s2 s3 c2a c2","s2b s3 c0 s1 c1 s1 s2","s3 c3 c2 c2 c3 s0 c0"],"c":7,"r":8,"b":29,"lim":49}];
+/* ---------- the rules, used by the game and by the solver that made the boards (build/mountain-path.make.mjs) ----------
+   a board is rows of words: s straight stone, c curved stone, d stone with two curves, x bridge over a path, # trees. then the turn it starts with (0-3).
+   then marks: F fixed stone, P a friend waits here, a b two stones that turn together. The way starts at the river (bottom left) and ends at the temple (top right) */
+const N=1,E=2,S_=4,Wd=8,DIRS=[[0,-1,N,S_],[1,0,E,Wd],[0,1,S_,N],[-1,0,Wd,E]],rot=m=>((m<<1)|(m>>3))&15,OPP={1:4,4:1,2:8,8:2};
+const M0={s:N|S_,c:N|E};
+function readBoard(d){return d.p.map(row=>row.split(' ').map(w=>{const t={k:w[0],m:0,fix:false,pal:false,g:''};if('sc'.includes(t.k)){t.m=M0[t.k];for(let i=+w[1];i>0;i--)t.m=rot(t.m)}if(t.k==='d')t.m=+w[1]%2;for(const q of w.slice(1)){if(q==='F')t.fix=true;if(q==='P')t.pal=true;if(q==='a'||q==='b')t.g=q}return t}))}
+/* walking in from side "from": which side does she come out of? 0 = no way */
+function outOf(t,from){if(t.k==='#')return 0;if(t.k==='x')return OPP[from];if(t.k==='d')return(t.m?{2:4,4:2,8:1,1:8}:{1:2,2:1,4:8,8:4})[from];return t.m&from?t.m&~from:0}
+const turned=t=>t.k==='d'?t.m^1:rot(t.m),canTurn=t=>!t.fix&&'scd'.includes(t.k);
+/* follow the path from the river */
+function trace(g){const R=g.length,C=g[0].length,steps=[],seen=new Set();let x=0,y=R-1,from=S_,stop=null,done=false;while(x>=0&&y>=0&&x<C&&y<R){const t=g[y][x],o=outOf(t,from);stop=[x,y];const k=x+','+y+','+Math.min(from,o);if(!o||seen.has(k))break;seen.add(k);steps.push([x,y,from,o]);if(x===C-1&&y===0&&o===N){done=true;break}const d=DIRS.find(d=>d[2]===o);x+=d[0];y+=d[1];from=d[3]}
+ let pals=0,met=0;g.forEach((row,j)=>row.forEach((t,i)=>{if(t.pal){pals++;if(steps.some(s=>s[0]===i&&s[1]===j))met++}}));return{steps,stop,done,pals,met,ok:done&&met===pals}}
+/* ---------- words of the levels (English, Kannada, Tamil, Telugu) ---------- */
+const WORLDS=[{en:'Pamba',kn:'ಪಂಪಾ',ta:'பம்பை',te:'పంబ'},{en:'Neelimala',kn:'ನೀಲಿಮಲೆ',ta:'நீலிமலை',te:'నీలిమల'},{en:'Appachimedu',kn:'ಅಪ್ಪಾಚಿಮೇಡು',ta:'அப்பாச்சிமேடு',te:'అప్పాచిమేడు'},{en:'Sabari Peetham',kn:'ಶಬರಿ ಪೀಠ',ta:'சபரி பீடம்',te:'శబరి పీఠం'},{en:'Saramkuthi',kn:'ಶರಂಕುತ್ತಿ',ta:'சரங்குத்தி',te:'శరంగుత్తి'}];
+const LT=[
+ [{en:'First Stones',kn:'ಮೊದಲ ಕಲ್ಲುಗಳು',ta:'முதல் கற்கள்',te:'మొదటి రాళ్ళు'},{en:'Tap a stone to turn it. Join the river to the temple.',kn:'ಕಲ್ಲನ್ನು ಮುಟ್ಟಿ ತಿರುಗಿಸಿ. ನದಿಯನ್ನು ದೇವಸ್ಥಾನಕ್ಕೆ ಜೋಡಿಸಿ.',ta:'கல்லைத் தட்டித் திருப்புங்கள். நதியைக் கோயிலுடன் இணையுங்கள்.',te:'రాయిని తాకి తిప్పండి. నదిని ఆలయంతో కలపండి.'},'turn'],
+ [{en:'Round the Bend',kn:'ತಿರುವಿನ ದಾರಿ',ta:'வளைந்த பாதை',te:'మలుపు దారి'},{en:'Joined stones turn gold.',kn:'ಜೋಡಿಸಿದ ಕಲ್ಲುಗಳು ಚಿನ್ನದಂತೆ ಹೊಳೆಯುತ್ತವೆ.',ta:'இணைந்த கற்கள் பொன்னாக மாறும்.',te:'కలిసిన రాళ్ళు బంగారంలా మెరుస్తాయి.'}],
+ [{en:'Up from the River',kn:'ನದಿಯಿಂದ ಮೇಲೆ',ta:'நதியிலிருந்து மேலே',te:'నది నుండి పైకి'},{en:'Find the way first, then turn. Fewer turns win stars.',kn:'ಮೊದಲು ದಾರಿ ಹುಡುಕಿ, ಆಮೇಲೆ ತಿರುಗಿಸಿ. ಕಡಿಮೆ ತಿರುವಿಗೆ ನಕ್ಷತ್ರ.',ta:'முதலில் வழியைக் கண்டுபிடியுங்கள், பிறகு திருப்புங்கள். குறைந்த திருப்பங்களுக்கு நட்சத்திரம்.',te:'ముందు దారి వెతకండి, తర్వాత తిప్పండి. తక్కువ తిప్పులకు నక్షత్రాలు.'}],
+ [{en:'Big Trees',kn:'ದೊಡ್ಡ ಮರಗಳು',ta:'பெரிய மரங்கள்',te:'పెద్ద చెట్లు'},{en:'No path goes through the trees. Go round them.',kn:'ಮರಗಳ ಮೂಲಕ ದಾರಿ ಇಲ್ಲ. ಸುತ್ತಿ ಹೋಗಿ.',ta:'மரங்கள் வழியாகப் பாதை இல்லை. சுற்றிச் செல்லுங்கள்.',te:'చెట్ల గుండా దారి లేదు. చుట్టూ వెళ్ళండి.'},'tree'],
+ [{en:'Long Walk',kn:'ಉದ್ದ ನಡಿಗೆ',ta:'நீண்ட நடை',te:'పొడవైన నడక'},{en:'The path winds through almost every stone.',kn:'ದಾರಿ ಹೆಚ್ಚುಕಡಿಮೆ ಎಲ್ಲ ಕಲ್ಲುಗಳ ಮೂಲಕ ಸಾಗುತ್ತದೆ.',ta:'பாதை ஏறக்குறைய எல்லாக் கற்கள் வழியாகவும் செல்கிறது.',te:'దారి దాదాపు అన్ని రాళ్ళ గుండా వెళ్తుంది.'}],
+ [{en:'Fixed Stones',kn:'ಗಟ್ಟಿ ಕಲ್ಲುಗಳು',ta:'நிலைத்த கற்கள்',te:'కదలని రాళ్ళు'},{en:'A stone with a border cannot turn. It shows you the way.',kn:'ಅಂಚು ಇರುವ ಕಲ್ಲು ತಿರುಗುವುದಿಲ್ಲ. ಅದು ದಾರಿ ತೋರಿಸುತ್ತದೆ.',ta:'கரை உள்ள கல் திரும்பாது. அது வழி காட்டும்.',te:'అంచు ఉన్న రాయి తిరగదు. అది దారి చూపిస్తుంది.'},'fix'],
+ [{en:'Green Slope',kn:'ಹಸಿರು ಇಳಿಜಾರು',ta:'பச்சைச் சரிவு',te:'పచ్చని వాలు'},{en:'Start from the fixed stones and join them.',kn:'ಗಟ್ಟಿ ಕಲ್ಲುಗಳಿಂದ ಶುರು ಮಾಡಿ, ಅವನ್ನು ಜೋಡಿಸಿ.',ta:'நிலைத்த கற்களிலிருந்து தொடங்கி அவற்றை இணையுங்கள்.',te:'కదలని రాళ్ళ నుండి మొదలుపెట్టి వాటిని కలపండి.'}],
+ [{en:'Steep Climb',kn:'ಕಡಿದಾದ ಏರು',ta:'செங்குத்து ஏற்றம்',te:'నిటారు ఎక్కుడు'},{en:'A long path with three fixed stones.',kn:'ಮೂರು ಗಟ್ಟಿ ಕಲ್ಲುಗಳಿರುವ ಉದ್ದ ದಾರಿ.',ta:'மூன்று நிலைத்த கற்கள் கொண்ட நீண்ட பாதை.',te:'మూడు కదలని రాళ్ళు ఉన్న పొడవైన దారి.'}],
+ [{en:'The Bridge',kn:'ಸೇತುವೆ',ta:'பாலம்',te:'వంతెన'},{en:'Cross over the bridge, or walk under it. Both ways are straight.',kn:'ಸೇತುವೆಯ ಮೇಲೆ ಅಥವಾ ಕೆಳಗೆ ನಡೆಯಿರಿ. ಎರಡೂ ದಾರಿ ನೇರ.',ta:'பாலத்தின் மேலே அல்லது கீழே நடக்கலாம். இரண்டும் நேர் வழி.',te:'వంతెన పైన లేదా కింద నడవవచ్చు. రెండూ నేరు దారులే.'},'bridge'],
+ [{en:'Bridge in the Woods',kn:'ಕಾಡಿನ ಸೇತುವೆ',ta:'காட்டுப் பாலம்',te:'అడవి వంతెన'},{en:'The path uses the bridge two times.',kn:'ದಾರಿ ಸೇತುವೆಯನ್ನು ಎರಡು ಬಾರಿ ಬಳಸುತ್ತದೆ.',ta:'பாதை பாலத்தை இரண்டு முறை பயன்படுத்தும்.',te:'దారి వంతెనను రెండుసార్లు వాడుతుంది.'}],
+ [{en:'A Friend Waits',kn:'ಗೆಳೆಯ ಕಾಯುತ್ತಿದ್ದಾನೆ',ta:'நண்பர் காத்திருக்கிறார்',te:'స్నేహితుడు వేచి ఉన్నాడు'},{en:'A swami in orange waits on a stone. Pass him and take him along.',kn:'ಕೇಸರಿ ಉಡುಪಿನ ಸ್ವಾಮಿ ಕಾಯುತ್ತಿದ್ದಾರೆ. ಅವರ ಬಳಿ ಹೋಗಿ ಜೊತೆಗೆ ಕರೆದೊಯ್ಯಿರಿ.',ta:'காவி உடுத்த சாமி காத்திருக்கிறார். அவர் வழியே சென்று அழைத்துச் செல்லுங்கள்.',te:'కాషాయం కట్టిన స్వామి వేచి ఉన్నారు. ఆయన దగ్గరగా వెళ్ళి తోడు తీసుకెళ్ళండి.'},'pal'],
+ [{en:'Two Friends',kn:'ಇಬ್ಬರು ಗೆಳೆಯರು',ta:'இரண்டு நண்பர்கள்',te:'ఇద్దరు స్నేహితులు'},{en:'Bring both friends to the temple.',kn:'ಇಬ್ಬರನ್ನೂ ದೇವಸ್ಥಾನಕ್ಕೆ ಕರೆದೊಯ್ಯಿರಿ.',ta:'இருவரையும் கோயிலுக்கு அழைத்துச் செல்லுங்கள்.',te:'ఇద్దరినీ ఆలయానికి తీసుకెళ్ళండి.'}],
+ [{en:'Meet at the Bridge',kn:'ಸೇತುವೆಯ ಬಳಿ ಭೇಟಿ',ta:'பாலத்தில் சந்திப்பு',te:'వంతెన దగ్గర కలుద్దాం'},{en:'One friend, one bridge.',kn:'ಒಬ್ಬ ಗೆಳೆಯ, ಒಂದು ಸೇತುವೆ.',ta:'ஒரு நண்பர், ஒரு பாலம்.',te:'ఒక స్నేహితుడు, ఒక వంతెన.'}],
+ [{en:'Twin Stones',kn:'ಅವಳಿ ಕಲ್ಲುಗಳು',ta:'இரட்டைக் கற்கள்',te:'జంట రాళ్ళు'},{en:'Two stones with the same colour turn together.',kn:'ಒಂದೇ ಬಣ್ಣದ ಎರಡು ಕಲ್ಲುಗಳು ಒಟ್ಟಿಗೆ ತಿರುಗುತ್ತವೆ.',ta:'ஒரே நிறமுள்ள இரண்டு கற்கள் சேர்ந்து திரும்பும்.',te:'ఒకే రంగు ఉన్న రెండు రాళ్ళు కలిసి తిరుగుతాయి.'},'twin'],
+ [{en:'Pink and Blue',kn:'ಗುಲಾಬಿ ಮತ್ತು ನೀಲಿ',ta:'இளஞ்சிவப்பும் நீலமும்',te:'గులాబీ, నీలం'},{en:'Two pairs. Look at both stones before you tap.',kn:'ಎರಡು ಜೋಡಿ. ಮುಟ್ಟುವ ಮೊದಲು ಎರಡೂ ಕಲ್ಲು ನೋಡಿ.',ta:'இரண்டு ஜோடிகள். தட்டும் முன் இரண்டு கற்களையும் பாருங்கள்.',te:'రెండు జంటలు. తాకే ముందు రెండు రాళ్ళనూ చూడండి.'}],
+ [{en:'Double Curve',kn:'ಎರಡು ತಿರುವು',ta:'இரட்டை வளைவு',te:'రెండు మలుపులు'},{en:'This stone has two curves. The path can pass it two times.',kn:'ಈ ಕಲ್ಲಿನಲ್ಲಿ ಎರಡು ತಿರುವಿದೆ. ದಾರಿ ಇದನ್ನು ಎರಡು ಬಾರಿ ಹಾದುಹೋಗಬಹುದು.',ta:'இந்தக் கல்லில் இரண்டு வளைவுகள். பாதை இதை இரண்டு முறை கடக்கலாம்.',te:'ఈ రాయిలో రెండు మలుపులు. దారి దీన్ని రెండుసార్లు దాటవచ్చు.'},'double'],
+ [{en:'Before Sunset',kn:'ಸೂರ್ಯ ಮುಳುಗುವ ಮೊದಲು',ta:'சூரியன் மறையும் முன்',te:'సూర్యాస్తమయానికి ముందు'},{en:'Now your turns are counted down. Look before you tap.',kn:'ಈಗ ತಿರುವುಗಳು ಸೀಮಿತ. ನೋಡಿ ಮುಟ್ಟಿ.',ta:'இப்போது திருப்பங்களுக்கு அளவு உண்டு. பார்த்துத் தட்டுங்கள்.',te:'ఇప్పుడు తిప్పులకు పరిమితి ఉంది. చూసి తాకండి.'},'limit'],
+ [{en:'Evening Bridge',kn:'ಸಂಜೆಯ ಸೇತುವೆ',ta:'மாலைப் பாலம்',te:'సాయంత్రపు వంతెన'},{en:'A friend, a bridge and a set number of turns.',kn:'ಗೆಳೆಯ, ಸೇತುವೆ ಮತ್ತು ಸೀಮಿತ ತಿರುವುಗಳು.',ta:'நண்பர், பாலம், அளவான திருப்பங்கள்.',te:'స్నేహితుడు, వంతెన, పరిమిత తిప్పులు.'}],
+ [{en:'Winding Hill',kn:'ಸುತ್ತು ಬೆಟ್ಟ',ta:'சுற்றுப் பாதை மலை',te:'మెలికల కొండ'},{en:'Twin stones and a double curve.',kn:'ಅವಳಿ ಕಲ್ಲುಗಳು ಮತ್ತು ಎರಡು ತಿರುವು.',ta:'இரட்டைக் கற்களும் இரட்டை வளைவும்.',te:'జంట రాళ్ళు, రెండు మలుపుల రాయి.'}],
+ [{en:"Sabari's Rest",kn:'ಶಬರಿಯ ವಿಶ್ರಾಂತಿ',ta:'சபரியின் இளைப்பாறல்',te:'శబరి విశ్రాంతి'},{en:'Bridge, double curve and a friend. Plan the whole way.',kn:'ಸೇತುವೆ, ಎರಡು ತಿರುವು, ಗೆಳೆಯ. ಇಡೀ ದಾರಿ ಯೋಚಿಸಿ.',ta:'பாலம், இரட்டை வளைவு, நண்பர். முழு வழியையும் திட்டமிடுங்கள்.',te:'వంతెన, రెండు మలుపులు, స్నేహితుడు. దారంతా ముందే ఆలోచించండి.'}],
+ [{en:'Lamps on the Hill',kn:'ಬೆಟ್ಟದ ದೀಪಗಳು',ta:'மலை விளக்குகள்',te:'కొండ మీద దీపాలు'},{en:'Night falls. Two friends and two pairs.',kn:'ರಾತ್ರಿ ಆಯಿತು. ಇಬ್ಬರು ಗೆಳೆಯರು, ಎರಡು ಜೋಡಿ.',ta:'இரவு வந்தது. இரண்டு நண்பர்கள், இரண்டு ஜோடிகள்.',te:'రాత్రి అయింది. ఇద్దరు స్నేహితులు, రెండు జంటలు.'}],
+ [{en:'Two Bridges',kn:'ಎರಡು ಸೇತುವೆ',ta:'இரண்டு பாலங்கள்',te:'రెండు వంతెనలు'},{en:'Two bridges, and your turns are counted.',kn:'ಎರಡು ಸೇತುವೆ, ಸೀಮಿತ ತಿರುವುಗಳು.',ta:'இரண்டு பாலங்கள், அளவான திருப்பங்கள்.',te:'రెండు వంతెనలు, పరిమిత తిప్పులు.'}],
+ [{en:'Knot of Paths',kn:'ದಾರಿಯ ಗಂಟು',ta:'பாதை முடிச்சு',te:'దారుల ముడి'},{en:'Two double curves. Follow the gold with your finger.',kn:'ಎರಡು ಜೋಡಿ ತಿರುವು. ಚಿನ್ನದ ದಾರಿಯನ್ನು ಹಿಂಬಾಲಿಸಿ.',ta:'இரண்டு இரட்டை வளைவுகள். பொன் பாதையைப் பின்தொடருங்கள்.',te:'రెండు మలుపుల రాళ్ళు రెండు. బంగారు దారిని అనుసరించండి.'}],
+ [{en:'Last Hill',kn:'ಕೊನೆಯ ಬೆಟ್ಟ',ta:'கடைசிக் குன்று',te:'చివరి కొండ'},{en:'Everything together. The temple bell is near.',kn:'ಎಲ್ಲವೂ ಒಟ್ಟಿಗೆ. ದೇವಸ್ಥಾನದ ಗಂಟೆ ಹತ್ತಿರವಿದೆ.',ta:'எல்லாம் ஒன்றாக. கோயில் மணி அருகில் உள்ளது.',te:'అన్నీ కలిసి. గుడి గంట దగ్గరలోనే ఉంది.'}],
+ [{en:'Swamiye Sharanam',kn:'ಸ್ವಾಮಿಯೇ ಶರಣಂ',ta:'சுவாமியே சரணம்',te:'స్వామియే శరణం'},{en:'The biggest hill. Bring everyone to the temple.',kn:'ಅತಿ ದೊಡ್ಡ ಬೆಟ್ಟ. ಎಲ್ಲರನ್ನೂ ದೇವಸ್ಥಾನಕ್ಕೆ ತಲುಪಿಸಿ.',ta:'மிகப் பெரிய குன்று. அனைவரையும் கோயிலுக்கு அழைத்துச் செல்லுங்கள்.',te:'అన్నిటికంటే పెద్ద కొండ. అందరినీ ఆలయానికి చేర్చండి.'}]];
+const X={g1:{en:'Join the path to the temple',kn:'ದೇವಸ್ಥಾನಕ್ಕೆ ದಾರಿ ಜೋಡಿಸಿ',ta:'கோயில் வரை பாதையை இணையுங்கள்',te:'ఆలయం వరకు దారి కలపండి'},g:{en:n=>`Use ${n} turns or fewer`,kn:n=>`${n} ಅಥವಾ ಕಡಿಮೆ ತಿರುವಿನಲ್ಲಿ`,ta:n=>`${n} அல்லது குறைந்த திருப்பங்களில்`,te:n=>`${n} లేదా తక్కువ తిప్పులతో`},turns:{en:n=>`${n} turns`,kn:n=>`${n} ತಿರುವು`,ta:n=>`${n} திருப்பங்கள்`,te:n=>`${n} తిప్పులు`},
+ more:{en:n=>`It can be done in ${n} turns. Look first, then tap.`,kn:n=>`ಇದನ್ನು ${n} ತಿರುವಿನಲ್ಲಿ ಮಾಡಬಹುದು. ಮೊದಲು ನೋಡಿ, ಆಮೇಲೆ ಮುಟ್ಟಿ.`,ta:n=>`${n} திருப்பங்களில் முடிக்கலாம். முதலில் பாருங்கள், பிறகு தட்டுங்கள்.`,te:n=>`${n} తిప్పులతో చేయవచ్చు. ముందు చూడండి, తర్వాత తాకండి.`},
+ fixed:{en:'This stone is fixed',kn:'ಈ ಕಲ್ಲು ತಿರುಗದು',ta:'இந்தக் கல் திரும்பாது',te:'ఈ రాయి తిరగదు'},pal:{en:'Your friend is still waiting',kn:'ನಿಮ್ಮ ಗೆಳೆಯ ಇನ್ನೂ ಕಾಯುತ್ತಿದ್ದಾರೆ',ta:'உங்கள் நண்பர் இன்னும் காத்திருக்கிறார்',te:'మీ స్నేహితుడు ఇంకా వేచి ఉన్నాడు'},few:{en:n=>`${n} turns left`,kn:n=>`${n} ತಿರುವು ಉಳಿದಿದೆ`,ta:n=>`${n} திருப்பங்கள் மீதம்`,te:n=>`${n} తిప్పులు మిగిలాయి`},
+ loseT:{en:'It got dark',kn:'ಕತ್ತಲಾಯಿತು',ta:'இருட்டிவிட்டது',te:'చీకటి పడింది'},loseP:{en:'No turns are left. Find the way with your eyes first, then tap.',kn:'ತಿರುವುಗಳು ಮುಗಿದವು. ಮೊದಲು ಕಣ್ಣಿನಿಂದ ದಾರಿ ಹುಡುಕಿ, ಆಮೇಲೆ ಮುಟ್ಟಿ.',ta:'திருப்பங்கள் முடிந்தன. முதலில் கண்ணால் வழியைக் கண்டுபிடியுங்கள், பிறகு தட்டுங்கள்.',te:'తిప్పులు అయిపోయాయి. ముందు కళ్ళతో దారి వెతకండి, తర్వాత తాకండి.'}};
+const W=480,H=880,DIR='img/mountain-path/';
+const BX=10,BY=236,BW=460,BH=510;
+const ok=i=>i&&i.complete&&i.naturalWidth,PIC=n=>AY.img(DIR+n);
+/* sprite sizes and foot points, measured when the pictures were packed: [file, width, height (in half tiles), foot x, foot y] */
+const SP={"tree1":{"w":1.4,"h":1.623,"fx":0.527,"fy":0.923},"tree2":{"w":1.169,"h":1.638,"fx":0.539,"fy":0.922},"palm":{"w":1.305,"h":1.605,"fx":0.402,"fy":0.869},"rock":{"w":0.906,"h":0.635,"fx":0.5,"fy":0.722},"fern":{"w":0.974,"h":0.555,"fx":0.493,"fy":0.877},"bush1":{"w":0.83,"h":0.69,"fx":0.504,"fy":0.775},"bush2":{"w":0.817,"h":0.697,"fx":0.488,"fy":0.786},"lamp":{"w":0.392,"h":0.947,"fx":0.5,"fy":0.912},"w_u0":{"w":0.792,"h":1.732,"fx":0.5,"fy":0.997},"w_u1":{"w":0.792,"h":1.769,"fx":0.5,"fy":0.969},"w_u2":{"w":0.792,"h":1.732,"fx":0.5,"fy":0.989},"w_u3":{"w":0.792,"h":1.732,"fx":0.5,"fy":0.997},"w_u4":{"w":0.792,"h":1.769,"fx":0.5,"fy":0.969},"w_u5":{"w":0.792,"h":1.732,"fx":0.5,"fy":0.989},"w_d0":{"w":0.792,"h":1.769,"fx":0.5,"fy":0.976},"w_d1":{"w":0.792,"h":1.769,"fx":0.5,"fy":0.969},"w_d2":{"w":0.792,"h":1.818,"fx":0.5,"fy":0.942},"w_d3":{"w":0.792,"h":1.769,"fx":0.5,"fy":0.976},"w_d4":{"w":0.792,"h":1.769,"fx":0.5,"fy":0.969},"w_d5":{"w":0.792,"h":1.818,"fx":0.5,"fy":0.942},"w_r0":{"w":0.47,"h":1.868,"fx":0.5,"fy":0.964},"w_r1":{"w":0.594,"h":1.843,"fx":0.458,"fy":0.97},"w_r2":{"w":0.594,"h":1.793,"fx":0.458,"fy":0.997},"w_r3":{"w":0.47,"h":1.769,"fx":0.5,"fy":1.018},"w_r4":{"w":0.544,"h":1.818,"fx":0.5,"fy":0.983},"w_r5":{"w":0.544,"h":1.868,"fx":0.5,"fy":0.957}},FL=[[-2.9,731.9,4.5],[-2.9,737.7,2.1],[125.8,731.9,4.5],[125.8,737.7,2.1],[148.8,817.8,2.0],[96.0,838.1,2.0],[259.2,851.6,2.0],[367.7,190.3,4.5],[465.6,190.3,4.5]];
+const BG=PIC('bg.jpg'),HAND=PIC('hand.webp'),GR={};['s0','s1','c0','c1','c2','c3','x','d0','d1','g','rim'].forEach(k=>GR[k]=PIC(k+'.webp'));for(const k in SP)SP[k].im=PIC(k+'.webp');for(const k in SP)if(k[0]==='w'&&k[1]==='_'){const v='v'+k.slice(1);SP[v]={...SP[k],im:PIC(v+'.webp')}}
+const ready=()=>ok(BG)&&Object.values(GR).every(ok)&&Object.values(SP).every(s=>ok(s.im));
+const kind=t=>t.k==='x'?'x':t.k==='d'?'d'+t.m:t.k==='#'?'g':kindOf(t.m),QT={s0:0,s1:1,c0:0,c1:1,c2:2,c3:3,x:0,d0:0,d1:1,g:0};
+const kindOf=m=>m===(N|S_)?'s0':m===(E|Wd)?'s1':m===(N|E)?'c0':m===(E|S_)?'c1':m===(S_|Wd)?'c2':'c3';
+const mk=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);return c};
+const GLOW=mk(128,128,x=>{const g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(255,230,160,.95)');g.addColorStop(.2,'rgba(255,190,90,.5)');g.addColorStop(.55,'rgba(255,150,50,.15)');g.addColorStop(1,'rgba(255,140,40,0)');x.fillStyle=g;x.fillRect(0,0,128,128)});
+const SHADE=mk(64,64,x=>{const g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(12,40,14,.55)');g.addColorStop(.6,'rgba(12,40,14,.28)');g.addColorStop(1,'rgba(12,40,14,0)');x.fillStyle=g;x.fillRect(0,0,64,64)});
+let SOIL=null;const soil=()=>SOIL||(ok(GR.s0)&&(SOIL=mk(270,270,x=>{x.drawImage(GR.s0,0,0,270,270);x.globalCompositeOperation='source-in';const g=x.createLinearGradient(0,0,270,270);g.addColorStop(0,'#7a4a26');g.addColorStop(1,'#54301a');x.fillStyle=g;x.fillRect(0,0,270,270)})),SOIL);
+/* what grows on a tile. places are in half tiles from the centre, in the straight-up / north-to-east position, and turn with the tile */
+const SPOTS={s:[[-.70,-.60],[.70,-.52],[.72,.62],[-.70,.60]],c:[[-.62,.52],[-.66,-.30],[.36,.68],[.80,-.80]]},LAMP={s:[[-.52,.02],[.52,.02]],c:[[-.04,.06],[-.04,.06]],x:[[-.70,-.70],[.70,-.70]],d:[[-.62,-.62],[.62,.62]]};SPOTS.x=[[.70,.70],[-.70,.72]];SPOTS.d=[[.62,.62],[.86,-.86],[-.86,.86]];
+function dress(t,lv){const q=Math.random;if(t.k==='#'){const a=[],n=lv>1?2:3;for(let i=0;i<n;i++)a.push({k:['tree1','tree2','palm'][(q()*3)|0],x:[-.36,.40,.02][i]+(q()-.5)*.1,y:[-.26,-.02,.52][i],s:(n===3?.74:.78)+q()*.10,f:q()<.5});a.push({k:q()<.5?'bush1':'bush2',x:-.62,y:.66,s:.62},{k:'fern',x:.66,y:.66,s:.6});if(q()<.5)a.push({k:'rock',x:.62,y:-.62,s:.6});return a}
+ const m=t.m,c=t.k,a=[];const l=LAMP[c][q()<.5?0:1];a.push({k:'lamp',x:l[0],y:l[1],s:.62});
+ const small=['rock','fern','bush1','bush2','fern'],big=['tree1','tree2','palm','tree1'];let n=0;
+ SPOTS[c].map((p,i)=>[p,i]).sort(()=>q()-.5).forEach(([p,i])=>{if(c==='c'&&i===3){if(q()<.6)a.push({k:q()<.5?'fern':'bush1',x:p[0],y:p[1],s:.42});return}const r=q();if(a.length>[3,2,1,1][lv]||t.k==='x')return;if(r<.34&&n<1){n++;a.push({k:big[q()*4|0],x:p[0],y:p[1],s:.50+q()*.08})}else if(r<.74)a.push({k:small[q()*5|0],x:p[0],y:p[1],s:.55+q()*.12,f:q()<.5})});return a}
+const TWO=l=>l.b+Math.max(3,Math.round(l.b*.55)),THREE=l=>l.b+Math.round(l.b*.1),PER=5;
+function makeLevel(S,lv){const l=LV[lv],c=l.c,r=l.r;S.lv=lv;S.w=(lv/PER)|0;S.c=c;S.r=r;S.ts=BW/c;S.th=BH/r;S.ox=BX;S.oy=BY;S.turns=0;S.there=0;S.left=l.lim||0;S.wdone=0;
+ const g=S.g=readBoard(l),z=c<5?0:c<6?1:c<7?2:3;g.forEach(row=>row.forEach(t=>{Object.assign(t,{on:false,a:0,va:0,gl:0,o:0,pr:[],sh:0});t.items=dress(t,z);if(t.pal)t.pt=0}));
+ S.pairs={};g.forEach((row,y)=>row.forEach((t,x)=>{if(t.g)(S.pairs[t.g]=S.pairs[t.g]||[]).push([x,y])}));flow(S);S.walk=null;S.solved=false;S.idle=0;S.born=S.t;S.dirty=true;S.pass=-1;S.spark=null}
+function flow(S){const r=trace(S.g);S.g.forEach(row=>row.forEach(t=>{t.on=false;t.np=[]}));r.steps.forEach((s,i)=>{const t=S.g[s[1]][s[0]];if(!t.on)t.o=i;t.on=true;t.np.push([s[2],s[3]])});S.g.forEach(row=>row.forEach(t=>{if(t.np.length)t.pr=t.np}));S.route=r.steps;S.stop=r.stop;S.res=r;return r.ok}
+const VEC={1:[0,-1],2:[1,0],4:[0,1],8:[-1,0]};
+/* a point on the path inside a tile, u 0..1 from the side "from" to the side "out" */
+function along(S,s,u){const a=VEC[s[2]],b=VEC[s[3]],hx=S.ts/2,hy=S.th/2,cx=S.ox+(s[0]+.5)*S.ts,cy=S.oy+(s[1]+.5)*S.th;let x,y;if(a[0]===-b[0]&&a[1]===-b[1]){x=a[0]*(1-2*u);y=a[1]*(1-2*u)}else{const q=u*Math.PI/2,C=Math.cos(q),D=Math.sin(q);x=a[0]+b[0]-b[0]*C-a[0]*D;y=a[1]+b[1]-b[1]*C-a[1]*D}return[cx+x*hx,cy+y*hy]}
+const TX=413,TY=184;
+function walkPos(S,f){const r=S.route,n=r.length;if(f<0){const [x,y]=along(S,r[0],0);return[x,y-f*40]}if(f>=n){const [x,y]=along(S,r[n-1],1),u=Math.min(1,f-n);return[x+(TX-x)*u,y+(TY-y)*u]}return along(S,r[Math.floor(f)],f%1)}
+function ground(cx,S,t,x,y,u){const s=S.ts,q=S.th/S.ts,px=S.ox+(x+.5)*s+(t.sh?Math.sin(t.sh*40)*4*t.sh:0),py=S.oy+(y+.5)*S.th,li=Math.min(1,Math.abs(t.a)/.7)*s*.12,z=1.12*s*(1+li/s*.35)*u,so=soil();cx.save();
+ if(li>1){cx.globalAlpha=.5;cx.drawImage(SHADE,px-s*.72,py-S.th*.62+li*.4,s*1.44,S.th*1.44);cx.globalAlpha=1}
+ cx.translate(px,py-li);const d=s*.075;for(let i=3;i>0;i--){cx.save();cx.translate(0,d*i/3);cx.scale(1,q);cx.rotate(t.a);if(so)cx.drawImage(so,-z/2,-z/2,z,z);cx.restore()}
+ cx.scale(1,q);cx.rotate(t.a);cx.drawImage(GR[kind(t)],-z/2,-z/2,z,z);
+ if(t.gl>0){/* the joined path turns to gold */const p=()=>{for(const pr of t.pr){cx.beginPath();const a=pr.map(v=>DIRS.find(d=>d[2]===v));if(a[0][0]===-a[1][0]&&a[0][1]===-a[1][1]){cx.moveTo(a[0][0]*s/2,a[0][1]*s/2);cx.lineTo(a[1][0]*s/2,a[1][1]*s/2)}else{const cxx=(a[0][0]+a[1][0])*s/2,cyy=(a[0][1]+a[1][1])*s/2,a0=Math.atan2(a[0][1]*s/2-cyy,a[0][0]*s/2-cxx),a1=Math.atan2(a[1][1]*s/2-cyy,a[1][0]*s/2-cxx);let df=a1-a0;if(df>Math.PI)df-=6.2832;if(df<-Math.PI)df+=6.2832;cx.arc(cxx,cyy,s/2,a0,a0+df,df<0)}cx.stroke()}};
+  cx.globalAlpha=t.gl;cx.lineCap='butt';cx.globalCompositeOperation='multiply';cx.strokeStyle='#ffc63a';cx.lineWidth=s*.35;p();cx.globalCompositeOperation='lighter';cx.strokeStyle='rgba(255,190,60,.22)';cx.lineWidth=s*.35;p();cx.strokeStyle='rgba(255,200,80,.12)';cx.lineWidth=s*.56;p()}
+ cx.globalAlpha=1;cx.globalCompositeOperation='source-over';if(t.fix&&ok(GR.rim))cx.drawImage(GR.rim,-z/2,-z/2,z,z);
+ if(t.g){/* twin stones: four bright gems in the corners */const col=t.g==='a'?['#ff4f9a','#ffd0e6']:['#2f8dff','#d2ecff'],k=s*.40,r=s*.082;for(const a of[-1,1])for(const b of[-1,1]){cx.fillStyle='rgba(20,30,10,.45)';cx.beginPath();cx.arc(a*k,b*k+r*.35,r*1.15,0,6.283);cx.fill();cx.fillStyle='#ffce54';cx.beginPath();cx.arc(a*k,b*k,r*1.22,0,6.283);cx.fill();const G_=cx.createRadialGradient(a*k-r*.35,b*k-r*.4,0,a*k,b*k,r);G_.addColorStop(0,col[1]);G_.addColorStop(.55,col[0]);G_.addColorStop(1,col[0]);cx.fillStyle=G_;cx.beginPath();cx.arc(a*k,b*k,r*.92,0,6.283);cx.fill()}cx.strokeStyle=t.g==='a'?'rgba(255,79,154,.9)':'rgba(47,141,255,.9)';cx.lineWidth=s*.035;cx.beginPath();cx.roundRect(-k,-k,k*2,k*2,s*.06);cx.stroke()}
  cx.restore()}
-function demo(x,w,h,t){const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#2a2048');g.addColorStop(1,'#123020');x.fillStyle=g;x.fillRect(0,0,w,h);
- const s=80,ox=w/2-s*1.5,oy=h/2-s/2,spin=Math.min(1,(t%3)/.4),done=(t%3)>.4;
- tile(x,{m:N|S_,on:false,spin:0},ox,oy,s);tile(x,{m:done?(E|Wd):(N|S_),on:done,spin:done?0:-spin*.0},ox+s,oy,s);tile(x,{m:E|Wd,on:done,spin:0},ox+s*2,oy,s);
- if(done){tile(x,{m:E|Wd,on:true,spin:0},ox,oy,s)}AY.finger(x,ox+s*1.5+16,oy+s*.8,(t%3)<.3)}
-const api=AG.game({key:'mountain-path',art:'img/ayyappa/river_trail.jpg',L,W,H,demo,demoH:240,video:{en:'1Zo3yL76uYg',kn:'1Zo3yL76uYg',ta:'1Zo3yL76uYg',te:'1Zo3yL76uYg'},music:{sa:146.83,scale:[0,2,4,7,9,12,14,16],tempo:.55},
- init(S,a){BG0=BG0||AG.silhouette(21,'#5a4a7a',300,90,'hill');BG1=BG1||AG.silhouette(23,'#2a2240',360,110,'trees');S.turns=0;S.total=0;makeLevel(S,0);hud(S)},
- down(p,S,a){if(S.solved)return;const x=Math.floor((p.x-S.ox)/S.ts),y=Math.floor((p.y-S.oy)/S.ts);if(x<0||y<0||x>=S.c||y>=S.r)return;
-  const t=S.g[y][x];t.m=rot(t.m);t.spin=1;S.turns++;S.total++;DK.tone(300+Math.random()*60,.08,'triangle',.05);
-  const ok=flow(S);hud(S);if(ok){S.solved=true;S.walk={i:0,u:0};a.tip('🛕 '+T(L.joined),'good');DK.chime(4);a.burst(S.ox+S.ts*(S.c-.5),S.oy,'#ffd35a',30)}},
- update(dt,S,a){S.g.forEach(row=>row.forEach(t=>{t.spin=Math.max(0,t.spin-dt*7)}));
-  if(S.walk){S.walk.u+=dt*3.2;if(S.walk.u>=1){S.walk.u=0;S.walk.i++;if(S.walk.i>=S.route.length){S.walk=null;
-    if(S.lv<2){setTimeout(()=>{S.turns=0;makeLevel(S,S.lv+1);hud(S);DK.beat(T(L.hill)+' '+(S.lv+1)+' / 3','ayy-steps',T(L.title))},500)}
-    else{DK.win();const best=S.total<=40?3:S.total<=70?2:1;a.finish(best,[`🔄 ${S.total} ${T(L.turns)}`])}}}}},
- draw(cx,t,S,a){AG.sky(cx,W,H,t,{sy:120,sx:W*.25,sr:140,stops:[[0,'#16123a'],[.5,'#3a2a5a'],[1,'#1a2a20']]});if(BG0){AG.tile(cx,BG0,0);AG.tile(cx,BG1,60)}
-  AG.panel(cx,S.ox-14,S.oy-14,S.ts*S.c+28,S.ts*S.r+28,22,{fill:'rgba(10,20,10,.55)'});
-  for(let y=0;y<S.r;y++)for(let x=0;x<S.c;x++)tile(cx,S.g[y][x],S.ox+x*S.ts,S.oy+y*S.ts,S.ts,t);
-  /* river at the start, temple at the end */
-  const rx=S.ox+S.ts/2,ry=S.oy+S.ts*S.r+22;const rg=cx.createLinearGradient(0,ry-8,0,ry+30);rg.addColorStop(0,'#5ab8d8');rg.addColorStop(1,'#1a5a7a');cx.fillStyle=rg;cx.beginPath();cx.roundRect(S.ox-14,ry-6,S.ts*1.6,30,12);cx.fill();
-  cx.strokeStyle='rgba(255,255,255,.5)';cx.lineWidth=2;for(let i=0;i<3;i++){cx.beginPath();cx.moveTo(S.ox+i*30+((t*30)%30),ry+6+i*6);cx.lineTo(S.ox+i*30+18+((t*30)%30),ry+6+i*6);cx.stroke()}
-  AG.text(cx,'🌊 Pamba',rx+10,ry+56,16,'#bfe8ff');
-  const tx=S.ox+S.ts*(S.c-.5),ty=S.oy-30;cx.save();cx.translate(tx,ty);cx.fillStyle='#ffd35a';cx.beginPath();cx.moveTo(-30,0);cx.lineTo(-18,-22);cx.lineTo(18,-22);cx.lineTo(30,0);cx.fill();cx.fillStyle='#b8742a';cx.fillRect(-22,0,44,8);cx.fillStyle='#ffe9a0';cx.beginPath();cx.moveTo(0,-38);cx.lineTo(-6,-22);cx.lineTo(6,-22);cx.fill();cx.restore();
-  AY.deepam(cx,tx-40,ty+8,7,t,true);AY.deepam(cx,tx+40,ty+8,7,t+1,true);
-  /* the swami walking the joined path */
-  if(S.walk||S.solved){const r=S.route,i=Math.min(S.walk?S.walk.i:r.length-1,r.length-1),j=Math.min(i+1,r.length-1),u=S.walk?AG.ease(S.walk.u):0;
-   const px=S.ox+(r[i][0]+(r[j][0]-r[i][0])*u+.5)*S.ts,py=S.oy+(r[i][1]+(r[j][1]-r[i][1])*u+.5)*S.ts+S.ts*.3;AY.pilgrim(cx,px,py,S.ts*.85,{t:t*1.5,glow:true})}
-  else AY.pilgrim(cx,S.ox+S.ts/2,S.oy+S.ts*(S.r-.2),S.ts*.8,{t:0,still:true});
-  AG.text(cx,`${T(L.hill)} ${S.lv+1} / 3`,W/2,60,28,'#ffe08a')}});
-function hud(S){api.hud([['⛰ '+T(L.hill),(S.lv+1)+'/3'],['🔄 '+T(L.turns),S.total]])}
+function spot(S,t,x,y,it){const q=QT[kind(t)]*Math.PI/2+t.a,C=Math.cos(q),D=Math.sin(q),li=Math.min(1,Math.abs(t.a)/.7)*S.ts*.12;return[S.ox+(x+.5)*S.ts+(it.x*C-it.y*D)*S.ts/2,S.oy+(y+.5)*S.th+(it.x*D+it.y*C)*S.th/2-li]}
+function sprite(cx,k,x,y,z,f,a){const s=SP[k];if(!ok(s.im))return;const w=s.w*z,h=s.h*z;if(f){cx.save();cx.translate(x,0);cx.scale(-1,1);cx.drawImage(s.im,-w*s.fx,y-h*s.fy,w,h);cx.restore()}else cx.drawImage(s.im,x-w*s.fx,y-h*s.fy,w,h)}
+function plants(cx,S,y,u){const a=[];S.g[y].forEach((t,x)=>t.items.forEach(it=>{const p=spot(S,t,x,y,it);a.push([p[1],p[0],it])}));a.sort((p,q)=>p[0]-q[0]);for(const [py,px,it] of a){const z=S.ts/2*it.s*u,w=z*(it.k==='lamp'?.62:1.1);cx.drawImage(SHADE,px-w*.42,py-w*.26,w,w*.56);sprite(cx,it.k,px,py,z,it.f)}}
+function flameAt(cx,x,y,s,t,a){const f=1+Math.sin(t*17+x)*.12,sw=Math.sin(t*7+x+y)*1.3*s;cx.globalAlpha=a==null?1:a;for(const [k,c] of [[1,'#ff8a1c'],[.72,'#ffc93d'],[.4,'#fff6cf']]){cx.fillStyle=c;cx.beginPath();cx.moveTo(x+sw*k,y-25*s*k*f);cx.bezierCurveTo(x+9*s*k,y-9*s*k,x+7*s*k,y+1,x,y+1);cx.bezierCurveTo(x-7*s*k,y+1,x-9*s*k,y-9*s*k,x+sw*k,y-25*s*k*f);cx.fill()}cx.globalAlpha=1}
+function halo(cx,x,y,r,a){cx.globalAlpha=a;cx.drawImage(GLOW,x-r,y-r,r*2,r*2);cx.globalAlpha=1}
+/* the still picture (hill, tiles, plants) is painted once and reused until something moves */
+let CAC=null,CX=null;
+function board(S,k){const w=Math.round(W*k),h=Math.round(H*k);if(!CAC||CAC.width!==w){CAC=CAC||document.createElement('canvas');CAC.width=w;CAC.height=h;CX=CAC.getContext('2d');S.dirty=true}if(!S.dirty)return;CX.setTransform(k,0,0,k,0,0);CX.drawImage(BG,0,0,W,H);const age=S.t-S.born,pop=(x,y)=>{const u=Math.max(0,Math.min(1,(age-(x+S.r-1-y)*.05)*3.2));return u>=1?1:u<=0?0:1-Math.pow(1-u,3)*Math.cos(u*7)};
+ const turn=[];S.g.forEach((row,y)=>row.forEach((t,x)=>{if(Math.abs(t.a)>.004)turn.push([t,x,y]);else{const u=pop(x,y);if(u>.02)ground(CX,S,t,x,y,u)}}));turn.forEach(q=>ground(CX,S,q[0],q[1],q[2],1));
+ for(let y=0;y<S.r;y++){const u=pop(1,y);if(u>.3)plants(CX,S,y,Math.min(1,u))}
+ S.dirty=age<1.2||S.g.some(r=>r.some(t=>t.a||t.va||t.sh||t.gl!==(t.on?1:0)))}
+const TINT=[null,'#fff0cc','#ffd8ac','#ffbcc8','#beb2ff'],NIGHT=[.5,.55,.7,.85,1];
+function river(cx,t){cx.save();cx.globalCompositeOperation='lighter';for(let i=0;i<26;i++){const y=806+(i*37%72),q=((i*61)%480+t*(9+i%5*3))%520-20,a=Math.sin(t*1.7+i*2.1);if(a<=0||(q<140&&y<842))continue;cx.fillStyle=`rgba(225,250,255,${a*.34})`;cx.beginPath();cx.ellipse(q,y,9+i%4*4,1.3,0,0,6.283);cx.fill()}cx.restore()}
+function demo(x,w,h,t){if(!ready()){x.fillStyle='#24512a';x.fillRect(0,0,w,h);return}x.drawImage(BG,60,700,620,232,0,0,w,h);x.fillStyle='rgba(30,70,30,.45)';x.fillRect(0,0,w,h);
+ const u=t%3.6,s=150,D={ts:s,th:s*.9,ox:w/2-s*1.5,oy:h/2-s*.45,c:3,r:1},e=u<1.2?0:Math.min(1,(u-1.2)*3),a=u<1.2?0:-(Math.PI/2)*(1-e)*Math.cos(e*4),dn=e>=1;
+ const EW=[[E,Wd]],G=[{k:'s',pr:EW,m:E|Wd,on:1,gl:1,a:0},{k:'s',pr:EW,m:u<1.2?(N|S_):(E|Wd),gl:dn?Math.min(1,(u-1.6)*3):0,a},{k:'s',pr:EW,m:E|Wd,gl:dn?Math.min(1,Math.max(0,(u-1.85)*3)):0,a:0}];D.g=[G];G.forEach((q,i)=>q.items=[{k:'lamp',x:-.52,y:-.05,s:.62},{k:i===1?'rock':'fern',x:.66,y:.62,s:.6},{k:i===2?'tree1':'bush1',x:.7,y:-.6,s:.55}]);
+ x.save();G.forEach((q,i)=>ground(x,D,q,i,0,1));plants(x,D,0,1);G.forEach((q,i)=>{if(q.gl>.1){const p=spot(D,q,i,0,q.items[0]),ly=p[1]-s/2*.62*.80;x.globalCompositeOperation='lighter';halo(x,p[0],ly-6,46,.8*q.gl);x.globalCompositeOperation='source-over';flameAt(x,p[0],ly,.7*q.gl,t)}});
+ if(ok(HAND)&&u<2.4){const g=AG.ease(Math.min(1,u/1)),pr=u>1.05&&u<1.35?.9:1;x.translate(w/2+(1-g)*130,h/2+6+(1-g)*50);x.scale(pr,pr);x.globalAlpha=Math.min(1,(2.4-u)*3);x.drawImage(HAND,-34,-4,96,96*HAND.naturalHeight/HAND.naturalWidth)}x.restore()}
+const PAMBA={en:'Pamba',kn:'ಪಂಪಾ',ta:'பம்பை',te:'పంబ'};
+const api=AG.game({key:'mountain-path',art:'img/mountain-path/art.jpg',L,W,H,demo,demoH:260,video:{en:'1Zo3yL76uYg',kn:'1Zo3yL76uYg',ta:'1Zo3yL76uYg',te:'1Zo3yL76uYg'},music:{sa:146.83,scale:[0,2,4,7,9,12,14,16],tempo:.55},bokeh:false,
+ init(S,a){S.total=0;S.fade=0;makeLevel(S,0);hud(S)},start(){W2Map.open()},
+ down(p,S,a){if(S.solved||!S.run||!ready()||DK.isOpen())return;const x=Math.floor((p.x-S.ox)/S.ts),y=Math.floor((p.y-S.oy)/S.th);if(x<0||y<0||x>=S.c||y>=S.r)return;
+  const t=S.g[y][x],was=S.route.length,cpx=S.ox+(x+.5)*S.ts,cpy=S.oy+(y+.5)*S.th;if(S.wdone||t.k==='#')return;if(!canTurn(t)){t.sh=.5;S.dirty=true;DK.tone(170,.1,'square',.03);if(t.fix)a.float(T(X.fixed),Math.max(110,Math.min(W-110,cpx)),cpy-S.th*.4,'#ffe9b0');return}
+  for(const[i,j]of t.g?S.pairs[t.g]:[[x,y]]){const q=S.g[j][i];q.m=turned(q);q.a-=Math.PI/2}if(t.g){const o=S.pairs[t.g];S.spark={a:[x,y],b:o[0][0]===x&&o[0][1]===y?o[1]:o[0],t:0,g:t.g}}S.turns++;if(S.left)S.left--;S.total++;S.idle=0;S.dirty=true;DK.tone(300+Math.random()*60,.08,'triangle',.05);DK.vib(8);
+  const px=S.ox+(x+.5)*S.ts,py=S.oy+(y+.5)*S.th;for(let i=0;i<5;i++)a.burst(px+(Math.random()-.5)*S.ts*.8,py+S.th*.3,['#7fc84a','#a5dc55','#8a5a30'][i%3],1,.35);
+  const done=flow(S);hud(S);if(S.route.length>was)DK.tone(440+S.route.length*22,.16,'triangle',.05,0,.05);
+  if(done){S.solved=true;S.walk={f:-1,n:0};S.pass=0;a.tip(T(L.joined),'good');DK.chime(4);a.burst(TX,TY-20,'#ffd35a',34)}
+  else if(S.res.done&&S.res.met<S.res.pals)a.tip(T(X.pal));
+  else if(LV[S.lv].lim){if(S.left===5||S.left===3)a.tip(T(X.few)(S.left));if(S.left<=0){S.wdone=1;DK.oops();DK.tone(150,.6,'sine',.08,.6);setTimeout(()=>{if(api.S===S&&W2Map.at===S.lv+1)W2Map.lose(S.lv+1,{title:T(X.loseT),text:T(X.loseP),stats:[[DIR+'turn.webp',T(X.turns)(S.turns)]]})},1300)}}},
+ update(dt,S,a){if(DK.paused&&DK.paused())return;S.idle+=dt;
+  if(S.walk){const n=S.route.length;S.walk.f+=dt*Math.max(3,n/6);const k=Math.floor(S.walk.f);if(k>=0&&k<n&&k>=S.walk.n){S.walk.n=k+1;const q=S.route[k],t=S.g[q[1]][q[0]],p=spot(S,t,q[0],q[1],t.items[0]);t.hot=1;if(t.pal&&!t.pt){t.pt=1;t.pf=S.walk.pn=(S.walk.pn||0)+1;t.at=k;DK.chime(6);DK.tone(523,.3,'triangle',.07,1.5,.1);a.burst(p[0],p[1]-S.ts*.4,'#ffb04a',16,.6)}a.burst(p[0],p[1]-S.ts*.25,'#ffe08a',5,.4);DK.tone([293.66,329.63,369.99,440,493.88][k%5]*(1+(k/5|0)%2),.14,'triangle',.035)}
+   if(S.walk.f>=n+1+(S.walk.pn||0)*.55){S.walk=null;S.there=S.t;a.burst(TX,TY-30,'#ffd35a',40);DK.bell&&DK.bell(587,.1,2);
+    S.wdone=1;setTimeout(()=>{if(api.S!==S||W2Map.at!==S.lv+1)return;const l=LV[S.lv];DK.win();W2Map.win(S.lv+1,{stars:[1,S.turns<=TWO(l),S.turns<=THREE(l)],text:T(X.more)(l.b),stats:[[DIR+'turn.webp',T(X.turns)(S.turns),S.turns<=THREE(l)]]})},900)}}},
+ draw(cx,t,S,a){const dt=Math.min(.05,Math.max(0,t-(S.t0||t)));S.t0=t;if(!ready()){cx.fillStyle='#24512a';cx.fillRect(0,0,W,H);return}
+  if(!(DK.paused&&DK.paused()))S.g.forEach(row=>row.forEach(q=>{if(q.a||q.va){for(let i=0;i<2;i++){q.va+=(-230*q.a-19*q.va)*dt/2;q.a+=q.va*dt/2}if(Math.abs(q.a)<.004&&Math.abs(q.va)<.05)q.a=q.va=0}
+   if(q.sh)q.sh=Math.max(0,q.sh-dt*1.4);const on=q.on&&!q.a;if(on){q.w=(q.w==null?q.o*.045:q.w-dt);if(q.w<=0)q.gl=Math.min(1,q.gl+dt*4)}else{q.w=null;q.gl=Math.max(0,q.gl-dt*6)}q.hot=Math.max(0,(q.hot||0)-dt*.6)}));
+  const k=cx.getTransform().a;board(S,k);cx.drawImage(CAC,0,0,W,H);river(cx,t);
+  /* the pilgrim: waits on the ghat, then walks the joined path up to the temple */
+  const wz=Math.max(62,Math.min(104,S.ts*.80)),dude=(back,sk)=>{let f=(S.walk?S.walk.f:S.solved?S.route.length+1:-1)-(back||0);const p=S.walk||S.solved?walkPos(S,Math.max(-1,f)):[along(S,[0,S.r-1,S_,N],0)[0],BY+BH+40],q=S.walk?walkPos(S,Math.max(-1,f)+.06):p,dx=q[0]-p[0],dy=q[1]-p[1],side=Math.abs(dx)>Math.abs(dy)*1.1,kd=side?'r':dy>.01?'d':'u',fr=S.walk?Math.floor(t*9)%6:0,sc=f>S.route.length?1-.25*Math.min(1,f-S.route.length):1,z=wz/1.9*sc;
+   cx.drawImage(SHADE,p[0]-z*.42,p[1]-z*.18,z*.84,z*.42);sprite(cx,(sk||'w')+'_'+kd+fr,p[0],p[1],z,side&&dx<0);const e=S.walk&&f>=0&&f<S.route.length&&S.route[Math.floor(f)];if(e&&S.g[e[1]][e[0]].k==='x'&&(e[2]===E||e[2]===Wd)){/* he walks under the bridge */const px=S.ox+(e[0]+.5)*S.ts,py=S.oy+(e[1]+.5)*S.th,zz=1.12*S.ts,hh=1.12*S.th;cx.save();cx.beginPath();cx.rect(px-S.ts*.265,py-hh/2,S.ts*.53,hh);cx.clip();cx.drawImage(GR.x,px-zz/2,py-hh/2,zz,hh);cx.restore()}return p};
+  let P=null;const arrived=S.solved&&!S.walk;
+  /* friends wait beside the path, wave, and then walk along */
+  S.g.forEach((row,y)=>row.forEach((q,x)=>{if(!q.pal||q.pt)return;const p=spot(S,q,x,y,{x:.50,y:.30}),b=Math.abs(Math.sin(t*3+x))*3,z=wz/1.9*.92,u=.5+.5*Math.sin(t*3);cx.save();cx.globalCompositeOperation='lighter';halo(cx,p[0],p[1]-z*.5,z*(1.25+.1*u),.55);cx.restore();cx.drawImage(SHADE,p[0]-z*.42,p[1]-z*.18,z*.84,z*.42);sprite(cx,'v_d'+(Math.floor(t*3)%2?0:3),p[0],p[1]-b,z)}));
+  if(!arrived){const n=S.walk?S.walk.pn||0:0;for(let i=n;i>0;i--)if(S.walk.f-i*.55<S.route.length+1)dude(i*.55,'v');if(!S.walk||S.walk.f<S.route.length+1)P=dude()}
+  if(S.spark){const k=S.spark;k.t+=dt*2.2;if(k.t>1)S.spark=null;else{const A=[S.ox+(k.a[0]+.5)*S.ts,S.oy+(k.a[1]+.5)*S.th],B=[S.ox+(k.b[0]+.5)*S.ts,S.oy+(k.b[1]+.5)*S.th];cx.save();cx.globalCompositeOperation='lighter';for(let i=0;i<9;i++){const u=Math.max(0,Math.min(1,k.t*1.5-i*.05));halo(cx,A[0]+(B[0]-A[0])*u,A[1]+(B[1]-A[1])*u-Math.sin(u*Math.PI)*40,20-i*1.6,(1-k.t)*.9)}cx.restore()}}
+  if(TINT[S.w]){cx.globalCompositeOperation='multiply';cx.fillStyle=TINT[S.w];cx.fillRect(0,0,W,H);cx.globalCompositeOperation='source-over'}
+  /* all lights last, so they shine at dusk too */
+  const night=NIGHT[S.w];cx.save();const lit=[];S.g.forEach((row,y)=>row.forEach((q,x)=>{if(q.gl>.05){const p=spot(S,q,x,y,q.items[0]);lit.push([p[0],p[1]-S.ts/2*.62*.80,q.gl,q.hot||0])}}));
+  cx.globalCompositeOperation='lighter';for(const [x,y,g,h] of lit)halo(cx,x,y-5,S.ts*(.42+.10*Math.sin(t*9+x)*.4+h*.3),g*(.6*night+.25+h*.3));for(const [x,y,s] of FL)halo(cx,x,y,(24+s*5)*(1+.06*Math.sin(t*11+x)),.55*night+.15);
+  if(P)halo(cx,P[0],P[1]-wz*.45,wz*.8,.38*night);if(S.solved)halo(cx,TX,TY-46,120+8*Math.sin(t*3),.6);cx.globalCompositeOperation='source-over';
+  for(const [x,y,g,h] of lit)flameAt(cx,x,y,S.ts/115*.62*(1+h*.35)*g,t);for(const [x,y,s] of FL)flameAt(cx,x,y+s,s*.10,t);cx.restore();
+  /* fireflies when the evening comes */
+  if(S.w>1){cx.save();cx.globalCompositeOperation='lighter';for(let i=0;i<(S.w===4?20:9);i++){const x=(i*97+Math.sin(t*.5+i)*40+t*6)%W,y=120+(i*131+Math.cos(t*.4+i*2)*30)%640,b=Math.max(0,Math.sin(t*1.6+i*1.9));halo(cx,x,y,9,b*.9)}cx.restore()}
+  /* a gentle nudge if nobody turns a stone for a while */
+  if(!S.solved&&S.run&&S.idle>9&&S.stop){const [x,y]=S.stop,u=(t*.9)%1;cx.strokeStyle=`rgba(255,240,170,${1-u})`;cx.lineWidth=4;cx.beginPath();cx.ellipse(S.ox+(x+.5)*S.ts,S.oy+(y+.5)*S.th,S.ts*(.3+u*.3),S.th*(.3+u*.3),0,0,6.283);cx.stroke()}
+  AG.text(cx,T(PAMBA),68,846,27,'#eafaff',{stroke:'rgba(8,50,80,.8)',lw:6})}});
+function hud(S){const l=LV[S.lv];api.hud([[`<img src="${DIR}hill.webp" alt="${T(L.hill)}">`,S.lv+1],[`<img src="${DIR}turn.webp" alt="${T(L.turns)}">`,l.lim?`<b style="color:${S.left<6?'#ff9a8a':'#fff'}">${S.left}</b>`:`${S.turns}<i style="font-weight:700;font-size:15px;color:#ffffffc9"> / ${THREE(l)}</i>`]])}
+document.getElementById('cv').addEventListener('refit',()=>{if(api.S)api.S.dirty=true});
+
+/* ---------- the level map ---------- */
+const newG=document.getElementById('newgame').onclick;document.getElementById('newgame').onclick=()=>{if(W2Map.at)W2Map.play(W2Map.at)};
+function playLevel(n){const S=api.S;S.over=false;S.run=true;S.total=0;makeLevel(S,n-1);hud(S)}
+/* the last hill: the painting and the story in the result sheet, as before, with a button to the map */
+function finalWin(n,bits,s){const dc=DK.card;DK.card=c=>{c.buttons.unshift({label:W2Map.mapLabel(),on:()=>W2Map.open({at:n})});dc(c)};try{AY.end({key:'mountain-path',stars:s,title:T(L.endT),art:DIR+'art.jpg',paras:[W2Map.totalHTML(),T(L.endP)],shareText:L.shareText,again:()=>W2Map.play(n)})}finally{DK.card=dc}}
+const IM=(n,w,x)=>'<img src="'+(n.includes('/')?n:DIR+n+'.webp')+'" style="width:'+w+'%;'+(x||'')+'">',TWIN=(n,c)=>'<span style="width:38%;flex:none;border-radius:16px;overflow:hidden;display:block;box-shadow:0 0 0 4px '+c+',0 0 18px '+c+'"><img src="'+DIR+n+'.webp" style="width:112%;margin:-6%;display:block"></span>';
+const ART={turn:()=>IM('c0',40)+IM('hand',26),tree:()=>IM('tree1',28)+IM('palm',26)+IM('tree2',24),fix:()=>'<span style="position:relative;width:46%;flex:none;display:block"><img src="'+DIR+'c1.webp" style="width:100%;display:block"><img src="'+DIR+'rim.webp" style="position:absolute;inset:0;width:100%"></span>',bridge:()=>IM('x',52),pal:()=>IM('w_d0',22)+IM('v_d0',22),twin:()=>TWIN('c0','#ff4f9a')+TWIN('s1','#ff4f9a'),double:()=>IM('d0',50),limit:()=>IM('turn',38)+'<b style="font:800 64px/1 var(--w2-body);color:#ffe08a;text-shadow:0 4px 0 #5a2a08">'+LV[16].lim+'</b>'};
+function cardArt(n){const k=LT[n-1][2];if(k)return ART[k]();const t=LV[n-1].p.join(' '),a=[];if(/P/.test(t))a.push(IM('v_d0',17));if(/x/.test(t))a.push(IM('x',32));if(/d\d/.test(t))a.push(IM('d1',32));if(/[scd]\d\w*a/.test(t))a.push(TWIN('c0','#ff4f9a').replace('38%','28%'));if(/F/.test(t)&&a.length<2)a.push(ART.fix().replace('46%','32%'));if(/#/.test(t)&&a.length<2)a.push(IM('tree1',26));if(a.length<2)a.unshift(IM('c0',34));return a.slice(0,3).join('')}
+const Pm='img/pamba-lamps/',Sb='img/sabarigiri-climb/',MD=[[Pm+'palm.webp',.25,.40,.30],[Pm+'bush2.webp',.75,.40,.28],['img/lotus-pond/lot.webp',1.2,.30,.12],[Pm+'palm.webp',1.9,.42,.30],[DIR+'rock.webp',2.4,.34,.16],[Pm+'bush1.webp',3.05,.38,.28],[Sb+'elea.webp',3.75,.33,.29,0,0,1],[Pm+'tree1.webp',4.4,.44,.3],
+ [Pm+'tree2.webp',5.6,.43,.30],[DIR+'fern.webp',6.2,.33,.17],[Pm+'tree1.webp',6.8,.44,.32],[DIR+'lamp.webp',7.4,.33,.06,0,2.6],[Sb+'langur0.webp',8.1,.36,.24,1],[Pm+'bush2.webp',8.7,.40,.28],[Pm+'tree2.webp',9.4,.45,.32],
+ [Pm+'shrine.webp',10.6,.36,.27],[Pm+'bush1.webp',11.25,.40,.28],[Pm+'tree1.webp',11.9,.45,.32],[DIR+'lamp.webp',12.35,.32,.06,0,2.6],[Pm+'palm.webp',13.1,.42,.30],[Sb+'elea.webp',13.8,.33,.28,0,0,1],[Pm+'bush2.webp',14.4,.41,.28],
+ [Pm+'tree2.webp',15.5,.44,.31],[DIR+'lamp.webp',16.1,.32,.06,0,2.8],[Pm+'palm.webp',16.7,.42,.30],[Pm+'shrine.webp',17.6,.36,.27],[Pm+'bush1.webp',18.3,.40,.28],[Pm+'tree1.webp',18.95,.45,.31],[DIR+'lamp.webp',19.4,.33,.06,0,2.8]];for(let i=0;i<9;i++)MD.push(i%3===2?[Pm+'ic_boat.webp',20.3+i*.55,.35,.15,1,.8]:[DIR+'lamp.webp',20.3+i*.55,.30+(i%2)*.09,.062,0,3]);
+W2Map.init({key:'mountain-path-levels',levels:25,perWorld:PER,worlds:WORLDS.map((n,i)=>({name:n,bg:[Sb+'bg2.jpg',Sb+'bg1.jpg',Sb+'bg3.jpg',Sb+'bg4.jpg','img/lamp-of-dharma/bg_on.jpg'][i],medal:'img/w2map/m'+[2,1,5,3,4][i]+'.webp',py:[80,85,90,80,70][i]})),
+ path:{img:[0,1,2].map(k=>'img/w2map/slab_a'+k+'.webp'),w:.128,gap:.47,size:1.06,turn:1,edge:'50,26,16',ea:1.3,bed:'#8a5a34',lit:'255,214,110'},deco:MD,joint:{img:[Pm+'bush1.webp',Pm+'bush2.webp',Sb+'../carry-irumudi/hedge.webp'],w:.30,n:7,v:22,a:1,dy:.02},
+ sky:['#2a1a66','#2a4a2a'],topH:1.45,topY:.95,top:{img:Sb+'temple.webp',w:.60,dy:.05},air:'fly',walker:DIR+'w_d0.webp',walkerW:.52,poses:{win:[DIR+'w_d0.webp',DIR+'v_d0.webp'],world:DIR+'w_d0.webp',lose:DIR+'w_u0.webp'},
+ title:n=>T(LT[n-1][0]),line:n=>T(LT[n-1][1]),goals:n=>[T(X.g1),T(X.g)(TWO(LV[n-1])),T(X.g)(THREE(LV[n-1]))],isNew:n=>!!LT[n-1][2],art:cardArt,onPlay:playLevel,onMap:()=>{if(api.S)api.S.run=true},onBack:()=>newG(),final:finalWin});
+/* sharp picture on every screen: the canvas keeps its own units (W x H) but gets as many real pixels as the phone can show */
+(function(){const cv=document.getElementById('cv'),st=cv.parentNode;let K=0;function fit(){const w=st.clientWidth,h=st.clientHeight;if(!w||!h)return;const s=Math.min(w/W,h/H),k=Math.max(1,Math.min(2.2,(window.devicePixelRatio||1)*s));cv.style.width=Math.round(W*s)+'px';cv.style.height=Math.round(H*s)+'px';if(Math.abs(k-K)>.04){K=k;cv.width=Math.round(W*k);cv.height=Math.round(H*k);cv.getContext('2d').setTransform(cv.width/W,0,0,cv.height/H,0,0);cv.dispatchEvent(new Event('refit'))}}
+fit();addEventListener('resize',fit);if(window.ResizeObserver)new ResizeObserver(fit).observe(st)})();
 </script>
 <footer class="wow-foot"><div class="wf-in">
 <a class="wf-brand" href="index.html"><img src="img/wow_logo.png" alt=""><span><b>World of Wonders Studio</b><small>Music · Stories · Creation · Inspiration</small></span></a>

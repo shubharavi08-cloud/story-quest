@@ -1,143 +1,78 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Light Up Deepavali · World of Wonders</title>
-<meta name="description" content="Light Up Deepavali: fly across India with Diya and play four mini-games to light 24 diyas. A free game by World of Wonders Studio.">
+<meta name="description" content="Light Up Deepavali: fly across India with Mauna the owl and play four mini-games to light 24 lamps. A free game by World of Wonders Studio.">
 <link rel="icon" href="img/wow_logo.png">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Mukta:wght@400;600;700&display=swap">
-<style>
-/* Layout: one Amavasya night sky. Diya's story scenes open the page, a row of 24 clay diyas is the scoreboard, games sit below in tabs. Diya the mascot pops up to cheer. */
-:root{
-  --night:#1c1442; --night-2:#2a1f5c; --night-3:#362a72;
-  --ink:#fdf3dc; --muted:#c7bce6; --line:rgba(253,243,220,.14);
-  --marigold:#f6a723; --flame:#ffd35a; --kumkum:#e0405a; --leaf:#46b882; --clay:#b8643a; --clay-dark:#7a3b22;
-  --display:"Baloo 2", "Trebuchet MS", system-ui, sans-serif;
-  --body:"Mukta", "Segoe UI", system-ui, sans-serif;
-  color-scheme:dark;
-}
-*{box-sizing:border-box}
-body{background:var(--night);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 120px;
-  background-image:radial-gradient(1px 1px at 12% 18%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 72% 9%,#fff6 50%,transparent 51%),radial-gradient(1.5px 1.5px at 88% 30%,#fff7 50%,transparent 51%),radial-gradient(1px 1px at 40% 6%,#fff5 50%,transparent 51%),radial-gradient(1px 1px at 22% 40%,#fff4 50%,transparent 51%),radial-gradient(1px 1px at 60% 55%,#fff4 50%,transparent 51%);
-  background-attachment:fixed}
-.wrap{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.brand{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--marigold);font-weight:700}
-h1{font-family:var(--display);font-weight:800;font-size:clamp(34px,7vw,56px);line-height:1;margin:4px 0 6px;text-wrap:balance}
-h1 span{color:var(--flame);display:inline-block;animation:glow 2.6s ease-in-out infinite alternate}
-@keyframes glow{from{text-shadow:0 0 8px #ffb84a55}to{text-shadow:0 0 22px #ffb84acc}}
-.lede{color:var(--muted);margin:0;max-width:60ch}
-h2{font-family:var(--display);font-size:28px;margin:0;line-height:1.1;text-wrap:balance}
-.music{font:700 14px var(--body);color:var(--ink);background:var(--night-2);border:1.5px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer;display:flex;gap:8px;align-items:center}
-.music .bars{display:flex;gap:2px;align-items:flex-end;height:14px}
-.music .bars i{width:3px;background:var(--marigold);height:4px;border-radius:2px}
-.music.on .bars i{animation:eq .9s ease-in-out infinite alternate}
-.music.on .bars i:nth-child(2){animation-delay:.3s}.music.on .bars i:nth-child(3){animation-delay:.6s}
-@keyframes eq{to{height:14px}}
-
-/* Story carousel */
-.story{position:relative;border-radius:20px;overflow:hidden;background:#000;aspect-ratio:960/564;max-width:100%;box-shadow:0 18px 50px -20px #000}
-.slide{position:absolute;inset:0;opacity:0;transition:opacity 1s}
-.slide.on{opacity:1}
-.slide img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.02)}
-.slide.on img{animation:kb 7s ease-out forwards}
-@keyframes kb{to{transform:scale(1.12) translate(-1.5%,-1%)}}
-.cap{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 14px;background:linear-gradient(transparent,#0c0820e6);display:flex;flex-direction:column;gap:2px}
-.cap .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--flame);font-weight:700}
-.cap p{margin:0;font-family:var(--display);font-size:clamp(17px,3vw,22px);line-height:1.2;max-width:46ch}
-.slide.on .cap p{animation:up .7s .3s both}
-@keyframes up{from{opacity:0;transform:translateY(12px)}}
-.snav{position:absolute;top:12px;right:12px;display:flex;gap:6px}
-.dot{width:10px;height:10px;border-radius:50%;border:0;background:#fff6;cursor:pointer;padding:0}
-.dot[aria-current="true"]{background:var(--flame);width:24px;border-radius:6px}
-.arrow{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:0;background:#0008;color:var(--ink);font-size:20px;cursor:pointer}
-.arrow.prev{left:10px}.arrow.next{right:10px}
-.watch{font-size:14px;color:var(--muted);margin:-10px 0 0}
-.watch a{color:var(--flame)}
-
-.board{background:var(--night-2);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px}
-.board-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
-.count{font-family:var(--display);font-size:22px;font-variant-numeric:tabular-nums}
-.count b{color:var(--flame);display:inline-block}
-.count b.pop{animation:pop .5s}
-@keyframes pop{40%{transform:scale(1.6)}}
-.diyas{display:grid;grid-template-columns:repeat(12,1fr);gap:4px}
-.diya svg{width:100%;height:auto;display:block}
-.diya .flame{fill:var(--flame);opacity:0;transform-origin:20px 22px;transform:scale(.3);transition:opacity .4s,transform .5s cubic-bezier(.3,1.6,.5,1)}
-.diya .bowl{fill:var(--clay-dark)}
-.diya .rim{fill:var(--clay)}
-.diya.lit .flame{opacity:1;transform:scale(1);animation:flick 1.6s ease-in-out infinite alternate}
-.diya.lit svg{filter:drop-shadow(0 0 6px #ffb84a)}
-@keyframes flick{from{transform:scale(1) rotate(-3deg)}to{transform:scale(.92,1.06) rotate(3deg)}}
-.tabs{display:flex;gap:8px;flex-wrap:wrap}
-.tab{font:600 16px var(--body);color:var(--ink);background:transparent;border:1.5px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer;transition:transform .2s}
-.tab:hover{transform:translateY(-2px)}
-.tab[aria-selected="true"]{background:var(--marigold);color:var(--night);border-color:var(--marigold)}
-.tab small{opacity:.75;font-weight:400}
-button:focus-visible{outline:3px solid var(--flame);outline-offset:2px}
-.panel{display:flex;flex-direction:column;gap:16px;animation:up .45s both}
-.hint{color:var(--muted);margin:0}
-.card{background:var(--night-2);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:14px}
-.qmeta{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-variant-numeric:tabular-nums}
-.qtext{font-family:var(--display);font-size:24px;line-height:1.2;margin:0;text-wrap:balance;animation:up .4s both}
-.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media (max-width:560px){.opts{grid-template-columns:1fr}.diyas{grid-template-columns:repeat(8,1fr)}}
-.opt{font:600 17px var(--body);text-align:left;color:var(--ink);background:var(--night-3);border:2px solid transparent;border-radius:12px;padding:12px 14px;cursor:pointer;min-width:0;transition:transform .15s,border-color .15s}
-.opts .opt{animation:up .4s both}
-.opts .opt:nth-child(2){animation-delay:.06s}.opts .opt:nth-child(3){animation-delay:.12s}.opts .opt:nth-child(4){animation-delay:.18s}
-.opt:hover:not(:disabled){border-color:var(--marigold);transform:translateY(-2px)}
-.opt.right{background:var(--leaf);color:#0d2a1d;animation:pop .45s}
-.opt.wrong{background:var(--kumkum)}
-.opt:disabled{cursor:default}
-.explain{background:rgba(246,167,35,.12);border-left:4px solid var(--marigold);padding:10px 14px;border-radius:6px;margin:0;animation:up .4s both}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.btn{font:700 16px var(--body);background:var(--marigold);color:var(--night);border:0;border-radius:999px;padding:10px 20px;cursor:pointer;transition:transform .15s}
-.btn:hover{transform:scale(1.05)}
-.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
-.shake{animation:shake .35s}
-@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-.match{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.col{display:flex;flex-direction:column;gap:8px;min-width:0}
-.col .opt{font-size:15px}
-.opt.sel{border-color:var(--flame);box-shadow:0 0 14px #ffd35a66}
-.opt.done{background:transparent;border:2px dashed var(--leaf);color:var(--muted)}
-.days{display:flex;flex-wrap:wrap;gap:10px}
-.timeline{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
-.timeline li{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start;animation:up .4s both}
-.timeline .n{font-family:var(--display);font-size:22px;width:44px;height:44px;border-radius:50%;background:var(--marigold);color:var(--night);display:grid;place-items:center}
-.timeline strong{display:block;font-size:18px}
-.timeline span{color:var(--muted)}
-.rang{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:16px;align-items:start}
-@media (max-width:640px){.rang{grid-template-columns:1fr}}
-canvas#cv{width:100%;max-width:520px;aspect-ratio:1;border-radius:16px;background:#3b2a1e;touch-action:none;cursor:crosshair;display:block}
-.swatches{display:flex;gap:8px;flex-wrap:wrap}
-.sw{width:36px;height:36px;border-radius:50%;border:3px solid transparent;cursor:pointer}
-.sw[aria-pressed="true"]{border-color:var(--ink);transform:scale(1.1)}
-.facts{margin:0;padding-left:18px;color:var(--muted);font-size:15px}
-.facts b{color:var(--ink)}
-footer{color:var(--muted);font-size:13px;text-align:center}
-
-/* Effects layer, Diya popup, fly-by, modals */
-#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
-.pal{position:fixed;left:max(12px,env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:45;display:flex;align-items:flex-end;gap:4px;pointer-events:none;transform:translateY(160%);transition:transform .55s cubic-bezier(.3,1.5,.5,1)}
-.pal.show{transform:none}
-.pal img{width:110px;height:auto;filter:drop-shadow(0 0 18px #ffb84a99);animation:bob 1.4s ease-in-out infinite alternate}
-@keyframes bob{to{transform:translateY(-8px) rotate(3deg)}}
-.bubble{background:var(--ink);color:var(--night);border-radius:18px 18px 18px 4px;padding:10px 14px;max-width:min(300px,60vw);margin-bottom:70px;font-weight:600;line-height:1.3;box-shadow:0 8px 24px #0006}
-.bubble b{font-family:var(--display);font-size:20px;display:block;color:var(--clay-dark)}
-.pal.sad img{filter:grayscale(.3) drop-shadow(0 0 8px #0008)}
-.fly{position:fixed;top:0;left:0;width:120px;z-index:44;pointer-events:none;opacity:0;filter:drop-shadow(0 0 22px #ffb84a)}
-.modal{position:fixed;inset:0;z-index:60;background:#0c0820d9;display:grid;place-items:center;padding:20px max(16px,env(safe-area-inset-left,0px));backdrop-filter:blur(4px)}
-.modal[hidden]{display:none!important}
-.mbox{background:var(--night-2);border:1px solid var(--line);border-radius:24px;padding:24px;max-width:440px;width:100%;text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center;animation:zoom .5s cubic-bezier(.3,1.5,.5,1)}
-@keyframes zoom{from{transform:scale(.6);opacity:0}}
-.mbox img{width:170px;animation:bob 1.4s ease-in-out infinite alternate;filter:drop-shadow(0 0 24px #ffb84a99)}
-.mbox h2{font-size:34px}
-.mbox p{margin:0;color:var(--muted)}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Baloo+Tamma+2:wght@600;800&family=Noto+Sans+Kannada:wght@600;700&display=swap">
 <link rel="stylesheet" href="family.css?v=20261105c">
+<link rel="stylesheet" href="wow2.css?v=1">
+<style>*{box-sizing:border-box}body{margin:0}
+.w2 .stage canvas.st{position:absolute;inset:0;touch-action:manipulation}
+#hub{position:absolute;inset:0;z-index:5;transition:opacity .3s}#hub.off{opacity:0;pointer-events:none}
+.spot{position:absolute;transform:translate(-50%,-50%) scale(var(--k,1));border:0;background:none;padding:0;cursor:pointer;display:grid;justify-items:center;gap:0;font-family:var(--w2-body);color:#fff;-webkit-tap-highlight-color:transparent}
+.spot .m{width:76px;height:76px;border-radius:50%;background:radial-gradient(circle at 50% 32%,#6a4ad8,#2c1670 78%);box-shadow:0 0 0 4px #ffcf5c,0 0 0 7px #9a4f12,0 0 34px 8px #ffb03a88,0 12px 22px #0009;display:grid;place-items:center;animation:spb 2.6s ease-in-out infinite;overflow:hidden}
+.spot .m img{width:78%;height:78%;object-fit:contain;filter:drop-shadow(0 4px 5px #0008)}
+.spot.dn .m{animation:none;box-shadow:0 0 0 4px #7dffb0,0 0 0 7px #1b7a4a,0 0 26px 6px #4dff9a66,0 12px 22px #0009}
+.spot .n{margin-top:3px;display:grid;justify-items:center;background:linear-gradient(180deg,#41208e,#2a1266);box-shadow:inset 0 0 0 2px #ffcf5c,0 6px 14px #0008;border-radius:16px;padding:4px 13px 5px;font:800 17px/1.15 var(--w2-body);white-space:nowrap}
+.spot .n small{display:flex;gap:4px;align-items:center;font:800 15px/1.1 var(--w2-body);color:#ffdc7a}.spot .n small img{width:17px;height:17px;object-fit:contain}
+.spot:active .m{transform:scale(.94)}@keyframes spb{50%{transform:translateY(-6px)}}
+.spot:nth-child(2) .m{animation-delay:-.7s}.spot:nth-child(3) .m{animation-delay:-1.4s}.spot:nth-child(4) .m{animation-delay:-2s}
+#jr{position:absolute;left:12px;top:64px;border:0;border-radius:999px;min-height:44px;padding:0 16px 0 8px;display:flex;align-items:center;gap:8px;font:800 16px/1 var(--w2-body);color:#fff;background:rgba(30,14,76,.72);box-shadow:inset 0 0 0 1.5px #ffcf5c88;cursor:pointer}#jr img{width:40px;height:34px;object-fit:contain}
+/* game sheets over the town */
+.fp{position:absolute;inset:0;z-index:30;display:flex;justify-content:center;background:radial-gradient(120% 60% at 50% 0,#5a2fb0cc,#1a0c48ee 60%,#120733f5);font-family:var(--w2-body);color:#fff8e8;animation:fpi .3s both;overflow:hidden}
+@keyframes fpi{from{opacity:0}}
+.fp::before{content:"";position:absolute;inset:0;background:url(img/finale/town_on.jpg) 50% 30%/cover;opacity:.34;filter:blur(3px)}
+.fp>.in{position:relative;width:min(480px,100%);height:100%;overflow:auto;padding:max(10px,env(safe-area-inset-top,0px)) 14px max(16px,env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:10px;scrollbar-width:none}
+.fh{display:flex;align-items:center;gap:10px;min-height:46px}.fh h2{margin:0;flex:1;font:400 25px/1.12 var(--w2-title);color:#ffe9b0}.fh .w2-ic{background:rgba(16,11,42,.6)}
+.lr{display:flex;gap:2px;justify-content:center;background:rgba(16,6,50,.6);border-radius:16px;padding:6px 8px;box-shadow:inset 0 0 0 1.5px #ffffff22}.lr i{flex:1;max-width:38px;height:28px;background:url(img/lamp-of-dharma/diya.webp) 50% 100%/contain no-repeat;filter:brightness(.42) saturate(.6);position:relative}
+.lr i.on{filter:drop-shadow(0 0 6px #ffb030)}.lr i.on::after{content:"";position:absolute;left:50%;bottom:52%;width:9px;height:17px;margin-left:-4.5px;border-radius:50% 50% 50% 50%/72% 72% 30% 30%;background:radial-gradient(circle at 50% 78%,#fffbe0 20%,#ffd23a 55%,#ff7a18);animation:flk 1s ease-in-out infinite alternate}@keyframes flk{to{transform:scale(.9,1.12) rotate(4deg)}}
+.lr i.cur{outline:2px solid #ffcf5c;border-radius:8px}.lr i.no{filter:brightness(.30) grayscale(1)}
+.host{display:flex;align-items:flex-end;gap:4px;margin-bottom:-22px;position:relative;z-index:2;min-height:128px}.host img{height:136px;width:104px;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 8px 10px #0008);flex:none}.host.pop img{animation:hop .5s}@keyframes hop{40%{transform:translateY(-18px)}}
+.host p{margin:0 0 40px;background:#fff6dc;color:#3a1a50;border-radius:20px 20px 20px 5px;padding:10px 15px;font:700 17px/1.32 var(--w2-body);box-shadow:0 8px 18px #0006}
+.pc{background:linear-gradient(180deg,#fffaf0,#ffeac2);color:#3a1a50;border-radius:26px;padding:20px 16px 16px;box-shadow:0 0 0 4px #ffcf5c,0 0 0 7px #9a4f12,0 16px 34px #0009;display:grid;gap:12px}
+.pc .q{margin:0;font:800 21px/1.28 var(--w2-body);text-wrap:balance}
+.op{display:grid;gap:9px}.op button{--c:#e8408a;display:flex;align-items:center;gap:12px;text-align:left;border:0;border-radius:18px;min-height:54px;padding:7px 14px 7px 7px;font:700 18px/1.22 var(--w2-body);color:#2c1450;background:#fff;box-shadow:inset 0 0 0 2.5px color-mix(in srgb,var(--c) 45%,#fff),0 4px 0 color-mix(in srgb,var(--c) 60%,#fff);cursor:pointer;transition:transform .1s}
+.op button b{flex:none;width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:var(--c);color:#fff;font:800 20px/1 var(--w2-body)}
+.op button:nth-child(2){--c:#f08a1a}.op button:nth-child(3){--c:#1a9f8a}.op button:nth-child(4){--c:#6a4ae0}.op button:active:not(:disabled){transform:translateY(3px)}
+.op button.ok{background:#d9ffe4;box-shadow:inset 0 0 0 3px #1fae5c,0 4px 0 #1a8f4c}.op button.ok b{background:#1fae5c}.op button.bad{background:#ffe1e1;box-shadow:inset 0 0 0 3px #e0405a}.op button.bad b{background:#e0405a}.op button:disabled:not(.ok):not(.bad){opacity:.5}
+.ex{margin:0;font:600 17px/1.42 var(--w2-body);background:#ffffffb0;border-radius:16px;padding:10px 14px;animation:up2 .35s both}.ex b{color:#c2410c}@keyframes up2{from{opacity:0;transform:translateY(12px)}}
+.pc .w2-play,.fp .w2-play{width:100%;min-height:54px;font-size:20px}
+.fp .w2-ghost{color:#fff}.pc .w2-ghost{color:#3a1a50;background:#3a1a5014;box-shadow:inset 0 0 0 1.5px #3a1a5044}
+/* five days */
+.dy{list-style:none;margin:0;padding:0;display:grid;gap:7px}.dy li{display:flex;gap:11px;align-items:center;border-radius:18px;padding:7px 12px 7px 7px;background:#3a1a5010;box-shadow:inset 0 0 0 2px #3a1a5024;min-height:54px}.dy li>b{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:800 20px/1 var(--w2-body);background:#d9c6f2;color:#6a4ab0}
+.dy li.on{background:#fff;box-shadow:inset 0 0 0 2.5px #ffb930,0 4px 12px #0002;animation:up2 .35s both}.dy li.on>b{background:linear-gradient(180deg,#ffd34a,#f08a1a);color:#fff}.dy li img{width:44px;height:44px;object-fit:contain;flex:none}.dy li strong{display:block;font:800 18px/1.2 var(--w2-body)}.dy li span{display:block;font:600 15.5px/1.32 var(--w2-body);color:#5b3a70}
+.dc{display:grid;grid-template-columns:1fr 1fr;gap:9px}.dc button{border:0;border-radius:20px;background:linear-gradient(180deg,#8a63f0,#5a34c8);box-shadow:inset 0 2px 0 #ffffff55,0 5px 0 #351a8a;color:#fff;font:800 17px/1.18 var(--w2-body);padding:8px 8px 11px;display:grid;justify-items:center;gap:4px;cursor:pointer;min-height:104px;align-content:center}.dc button img{width:54px;height:50px;object-fit:contain;filter:drop-shadow(0 4px 5px #0006)}.dc button:nth-child(2n){background:linear-gradient(180deg,#ff6ea8,#d42f78);box-shadow:inset 0 2px 0 #ffffff55,0 5px 0 #8f1a50}.dc button:nth-child(3n){background:linear-gradient(180deg,#ffb84a,#ef7f1a);box-shadow:inset 0 2px 0 #ffffff66,0 5px 0 #a34c0a}.dc button:nth-child(4n){background:linear-gradient(180deg,#35c8a8,#128a78);box-shadow:inset 0 2px 0 #ffffff55,0 5px 0 #0a5a50}
+.shk{animation:shk .35s}@keyframes shk{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+/* across India */
+.mt{display:grid;grid-template-columns:.8fr 1.2fr;gap:9px 10px}.mt button{border:0;border-radius:17px;min-height:66px;padding:6px 10px;font:800 17px/1.2 var(--w2-body);cursor:pointer;color:#fff;background:linear-gradient(180deg,#8a63f0,#5a34c8);box-shadow:inset 0 2px 0 #ffffff50,0 4px 0 #351a8a}.mt button.r{background:#fff;color:#2c1450;box-shadow:inset 0 0 0 2.5px #c9b2f0,0 4px 0 #c9b2f0;font:700 16px/1.22 var(--w2-body);text-align:left}
+.mt button.sel{background:linear-gradient(180deg,#ffd34a,#f08a1a);color:#431a04;box-shadow:0 0 0 3px #fff,0 0 20px 4px #ffb03a}.mt button.dn{background:var(--c)!important;color:#fff!important;box-shadow:inset 0 0 0 2.5px #ffffffaa!important;opacity:1}
+/* rangoli */
+.rg{display:grid;gap:12px;justify-items:center}.rg .bd{position:relative;width:min(100%,56svh);aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 5px #ffcf5c,0 0 0 10px #9a4f12,0 0 50px 6px #ffa030aa,0 18px 36px #000a;touch-action:none}.rg canvas{width:100%;height:100%;display:block;border-radius:50%;touch-action:none;cursor:crosshair}
+.sw{display:flex;gap:9px;justify-content:center;flex-wrap:wrap}.sw button{width:50px;height:50px;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle at 38% 30%,#ffffffcc,transparent 34%),radial-gradient(circle at 50% 45%,var(--c) 52%,transparent 54%),linear-gradient(180deg,#ffe08a,#b06a14);box-shadow:0 5px 10px #0008;transition:transform .15s}.sw button[aria-pressed=true]{transform:scale(1.16);box-shadow:0 0 0 3.5px #fff,0 0 18px #fff8}
+.rb{display:grid;grid-template-columns:1fr 1.6fr;gap:10px;width:100%}.fc{margin:0;font:600 16px/1.4 var(--w2-body);color:#ffeccb;text-align:center;background:rgba(16,6,50,.55);border-radius:16px;padding:9px 14px}.fc b{color:#ffcf5c}
+/* the journey */
+.jy{background:#0b0626}.jy::before{display:none}.jy .pn{position:absolute;inset:0;overflow:hidden}.jy .pn>i{position:absolute;inset:0;background:50% 50%/cover no-repeat;animation:pan 9s ease-out both}@keyframes pan{from{background-position:var(--a) 50%}to{background-position:var(--b) 50%}}
+.jy .ow{position:absolute;left:50%;top:27%;width:min(66%,330px);transform:translate(-50%,-50%);filter:drop-shadow(0 0 26px #ffc35a99);animation:ow 9s ease-out both}@keyframes ow{0%{margin-left:var(--m0);margin-top:40px;rotate:-6deg}30%{margin-top:-14px}60%{margin-top:16px;rotate:3deg}100%{margin-left:var(--m1);margin-top:-6px}}
+.jy .cp{position:absolute;left:0;right:0;bottom:0;padding:110px 20px max(20px,env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,transparent,#0b0626e8 42%,#0b0626);display:grid;justify-items:center;gap:12px;text-align:center}.jy .cp h3{margin:0;font:400 31px/1.1 var(--w2-title);color:#ffd67a}.jy .cp p{margin:0;font:600 19px/1.42 var(--w2-body);max-width:34ch;text-wrap:balance;min-height:4.2em}.jy .cp .w2-play{width:min(330px,100%)}
+.dt{display:flex;gap:8px}.dt i{width:10px;height:10px;border-radius:50%;background:#ffffff55}.dt i.on{background:#ffcf5c;width:26px;border-radius:6px}
+.jy .sk{position:absolute;right:14px;top:max(12px,env(safe-area-inset-top,0px));z-index:3}
+/* a cheer from a friend */
+.pal{position:absolute;z-index:40;left:10px;bottom:14px;display:flex;align-items:flex-end;gap:4px;pointer-events:none;transform:translateY(170%);transition:transform .45s cubic-bezier(.3,1.5,.5,1);max-width:min(460px,96%)}.pal.on{transform:none}.pal img{height:120px;max-width:120px;object-fit:contain;filter:drop-shadow(0 6px 10px #0009)}.pal div{background:#fff6dc;color:#3a1a50;border-radius:20px 20px 20px 5px;padding:9px 15px;margin-bottom:44px;font:700 17px/1.3 var(--w2-body);box-shadow:0 8px 20px #0008}.pal b{display:block;font:800 20px/1.15 var(--w2-body);color:#c2410c}
+@media(max-height:700px) and (max-width:699px){.host{min-height:98px}.host img{height:108px;width:84px}.host p{font-size:16px;margin-bottom:32px;padding:8px 12px}.pc{padding:18px 13px 13px;gap:9px}.pc .q{font-size:19px}.op{gap:8px}.op button{min-height:48px;font-size:17px}.op button b{width:34px;height:34px}.dc button{min-height:88px;font-size:16px}.dc button img{height:40px}.mt{gap:7px 8px}.mt button{min-height:58px;font-size:16px}.mt button.r{font-size:15.5px}.fh h2{font-size:22px}.jy .cp p{font-size:17.5px}.pal img{height:96px}}
+/* short wide screens: two columns */
+@media(max-height:620px) and (min-width:600px){.fp>.in{width:min(860px,100%);display:grid;grid-template-columns:200px 1fr;grid-auto-rows:min-content;gap:8px 18px;align-content:start}.fh,.fp .lr{grid-column:1/-1}.fh{min-height:44px}.fh h2{font-size:22px}.lr{padding:3px 8px}.lr i{height:22px}.host{flex-direction:column-reverse;align-items:center;margin:0;gap:8px}.host p{margin:0;font-size:16px;padding:8px 12px;border-radius:16px}.host img{height:130px}.pc{padding:14px;gap:9px}.pc .q{font-size:19px}.op{grid-template-columns:1fr 1fr}.op button{min-height:46px;font-size:16px;padding:5px 10px 5px 5px}.op button b{width:32px;height:32px}.ex{font-size:16px;padding:8px 12px}.dc{grid-template-columns:repeat(3,1fr)}.dc button{min-height:84px;font-size:15.5px}.dc button img{height:38px}.dy li{min-height:40px;padding:4px 10px 4px 5px}.dy li>b{width:32px;height:32px}.dy li span{display:block}.mt button{min-height:46px;font-size:16px}.mt button.r{font-size:15.5px}
+.rg{grid-column:1/-1;grid-template-columns:auto 1fr;align-items:center}.rg .bd{width:68svh;grid-row:1/5;margin:6px}.jy .cp{padding:60px 20px 14px;gap:6px}.jy .cp h3{font-size:25px}.jy .cp p{min-height:0;max-width:60ch;font-size:17px}.jy .cp .w2-play{min-height:46px}.jy .ow{width:230px;top:30%}.pal img{height:90px}#jr{top:56px}}
+@media (prefers-reduced-motion:reduce){.fp *,.spot *{animation:none!important}}
+.wrap:has(.fp) .w2-bar{opacity:0;pointer-events:none}
+.fh{position:sticky;top:0;z-index:6;margin:0 -14px;padding:0 14px}.fp>.in{padding-top:0}.fh{padding-top:max(10px,env(safe-area-inset-top,0px));padding-bottom:6px;background:linear-gradient(180deg,#3a1f86 70%,#3a1f8600)}
+@media(max-width:380px){.sw{gap:6px}.sw button{width:44px;height:44px}}
+@media(max-height:480px){#jr{top:54px;left:8px;font-size:15px;min-height:40px}}
+@media(min-width:700px){.fh{border-radius:0 0 22px 22px}}
+</style>
+<script>window.WOW_REG_LATER=1</script>
 <script src="reg.js?v=2"></script>
 <link rel="stylesheet" href="/cursor-wow.css?v=6"><!-- geo:start (generated by geo_build.py; edit geo_sites.py, not here) -->
 <link rel="canonical" href="https://worldofwondersstudio.com/finale.html">
@@ -145,80 +80,23 @@ footer{color:var(--muted);font-size:13px;text-align:center}
 </head><body>
 <a class="wow-top" href="index.html" aria-label="World of Wonders home"><img src="img/wow_banner.jpg?v=2" alt="World of Wonders · Music · Stories · Creation · Inspiration"></a>
 
-<div class="wrap">
-  <header class="top">
-    <div>
-      <div class="brand"><a href="index.html#deepavali" style="color:inherit;text-decoration:none">← World of Wonders · Deepavali</a></div>
-      <h1>Light Up <span>Deepavali</span></h1>
-      <p class="lede">Fly across India with Diya, then play four mini-games. Every right answer lights one diya. Can you light all 24 before Lakshmi Puja night?</p>
-    </div>
-    <button class="music" id="music" type="button" aria-pressed="false"><span class="bars"><i></i><i></i><i></i></span><span id="mlabel">Music off</span></button>
-  </header>
-
-  <section class="story" id="story" aria-label="Diya's journey">
-    <button class="arrow prev" id="sprev" aria-label="Previous scene">‹</button>
-    <button class="arrow next" id="snext" aria-label="Next scene">›</button>
-    <div class="snav" id="sdots"></div>
-  </section>
-  <p class="watch">Scenes from <b>Diya ki Bharat Yatra</b>. Watch the full series on <a href="https://www.youtube.com/@WorldofWondersstudio" target="_blank" rel="noopener">World of Wonders Studio</a>.</p>
-
-  <section class="board" aria-label="Your diyas">
-    <div class="board-top">
-      <div class="count"><b id="lit">0</b> / 24 diyas lit</div>
-      <button class="btn ghost" id="reset" type="button">Start over</button>
-    </div>
-    <div class="diyas" id="diyas"></div>
-  </section>
-
-  <nav class="tabs" role="tablist">
-    <button class="tab" role="tab" data-t="quiz" aria-selected="true">Quiz <small>12</small></button>
-    <button class="tab" role="tab" data-t="days" aria-selected="false">Five Days <small>5</small></button>
-    <button class="tab" role="tab" data-t="match" aria-selected="false">Across India <small>6</small></button>
-    <button class="tab" role="tab" data-t="rangoli" aria-selected="false">Rangoli <small>1</small></button>
-  </nav>
-
-  <section class="panel" id="quiz"></section>
-  <section class="panel" id="days" hidden></section>
-  <section class="panel" id="match" hidden></section>
-  <section class="panel" id="rangoli" hidden></section>
-
-  
-</div>
-
-<canvas id="fx" aria-hidden="true"></canvas>
-<div class="pal" id="pal" aria-live="polite"><img src="img/diya_wave.png" alt="Diya"><div class="bubble" id="bubble"></div></div>
-<img class="fly" id="fly" src="img/diya_fly.png" alt="">
-
-<div class="modal" id="intro">
-  <div class="mbox">
-    <img src="img/diya_wave.png" alt="Diya the little lamp waving">
-    <h2>Namaste! I'm Diya</h2>
-    <p>I travel all over India at Deepavali. Help me light 24 lamps by playing my games!</p>
-    <div class="row" style="justify-content:center">
-      <button class="btn" id="go-music">Let's play, with music</button>
-      <button class="btn ghost" id="go-quiet">Play quietly</button>
-    </div>
-  </div>
-</div>
-<div class="modal" id="win" hidden>
-  <div class="mbox">
-    <img src="img/diya_fly.png" alt="Diya flying happily">
-    <h2>Shubh Deepavali!</h2>
-    <p>You lit all 24 diyas. Now you know the stories, the five days and how all of India celebrates.</p>
-    <div class="row" style="justify-content:center">
-      <button class="btn" id="win-close">Keep exploring</button>
-      <button class="btn ghost" id="win-again">Play again</button>
-    </div>
-    <p style="margin:14px 0 0"><a class="btn" href="chowka-bhara.html" style="text-decoration:none">🐚 Next: play Chowka Bhara with family</a></p>
-  </div>
-</div>
-
+<header class="top">
+  <a class="back" href="index.html#deepavali" id="back">← World of Wonders</a>
+  <h1><small id="t-eyebrow">World of Wonders · Deepavali</small><span id="t-title">Light Up Deepavali</span></h1>
+  <div class="langs" role="group" aria-label="Language"><button class="pill" data-lang="en" aria-pressed="true">EN</button><button class="pill" data-lang="hi" aria-pressed="false">हिं</button><button class="pill" data-lang="kn" aria-pressed="false">ಕ</button></div>
+  <button class="pill" id="sound" aria-pressed="true" aria-label="Sound"></button><button class="pill" id="newgame" aria-label="New game"></button>
+</header>
+<main class="wrap"><div class="stage"><canvas id="st" class="st" aria-label="An Indian town on Deepavali night with 24 lamps. Open a game to light them."></canvas><div id="hub" class="off"></div></div><div class="hud" id="score"></div></main>
+<div id="overlay"></div>
+<script src="wow2-deepavali.js?v=1"></script>
+<script>window.W2={"key": "finale", "poster": "img/finale/town_on.jpg", "bg": "img/finale/town_on.jpg", "wide": 1, "focus": "50% 20%", "music": 0, "hero": [["img/cast/mauna_fly.webp", "left:50%;top:9%;width:300px;margin-left:-158px", "w2-float"]], "icons": ["img/finale/ic_rangoli.webp", "img/yamuna-thali/i0.webp", "img/lagori/ic_star.webp"], "hook": {"en": "Fly with Mauna the owl, play four games and light all 24 lamps!", "hi": "मौना उल्लू के साथ उड़ो, चार खेल खेलो और सारे 24 दीये जलाओ!", "kn": "ಗೂಬೆ ಮೌನಾ ಜೊತೆ ಹಾರಿ, ನಾಲ್ಕು ಆಟ ಆಡಿ, ಎಲ್ಲ 24 ದೀಪ ಬೆಳಗಿಸಿ!"}};if(innerWidth>innerHeight*1.15)W2.poster=W2.bg="img/finale/town_onw.jpg"</script>
+<script src="wow2.js?v=1"></script>
 <script>
-const TOTAL=24, RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const $=id=>document.getElementById(id);
-
-/* ================= Sound: BGM + effects (Web Audio, all synthesized) ================= */
-let AC=null, master, musicOn=false, sched=null, nextT=0, step=0, mGain;
+const $=s=>document.querySelector(s),RM=matchMedia('(prefers-reduced-motion: reduce)').matches,IMG=n=>{const i=new Image();i.src=n;return i};
+let lang='en';try{lang=localStorage.getItem('sq_lang')||'en'}catch(e){}{const q=new URLSearchParams(location.search).get('lang');if(['en','hi','kn'].includes(q)){lang=q;try{localStorage.setItem('sq_lang',q)}catch(e){}}}if(!['en','hi','kn'].includes(lang))lang='en';
+/* ---------- sound: the page's own flute, bells and drum in Raag Bhupali ---------- */
+let AC=null,master,musicOn=false,sched=null,nextT=0,step=0,mGain,SND=true;try{if(localStorage.getItem('deepavali-osh-music')==='0'){SND=false;document.querySelector('#sound').setAttribute('aria-pressed','false')}}catch(e){}
+function ac(){initAudio();if(AC&&AC.state==='suspended'&&!document.hidden)AC.resume();return AC}
 // Raag Bhupali on Sa = D: Sa Re Ga Pa Dha
 const SA=293.66, SC=[0,2,4,7,9];
 const hz=(deg)=>{const o=Math.floor(deg/5),i=((deg%5)+5)%5;return SA*Math.pow(2,o+SC[i]/12)};
@@ -272,120 +150,33 @@ function tick(){
     nextT+=beat/2;step++;
   }
 }
-function setMusic(on){
-  initAudio(); AC.resume(); musicOn=on;
-  const t=AC.currentTime; mGain.gain.cancelScheduledValues(t); mGain.gain.setValueAtTime(mGain.gain.value,t); mGain.gain.linearRampToValueAtTime(on?.55:0,t+1.2);
-  if(on&&!sched){nextT=AC.currentTime+.1;sched=setInterval(tick,90)}
-  if(!on&&sched){setTimeout(()=>{if(!musicOn){clearInterval(sched);sched=null}},1300)}
-  $('music').classList.toggle('on',on);$('music').setAttribute('aria-pressed',on);$('mlabel').textContent=on?'Music on':'Music off';
-  try{localStorage.setItem('deepavali-osh-music',on?'1':'0')}catch(e){}
-}
-$('music').onclick=()=>setMusic(!musicOn);
-const sfx={
-  right(){if(!AC)return;const t=AC.currentTime;[5,7,8,10].forEach((d,i)=>bell(hz(d),t+i*.09,.12))},
-  wrong(){if(!AC)return;const t=AC.currentTime;flute(hz(4),t,.18,.12);flute(hz(2),t+.18,.3,.12)},
-  win(){if(!AC)return;const t=AC.currentTime;[5,6,7,8,9,10,12,15].forEach((d,i)=>bell(hz(d),t+i*.12,.13));for(let i=0;i<6;i++)pop(t+1+i*.35)},
-  swoosh(){if(!AC)return;const t=AC.currentTime,n=AC.createBufferSource(),b=AC.createBuffer(1,AC.sampleRate,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
-    n.buffer=b;const f=AC.createBiquadFilter();f.type='bandpass';f.Q.value=2;f.frequency.setValueAtTime(400,t);f.frequency.exponentialRampToValueAtTime(3000,t+.8);const g=AC.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12,t+.3);g.gain.linearRampToValueAtTime(0,t+1);n.connect(f);f.connect(g);g.connect(master);n.start(t);n.stop(t+1)}
-};
+function setMusic(on){initAudio();if(!AC)return;musicOn=on;const t=AC.currentTime;mGain.gain.cancelScheduledValues(t);mGain.gain.setValueAtTime(mGain.gain.value,t);mGain.gain.linearRampToValueAtTime(on?.55:0,t+1.2);if(on&&!sched){nextT=AC.currentTime+.1;sched=setInterval(tick,90)}if(!on&&sched){setTimeout(()=>{if(!musicOn){clearInterval(sched);sched=null}},1300)}try{localStorage.setItem('deepavali-osh-music',on?'1':'0')}catch(e){}}
 function pop(t){const n=AC.createBufferSource(),b=AC.createBuffer(1,AC.sampleRate*.4,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3);
   n.buffer=b;const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=900;const g=AC.createGain();g.gain.value=.25;n.connect(f);f.connect(g);g.connect(master);n.start(t);for(let k=0;k<5;k++)bell(1800+Math.random()*1600,t+.08+k*.05,.02)}
-
-/* ================= Effects canvas: sparkles, petals, fireworks ================= */
-const fx=$('fx'),fc=fx.getContext('2d');let P=[];
-function fsize(){fx.width=innerWidth*devicePixelRatio;fx.height=innerHeight*devicePixelRatio;fc.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}
-fsize();addEventListener('resize',fsize);
-const PCOL=['#ffd35a','#f6a723','#e0405a','#ff8a3d','#fff1c1','#46b882'];
-function burst(x,y,kind='spark',n=28){
-  if(RM)return;
-  for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,s=kind==='fire'?2+Math.random()*4:1+Math.random()*4;
-    P.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-(kind==='petal'?3:1.5),life:1,decay:.012+Math.random()*.015,kind,
-      c:PCOL[Math.floor(Math.random()*PCOL.length)],r:kind==='petal'?5+Math.random()*4:1.5+Math.random()*2.5,rot:Math.random()*6,vr:(Math.random()-.5)*.3})}
-  if(!loopOn){loopOn=true;requestAnimationFrame(loop)}
-}
-function firework(){const x=innerWidth*(.15+Math.random()*.7),y=innerHeight*(.15+Math.random()*.35);burst(x,y,'fire',60)}
-let loopOn=false;
-function loop(){
-  fc.clearRect(0,0,innerWidth,innerHeight);
-  P=P.filter(p=>p.life>0);
-  for(const p of P){p.x+=p.vx;p.y+=p.vy;p.vy+=p.kind==='petal'?.08:.06;p.vx*=.98;p.life-=p.decay;p.rot+=p.vr;
-    fc.globalAlpha=Math.max(p.life,0);fc.fillStyle=p.c;
-    if(p.kind==='petal'){fc.save();fc.translate(p.x,p.y);fc.rotate(p.rot);fc.beginPath();fc.ellipse(0,0,p.r,p.r*.45,0,0,7);fc.fill();fc.restore()}
-    else{fc.shadowColor=p.c;fc.shadowBlur=8;fc.beginPath();fc.arc(p.x,p.y,p.r,0,7);fc.fill();fc.shadowBlur=0}}
-  fc.globalAlpha=1;
-  if(P.length)requestAnimationFrame(loop);else{loopOn=false;fc.clearRect(0,0,innerWidth,innerHeight)}
-}
-const center=el=>{const r=el.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
-
-/* ================= Diya popup + fly-by ================= */
-const CHEERS=['Shabash!','Wah, well done!','You lit me up!','Bahut badhiya!','Super star!','Jagmag, jagmag!'];
-let palT;
-function say(title,text,sad){
-  const pal=$('pal');$('bubble').innerHTML=`<b>${title}</b>${text||''}`;pal.classList.toggle('sad',!!sad);
-  pal.classList.add('show');clearTimeout(palT);palT=setTimeout(()=>pal.classList.remove('show'),sad?2000:2600);
-}
-function cheer(el,text){sfx.right();if(el){const[x,y]=center(el);burst(x,y,'spark',30);burst(x,y,'petal',14)}
-  say(CHEERS[Math.floor(Math.random()*CHEERS.length)],text||'A diya is lit!')}
-function oops(el,text){sfx.wrong();if(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}say('Oops!',text||'Try again. You can do it!',true)}
-// Diya flies right to left (her flame leans back, so she faces the way she moves)
-function flyBy(){
-  if(RM)return;const f=$('fly');sfx.swoosh();const W=innerWidth,H=innerHeight,t0=performance.now(),D=2600;
-  function fr(t){const k=Math.min((t-t0)/D,1),x=W+60-(W+240)*k,y=H*.22+Math.sin(k*Math.PI*2)*H*.08;
-    f.style.opacity=k<.05?k*20:k>.95?(1-k)*20:1;f.style.transform=`translate(${x}px,${y}px) rotate(${Math.sin(k*12)*6}deg)`;
-    if(Math.random()<.5)P.push({x:x+90,y:y+30,vx:1+Math.random(),vy:Math.random()-.5,life:1,decay:.025,kind:'spark',c:'#ffd35a',r:1.5+Math.random()*2,rot:0,vr:0});
-    if(!loopOn){loopOn=true;requestAnimationFrame(loop)}
-    if(k<1)requestAnimationFrame(fr);else f.style.opacity=0}
-  requestAnimationFrame(fr);
-}
-
-/* ================= Story carousel ================= */
+const okA=()=>SND&&ac(),sfx={right(){if(!okA())return;const t=AC.currentTime;[5,7,8,10].forEach((d,i)=>bell(hz(d),t+i*.09,.12))},wrong(){if(!okA())return;const t=AC.currentTime;flute(hz(4),t,.18,.12);flute(hz(2),t+.18,.3,.12)},lamp(i){if(!okA())return;const t=AC.currentTime;bell(hz(5+i%8),t,.13);bell(hz(10+i%5),t+.1,.07)},pluck(){if(okA())bell(hz(7+Math.floor(Math.random()*5)),AC.currentTime,.05)},tap(){tone(640,.07,'triangle',.05)},
+ win(){if(!okA())return;const t=AC.currentTime;[5,6,7,8,9,10,12,15].forEach((d,i)=>bell(hz(d),t+i*.12,.13));for(let i=0;i<6;i++)pop(t+1+i*.35)},swoosh(){if(!okA())return;const t=AC.currentTime,n=AC.createBufferSource(),b=AC.createBuffer(1,AC.sampleRate,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;n.buffer=b;const f=AC.createBiquadFilter();f.type='bandpass';f.Q.value=2;f.frequency.setValueAtTime(400,t);f.frequency.exponentialRampToValueAtTime(3000,t+.8);const g=AC.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.10,t+.3);g.gain.linearRampToValueAtTime(0,t+1);n.connect(f);f.connect(g);g.connect(master);n.start(t);n.stop(t+1)}};
+/* every word of the game, three languages. English lines are the original ones; Mauna the owl takes the place of the old guide */
+const TX={title:{en:'Light Up Deepavali',hi:'दीपावली जगमगाओ',kn:'ದೀಪಾವಳಿ ಬೆಳಗಿಸಿ'},eyebrow:{en:'World of Wonders · Deepavali',hi:'वर्ल्ड ऑफ़ वंडर्स · दीपावली',kn:'ವರ್ಲ್ಡ್ ಆಫ್ ವಂಡರ್ಸ್ · ದೀಪಾವಳಿ'},
+ st:{en:['Fly across India with Mauna the owl, then play four mini-games. Every right answer lights one diya.','Can you light all 24 before Lakshmi Puja night?'],hi:['मौना उल्लू के साथ भारत की सैर करो, फिर चार छोटे खेल खेलो। हर सही जवाब से एक दीया जलता है।','क्या लक्ष्मी पूजा की रात से पहले तुम सारे 24 दीये जला सकते हो?'],kn:['ಗೂಬೆ ಮೌನಾ ಜೊತೆ ಭಾರತ ಸುತ್ತಿ, ನಂತರ ನಾಲ್ಕು ಪುಟ್ಟ ಆಟ ಆಡಿ. ಪ್ರತಿ ಸರಿ ಉತ್ತರಕ್ಕೆ ಒಂದು ದೀಪ ಬೆಳಗುತ್ತದೆ.','ಲಕ್ಷ್ಮೀ ಪೂಜೆಯ ರಾತ್ರಿಗೆ ಮೊದಲು ಎಲ್ಲ 24 ದೀಪ ಬೆಳಗಿಸುವಿರಾ?']},
+ how:{en:[['','Tap a golden picture in the town to open its game.'],['','Every right answer lights one lamp. Mauna carries the flame.'],['','Light all 24 lamps and the whole town glows!']],hi:[['','शहर में किसी सुनहरे चित्र को टैप करो, उसका खेल खुलेगा।'],['','हर सही जवाब से एक दीया जलता है। लौ मौना ले जाती है।'],['','सारे 24 दीये जलाओ, पूरा शहर जगमगा उठेगा!']],kn:[['','ಊರಿನ ಚಿನ್ನದ ಚಿತ್ರವನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ, ಅದರ ಆಟ ತೆರೆಯುತ್ತದೆ.'],['','ಪ್ರತಿ ಸರಿ ಉತ್ತರಕ್ಕೆ ಒಂದು ದೀಪ ಬೆಳಗುತ್ತದೆ. ಜ್ವಾಲೆಯನ್ನು ಮೌನಾ ಒಯ್ಯುತ್ತಾಳೆ.'],['','ಎಲ್ಲ 24 ದೀಪ ಬೆಳಗಿಸಿ, ಇಡೀ ಊರು ಹೊಳೆಯುತ್ತದೆ!']]},
+ quiz:{en:'Quiz',hi:'सवाल-जवाब',kn:'ರಸಪ್ರಶ್ನೆ'},days:{en:'Five Days',hi:'पाँच दिन',kn:'ಐದು ದಿನ'},match:{en:'Across India',hi:'भारत भर में',kn:'ಭಾರತದಾದ್ಯಂತ'},rangoli:{en:'Rangoli',hi:'रंगोली',kn:'ರಂಗೋಲಿ'},journey:{en:"Mauna's journey",hi:'मौना की यात्रा',kn:'ಮೌನಾ ಪಯಣ'},
+ next:{en:'Next',hi:'आगे',kn:'ಮುಂದೆ'},skip:{en:'Skip',hi:'छोड़ो',kn:'ಬಿಡಿ'},play:{en:"Let's play!",hi:'चलो खेलें!',kn:'ಆಡೋಣ!'},close:{en:'Back to the town',hi:'शहर में वापस',kn:'ಊರಿಗೆ ಹಿಂತಿರುಗಿ'},
+ qh:{en:'Get it right on the first try to light a diya.',hi:'पहली बार में सही जवाब दो और दीया जलाओ।',kn:'ಮೊದಲ ಸಲವೇ ಸರಿ ಉತ್ತರ ಕೊಟ್ಟು ದೀಪ ಬೆಳಗಿಸಿ.'},qn:{en:(a,b)=>`Question ${a} of ${b}`,hi:(a,b)=>`सवाल ${a} / ${b}`,kn:(a,b)=>`ಪ್ರಶ್ನೆ ${a} / ${b}`},right:{en:'Correct!',hi:'सही!',kn:'ಸರಿ!'},wrong:{en:'Not quite.',hi:'यह सही नहीं।',kn:'ಸರಿಯಲ್ಲ.'},
+ nq:{en:'Next question',hi:'अगला सवाल',kn:'ಮುಂದಿನ ಪ್ರಶ್ನೆ'},sr:{en:'See result',hi:'नतीजा देखो',kn:'ಫಲಿತಾಂಶ ನೋಡಿ'},qdone:{en:'Quiz complete!',hi:'सारे सवाल पूरे!',kn:'ರಸಪ್ರಶ್ನೆ ಮುಗಿಯಿತು!'},qres:{en:n=>`You answered ${n} of 12 right on the first try and lit ${n} diyas.`,hi:n=>`तुमने 12 में से ${n} सही जवाब दिए और ${n} दीये जलाए।`,kn:n=>`12 ರಲ್ಲಿ ${n} ಸರಿ ಉತ್ತರ ಕೊಟ್ಟು ${n} ದೀಪ ಬೆಳಗಿಸಿದಿರಿ.`},qmiss:{en:n=>n===1?'Try the missed one again':`Try the ${n} missed ones again`,hi:n=>n===1?'छूटा हुआ सवाल फिर से':`छूटे हुए ${n} सवाल फिर से`,kn:n=>n===1?'ತಪ್ಪಿದ ಪ್ರಶ್ನೆ ಮತ್ತೆ':`ತಪ್ಪಿದ ${n} ಪ್ರಶ್ನೆ ಮತ್ತೆ`},
+ again:{en:'Play again',hi:'फिर से खेलो',kn:'ಮತ್ತೆ ಆಡಿ'},qread:{en:'Read the answer below. You will remember it next time!',hi:'नीचे जवाब पढ़ो। अगली बार याद रहेगा!',kn:'ಕೆಳಗೆ ಉತ್ತರ ಓದಿ. ಮುಂದಿನ ಸಲ ನೆನಪಿರುತ್ತದೆ!'},
+ dh:{en:'Deepavali is five days long. Tap the days in the right order, from first to last.',hi:'दीपावली पाँच दिन की होती है। दिनों को सही क्रम में टैप करो, पहले से आखिरी तक।',kn:'ದೀಪಾವಳಿ ಐದು ದಿನಗಳ ಹಬ್ಬ. ಮೊದಲಿನಿಂದ ಕೊನೆಯವರೆಗೆ ಸರಿಯಾದ ಕ್ರಮದಲ್ಲಿ ಟ್ಯಾಪ್ ಮಾಡಿ.'},ddone:{en:'You know all five days!',hi:'तुम्हें पाँचों दिन पता हैं!',kn:'ನಿಮಗೆ ಐದೂ ದಿನ ಗೊತ್ತು!'},dno:{en:'Not this one yet. Which day comes next?',hi:'यह अभी नहीं। अगला दिन कौन सा है?',kn:'ಇದು ಈಗಲೇ ಅಲ್ಲ. ಮುಂದಿನ ದಿನ ಯಾವುದು?'},day:{en:(n,s)=>`Day ${n}: ${s}`,hi:(n,s)=>`दिन ${n}: ${s}`,kn:(n,s)=>`ದಿನ ${n}: ${s}`},
+ mh:{en:'Deepavali is celebrated in many ways. Tap a place or people, then tap how they celebrate.',hi:'दीपावली कई तरह से मनाई जाती है। पहले जगह या लोग टैप करो, फिर वे कैसे मनाते हैं।',kn:'ದೀಪಾವಳಿಯನ್ನು ಹಲವು ಬಗೆಯಲ್ಲಿ ಆಚರಿಸುತ್ತಾರೆ. ಮೊದಲು ಸ್ಥಳ ಅಥವಾ ಜನರನ್ನು, ನಂತರ ಅವರ ಆಚರಣೆಯನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ.'},mdone:{en:'All matched!',hi:'सब जोड़े मिल गए!',kn:'ಎಲ್ಲ ಜೋಡಿ ಸೇರಿತು!'},mno:{en:'That is how someone else celebrates. Try another!',hi:'ऐसे तो कोई और मनाता है। दूसरा चुनो!',kn:'ಅದು ಬೇರೆಯವರ ಆಚರಣೆ. ಇನ್ನೊಂದು ಆರಿಸಿ!'},mfirst:{en:'First tap a place on the left.',hi:'पहले बाईं ओर की जगह टैप करो।',kn:'ಮೊದಲು ಎಡಗಡೆಯ ಸ್ಥಳ ಟ್ಯಾಪ್ ಮಾಡಿ.'},
+ rh:{en:'Draw in one corner and watch your pattern repeat all around, just like a real rangoli.',hi:'एक कोने में बनाओ और देखो, नमूना चारों ओर दोहराता है, असली रंगोली की तरह।',kn:'ಒಂದು ಮೂಲೆಯಲ್ಲಿ ಬಿಡಿಸಿ. ನಿಜವಾದ ರಂಗೋಲಿಯಂತೆ ಚಿತ್ತಾರ ಸುತ್ತಲೂ ಮೂಡುತ್ತದೆ.'},done:{en:"I'm done",hi:'बन गई!',kn:'ಮುಗಿಯಿತು!'},clear:{en:'Clear',hi:'मिटाओ',kn:'ಅಳಿಸಿ'},rmore:{en:'Add a few more lines to your rangoli first.',hi:'पहले अपनी रंगोली में कुछ और रेखाएँ बनाओ।',kn:'ಮೊದಲು ರಂಗೋಲಿಗೆ ಇನ್ನೂ ಕೆಲವು ಗೆರೆ ಸೇರಿಸಿ.'},rok:{en:'What a beautiful rangoli! A diya is lit.',hi:'कितनी सुंदर रंगोली! एक दीया जल गया।',kn:'ಎಷ್ಟು ಸುಂದರ ರಂಗೋಲಿ! ಒಂದು ದೀಪ ಬೆಳಗಿತು.'},rold:{en:'Your rangoli diya is already glowing.',hi:'तुम्हारी रंगोली का दीया जल रहा है।',kn:'ನಿಮ್ಮ ರಂಗೋಲಿಯ ದೀಪ ಬೆಳಗುತ್ತಿದೆ.'},
+ facts:{en:['Tamil Nadu: <b>kolam</b>, drawn with rice flour so ants and birds get a meal.','Andhra and Telangana: <b>muggulu</b>','West Bengal: <b>alpana</b>','Rajasthan: <b>mandana</b>'],hi:['तमिलनाडु: <b>कोलम</b>, चावल के आटे से बनता है, चींटियों और चिड़ियों का भोजन भी।','आंध्र और तेलंगाना: <b>मुग्गुलु</b>','पश्चिम बंगाल: <b>अल्पना</b>','राजस्थान: <b>मांडणा</b>'],kn:['ತಮಿಳುನಾಡು: <b>ಕೋಲಂ</b>, ಅಕ್ಕಿ ಹಿಟ್ಟಿನಿಂದ ಬಿಡಿಸುತ್ತಾರೆ, ಇರುವೆ ಮತ್ತು ಹಕ್ಕಿಗಳಿಗೂ ಊಟ.','ಆಂಧ್ರ ಮತ್ತು ತೆಲಂಗಾಣ: <b>ಮುಗ್ಗುಲು</b>','ಪಶ್ಚಿಮ ಬಂಗಾಳ: <b>ಅಲ್ಪನಾ</b>','ರಾಜಸ್ಥಾನ: <b>ಮಾಂಡನಾ</b>']},
+ cheers:{en:['Shabash!','Wah, well done!','You lit it up!','Bahut badhiya!','Super star!','Jagmag, jagmag!'],hi:['शाबाश!','वाह, बहुत अच्छे!','तुमने रोशन कर दिया!','बहुत बढ़िया!','सुपर स्टार!','जगमग, जगमग!'],kn:['ಶಹಬ್ಬಾಸ್!','ವಾಹ್, ಚೆನ್ನಾಗಿದೆ!','ನೀವು ಬೆಳಗಿಸಿದಿರಿ!','ತುಂಬಾ ಚೆನ್ನಾಗಿದೆ!','ಸೂಪರ್ ಸ್ಟಾರ್!','ಜಗಮಗ, ಜಗಮಗ!']},lit:{en:'A diya is lit!',hi:'एक दीया जल गया!',kn:'ಒಂದು ದೀಪ ಬೆಳಗಿತು!'},oops:{en:'Oops!',hi:'ओहो!',kn:'ಅಯ್ಯೋ!'},almost:{en:'Almost!',hi:'बस थोड़ा और!',kn:'ಇನ್ನು ಸ್ವಲ್ಪ!'},wait:{en:'Wait!',hi:'रुको!',kn:'ನಿಲ್ಲಿ!'},nice:{en:'Beautiful!',hi:'सुंदर!',kn:'ಸುಂದರ!'},
+ go:{en:'Tap a golden picture to light the diyas.',hi:'दीये जलाने के लिए सुनहरा चित्र टैप करो।',kn:'ದೀಪ ಬೆಳಗಿಸಲು ಚಿನ್ನದ ಚಿತ್ರ ಟ್ಯಾಪ್ ಮಾಡಿ.'},left:{en:n=>n===1?'Only 1 diya to go!':`${n} diyas to go!`,hi:n=>`बस ${n} दीये और!`,kn:n=>`ಇನ್ನು ${n} ದೀಪ ಬಾಕಿ!`},
+ winT:{en:'Shubh Deepavali!',hi:'शुभ दीपावली!',kn:'ದೀಪಾವಳಿಯ ಶುಭಾಶಯಗಳು!'},winP:{en:'You lit all 24 diyas. Now you know the stories, the five days and how all of India celebrates.',hi:'तुमने सारे 24 दीये जला दिए। अब तुम्हें कहानियाँ, पाँचों दिन और पूरे भारत की दीपावली पता है।',kn:'ನೀವು ಎಲ್ಲ 24 ದೀಪ ಬೆಳಗಿಸಿದಿರಿ. ಈಗ ನಿಮಗೆ ಕಥೆಗಳು, ಐದು ದಿನಗಳು ಮತ್ತು ಇಡೀ ಭಾರತದ ದೀಪಾವಳಿ ಗೊತ್ತು.'},keep:{en:'Keep exploring',hi:'शहर देखते रहो',kn:'ಊರು ನೋಡುತ್ತಿರಿ'},chow:{en:'Next: play Chowka Bhara with family',hi:'अब परिवार के साथ चौका भारा खेलो',kn:'ಮುಂದೆ: ಮನೆಯವರೊಂದಿಗೆ ಚೌಕಾ ಭಾರ ಆಡಿ'}};
 const SLIDES=[
- ['img/S21_diya_night_fly.jpg','Amavasya night','On the darkest night of the year, whole towns glow with rows of lamps. That is what Deepavali means.'],
- ['img/S03_diya_desert.jpg','Rajasthan','Diya flies over the golden desert, where Dadi told her a secret about the festival of lights.'],
- ['img/S19_thalai_deepavali.jpg','Tamil Nadu','A newly married couple\'s first Deepavali is Thalai Deepavali, celebrated at the bride\'s home with blessings.'],
- ['img/S23_diya_to_sea.jpg','Onward to the sea','Under the moon, Diya flies on. Every state has its own Deepavali story to tell.']
-];
-const story=$('story');let sIdx=0,sTimer;
-SLIDES.forEach((s,i)=>{const d=document.createElement('div');d.className='slide'+(i?'':' on');
-  d.innerHTML=`<img src="${s[0]}" alt="${s[1]}: Diya the lamp in the scene" ${i?'loading="lazy"':''}><div class="cap"><span class="eyebrow">${s[1]}</span><p>${s[2]}</p></div>`;
-  story.insertBefore(d,story.firstChild);
-  const b=document.createElement('button');b.className='dot';b.setAttribute('aria-label','Scene '+(i+1));b.onclick=()=>showSlide(i,true);$('sdots').appendChild(b)});
-const slides=[...story.querySelectorAll('.slide')].reverse();
-function showSlide(i,user){sIdx=(i+SLIDES.length)%SLIDES.length;slides.forEach((s,k)=>s.classList.toggle('on',k===sIdx));
-  [...$('sdots').children].forEach((d,k)=>d.setAttribute('aria-current',k===sIdx));
-  clearInterval(sTimer);sTimer=setInterval(()=>showSlide(sIdx+1),6500)}
-$('sprev').onclick=()=>showSlide(sIdx-1,true);$('snext').onclick=()=>showSlide(sIdx+1,true);showSlide(0);
-
-/* ================= Game state ================= */
-const DIYA='<svg viewBox="0 0 40 40" aria-hidden="true"><path class="flame" d="M20 3C24 11 26 15 20 21C14 15 16 11 20 3Z"/><path class="bowl" d="M3 22Q20 42 37 22Z"/><ellipse class="rim" cx="20" cy="22" rx="17" ry="3"/></svg>';
-let state={quiz:{i:0,done:[]},days:[],match:[],rangoli:false,won:false};
-try{const s=JSON.parse(localStorage.getItem('deepavali-osh')||'null');if(s)state=Object.assign(state,s)}catch(e){}
-function save(){try{localStorage.setItem('deepavali-osh',JSON.stringify(state))}catch(e){}}
-function litCount(){return state.quiz.done.filter(Boolean).length+state.days.length+state.match.length+(state.rangoli?1:0)}
-const diyasEl=$('diyas');
-for(let i=0;i<TOTAL;i++){const d=document.createElement('div');d.className='diya';d.innerHTML=DIYA;diyasEl.appendChild(d)}
-let shown=litCount();
-function paint(){
-  const n=litCount();[...diyasEl.children].forEach((d,i)=>d.classList.toggle('lit',i<n));
-  const b=$('lit');b.textContent=n;
-  if(n>shown){const el=diyasEl.children[n-1];const[x,y]=center(el);setTimeout(()=>burst(x,y,'spark',22),250);b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');
-    if(n%6===0&&n<TOTAL)setTimeout(flyBy,700)}
-  shown=n;
-  if(n===TOTAL&&!state.won){state.won=true;save();setTimeout(celebrate,900)}
-}
-function celebrate(){sfx.win();$('win').hidden=false;let k=0;const iv=setInterval(()=>{firework();if(++k>8)clearInterval(iv)},350);flyBy()}
-$('win-close').onclick=()=>$('win').hidden=true;
-$('win-again').onclick=()=>{$('win').hidden=true;resetAll()};
-const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
-  document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===b));
-  document.querySelectorAll('.panel').forEach(p=>p.hidden=p.id!==b.dataset.t);
-  if(b.dataset.t==='rangoli')sizeCanvas();
-});
-
-/* ---------- Quiz ---------- */
-const Q=[
+ ['s1',{en:'Amavasya night',hi:'अमावस्या की रात',kn:'ಅಮಾವಾಸ್ಯೆಯ ರಾತ್ರಿ'},{en:'On the darkest night of the year, whole towns glow with rows of lamps. That is what Deepavali means.',hi:'साल की सबसे अँधेरी रात में पूरे शहर दीयों की कतारों से जगमगाते हैं। दीपावली का यही अर्थ है।',kn:'ವರ್ಷದ ಅತಿ ಕತ್ತಲ ರಾತ್ರಿಯಲ್ಲಿ ಇಡೀ ಊರುಗಳು ದೀಪಗಳ ಸಾಲಿನಿಂದ ಬೆಳಗುತ್ತವೆ. ದೀಪಾವಳಿ ಎಂದರೆ ಅದೇ.'},1],
+ ['s2',{en:'Rajasthan',hi:'राजस्थान',kn:'ರಾಜಸ್ಥಾನ'},{en:'Mauna flies over the golden desert, where Dadi told her a secret about the festival of lights.',hi:'मौना सुनहरे रेगिस्तान पर उड़ती है, जहाँ दादी ने उसे रोशनी के त्योहार का एक राज़ बताया।',kn:'ಮೌನಾ ಚಿನ್ನದ ಮರುಭೂಮಿಯ ಮೇಲೆ ಹಾರುತ್ತಾಳೆ. ಅಲ್ಲಿ ಅಜ್ಜಿ ಅವಳಿಗೆ ಬೆಳಕಿನ ಹಬ್ಬದ ಒಂದು ಗುಟ್ಟು ಹೇಳಿದರು.'},1],
+ ['s3',{en:'Tamil Nadu',hi:'तमिलनाडु',kn:'ತಮಿಳುನಾಡು'},{en:"A newly married couple's first Deepavali is Thalai Deepavali, celebrated at the bride's home with blessings.",hi:'नए ब्याहे जोड़े की पहली दीपावली थलई दीपावली होती है। इसे दुल्हन के घर आशीर्वाद के साथ मनाते हैं।',kn:'ಹೊಸದಾಗಿ ಮದುವೆಯಾದವರ ಮೊದಲ ದೀಪಾವಳಿ ತಲೈ ದೀಪಾವಳಿ. ವಧುವಿನ ಮನೆಯಲ್ಲಿ ಆಶೀರ್ವಾದದೊಂದಿಗೆ ಆಚರಿಸುತ್ತಾರೆ.'},0],
+ ['s4',{en:'Onward to the sea',hi:'आगे, सागर की ओर',kn:'ಮುಂದೆ, ಸಮುದ್ರದ ಕಡೆಗೆ'},{en:'Under the moon, Mauna flies on. Every state has its own Deepavali story to tell.',hi:'चाँद के नीचे मौना आगे उड़ती है। हर राज्य की अपनी दीपावली की कहानी है।',kn:'ಚಂದ್ರನ ಬೆಳಕಿನಲ್ಲಿ ಮೌನಾ ಮುಂದೆ ಹಾರುತ್ತಾಳೆ. ಪ್ರತಿ ರಾಜ್ಯಕ್ಕೂ ತನ್ನದೇ ದೀಪಾವಳಿ ಕಥೆ ಇದೆ.'},-1]];
+const QL={en:[
  ["What does the word “Deepavali” mean?",["A row of lamps","A sweet festival","The new moon","A big bang"],0,"Deepa means lamp and avali means row. So Deepavali is a row of lamps."],
  ["In the Ramayana, the people of Ayodhya lit lamps to welcome Rama home. How many years was he away?",["7 years","10 years","14 years","21 years"],2,"Rama, Sita and Lakshmana returned to Ayodhya after 14 years in the forest."],
  ["Which demon did Krishna and Satyabhama defeat? We remember this on Naraka Chaturdashi.",["Ravana","Narakasura","Kamsa","Mahishasura"],1,"Narakasura was defeated, and the thousands of people he had locked up were set free."],
@@ -398,108 +189,211 @@ const Q=[
  ["Krishna lifted a whole hill on his little finger to shelter people from rain. Which hill?",["Govardhan","Kailash","Mandara","Arunachala"],0,"Govardhan Puja and Annakut, a mountain of food offerings, remember this story."],
  ["On Bhai Dooj, Yama the god of death visited his sister. What was her name?",["Ganga","Saraswati","Yamuna","Kaveri"],2,"Yamuna put a tilak on Yama's forehead and fed him. Sisters do the same for brothers today."],
  ["Which is the kindest way to celebrate a green Deepavali?",["Burst crackers late at night","Light clay diyas and use fewer crackers","Throw plastic rangoli powder in drains","Leave lamps burning alone"],1,"Clay diyas are earth-friendly, and fewer crackers keep the air clean and pets and birds calm."]
-];
-const quizEl=$('quiz');
-function renderQuiz(){
-  const i=state.quiz.i;
-  if(i>=Q.length){const n=state.quiz.done.filter(Boolean).length;
-    quizEl.innerHTML=`<div class="card"><h2>Quiz complete!</h2><p class="hint">You answered ${n} of 12 right on the first try and lit ${n} diyas.</p><div class="row"><button class="btn" id="qr">Play again</button><a class="btn ghost" href="chowka-bhara.html" style="text-decoration:none">🐚 Play Chowka Bhara</a></div></div>`;
-    $('qr').onclick=()=>{state.quiz={i:0,done:[]};state.won=false;save();paint();renderQuiz()};return}
-  const [q,opts,ans,ex]=Q[i];
-  quizEl.innerHTML=`<p class="hint">Get it right on the first try to light a diya.</p><div class="card"><div class="qmeta">Question ${i+1} of ${Q.length}</div><p class="qtext">${q}</p><div class="opts">${opts.map((o,k)=>`<button class="opt" data-k="${k}">${o}</button>`).join('')}</div><div id="qf"></div></div>`;
-  quizEl.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
-    const k=+b.dataset.k,ok=k===ans;
-    quizEl.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.k===ans)x.classList.add('right')});
-    if(!ok)b.classList.add('wrong');
-    state.quiz.done[i]=ok;save();paint();
-    ok?cheer(b):oops(b,'Read the answer below. You will remember it next time!');
-    $('qf').innerHTML=`<p class="explain"><b>${ok?'Correct!':'Not quite.'}</b> ${ex}</p><div class="row"><button class="btn" id="qn">${i+1<Q.length?'Next question':'See result'}</button></div>`;
-    $('qn').onclick=()=>{state.quiz.i++;save();renderQuiz()};
-  });
-}
-
-/* ---------- Five Days ---------- */
-const DAYS=[
+],
+hi:[
+ ["“दीपावली” शब्द का क्या अर्थ है?",["दीयों की कतार","मिठाई का त्योहार","अमावस्या","बड़ा धमाका"],0,"दीप यानी दीया और आवली यानी कतार। इसलिए दीपावली है दीयों की कतार।"],
+ ["रामायण में अयोध्या के लोगों ने राम के लौटने पर दीये जलाए। राम कितने साल दूर रहे?",["7 साल","10 साल","14 साल","21 साल"],2,"राम, सीता और लक्ष्मण 14 साल वन में रहकर अयोध्या लौटे।"],
+ ["कृष्ण और सत्यभामा ने किस राक्षस को हराया? नरक चतुर्दशी पर हम इसे याद करते हैं।",["रावण","नरकासुर","कंस","महिषासुर"],1,"नरकासुर हारा, और उसने जिन हज़ारों लोगों को बंद कर रखा था, वे आज़ाद हुए।"],
+ ["लक्ष्मी पूजा महीने की किस रात होती है?",["पूर्णिमा","अमावस्या","एकादशी","अष्टमी"],1,"यह महीने की सबसे अँधेरी रात है, इसीलिए सारे दीये इतने ज़रूरी हैं।"],
+ ["धनतेरस पर कई परिवार कुछ नया खरीदते हैं। अक्सर क्या?",["स्कूल की किताबें","धातु के बर्तन, चाँदी या सोना","नए जूते","पालतू जानवर"],1,"धनतेरस पर धन्वंतरि का भी सम्मान होता है, जो समुद्र मंथन से निकले वैद्य हैं।"],
+ ["पश्चिम बंगाल में दीपावली की रात और किस नाम से मनाई जाती है?",["दुर्गा पूजा","ओणम","काली पूजा","पोंगल"],2,"बंगाल के परिवार इस अमावस्या की रात देवी काली की पूजा करते हैं।"],
+ ["सिख दीपावली पर बंदी छोड़ दिवस मनाते हैं। ग्वालियर किले से किसकी रिहाई याद की जाती है?",["गुरु नानक","गुरु हरगोबिंद","गुरु गोबिंद सिंह","गुरु अर्जन"],1,"गुरु हरगोबिंद 52 राजाओं के साथ रिहा हुए, और स्वर्ण मंदिर रोशनी से जगमगा उठा।"],
+ ["जैन लोगों के लिए दीपावली वह दिन है जब…",["महावीर ने निर्वाण पाया","बुद्ध का जन्म हुआ","अशोक राजा बने","बारिश का मौसम खत्म होता है"],0,"24वें तीर्थंकर भगवान महावीर ने इसी दिन बिहार के पावापुरी में मोक्ष पाया।"],
+ ["कर्नाटक में लक्ष्मी पूजा के अगले दिन बलि पाड्यमी होती है। किस राजा का स्वागत होता है?",["राजा अशोक","राजा बलि","राजा विक्रमादित्य","राजा कृष्णदेवराय"],1,"वामन ने दयालु राजा महाबलि को पाताल भेजा था। मानते हैं कि इस दिन वे अपनी प्रजा से मिलने आते हैं।"],
+ ["लोगों को बारिश से बचाने के लिए कृष्ण ने अपनी छोटी उँगली पर पूरा पहाड़ उठा लिया। कौन सा?",["गोवर्धन","कैलाश","मंदराचल","अरुणाचल"],0,"गोवर्धन पूजा और अन्नकूट, यानी भोग का पहाड़, इसी कहानी की याद हैं।"],
+ ["भाई दूज पर मृत्यु के देवता यम अपनी बहन से मिलने गए। बहन का नाम क्या था?",["गंगा","सरस्वती","यमुना","कावेरी"],2,"यमुना ने यम के माथे पर तिलक लगाया और उन्हें खाना खिलाया। आज बहनें भाइयों के लिए यही करती हैं।"],
+ ["हरी-भरी दीपावली मनाने का सबसे अच्छा तरीका कौन सा है?",["देर रात पटाखे चलाना","मिट्टी के दीये जलाना और कम पटाखे चलाना","प्लास्टिक का रंगोली पाउडर नाली में डालना","जलते दीये अकेले छोड़ देना"],1,"मिट्टी के दीये धरती के लिए अच्छे हैं। कम पटाखों से हवा साफ़ रहती है और जानवर-पक्षी शांत।"]],
+kn:[
+ ["“ದೀಪಾವಳಿ” ಪದದ ಅರ್ಥವೇನು?",["ದೀಪಗಳ ಸಾಲು","ಸಿಹಿ ಹಬ್ಬ","ಅಮಾವಾಸ್ಯೆ","ದೊಡ್ಡ ಸದ್ದು"],0,"ದೀಪ ಎಂದರೆ ಹಣತೆ, ಆವಳಿ ಎಂದರೆ ಸಾಲು. ಆದ್ದರಿಂದ ದೀಪಾವಳಿ ಎಂದರೆ ದೀಪಗಳ ಸಾಲು."],
+ ["ರಾಮಾಯಣದಲ್ಲಿ ರಾಮನನ್ನು ಸ್ವಾಗತಿಸಲು ಅಯೋಧ್ಯೆಯ ಜನ ದೀಪ ಹಚ್ಚಿದರು. ರಾಮ ಎಷ್ಟು ವರ್ಷ ದೂರ ಇದ್ದ?",["7 ವರ್ಷ","10 ವರ್ಷ","14 ವರ್ಷ","21 ವರ್ಷ"],2,"ರಾಮ, ಸೀತೆ ಮತ್ತು ಲಕ್ಷ್ಮಣ 14 ವರ್ಷ ಕಾಡಿನಲ್ಲಿದ್ದು ಅಯೋಧ್ಯೆಗೆ ಮರಳಿದರು."],
+ ["ಕೃಷ್ಣ ಮತ್ತು ಸತ್ಯಭಾಮೆ ಯಾವ ರಾಕ್ಷಸನನ್ನು ಸೋಲಿಸಿದರು? ನರಕ ಚತುರ್ದಶಿಯಂದು ಇದನ್ನು ನೆನೆಯುತ್ತೇವೆ.",["ರಾವಣ","ನರಕಾಸುರ","ಕಂಸ","ಮಹಿಷಾಸುರ"],1,"ನರಕಾಸುರ ಸೋತ. ಅವನು ಬಂಧಿಸಿದ್ದ ಸಾವಿರಾರು ಜನ ಬಿಡುಗಡೆಯಾದರು."],
+ ["ಲಕ್ಷ್ಮೀ ಪೂಜೆ ತಿಂಗಳ ಯಾವ ರಾತ್ರಿ ನಡೆಯುತ್ತದೆ?",["ಹುಣ್ಣಿಮೆ","ಅಮಾವಾಸ್ಯೆ","ಏಕಾದಶಿ","ಅಷ್ಟಮಿ"],1,"ಅದು ತಿಂಗಳ ಅತಿ ಕತ್ತಲ ರಾತ್ರಿ. ಅದಕ್ಕೇ ಎಲ್ಲ ದೀಪಗಳೂ ಅಷ್ಟು ಮುಖ್ಯ."],
+ ["ಧನತ್ರಯೋದಶಿಯಂದು ಅನೇಕ ಮನೆಯವರು ಹೊಸದೇನನ್ನೋ ಕೊಳ್ಳುತ್ತಾರೆ. ಸಾಮಾನ್ಯವಾಗಿ ಏನು?",["ಶಾಲಾ ಪುಸ್ತಕ","ಲೋಹದ ಪಾತ್ರೆ, ಬೆಳ್ಳಿ ಅಥವಾ ಚಿನ್ನ","ಹೊಸ ಚಪ್ಪಲಿ","ಸಾಕುಪ್ರಾಣಿ"],1,"ಸಮುದ್ರ ಮಂಥನದಿಂದ ಬಂದ ವೈದ್ಯ ಧನ್ವಂತರಿಯನ್ನೂ ಈ ದಿನ ಗೌರವಿಸುತ್ತಾರೆ."],
+ ["ಪಶ್ಚಿಮ ಬಂಗಾಳದಲ್ಲಿ ದೀಪಾವಳಿ ರಾತ್ರಿಯನ್ನು ಏನೆಂದು ಆಚರಿಸುತ್ತಾರೆ?",["ದುರ್ಗಾ ಪೂಜೆ","ಓಣಂ","ಕಾಳಿ ಪೂಜೆ","ಪೊಂಗಲ್"],2,"ಬಂಗಾಳದ ಮನೆಯವರು ಈ ಅಮಾವಾಸ್ಯೆ ರಾತ್ರಿ ಕಾಳಿ ದೇವಿಯನ್ನು ಪೂಜಿಸುತ್ತಾರೆ."],
+ ["ಸಿಖ್ಖರು ದೀಪಾವಳಿಯಂದು ಬಂದಿ ಛೋಡ್ ದಿವಸ್ ಆಚರಿಸುತ್ತಾರೆ. ಗ್ವಾಲಿಯರ್ ಕೋಟೆಯಿಂದ ಯಾರ ಬಿಡುಗಡೆಯನ್ನು ನೆನೆಯುತ್ತಾರೆ?",["ಗುರು ನಾನಕ್","ಗುರು ಹರಗೋಬಿಂದ್","ಗುರು ಗೋಬಿಂದ್ ಸಿಂಗ್","ಗುರು ಅರ್ಜನ್"],1,"ಗುರು ಹರಗೋಬಿಂದ್ 52 ರಾಜರೊಂದಿಗೆ ಬಿಡುಗಡೆಯಾದರು. ಸ್ವರ್ಣ ಮಂದಿರ ದೀಪಗಳಿಂದ ಬೆಳಗಿತು."],
+ ["ಜೈನರಿಗೆ ದೀಪಾವಳಿ ಎಂದರೆ…",["ಮಹಾವೀರರು ನಿರ್ವಾಣ ಪಡೆದ ದಿನ","ಬುದ್ಧ ಹುಟ್ಟಿದ ದಿನ","ಅಶೋಕ ರಾಜನಾದ ದಿನ","ಮಳೆಗಾಲ ಮುಗಿಯುವ ದಿನ"],0,"24ನೇ ತೀರ್ಥಂಕರ ಭಗವಾನ್ ಮಹಾವೀರರು ಈ ದಿನ ಬಿಹಾರದ ಪಾವಾಪುರಿಯಲ್ಲಿ ಮೋಕ್ಷ ಪಡೆದರು."],
+ ["ಕರ್ನಾಟಕದಲ್ಲಿ ಲಕ್ಷ್ಮೀ ಪೂಜೆಯ ಮರುದಿನ ಬಲಿ ಪಾಡ್ಯಮಿ. ಯಾವ ರಾಜನನ್ನು ಮನೆಗೆ ಸ್ವಾಗತಿಸುತ್ತಾರೆ?",["ಅಶೋಕ ರಾಜ","ಬಲಿ ರಾಜ","ವಿಕ್ರಮಾದಿತ್ಯ ರಾಜ","ಕೃಷ್ಣದೇವರಾಯ"],1,"ವಾಮನನು ಪಾತಾಳಕ್ಕೆ ಕಳುಹಿಸಿದ ದಯಾಳು ರಾಜ ಮಹಾಬಲಿ, ಈ ದಿನ ತನ್ನ ಜನರನ್ನು ನೋಡಲು ಬರುತ್ತಾನೆ ಎಂದು ನಂಬುತ್ತಾರೆ."],
+ ["ಜನರನ್ನು ಮಳೆಯಿಂದ ಕಾಪಾಡಲು ಕೃಷ್ಣ ಕಿರುಬೆರಳಿನಲ್ಲಿ ಇಡೀ ಬೆಟ್ಟವನ್ನೇ ಎತ್ತಿದ. ಯಾವ ಬೆಟ್ಟ?",["ಗೋವರ್ಧನ","ಕೈಲಾಸ","ಮಂದರ","ಅರುಣಾಚಲ"],0,"ಗೋವರ್ಧನ ಪೂಜೆ ಮತ್ತು ಅನ್ನಕೂಟ, ಅಂದರೆ ನೈವೇದ್ಯದ ಬೆಟ್ಟ, ಈ ಕಥೆಯ ನೆನಪು."],
+ ["ಭಾಯ್ ದೂಜ್ ದಿನ ಮೃತ್ಯುದೇವ ಯಮ ತನ್ನ ಸಹೋದರಿಯನ್ನು ನೋಡಲು ಹೋದ. ಅವಳ ಹೆಸರೇನು?",["ಗಂಗಾ","ಸರಸ್ವತಿ","ಯಮುನಾ","ಕಾವೇರಿ"],2,"ಯಮುನಾ ಯಮನ ಹಣೆಗೆ ತಿಲಕವಿಟ್ಟು ಊಟ ಬಡಿಸಿದಳು. ಇಂದು ಸಹೋದರಿಯರು ಸಹೋದರರಿಗೆ ಹಾಗೆಯೇ ಮಾಡುತ್ತಾರೆ."],
+ ["ಹಸಿರು ದೀಪಾವಳಿ ಆಚರಿಸುವ ಒಳ್ಳೆಯ ರೀತಿ ಯಾವುದು?",["ತಡರಾತ್ರಿ ಪಟಾಕಿ ಹೊಡೆಯುವುದು","ಮಣ್ಣಿನ ಹಣತೆ ಹಚ್ಚಿ, ಪಟಾಕಿ ಕಡಿಮೆ ಮಾಡುವುದು","ಪ್ಲಾಸ್ಟಿಕ್ ರಂಗೋಲಿ ಪುಡಿ ಚರಂಡಿಗೆ ಹಾಕುವುದು","ಉರಿಯುವ ದೀಪ ಬಿಟ್ಟು ಹೋಗುವುದು"],1,"ಮಣ್ಣಿನ ಹಣತೆ ಭೂಮಿಗೆ ಒಳ್ಳೆಯದು. ಪಟಾಕಿ ಕಡಿಮೆಯಾದರೆ ಗಾಳಿ ಶುದ್ಧ, ಪ್ರಾಣಿ ಪಕ್ಷಿಗಳೂ ಶಾಂತ."]]};
+const DAYL={en:[
  ["Dhanteras","Clean the house, buy new utensils and pray to Dhanvantari for good health."],
  ["Naraka Chaturdashi","Wake early for an oil bath. Krishna and Satyabhama defeated Narakasura."],
  ["Lakshmi Puja","The new moon night. Diyas everywhere to welcome Goddess Lakshmi."],
  ["Govardhan Puja / Bali Padyami","Krishna lifted Govardhan hill. In Karnataka, King Bali comes home."],
  ["Bhai Dooj","Sisters put tilak on their brothers, just as Yamuna did for Yama."]
-];
-const daysEl=$('days');let dayOrder=shuffle(DAYS.map((_,i)=>i));
-function renderDays(){
-  const n=state.days.length;
-  daysEl.innerHTML=`<p class="hint">Deepavali is five days long. Tap the days in the right order, from first to last.</p>
-  <div class="card"><div class="qmeta">Day ${Math.min(n+1,5)} of 5</div>
-  ${n<5?`<div class="days">${dayOrder.filter(i=>!state.days.includes(i)).map(i=>`<button class="opt" data-i="${i}">${DAYS[i][0]}</button>`).join('')}</div>`:'<h2>You know all five days!</h2>'}
-  <ol class="timeline">${state.days.map((i,k)=>`<li><div class="n">${k+1}</div><div><strong>${DAYS[i][0]}</strong><span>${DAYS[i][1]}</span></div></li>`).join('')}</ol>
-  ${n===5?'<div class="row"><button class="btn ghost" id="dr">Play again</button></div>':''}</div>`;
-  daysEl.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
-    if(+b.dataset.i===state.days.length){const i=+b.dataset.i;cheer(b,`Day ${i+1}: ${DAYS[i][0]}`);state.days.push(i);save();paint();renderDays()}
-    else oops(b,'Not this one yet. Which day comes next?');
-  });
-  const dr=$('dr');if(dr)dr.onclick=()=>{state.days=[];state.won=false;dayOrder=shuffle(DAYS.map((_,i)=>i));save();paint();renderDays()};
-}
-
-/* ---------- Across India (match) ---------- */
-const PAIRS=[
+],
+hi:[["धनतेरस","घर साफ़ करो, नए बर्तन खरीदो और अच्छे स्वास्थ्य के लिए धन्वंतरि से प्रार्थना करो।"],["नरक चतुर्दशी","सुबह जल्दी तेल-स्नान। कृष्ण और सत्यभामा ने नरकासुर को हराया।"],["लक्ष्मी पूजा","अमावस्या की रात। देवी लक्ष्मी के स्वागत में हर जगह दीये।"],["गोवर्धन पूजा / बलि पाड्यमी","कृष्ण ने गोवर्धन पहाड़ उठाया। कर्नाटक में राजा बलि घर आते हैं।"],["भाई दूज","बहनें भाइयों को तिलक लगाती हैं, जैसे यमुना ने यम को लगाया।"]],
+kn:[["ಧನತ್ರಯೋದಶಿ","ಮನೆ ಸ್ವಚ್ಛ ಮಾಡಿ, ಹೊಸ ಪಾತ್ರೆ ಕೊಂಡು, ಆರೋಗ್ಯಕ್ಕಾಗಿ ಧನ್ವಂತರಿಯನ್ನು ಪ್ರಾರ್ಥಿಸಿ."],["ನರಕ ಚತುರ್ದಶಿ","ಬೆಳಗ್ಗೆ ಬೇಗ ಎಣ್ಣೆ ಸ್ನಾನ. ಕೃಷ್ಣ ಮತ್ತು ಸತ್ಯಭಾಮೆ ನರಕಾಸುರನನ್ನು ಸೋಲಿಸಿದರು."],["ಲಕ್ಷ್ಮೀ ಪೂಜೆ","ಅಮಾವಾಸ್ಯೆಯ ರಾತ್ರಿ. ಲಕ್ಷ್ಮೀ ದೇವಿಯನ್ನು ಸ್ವಾಗತಿಸಲು ಎಲ್ಲೆಲ್ಲೂ ದೀಪಗಳು."],["ಗೋವರ್ಧನ ಪೂಜೆ / ಬಲಿ ಪಾಡ್ಯಮಿ","ಕೃಷ್ಣ ಗೋವರ್ಧನ ಬೆಟ್ಟ ಎತ್ತಿದ. ಕರ್ನಾಟಕದಲ್ಲಿ ಬಲಿ ರಾಜ ಮನೆಗೆ ಬರುತ್ತಾನೆ."],["ಭಾಯ್ ದೂಜ್","ಯಮುನಾ ಯಮನಿಗೆ ಇಟ್ಟಂತೆ, ಸಹೋದರಿಯರು ಸಹೋದರರಿಗೆ ತಿಲಕ ಇಡುತ್ತಾರೆ."]]};
+const PAIRL={en:[
  ["Ayodhya","Lamps to welcome Rama home"],
  ["West Bengal","Kali Puja on the new moon night"],
  ["Sikhs","Bandi Chhor Divas at the Golden Temple"],
  ["Jains","Mahavira's nirvana at Pavapuri"],
  ["Karnataka","Bali Padyami for King Mahabali"],
  ["Nepal","Tihar, when even dogs and crows are honoured"]
-];
-const matchEl=$('match');let rightOrder=shuffle(PAIRS.map((_,i)=>i)),pick=null;
-function renderMatch(){
-  matchEl.innerHTML=`<p class="hint">Deepavali is celebrated in many ways. Tap a place or people, then tap how they celebrate.</p>
-  <div class="card"><div class="match"><div class="col">${PAIRS.map((p,i)=>`<button class="opt ${state.match.includes(i)?'done':''} ${pick===i?'sel':''}" data-l="${i}" ${state.match.includes(i)?'disabled':''}>${p[0]}</button>`).join('')}</div>
-  <div class="col">${rightOrder.map(i=>`<button class="opt ${state.match.includes(i)?'done':''}" data-r="${i}" ${state.match.includes(i)?'disabled':''}>${PAIRS[i][1]}</button>`).join('')}</div></div>
-  ${state.match.length===6?'<div class="row"><h2>All matched!</h2><button class="btn ghost" id="mr">Play again</button></div>':''}</div>`;
-  matchEl.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{pick=+b.dataset.l;renderMatch()});
-  matchEl.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{
-    if(pick===null){say('Wait!','First tap a place on the left.',true);return}
-    if(+b.dataset.r===pick){cheer(b,`${PAIRS[pick][0]}: ${PAIRS[pick][1]}`);state.match.push(pick);pick=null;save();paint();renderMatch()}
-    else oops(b,'That is how someone else celebrates. Try another!');
-  });
-  const mr=$('mr');if(mr)mr.onclick=()=>{state.match=[];state.won=false;rightOrder=shuffle(PAIRS.map((_,i)=>i));save();paint();renderMatch()};
-}
-
-/* ---------- Rangoli ---------- */
-const rangEl=$('rangoli');
-const COLORS=[["#f5ede0","Rice flour white"],["#f6a723","Marigold"],["#e0405a","Kumkum red"],["#46b882","Leaf green"],["#ffd35a","Turmeric"],["#8a6cff","Violet"]];
-let color=COLORS[1][0],cv,ctx,drawing=false,last=null,strokes=0;
-rangEl.innerHTML=`<p class="hint">Draw in one corner and watch your pattern repeat all around, just like a real rangoli.</p>
-<div class="card"><div class="rang"><canvas id="cv" aria-label="Rangoli drawing board"></canvas>
-<div class="col"><div class="swatches">${COLORS.map((c,i)=>`<button class="sw" style="background:${c[0]}" data-c="${c[0]}" aria-label="${c[1]}" aria-pressed="${i===1}"></button>`).join('')}</div>
-<div class="row"><button class="btn" id="rd">I'm done</button><button class="btn ghost" id="rc">Clear</button></div>
-<ul class="facts"><li>Tamil Nadu: <b>kolam</b>, drawn with rice flour so ants and birds get a meal.</li><li>Andhra and Telangana: <b>muggulu</b></li><li>West Bengal: <b>alpana</b></li><li>Rajasthan: <b>mandana</b></li></ul></div></div></div>`;
-cv=$('cv');ctx=cv.getContext('2d');
-function sizeCanvas(){const r=cv.getBoundingClientRect();if(!r.width)return;const s=Math.round(r.width*devicePixelRatio);if(cv.width!==s){cv.width=cv.height=s;clearCanvas()}}
-function clearCanvas(){const w=cv.width;ctx.fillStyle='#3b2a1e';ctx.fillRect(0,0,w,w);ctx.fillStyle='rgba(245,237,224,.35)';const step=w/10;for(let x=1;x<10;x++)for(let y=1;y<10;y++){ctx.beginPath();ctx.arc(x*step,y*step,w/220,0,7);ctx.fill()}strokes=0}
-function seg(a,b){const w=cv.width,c=w/2;ctx.strokeStyle=color;ctx.lineWidth=w/70;ctx.lineCap='round';
-  for(let k=0;k<8;k++){ctx.save();ctx.translate(c,c);ctx.rotate(k*Math.PI/4);
-    for(const m of[1,-1]){ctx.beginPath();ctx.moveTo((a.x-c)*m,a.y-c);ctx.lineTo((b.x-c)*m,b.y-c);ctx.stroke()}ctx.restore()}}
-const pos=e=>{const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*cv.width/r.width,y:(e.clientY-r.top)*cv.height/r.height}};
-cv.onpointerdown=e=>{drawing=true;last=pos(e);cv.setPointerCapture(e.pointerId);seg(last,{x:last.x+.1,y:last.y})};
-cv.onpointermove=e=>{if(!drawing)return;const p=pos(e);seg(last,p);last=p};
-cv.onpointerup=cv.onpointercancel=()=>{if(drawing){strokes++;if(AC&&Math.random()<.6)bell(hz(7+Math.floor(Math.random()*5)),AC.currentTime,.04)}drawing=false};
-rangEl.querySelectorAll('.sw').forEach(b=>b.onclick=()=>{color=b.dataset.c;rangEl.querySelectorAll('.sw').forEach(x=>x.setAttribute('aria-pressed',x===b))});
-$('rc').onclick=clearCanvas;
-$('rd').onclick=()=>{if(strokes<3){say('Almost!','Add a few more lines to your rangoli first.',true);return}
-  const[x,y]=center(cv);burst(x,y,'petal',40);
-  if(!state.rangoli){state.rangoli=true;save();cheer(null,'What a beautiful rangoli! A diya is lit.');paint()}else say('Beautiful!','Your rangoli diya is already glowing.')};
-addEventListener('resize',sizeCanvas);
-
-function resetAll(){state={quiz:{i:0,done:[]},days:[],match:[],rangoli:false,won:false};save();shown=0;dayOrder=shuffle(DAYS.map((_,i)=>i));rightOrder=shuffle(PAIRS.map((_,i)=>i));pick=null;renderQuiz();renderDays();renderMatch();clearCanvas();paint()}
-$('reset').onclick=resetAll;
-renderQuiz();renderDays();renderMatch();paint();
-
-/* ---------- Intro ---------- */
-function start(music){$('intro').hidden=true;initAudio();AC.resume();if(music)setMusic(true);say('Let\'s go!','Answer, match and draw to light the diyas.');setTimeout(flyBy,900)}
-$('go-music').onclick=()=>start(true);$('go-quiet').onclick=()=>start(false);
+],
+hi:[["अयोध्या","राम के स्वागत में दीये"],["पश्चिम बंगाल","अमावस्या की रात काली पूजा"],["सिख","स्वर्ण मंदिर में बंदी छोड़ दिवस"],["जैन","पावापुरी में महावीर का निर्वाण"],["कर्नाटक","राजा महाबलि के लिए बलि पाड्यमी"],["नेपाल","तिहार, जब कुत्तों और कौओं का भी सम्मान होता है"]],
+kn:[["ಅಯೋಧ್ಯೆ","ರಾಮನನ್ನು ಸ್ವಾಗತಿಸಲು ದೀಪಗಳು"],["ಪಶ್ಚಿಮ ಬಂಗಾಳ","ಅಮಾವಾಸ್ಯೆ ರಾತ್ರಿ ಕಾಳಿ ಪೂಜೆ"],["ಸಿಖ್ಖರು","ಸ್ವರ್ಣ ಮಂದಿರದಲ್ಲಿ ಬಂದಿ ಛೋಡ್ ದಿವಸ್"],["ಜೈನರು","ಪಾವಾಪುರಿಯಲ್ಲಿ ಮಹಾವೀರರ ನಿರ್ವಾಣ"],["ಕರ್ನಾಟಕ","ರಾಜ ಮಹಾಬಲಿಗಾಗಿ ಬಲಿ ಪಾಡ್ಯಮಿ"],["ನೇಪಾಳ","ತಿಹಾರ್, ನಾಯಿ ಮತ್ತು ಕಾಗೆಗಳಿಗೂ ಗೌರವ"]]};
+/* ---------- small tools shared by the two Deepavali action games ---------- */
+/* the map asks the kit for three small sounds that the Deepavali adapter does not have */
+if(!DK.tone)DK.tone=(f,d,ty,v,sl)=>tone(f,d,ty,v,sl||0);if(!DK.chime)DK.chime=i=>{const f=[523,587,659,784,880,1047,1175,1319][Math.min(7,i)];tone(f,.5,'triangle',.12);tone(f*2,.3,'sine',.04)};if(!DK.oops)DK.oops=()=>tone(190,.22,'triangle',.1,.7);
+const ok=i=>i&&i.complete&&i.naturalWidth,rnd=(a,b)=>a+Math.random()*(b-a),cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,mix=(a,b,t)=>a+(b-a)*t,io=t=>t*t*(3-2*t),backO=t=>{t=cl(t)-1;return 1+2.7*t*t*t+1.7*t*t};
+const TT=o=>o==null?'':o[lang]!==undefined?o[lang]:o.en;
+const FONT='"Baloo 2","Baloo Tamma 2",Mukta,sans-serif',cv=$('#st'),cx=cv.getContext('2d');let W=390,H=844,DPR=1,U=1,BGC={};
+/* soft light spots, painted once */
+const GLOW={};function glow(c,x,y,r,col,a=1){let g=GLOW[col];if(!g){g=GLOW[col]=document.createElement('canvas');g.width=g.height=96;const q=g.getContext('2d'),h=q.createRadialGradient(48,48,0,48,48,48);h.addColorStop(0,`rgba(${col},1)`);h.addColorStop(.35,`rgba(${col},.42)`);h.addColorStop(1,`rgba(${col},0)`);q.fillStyle=h;q.fillRect(0,0,96,96)}
+  const o=c.globalAlpha,m=c.globalCompositeOperation;c.globalAlpha=o*a;c.globalCompositeOperation='lighter';c.drawImage(g,x-r,y-r,r*2,r*2);c.globalAlpha=o;c.globalCompositeOperation=m}
+function pic(i,x,y,w,rot=0,a=1,ax=.5,ay=.5,h){if(!ok(i))return;h=h||w*i.naturalHeight/i.naturalWidth;cx.save();cx.globalAlpha*=a;cx.translate(x,y);if(rot)cx.rotate(rot);cx.drawImage(i,-w*ax,-h*ay,w,h);cx.restore()}
+function shade(x,y,w,h,a=.4){cx.save();cx.translate(x,y);cx.scale(w,h);const g=cx.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,`rgba(14,6,40,${a})`);g.addColorStop(1,'rgba(14,6,40,0)');cx.fillStyle=g;cx.fillRect(-1,-1,2,2);cx.restore()}
+/* a living flame: root at x,y, height h */
+function flame(x,y,h,ph,a=1){const e=G?G.el:0;cx.save();cx.globalAlpha*=a;cx.translate(x,y);for(let k=0;k<2;k++){const s=k?.56:1,H_=h*s*(1+.09*Math.sin(e*11+ph)+.06*Math.sin(e*17+ph*2)),w=h*.30*s,sw=Math.sin(e*7+ph)*h*.09;const g=cx.createLinearGradient(0,0,0,-H_);if(k){g.addColorStop(0,'#fffbe0');g.addColorStop(.6,'#ffe06a');g.addColorStop(1,'rgba(255,200,60,.5)')}else{g.addColorStop(0,'#ffcf3a');g.addColorStop(.45,'#ff9420');g.addColorStop(1,'rgba(255,70,20,.35)')}
+  cx.fillStyle=g;cx.beginPath();cx.moveTo(0,h*.10*s);cx.bezierCurveTo(w*1.25,h*.08*s,w*.95,-H_*.42,sw,-H_);cx.bezierCurveTo(-w*.70,-H_*.46,-w*1.25,h*.04*s,0,h*.10*s);cx.fill()}cx.restore()}
+function rr(x,y,w,h,r){cx.beginPath();cx.roundRect?cx.roundRect(x,y,w,h,r):cx.rect(x,y,w,h)}
+function txt(s,x,y,px,fill,st='#2a0d3a',max,al='center'){cx.font=`800 ${px}px ${FONT}`;cx.textAlign=al;cx.textBaseline='middle';cx.lineJoin='round';if(st){cx.lineWidth=Math.max(3,px*.20);cx.strokeStyle=st;max?cx.strokeText(s,x,y,max):cx.strokeText(s,x,y)}cx.fillStyle=fill;max?cx.fillText(s,x,y,max):cx.fillText(s,x,y)}
+/* effects. All positions are screen pixels, sizes follow U */
+function later(s,fn){G.q.push({t:s,fn})}
+function popup(X,Y,s,c,px=26,f){G.pops.push({x:cl(X,60*U,W-60*U),y:Y,s,c,k:0,px,f})}
+function burst(X,Y,c,n=18,sp=1){for(let i=0;i<n;i++){const a=Math.random()*6.283,s=rnd(60,330)*sp;G.parts.push({x:X,y:Y,vx:Math.cos(a)*s*U,vy:(Math.sin(a)*s-60)*U,l:rnd(.6,1.1),c,r:rnd(5,12)*U,g:420,t:0})}}
+function shards(X,Y,img,n,sz,sp=1){for(let i=0;i<n;i++){const a=i/n*6.283+rnd(-.3,.3),s=rnd(120,340)*sp;G.parts.push({x:X+Math.cos(a)*14*U,y:Y+Math.sin(a)*14*U,vx:Math.cos(a)*s*U,vy:(Math.sin(a)*s-150)*U,l:rnd(.9,1.35),img,f:i%3,r:rnd(.55,1.1)*sz*U,g:820,t:1,ro:rnd(0,6),vr:rnd(-7,7)})}}
+function ring(X,Y,r,c){G.rings.push({x:X,y:Y,r:r*U,c,k:0})}
+function fireworks(X,Y){const c=['255,211,90','255,107,214','127,227,255','157,255,176','255,255,255'][Math.random()*5|0];for(let i=0;i<34;i++){const a=i/34*6.283,s=rnd(150,260);G.parts.push({x:X,y:Y,vx:Math.cos(a)*s*U,vy:Math.sin(a)*s*U,l:rnd(.9,1.3),c,r:rnd(5,9)*U,g:130,t:0,dr:1.8})}G.parts.push({x:X,y:Y,vx:0,vy:0,l:.5,c:'255,255,255',r:60*U,g:0,t:0});tone(900+Math.random()*600,.08,'sine',.04);noise(.25,.05,1500)}
+function show(n,t0=0){for(let k=0;k<n;k++)later(t0+k*.13,()=>fireworks(W*rnd(.12,.88),H*rnd(.12,.45)))}
+function say(m,s=2){G.msg=m;G.msgT=s;G.msgK=0}
+function fxStep(dt){G.el+=dt;if(G.flash>0)G.flash=Math.max(0,G.flash-dt*3);if(G.shake>0)G.shake=Math.max(0,G.shake-dt*2);if(G.big){G.big.k+=dt;if(G.big.k>1.5)G.big=null}G.msgK+=dt;if(G.msgT>0){G.msgT-=dt;if(G.msgT<=0)G.msg=null}
+  for(const p of G.parts){if(p.dr){const f=Math.exp(-p.dr*dt);p.vx*=f;p.vy*=f}p.vy+=p.g*U*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.l-=dt;if(p.vr)p.ro+=p.vr*dt}if(G.parts.length>420)G.parts.splice(0,G.parts.length-420);G.parts=G.parts.filter(p=>p.l>0);
+  for(const p of G.pops)p.k+=dt;G.pops=G.pops.filter(p=>p.k<1.15);for(const p of G.rings)p.k+=dt*2.4;G.rings=G.rings.filter(p=>p.k<1);
+  const Q=G.q;for(const q of Q)q.t-=dt;G.q=Q.filter(q=>q.t>0);for(const q of Q)if(q.t<=0)q.fn()}
+function drawFx(){for(const p of G.rings){cx.globalAlpha=(1-p.k)*.9;cx.strokeStyle=`rgb(${p.c})`;cx.lineWidth=9*U*(1-p.k)+1;cx.beginPath();cx.arc(p.x,p.y,p.r*(.4+1.5*(1-(1-p.k)*(1-p.k))),0,6.283);cx.stroke()}cx.globalAlpha=1;
+  for(const p of G.parts){const a=cl(p.l*1.8);if(p.t===1){if(!ok(p.img))continue;const w=p.img.naturalWidth/3,h=p.img.naturalHeight,s=p.r/w;cx.save();cx.globalAlpha=a;cx.translate(p.x,p.y);cx.rotate(p.ro);cx.drawImage(p.img,p.f*w,0,w,h,-w*s/2,-h*s/2,w*s,h*s);cx.restore()}else glow(cx,p.x,p.y,p.r*(.6+.8*a),p.c,a)}cx.globalAlpha=1}
+function drawWords(){for(const p of G.pops){const s=backO(p.k*5),a=1-cl((p.k-.7)/.45);cx.globalAlpha=a;cx.save();cx.translate(p.f?p.f():p.x,p.y-p.k*46*U);cx.scale(s,s);txt(p.s,0,0,Math.max(17,p.px*U),p.c);cx.restore()}cx.globalAlpha=1;
+  if(G.big){const k=G.big.k,s=backO(k*4.5),a=1-cl((k-1.1)/.4);cx.save();cx.globalAlpha=a;cx.translate(W/2,G.bigF?G.bigF():H*(G.bigY||.42));cx.scale(s,s);cx.rotate(-.03);const px=Math.max(26,46*U);const g=cx.createLinearGradient(0,-px*.55,0,px*.5);g.addColorStop(0,'#fffbd0');g.addColorStop(.55,'#ffd34a');g.addColorStop(1,'#ff8a1e');txt(G.big.txt,0,0,px,g,'#4a0f3a',W*.9);cx.restore()}}
+function drawMsg(y){if(!G.msg||(G.big&&G.bigF))return;const px=Math.max(16,19*U);cx.font=`800 ${px}px ${FONT}`;const max=Math.min(W-28,470*U),tw=Math.min(max,cx.measureText(G.msg).width+px*1.9),h=px*2.1,s=backO(G.msgK*5),a=cl(G.msgT*4);cx.save();cx.globalAlpha=a;cx.translate(W/2,y+h/2);cx.scale(s,s);rr(-tw/2,-h/2,tw,h,h/2);cx.fillStyle='rgba(38,14,62,.88)';cx.fill();cx.strokeStyle='#ffc94a';cx.lineWidth=2.5;cx.stroke();txt(G.msg,0,1,px,'#fff0c0',null,tw-px*1.2);cx.restore()}
+function paintBG(i){const k=i+'|'+W+'x'+H;if(BGC.k!==k){if(!ok(BGS[i]))return;const c=BGC.c||(BGC.c=document.createElement('canvas'));c.width=cv.width;c.height=cv.height;const q=c.getContext('2d'),im=BGS[i],s=Math.max(c.width/im.naturalWidth,c.height/im.naturalHeight),w=im.naturalWidth*s,h=im.naturalHeight*s;q.imageSmoothingQuality='high';q.drawImage(im,(c.width-w)/2,(c.height-h)*.72,w,h);BGC.k=k}cx.drawImage(BGC.c,-14,-14,W+28,H+28)}
+const live=()=>!!G&&!G.over&&!DK.isOpen();
+function doneKey(k){try{const p=JSON.parse(localStorage.getItem('storyquest')||'{}');p[k]=1;localStorage.setItem('storyquest',JSON.stringify(p))}catch(e){}}
+/* best score of every level, for the total at the end */
+function keepBest(key,n,v){let b={};try{b=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch(e){}b[n]=Math.max(b[n]||0,v);try{localStorage.setItem(key,JSON.stringify(b))}catch(e){}return Object.values(b).reduce((a,c)=>a+(+c||0),0)}
+/* ---------- the festival town: 24 lamps, four games, Mauna carries the flame (img/finale) ---------- */
+function tone(f,d=.15,type='sine',v=.15,slide=0){if(!SND||!ac())return;const o=AC.createOscillator(),g=AC.createGain(),n=AC.currentTime;o.type=type;o.frequency.setValueAtTime(f,n);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(40,f*slide),n+d);g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g);g.connect(master);o.start(n);o.stop(n+d+.02)}
+function noise(d=.2,v=.2,f=900){if(!SND||!ac())return;const n=AC.currentTime,b=AC.createBuffer(1,AC.sampleRate*d,AC.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=(Math.random()*2-1)*Math.pow(1-i/x.length,2);const s=AC.createBufferSource(),fl=AC.createBiquadFilter(),g=AC.createGain();fl.type='lowpass';fl.frequency.value=f;g.gain.value=v;s.buffer=b;s.connect(fl);fl.connect(g);g.connect(master);s.start(n)}
+const P_='img/finale/',YT_='img/yamuna-thali/',TN={},town=n=>TN[n]||(TN[n]=IMG(P_+'town_'+n+(WD?'w':'')+'.jpg')),DI=IMG('img/lamp-of-dharma/diya.webp'),MAU=IMG('img/cast/mauna_fly.webp'),MM={"l": [[0.7724, 0.7687, 20.8], [0.6054, 0.7218, 22.27], [0.3946, 0.7218, 22.27], [0.2276, 0.7687, 20.8], [0.1973, 0.8475, 18.72], [0.3639, 0.9148, 17.24], [0.6361, 0.9148, 17.24], [0.8027, 0.8475, 18.72], [0.0803, 0.5723, 21.91], [0.1922, 0.5723, 21.91], [0.8163, 0.5568, 21.97], [0.928, 0.5568, 21.97], [0.3967, 0.6556, 24.74], [0.6033, 0.6556, 24.74], [0.4094, 0.5828, 28.18], [0.5906, 0.5828, 28.18], [0.1005, 0.4837, 25.07], [0.2228, 0.4837, 25.07], [0.7777, 0.4998, 25.76], [0.8887, 0.4998, 25.76], [0.2151, 0.4185, 28.69], [0.7911, 0.4101, 28.79], [0.4104, 0.4367, 36.48], [0.5896, 0.4367, 36.48]], "r": [[0.5, 0.8079, 19.78], [0.7583, 0.8079, 19.78], [0.5, 0.9047, 17.51], [0.5, 0.731, 22.04]], "lw": [[0.5968, 0.8129, 21.09], [0.5374, 0.7615, 22.62], [0.4626, 0.7615, 22.62], [0.4032, 0.8129, 21.09], [0.3921, 0.8999, 18.91], [0.4514, 0.9746, 17.37], [0.5486, 0.9746, 17.37], [0.6079, 0.8999, 18.91], [0.3344, 0.752, 20.45], [0.6656, 0.752, 20.45], [0.2617, 0.7812, 20.39], [0.7383, 0.7812, 20.39], [0.1534, 0.7812, 20.39], [0.8466, 0.7812, 20.39], [0.4635, 0.6892, 25.21], [0.5365, 0.6892, 25.21], [0.4681, 0.6101, 28.81], [0.5319, 0.6101, 28.81], [0.3181, 0.555, 22.66], [0.3798, 0.555, 22.66], [0.6197, 0.5347, 22.75], [0.678, 0.5347, 22.75], [0.4687, 0.4458, 37.59], [0.5313, 0.4458, 37.59]], "rw": [[0.5, 0.8569, 20.01], [0.5919, 0.8569, 20.01], [0.5, 0.9643, 17.65], [0.5, 0.7722, 22.38]]},X=k=>TT(TX[k]);
+/* the lamps light from the front of the town to the temple */
+let WD=innerWidth>innerHeight*1.15,OFW=null,ONW=null;const ORN=[5,6,4,7,0,3,1,2,12,13,8,11,9,10,14,15,16,19,17,18,20,21,22,23];
+const ORW=[5,6,4,7,0,3,1,2,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],LP=i=>WD?MM.lw[ORW[i]]:MM.l[ORN[i]],SZ=()=>WD?[1500,844]:[702,1519];
+let TOTAL=24,state={quiz:{i:0,done:[]},days:[],match:[],rangoli:false,won:false};try{const s=JSON.parse(localStorage.getItem('deepavali-osh')||'null');if(s)state=Object.assign(state,s)}catch(e){}
+function save(){try{localStorage.setItem('deepavali-osh',JSON.stringify(state))}catch(e){}}
+const cntQ=()=>state.quiz.done.filter(Boolean).length,litCount=()=>cntQ()+state.days.length+state.match.length+(state.rangoli?1:0);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let G={el:0,parts:[],pops:[],rings:[],q:[],msg:null,msgT:0,msgK:0,big:null,bigY:.24,shake:0,flash:0,glow:0,lan:[],over:false},shown=litCount(),lampK=Array(24).fill(0).map((_,i)=>i<litCount()?1:0),fly=null,panel=null,S0=1,SX=0,SY=0,RG=null;
+try{const d=localStorage.getItem('deepavali-osh-rangoli');if(d&&state.rangoli){RG=new Image();RG.src=d}}catch(e){}
+let CO=null,CN=null;
+function layout(){const r=DK.fit(cv);W=r.W;H=r.H;DPR=r.D;U=Math.min(W/390,H/800);const wd=W>H*1.15;if(wd!==WD){WD=wd;for(const k in TN)delete TN[k];$('#hub')._l=0}const[iw,ih]=SZ();if(WD)U=Math.min(W/760,H/500);S0=Math.max(W/iw,H/ih);SX=(W-iw*S0)/2;SY=(H-ih*S0)*(WD?.7:.62);CO=CN=null;hubHTML();place()}
+addEventListener('resize',()=>{if(cv.isConnected)layout()});
+const at=p=>{const[w,h]=SZ();return[SX+p[0]*w*S0,SY+p[1]*h*S0]};
+function cache(im){if(!ok(im))return null;const c=document.createElement('canvas');c.width=cv.width;c.height=cv.height;const q=c.getContext('2d');q.scale(cv.width/W,cv.height/H);q.imageSmoothingQuality='high';q.drawImage(im,SX,SY,SZ()[0]*S0,SZ()[1]*S0);return c}
+/* ---------- the four places ---------- */
+const SPOTS=[['match',.795,.545,0,6],['days',.5,.335,0,5],['quiz',.205,.545,0,12],['rangoli',.5,.800,0,1]];
+const SI={quiz:'img/cast/ganak_think.webp',days:YT_+'i12.webp',match:'img/cast/mauna_fly.webp',rangoli:P_+'ic_rangoli.webp'};
+const SPW={match:[.80,.50],days:[.5,.30],quiz:[.20,.50],rangoli:[.5,.80]};
+const doneOf=k=>k==='quiz'?cntQ():k==='rangoli'?(state.rangoli?1:0):state[k].length;
+function hubHTML(){const h=$('#hub');if(!h)return;if(h._l===lang&&h.firstChild){h.querySelectorAll('.spot').forEach((b,i)=>{const[k,,,,n]=SPOTS[i];b.classList.toggle('dn',doneOf(k)>=n);b.querySelector('small').lastChild.textContent=doneOf(k)+' / '+n});return}h._l=lang;h.innerHTML=SPOTS.map(([k,,,,n])=>`<button type="button" class="spot${doneOf(k)>=n?' dn':''}" data-s="${k}"><span class="m"><img src="${SI[k]}" alt=""></span><span class="n">${X(k)}<small><img src="${YT_}i0.webp" alt="">${doneOf(k)} / ${n}</small></span></button>`).join('')+`<button type="button" id="jr"><img src="img/cast/mauna_fly.webp" alt="">${X('journey')}</button>`;
+ h.querySelectorAll('.spot').forEach(b=>b.onclick=()=>{ac();sfx.tap();openGame(b.dataset.s)});$('#jr').onclick=()=>{ac();sfx.swoosh();journey()};place()}
+function place(){const h=$('#hub');if(!h)return;h.querySelectorAll('.spot').forEach((b,i)=>{const[x,y]=at(WD?SPW[SPOTS[i][0]]:[SPOTS[i][1],SPOTS[i][2]]),w=58*Math.max(.72,U);b.style.left=cl(x,w+6,W-w-6)+'px';b.style.top=y+'px';b.style.setProperty('--k',WD?cl(U,.82,1.35):cl(U,.74,1.15))})}
+function hud(){const n=shown,h=$('#score'),s=`<span><img src="${YT_}i0.webp" alt=""><b>${n}</b> / 24</span>`;if(h._s!==s){h._s=s;h.innerHTML=s;if(n)h.firstChild.classList.add('w2-bump')}}
+/* ---------- lighting a lamp ---------- */
+function paint(){hud();hubHTML();lampsRow()}
+function lampPos(i){const p=LP(i),[x,y]=at(p);return[x,y,cl(20/p[2],.5,1.15)*U]}
+/* after a game sheet closes, Mauna flies from lamp to lamp and lights every new one */
+function sendMauna(){const n=litCount();if(fly||shown>=n||panel)return;const[x,y,s]=lampPos(shown);fly={x0:MX,y0:MY,x,y:y-26*s,k:0,i:shown,d:Math.max(.42,1.0-.1*(n-shown))};sfx.swoosh()}
+function landed(){const i=fly.i,[x,y,s]=lampPos(i);fly=null;shown=i+1;G.big=null;const n=shown;lampK[i]=.01;sfx.lamp(i);burst(x,y-14*s,'255,214,90',22,.7);ring(x,y-12*s,46,'255,220,130');DK.vib(20);hud();if(n<litCount())return sendMauna();hubHTML();
+ if(n===TOTAL){if(!state.won){state.won=true;save()}celebrate()}else{if(n%6===0){show(5,.1);G.flash=.25}say(X('left')(TOTAL-n),2.4)}}
+function celebrate(){sfx.win();G.flash=.7;$('#hub').classList.add('off');G.big={txt:X('winT'),k:-1.1};show(26,0);DK.vib([40,40,80,40,160]);later(4.4,()=>{$('#hub').classList.remove('off');DK.endScreen({stars:3,title:X('winT'),art:'img/celebrate.jpg',paras:[X('winP')],buttons:[{label:X('keep'),on:()=>{show(8,.2);later(2.6,()=>{if(!panel&&!DK.isOpen()&&window.WOWRegAsk)WOWRegAsk()})}},{label:X('again'),on:resetAll},{label:X('chow'),href:'chowka-bhara.html'}]})})}
+function resetAll(){state={quiz:{i:0,done:[]},days:[],match:[],rangoli:false,won:false};save();try{localStorage.removeItem('deepavali-osh-rangoli')}catch(e){}RG=null;shown=0;lampK.fill(0);fly=null;dayOrder=shuffle([0,1,2,3,4]);rightOrder=shuffle([0,1,2,3,4,5]);pick=null;close(1);$('#hub').classList.remove('off');paint();say(X('go'),3)}
+/* ---------- drawing ---------- */
+let MX=60,MY=200,MF=1,MR=0;
+function update(dt){fxStep(dt);if(DK.paused&&DK.paused())return;G.lt+=((shown/24)-G.lt)*Math.min(1,dt*2.2);for(let i=0;i<24;i++)lampK[i]+=((i<shown?1:0)-lampK[i])*Math.min(1,dt*5);
+ const px=MX,py=MY;if(fly){fly.k=Math.min(1,fly.k+dt/fly.d);const k=io(fly.k);MX=mix(fly.x0,fly.x,k);MY=mix(fly.y0,fly.y,k)-Math.sin(fly.k*3.1416)*90*U;if(Math.random()<.45)G.parts.push({x:MX+rnd(-6,6),y:MY+16*U,vx:rnd(-20,20),vy:rnd(10,50),l:rnd(.4,.8),c:'255,200,80',r:rnd(3,8)*U,g:0,t:0});if(fly.k>=1)landed()}
+ else{const e=G.el*.42,tx=W*(.5+.33*Math.sin(e)),ty=(WD?96:112)*U+34*Math.sin(e*2.1)*U+20;MX+=(tx-MX)*Math.min(1,dt*1.3);MY+=(ty-MY)*Math.min(1,dt*1.3)}
+ const vx=(MX-px)/Math.max(dt,.001);if(Math.abs(vx)>12)MF+=((vx<0?1:-1)-MF)*Math.min(1,dt*7);MR=cl((MY-py)/Math.max(dt,.001)/900,-.3,.3);
+ /* sky lanterns and fireworks grow with the light */
+ if(!RM&&G.lan.length<shown/2.2&&Math.random()<dt*.9)G.lan.push({x:rnd(.06,.94)*W,y:H*.36,v:rnd(9,17)*U,s:rnd(.45,1)*U,p:rnd(0,6)});for(const l of G.lan){l.y-=l.v*dt;l.x+=Math.sin(G.el*.5+l.p)*5*U*dt}G.lan=G.lan.filter(l=>l.y>-30);
+ if(!RM&&shown>=8&&!panel&&!DK.isOpen()&&Math.random()<dt*(shown/24)*.55)fireworks(W*rnd(.1,.9),H*rnd(.07,WD?.17:.24))}
+G.lt=shown/24;
+function lantern(l){const s=l.s,a=cl((H*.36-l.y)/40)*cl(l.y/50);glow(cx,l.x,l.y,34*s,'255,170,70',.7*a);cx.save();cx.globalAlpha=a;cx.translate(l.x,l.y);const g=cx.createLinearGradient(0,-15*s,0,13*s);g.addColorStop(0,'#d8451c');g.addColorStop(.6,'#ff9a30');g.addColorStop(1,'#ffe79a');cx.fillStyle=g;cx.beginPath();cx.moveTo(-8*s,13*s);cx.bezierCurveTo(-15*s,-2*s,-11*s,-16*s,0,-16*s);cx.bezierCurveTo(11*s,-16*s,15*s,-2*s,8*s,13*s);cx.closePath();cx.fill();cx.restore()}
+function draw(){if(!CO)CO=cache(town('off'));if(!CN)CN=cache(town('on'));cx.save();if(G.shake>0)cx.translate(Math.sin(G.el*61)*G.shake*6,0);cx.fillStyle='#0a0a34';cx.fillRect(0,0,W,H);if(CO)cx.drawImage(CO,0,0,W,H);const k=.10+.90*Math.pow(G.lt,.85);if(CN){cx.globalAlpha=k*(1-.03*Math.sin(G.el*3));cx.drawImage(CN,0,0,W,H);cx.globalAlpha=1}
+ for(let i=0;i<34;i++){const x=(i*97.3%100)/100*W,y=(i*53.7%100)/100*H*.19,a=.5+.5*Math.sin(G.el*(1+i%3*.4)+i*2);cx.fillStyle=`rgba(255,250,225,${.25+.6*a})`;const r=.8+(i%4)*.35;cx.beginPath();cx.arc(x,y,r,0,6.283);cx.fill()}
+ for(const l of G.lan)lantern(l);
+ /* their own rangoli lies in the courtyard */
+ if(RG&&ok(RG)){const[c,a,b,d]=(WD?MM.rw:MM.r).map(at),rx=(a[0]-c[0])*1.02,y0=d[1],y1=b[1];cx.save();cx.beginPath();cx.ellipse(c[0],(y0+y1)/2,rx,(y1-y0)/2,0,0,6.283);cx.clip();const n=40,ih=RG.naturalHeight,iw=RG.naturalWidth;for(let j=0;j<n;j++){const v=j/n,q=.90+.22*v,h=(y1-y0)/n;cx.drawImage(RG,0,v*ih,iw,ih/n,c[0]-rx*q,y0+h*j,rx*2*q,h+.8)}cx.fillStyle=`rgba(20,8,60,${.34*(1-k)})`;cx.fillRect(c[0]-rx*1.2,y0,rx*2.4,y1-y0);cx.restore()}
+ const L_=[...Array(24).keys()].sort((a,b)=>LP(b)[2]-LP(a)[2]);
+ for(const i of L_){const[x,y,s]=lampPos(i),a=lampK[i];if(a>.02){glow(cx,x,y-10*s,86*s*(.94+.06*Math.sin(G.el*6+i)),'255,176,70',.62*a);glow(cx,x,y+4*s,46*s,'255,220,130',.5*a)}const w=36*s,h=ok(DI)?w*DI.naturalHeight/DI.naturalWidth:w*.5;shade(x,y+3*s,20*s,7*s,.6);if(ok(DI)){cx.globalAlpha=1;cx.drawImage(DI,x-w/2,y-h+5*s,w,h);if(a<.95){cx.globalAlpha=.55*(1-a);cx.globalCompositeOperation='source-over';cx.fillStyle='#0c0838';cx.beginPath();cx.ellipse(x,y-h*.62+5*s,w*.5,h*.38,0,0,6.283);cx.fill();cx.globalAlpha=1}}if(a>.05)flame(x,y-h*.62+4*s,30*s*backO(a),i*1.7,1);
+  if(i===shown&&!fly&&!panel){const p=.5+.5*Math.sin(G.el*4);cx.strokeStyle=`rgba(255,224,130,${.35+.5*p})`;cx.lineWidth=2.5*U;cx.beginPath();cx.ellipse(x,y+1*s,(22+4*p)*s,(9+2*p)*s,0,0,6.283);cx.stroke()}}
+ /* Mauna with the flame */
+ if(ok(MAU)){const w=(fly?92:104)*U,h=w*MAU.naturalHeight/MAU.naturalWidth;glow(cx,MX,MY,w*.75,'255,200,110',.45);cx.save();cx.translate(MX,MY);cx.scale(Math.abs(MF)<.25?(MF<0?-.25:.25):MF,1);cx.rotate(-MR+Math.sin(G.el*5)*.05);cx.scale(1,1+Math.sin(G.el*9)*.035);cx.drawImage(MAU,-w/2,-h/2,w,h);cx.restore();flame(MX-MF*w*.06,MY+h*.62,(fly?26:18)*U,3);glow(cx,MX-MF*w*.06,MY+h*.55,30*U,'255,200,90',.8)}
+ drawFx();drawWords();if(!panel&&!DK.isOpen())drawMsg(H*(WD?.60:.648));if(G.flash>0){cx.fillStyle=`rgba(255,240,205,${G.flash*.6})`;cx.fillRect(0,0,W,H)}cx.restore()}
+let last=0;function loop(now){const dt=Math.min(.05,(now-last)/1000||0);last=now;update(dt);if(!panel||panel.k!=='journey')draw();requestAnimationFrame(loop)}
+/* ---------- game sheets ---------- */
+const el=h=>{const d=document.createElement('div');d.innerHTML=h;return d.firstElementChild},ICX='<svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" d="M14.500 5l-7 7 7 7"/></svg>';
+function openGame(k){close(1);const d=el(`<div class="fp" role="dialog" aria-label="${X(k)}"><div class="in"></div></div>`);$('.wrap').appendChild(d);panel={k,d,in:d.firstChild};$('#hub').classList.add('off');G.msg=null;({quiz:rQuiz,days:rDays,match:rMatch,rangoli:rRangoli})[k]();tone(520,.12,'triangle',.06,1.4)}
+function close(q){if(!panel)return;panel.d.remove();panel=null;const p=$('.pal');p&&p.remove();$('#hub').classList.remove('off');if(!q){hubHTML();later(.25,sendMauna)}}
+function shell(k,on,tot,cur,miss){return `<div class="fh"><button type="button" class="w2-ic bk" aria-label="${X('close')}">${ICX}</button><h2>${X(k)}</h2></div><div class="lr" role="img" aria-label="${on.filter(Boolean).length} / ${tot}">${Array.from({length:tot},(_,i)=>`<i class="${on[i]?'on':miss&&miss[i]?'no':''}${i===cur?' cur':''}"></i>`).join('')}</div>`}
+const host=(img,txt)=>`<div class="host"><img src="img/cast/${img}.webp" alt=""><p>${txt}</p></div>`;
+function put(h){const i=panel.in;i.innerHTML=h;i.scrollTop=0;$('.bk',i);i.querySelector('.bk').onclick=()=>{sfx.tap();close()}}
+function lampsRow(){}
+function friend(img,title,text,sad){const o=$('.pal');o&&o.remove();if(!panel)return;const p=el(`<div class="pal"><img src="img/cast/${img}.webp" alt=""><div><b>${title}</b>${text||''}</div></div>`);panel.d.appendChild(p);void p.offsetWidth;p.classList.add('on');clearTimeout(friend.t);friend.t=setTimeout(()=>p.classList.remove('on'),sad?1900:2300)}
+function sparkle(e){if(!e||RM)return;const r=e.getBoundingClientRect();for(let i=0;i<18;i++){const s=document.createElement('i'),a=Math.random()*6.283,d=40+Math.random()*90;s.style.cssText=`position:fixed;z-index:99;left:${r.left+r.width/2}px;top:${r.top+r.height/2}px;width:12px;height:12px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#fff,${['#ffd34a','#ff8a3a','#ff6ab0','#7dffb0'][i%4]} 50%,transparent 72%)`;document.body.appendChild(s);const an=s.animate([{transform:'translate(-50%,-50%) scale(1.4)',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d+30}px) scale(.2)`,opacity:0}],{duration:650+Math.random()*350,easing:'cubic-bezier(.1,.7,.4,1)'});an.onfinish=()=>s.remove()}}
+const cheerW=()=>X('cheers')[Math.random()*6|0];
+function good(e){sfx.right();sparkle(e);DK.vib(25)}function bad(e,img,txt){sfx.wrong();if(e){e.classList.remove('shk');void e.offsetWidth;e.classList.add('shk')}friend(img,X('oops'),txt,1)}
+/* quiz: Ganak asks. A question answered right on the first try lights a lamp; the missed ones can be tried again */
+function rQuiz(){const Q=QL[lang]||QL.en,i=state.quiz.i,D=state.quiz.done,miss=D.map(v=>v===false);
+ if(i>=12){const n=cntQ();put(shell('quiz',D,12,-1,miss)+host('ganak_cheer',cheerW())+`<div class="pc"><p class="q">${X('qdone')}</p><p class="ex">${X('qres')(n)}</p>${n<12?`<button type="button" class="w2-play r1">${X('qmiss')(12-n)}</button>`:''}<button type="button" class="${n<12?'w2-ghost':'w2-play'} r2">${X('close')}</button>${n===12?`<button type="button" class="w2-ghost r3">${X('again')}</button>`:''}</div>`);
+  const a=panel.in;$('.r2',a);a.querySelector('.r2').onclick=()=>close();const r1=a.querySelector('.r1');if(r1)r1.onclick=()=>{state.quiz.i=D.findIndex((v,k)=>!D[k]);save();rQuiz()};const r3=a.querySelector('.r3');if(r3)r3.onclick=()=>{state.quiz={i:0,done:[]};state.won=false;save();shown=Math.min(shown,litCount());hud();rQuiz()};return}
+ const[q,o,ans,ex]=Q[i];put(shell('quiz',D,12,i,miss)+host('ganak_think',X('qn')(i+1,12)+'<br>'+X('qh'))+`<div class="pc"><p class="q">${q}</p><div class="op">${o.map((t,k)=>`<button type="button" data-k="${k}"><b>${'ABCD'[k]}</b><span>${t}</span></button>`).join('')}</div><div class="fb"></div></div>`);
+ const a=panel.in,bs=[...a.querySelectorAll('.op button')];bs.forEach(b=>b.onclick=()=>{const k=+b.dataset.k,okk=k===ans;bs.forEach(x=>{x.disabled=true;if(+x.dataset.k===ans)x.classList.add('ok')});if(!okk)b.classList.add('bad');D[i]=okk;for(let z=0;z<i;z++)if(D[z]===undefined)D[z]=false;let nx=i+1;while(nx<12&&D[nx])nx++;state.quiz.i=nx;save();
+  const im=a.querySelector('.host img');im.src=`img/cast/ganak_${okk?'cheer':'point'}.webp`;a.querySelector('.host').classList.add('pop');a.querySelector('.host p').innerHTML=okk?`<b>${cheerW()}</b><br>${X('lit')}`:X('qread');if(okk){good(b);a.querySelectorAll('.lr i')[i].classList.add('on')}else sfx.wrong();
+  const f=a.querySelector('.fb');f.innerHTML=`<p class="ex"><b>${X(okk?'right':'wrong')}</b> ${ex}</p><button type="button" class="w2-play" style="margin-top:12px">${X(nx<12?'nq':'sr')}</button>`;f.querySelector('button').onclick=()=>{sfx.tap();rQuiz()};setTimeout(()=>a.scrollTo({top:a.scrollHeight,behavior:'smooth'}),60)})}
+/* five days: Chintu, tap in order */
+let dayOrder=shuffle([0,1,2,3,4]);const DI_=['img/samudra-manthan/pot.webp','img/archery/bow.webp',YT_+'i7.webp','img/samudra-manthan/cow.webp',YT_+'thali.webp'];
+function rDays(m){const D=DAYL[lang]||DAYL.en,n=state.days.length;put(shell('days',[0,1,2,3,4].map(i=>i<n),5,n)+host(n>=5?'chintu_jump':m||'chintu_sneaky',n>=5?X('ddone'):X('dh'))+`<div class="pc"><ol class="dy">${[0,1,2,3,4].map(k=>k<n?`<li class="on"><b>${k+1}</b><img src="${DI_[k]}" alt=""><div><strong>${D[k][0]}</strong><span>${D[k][1]}</span></div></li>`:'').join('')}</ol>${n<5?`<div class="dc">${dayOrder.filter(i=>!state.days.includes(i)).map(i=>`<button type="button" data-i="${i}"><img src="${DI_[i]}" alt="">${D[i][0]}</button>`).join('')}</div>`:`<button type="button" class="w2-play r2">${X('close')}</button><button type="button" class="w2-ghost r3">${X('again')}</button>`}</div>`);
+ const a=panel.in;a.querySelectorAll('.dc button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(i===n){good(b);state.days.push(i);save();rDays('chintu_jump');friend('chintu_jump',cheerW(),X('day')(i+1,D[i][0]));panel.in.scrollTo({top:0})}else bad(b,'chintu_confused',X('dno'))});
+ const r2=a.querySelector('.r2');if(r2){r2.onclick=()=>close();a.querySelector('.r3').onclick=()=>{state.days=[];state.won=false;dayOrder=shuffle([0,1,2,3,4]);save();shown=Math.min(shown,litCount());hud();rDays()}}}
+/* across India: Meera, tap a place then how they celebrate */
+let rightOrder=shuffle([0,1,2,3,4,5]),pick=null;const PC=['linear-gradient(180deg,#ff8a3a,#d9540c)','linear-gradient(180deg,#e8408a,#b01a60)','linear-gradient(180deg,#2f9af0,#1660b8)','linear-gradient(180deg,#2fbf8a,#0f8058)','linear-gradient(180deg,#e0405a,#a81a38)','linear-gradient(180deg,#8a63f0,#5a34c8)'];
+function rMatch(){const P=PAIRL[lang]||PAIRL.en,M=state.match,all=M.length===6;let g='';for(let k=0;k<6;k++){const r=rightOrder[k],L_=M.includes(k),R_=M.includes(r);g+=`<button type="button" class="l${L_?' dn':''}${pick===k?' sel':''}" data-l="${k}" ${L_?`disabled style="--c:${PC[k]}"`:''}>${P[k][0]}</button><button type="button" class="r${R_?' dn':''}" data-r="${r}" ${R_?`disabled style="--c:${PC[r]}"`:''}>${P[r][1]}</button>`}
+ const sc=panel.in.scrollTop;put(shell('match',[0,1,2,3,4,5].map(i=>i<M.length),6,M.length)+host(all?'meera_cheer':'meera_think',all?X('mdone'):X('mh'))+`<div class="pc"><div class="mt">${g}</div>${all?`<button type="button" class="w2-play r2">${X('close')}</button><button type="button" class="w2-ghost r3">${X('again')}</button>`:''}</div>`);panel.in.scrollTop=sc;const a=panel.in;
+ a.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{pick=+b.dataset.l;sfx.tap();a.querySelectorAll('[data-l]').forEach(x=>x.classList.toggle('sel',x===b))});
+ a.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{if(pick===null){friend('meera_shrug',X('wait'),X('mfirst'),1);sfx.tap();return}const r=+b.dataset.r;if(r===pick){good(b);M.push(r);pick=null;save();rMatch();friend('meera_thumbs',cheerW(),`${P[r][0]}: ${P[r][1]}`)}else bad(b,'meera_shock',X('mno'))});
+ const r2=a.querySelector('.r2');if(r2){r2.onclick=()=>close();a.querySelector('.r3').onclick=()=>{state.match=[];state.won=false;rightOrder=shuffle([0,1,2,3,4,5]);save();shown=Math.min(shown,litCount());hud();rMatch()}}}
+/* rangoli: coloured powder, eightfold */
+const COLORS=[["#fff6e6","Rice flour white"],["#ff9a1e","Marigold"],["#e8304f","Kumkum red"],["#2fb872","Leaf green"],["#ffd83a","Turmeric"],["#8a5cff","Violet"]];let color=COLORS[1][0],strokes=0,FL=null;
+function floor(q,w){if(!FL||FL.width!==w){FL=document.createElement('canvas');FL.width=FL.height=w;const c=FL.getContext('2d'),g=c.createRadialGradient(w/2,w*.42,w*.05,w/2,w/2,w*.55);g.addColorStop(0,'#6a3f5c');g.addColorStop(.7,'#4a2848');g.addColorStop(1,'#2e1636');c.fillStyle=g;c.fillRect(0,0,w,w);for(let i=0;i<5200;i++){c.fillStyle=Math.random()<.5?'rgba(255,220,200,.05)':'rgba(20,0,30,.10)';const r=Math.random()*w/220;c.beginPath();c.arc(Math.random()*w,Math.random()*w,r+.4,0,7);c.fill()}
+  c.strokeStyle='rgba(255,226,190,.16)';c.lineWidth=w/300;for(let k=0;k<8;k++){c.beginPath();c.moveTo(w/2,w/2);c.lineTo(w/2+Math.cos(k*Math.PI/4)*w,w/2+Math.sin(k*Math.PI/4)*w);c.stroke()}for(const r of[.12,.22,.32,.42]){c.beginPath();c.arc(w/2,w/2,w*r,0,7);c.stroke()}
+  for(let k=0;k<48;k++){const a=k/48*6.283,x=w/2+Math.cos(a)*w*.475,y=w/2+Math.sin(a)*w*.475;c.fillStyle=['#ff9a1e','#ffcf3a','#e8304f'][k%3];for(let j=0;j<7;j++){c.beginPath();c.arc(x+Math.cos(j*.9)*w*.009,y+Math.sin(j*.9)*w*.009,w*.0085,0,7);c.fill()}c.fillStyle='#fff0a0';c.beginPath();c.arc(x,y,w*.006,0,7);c.fill()}}q.drawImage(FL,0,0)}
+function seg(c,a,b,w){const m=w/2,d=Math.hypot(b.x-a.x,b.y-a.y),n=Math.max(1,Math.ceil(d/(w/160)));for(let k=0;k<8;k++)for(const s of[1,-1]){c.save();c.translate(m,m);c.rotate(k*Math.PI/4);c.scale(s,1);c.strokeStyle='rgba(20,0,30,.28)';c.lineWidth=w/46;c.lineCap='round';c.beginPath();c.moveTo(a.x-m,a.y-m+w/260);c.lineTo(b.x-m,b.y-m+w/260);c.stroke();c.strokeStyle=color;c.lineWidth=w/56;c.beginPath();c.moveTo(a.x-m,a.y-m);c.lineTo(b.x-m,b.y-m);c.stroke();c.restore()}
+ /* grains of powder */
+ for(let i=0;i<n;i++){const t=i/n,x=a.x+(b.x-a.x)*t-m,y=a.y+(b.y-a.y)*t-m,o=(Math.random()-.5)*w/38,p=(Math.random()-.5)*w/38,r=w/420*(1+Math.random()*1.6),li=Math.random()<.5;for(let k=0;k<8;k++)for(const s of[1,-1]){const an=k*Math.PI/4,X_=(x+o)*s,Y_=y+p,co=Math.cos(an),si=Math.sin(an);c.fillStyle=li?'rgba(255,255,255,.55)':color;c.beginPath();c.arc(m+X_*co-Y_*si,m+X_*si+Y_*co,r,0,7);c.fill()}}}
+function rRangoli(){strokes=0;put(shell('rangoli',[state.rangoli],1,0)+`<div class="rg"><p class="fc">${X('rh')}</p><div class="bd"><canvas aria-label="${X('rangoli')}"></canvas></div><div class="sw">${COLORS.map(c=>`<button type="button" style="--c:${c[0]}" data-c="${c[0]}" aria-label="${c[1]}" aria-pressed="${c[0]===color}"></button>`).join('')}</div><div class="rb"><button type="button" class="w2-ghost cr">${X('clear')}</button><button type="button" class="w2-play dn">${X('done')}</button></div><p class="fc ft"></p></div>`);
+ const a=panel.in,c=a.querySelector('canvas'),w=c.width=c.height=Math.round(Math.min(900,c.getBoundingClientRect().width*Math.min(2,devicePixelRatio||1)))||600,q=c.getContext('2d');floor(q,w);let on=null;const F=X('facts');let fi=0;const ft=()=>{const e=a.querySelector('.ft');if(e){e.innerHTML=F[fi++%F.length];setTimeout(()=>{if(panel&&e.isConnected)ft()},4200)}};ft();
+ const pos=e=>{const r=c.getBoundingClientRect();return{x:(e.clientX-r.left)*w/r.width,y:(e.clientY-r.top)*w/r.height}};c.onpointerdown=e=>{e.preventDefault();ac();on=pos(e);try{c.setPointerCapture(e.pointerId)}catch(_){}seg(q,on,{x:on.x+.1,y:on.y},w)};c.onpointermove=e=>{if(!on)return;const p=pos(e);if(Math.hypot(p.x-on.x,p.y-on.y)<w/200)return;seg(q,on,p,w);on=p};c.onpointerup=c.onpointercancel=()=>{if(on){strokes++;sfx.pluck()}on=null};
+ a.querySelectorAll('.sw button').forEach(b=>b.onclick=()=>{color=b.dataset.c;sfx.tap();a.querySelectorAll('.sw button').forEach(x=>x.setAttribute('aria-pressed',x===b))});a.querySelector('.cr').onclick=()=>{floor(q,w);strokes=0;sfx.tap()};
+ a.querySelector('.dn').onclick=()=>{if(strokes<3){friend('meera_shrug',X('almost'),X('rmore'),1);sfx.wrong();return}const s=document.createElement('canvas');s.width=s.height=360;s.getContext('2d').drawImage(c,0,0,360,360);const u=s.toDataURL('image/jpeg',.8);RG=new Image();RG.src=u;try{localStorage.setItem('deepavali-osh-rangoli',u)}catch(e){}good(c);const nw=!state.rangoli;state.rangoli=true;save();friend('meera_cheer',nw?cheerW():X('nice'),X(nw?'rok':'rold'));a.querySelector('.lr i').classList.add('on');const pn=panel;setTimeout(()=>{if(panel===pn)close()},1900)}}
+/* ---------- Mauna's journey: four story pictures ---------- */
+function journey(then){close(1);let i=0,t=0;const d=el('<div class="fp jy" role="dialog"></div>');$('.wrap').appendChild(d);panel={k:'journey',d,in:d};$('#hub').classList.add('off');
+ function end(){clearTimeout(t);close(1);hubHTML();then&&then();later(.3,sendMauna)}
+ function go(n){i=n;if(!panel||panel.d!==d)return;const[im,h,p,f]=SLIDES[i];d.innerHTML=`<div class="pn"><i style="background-image:url(${P_+im}.jpg);--a:${['54%','4%','20%','72%'][i]};--b:${['80%','26%','60%','99%'][i]}"></i></div>${f?`<img class="ow" src="img/cast/mauna_fly.webp" alt="" style="--m0:${f>0?'70px':'-70px'};--m1:${f>0?'-34px':'34px'};${f<0?'transform:translate(-50%,-50%) scaleX(-1)':''}">`:''}<button type="button" class="w2-lnk sk">${X('skip')}</button><div class="cp"><h3>${TT(h)}</h3><p>${TT(p)}</p><div class="dt">${SLIDES.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</div><button type="button" class="w2-play">${X(i<3?'next':'play')}</button></div>`;d.querySelector('.sk').onclick=()=>{sfx.tap();end()};d.querySelector('.w2-play').onclick=()=>{sfx.tap();i<3?go(i+1):end()};sfx.swoosh()}
+ go(0)}
+/* ---------- start ---------- */
+function begin(){$('#hub').classList.remove('off');let seen=0;try{seen=localStorage.getItem('deepavali-osh-journey')}catch(e){}if(SND)setMusic(true);const hi=()=>{say(X('go'),3.4);sendMauna()};if(!seen&&!litCount()){try{localStorage.setItem('deepavali-osh-journey','1')}catch(e){}journey(hi)}else hi()}
+function start(){close(1);$('#hub').classList.add('off');DK.startScreen({title:X('title'),paras:X('st'),how:X('how'),play:begin})}
+function applyLang(){document.documentElement.lang=lang;$('#t-title').textContent=X('title');$('#t-eyebrow').textContent=X('eyebrow');document.title=X('title')+' · World of Wonders';document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));paint()}
+document.querySelectorAll('.top [data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem('sq_lang',lang)}catch(e){}applyLang();if($('.w2-poster'))start();else if(panel&&panel.k!=='journey')openGame(panel.k)});
+$('#sound').onclick=()=>{SND=!SND;$('#sound').setAttribute('aria-pressed',SND);if(master)master.gain.value=SND?.9:0;if(AC)setMusic(SND);else try{localStorage.setItem('deepavali-osh-music',SND?'1':'0')}catch(e){}};
+$('#newgame').onclick=resetAll;
+document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidden)AC.suspend();else AC.resume()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&panel&&!DK.isOpen())close()});
+layout();applyLang();start();requestAnimationFrame(loop);
 </script>
-
 <footer class="wow-foot"><div class="wf-in">
 <a class="wf-brand" href="index.html"><img src="img/wow_logo.png" alt=""><span><b>World of Wonders Studio</b><small>Music · Stories · Creation · Inspiration</small></span></a>
 <nav class="wf-links"><a href="index.html">Home</a> · <a href="index.html#deepavali">Deepavali</a> · <a href="vedic-maths/">Vedic Maths</a> · <a href="privacy.html">Privacy</a> · <a href="contact.html">Contact</a> · <a href="https://www.youtube.com/@WorldofWondersstudio" target="_blank" rel="noopener">YouTube</a></nav>
