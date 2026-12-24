@@ -1,15 +1,37 @@
-# Keeps the Kitty Party app's free online storage awake (free projects sleep after 7 quiet days).
+# Keeps both Kitty Party apps' free online storage awake.
+# Supabase pauses a free project unless it gets a few database requests every day,
+# so this runs four times a day and makes three small read-only requests to each app.
 name: Kitty app keep-alive
 on:
   schedule:
-    - cron: '17 3 */3 * *'
+    - cron: '23 1,7,13,19 * * *'
   workflow_dispatch:
+permissions: {}
 jobs:
   ping:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - app: circle app (/kitty)
+            url: https://ugqorbrtltzhqkesidls.supabase.co/rest/v1/rpc/ping
+            key: sb_publishable__a6A1fXedPo8eK-c3kqchw__YPbbCp7
+            body: '{}'
+          - app: public app (/circle)
+            url: https://rdbfnpwrhbgsebvzcjrj.supabase.co/rest/v1/rpc/circle_name
+            key: sb_publishable_-NUr_xDtlqBy4SanJcrsyQ_QXztRFD-
+            body: '{"cid":"TESTZZ"}'
     steps:
       - name: Wake the storage
+        env:
+          URL: ${{ matrix.url }}
+          KEY: ${{ matrix.key }}
+          BODY: ${{ matrix.body }}
         run: |
-          curl -sf -X POST "https://ugqorbrtltzhqkesidls.supabase.co/rest/v1/rpc/ping" \
-            -H "apikey: sb_publishable__a6A1fXedPo8eK-c3kqchw__YPbbCp7" \
-            -H "Content-Type: application/json" -d '{}'
+          for i in 1 2 3; do
+            curl -sS --fail-with-body --max-time 60 --retry 4 --retry-delay 15 --retry-all-errors \
+              -X POST "$URL" -H "apikey: $KEY" -H "Content-Type: application/json" -d "$BODY"
+            sleep 5
+          done
