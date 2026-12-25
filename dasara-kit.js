@@ -72,7 +72,7 @@ var AC=null,master=null,sfxBus=null,musicBus=null,soundOn=true;
 try{soundOn=localStorage.getItem('dk-sound')!=='0'}catch(e){}
 function ac(){
   if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=soundOn?1:0;master.connect(AC.destination);
-    sfxBus=AC.createGain();sfxBus.gain.value=.9;sfxBus.connect(master);musicBus=AC.createGain();musicBus.gain.value=.55;musicBus.connect(master)}catch(e){AC=null}}
+    sfxBus=AC.createGain();sfxBus.gain.value=1.6;sfxBus.connect(master);musicBus=AC.createGain();musicBus.gain.value=.55;musicBus.connect(master)}catch(e){AC=null}}
   if(AC&&AC.state==='suspended')AC.resume();return AC;
 }
 DK.ac=ac;
