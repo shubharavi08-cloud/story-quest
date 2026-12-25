@@ -28,11 +28,11 @@ body{background:linear-gradient(rgba(18,10,40,.8),rgba(18,10,40,.94)),url(img/ay
 .toast2.on{transform:none;opacity:1}.toast2 b{color:#ffd35a}.toast2.good{border-color:rgba(140,230,140,.55)}.toast2.bad{border-color:rgba(255,120,110,.6)}
 #hud{margin-bottom:10px}
 </style>
-<script src="dasara-kit.js?v=6"></script>
-<script src="ayy-kit.js?v=10"></script><script src="ayy-game.js?v=1"></script>
+<script src="dasara-kit.js?v=7"></script>
+<script src="ayy-kit.js?v=11"></script><script src="ayy-game.js?v=1"></script>
 <script>window.W2={"key": "sabari-yatra-stages", "poster": "img/sabari-yatra/poster.jpg", "bg": "img/sabari-yatra/poster.jpg", "focus": "50% 60%", "tall": 1, "ar": "480/880", "icons": ["img/pandalam-palace/hand.webp", "img/lotus-pond/diya.webp", "img/sabari-yatra/rock1.webp"], "hero": [["img/pilgrim/cheer.webp", "left:calc(50% - min(33vw,140px));top:13%;width:min(66vw,280px);filter:drop-shadow(0 18px 18px #0008)", "w2-float"]], "hook": {"en": "Run the old forest path to Sabarimala. Dodge, collect lamps and climb the 18 steps!", "kn": "ಶಬರಿಮಲೆಯ ಹಳೆಯ ಕಾಡು ದಾರಿಯಲ್ಲಿ ಓಡಿ. ದೀಪ ಸಂಗ್ರಹಿಸಿ, ಹದಿನೆಂಟು ಮೆಟ್ಟಿಲು ಹತ್ತಿ!", "ta": "சபரிமலையின் பழைய காட்டுப் பாதையில் ஓடுங்கள். விளக்குகள் சேகரித்து 18 படி ஏறுங்கள்!", "te": "శబరిమల పాత అడవి దారిలో పరుగెత్తండి. దీపాలు సేకరించి 18 మెట్లు ఎక్కండి!"}};if(innerWidth/innerHeight>=1.2)delete W2.tall</script>
 <script src="wow2.js?v=1"></script>
-<script src="wow2-map.js?v=1"></script>
+<script src="wow2-map.js?v=2"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Sabarimala Yatra","url":"https://worldofwondersstudio.com/sabari-yatra.html","genre":["Educational","Runner"],"gamePlatform":"Web browser","inLanguage":["en","kn","ta","te"],"isAccessibleForFree":true,"audience":{"@type":"Audience","audienceType":"Children and families"},"isPartOf":{"@type":"CreativeWorkSeries","name":"Ayyappa season games"},"publisher":{"@id":"https://worldofwondersstudio.com/#org"}}</script>
 <script>window.WOW_REG_LATER=1</script><script src="reg.js?v=3"></script>
 <link rel="stylesheet" href="/cursor-wow.css?v=6"><style>.w2 .hud{flex-wrap:nowrap!important}.w2 .hud span{white-space:nowrap}.w2 .hud img+img{margin-left:-6px}.wc-a img{filter:drop-shadow(0 6px 8px #0007)}</style></head>
@@ -47,7 +47,7 @@ body{background:linear-gradient(rgba(18,10,40,.8),rgba(18,10,40,.94)),url(img/ay
 </header>
 <main class="wrap">
  <div class="hud" id="hud"></div>
- <div class="stage"><canvas id="cv" width="480" height="760" aria-label="A forest path seen from above. Our swami walks up the path to Sabarimala. Tap the left or right side, or swipe, to move between three lanes. Collect lamps and bells, and keep away from thorns, rocks and logs."></canvas></div>
+ <div class="stage"><canvas id="cv" width="480" height="760" aria-label="A forest path seen from above. Our pilgrim walks up the path to Sabarimala. Tap the left or right side, or swipe, to move between three lanes. Collect lamps and bells, and keep away from thorns, rocks and logs."></canvas></div>
  <div class="toast2" id="tip" aria-live="polite"></div>
 </main>
 <p class="by">A game by <a href="https://www.youtube.com/@WorldofWondersstudio" target="_blank" rel="noopener">World of Wonders</a> Studio · for the Sabarimala season · Swamiye Sharanam Ayyappa</p>
@@ -58,19 +58,19 @@ const L={
  eyebrow:{en:'Ayyappa season game',kn:'ಅಯ್ಯಪ್ಪ ಸೀಸನ್ ಆಟ',ta:'ஐயப்பன் சீசன் விளையாட்டு',te:'అయ్యప్ప సీజన్ ఆట'},
  title:{en:'Sabarimala Yatra',kn:'ಶಬರಿಮಲೆ ಯಾತ್ರೆ',ta:'சபரிமலை யாத்திரை',te:'శబరిమల యాత్ర'},
  storyT:{en:'The old forest path',kn:'ಹಳೆಯ ಕಾಡು ದಾರಿ',ta:'பழைய காட்டுப் பாதை',te:'పాత అడవి దారి'},
- story:{en:['After the vratham, the swami ties his <b>Irumudi</b>, puts it on his head and sets out for <b>Sabarimala</b>.','The old path, the <b>Peruvazhi</b>, goes from Erumeli through deep forest, over rivers and hills, to the <b>18 holy steps</b>. Walk it with him!'],
-  kn:['ವ್ರತ ಮುಗಿಸಿ ಸ್ವಾಮಿ <b>ಇರುಮುಡಿ</b> ಕಟ್ಟಿ, ತಲೆಯ ಮೇಲೆ ಹೊತ್ತು <b>ಶಬರಿಮಲೆ</b>ಗೆ ಹೊರಡುತ್ತಾನೆ.','ಹಳೆಯ ದಾರಿ <b>ಪೆರುವಳಿ</b> ಎರುಮೇಲಿಯಿಂದ ದಟ್ಟ ಕಾಡು, ನದಿ, ಬೆಟ್ಟಗಳನ್ನು ದಾಟಿ <b>ಹದಿನೆಂಟು ಮೆಟ್ಟಿಲು</b>ಗಳವರೆಗೆ ಹೋಗುತ್ತದೆ. ಅವನ ಜೊತೆ ನಡೆಯಿರಿ!'],
-  ta:['விரதம் முடிந்ததும் சாமி <b>இருமுடி</b> கட்டி, தலையில் சுமந்து <b>சபரிமலை</b>க்குப் புறப்படுகிறார்.','பழைய பாதையான <b>பெருவழி</b> எருமேலியிலிருந்து அடர்ந்த காடு, ஆறுகள், மலைகளைக் கடந்து <b>பதினெட்டாம் படி</b> வரை செல்கிறது. அவருடன் நடந்து செல்லுங்கள்!'],
-  te:['వ్రతం పూర్తయ్యాక స్వామి <b>ఇరుముడి</b> కట్టి, తలపై పెట్టుకుని <b>శబరిమల</b>కు బయలుదేరుతాడు.','పాత దారి <b>పెరువళి</b> ఎరుమేలి నుండి దట్టమైన అడవి, నదులు, కొండలు దాటి <b>పద్దెనిమిది పవిత్ర మెట్ల</b> వరకు వెళ్తుంది. అతనితో కలిసి నడవండి!']},
+ story:{en:['After keeping his vratham (days of prayer and simple living), the pilgrim ties his <b>Irumudi</b>, puts it on his head and sets out for <b>Sabarimala</b>.','The old path, the <b>Peruvazhi</b>, goes from Erumeli through deep forest, over rivers and hills, to the <b>18 holy steps</b>. Walk it with him!'],
+  kn:['ವ್ರತ ಮುಗಿಸಿ ಯಾತ್ರಿಕ ಸ್ವಾಮಿ <b>ಇರುಮುಡಿ</b> ಕಟ್ಟಿ, ತಲೆಯ ಮೇಲೆ ಹೊತ್ತು <b>ಶಬರಿಮಲೆ</b>ಗೆ ಹೊರಡುತ್ತಾನೆ.','ಹಳೆಯ ದಾರಿ <b>ಪೆರುವಳಿ</b> ಎರುಮೇಲಿಯಿಂದ ದಟ್ಟ ಕಾಡು, ನದಿ, ಬೆಟ್ಟಗಳನ್ನು ದಾಟಿ <b>ಹದಿನೆಂಟು ಮೆಟ್ಟಿಲು</b>ಗಳವರೆಗೆ ಹೋಗುತ್ತದೆ. ಅವನ ಜೊತೆ ನಡೆಯಿರಿ!'],
+  ta:['விரதம் முடிந்ததும் யாத்ரீக சாமி <b>இருமுடி</b> கட்டி, தலையில் சுமந்து <b>சபரிமலை</b>க்குப் புறப்படுகிறார்.','பழைய பாதையான <b>பெருவழி</b> எருமேலியிலிருந்து அடர்ந்த காடு, ஆறுகள், மலைகளைக் கடந்து <b>பதினெட்டாம் படி</b> வரை செல்கிறது. அவருடன் நடந்து செல்லுங்கள்!'],
+  te:['వ్రతం పూర్తయ్యాక యాత్రిక స్వామి <b>ఇరుముడి</b> కట్టి, తలపై పెట్టుకుని <b>శబరిమల</b>కు బయలుదేరుతాడు.','పాత దారి <b>పెరువళి</b> ఎరుమేలి నుండి దట్టమైన అడవి, నదులు, కొండలు దాటి <b>పద్దెనిమిది పవిత్ర మెట్ల</b> వరకు వెళ్తుంది. అతనితో కలిసి నడవండి!']},
  how:{en:[['👆','Tap the left or right side (or swipe) to change lanes.'],['🪔','Collect lamps. Catch 3 bells in a row for a Sharanam bonus.'],['🌿','Keep away from thorns, rocks and logs. Bathe in the Pamba to get your strength back.']],
-  kn:[['👆','ದಾರಿ ಬದಲಿಸಲು ಎಡ ಅಥವಾ ಬಲ ಭಾಗ ಮುಟ್ಟಿ (ಅಥವಾ ಸರಿಸಿ).'],['🪔','ದೀಪಗಳನ್ನು ಸಂಗ್ರಹಿಸಿ. ಸತತ ಮೂರು ಗಂಟೆ ಹಿಡಿದರೆ ಶರಣಂ ಬಹುಮಾನ.'],['🌿','ಮುಳ್ಳು, ಕಲ್ಲು, ಮರದ ದಿಮ್ಮಿಗಳಿಂದ ದೂರವಿರಿ. ಪಂಪಾದಲ್ಲಿ ಸ್ನಾನ ಮಾಡಿದರೆ ಶಕ್ತಿ ಮರಳುತ್ತದೆ.']],
-  ta:[['👆','பாதை மாற இடது அல்லது வலது பக்கம் தட்டுங்கள் (அல்லது தேய்யுங்கள்).'],['🪔','விளக்குகளைச் சேகரியுங்கள். தொடர்ந்து 3 மணிகள் பிடித்தால் சரணம் பரிசு.'],['🌿','முள், கல், மரக்கட்டைகளைத் தவிருங்கள். பம்பையில் நீராடினால் சக்தி திரும்பும்.']],
-  te:[['👆','దారి మారడానికి ఎడమ లేదా కుడి వైపు తాకండి (లేదా స్వైప్ చేయండి).'],['🪔','దీపాలు సేకరించండి. వరుసగా 3 గంటలు పడితే శరణం బహుమతి.'],['🌿','ముళ్ళు, రాళ్ళు, దుంగలకు దూరంగా ఉండండి. పంబలో స్నానం చేస్తే శక్తి తిరిగి వస్తుంది.']]},
+  kn:[['👆','ದಾರಿ ಬದಲಿಸಲು ಎಡ ಅಥವಾ ಬಲ ಭಾಗ ಮುಟ್ಟಿ (ಅಥವಾ ಬೆರಳಿನಿಂದ ಸರಿಸಿ).'],['🪔','ದೀಪಗಳನ್ನು ಸಂಗ್ರಹಿಸಿ. ಸತತವಾಗಿ ಮೂರು ಗಂಟೆಗಳನ್ನು ಹಿಡಿದರೆ ಶರಣಂ ಬಹುಮಾನ.'],['🌿','ಮುಳ್ಳು, ಕಲ್ಲು, ಮರದ ದಿಮ್ಮಿಗಳಿಂದ ದೂರವಿರಿ. ಪಂಪಾದಲ್ಲಿ ಸ್ನಾನ ಮಾಡಿದರೆ ಶಕ್ತಿ ಮರಳುತ್ತದೆ.']],
+  ta:[['👆','பாதை மாற இடது அல்லது வலது பக்கம் தட்டுங்கள் (அல்லது விரலால் ஸ்வைப் செய்யுங்கள்).'],['🪔','விளக்குகளைச் சேகரியுங்கள். தொடர்ந்து 3 மணிகள் பிடித்தால் சரணம் பரிசு.'],['🌿','முள், கல், மரக்கட்டைகளைத் தவிருங்கள். பம்பையில் நீராடினால் சக்தி திரும்பும்.']],
+  te:[['👆','దారి మారడానికి ఎడమ లేదా కుడి వైపు తాకండి (లేదా స్వైప్ చేయండి).'],['🪔','దీపాలు సేకరించండి. వరుసగా 3 గంటలను పట్టుకుంటే శరణం బహుమతి.'],['🌿','ముళ్ళు, రాళ్ళు, దుంగలకు దూరంగా ఉండండి. పంబలో స్నానం చేస్తే శక్తి తిరిగి వస్తుంది.']]},
  go:{en:'Start the yatra 🙏',kn:'ಯಾತ್ರೆ ಶುರು 🙏',ta:'யாத்திரை தொடங்கு 🙏',te:'యాత్ర ప్రారంభం 🙏'},
  restT:{en:'Rest at the camp',kn:'ಶಿಬಿರದಲ್ಲಿ ವಿಶ್ರಾಂತಿ',ta:'முகாமில் ஓய்வு',te:'శిబిరంలో విశ్రాంతి'},
- rest:{en:'The path is hard, so the swamis rest, share food and chant together. Your strength is back. Start this part of the path again.',kn:'ದಾರಿ ಕಷ್ಟ, ಅದಕ್ಕೇ ಸ್ವಾಮಿಗಳು ವಿಶ್ರಮಿಸಿ, ಊಟ ಹಂಚಿಕೊಂಡು ಒಟ್ಟಿಗೆ ಭಜನೆ ಮಾಡುತ್ತಾರೆ. ನಿಮ್ಮ ಶಕ್ತಿ ಮರಳಿದೆ. ಈ ಭಾಗವನ್ನು ಮತ್ತೆ ಶುರು ಮಾಡಿ.',ta:'பாதை கடினம், அதனால் சாமிகள் ஓய்வெடுத்து, உணவைப் பகிர்ந்து, சேர்ந்து பஜனை பாடுகிறார்கள். உங்கள் சக்தி திரும்பியது. இந்தப் பகுதியை மீண்டும் தொடங்குங்கள்.',te:'దారి కష్టం, అందుకే స్వాములు విశ్రమించి, ఆహారం పంచుకుని, కలిసి భజన చేస్తారు. మీ శక్తి తిరిగి వచ్చింది. ఈ భాగాన్ని మళ్ళీ మొదలుపెట్టండి.'},
- cont:{en:'Walk on 🙏',kn:'ಮುಂದೆ ನಡೆ 🙏',ta:'தொடர்ந்து நட 🙏',te:'ముందుకు నడువు 🙏'},
- tapClimb:{en:'Tap to climb!',kn:'ಹತ್ತಲು ಮುಟ್ಟಿ!',ta:'ஏற தட்டுங்கள்!',te:'ఎక్కడానికి తాకండి!'},
+ rest:{en:'The path is hard, so the pilgrims rest, share food and chant together. Your strength is back. Start this part of the path again.',kn:'ದಾರಿ ಕಷ್ಟ, ಅದಕ್ಕೇ ಯಾತ್ರಿಕರು ವಿಶ್ರಮಿಸಿ, ಊಟ ಹಂಚಿಕೊಂಡು ಒಟ್ಟಿಗೆ ಭಜನೆ ಮಾಡುತ್ತಾರೆ. ನಿಮ್ಮ ಶಕ್ತಿ ಮರಳಿದೆ. ಈ ಭಾಗವನ್ನು ಮತ್ತೆ ಶುರು ಮಾಡಿ.',ta:'பாதை கடினம், அதனால் யாத்ரீகர்கள் ஓய்வெடுத்து, உணவைப் பகிர்ந்து, சேர்ந்து பஜனை பாடுகிறார்கள். உங்கள் சக்தி திரும்பியது. இந்தப் பகுதியை மீண்டும் தொடங்குங்கள்.',te:'దారి కష్టం, అందుకే యాత్రికులు విశ్రమించి, ఆహారం పంచుకుని, కలిసి భజన చేస్తారు. మీ శక్తి తిరిగి వచ్చింది. ఈ భాగాన్ని మళ్ళీ మొదలుపెట్టండి.'},
+ cont:{en:'Walk on 🙏',kn:'ಮುಂದೆ ನಡೆಯಿರಿ 🙏',ta:'தொடர்ந்து நடங்கள் 🙏',te:'ముందుకు నడవండి 🙏'},
+ tapClimb:{en:'Tap to climb!',kn:'ಹತ್ತಲು ಮುಟ್ಟಿ!',ta:'ஏறத் தட்டுங்கள்!',te:'ఎక్కడానికి తాకండి!'},
  step:{en:'Step',kn:'ಮೆಟ್ಟಿಲು',ta:'படி',te:'మెట్టు'},
  sharanam:{en:'Swamiye Sharanam!',kn:'ಸ್ವಾಮಿಯೇ ಶರಣಂ!',ta:'சுவாமியே சரணம்!',te:'స్వామియే శరణం!'},
  pebble:{en:'Pebble picked up!',kn:'ಕಲ್ಲು ಸಿಕ್ಕಿತು!',ta:'கல் எடுத்தாயிற்று!',te:'రాయి దొరికింది!'},
@@ -79,39 +79,39 @@ const L={
  dip:{en:'Holy dip! Strength back',kn:'ಪವಿತ್ರ ಸ್ನಾನ! ಶಕ್ತಿ ಮರಳಿತು',ta:'புனித நீராடல்! சக்தி திரும்பியது',te:'పవిత్ర స్నానం! శక్తి తిరిగింది'},
  endT:{en:'You reached Sannidhanam!',kn:'ನೀವು ಸನ್ನಿಧಾನ ತಲುಪಿದಿರಿ!',ta:'நீங்கள் சன்னிதானம் அடைந்தீர்கள்!',te:'మీరు సన్నిధానం చేరుకున్నారు!'},
  lampsGot:{en:'Lamps collected',kn:'ಸಂಗ್ರಹಿಸಿದ ದೀಪಗಳು',ta:'சேகரித்த விளக்குகள்',te:'సేకరించిన దీపాలు'},
- endP:{en:'From Erumeli to the 18 steps, you walked the whole forest path. Tat Tvam Asi: "You are That," say the words above Swami\'s shrine.',kn:'ಎರುಮೇಲಿಯಿಂದ ಹದಿನೆಂಟು ಮೆಟ್ಟಿಲುಗಳವರೆಗೆ ಇಡೀ ಕಾಡು ದಾರಿ ನಡೆದಿರಿ. ಸ್ವಾಮಿಯ ಗುಡಿಯ ಮೇಲೆ ಬರೆದಿದೆ: ತತ್ ತ್ವಮ್ ಅಸಿ, "ಅದೇ ನೀನು".',ta:'எருமேலியிலிருந்து பதினெட்டாம் படி வரை முழு காட்டுப் பாதையையும் நடந்தீர்கள். சுவாமியின் சன்னதி மேல் எழுதியிருப்பது: தத் த்வம் அஸி, "அது நீயே".',te:'ఎరుమేలి నుండి పద్దెనిమిది మెట్ల వరకు మొత్తం అడవి దారి నడిచారు. స్వామి సన్నిధి పైన రాసి ఉంది: తత్ త్వమ్ అసి, "అది నీవే".'},
- shareText:{en:'I walked the forest path to Sabarimala and climbed the 18 steps! Try it, Swamiye Sharanam:',kn:'ನಾನು ಶಬರಿಮಲೆಯ ಕಾಡು ದಾರಿ ನಡೆದು ಹದಿನೆಂಟು ಮೆಟ್ಟಿಲು ಹತ್ತಿದೆ! ನೀವೂ ಆಡಿ, ಸ್ವಾಮಿಯೇ ಶರಣಂ:',ta:'நான் சபரிமலை காட்டுப் பாதையில் நடந்து பதினெட்டாம் படி ஏறினேன்! நீங்களும் விளையாடுங்கள், சுவாமியே சரணம்:',te:'నేను శబరిమల అడవి దారి నడిచి పద్దెనిమిది మెట్లు ఎక్కాను! మీరూ ఆడండి, స్వామియే శరణం:'}
+ endP:{en:'From Erumeli to the 18 steps, you walked the whole forest path. Tat Tvam Asi: "You are That," say the words above Swami\'s shrine.',kn:'ಎರುಮೇಲಿಯಿಂದ ಹದಿನೆಂಟು ಮೆಟ್ಟಿಲುಗಳವರೆಗೆ ಇಡೀ ಕಾಡು ದಾರಿ ನಡೆದಿರಿ. ಸ್ವಾಮಿಯ ಗುಡಿಯ ಮೇಲೆ ಬರೆದಿದೆ: ತತ್ ತ್ವಮ್ ಅಸಿ, "ಅದೇ ನೀನು".',ta:'எருமேலியிலிருந்து பதினெட்டாம் படி வரை முழுக் காட்டுப் பாதையையும் நடந்தீர்கள். சுவாமியின் சன்னதி மேல் எழுதியிருப்பது: தத் த்வம் அஸி, "அது நீயே".',te:'ఎరుమేలి నుండి పద్దెనిమిది మెట్ల వరకు మొత్తం అడవి దారి నడిచారు. స్వామి సన్నిధి పైన రాసి ఉంది: తత్ త్వమ్ అసి, "అది నీవే".'},
+ shareText:{en:'I walked the forest path to Sabarimala and climbed the 18 steps! Try it, Swamiye Sharanam:',kn:'ನಾನು ಶಬರಿಮಲೆಯ ಕಾಡು ದಾರಿ ನಡೆದು ಹದಿನೆಂಟು ಮೆಟ್ಟಿಲು ಹತ್ತಿದೆ! ನೀವೂ ಆಡಿ, ಸ್ವಾಮಿಯೇ ಶರಣಂ:',ta:'நான் சபரிமலைக் காட்டுப் பாதையில் நடந்து பதினெட்டாம் படி ஏறினேன்! நீங்களும் விளையாடுங்கள், சுவாமியே சரணம்:',te:'నేను శబరిమల అడవి దారి నడిచి పద్దెనిమిది మెట్లు ఎక్కాను! మీరూ ఆడండి, స్వామియే శరణం:'}
 };
 /* the stops of the old forest path, in order (facts kept to what every pilgrim guide agrees on) */
 const STOPS=[
  {k:'erumeli',bg:'img/ayyappa/forest_walk.jpg',name:{en:'Erumeli',kn:'ಎರುಮೇಲಿ',ta:'எருமேலி',te:'ఎరుమేలి'},len:2300,spd:235,gap:230,obs:.45,pal:'morning',
   fact:{en:'Erumeli: the yatra begins. Pilgrims dance the Petta Thullal with colours and bow at the shrine of Vavar, Swami\'s friend.',kn:'ಎರುಮೇಲಿ: ಯಾತ್ರೆ ಇಲ್ಲಿಂದ ಶುರು. ಭಕ್ತರು ಬಣ್ಣ ಹಚ್ಚಿ ಪೇಟ್ಟ ತುಳ್ಳಲ್ ಕುಣಿಯುತ್ತಾರೆ, ಸ್ವಾಮಿಯ ಗೆಳೆಯ ವಾವರನ ಗುಡಿಗೆ ನಮಿಸುತ್ತಾರೆ.',ta:'எருமேலி: யாத்திரை இங்கே தொடங்குகிறது. பக்தர்கள் வண்ணம் பூசி பேட்டை துள்ளல் ஆடி, சுவாமியின் நண்பர் வாவர் சன்னதியில் வணங்குகிறார்கள்.',te:'ఎరుమేలి: యాత్ర ఇక్కడ మొదలవుతుంది. భక్తులు రంగులు పూసుకుని పేట్ట తుళ్ళల్ ఆడి, స్వామి స్నేహితుడు వావర్ మందిరంలో నమస్కరిస్తారు.'}},
  {k:'azhutha',bg:'img/ayyappa/stream.jpg',name:{en:'Azhutha river',kn:'ಅಳುತಾ ನದಿ',ta:'அழுதா நதி',te:'అళుతా నది'},len:2200,spd:240,gap:215,obs:.5,pal:'day',river:[.25,.4],pebble:.6,
-  fact:{en:'Azhutha river: take a dip and pick up one small pebble. You will carry it to Kallidumkunnu.',kn:'ಅಳುತಾ ನದಿ: ಸ್ನಾನ ಮಾಡಿ ಒಂದು ಸಣ್ಣ ಕಲ್ಲು ಎತ್ತಿಕೊಳ್ಳಿ. ಅದನ್ನು ಕಲ್ಲಿಡುಂಕುನ್ನಿಗೆ ಒಯ್ಯಬೇಕು.',ta:'அழுதா நதி: நீராடி ஒரு சிறிய கல்லை எடுங்கள். அதை கல்லிடும்குன்றுக்கு கொண்டு செல்ல வேண்டும்.',te:'అళుతా నది: స్నానం చేసి ఒక చిన్న రాయి తీసుకోండి. దాన్ని కల్లిడుంకున్నుకు తీసుకెళ్ళాలి.'}},
+  fact:{en:'Azhutha river: take a dip and pick up one small pebble. You will carry it to Kallidumkunnu.',kn:'ಅಳುತಾ ನದಿ: ಸ್ನಾನ ಮಾಡಿ ಒಂದು ಸಣ್ಣ ಕಲ್ಲು ಎತ್ತಿಕೊಳ್ಳಿ. ಅದನ್ನು ಕಲ್ಲಿಡುಂಕುನ್ನಿಗೆ ಒಯ್ಯಬೇಕು.',ta:'அழுதா நதி: நீராடி ஒரு சிறிய கல்லை எடுங்கள். அதைக் கல்லிடும்குன்றுக்குக் கொண்டு செல்ல வேண்டும்.',te:'అళుతా నది: స్నానం చేసి ఒక చిన్న రాయి తీసుకోండి. దాన్ని కల్లిడుంకున్నుకు తీసుకెళ్ళాలి.'}},
  {k:'karimala',bg:'img/ayyappa/forest_crowd.jpg',name:{en:'Karimala',kn:'ಕರಿಮಲೆ',ta:'கரிமலை',te:'కరిమల'},len:2700,spd:200,gap:200,obs:.62,pal:'noon',drop:220,
-  fact:{en:'Kallidumkunnu: the pebble is laid on the hill of stones. Then comes Karimala, the steepest climb of the forest path. Slowly, chanting, keep going!',kn:'ಕಲ್ಲಿಡುಂಕುನ್ನು: ಕಲ್ಲನ್ನು ಕಲ್ಲುಗಳ ಗುಡ್ಡದ ಮೇಲೆ ಇಡುತ್ತಾರೆ. ಆಮೇಲೆ ಕರಿಮಲೆ, ಕಾಡು ದಾರಿಯ ಅತ್ಯಂತ ಕಡಿದಾದ ಏರು. ನಿಧಾನವಾಗಿ, ಶರಣು ಹೇಳುತ್ತಾ ಮುಂದೆ ಸಾಗಿ!',ta:'கல்லிடும்குன்று: கல்லை கற்குவியலில் வைக்கிறார்கள். பிறகு கரிமலை, காட்டுப் பாதையின் மிகச் செங்குத்தான ஏற்றம். மெதுவாக, சரணம் சொல்லி முன்னேறுங்கள்!',te:'కల్లిడుంకున్ను: రాయిని రాళ్ల గుట్టపై పెడతారు. తర్వాత కరిమల, అడవి దారిలో అత్యంత నిటారైన ఎక్కుడు. నెమ్మదిగా, శరణం చెబుతూ ముందుకు సాగండి!'}},
+  fact:{en:'Kallidumkunnu: the pebble is laid on the hill of stones. Then comes Karimala, the steepest climb of the forest path. Slowly, chanting, keep going!',kn:'ಕಲ್ಲಿಡುಂಕುನ್ನು: ಕಲ್ಲನ್ನು ಕಲ್ಲುಗಳ ಗುಡ್ಡದ ಮೇಲೆ ಇಡುತ್ತಾರೆ. ಆಮೇಲೆ ಕರಿಮಲೆ, ಕಾಡು ದಾರಿಯ ಅತ್ಯಂತ ಕಡಿದಾದ ಏರು. ನಿಧಾನವಾಗಿ, ಶರಣು ಹೇಳುತ್ತಾ ಮುಂದೆ ಸಾಗಿ!',ta:'கல்லிடும்குன்று: கல்லைக் கற்குவியலில் வைக்கிறார்கள். பிறகு கரிமலை, காட்டுப் பாதையின் மிகச் செங்குத்தான ஏற்றம். மெதுவாக, சரணம் சொல்லி முன்னேறுங்கள்!',te:'కల్లిడుంకున్ను: రాయిని రాళ్ల గుట్టపై పెడతారు. తర్వాత కరిమల, అడవి దారిలో అత్యంత నిటారైన కొండ. నెమ్మదిగా, శరణం చెబుతూ ముందుకు సాగండి!'}},
  {k:'pamba',bg:'img/ayyappa/river_bath.jpg',name:{en:'Pamba',kn:'ಪಂಪಾ',ta:'பம்பை',te:'పంబ'},len:2100,spd:240,gap:215,obs:.5,pal:'afternoon',river:[.3,.5],dip:true,
   fact:{en:'Pamba: a holy dip in the river washes away the tiredness of the road. Bathe to get your strength back!',kn:'ಪಂಪಾ: ನದಿಯಲ್ಲಿ ಪವಿತ್ರ ಸ್ನಾನ ದಾರಿಯ ಆಯಾಸವನ್ನು ತೊಳೆಯುತ್ತದೆ. ಸ್ನಾನ ಮಾಡಿ ಶಕ್ತಿ ಪಡೆಯಿರಿ!',ta:'பம்பை: நதியில் புனித நீராடல் பயணக் களைப்பைக் கழுவுகிறது. நீராடி சக்தி பெறுங்கள்!',te:'పంబ: నదిలో పవిత్ర స్నానం దారి అలసటను కడిగేస్తుంది. స్నానం చేసి శక్తి పొందండి!'}},
  {k:'neelimala',bg:'img/ayyappa/hill_climb.jpg',name:{en:'Neelimala',kn:'ನೀಲಿಮಲೆ',ta:'நீலிமலை',te:'నీలిమల'},len:2500,spd:210,gap:190,obs:.66,pal:'dusk',
-  fact:{en:'Neelimala: the last big climb. The temple lamps are getting close.',kn:'ನೀಲಿಮಲೆ: ಕೊನೆಯ ದೊಡ್ಡ ಏರು. ದೇವಸ್ಥಾನದ ದೀಪಗಳು ಹತ್ತಿರವಾಗುತ್ತಿವೆ.',ta:'நீலிமலை: கடைசி பெரிய ஏற்றம். கோவில் விளக்குகள் அருகில் வருகின்றன.',te:'నీలిమల: చివరి పెద్ద ఎక్కుడు. ఆలయ దీపాలు దగ్గరవుతున్నాయి.'}},
+  fact:{en:'Neelimala: the last big climb. The temple lamps are getting close.',kn:'ನೀಲಿಮಲೆ: ಕೊನೆಯ ದೊಡ್ಡ ಏರು. ದೇವಸ್ಥಾನದ ದೀಪಗಳು ಹತ್ತಿರವಾಗುತ್ತಿವೆ.',ta:'நீலிமலை: கடைசி பெரிய ஏற்றம். கோவில் விளக்குகள் அருகில் வருகின்றன.',te:'నీలిమల: చివరి పెద్ద కొండ. ఆలయ దీపాలు దగ్గరవుతున్నాయి.'}},
  {k:'sharamkuthi',bg:'img/ayyappa/night_river.jpg',name:{en:'Sharamkuthi',kn:'ಶರಂಕುತ್ತಿ',ta:'சரம்குத்தி',te:'శరంకుత్తి'},len:1900,spd:230,gap:205,obs:.55,pal:'night',arrow:.55,
   fact:{en:'Sharamkuthi: pilgrims on their first yatra, the Kanni Swamis, leave an arrow here. Catch the golden arrow!',kn:'ಶರಂಕುತ್ತಿ: ಮೊದಲ ಬಾರಿ ಬರುವ ಕನ್ನಿ ಸ್ವಾಮಿಗಳು ಇಲ್ಲಿ ಒಂದು ಬಾಣ ಇಡುತ್ತಾರೆ. ಚಿನ್ನದ ಬಾಣವನ್ನು ಹಿಡಿಯಿರಿ!',ta:'சரம்குத்தி: முதல் யாத்திரை வரும் கன்னி சாமிகள் இங்கே ஒரு அம்பை வைக்கிறார்கள். தங்க அம்பைப் பிடியுங்கள்!',te:'శరంకుత్తి: మొదటిసారి వచ్చే కన్నె స్వాములు ఇక్కడ ఒక బాణం ఉంచుతారు. బంగారు బాణాన్ని పట్టుకోండి!'}},
  {k:'sannidhanam',name:{en:'18 steps',kn:'೧೮ ಮೆಟ್ಟಿಲು',ta:'18 படி',te:'18 మెట్లు'},steps:true,
-  fact:{en:'Sannidhanam! Only pilgrims carrying the Irumudi climb the 18 holy steps. Tap to climb, one step at a time.',kn:'ಸನ್ನಿಧಾನ! ಇರುಮುಡಿ ಹೊತ್ತವರು ಮಾತ್ರ ಹದಿನೆಂಟು ಪವಿತ್ರ ಮೆಟ್ಟಿಲು ಹತ್ತುತ್ತಾರೆ. ಒಂದೊಂದೇ ಮೆಟ್ಟಿಲು ಹತ್ತಲು ಮುಟ್ಟಿ.',ta:'சன்னிதானம்! இருமுடி சுமந்தவர்கள் மட்டுமே பதினெட்டாம் படி ஏறுவார்கள். ஒவ்வொரு படியாக ஏற தட்டுங்கள்.',te:'సన్నిధానం! ఇరుముడి మోసినవారే పద్దెనిమిది పవిత్ర మెట్లు ఎక్కుతారు. ఒక్కో మెట్టు ఎక్కడానికి తాకండి.'}}
+  fact:{en:'Sannidhanam! Only pilgrims carrying the Irumudi climb the 18 holy steps. Tap to climb, one step at a time.',kn:'ಸನ್ನಿಧಾನ! ಇರುಮುಡಿ ಹೊತ್ತವರು ಮಾತ್ರ ಹದಿನೆಂಟು ಪವಿತ್ರ ಮೆಟ್ಟಿಲು ಹತ್ತುತ್ತಾರೆ. ಒಂದೊಂದೇ ಮೆಟ್ಟಿಲು ಹತ್ತಲು ಮುಟ್ಟಿ.',ta:'சன்னிதானம்! இருமுடி சுமந்தவர்கள் மட்டுமே பதினெட்டாம் படி ஏறுவார்கள். ஒவ்வொரு படியாக ஏறத் தட்டுங்கள்.',te:'సన్నిధానం! ఇరుముడి మోసినవారే పద్దెనిమిది పవిత్ర మెట్లు ఎక్కుతారు. ఒక్కో మెట్టు ఎక్కడానికి తాకండి.'}}
 ];
 const SONG={en:'1Zo3yL76uYg',ta:'1Zo3yL76uYg',kn:'hfIpmrnAiIk',te:'1Zo3yL76uYg'};
 /* stages: the seven stops of the old page; Kallidumkunnu, named in the words of the Karimala stop, is a stage of its own now */
 const ST=k=>STOPS.find(s=>s.k===k),cutF=(f,m)=>{const o={};for(const l in f){const i=f[l].indexOf(m[l][0]);if(i<0)throw l;o[l]=[f[l].slice(0,i).trim(),(m[l][1]||'')+f[l].slice(i+m[l][0].length).trim()]}return o};
 const KF=cutF(ST('karimala').fact,{en:['Then comes '],kn:['ಆಮೇಲೆ '],ta:['பிறகு '],te:['తర్వాత ']}),pickF=i=>({en:KF.en[i],kn:KF.kn[i],ta:KF.ta[i],te:KF.te[i]});
 const STAGE=[ST('erumeli'),ST('azhutha'),{name:{en:'Kallidumkunnu',kn:'ಕಲ್ಲಿಡುಂಕುನ್ನು',ta:'கல்லிடும்குன்று',te:'కల్లిడుంకున్ను'},fact:pickF(0)},{name:ST('karimala').name,fact:pickF(1)},ST('pamba'),ST('neelimala'),ST('sharamkuthi'),{name:ST('sannidhanam').name,fact:ST('sannidhanam').fact}];
-const WORLDS=[{en:'Forest path',kn:'ಕಾಡು ದಾರಿ',ta:'காட்டுப் பாதை',te:'అడవి దారి'},{en:'Hill of stones',kn:'ಕಲ್ಲಿನ ಬೆಟ್ಟ',ta:'கல் மலை',te:'రాళ్ళ కొండ'},{en:'River and climb',kn:'ನದಿ ಮತ್ತು ಏರು',ta:'நதியும் ஏற்றமும்',te:'నది, ఎక్కుడు'},{en:'Lamp-lit night',kn:'ದೀಪದ ರಾತ್ರಿ',ta:'விளக்கு இரவு',te:'దీపాల రాత్రి'}];
+const WORLDS=[{en:'Forest path',kn:'ಕಾಡು ದಾರಿ',ta:'காட்டுப் பாதை',te:'అడవి దారి'},{en:'Hill of stones',kn:'ಕಲ್ಲಿನ ಬೆಟ್ಟ',ta:'கல் மலை',te:'రాళ్ళ కొండ'},{en:'River and climb',kn:'ನದಿ ಮತ್ತು ಏರು',ta:'நதியும் ஏற்றமும்',te:'నది, కొండ'},{en:'Lamp-lit night',kn:'ದೀಪಗಳ ರಾತ್ರಿ',ta:'விளக்கொளி இரவு',te:'దీపాల రాత్రి'}];
 /* what is new on each stage */
 const NEW=[{en:'Tap left or right to change lanes.',kn:'ದಾರಿ ಬದಲಿಸಲು ಎಡ ಅಥವಾ ಬಲ ಮುಟ್ಟಿ.',ta:'பாதை மாற இடது அல்லது வலது தட்டுங்கள்.',te:'దారి మారడానికి ఎడమ లేదా కుడి తాకండి.'},
  {en:'Cross the river. Pick up the glowing pebble!',kn:'ನದಿ ದಾಟಿ. ಹೊಳೆಯುವ ಕಲ್ಲನ್ನು ಎತ್ತಿಕೊಳ್ಳಿ!',ta:'நதியைக் கடங்கள். ஒளிரும் கல்லை எடுங்கள்!',te:'నది దాటండి. మెరిసే రాయిని తీసుకోండి!'},
  {en:'Long logs lie across two lanes.',kn:'ಉದ್ದ ದಿಮ್ಮಿಗಳು ಎರಡು ದಾರಿ ಮುಚ್ಚುತ್ತವೆ.',ta:'நீளமான கட்டைகள் இரண்டு பாதைகளை மறைக்கும்.',te:'పొడవైన దుంగలు రెండు దారులు మూస్తాయి.'},
- {en:'Stones roll down the steep path. Coconuts give 3 lamps.',kn:'ಕಡಿದಾದ ದಾರಿಯಲ್ಲಿ ಕಲ್ಲು ಉರುಳುತ್ತವೆ. ತೆಂಗಿನಕಾಯಿಗೆ 3 ದೀಪ.',ta:'செங்குத்துப் பாதையில் பாறைகள் உருளும். தேங்காய்க்கு 3 விளக்குகள்.',te:'నిటారు దారిలో రాళ్ళు దొర్లుతాయి. కొబ్బరికాయకు 3 దీపాలు.'},
+ {en:'Stones roll down the steep path. Coconuts give 3 lamps.',kn:'ಕಡಿದಾದ ದಾರಿಯಲ್ಲಿ ಕಲ್ಲುಗಳು ಉರುಳುತ್ತವೆ. ತೆಂಗಿನಕಾಯಿಗೆ 3 ದೀಪ.',ta:'செங்குத்துப் பாதையில் பாறைகள் உருளும். தேங்காய்க்கு 3 விளக்குகள்.',te:'నిటారు దారిలో రాళ్ళు దొర్లుతాయి. కొబ్బరికాయకు 3 దీపాలు.'},
  {en:'An elephant crosses the path. Bathe in the Pamba!',kn:'ಆನೆ ದಾರಿ ದಾಟುತ್ತದೆ. ಪಂಪಾದಲ್ಲಿ ಸ್ನಾನ ಮಾಡಿ!',ta:'யானை பாதையைக் கடக்கும். பம்பையில் நீராடுங்கள்!',te:'ఏనుగు దారి దాటుతుంది. పంబలో స్నానం చేయండి!'},
- {en:'Steps and quick turns. Keep moving!',kn:'ಮೆಟ್ಟಿಲು ಮತ್ತು ಬೇಗ ಬೇಗ ತಿರುವು!',ta:'படிகளும் வேகத் திருப்பங்களும்!',te:'మెట్లు, వేగమైన మలుపులు!'},
+ {en:'Steps and quick turns. Keep moving!',kn:'ಮೆಟ್ಟಿಲುಗಳು, ಬೇಗ ಬೇಗ ತಿರುವುಗಳು. ಮುಂದೆ ಸಾಗುತ್ತಿರಿ!',ta:'படிகளும் வேகத் திருப்பங்களும். நிற்காமல் செல்லுங்கள்!',te:'మెట్లు, వేగమైన మలుపులు. ఆగకుండా సాగండి!'},
  {en:'A dark path. Catch the golden arrow!',kn:'ಕತ್ತಲ ದಾರಿ. ಚಿನ್ನದ ಬಾಣ ಹಿಡಿಯಿರಿ!',ta:'இருட்டுப் பாதை. தங்க அம்பைப் பிடியுங்கள்!',te:'చీకటి దారి. బంగారు బాణం పట్టుకోండి!'},
  {en:'Run to the temple, then climb the 18 steps.',kn:'ದೇವಸ್ಥಾನಕ್ಕೆ ಓಡಿ, ನಂತರ ಹದಿನೆಂಟು ಮೆಟ್ಟಿಲು ಹತ್ತಿ.',ta:'கோயிலுக்கு ஓடி, பிறகு 18 படி ஏறுங்கள்.',te:'ఆలయానికి పరుగెత్తి, తర్వాత 18 మెట్లు ఎక్కండి.'}];
 const X={g1:{en:'Reach the end',kn:'ಕೊನೆ ತಲುಪಿ',ta:'முடிவை அடையுங்கள்',te:'చివరికి చేరండి'},g2:{en:n=>`Collect ${n} lamps`,kn:n=>`${n} ದೀಪ ಸಂಗ್ರಹಿಸಿ`,ta:n=>`${n} விளக்குகள் சேகரியுங்கள்`,te:n=>`${n} దీపాలు సేకరించండి`},g3:{en:'Bump into nothing',kn:'ಯಾವುದಕ್ಕೂ ತಾಗಬೇಡಿ',ta:'எதிலும் மோதாதீர்கள்',te:'దేనికీ తగలకండి'},laid:{en:'Pebble laid down',kn:'ಕಲ್ಲು ಇಟ್ಟಾಯಿತು',ta:'கல் வைத்தாயிற்று',te:'రాయి పెట్టాం'},temple:{en:'Temple',kn:'ದೇವಸ್ಥಾನ',ta:'கோயில்',te:'ఆలయం'}};
@@ -297,6 +297,6 @@ fit();addEventListener('resize',fit);if(window.ResizeObserver)new ResizeObserver
 <div class="wf-c">© 2026 World of Wonders Studio · Play, learn and share. By OurSchoolHouse.</div>
 </div></footer>
 <script src="join.js?v=6" defer></script>
-<script src="game-info.js?v=8" data-game="sabari-yatra" defer></script>
+<script src="game-info.js?v=9" data-game="sabari-yatra" defer></script>
 </body>
 </html>

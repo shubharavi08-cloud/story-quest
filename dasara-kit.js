@@ -207,7 +207,7 @@ DK.ui={
   back:{en:'← Dasara',hi:'← दशहरा',kn:'← ದಸರಾ'},
   again:{en:'Play again',hi:'फिर से खेलें',kn:'ಮತ್ತೆ ಆಡಿ'},
   story:{en:'Watch the story again',hi:'कहानी फिर देखें',kn:'ಕಥೆಯನ್ನು ಮತ್ತೆ ನೋಡಿ'},
-  allGames:{en:'All Dasara games',hi:'दशहरा के सभी खेल',kn:'ದಸರಾದ ಎಲ್ಲ ಆಟಗಳು'},
+  allGames:{en:'All Dasara games',hi:'दशहरे के सभी खेल',kn:'ದಸರಾದ ಎಲ್ಲ ಆಟಗಳು'},
   start:{en:'Begin',hi:'शुरू करें',kn:'ಶುರು ಮಾಡಿ'},
   howT:{en:'How to play',hi:'कैसे खेलें',kn:'ಆಡುವುದು ಹೇಗೆ'}
 };

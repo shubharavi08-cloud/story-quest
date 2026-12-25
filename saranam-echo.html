@@ -26,7 +26,7 @@ body{background:linear-gradient(rgba(18,10,40,.8),rgba(18,10,40,.94)),url(img/ay
 .toast2.on{transform:none;opacity:1}.toast2 b{color:#ffd35a}.toast2.good{border-color:rgba(140,230,140,.55)}.toast2.bad{border-color:rgba(255,120,110,.6)}
 #hud{margin-bottom:10px}
 </style>
-<script src="dasara-kit.js?v=6"></script><script src="ayy-kit.js?v=10"></script><script src="ayy-game.js?v=1"></script>
+<script src="dasara-kit.js?v=7"></script><script src="ayy-kit.js?v=11"></script><script src="ayy-game.js?v=1"></script>
 <script>window.W2={"key": "saranam-echo", "poster": "img/saranam-echo/poster.jpg", "bg": "img/saranam-echo/poster.jpg", "focus": "50% 0%", "tall": 1, "ar": "9/15", "icons": ["img/saranam-echo/ic_bell.webp", "img/saranam-echo/ic_drum.webp", "img/saranam-echo/ic_steps.webp"], "hook": {"en": "Listen to the temple instruments, then play the same tune back.", "kn": "ದೇವಸ್ಥಾನದ ವಾದ್ಯಗಳನ್ನು ಕೇಳಿ, ಅದೇ ನಾದವನ್ನು ಮತ್ತೆ ನುಡಿಸಿ.", "ta": "கோயில் வாத்தியங்களைக் கேட்டு, அதே இசையைத் திரும்ப வாசியுங்கள்.", "te": "ఆలయ వాద్యాలను విని, అదే నాదాన్ని మళ్ళీ వాయించండి."}}</script>
 <script src="wow2.js?v=1"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Saranam Echo", "url": "https://worldofwondersstudio.com/saranam-echo.html", "genre": ["Music", "Puzzle"], "gamePlatform": "Web browser", "inLanguage": ["en", "kn", "ta", "te"], "isAccessibleForFree": true, "audience": {"@type": "Audience", "audienceType": "Children and families"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "Ayyappa season games"}, "publisher": {"@id": "https://worldofwondersstudio.com/#org"}}</script>
@@ -58,21 +58,21 @@ const PADS=[
 const L={
  title:{en:'Saranam Echo',kn:'ಶರಣಂ ಪ್ರತಿಧ್ವನಿ',ta:'சரணம் எதிரொலி',te:'శరణం ప్రతిధ్వని'},
  storyT:{en:'Sharanam vili: the call and the answer',kn:'ಶರಣಂ ವಿಳಿ: ಕರೆ ಮತ್ತು ಉತ್ತರ',ta:'சரண விளி: அழைப்பும் பதிலும்',te:'శరణం విళి: పిలుపు, జవాబు'},
- story:{en:['On the way to Sabarimala, one swami calls "Swamiye!" and everyone answers "Sharanam Ayyappa!". This call and answer is the <b>Sharanam vili</b>.','Temple music works the same way: the drums call and the cymbals answer. Listen, then echo the sounds back!'],
-  kn:['ಶಬರಿಮಲೆಗೆ ಹೋಗುವಾಗ ಒಬ್ಬ ಸ್ವಾಮಿ "ಸ್ವಾಮಿಯೇ!" ಎಂದು ಕರೆದರೆ ಎಲ್ಲರೂ "ಶರಣಂ ಅಯ್ಯಪ್ಪ!" ಎನ್ನುತ್ತಾರೆ. ಈ ಕರೆ-ಉತ್ತರವೇ <b>ಶರಣಂ ವಿಳಿ</b>.','ದೇವಸ್ಥಾನದ ಸಂಗೀತವೂ ಹೀಗೆಯೇ: ಚೆಂಡೆ ಕರೆಯುತ್ತದೆ, ತಾಳ ಉತ್ತರಿಸುತ್ತದೆ. ಕೇಳಿ, ಅದೇ ನಾದವನ್ನು ಮತ್ತೆ ನುಡಿಸಿ!'],
-  ta:['சபரிமலைக்குச் செல்லும்போது ஒரு சாமி "சுவாமியே!" என்று அழைக்க, எல்லோரும் "சரணம் ஐயப்பா!" என்கிறார்கள். இந்த அழைப்பு-பதிலே <b>சரண விளி</b>.','கோயில் இசையும் அப்படியே: செண்டை அழைக்கிறது, இலத்தாளம் பதில் சொல்கிறது. கேளுங்கள், அதே ஒலியைத் திரும்ப இசையுங்கள்!'],
-  te:['శబరిమలకు వెళ్ళేటప్పుడు ఒక స్వామి "స్వామియే!" అని పిలిస్తే అందరూ "శరణం అయ్యప్ప!" అంటారు. ఈ పిలుపు-జవాబే <b>శరణం విళి</b>.','ఆలయ సంగీతం కూడా అలాగే: చెండ పిలుస్తుంది, తాళం జవాబిస్తుంది. విని, అదే నాదాన్ని మళ్ళీ వాయించండి!']},
+ story:{en:['On the way to Sabarimala, one pilgrim calls "Swamiye!" and everyone answers "Sharanam Ayyappa!". This call and answer is the <b>Sharanam vili</b>.','Temple music works the same way: the drums call and the cymbals answer. Listen, then echo the sounds back!'],
+  kn:['ಶಬರಿಮಲೆಗೆ ಹೋಗುವಾಗ ಒಬ್ಬ ಯಾತ್ರಿಕ "ಸ್ವಾಮಿಯೇ!" ಎಂದು ಕರೆದರೆ ಎಲ್ಲರೂ "ಶರಣಂ ಅಯ್ಯಪ್ಪ!" ಎನ್ನುತ್ತಾರೆ. ಈ ಕರೆ-ಉತ್ತರವೇ <b>ಶರಣಂ ವಿಳಿ</b>.','ದೇವಸ್ಥಾನದ ಸಂಗೀತವೂ ಹೀಗೆಯೇ: ಚೆಂಡೆ ಕರೆಯುತ್ತದೆ, ತಾಳ ಉತ್ತರಿಸುತ್ತದೆ. ಕೇಳಿ, ಅದೇ ನಾದವನ್ನು ಮತ್ತೆ ನುಡಿಸಿ!'],
+  ta:['சபரிமலைக்குச் செல்லும்போது ஒரு யாத்ரீகர் "சுவாமியே!" என்று அழைக்க, எல்லோரும் "சரணம் ஐயப்பா!" என்கிறார்கள். இந்த அழைப்பு-பதிலே <b>சரண விளி</b>.','கோயில் இசையும் அப்படியே: செண்டை அழைக்கிறது, இலத்தாளம் பதில் சொல்கிறது. கேளுங்கள், அதே ஒலியைத் திரும்ப இசையுங்கள்!'],
+  te:['శబరిమలకు వెళ్ళేటప్పుడు ఒక యాత్రికుడు "స్వామియే!" అని పిలిస్తే అందరూ "శరణం అయ్యప్ప!" అంటారు. ఈ పిలుపు-జవాబే <b>శరణం విళి</b>.','ఆలయ సంగీతం కూడా అలాగే: చెండ పిలుస్తుంది, తాళం జవాబిస్తుంది. విని, అదే నాదాన్ని మళ్ళీ వాయించండి!']},
  how:{en:['Watch and listen: the instruments play a pattern.','Tap the same instruments in the same order.','Each round adds one more sound. Reach 9 sounds to finish!'],
-  kn:['ನೋಡಿ, ಕೇಳಿ: ವಾದ್ಯಗಳು ಒಂದು ಕ್ರಮ ನುಡಿಸುತ್ತವೆ.','ಅದೇ ವಾದ್ಯಗಳನ್ನು ಅದೇ ಕ್ರಮದಲ್ಲಿ ಮುಟ್ಟಿ.','ಪ್ರತಿ ಸುತ್ತಿಗೆ ಒಂದು ನಾದ ಹೆಚ್ಚುತ್ತದೆ. 9 ನಾದ ತಲುಪಿದರೆ ಮುಗಿಯಿತು!'],
-  ta:['பாருங்கள், கேளுங்கள்: இசைக்கருவிகள் ஒரு வரிசையை இசைக்கும்.','அதே கருவிகளை அதே வரிசையில் தட்டுங்கள்.','ஒவ்வொரு சுற்றிலும் ஒரு ஒலி கூடும். 9 ஒலிகளை அடைந்தால் முடிவு!'],
+  kn:['ನೋಡಿ, ಕೇಳಿ: ವಾದ್ಯಗಳು ಒಂದು ಕ್ರಮ ನುಡಿಸುತ್ತವೆ.','ಅದೇ ವಾದ್ಯಗಳನ್ನು ಅದೇ ಕ್ರಮದಲ್ಲಿ ಮುಟ್ಟಿ.','ಪ್ರತಿ ಸುತ್ತಿನಲ್ಲೂ ಒಂದು ನಾದ ಹೆಚ್ಚುತ್ತದೆ. 9 ನಾದ ತಲುಪಿದರೆ ಮುಗಿಯಿತು!'],
+  ta:['பாருங்கள், கேளுங்கள்: இசைக்கருவிகள் ஒரு வரிசையை இசைக்கும்.','அதே கருவிகளை அதே வரிசையில் தட்டுங்கள்.','ஒவ்வொரு சுற்றிலும் ஒரு ஒலி கூடும். 9 ஒலிகளை எட்டினால் ஆட்டம் நிறைவு!'],
   te:['చూడండి, వినండి: వాయిద్యాలు ఒక వరుస వాయిస్తాయి.','అవే వాయిద్యాలను అదే వరుసలో తాకండి.','ప్రతి రౌండ్‌కు ఒక నాదం పెరుగుతుంది. 9 నాదాలు చేరితే పూర్తి!']},
  go:{en:'Listen 🔔',kn:'ಕೇಳಿ 🔔',ta:'கேளுங்கள் 🔔',te:'వినండి 🔔'},
  listen:{en:'Listen…',kn:'ಕೇಳಿ…',ta:'கேளுங்கள்…',te:'వినండి…'},you:{en:'Your echo!',kn:'ನಿಮ್ಮ ಪ್ರತಿಧ್ವನಿ!',ta:'உங்கள் எதிரொலி!',te:'మీ ప్రతిధ్వని!'},
  call:{en:'Swamiye…',kn:'ಸ್ವಾಮಿಯೇ…',ta:'சுவாமியே…',te:'స్వామియే…'},answer:{en:'Sharanam Ayyappa!',kn:'ಶರಣಂ ಅಯ್ಯಪ್ಪ!',ta:'சரணம் ஐயப்பா!',te:'శరణం అయ్యప్ప!'},
  again:{en:'Almost! Listen again',kn:'ಸ್ವಲ್ಪದರಲ್ಲಿ ತಪ್ಪಿತು! ಮತ್ತೆ ಕೇಳಿ',ta:'கொஞ்சம் தவறியது! மீண்டும் கேளுங்கள்',te:'కొంచెంలో తప్పింది! మళ్ళీ వినండి'},
  len:{en:'Sounds',kn:'ನಾದ',ta:'ஒலிகள்',te:'నాదాలు'},
- endT:{en:'A perfect echo!',kn:'ಸರಿಯಾದ ಪ್ರತಿಧ್ವನಿ!',ta:'சரியான எதிரொலி!',te:'పర్ఫెక్ట్ ప్రతిధ్వని!'},
- endP:{en:'Kerala temple ensembles like panchavadyam and chenda melam can have dozens of drummers and cymbal players, all keeping one rhythm together.',kn:'ಪಂಚವಾದ್ಯ, ಚೆಂಡೆ ಮೇಳದಂತಹ ಕೇರಳದ ದೇವಸ್ಥಾನ ವಾದ್ಯವೃಂದಗಳಲ್ಲಿ ಹತ್ತಾರು ಚೆಂಡೆ, ತಾಳದವರು ಒಂದೇ ತಾಳದಲ್ಲಿ ನುಡಿಸುತ್ತಾರೆ.',ta:'பஞ்சவாத்தியம், செண்டை மேளம் போன்ற கேரளக் கோயில் இசைக்குழுக்களில் பல டஜன் செண்டை, இலத்தாளக் கலைஞர்கள் ஒரே தாளத்தில் இசைக்கிறார்கள்.',te:'పంచవాద్యం, చెండ మేళం వంటి కేరళ ఆలయ బృందాల్లో డజన్ల కొద్దీ చెండ, తాళ వాద్యకారులు ఒకే లయలో వాయిస్తారు.'},
+ endT:{en:'A perfect echo!',kn:'ಸರಿಯಾದ ಪ್ರತಿಧ್ವನಿ!',ta:'சரியான எதிரொலி!',te:'చక్కని ప్రతిధ్వని!'},
+ endP:{en:'Kerala temple music groups like panchavadyam and chenda melam can have dozens of drummers and cymbal players, all keeping one rhythm together.',kn:'ಪಂಚವಾದ್ಯ, ಚೆಂಡೆ ಮೇಳದಂತಹ ಕೇರಳದ ದೇವಸ್ಥಾನ ವಾದ್ಯವೃಂದಗಳಲ್ಲಿ ಹತ್ತಾರು ಡೋಲು, ತಾಳ ವಾದಕರು ಒಂದೇ ತಾಳದಲ್ಲಿ ನುಡಿಸುತ್ತಾರೆ.',ta:'பஞ்சவாத்தியம், செண்டை மேளம் போன்ற கேரளக் கோயில் இசைக்குழுக்களில் பல டஜன் மேள, இலத்தாளக் கலைஞர்கள் ஒரே தாளத்தில் இசைக்கிறார்கள்.',te:'పంచవాద్యం, చెండ మేళం వంటి కేరళ ఆలయ బృందాల్లో డజన్ల కొద్దీ డోలు, తాళ వాద్యకారులు ఒకే లయలో వాయిస్తారు.'},
  shareText:{en:'I echoed the temple rhythm perfectly! Try Saranam Echo, Swamiye Sharanam:',kn:'ನಾನು ದೇವಸ್ಥಾನದ ತಾಳವನ್ನು ಸರಿಯಾಗಿ ನುಡಿಸಿದೆ! ನೀವೂ ಆಡಿ, ಸ್ವಾಮಿಯೇ ಶರಣಂ:',ta:'நான் கோயில் தாளத்தைச் சரியாக எதிரொலித்தேன்! நீங்களும் விளையாடுங்கள், சுவாமியே சரணம்:',te:'నేను ఆలయ లయను సరిగ్గా ప్రతిధ్వనించాను! మీరూ ఆడండి, స్వామియే శరణం:'}
 };
 /* ---------- v2: four rendered temple instruments on the steps of a temple at dusk (img/saranam-echo) ---------- */
@@ -177,6 +177,6 @@ function hud(S){api.hud([[hudI('ic_bell.webp'),S.seq.length+'/'+GOALN],[hudI('cr
 <div class="wf-c">© 2026 World of Wonders Studio · Play, learn and share. By OurSchoolHouse.</div>
 </div></footer>
 <script src="join.js?v=6" defer></script>
-<script src="game-info.js?v=8" data-game="saranam-echo" defer></script>
+<script src="game-info.js?v=9" data-game="saranam-echo" defer></script>
 </body>
 </html>

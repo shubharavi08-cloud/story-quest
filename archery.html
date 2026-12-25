@@ -89,12 +89,12 @@ canvas#st{display:block;width:100%;height:auto;touch-action:none;user-select:non
 <script src="wow2-deepavali.js?v=1"></script>
 <script>window.W2={"key": "archery-levels", "poster": "img/archery/poster.jpg", "bg": "img/archery/bg2.jpg", "tall": 1, "ar": "9/15", "side": 0, "focus": "50% 0%", "icons": ["img/archery/bow.webp", "img/archery/rock.webp", "img/climb/puff1.webp", "img/archery/fire.webp"], "music": {"sa": 138.59, "scale": [0, 2, 3, 7, 8, 12, 14, 15, 19], "bpm": 112, "drum": 1}, "hook": {"en": "15 levels: draw the bow, break the magic walls and face Narakasura!", "hi": "15 स्तर: धनुष तानो, जादुई दीवारें तोड़ो और नरकासुर का सामना करो!", "kn": "15 ಹಂತ: ಬಿಲ್ಲು ಬಿಗಿಯಿರಿ, ಮಾಯಾ ಗೋಡೆ ಒಡೆಯಿರಿ, ನರಕಾಸುರನನ್ನು ಎದುರಿಸಿ!"}}</script>
 <script src="wow2.js?v=1"></script>
-<script src="wow2-map.js?v=1"></script>
+<script src="wow2-map.js?v=2"></script>
 <script>
 const L={
  en:{eyebrow:'Deepavali · Episode 4 game',title:"Satyabhama's Arrow",back:'← World of Wonders',
   howT:"Ride Garuda into Pragjyotishpur!",
-  how:[['🏹','Pull back anywhere to draw the bow. The dotted line shows where the arrow starts to fly. Let go to shoot!'],['🪨','Break the walls: mountain rocks, fire and water. Hit the centre for a BULLSEYE ×2.'],['💨','Watch the wind arrow: it pushes your arrows.'],['👑','Last of all, face Narakasura. He fights back with fireballs: shoot them down! Five hits win the battle.']],
+  how:[['🏹','Pull back anywhere to draw the bow. The dotted line shows where the arrow starts to fly. Let go to shoot!'],['🪨','Break the walls: mountain rocks, fire and water. Hit the centre for a BULLSEYE ×2.'],['💨','Watch the wind sign: the wind pushes your arrows.'],['👑','Last of all, face Narakasura. He fights back with fireballs: shoot them down! Five hits win the battle.']],
   solo:'One player',duo:'Two players',start:"Draw the bow!",
   p:n=>`Player ${n}`,you:'You',stage:(r,n)=>`Stage ${r} of ${n}`,turn:n=>`Player ${n}'s turn`,
   aim:'Pull back and let go!',arrows:n=>`${n} arrow${n===1?'':'s'} left`,
@@ -105,7 +105,7 @@ const L={
   total:'Total score',again:'Play again',story:'Back to the story'},
  hi:{eyebrow:'दीपावली · एपिसोड 4 का खेल',title:'सत्यभामा का बाण',back:'← वर्ल्ड ऑफ़ वंडर्स',
   howT:'गरुड़ पर बैठकर प्राग्ज्योतिषपुर चलो!',
-  how:[['🏹','कहीं भी पीछे खींचकर धनुष ताने। बिंदु वाली रेखा बताती है कि बाण कहाँ उड़ेगा। छोड़ो और चलाओ!'],['🪨','दीवारें तोड़ो: पहाड़ की चट्टानें, आग और पानी। बीच में लगे तो बुल्सआई ×2।'],['💨','हवा का तीर देखो: वह बाण को धकेलती है।'],['👑','आखिर में नरकासुर का सामना करो। वह आग के गोले फेंकता है: उन्हें बाण से गिराओ! पाँच वार और जीत तुम्हारी!']],
+  how:[['🏹','कहीं भी पीछे खींचकर धनुष तानो। बिंदु वाली रेखा बताती है कि बाण कहाँ उड़ेगा। छोड़ो और चलाओ!'],['🪨','दीवारें तोड़ो: पहाड़ की चट्टानें, आग और पानी। बीच में लगे तो बुल्सआई ×2।'],['💨','हवा का तीर देखो: हवा तुम्हारे बाण को धकेलती है।'],['👑','आखिर में नरकासुर का सामना करो। वह आग के गोले फेंकता है: उन्हें बाण से गिराओ! पाँच वार और जीत तुम्हारी!']],
   solo:'एक खिलाड़ी',duo:'दो खिलाड़ी',start:'धनुष तानो!',
   p:n=>`खिलाड़ी ${n}`,you:'आप',stage:(r,n)=>`चरण ${r} / ${n}`,turn:n=>`खिलाड़ी ${n} की बारी`,
   aim:'पीछे खींचो और छोड़ो!',arrows:n=>`${n} बाण बाकी`,
@@ -116,9 +116,9 @@ const L={
   total:'कुल अंक',again:'फिर से खेलें',story:'कहानी पर वापस'},
  kn:{eyebrow:'ದೀಪಾವಳಿ · ಸಂಚಿಕೆ 4 ಆಟ',title:'ಸತ್ಯಭಾಮೆಯ ಬಾಣ',back:'← ವರ್ಲ್ಡ್ ಆಫ್ ವಂಡರ್ಸ್',
   howT:'ಗರುಡನ ಮೇಲೆ ಪ್ರಾಗ್ಜ್ಯೋತಿಷಪುರಕ್ಕೆ ಹೊರಡಿ!',
-  how:[['🏹','ಎಲ್ಲಿಯಾದರೂ ಹಿಂದಕ್ಕೆ ಎಳೆದು ಬಿಲ್ಲು ಬಿಗಿಯಿರಿ. ಚುಕ್ಕೆ ಗೆರೆ ಬಾಣ ಎಲ್ಲಿ ಹಾರುತ್ತದೆ ಎಂದು ತೋರಿಸುತ್ತದೆ. ಬಿಡಿ, ಬಾಣ ಹಾರಿಸಿ!'],['🪨','ಗೋಡೆಗಳನ್ನು ಒಡೆಯಿರಿ: ಬೆಟ್ಟದ ಬಂಡೆ, ಬೆಂಕಿ ಮತ್ತು ನೀರು. ಮಧ್ಯಕ್ಕೆ ತಾಗಿದರೆ ಬುಲ್ಸ್‌ಐ ×2.'],['💨','ಗಾಳಿಯ ಬಾಣ ಗಮನಿಸಿ: ಅದು ಬಾಣವನ್ನು ತಳ್ಳುತ್ತದೆ.'],['👑','ಕೊನೆಗೆ ನರಕಾಸುರನನ್ನು ಎದುರಿಸಿ. ಅವನು ಬೆಂಕಿಯ ಉಂಡೆ ಎಸೆಯುತ್ತಾನೆ: ಬಾಣದಿಂದ ಹೊಡೆದುರುಳಿಸಿ! ಐದು ಏಟು, ಗೆಲುವು ನಿಮ್ಮದು!']],
+  how:[['🏹','ಎಲ್ಲಿಯಾದರೂ ಹಿಂದಕ್ಕೆ ಎಳೆದು ಬಿಲ್ಲು ಬಿಗಿಯಿರಿ. ಚುಕ್ಕೆ ಗೆರೆ ಬಾಣ ಎಲ್ಲಿ ಹಾರುತ್ತದೆ ಎಂದು ತೋರಿಸುತ್ತದೆ. ಬಿಡಿ, ಬಾಣ ಹಾರಿಸಿ!'],['🪨','ಗೋಡೆಗಳನ್ನು ಒಡೆಯಿರಿ: ಬೆಟ್ಟದ ಬಂಡೆ, ಬೆಂಕಿ ಮತ್ತು ನೀರು. ಮಧ್ಯಕ್ಕೆ ತಾಗಿದರೆ ಬುಲ್ಸ್‌ಐ ×2.'],['💨','ಗಾಳಿಯ ದಿಕ್ಕು ತೋರಿಸುವ ಗುರುತು ಗಮನಿಸಿ: ಗಾಳಿ ನಿಮ್ಮ ಬಾಣವನ್ನು ತಳ್ಳುತ್ತದೆ.'],['👑','ಕೊನೆಗೆ ನರಕಾಸುರನನ್ನು ಎದುರಿಸಿ. ಅವನು ಬೆಂಕಿಯ ಉಂಡೆ ಎಸೆಯುತ್ತಾನೆ: ಬಾಣದಿಂದ ಹೊಡೆದುರುಳಿಸಿ! ಐದು ಏಟು, ಗೆಲುವು ನಿಮ್ಮದು!']],
   solo:'ಒಬ್ಬ ಆಟಗಾರ',duo:'ಇಬ್ಬರು ಆಟಗಾರರು',start:'ಬಿಲ್ಲು ಬಿಗಿಯಿರಿ!',
-  p:n=>`ಆಟಗಾರ ${n}`,you:'ನೀವು',stage:(r,n)=>`ಹಂತ ${r} / ${n}`,turn:n=>`ಆಟಗಾರ ${n} ಸರದಿ`,
+  p:n=>`ಆಟಗಾರ ${n}`,you:'ನೀವು',stage:(r,n)=>`ಹಂತ ${r} / ${n}`,turn:n=>`ಆಟಗಾರ ${n}ರ ಸರದಿ`,
   aim:'ಹಿಂದಕ್ಕೆ ಎಳೆದು ಬಿಡಿ!',arrows:n=>`${n} ಬಾಣ ಉಳಿದಿದೆ`,
   S:['ಬೆಟ್ಟದ ಗೋಡೆಗಳು','ಬೆಂಕಿಯ ಗೋಡೆಗಳು','ನೀರಿನ ಗೋಡೆಗಳು','ನರಕಾಸುರ!'],
   bull:'ಬುಲ್ಸ್‌ಐ! ×2',hit:'ತಾಗಿತು!',combo:n=>`ಸತತ ${n}!`,clear:'ಗೋಡೆ ಒಡೆಯಿತು!',holds:'ಗೋಡೆ ಉಳಿಯಿತು… ಮುಂದಿನ ಹಂತ!',miss:'ತಪ್ಪಿತು!',
@@ -214,7 +214,7 @@ const WORLDS=[0,1,2,3].map(i=>({en:L.en.S[i],hi:L.hi.S[i],kn:L.kn.S[i]}));
 const LT=[
  [{en:'First Arrow',hi:'पहला बाण',kn:'ಮೊದಲ ಬಾಣ'},{en:'Pull back anywhere, aim with the dots, and let go.',hi:'कहीं भी पीछे खींचो, बिंदुओं से निशाना लगाओ और छोड़ो।',kn:'ಎಲ್ಲಿಯಾದರೂ ಹಿಂದಕ್ಕೆ ಎಳೆಯಿರಿ, ಚುಕ್ಕೆಗಳಿಂದ ಗುರಿ ಇಡಿ, ಬಿಡಿ.'},1],
  [{en:'Swaying Rocks',hi:'झूलती चट्टानें',kn:'ತೂಗುವ ಬಂಡೆ'},{en:'Hit the golden middle. It counts double.',hi:'सुनहरे बीच में मारो। अंक दुगने मिलेंगे।',kn:'ಚಿನ್ನದ ಮಧ್ಯಕ್ಕೆ ಹೊಡೆಯಿರಿ. ಅಂಕ ಎರಡು ಪಟ್ಟು.'}],
- [{en:'Narrow Gap',hi:'पतला रास्ता',kn:'ಕಿರಿದಾದ ಸಂದು'},{en:'A stone wall stands in the way. Shoot through the gap.',hi:'बीच में पत्थर की दीवार है। खाली जगह से बाण निकालो।',kn:'ನಡುವೆ ಕಲ್ಲಿನ ಗೋಡೆ ಇದೆ. ಸಂದಿನಿಂದ ಬಾಣ ಬಿಡಿ.'},1],
+ [{en:'Narrow Gap',hi:'सँकरा रास्ता',kn:'ಕಿರಿದಾದ ಸಂದು'},{en:'A stone wall stands in the way. Shoot through the gap.',hi:'बीच में पत्थर की दीवार है। खाली जगह से बाण निकालो।',kn:'ನಡುವೆ ಕಲ್ಲಿನ ಗೋಡೆ ಇದೆ. ಸಂದಿನಿಂದ ಬಾಣ ಬಿಡಿ.'},1],
  [{en:'Golden Lamps',hi:'सुनहरे दीप',kn:'ಚಿನ್ನದ ದೀಪ'},{en:'Touch a lamp with your arrow. It lights up and gives you one more arrow.',hi:'बाण से दीप को छुओ। वह जल उठेगा और एक बाण और देगा।',kn:'ಬಾಣದಿಂದ ದೀಪ ಮುಟ್ಟಿ. ಅದು ಬೆಳಗಿ ಇನ್ನೊಂದು ಬಾಣ ಕೊಡುತ್ತದೆ.'},1],
  [{en:'Moving Fire',hi:'चलती आग',kn:'ಚಲಿಸುವ ಬೆಂಕಿ'},{en:'These walls slide from side to side. Aim a little ahead.',hi:'ये दीवारें इधर-उधर सरकती हैं। थोड़ा आगे निशाना लगाओ।',kn:'ಈ ಗೋಡೆಗಳು ಆಚೀಚೆ ಸರಿಯುತ್ತವೆ. ಸ್ವಲ್ಪ ಮುಂದಕ್ಕೆ ಗುರಿ ಇಡಿ.'},1],
  [{en:'Hot Wind',hi:'गरम हवा',kn:'ಬಿಸಿ ಗಾಳಿ'},{en:'Wind pushes the arrow. See which way the petals fly.',hi:'हवा बाण को धकेलती है। देखो पंखुड़ियाँ किधर उड़ रही हैं।',kn:'ಗಾಳಿ ಬಾಣವನ್ನು ತಳ್ಳುತ್ತದೆ. ದಳಗಳು ಯಾವ ಕಡೆ ಹಾರುತ್ತವೆ ನೋಡಿ.'},1],
@@ -228,13 +228,13 @@ const LT=[
  [{en:'The Last Gate',hi:'आखिरी फाटक',kn:'ಕೊನೆಯ ಬಾಗಿಲು'},{en:'The big fire needs three hits. Shields guard it.',hi:'बड़ी आग को तीन बार मारना है। ढालें उसे बचाती हैं।',kn:'ದೊಡ್ಡ ಬೆಂಕಿಗೆ ಮೂರು ಏಟು ಬೇಕು. ಗುರಾಣಿಗಳು ಅದನ್ನು ಕಾಯುತ್ತವೆ.'}],
  [{en:'Narakasura!',hi:'नरकासुर!',kn:'ನರಕಾಸುರ!'},{en:'Five hits win the battle. Shoot down his fireballs.',hi:'पाँच वार और जीत तुम्हारी। उसके आग के गोले गिराओ।',kn:'ಐದು ಏಟು, ಗೆಲುವು ನಿಮ್ಮದು. ಅವನ ಬೆಂಕಿ ಉಂಡೆಗಳನ್ನು ಬೀಳಿಸಿ.'},1]];
 const Z={down:{en:w=>`${w} broken!`,hi:w=>`${w} टूटीं!`,kn:w=>`${w} ಒಡೆದವು!`},g1:{en:'Break every wall',hi:'हर दीवार तोड़ो',kn:'ಎಲ್ಲ ಗೋಡೆ ಒಡೆಯಿರಿ'},gb:{en:'Win against Narakasura',hi:'नरकासुर से जीतो',kn:'ನರಕಾಸುರನನ್ನು ಗೆಲ್ಲಿ'},
- g2:{en:n=>`Miss ${n} times or less`,hi:n=>`${n} से ज़्यादा बाण न चूको`,kn:n=>`${n}ಕ್ಕಿಂತ ಹೆಚ್ಚು ಬಾರಿ ತಪ್ಪಬೇಡಿ`},
+ g2:{en:n=>`Miss ${n} times or less`,hi:n=>`${n} से ज़्यादा बार मत चूको`,kn:n=>`${n}ಕ್ಕಿಂತ ಹೆಚ್ಚು ಬಾರಿ ತಪ್ಪಬೇಡಿ`},
  g3:{en:n=>n===1?"Hit 1 bull's eye":`Hit ${n} bull's eyes`,hi:n=>`${n} बुल्सआई मारो`,kn:n=>`${n} ಬುಲ್ಸ್‌ಐ ಹೊಡೆಯಿರಿ`},g3l:{en:'Light both lamps',hi:'दोनों दीप जलाओ',kn:'ಎರಡೂ ದೀಪ ಬೆಳಗಿಸಿ'},
  miss:{en:n=>n===1?'1 miss':`${n} misses`,hi:n=>`${n} चूक`,kn:n=>`${n} ತಪ್ಪು`},bulls:{en:n=>n===1?"1 bull's eye":`${n} bull's eyes`,hi:n=>`${n} बुल्सआई`,kn:n=>`${n} ಬುಲ್ಸ್‌ಐ`},lamps:{en:n=>`${n}/2 lamps`,hi:n=>`${n}/2 दीप`,kn:n=>`${n}/2 ದೀಪ`},
- holds:{en:'The wall holds!',hi:'दीवार बच गई!',kn:'ಗೋಡೆ ಉಳಿಯಿತು!'},holdsP:{en:'The arrows are finished. Pull back further to shoot higher.',hi:'बाण खत्म हो गए। ऊँचा मारने के लिए और पीछे खींचो।',kn:'ಬಾಣ ಮುಗಿಯಿತು. ಮೇಲಕ್ಕೆ ಹೊಡೆಯಲು ಇನ್ನೂ ಹಿಂದಕ್ಕೆ ಎಳೆಯಿರಿ.'},
+ holds:{en:'The wall holds!',hi:'दीवार बच गई!',kn:'ಗೋಡೆ ಉಳಿಯಿತು!'},holdsP:{en:'The arrows are finished. Pull back further to shoot higher.',hi:'बाण खत्म हो गए। ऊँचा मारने के लिए और पीछे खींचो।',kn:'ಬಾಣಗಳು ಮುಗಿದವು. ಮೇಲಕ್ಕೆ ಹೊಡೆಯಲು ಇನ್ನೂ ಹಿಂದಕ್ಕೆ ಎಳೆಯಿರಿ.'},
  burnt:{en:'The fire got through!',hi:'आग पहुँच गई!',kn:'ಬೆಂಕಿ ತಲುಪಿತು!'},burntP:{en:'Three fireballs hit the rail. Shoot at them when they come close.',hi:'तीन गोले आ लगे। जब गोला पास आए, उस पर बाण चलाओ।',kn:'ಮೂರು ಉಂಡೆ ತಾಗಿದವು. ಉಂಡೆ ಹತ್ತಿರ ಬಂದಾಗ ಬಾಣ ಬಿಡಿ.'},
- ouch:{en:'Ouch! The fire hit you!',hi:'ओह! आग लग गई!',kn:'ಅಯ್ಯೋ! ಬೆಂಕಿ ತಾಗಿತು!'},shOff:{en:'Shield off!',hi:'ढाल गिरी!',kn:'ಗುರಾಣಿ ಬಿತ್ತು!'},lamp:{en:'+1 arrow',hi:'+1 बाण',kn:'+1 ಬಾಣ'},more:{en:n=>`${n} more`,hi:n=>`${n} और`,kn:n=>`ಇನ್ನೂ ${n}`},
- try2:{en:n=>`${n} of 3 stars. Play again for the others.`,hi:n=>`3 में से ${n} तारे। बाकी के लिए फिर खेलो।`,kn:n=>`3 ರಲ್ಲಿ ${n} ನಕ್ಷತ್ರ. ಉಳಿದದ್ದಕ್ಕೆ ಮತ್ತೆ ಆಡಿ.`},
+ ouch:{en:'Ouch! The fire hit you!',hi:'ओह! आग का गोला लग गया!',kn:'ಅಯ್ಯೋ! ಬೆಂಕಿ ತಾಗಿತು!'},shOff:{en:'Shield off!',hi:'ढाल गिरी!',kn:'ಗುರಾಣಿ ಬಿತ್ತು!'},lamp:{en:'+1 arrow',hi:'+1 बाण',kn:'+1 ಬಾಣ'},more:{en:n=>`${n} more`,hi:n=>`${n} और`,kn:n=>`ಇನ್ನೂ ${n}`},
+ try2:{en:n=>`${n} of 3 stars. Play again for the others.`,hi:n=>`3 में से ${n} तारे। बाकी के लिए फिर खेलो।`,kn:n=>`3ರಲ್ಲಿ ${n} ನಕ್ಷತ್ರ. ಉಳಿದದ್ದಕ್ಕೆ ಮತ್ತೆ ಆಡಿ.`},
  st:{en:['The fort of Narakasura stands behind walls of mountain, fire and water. Queen Satyabhama takes up her bow.','Pull back, aim and let go. Break the walls one by one, and then face Narakasura himself.'],
   hi:['नरकासुर का किला पहाड़, आग और पानी की दीवारों के पीछे है। रानी सत्यभामा अपना धनुष उठाती हैं।','पीछे खींचो, निशाना लगाओ और छोड़ो। एक-एक करके दीवारें तोड़ो, फिर नरकासुर का सामना करो।'],
   kn:['ನರಕಾಸುರನ ಕೋಟೆ ಬೆಟ್ಟ, ಬೆಂಕಿ ಮತ್ತು ನೀರಿನ ಗೋಡೆಗಳ ಹಿಂದೆ ಇದೆ. ರಾಣಿ ಸತ್ಯಭಾಮೆ ತನ್ನ ಬಿಲ್ಲು ಎತ್ತುತ್ತಾಳೆ.','ಹಿಂದಕ್ಕೆ ಎಳೆಯಿರಿ, ಗುರಿ ಇಡಿ, ಬಿಡಿ. ಒಂದೊಂದೇ ಗೋಡೆ ಒಡೆಯಿರಿ, ನಂತರ ನರಕಾಸುರನನ್ನು ಎದುರಿಸಿ.']}};
@@ -389,6 +389,6 @@ layout(); applyLang(); start(); requestAnimationFrame(loop);
 <div class="wf-c">© 2026 World of Wonders Studio · Watch the story, play the game, learn together.</div>
 </div></footer>
 <script src="join.js?v=6" defer></script>
-<script src="game-info.js?v=8" data-game="archery" defer></script>
+<script src="game-info.js?v=9" data-game="archery" defer></script>
 </body>
 </html>

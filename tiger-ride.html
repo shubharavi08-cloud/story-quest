@@ -28,10 +28,10 @@ body{background:linear-gradient(rgba(18,10,40,.8),rgba(18,10,40,.94)),url(img/ay
 .toast2.on{transform:none;opacity:1}.toast2 b{color:#ffd35a}.toast2.good{border-color:rgba(140,230,140,.55)}.toast2.bad{border-color:rgba(255,120,110,.6)}
 #hud{margin-bottom:10px}
 </style>
-<script src="dasara-kit.js?v=6"></script><script src="ayy-kit.js?v=10"></script><script src="ayy-game.js?v=1"></script>
+<script src="dasara-kit.js?v=7"></script><script src="ayy-kit.js?v=11"></script><script src="ayy-game.js?v=1"></script>
 <script>window.W2={"key": "tiger-ride-levels", "poster": "img/tiger-ride/poster.jpg", "bg": "img/tiger-ride/poster.jpg", "focus": "50% 40%", "tall": 1, "ar": "480/880", "icons": ["img/pandalam-palace/hand.webp", "img/tiger-ride/rock1.webp", "img/tiger-ride/pot.webp"], "hero": [["img/tiger-ride/medal.webp", "left:calc(50% - min(22vw,96px));top:9.5%;width:min(44vw,192px);filter:drop-shadow(0 12px 18px #0008)"], ["img/tiger-ride/hero.webp", "left:calc(50% - min(47vw,205px));top:33%;width:min(94vw,410px);filter:drop-shadow(0 18px 18px #0007)", "w2-float"]], "hook": {"en": "Run, jump and carry the tigress milk home through the forest.", "kn": "ಕಾಡಿನ ದಾರಿಯಲ್ಲಿ ಓಡಿ, ಜಿಗಿದು, ಹುಲಿಯ ಹಾಲನ್ನು ಪಂದಳಕ್ಕೆ ತಲುಪಿಸಿ.", "ta": "காட்டுவழியே ஓடித் தாவி, புலிப்பாலைப் பந்தளத்துக்குக் கொண்டு சேருங்கள்.", "te": "అడవి దారిలో పరుగెత్తి, దూకి, పులి పాలను పందళానికి చేర్చండి."}};if(innerWidth/innerHeight>=1.2)delete W2.tall</script>
 <script src="wow2.js?v=1"></script>
-<script src="wow2-map.js?v=1"></script>
+<script src="wow2-map.js?v=2"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Tiger Ride", "url": "https://worldofwondersstudio.com/tiger-ride.html", "genre": ["Action", "Educational"], "gamePlatform": "Web browser", "inLanguage": ["en", "kn", "ta", "te"], "isAccessibleForFree": true, "audience": {"@type": "Audience", "audienceType": "Children and families"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "Ayyappa season games"}, "publisher": {"@id": "https://worldofwondersstudio.com/#org"}}</script>
 <script>window.WOW_REG_LATER=1</script><script src="reg.js?v=3"></script>
 <link rel="stylesheet" href="/cursor-wow.css?v=6"><style>.w2 .hud{flex-wrap:nowrap!important}.w2 .hud span{white-space:nowrap}.w2 .hud img+img{margin-left:-6px}.wc-a img{filter:drop-shadow(0 6px 8px #0007)}.w2-end .med>img{width:104%!important;height:104%!important;object-fit:contain}</style></head>
@@ -56,14 +56,14 @@ const T=DK.t;
 const L={
  title:{en:'Tiger Ride',kn:'ಹುಲಿ ಸವಾರಿ',ta:'புலிச் சவாரி',te:'పులి స్వారీ'},
  storyT:{en:'Manikanta brings the tigress milk',kn:'ಮಣಿಕಂಠ ಹುಲಿಯ ಹಾಲು ತರುತ್ತಾನೆ',ta:'மணிகண்டன் புலிப்பால் கொண்டு வருகிறான்',te:'మణికంఠుడు పులి పాలు తెస్తాడు'},
- story:{en:['The queen of Pandalam was told that only <b>tigress milk</b> could cure her. Young <b>Manikanta</b> went alone into the forest.','He came home <b>riding a tiger</b>, with the whole herd behind him! Help him ride back to Pandalam.'],
+ story:{en:['The queen of Pandalam was told that only <b>tigress milk</b> could cure her. Young <b>Manikanta</b> went alone into the forest.','He came home <b>riding a tiger</b>, with a whole group of tigers behind him! Help him ride back to Pandalam.'],
   kn:['ಪಂದಳದ ರಾಣಿಗೆ <b>ಹುಲಿಯ ಹಾಲು</b> ಮಾತ್ರ ಔಷಧಿ ಎಂದು ಹೇಳಲಾಯಿತು. ಪುಟ್ಟ <b>ಮಣಿಕಂಠ</b> ಒಬ್ಬನೇ ಕಾಡಿಗೆ ಹೋದ.','ಅವನು <b>ಹುಲಿಯ ಮೇಲೆ ಕುಳಿತು</b> ಮನೆಗೆ ಬಂದ, ಹಿಂದೆ ಹುಲಿಗಳ ಹಿಂಡೇ ಇತ್ತು! ಪಂದಳಕ್ಕೆ ಹಿಂತಿರುಗಲು ಅವನಿಗೆ ಸಹಾಯ ಮಾಡಿ.'],
   ta:['பந்தள அரசிக்கு <b>புலிப்பால்</b> மட்டுமே மருந்து என்று சொல்லப்பட்டது. சிறுவன் <b>மணிகண்டன்</b> தனியாகக் காட்டுக்குச் சென்றான்.','அவன் <b>புலியின் மேல் ஏறி</b> வீடு திரும்பினான், பின்னால் புலிக் கூட்டமே வந்தது! பந்தளத்துக்குத் திரும்ப அவனுக்கு உதவுங்கள்.'],
   te:['పందళ రాణికి <b>పులి పాలు</b> మాత్రమే మందు అని చెప్పారు. చిన్న <b>మణికంఠుడు</b> ఒంటరిగా అడవికి వెళ్ళాడు.','అతను <b>పులి మీద ఎక్కి</b> ఇంటికి వచ్చాడు, వెనుక పులుల గుంపే వచ్చింది! పందళానికి తిరిగి వెళ్ళడానికి అతనికి సహాయం చేయండి.']},
  how:{en:['Tap anywhere to jump. Tap again in the air for a second jump.','Jump over thorn bushes, rocks and logs.','Collect the milk pots and reach the palace of Pandalam!'],
   kn:['ಎಲ್ಲಿಯಾದರೂ ಮುಟ್ಟಿ ಜಿಗಿಯಿರಿ. ಗಾಳಿಯಲ್ಲಿ ಇನ್ನೊಮ್ಮೆ ಮುಟ್ಟಿದರೆ ಎರಡನೇ ಜಿಗಿತ.','ಮುಳ್ಳುಪೊದೆ, ಕಲ್ಲು, ಮರದ ದಿಮ್ಮಿಗಳ ಮೇಲೆ ಜಿಗಿಯಿರಿ.','ಹಾಲಿನ ಗಡಿಗೆ ಸಂಗ್ರಹಿಸಿ, ಪಂದಳದ ಅರಮನೆ ತಲುಪಿ!'],
-  ta:['எங்கேனும் தட்டினால் தாவும். காற்றில் மீண்டும் தட்டினால் இரண்டாவது தாவல்.','முள்புதர், பாறை, மரக்கட்டைகளைத் தாண்டுங்கள்.','பால் குடங்களை சேகரித்து பந்தள அரண்மனையை அடையுங்கள்!'],
-  te:['ఎక్కడైనా తాకితే దూకుతుంది. గాలిలో మళ్ళీ తాకితే రెండో దూకు.','ముళ్ళ పొదలు, రాళ్ళు, దుంగల మీదుగా దూకండి.','పాల కుండలు సేకరించి, పందళ రాజభవనం చేరండి!']},
+  ta:['எங்கு தட்டினாலும் புலி தாவும். காற்றில் மீண்டும் தட்டினால் இரண்டாவது தாவல்.','முட்புதர், பாறை, மரக்கட்டைகளைத் தாண்டுங்கள்.','பால் குடங்களைச் சேகரித்துப் பந்தள அரண்மனையை அடையுங்கள்!'],
+  te:['ఎక్కడైనా తాకితే పులి దూకుతుంది. గాలిలో మళ్ళీ తాకితే రెండోసారి దూకుతుంది.','ముళ్ళ పొదలు, రాళ్ళు, దుంగల మీదుగా దూకండి.','పాల కుండలు సేకరించి, పందళ రాజభవనం చేరండి!']},
  go:{en:'Ride! 🐅',kn:'ಸವಾರಿ! 🐅',ta:'சவாரி! 🐅',te:'స్వారీ! 🐅'},
  milk:{en:'Milk',kn:'ಹಾಲು',ta:'பால்',te:'పాలు'},
  dist:{en:'To Pandalam',kn:'ಪಂದಳಕ್ಕೆ',ta:'பந்தளத்துக்கு',te:'పందళానికి'},
@@ -76,24 +76,24 @@ const L={
  shareText:{en:'I rode the tiger home with Manikanta! Try it, Swamiye Sharanam:',kn:'ನಾನು ಮಣಿಕಂಠನ ಜೊತೆ ಹುಲಿ ಸವಾರಿ ಮಾಡಿದೆ! ನೀವೂ ಆಡಿ, ಸ್ವಾಮಿಯೇ ಶರಣಂ:',ta:'நான் மணிகண்டனுடன் புலிச் சவாரி செய்தேன்! நீங்களும் விளையாடுங்கள், சுவாமியே சரணம்:',te:'నేను మణికంఠుడితో పులి స్వారీ చేశాను! మీరూ ఆడండి, స్వామియే శరణం:'}
 };
 /* names of the four parts of the way and of the 12 rides */
-const WORLDS=[{en:'Green forest',kn:'ಹಸಿರು ಕಾಡು',ta:'பசுமைக் காடு',te:'పచ్చని అడవి'},{en:'Waterfall hills',kn:'ಜಲಪಾತದ ಬೆಟ್ಟ',ta:'அருவி மலை',te:'జలపాతాల కొండ'},{en:'Evening hills',kn:'ಸಂಜೆಯ ಬೆಟ್ಟ',ta:'மாலை மலை',te:'సాయంత్రపు కొండ'},{en:'The road home',kn:'ಮನೆಯ ದಾರಿ',ta:'வீட்டுப் பாதை',te:'ఇంటి దారి'}];
+const WORLDS=[{en:'Green forest',kn:'ಹಸಿರು ಕಾಡು',ta:'பசுமைக் காடு',te:'పచ్చని అడవి'},{en:'Waterfall hills',kn:'ಜಲಪಾತದ ಬೆಟ್ಟ',ta:'அருவி மலை',te:'జలపాతాల కొండ'},{en:'Evening hills',kn:'ಸಂಜೆಯ ಬೆಟ್ಟ',ta:'மாலை நேர மலை',te:'సాయంత్రపు కొండ'},{en:'The road home',kn:'ಮನೆಯ ದಾರಿ',ta:'வீட்டுப் பாதை',te:'ఇంటి దారి'}];
 const LT=[
  [{en:'First run',kn:'ಮೊದಲ ಓಟ',ta:'முதல் ஓட்டம்',te:'మొదటి పరుగు'},{en:'Tap to jump over rocks and thorns.',kn:'ಕಲ್ಲು, ಮುಳ್ಳುಗಳ ಮೇಲೆ ಜಿಗಿಯಲು ಮುಟ್ಟಿ.',ta:'பாறை, முள்ளைத் தாண்டத் தட்டுங்கள்.',te:'రాళ్ళు, ముళ్ళ మీదుగా దూకడానికి తాకండి.'},'rt'],
- [{en:'Fallen logs',kn:'ಬಿದ್ದ ದಿಮ್ಮಿಗಳು',ta:'விழுந்த மரக்கட்டைகள்',te:'పడిన దుంగలు'},{en:'Tap again in the air for a second jump.',kn:'ಗಾಳಿಯಲ್ಲಿ ಇನ್ನೊಮ್ಮೆ ಮುಟ್ಟಿದರೆ ಎರಡನೇ ಜಿಗಿತ.',ta:'காற்றில் மீண்டும் தட்டினால் இரண்டாவது தாவல்.',te:'గాలిలో మళ్ళీ తాకితే రెండో దూకు.'},'l'],
+ [{en:'Fallen logs',kn:'ಬಿದ್ದ ದಿಮ್ಮಿಗಳು',ta:'விழுந்த மரக்கட்டைகள்',te:'పడిపోయిన దుంగలు'},{en:'Tap again in the air for a second jump.',kn:'ಗಾಳಿಯಲ್ಲಿ ಇನ್ನೊಮ್ಮೆ ಮುಟ್ಟಿದರೆ ಎರಡನೇ ಜಿಗಿತ.',ta:'காற்றில் மீண்டும் தட்டினால் இரண்டாவது தாவல்.',te:'గాలిలో మళ్ళీ తాకితే రెండోసారి దూకుతుంది.'},'l'],
  [{en:'Little streams',kn:'ಪುಟ್ಟ ತೊರೆಗಳು',ta:'சிறு ஓடைகள்',te:'చిన్న వాగులు'},{en:'Jump over the water.',kn:'ನೀರಿನ ಮೇಲೆ ಜಿಗಿಯಿರಿ.',ta:'தண்ணீரைத் தாண்டுங்கள்.',te:'నీటి మీదుగా దూకండి.'},'s'],
  [{en:'High ledges',kn:'ಎತ್ತರದ ಬಂಡೆಗಳು',ta:'உயரமான திட்டுகள்',te:'ఎత్తైన గట్లు'},{en:'Run on the ledges. Milk pots wait on top.',kn:'ಬಂಡೆಗಳ ಮೇಲೆ ಓಡಿ. ಮೇಲೆ ಹಾಲಿನ ಗಡಿಗೆಗಳಿವೆ.',ta:'திட்டுகள் மேல் ஓடுங்கள். அங்கே பால் குடங்கள் உள்ளன.',te:'గట్ల మీద పరుగెత్తండి. అక్కడ పాల కుండలు ఉన్నాయి.'},'p'],
- [{en:'Tall rocks',kn:'ದೊಡ್ಡ ಕಲ್ಲುಗಳು',ta:'பெரிய பாறைகள்',te:'పెద్ద రాళ్ళు'},{en:'These need two jumps.',kn:'ಇವಕ್ಕೆ ಎರಡು ಜಿಗಿತ ಬೇಕು.',ta:'இவற்றுக்கு இரண்டு தாவல்கள் தேவை.',te:'వీటికి రెండు దూకులు కావాలి.'},'T'],
+ [{en:'Tall rocks',kn:'ದೊಡ್ಡ ಕಲ್ಲುಗಳು',ta:'பெரிய பாறைகள்',te:'పెద్ద రాళ్ళు'},{en:'These need two jumps.',kn:'ಇವಕ್ಕೆ ಎರಡು ಜಿಗಿತ ಬೇಕು.',ta:'இவற்றுக்கு இரண்டு தாவல்கள் தேவை.',te:'వీటిని దాటడానికి రెండుసార్లు దూకాలి.'},'T'],
  [{en:'Hornbills',kn:'ಮಂಗಟ್ಟೆ ಹಕ್ಕಿಗಳು',ta:'இருவாச்சிப் பறவைகள்',te:'హార్న్‌బిల్ పక్షులు'},{en:'A bird is coming? Stay on the ground.',kn:'ಹಕ್ಕಿ ಬಂದರೆ ನೆಲದ ಮೇಲೇ ಓಡಿ.',ta:'பறவை வந்தால் தரையிலேயே ஓடுங்கள்.',te:'పక్షి వస్తే నేల మీదే పరుగెత్తండి.'},'b'],
- [{en:'Jumping drums',kn:'ಚೆಂಡೆ ಜಿಗಿತ',ta:'செண்டைத் தாவல்',te:'చెండ దూకు'},{en:'Land on a drum to fly high.',kn:'ಚೆಂಡೆಯ ಮೇಲೆ ಇಳಿದರೆ ಎತ್ತರಕ್ಕೆ ಹಾರುತ್ತೀರಿ.',ta:'செண்டை மேல் இறங்கினால் உயரப் பறக்கலாம்.',te:'చెండ మీద దిగితే ఎత్తుకు ఎగురుతారు.'},'D'],
- [{en:'Wide streams',kn:'ಅಗಲವಾದ ತೊರೆಗಳು',ta:'அகலமான ஓடைகள்',te:'వెడల్పైన వాగులు'},{en:'Wide water needs two jumps.',kn:'ಅಗಲವಾದ ನೀರಿಗೆ ಎರಡು ಜಿಗಿತ.',ta:'அகலமான ஓடைக்கு இரண்டு தாவல்கள்.',te:'వెడల్పైన వాగుకు రెండు దూకులు.'},'S'],
+ [{en:'Jumping drums',kn:'ಚೆಂಡೆ ಜಿಗಿತ',ta:'செண்டைத் தாவல்',te:'చెండ గెంతు'},{en:'Land on a drum to fly high.',kn:'ಚೆಂಡೆಯ ಮೇಲೆ ಇಳಿದರೆ ಎತ್ತರಕ್ಕೆ ಹಾರುತ್ತೀರಿ.',ta:'செண்டை மேல் இறங்கினால் உயரப் பறக்கலாம்.',te:'చెండ మీద దిగితే ఎత్తుకు ఎగురుతారు.'},'D'],
+ [{en:'Wide streams',kn:'ಅಗಲವಾದ ತೊರೆಗಳು',ta:'அகலமான ஓடைகள்',te:'వెడల్పైన వాగులు'},{en:'Wide water needs two jumps.',kn:'ಅಗಲವಾದ ನೀರಿಗೆ ಎರಡು ಜಿಗಿತ.',ta:'அகலமான ஓடைக்கு இரண்டு தாவல்கள்.',te:'వెడల్పైన వాగు దాటడానికి రెండుసార్లు దూకండి.'},'S'],
  [{en:'Rolling stones',kn:'ಉರುಳುವ ಕಲ್ಲುಗಳು',ta:'உருளும் பாறைகள்',te:'దొర్లే రాళ్ళు'},{en:'Stones roll down the hill. Jump in time!',kn:'ಕಲ್ಲುಗಳು ಉರುಳಿ ಬರುತ್ತವೆ. ಸರಿಯಾಗಿ ಜಿಗಿಯಿರಿ!',ta:'பாறைகள் உருண்டு வருகின்றன. சரியான நேரத்தில் தாவுங்கள்!',te:'రాళ్ళు దొర్లుకుంటూ వస్తాయి. సరైన సమయంలో దూకండి!'},'R'],
  [{en:'The conch',kn:'ಶಂಖ',ta:'சங்கு',te:'శంఖం'},{en:'Take the conch: for a while nothing can stop you.',kn:'ಶಂಖ ಹಿಡಿಯಿರಿ: ಸ್ವಲ್ಪ ಹೊತ್ತು ಯಾವುದೂ ತಡೆಯದು.',ta:'சங்கை எடுங்கள்: சிறிது நேரம் எதுவும் தடுக்காது.',te:'శంఖం తీసుకోండి: కాసేపు ఏదీ ఆపలేదు.'},'c'],
  [{en:'By lamp light',kn:'ದೀಪದ ಬೆಳಕಲ್ಲಿ',ta:'விளக்கு ஒளியில்',te:'దీపాల వెలుగులో'},{en:'The last forest before the palace.',kn:'ಅರಮನೆಗೂ ಮುನ್ನ ಕೊನೆಯ ಕಾಡು.',ta:'அரண்மனைக்கு முன் கடைசிக் காடு.',te:'రాజభవనానికి ముందు చివరి అడవి.'},''],
  [{en:'Pandalam palace',kn:'ಪಂದಳದ ಅರಮನೆ',ta:'பந்தள அரண்மனை',te:'పందళ రాజభవనం'},{en:'The queen is waiting for the milk.',kn:'ರಾಣಿ ಹಾಲಿಗಾಗಿ ಕಾಯುತ್ತಿದ್ದಾಳೆ.',ta:'அரசி பாலுக்காகக் காத்திருக்கிறார்.',te:'రాణి పాల కోసం ఎదురు చూస్తోంది.'},'']];
-const X={g1:{en:'Reach the end',kn:'ಕೊನೆ ತಲುಪಿ',ta:'முடிவை அடையுங்கள்',te:'చివరికి చేరండి'},g2:{en:n=>`Collect ${n} milk pots`,kn:n=>`${n} ಹಾಲಿನ ಗಡಿಗೆ ಸಂಗ್ರಹಿಸಿ`,ta:n=>`${n} பால் குடங்கள் சேகரியுங்கள்`,te:n=>`${n} పాల కుండలు సేకరించండి`},g3:{en:'Lose no heart',kn:'ಒಂದೂ ಹೃದಯ ಕಳೆದುಕೊಳ್ಳಬೇಡಿ',ta:'ஒரு இதயமும் இழக்காதீர்கள்',te:'ఒక్క హృదయం కూడా కోల్పోకండి'},
+const X={g1:{en:'Reach the end',kn:'ಕೊನೆ ತಲುಪಿ',ta:'முடிவை அடையுங்கள்',te:'చివరికి చేరండి'},g2:{en:n=>`Collect ${n} milk pots`,kn:n=>`${n} ಹಾಲಿನ ಗಡಿಗೆ ಸಂಗ್ರಹಿಸಿ`,ta:n=>`${n} பால் குடங்கள் சேகரியுங்கள்`,te:n=>`${n} పాల కుండలు సేకరించండి`},g3:{en:'Keep all your hearts',kn:'ಒಂದೂ ಹೃದಯ ಕಳೆದುಕೊಳ್ಳಬೇಡಿ',ta:'ஒரு இதயமும் இழக்காதீர்கள்',te:'ఒక్క హృదయం కూడా కోల్పోకండి'},
  more:{en:n=>`Collect ${n} pots without losing a heart for all three stars.`,kn:n=>`ಮೂರು ನಕ್ಷತ್ರಕ್ಕೆ ಹೃದಯ ಕಳೆದುಕೊಳ್ಳದೆ ${n} ಗಡಿಗೆ ಸಂಗ್ರಹಿಸಿ.`,ta:n=>`மூன்று நட்சத்திரங்களுக்கு இதயம் இழக்காமல் ${n} குடங்கள் சேகரியுங்கள்.`,te:n=>`మూడు నక్షత్రాలకు హృదయం కోల్పోకుండా ${n} కుండలు సేకరించండి.`},
  loseT:{en:'A little rest',kn:'ಸ್ವಲ್ಪ ವಿಶ್ರಾಂತಿ',ta:'சிறு ஓய்வு',te:'కాస్త విశ్రాంతి'},conch:{en:'Golden run!',kn:'ಚಿನ್ನದ ಓಟ!',ta:'தங்க ஓட்டம்!',te:'బంగారు పరుగు!'}};
-L.story.en[1]=L.story.en[1].replace('Help him ride back to Pandalam.','You are the first tiger of the herd: run ahead with the milk to Pandalam!');
+L.story.en[1]=L.story.en[1].replace('Help him ride back to Pandalam.','You are the first tiger of the group: run ahead with the milk to Pandalam!');
 L.story.kn[1]=L.story.kn[1].replace('ಪಂದಳಕ್ಕೆ ಹಿಂತಿರುಗಲು ಅವನಿಗೆ ಸಹಾಯ ಮಾಡಿ.','ನೀವು ಹಿಂಡಿನ ಮೊದಲ ಹುಲಿ: ಹಾಲು ಹೊತ್ತು ಮುಂದೆ ಪಂದಳಕ್ಕೆ ಓಡಿ!');
 L.story.ta[1]=L.story.ta[1].replace('பந்தளத்துக்குத் திரும்ப அவனுக்கு உதவுங்கள்.','நீங்கள் கூட்டத்தின் முதல் புலி: பாலுடன் முன்னே பந்தளத்துக்கு ஓடுங்கள்!');
 L.story.te[1]=L.story.te[1].replace('పందళానికి తిరిగి వెళ్ళడానికి అతనికి సహాయం చేయండి.','మీరు గుంపులో మొదటి పులి: పాలతో ముందుగా పందళానికి పరుగెత్తండి!');
@@ -272,6 +272,6 @@ fit();addEventListener('resize',fit);if(window.ResizeObserver)new ResizeObserver
 <div class="wf-c">© 2026 World of Wonders Studio · Play, learn and share. By OurSchoolHouse.</div>
 </div></footer>
 <script src="join.js?v=6" defer></script>
-<script src="game-info.js?v=8" data-game="tiger-ride" defer></script>
+<script src="game-info.js?v=9" data-game="tiger-ride" defer></script>
 </body>
 </html>

@@ -83,7 +83,7 @@ canvas#st{display:block;width:100%;height:auto;touch-action:none;user-select:non
 <p class="by">A game by <a href="https://www.youtube.com/@WorldofWondersstudio" target="_blank" rel="noopener">World of Wonders</a> Studio</p>
 <div id="overlay"></div>
 <script>
-const ITEMS=[['🪔','Lamp','दीया','ದೀಪ'],['🌼','Marigold','गेंदा','ಚೆಂಡು ಹೂ'],['🍬','Sweets','मिठाई','ಸಿಹಿ'],['🥥','Coconut','नारियल','ತೆಂಗಿನಕಾಯಿ'],['🍚','Rice','चावल','ಅಕ್ಕಿ'],['🔴','Kumkum for tilak','तिलक की रोली','ತಿಲಕದ ಕುಂಕುಮ'],
+const ITEMS=[['🪔','Lamp','दीया','ದೀಪ'],['🌼','Marigold','गेंदा','ಚೆಂಡು ಹೂ'],['🍬','Sweets','मिठाई','ಸಿಹಿತಿಂಡಿ'],['🥥','Coconut','नारियल','ತೆಂಗಿನಕಾಯಿ'],['🍚','Rice','चावल','ಅಕ್ಕಿ'],['🔴','Kumkum for tilak','तिलक की रोली','ತಿಲಕದ ಕುಂಕುಮ'],
  ['🍌','Banana','केला','ಬಾಳೆಹಣ್ಣು'],['🪷','Lotus','कमल','ಕಮಲ'],['🔔','Bell','घंटी','ಗಂಟೆ'],['🌿','Betel leaf','पान','ವೀಳ್ಯದೆಲೆ'],['🥭','Mango','आम','ಮಾವು'],['🥛','Milk','दूध','ಹಾಲು'],['🏺','Kalash','कलश','ಕಲಶ'],['🌸','Flowers','फूल','ಹೂವು']];
 const L={
  en:{eyebrow:'Deepavali · Episode 8 game',title:"Yamuna's Thali",back:'← World of Wonders',li:1,
@@ -106,7 +106,7 @@ const L={
   howT:'ಯಮರಾಜ ಬರುತ್ತಿದ್ದಾನೆ! ತಟ್ಟೆ ಸಿದ್ಧ ಮಾಡಿ',
   how:[['🃏','ಎರಡು ಕಾರ್ಡ್ ತಿರುಗಿಸಿ. ಜೋಡಿ ಸಿಕ್ಕರೆ ಆ ವಸ್ತು ಯಮುನೆಯ ಸ್ವಾಗತದ ತಟ್ಟೆಗೆ ಹೋಗುತ್ತದೆ.'],['🐃','ಯಮರಾಜ ಕೋಣದ ಮೇಲೆ ಯಮುನೆಯ ಮನೆಗೆ ಬರುತ್ತಿದ್ದಾನೆ. ಅವನು ಬರುವ ಮೊದಲೇ ತಟ್ಟೆ ತುಂಬಿಸಿ!'],['🔥','ಸತತವಾಗಿ ಜೋಡಿ ಹುಡುಕಿದರೆ ಬೋನಸ್.'],['👫','ಇಬ್ಬರು ಆಟಗಾರರು ಒಂದು ತಂಡ, ಅಣ್ಣ-ತಂಗಿ! ಸರದಿಯಾಗಿ ಆಡಿ; ಜೋಡಿ ಸಿಕ್ಕರೆ ಮತ್ತೆ ನಿಮ್ಮ ಸರದಿ.']],
   solo:'ಒಬ್ಬ ಆಟಗಾರ',duo:'ಅಣ್ಣ-ತಂಗಿ ತಂಡ',start:'ಶುರು ಮಾಡಿ!',
-  p:n=>`ಆಟಗಾರ ${n}`,you:'ನೀವು',round:(r,n)=>`ತಟ್ಟೆ ${r} / ${n}`,turn:n=>`ಆಟಗಾರ ${n} ಸರದಿ`,
+  p:n=>`ಆಟಗಾರ ${n}`,you:'ನೀವು',round:(r,n)=>`ತಟ್ಟೆ ${r} / ${n}`,turn:n=>`ಆಟಗಾರ ${n}ರ ಸರದಿ`,
   coming:'ಯಮರಾಜ ಬರುತ್ತಿದ್ದಾನೆ!',here:'ಯಮರಾಜ ಬಂದ! ತಟ್ಟೆ ಪೂರ್ಣಗೊಳಿಸಿ!',ready:'ತಟ್ಟೆ ಸಿದ್ಧ!',streak:n=>`ಸತತ ${n}!`,
   winT:'ಸ್ವಾಗತ, ಅಣ್ಣ!',winP:'ಯಮುನೆ ತನ್ನ ಅಣ್ಣನನ್ನು ತಿಲಕ, ಆರತಿ ಮತ್ತು ಪ್ರೀತಿಯಿಂದ ಮಾಡಿದ ಊಟದಿಂದ ಸ್ವಾಗತಿಸಿದಳು. ಯಮರಾಜ ತುಂಬಾ ಸಂತೋಷಪಟ್ಟು ಈ ದಿನ ಭೇಟಿಯಾಗುವ ಪ್ರತಿ ಅಣ್ಣ-ತಂಗಿಗೆ ಆಶೀರ್ವದಿಸಿದ. ಅದೇ ಭಾಯಿ ದೂಜ್!',
   moves:'ಸರದಿಗಳು',time:'ಸಮಯ',again:'ಮತ್ತೆ ಆಡಿ',story:'ಕಥೆಗೆ ಹಿಂತಿರುಗಿ',finale:'ಗ್ರ್ಯಾಂಡ್ ಫಿನಾಲೆ ಆಡಿ ✨'}
@@ -230,6 +230,6 @@ layout(); applyLang(); start(); requestAnimationFrame(loop);
 <div class="wf-c">© 2026 World of Wonders Studio · Watch the story, play the game, learn together.</div>
 </div></footer>
 <script src="join.js?v=6" defer></script>
-<script src="game-info.js?v=8" data-game="yamuna-thali" defer></script>
+<script src="game-info.js?v=9" data-game="yamuna-thali" defer></script>
 </body>
 </html>

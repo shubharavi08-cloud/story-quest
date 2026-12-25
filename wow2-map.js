@@ -7,12 +7,12 @@
 (function(){
 var C=null,P={s:{},cur:1},M=null,playing=0,T=DK.t,IM={},D0='img/w2map/',STAR=['img/climb/star0.webp','img/climb/star.webp'];
 var X={map:{en:'Map',hi:'नक्शा',kn:'ನಕ್ಷೆ',ta:'வரைபடம்',te:'మ్యాప్'},level:{en:'Level',hi:'स्तर',kn:'ಹಂತ',ta:'நிலை',te:'స్థాయి'},play:{en:'Play',hi:'खेलो',kn:'ಆಡಿ',ta:'விளையாடு',te:'ఆడండి'},
- back:{en:'Back',hi:'वापस',kn:'ಹಿಂದೆ',ta:'பின்',te:'వెనక్కి'},close:{en:'Close',hi:'बंद करो',kn:'ಮುಚ್ಚಿ',ta:'மூடு',te:'మూసేయండి'},nw:{en:'New!',hi:'नया!',kn:'ಹೊಸದು!',ta:'புதியது!',te:'కొత్తది!'},
+ back:{en:'Back',hi:'वापस',kn:'ಹಿಂದೆ',ta:'பின்செல்',te:'వెనక్కి'},close:{en:'Close',hi:'बंद करो',kn:'ಮುಚ್ಚಿ',ta:'மூடு',te:'మూసేయండి'},nw:{en:'New!',hi:'नया!',kn:'ಹೊಸದು!',ta:'புதியது!',te:'కొత్తది!'},
  stars:{en:'stars',hi:'तारे',kn:'ನಕ್ಷತ್ರಗಳು',ta:'நட்சத்திரங்கள்',te:'నక్షత్రాలు'},locked:{en:'locked',hi:'बंद है',kn:'ಮುಚ್ಚಿದೆ',ta:'பூட்டியுள்ளது',te:'మూసి ఉంది'},
  lockT:{en:function(n){return 'Finish level '+n+' first'},hi:function(n){return 'पहले स्तर '+n+' पूरा करो'},kn:function(n){return 'ಮೊದಲು '+n+'ನೇ ಹಂತ ಮುಗಿಸಿ'},ta:function(n){return 'முதலில் '+n+'ஆம் நிலையை முடியுங்கள்'},te:function(n){return 'ముందు '+n+'వ స్థాయి పూర్తి చేయండి'}},
  won:[{en:'Well done!',hi:'बहुत बढ़िया!',kn:'ತುಂಬಾ ಚೆನ್ನಾಗಿದೆ!',ta:'மிக நன்று!',te:'చాలా బాగుంది!'},{en:'You did it!',hi:'कर दिखाया!',kn:'ಗೆದ್ದಿರಿ!',ta:'வென்றுவிட்டீர்கள்!',te:'గెలిచారు!'},{en:'Wonderful!',hi:'शानदार!',kn:'ಅದ್ಭುತ!',ta:'அருமை!',te:'అద్భుతం!'}],
  world:{en:function(w){return w+' is complete!'},hi:function(w){return w+' के सब स्तर पूरे!'},kn:function(w){return w+' ಮುಗಿಯಿತು!'},ta:function(w){return w+' முடிந்தது!'},te:function(w){return w+' పూర్తయింది!'}},
- best:{en:'All three stars!',hi:'तीनों तारे मिले!',kn:'ಮೂರೂ ನಕ್ಷತ್ರ ಸಿಕ್ಕಿತು!',ta:'மூன்று நட்சத்திரங்களும் கிடைத்தன!',te:'మూడు నక్షత్రాలూ వచ్చాయి!'},
+ best:{en:'All three stars!',hi:'तीनों तारे मिले!',kn:'ಮೂರೂ ನಕ್ಷತ್ರಗಳು ಸಿಕ್ಕವು!',ta:'மூன்று நட்சத்திரங்களும் கிடைத்தன!',te:'మూడు నక్షత్రాలూ వచ్చాయి!'},
  next:{en:'Next level',hi:'अगला स्तर',kn:'ಮುಂದಿನ ಹಂತ',ta:'அடுத்த நிலை',te:'తరువాతి స్థాయి'},again:{en:'Play again',hi:'फिर से खेलो',kn:'ಮತ್ತೆ ಆಡಿ',ta:'மீண்டும் விளையாடு',te:'మళ్ళీ ఆడండి'},
  lose:{en:'So close!',hi:'बस ज़रा सा रह गया!',kn:'ಸ್ವಲ್ಪದರಲ್ಲೇ ತಪ್ಪಿತು!',ta:'கொஞ்சம்தான் மீதம்!',te:'కొంచెంలో తప్పింది!'},retry:{en:'Try again',hi:'फिर से कोशिश करो',kn:'ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ',ta:'மீண்டும் முயலுங்கள்',te:'మళ్ళీ ప్రయత్నించండి'}};
 var ICO={x:'<svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>',play:'<svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.2v15.6c0 .9 1 1.5 1.8 1l12.4-7.8c.7-.5.7-1.5 0-2L8.800 3.200C8 2.700 7 3.300 7 4.200z"/></svg>',back:'<svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" d="M14.500 5l-7 7 7 7"/></svg>'};

@@ -94,7 +94,7 @@ canvas#sea:active{cursor:grabbing}
 <script src="wow2-deepavali.js?v=1"></script>
 <script>window.W2={"key": "samudra-manthan-levels", "poster": "img/samudra-manthan/poster.jpg", "bg": "img/samudra-manthan/bg1.jpg", "tall": 1, "ar": "9/15", "side": 0, "focus": "50% 0%", "icons": ["img/samudra-manthan/mt.webp", "img/samudra-manthan/kurma.webp", "img/samudra-manthan/poison.webp", "img/samudra-manthan/bubble.webp"], "music": {"sa": 146.83, "scale": [0, 2, 4, 7, 9, 12, 14, 16], "bpm": 88, "drum": 0}, "hook": {"en": "12 levels: pull the great snake and bring up the treasures of the ocean of milk!", "hi": "12 स्तर: महान नाग को खींचो और क्षीर सागर के रत्न ऊपर लाओ!", "kn": "12 ಹಂತ: ಮಹಾಸರ್ಪವನ್ನು ಎಳೆಯಿರಿ, ಕ್ಷೀರಸಾಗರದ ರತ್ನಗಳನ್ನು ಮೇಲೆ ತನ್ನಿ!"}}</script>
 <script src="wow2.js?v=1"></script>
-<script src="wow2-map.js?v=1"></script>
+<script src="wow2-map.js?v=2"></script>
 <script>
 const L={
  en:{eyebrow:'Deepavali · Episode 2 game',title:'Samudra Manthan',back:'← World of Wonders',
@@ -116,7 +116,7 @@ const L={
   time:t=>`आपका समय: ${t}`,best:t=>`सबसे अच्छा: ${t}`,again:'फिर से मंथन',story:'कहानी पर वापस',
   T:{kamadhenu:['कामधेनु','इच्छा पूरी करने वाली गाय।'],horse:['उच्चैःश्रवा','उड़ने वाला सफ़ेद घोड़ा।'],airavata:['ऐरावत','इंद्र का सफ़ेद हाथी।'],kalpa:['कल्पवृक्ष','इच्छा पूरी करने वाला वृक्ष।'],moon:['चंद्रमा','चंद्रमा भी सागर से निकले।'],lakshmi:['देवी लक्ष्मी','कमल पर प्रकट हुईं और विष्णु को चुना।']}},
  kn:{eyebrow:'ದೀಪಾವಳಿ · ಸಂಚಿಕೆ 2 ಆಟ',title:'ಸಮುದ್ರ ಮಂಥನ',back:'← ವರ್ಲ್ಡ್ ಆಫ್ ವಂಡರ್ಸ್',
-  howT:'ಕ್ಷೀರಸಾಗರವನ್ನು ಮಥಿಸಿ!',pl:'ಅಸುರರು ಎಳೆಯಿರಿ',pr:'ದೇವತೆಗಳು ಎಳೆಯಿರಿ',how:[['↔️','◀ ಮತ್ತು ▶ ಅನ್ನು ಸರದಿಯಾಗಿ ಒತ್ತಿ (ಅಥವಾ ಹಾವನ್ನು ಎಳೆಯಿರಿ), ಪರ್ವತ ತಿರುಗುತ್ತದೆ.'],['🐢','ಪರ್ವತ ಮುಳುಗಿದರೆ ಆಮೆಯನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ!'],['☠️','ವಿಷ ಏರಿದರೆ ಪ್ರತಿ ಹನಿಯನ್ನೂ ಟ್ಯಾಪ್ ಮಾಡಿ. ಶಿವ ಅದನ್ನು ಕುಡಿಯುತ್ತಾನೆ.'],['🫧','ರತ್ನಗಳ ಗುಳ್ಳೆಗಳನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ ಸಂಗ್ರಹಿಸಿ.']],
+  howT:'ಕ್ಷೀರಸಾಗರವನ್ನು ಮಥಿಸಿ!',pl:'ಅಸುರರ ಎಳೆತ',pr:'ದೇವತೆಗಳ ಎಳೆತ',how:[['↔️','◀ ಮತ್ತು ▶ ಅನ್ನು ಸರದಿಯಾಗಿ ಒತ್ತಿ (ಅಥವಾ ಹಾವನ್ನು ಎಳೆಯಿರಿ), ಪರ್ವತ ತಿರುಗುತ್ತದೆ.'],['🐢','ಪರ್ವತ ಮುಳುಗಿದರೆ ಆಮೆಯನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ!'],['☠️','ವಿಷ ಏರಿದರೆ ಪ್ರತಿ ಹನಿಯನ್ನೂ ಟ್ಯಾಪ್ ಮಾಡಿ. ಶಿವ ಅದನ್ನು ಕುಡಿಯುತ್ತಾನೆ.'],['🫧','ರತ್ನಗಳ ಗುಳ್ಳೆಗಳನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ ಸಂಗ್ರಹಿಸಿ.']],
   together:'ಒಬ್ಬರೇ ಆಡಿ, ಅಥವಾ ಜೊತೆಯಾಗಿ: ಒಬ್ಬರು ಮಥಿಸಿ, ಉಳಿದವರು ಟ್ಯಾಪ್ ಮಾಡಿ!',start:'ಮಂಥನ ಶುರು 🌊',
   churn:'◀ ನಂತರ ▶ ಮತ್ತೆ ಮತ್ತೆ ಒತ್ತಿ ಮಥಿಸಿ!',other:'ಈಗ ಇನ್ನೊಂದು ಕಡೆ ಎಳೆಯಿರಿ!',sink:'ಅಯ್ಯೋ! ಪರ್ವತ ಮುಳುಗುತ್ತಿದೆ! ಆಮೆಯನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ!',kurma:'ವಿಷ್ಣು ಕೂರ್ಮ (ಆಮೆ) ಆಗಿ ಪರ್ವತವನ್ನು ಬೆನ್ನ ಮೇಲೆ ಎತ್ತಿದನು!',
   poison:'ಹಾಲಾಹಲ ವಿಷ! ಶಿವನಿಗಾಗಿ ಪ್ರತಿ ಹನಿ ಟ್ಯಾಪ್ ಮಾಡಿ!',shiva:'ಶಿವ ವಿಷ ಕುಡಿದನು. ಅವನ ಕಂಠ ನೀಲಿಯಾಯಿತು: ನೀಲಕಂಠ!',catchT:'ರತ್ನಗಳನ್ನು ಹಿಡಿಯಲು ಗುಳ್ಳೆಗಳನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ!',
@@ -208,22 +208,22 @@ const LT=[
  [{en:'First Pull',hi:'पहली खींच',kn:'ಮೊದಲ ಎಳೆತ'},{en:'Press left and right in turn, or drag the snake. The mountain spins!',hi:'बाएँ और दाएँ बारी-बारी से दबाओ, या साँप को खींचो। पर्वत घूमेगा!',kn:'ಎಡ ಮತ್ತು ಬಲ ಸರದಿಯಾಗಿ ಒತ್ತಿ, ಅಥವಾ ಹಾವನ್ನು ಎಳೆಯಿರಿ. ಪರ್ವತ ತಿರುಗುತ್ತದೆ!'},1],
  [{en:'Kurma the Turtle',hi:'कूर्म कछुआ',kn:'ಕೂರ್ಮ ಆಮೆ'},{en:'The mountain sinks slowly. Tap the turtle to lift it up.',hi:'पर्वत धीरे-धीरे डूबता है। उसे उठाने के लिए कछुए को टैप करो।',kn:'ಪರ್ವತ ನಿಧಾನವಾಗಿ ಮುಳುಗುತ್ತದೆ. ಅದನ್ನು ಎತ್ತಲು ಆಮೆಯನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ.'},1],
  [{en:'Halahala Poison',hi:'हलाहल विष',kn:'ಹಾಲಾಹಲ ವಿಷ'},{en:'Tap every drop before it reaches the sky. Shiva will drink it.',hi:'हर बूँद को आसमान तक पहुँचने से पहले टैप करो। शिव उसे पी लेंगे।',kn:'ಪ್ರತಿ ಹನಿ ಆಕಾಶ ಮುಟ್ಟುವ ಮೊದಲೇ ಟ್ಯಾಪ್ ಮಾಡಿ. ಶಿವ ಅದನ್ನು ಕುಡಿಯುತ್ತಾನೆ.'},1],
- [NMK('kamadhenu'),{en:'Listen to the drum. Pull when the golden ring closes on the button.',hi:'ढोल सुनो। जब सुनहरा घेरा बटन पर बंद हो, तब खींचो।',kn:'ಡೋಲು ಕೇಳಿ. ಚಿನ್ನದ ಬಳೆ ಗುಂಡಿಯ ಮೇಲೆ ಮುಚ್ಚಿದಾಗ ಎಳೆಯಿರಿ.'},1],
+ [NMK('kamadhenu'),{en:'Listen to the drum. Pull when the golden ring closes on the button.',hi:'ढोल सुनो। जब सुनहरा घेरा सिकुड़कर बटन को छुए, तब खींचो।',kn:'ಡೋಲು ಕೇಳಿ. ಚಿನ್ನದ ವೃತ್ತ ಚಿಕ್ಕದಾಗಿ ಬಟನ್ ಮುಟ್ಟಿದಾಗ ಎಳೆಯಿರಿ.'},1],
  [NMK('horse'),{en:'Pull fast! If you slow down, the horse slips back into the sea.',hi:'तेज़ खींचो! धीमे हुए तो घोड़ा सागर में वापस चला जाएगा।',kn:'ವೇಗವಾಗಿ ಎಳೆಯಿರಿ! ನಿಧಾನವಾದರೆ ಕುದುರೆ ಮತ್ತೆ ಸಾಗರಕ್ಕೆ ಇಳಿಯುತ್ತದೆ.'},1],
  [NMK('airavata'),{en:'The elephant is heavy. Press and hold, then let go in the golden part.',hi:'हाथी भारी है। दबाकर रखो, और सुनहरे हिस्से में आते ही छोड़ो।',kn:'ಆನೆ ತುಂಬಾ ಭಾರ. ಒತ್ತಿ ಹಿಡಿಯಿರಿ, ಚಿನ್ನದ ಭಾಗಕ್ಕೆ ಬಂದಾಗ ಬಿಡಿ.'},1],
  [NMK('kalpa'),{en:'Every pull sends up a golden bubble. Tap the bubbles, and the poison too.',hi:'हर खींच से एक सुनहरा बुलबुला उठता है। बुलबुले टैप करो, और विष भी।',kn:'ಪ್ರತಿ ಎಳೆತಕ್ಕೂ ಒಂದು ಚಿನ್ನದ ಗುಳ್ಳೆ ಏಳುತ್ತದೆ. ಗುಳ್ಳೆಗಳನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ, ವಿಷವನ್ನೂ ಸಹ.'},1],
  [NMK('moon'),{en:'Keep pulling. But when a big wave comes, hold still!',hi:'खींचते रहो। पर बड़ी लहर आए तो रुक जाओ!',kn:'ಎಳೆಯುತ್ತಿರಿ. ಆದರೆ ದೊಡ್ಡ ಅಲೆ ಬಂದಾಗ ನಿಲ್ಲಿಸಿ!'},1],
  [NMK('lakshmi'),{en:'Slowly now. Move your finger along with the floating lotus.',hi:'अब धीरे-धीरे। तैरते कमल के साथ-साथ उँगली चलाओ।',kn:'ಈಗ ನಿಧಾನವಾಗಿ. ತೇಲುವ ಕಮಲದ ಜೊತೆಗೆ ಬೆರಳು ಸರಿಸಿ.'},1],
  [{en:'Stormy Sea',hi:'तूफ़ानी सागर',kn:'ಬಿರುಗಾಳಿಯ ಸಾಗರ'},{en:'The drum is faster, the mountain sinks and big waves come.',hi:'ढोल तेज़ है, पर्वत डूबता है और बड़ी लहरें आती हैं।',kn:'ಡೋಲು ವೇಗವಾಗಿದೆ, ಪರ್ವತ ಮುಳುಗುತ್ತದೆ, ದೊಡ್ಡ ಅಲೆಗಳು ಬರುತ್ತವೆ.'}],
- [{en:'All Together',hi:'सब मिलकर',kn:'ಎಲ್ಲರೂ ಸೇರಿ'},{en:'Bubbles, poison and the turtle, then fast pulls to the end.',hi:'बुलबुले, विष और कछुआ, फिर आखिर तक तेज़ खींचो।',kn:'ಗುಳ್ಳೆ, ವಿಷ ಮತ್ತು ಆಮೆ, ನಂತರ ಕೊನೆಯವರೆಗೆ ವೇಗದ ಎಳೆತ.'}],
+ [{en:'All Together',hi:'सब एक साथ',kn:'ಎಲ್ಲ ಒಟ್ಟಿಗೆ'},{en:'Bubbles, poison and the turtle, then fast pulls to the end.',hi:'बुलबुले, विष और कछुआ, फिर आखिर तक तेज़ खींचो।',kn:'ಗುಳ್ಳೆ, ವಿಷ ಮತ್ತು ಆಮೆ, ನಂತರ ಕೊನೆಯವರೆಗೆ ವೇಗದ ಎಳೆತ.'}],
  [{en:'The Pot of Amrit',hi:'अमृत का कलश',kn:'ಅಮೃತ ಕಲಶ'},{en:'The drum, strong pulls and poison. Then the golden pot rises.',hi:'ढोल, ज़ोरदार खींच और विष। फिर सुनहरा कलश उठेगा।',kn:'ಡೋಲು, ಬಲವಾದ ಎಳೆತ ಮತ್ತು ವಿಷ. ನಂತರ ಚಿನ್ನದ ಕಲಶ ಮೇಲೇಳುತ್ತದೆ.'},1]];
 const Z={g1:{en:'Finish the churning',hi:'मंथन पूरा करो',kn:'ಮಂಥನ ಮುಗಿಸಿ'},g2:{en:'Lose no more than 1 heart',hi:'1 से ज़्यादा दिल मत खोओ',kn:'ಒಂದಕ್ಕಿಂತ ಹೆಚ್ಚು ಹೃದಯ ಕಳೆದುಕೊಳ್ಳಬೇಡಿ'},g3:{en:n=>`Finish in ${n} seconds`,hi:n=>`${n} सेकंड में पूरा करो`,kn:n=>`${n} ಸೆಕೆಂಡಿನಲ್ಲಿ ಮುಗಿಸಿ`},
- perf:{en:'Perfect!',hi:'बिल्कुल सही!',kn:'ಸರಿಯಾಗಿದೆ!'},early:{en:'Too soon',hi:'बहुत जल्दी',kn:'ಬೇಗ ಆಯಿತು'},late:{en:'Too late',hi:'देर हो गई',kn:'ತಡವಾಯಿತು'},strong:{en:'Strong pull!',hi:'ज़ोरदार खींच!',kn:'ಬಲವಾದ ಎಳೆತ!'},weak:{en:'Hold longer',hi:'और देर दबाओ',kn:'ಇನ್ನೂ ಹಿಡಿಯಿರಿ'},slip:{en:'The rope slipped!',hi:'रस्सी फिसल गई!',kn:'ಹಗ್ಗ ಜಾರಿತು!'},
+ perf:{en:'Perfect!',hi:'बिल्कुल सही!',kn:'ಸರಿಯಾಗಿದೆ!'},early:{en:'Too soon',hi:'बहुत जल्दी',kn:'ಬೇಗ ಆಯಿತು'},late:{en:'Too late',hi:'देर हो गई',kn:'ತಡವಾಯಿತು'},strong:{en:'Strong pull!',hi:'ज़ोरदार खींच!',kn:'ಬಲವಾದ ಎಳೆತ!'},weak:{en:'Hold longer',hi:'और देर दबाओ',kn:'ಇನ್ನಷ್ಟು ಹೊತ್ತು ಹಿಡಿಯಿರಿ'},slip:{en:'The rope slipped!',hi:'रस्सी फिसल गई!',kn:'ಹಗ್ಗ ಜಾರಿತು!'},
  wave:{en:'Big wave! Hold still!',hi:'बड़ी लहर! रुक जाओ!',kn:'ದೊಡ್ಡ ಅಲೆ! ನಿಲ್ಲಿಸಿ!'},go:{en:'Pull again!',hi:'फिर से खींचो!',kn:'ಮತ್ತೆ ಎಳೆಯಿರಿ!'},combo:{en:n=>`${n} on the drum!`,hi:n=>`ताल पर ${n}!`,kn:n=>`ತಾಳಕ್ಕೆ ${n}!`},fast:{en:'Pull fast!',hi:'तेज़ खींचो!',kn:'ವೇಗವಾಗಿ ಎಳೆಯಿರಿ!'},
  heavy:{en:'Press and hold!',hi:'दबाकर रखो!',kn:'ಒತ್ತಿ ಹಿಡಿಯಿರಿ!'},drum:{en:'Pull on the drum!',hi:'ढोल की ताल पर खींचो!',kn:'ಡೋಲಿನ ತಾಳಕ್ಕೆ ಎಳೆಯಿರಿ!'},follow:{en:'Follow the lotus!',hi:'कमल के साथ चलो!',kn:'ಕಮಲದ ಜೊತೆ ಸಾಗಿ!'},awake:{en:'The ocean of milk is awake!',hi:'क्षीर सागर जाग उठा!',kn:'ಕ್ಷೀರಸಾಗರ ಎಚ್ಚರವಾಯಿತು!'},near:{en:'The golden pot is near!',hi:'सुनहरा कलश पास है!',kn:'ಚಿನ್ನದ ಕಲಶ ಹತ್ತಿರದಲ್ಲಿದೆ!'},
  out:{en:'The sea was too strong',hi:'सागर बहुत तेज़ था',kn:'ಸಾಗರದ ಅಲೆ ಜೋರಾಗಿತ್ತು'},outP:{en:'All three hearts are gone. Try once more, a little calmer.',hi:'तीनों दिल चले गए। एक बार फिर, थोड़ा शांत होकर।',kn:'ಮೂರೂ ಹೃದಯ ಹೋದವು. ಇನ್ನೊಮ್ಮೆ, ಸ್ವಲ್ಪ ಶಾಂತವಾಗಿ ಪ್ರಯತ್ನಿಸಿ.'},
  slow:{en:'Time is up',hi:'समय पूरा हुआ',kn:'ಸಮಯ ಮುಗಿಯಿತು'},slowP:{en:'It slipped back into the sea. Use both hands and pull faster.',hi:'वह सागर में वापस चला गया। दोनों हाथों से और तेज़ खींचो।',kn:'ಅದು ಮತ್ತೆ ಸಾಗರಕ್ಕೆ ಇಳಿಯಿತು. ಎರಡೂ ಕೈಗಳಿಂದ ಇನ್ನೂ ವೇಗವಾಗಿ ಎಳೆಯಿರಿ.'},
- sec:{en:n=>n+' s',hi:n=>n+' से.',kn:n=>n+' ಸೆ.'},done:{en:w=>`${w}: complete!`,hi:w=>`${w}: पूरा हुआ!`,kn:w=>`${w}: ಮುಗಿಯಿತು!`},try2:{en:n=>`${n} of 3 stars. Play again for the others.`,hi:n=>`3 में से ${n} तारे। बाकी के लिए फिर खेलो।`,kn:n=>`3 ರಲ್ಲಿ ${n} ನಕ್ಷತ್ರ. ಉಳಿದದ್ದಕ್ಕೆ ಮತ್ತೆ ಆಡಿ.`},all3:{en:'All three stars!',hi:'तीनों तारे मिले!',kn:'ಮೂರೂ ನಕ್ಷತ್ರ ಸಿಕ್ಕಿತು!'},
+ sec:{en:n=>n+' s',hi:n=>n+' से.',kn:n=>n+' ಸೆ.'},done:{en:w=>`${w}: complete!`,hi:w=>`${w}: पूरा हुआ!`,kn:w=>`${w}: ಮುಗಿಯಿತು!`},try2:{en:n=>`${n} of 3 stars. Play again for the others.`,hi:n=>`3 में से ${n} तारे। बाकी के लिए फिर खेलो।`,kn:n=>`3ರಲ್ಲಿ ${n} ನಕ್ಷತ್ರ. ಉಳಿದದ್ದಕ್ಕೆ ಮತ್ತೆ ಆಡಿ.`},all3:{en:'All three stars!',hi:'तीनों तारे मिले!',kn:'ಮೂರೂ ನಕ್ಷತ್ರ ಸಿಕ್ಕವು!'},
  st:{en:['Long ago the gods (Devas) and the demons (Asuras) churned the ocean of milk together, to find amrit.','Mandara mountain was the churning stick. Vasuki, the great snake, was the rope.','Pull the rope and see what rises from the milk!'],hi:['बहुत पहले देवों और असुरों ने अमृत पाने के लिए मिलकर क्षीर सागर का मंथन किया।','मंदराचल पर्वत मथानी बना। महान नाग वासुकि रस्सी बने।','रस्सी खींचो और देखो, दूध के सागर से क्या-क्या निकलता है!'],kn:['ಬಹಳ ಹಿಂದೆ ದೇವತೆಗಳು ಮತ್ತು ಅಸುರರು ಅಮೃತಕ್ಕಾಗಿ ಸೇರಿ ಕ್ಷೀರಸಾಗರವನ್ನು ಮಥಿಸಿದರು.','ಮಂದರ ಪರ್ವತವೇ ಕಡಗೋಲು. ಮಹಾಸರ್ಪ ವಾಸುಕಿಯೇ ಹಗ್ಗ.','ಹಗ್ಗ ಎಳೆಯಿರಿ, ಹಾಲಿನ ಸಾಗರದಿಂದ ಏನೇನು ಬರುತ್ತದೆ ನೋಡಿ!']}};
 const fmt=ms=>{const s=Math.round(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 SFX.drum=v=>{tone(v?96:72,.22,'sine',.26,.55);noise(.05,.10,700)};SFX.hurt=()=>{tone(150,.4,'sawtooth',.07,.5);noise(.3,.2,500)};SFX.splash=()=>noise(.5,.16,1300);
@@ -375,6 +375,6 @@ layout(); applyLang(); start(); requestAnimationFrame(loop);
 <div class="wf-c">© 2026 World of Wonders Studio · Watch the story, play the game, learn together.</div>
 </div></footer>
 <script src="join.js?v=6" defer></script>
-<script src="game-info.js?v=8" data-game="samudra-manthan" defer></script>
+<script src="game-info.js?v=9" data-game="samudra-manthan" defer></script>
 </body>
 </html>
