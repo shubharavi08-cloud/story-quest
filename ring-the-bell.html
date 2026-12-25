@@ -129,8 +129,10 @@ function win(){G.over=true;DK.win();burst(W/2,H*.4,'#ffd35a',70);const s=G.lives
 function lose(){G.over=true;setTimeout(()=>DK.card({art:STORY_ID,label:T(L.eyebrow),title:T(L.loseT),paras:[T(L.loseP)(G.lv+1),`<span class="dk-small">⭐ ${G.score}</span>`],buttons:[{label:T(DK.ui.again),on:()=>start()},{label:T(DK.ui.allGames),cls:'ghost',href:'index.html#dasara'}]}),900)}
 function start(){newGame();G.over=false;G.t=0}
 /* ---------- draw ---------- */
+const BELL=new Image();BELL.src='img/saranam-echo/bell.webp';const DIYA=new Image();DIYA.src='img/lamp-of-dharma/diya.webp';
 function drawBell(x,y,a,s){
   cx.save();cx.translate(x,y);cx.rotate(-a);
+  if(BELL.complete&&BELL.naturalWidth){const hh=s*1.36,ww=hh*BELL.naturalWidth/BELL.naturalHeight;cx.drawImage(BELL,-ww/2,-s*.4,ww,hh);cx.restore();return}
   const h=s*1.05,w=s*.95;
   const g=cx.createLinearGradient(-w/2,0,w/2,0);g.addColorStop(0,'#8a5a12');g.addColorStop(.35,'#ffd35a');g.addColorStop(.55,'#fff1b8');g.addColorStop(1,'#a8701a');
   cx.fillStyle=g;cx.beginPath();cx.moveTo(-w*.18,-h*.05);cx.bezierCurveTo(-w*.2,-h*.45,w*.2,-h*.45,w*.18,-h*.05);cx.lineTo(w*.24,h*.05);
@@ -173,7 +175,7 @@ function draw(){
   /* lamp */
   const Lp=lamp(),fl=G.lives/3,f=1+Math.sin(G.el*14)*.08+(G.flick>0?Math.sin(G.el*60)*.4:0);
   const halo=cx.createRadialGradient(Lp.x,Lp.y-20,4,Lp.x,Lp.y-20,140*fl+30);halo.addColorStop(0,'rgba(255,190,80,.6)');halo.addColorStop(1,'rgba(255,190,80,0)');cx.fillStyle=halo;cx.beginPath();cx.arc(Lp.x,Lp.y-20,140*fl+30,0,6.283);cx.fill();
-  cx.fillStyle='#b8643a';cx.beginPath();cx.ellipse(Lp.x,Lp.y,34,13,0,0,Math.PI);cx.fill();cx.fillStyle='#8d4a24';cx.beginPath();cx.ellipse(Lp.x,Lp.y,34,7,0,0,6.283);cx.fill();
+  if(DIYA.complete&&DIYA.naturalWidth)cx.drawImage(DIYA,Lp.x-48,Lp.y-14,96,96*DIYA.naturalHeight/DIYA.naturalWidth);else{cx.fillStyle='#b8643a';cx.beginPath();cx.ellipse(Lp.x,Lp.y,34,13,0,0,Math.PI);cx.fill();cx.fillStyle='#8d4a24';cx.beginPath();cx.ellipse(Lp.x,Lp.y,34,7,0,0,6.283);cx.fill()}
   if(G.lives>0){cx.fillStyle='#ffb300';cx.beginPath();cx.moveTo(Lp.x,Lp.y-4);cx.quadraticCurveTo(Lp.x+12*f,Lp.y-22*f,Lp.x,Lp.y-(30+12*fl)*f);cx.quadraticCurveTo(Lp.x-12*f,Lp.y-22*f,Lp.x,Lp.y-4);cx.fill();
     cx.fillStyle='#fff3c4';cx.beginPath();cx.ellipse(Lp.x,Lp.y-12,4,8*f,0,0,6.283);cx.fill()}
   for(const s of G.shadows)drawShadow(s);
