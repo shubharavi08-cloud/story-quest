@@ -20,7 +20,7 @@
    '#ayMini .v{width:240px;height:200px;flex:none}#ayMini .bar{flex:1;min-width:0;background:none;flex-wrap:wrap;align-content:center;gap:8px;padding:6px 10px}#ayMini .bar span{flex:1 1 100%;white-space:normal}'+
    'html.wsong body .rta-frame{height:calc(100vh - 200px)!important;height:calc(100dvh - 200px)!important;min-height:0!important}'+
    'html.wsong body{padding-bottom:200px!important}html.wsong body .wow-top{display:none!important}html.wsong body .dk-beat{bottom:208px!important}'+
-   'html.w2.wsong body{padding-bottom:0!important}html.w2.wsong body #ayMini.dock{position:relative;height:200px}html.w2.wsong body .wrap{height:calc(100svh - 200px)!important}'+
+   'html.w2.wsong body{padding-bottom:0!important}html.w2.wsong body #ayMini.dock{position:relative;height:200px!important}html.w2.wsong body #ayMini.dock .v{width:240px!important;height:200px}html.w2.wsong body .wrap{height:calc(100svh - 200px)!important}'+
    'html.w2.wsong body .w2-dim,html.w2.wsong body .w2-scr{bottom:200px}html.w2.wsong body .w2-sheet:not(.w2-end){max-height:calc(100svh - 212px)}}';
   document.head.appendChild(css);
 
