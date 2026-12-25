@@ -238,6 +238,10 @@ window.WOW_GAMES=G;
 
 var ME=document.currentScript, which=ME&&ME.dataset.game;
 if(!which)return;
+ /* Kannada play buttons: browser translators turn "ಆಡಿ" into "Audi", so show our own English and ask translators to leave the button alone */
+ function playLabels(){document.querySelectorAll('button,a.btn,a.dk-go,a.w2-play,a.w2-ghost').forEach(function(b){var t=b.textContent;if(t.length>40||t.indexOf('ಆಡಿ')<0||/play/i.test(t))return;
+  b.setAttribute('translate','no');b.classList.add('notranslate');var x=document.createElement('span');x.textContent=' · '+(t.indexOf('ಮತ್ತೆ')>-1?'Play again':t.indexOf('ಈಗ')>-1?'Play now':'Play');b.appendChild(x)})}
+ playLabels();new MutationObserver(playLabels).observe(document.body,{childList:true,subtree:true,characterData:true});
 var root=(ME.getAttribute('src')||'').replace(/game-info\.js.*$/,'');   /* '' or '../' */
 function pick(){var id=which;if(id==='vm'){var h=(location.hash||'').slice(1);id=/^t[1-6]$/.test(h)?h:null}return id?G.filter(function(g){return g.id===id})[0]:null}
 /* games that belong to a story open through that story's Watch & play section (watch first, then play) */

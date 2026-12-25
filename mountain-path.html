@@ -29,7 +29,7 @@ body{background:linear-gradient(rgba(18,10,40,.8),rgba(18,10,40,.94)),url(img/ay
 #hud{margin-bottom:10px}
 </style>
 <script src="dasara-kit.js?v=6"></script><script src="ayy-kit.js?v=10"></script><script src="ayy-game.js?v=1"></script>
-<script>window.W2={"key": "mountain-path-levels", "poster": "img/mountain-path/poster.jpg", "bg": "img/mountain-path/poster.jpg", "focus": "50% 30%", "tall": 1, "ar": "480/880", "icons": ["img/mountain-path/turn.webp", "img/mountain-path/lamp_i.webp", "img/mountain-path/hill.webp"], "hook": {"en": "25 hills: turn the path stones and lead the swami from the Pamba up to the temple.", "kn": "25 ಬೆಟ್ಟಗಳು: ದಾರಿಯ ಕಲ್ಲುಗಳನ್ನು ತಿರುಗಿಸಿ, ಸ್ವಾಮಿಯನ್ನು ಪಂಪೆಯಿಂದ ದೇವಸ್ಥಾನಕ್ಕೆ ತಲುಪಿಸಿ.", "ta": "25 குன்றுகள்: பாதைக் கற்களைத் திருப்பி, சாமியைப் பம்பையிலிருந்து கோயிலுக்கு அழைத்துச் செல்லுங்கள்.", "te": "25 కొండలు: దారి రాళ్ళను తిప్పి, స్వామిని పంబ నుండి ఆలయానికి చేర్చండి."}}</script>
+<script>window.W2={"key": "mountain-path-levels", "poster": "img/mountain-path/poster.jpg", "bg": "img/mountain-path/poster.jpg", "focus": "50% 30%", "tall": 1, "ar": "480/880", "icons": ["img/mountain-path/turn.webp", "img/mountain-path/lamp_i.webp", "img/mountain-path/hill.webp"], "hook": {"en": "25 hills: turn the path stones and lead the pilgrim from the Pamba up to the temple.", "kn": "25 ಬೆಟ್ಟಗಳು: ದಾರಿಯ ಕಲ್ಲುಗಳನ್ನು ತಿರುಗಿಸಿ, ಯಾತ್ರಿಕ ಸ್ವಾಮಿಯನ್ನು ಪಂಪೆಯಿಂದ ದೇವಸ್ಥಾನಕ್ಕೆ ತಲುಪಿಸಿ.", "ta": "25 குன்றுகள்: பாதைக் கற்களைத் திருப்பி, சாமியைப் பம்பையிலிருந்து கோயிலுக்கு அழைத்துச் செல்லுங்கள்.", "te": "25 కొండలు: దారి రాళ్ళను తిప్పి, స్వామిని పంబ నుండి ఆలయానికి చేర్చండి."}}</script>
 <script src="wow2.js?v=1"></script>
 <script src="wow2-map.js?v=1"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Mountain Path", "url": "https://worldofwondersstudio.com/mountain-path.html", "genre": ["Puzzle", "Educational"], "gamePlatform": "Web browser", "inLanguage": ["en", "kn", "ta", "te"], "isAccessibleForFree": true, "audience": {"@type": "Audience", "audienceType": "Children and families"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "Ayyappa season games"}, "publisher": {"@id": "https://worldofwondersstudio.com/#org"}}</script>
@@ -56,8 +56,8 @@ const T=DK.t;
 const L={
  title:{en:'Mountain Path',kn:'ಮಲೆಯ ದಾರಿ',ta:'மலைப் பாதை',te:'కొండ దారి'},
  storyT:{en:'The forest path to Sabarimala',kn:'ಶಬರಿಮಲೆಗೆ ಕಾಡಿನ ದಾರಿ',ta:'சபரிமலைக்குக் காட்டுப் பாதை',te:'శబరిమలకు అడవి దారి'},
- story:{en:['Sabarimala stands on a hill in the deep forests of the Western Ghats. Pilgrims walk the last stretch on foot, from the river <b>Pamba</b> up to the temple.','The stones of the path have been turned around. Set them right so the swami can walk up!'],
-  kn:['ಶಬರಿಮಲೆ ಪಶ್ಚಿಮ ಘಟ್ಟದ ದಟ್ಟ ಕಾಡಿನ ಬೆಟ್ಟದ ಮೇಲಿದೆ. ಭಕ್ತರು <b>ಪಂಪಾ</b> ನದಿಯಿಂದ ದೇವಸ್ಥಾನದವರೆಗೆ ಕೊನೆಯ ದಾರಿಯನ್ನು ಕಾಲ್ನಡಿಗೆಯಲ್ಲೇ ಹತ್ತುತ್ತಾರೆ.','ದಾರಿಯ ಕಲ್ಲುಗಳು ತಿರುಗಿಹೋಗಿವೆ. ಸ್ವಾಮಿ ಮೇಲೆ ನಡೆಯುವಂತೆ ಅವನ್ನು ಸರಿಯಾಗಿ ಜೋಡಿಸಿ!'],
+ story:{en:['Sabarimala stands on a hill in the deep forests of the Western Ghats. Pilgrims walk the last stretch on foot, from the river <b>Pamba</b> up to the temple.','The stones of the path have been turned around. Set them right so the pilgrim can walk up!'],
+  kn:['ಶಬರಿಮಲೆ ಪಶ್ಚಿಮ ಘಟ್ಟದ ದಟ್ಟ ಕಾಡಿನ ಬೆಟ್ಟದ ಮೇಲಿದೆ. ಭಕ್ತರು <b>ಪಂಪಾ</b> ನದಿಯಿಂದ ದೇವಸ್ಥಾನದವರೆಗೆ ಕೊನೆಯ ದಾರಿಯನ್ನು ಕಾಲ್ನಡಿಗೆಯಲ್ಲೇ ಹತ್ತುತ್ತಾರೆ.','ದಾರಿಯ ಕಲ್ಲುಗಳು ತಿರುಗಿಹೋಗಿವೆ. ಯಾತ್ರಿಕ ಸ್ವಾಮಿ ಮೇಲೆ ನಡೆಯುವಂತೆ ಅವನ್ನು ಸರಿಯಾಗಿ ಜೋಡಿಸಿ!'],
   ta:['சபரிமலை மேற்குத் தொடர்ச்சி மலையின் அடர்ந்த காட்டில் ஒரு குன்றின் மேல் உள்ளது. பக்தர்கள் <b>பம்பை</b> நதியிலிருந்து கோயில் வரை கடைசிப் பகுதியை நடந்தே ஏறுகிறார்கள்.','பாதைக் கற்கள் திரும்பிவிட்டன. சாமி மேலே நடக்கும்படி அவற்றைச் சரியாக அமையுங்கள்!'],
   te:['శబరిమల పడమటి కనుమల దట్టమైన అడవిలో ఒక కొండ మీద ఉంది. భక్తులు <b>పంబ</b> నది నుండి ఆలయం వరకు చివరి దారిని కాలినడకనే ఎక్కుతారు.','దారి రాళ్ళు తిరిగిపోయాయి. స్వామి పైకి నడిచేలా వాటిని సరిగ్గా అమర్చండి!']},
  how:{en:['Tap a path stone to turn it.','Join the path from the river (bottom left) to the temple (top right). Joined stones glow gold.','25 hills with new surprises. Fewer turns earn more stars.'],
@@ -66,7 +66,7 @@ const L={
   te:['దారి రాయిని తాకి తిప్పండి.','నది (కింద ఎడమ) నుండి ఆలయం (పైన కుడి) వరకు దారి కలపండి. కలిసిన రాళ్ళు బంగారంలా మెరుస్తాయి.','25 కొండలు, కొత్త కొత్త ఆశ్చర్యాలు. తక్కువ తిప్పులకు ఎక్కువ నక్షత్రాలు.']},
  hill:{en:'Hill',kn:'ಬೆಟ್ಟ',ta:'குன்று',te:'కొండ'},turns:{en:'Turns',kn:'ತಿರುವು',ta:'திருப்பம்',te:'తిప్పులు'},
  joined:{en:'The path is joined! Swamiye Sharanam',kn:'ದಾರಿ ಜೋಡಣೆಯಾಯಿತು! ಸ್ವಾಮಿಯೇ ಶರಣಂ',ta:'பாதை இணைந்தது! சுவாமியே சரணம்',te:'దారి కలిసింది! స్వామియే శరణం'},
- endT:{en:'The swami reached the temple!',kn:'ಸ್ವಾಮಿ ದೇವಸ್ಥಾನ ತಲುಪಿದ!',ta:'சாமி கோயிலை அடைந்தார்!',te:'స్వామి ఆలయం చేరాడు!'},
+ endT:{en:'The swami reached the temple!',kn:'ಯಾತ್ರಿಕ ಸ್ವಾಮಿ ದೇವಸ್ಥಾನ ತಲುಪಿದ!',ta:'சாமி கோயிலை அடைந்தார்!',te:'స్వామి ఆలయం చేరాడు!'},
  endP:{en:'The traditional forest path from Erumeli runs for over 40 km, across streams and hills. Many pilgrims walk the shorter path from Pamba, about 5 km uphill.',kn:'ಎರುಮೇಲಿಯಿಂದ ಹೋಗುವ ಸಾಂಪ್ರದಾಯಿಕ ಕಾಡಿನ ದಾರಿ 40 ಕಿ.ಮೀಗೂ ಹೆಚ್ಚು ಉದ್ದ, ಹಳ್ಳ-ಬೆಟ್ಟಗಳನ್ನು ದಾಟುತ್ತದೆ. ಅನೇಕರು ಪಂಪಾದಿಂದ ಸುಮಾರು 5 ಕಿ.ಮೀ ಏರುದಾರಿ ನಡೆಯುತ್ತಾರೆ.',ta:'எருமேலியிலிருந்து செல்லும் பாரம்பரியக் காட்டுப் பாதை 40 கி.மீக்கும் மேல், ஓடைகளையும் குன்றுகளையும் கடக்கிறது. பலர் பம்பையிலிருந்து சுமார் 5 கி.மீ ஏற்றப் பாதையில் நடக்கிறார்கள்.',te:'ఎరుమేలి నుండి సంప్రదాయ అడవి దారి 40 కి.మీ కంటే ఎక్కువ, వాగులు, కొండలు దాటుతుంది. చాలామంది పంబ నుండి సుమారు 5 కి.మీ ఎగువ దారిలో నడుస్తారు.'},
  shareText:{en:'I joined the forest path to Sabarimala! Try it, Swamiye Sharanam:',kn:'ನಾನು ಶಬರಿಮಲೆಯ ಕಾಡಿನ ದಾರಿ ಜೋಡಿಸಿದೆ! ನೀವೂ ಆಡಿ, ಸ್ವಾಮಿಯೇ ಶರಣಂ:',ta:'நான் சபரிமலைக் காட்டுப் பாதையை இணைத்தேன்! நீங்களும் விளையாடுங்கள், சுவாமியே சரணம்:',te:'నేను శబరిమల అడవి దారిని కలిపాను! మీరూ ఆడండి, స్వామియే శరణం:'}
 };
@@ -122,7 +122,7 @@ const LT=[
  [{en:'Steep Climb',kn:'ಕಡಿದಾದ ಏರು',ta:'செங்குத்து ஏற்றம்',te:'నిటారు ఎక్కుడు'},{en:'A long path with three fixed stones.',kn:'ಮೂರು ಗಟ್ಟಿ ಕಲ್ಲುಗಳಿರುವ ಉದ್ದ ದಾರಿ.',ta:'மூன்று நிலைத்த கற்கள் கொண்ட நீண்ட பாதை.',te:'మూడు కదలని రాళ్ళు ఉన్న పొడవైన దారి.'}],
  [{en:'The Bridge',kn:'ಸೇತುವೆ',ta:'பாலம்',te:'వంతెన'},{en:'Cross over the bridge, or walk under it. Both ways are straight.',kn:'ಸೇತುವೆಯ ಮೇಲೆ ಅಥವಾ ಕೆಳಗೆ ನಡೆಯಿರಿ. ಎರಡೂ ದಾರಿ ನೇರ.',ta:'பாலத்தின் மேலே அல்லது கீழே நடக்கலாம். இரண்டும் நேர் வழி.',te:'వంతెన పైన లేదా కింద నడవవచ్చు. రెండూ నేరు దారులే.'},'bridge'],
  [{en:'Bridge in the Woods',kn:'ಕಾಡಿನ ಸೇತುವೆ',ta:'காட்டுப் பாலம்',te:'అడవి వంతెన'},{en:'The path uses the bridge two times.',kn:'ದಾರಿ ಸೇತುವೆಯನ್ನು ಎರಡು ಬಾರಿ ಬಳಸುತ್ತದೆ.',ta:'பாதை பாலத்தை இரண்டு முறை பயன்படுத்தும்.',te:'దారి వంతెనను రెండుసార్లు వాడుతుంది.'}],
- [{en:'A Friend Waits',kn:'ಗೆಳೆಯ ಕಾಯುತ್ತಿದ್ದಾನೆ',ta:'நண்பர் காத்திருக்கிறார்',te:'స్నేహితుడు వేచి ఉన్నాడు'},{en:'A swami in orange waits on a stone. Pass him and take him along.',kn:'ಕೇಸರಿ ಉಡುಪಿನ ಸ್ವಾಮಿ ಕಾಯುತ್ತಿದ್ದಾರೆ. ಅವರ ಬಳಿ ಹೋಗಿ ಜೊತೆಗೆ ಕರೆದೊಯ್ಯಿರಿ.',ta:'காவி உடுத்த சாமி காத்திருக்கிறார். அவர் வழியே சென்று அழைத்துச் செல்லுங்கள்.',te:'కాషాయం కట్టిన స్వామి వేచి ఉన్నారు. ఆయన దగ్గరగా వెళ్ళి తోడు తీసుకెళ్ళండి.'},'pal'],
+ [{en:'A Friend Waits',kn:'ಗೆಳೆಯ ಕಾಯುತ್ತಿದ್ದಾನೆ',ta:'நண்பர் காத்திருக்கிறார்',te:'స్నేహితుడు వేచి ఉన్నాడు'},{en:'A swami in orange waits on a stone. Pass him and take him along.',kn:'ಕೇಸರಿ ಉಡುಪಿನ ಯಾತ್ರಿಕ ಸ್ವಾಮಿ ಕಾಯುತ್ತಿದ್ದಾರೆ. ಅವರ ಬಳಿ ಹೋಗಿ ಜೊತೆಗೆ ಕರೆದೊಯ್ಯಿರಿ.',ta:'காவி உடுத்த சாமி காத்திருக்கிறார். அவர் வழியே சென்று அழைத்துச் செல்லுங்கள்.',te:'కాషాయం కట్టిన స్వామి వేచి ఉన్నారు. ఆయన దగ్గరగా వెళ్ళి తోడు తీసుకెళ్ళండి.'},'pal'],
  [{en:'Two Friends',kn:'ಇಬ್ಬರು ಗೆಳೆಯರು',ta:'இரண்டு நண்பர்கள்',te:'ఇద్దరు స్నేహితులు'},{en:'Bring both friends to the temple.',kn:'ಇಬ್ಬರನ್ನೂ ದೇವಸ್ಥಾನಕ್ಕೆ ಕರೆದೊಯ್ಯಿರಿ.',ta:'இருவரையும் கோயிலுக்கு அழைத்துச் செல்லுங்கள்.',te:'ఇద్దరినీ ఆలయానికి తీసుకెళ్ళండి.'}],
  [{en:'Meet at the Bridge',kn:'ಸೇತುವೆಯ ಬಳಿ ಭೇಟಿ',ta:'பாலத்தில் சந்திப்பு',te:'వంతెన దగ్గర కలుద్దాం'},{en:'One friend, one bridge.',kn:'ಒಬ್ಬ ಗೆಳೆಯ, ಒಂದು ಸೇತುವೆ.',ta:'ஒரு நண்பர், ஒரு பாலம்.',te:'ఒక స్నేహితుడు, ఒక వంతెన.'}],
  [{en:'Twin Stones',kn:'ಅವಳಿ ಕಲ್ಲುಗಳು',ta:'இரட்டைக் கற்கள்',te:'జంట రాళ్ళు'},{en:'Two stones with the same colour turn together.',kn:'ಒಂದೇ ಬಣ್ಣದ ಎರಡು ಕಲ್ಲುಗಳು ಒಟ್ಟಿಗೆ ತಿರುಗುತ್ತವೆ.',ta:'ஒரே நிறமுள்ள இரண்டு கற்கள் சேர்ந்து திரும்பும்.',te:'ఒకే రంగు ఉన్న రెండు రాళ్ళు కలిసి తిరుగుతాయి.'},'twin'],
@@ -264,6 +264,6 @@ fit();addEventListener('resize',fit);if(window.ResizeObserver)new ResizeObserver
 <div class="wf-c">© 2026 World of Wonders Studio · Play, learn and share. By OurSchoolHouse.</div>
 </div></footer>
 <script src="join.js?v=6" defer></script>
-<script src="game-info.js?v=7" data-game="mountain-path" defer></script>
+<script src="game-info.js?v=8" data-game="mountain-path" defer></script>
 </body>
 </html>
