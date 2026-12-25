@@ -26,7 +26,7 @@
 
   /* phones: shrink the game board just enough that it ends above the video */
   function fit(){
-    var s=document.querySelector('main.wrap .stage')||document.querySelector('.stage');
+    var s=document.querySelector('.wrap .stage')||document.querySelector('.stage');
     if(!s||document.documentElement.classList.contains('w2'))return;
     s.style.maxWidth='';s.style.marginLeft='';s.style.marginRight='';
     if(!shown||innerWidth>=760)return;
@@ -39,7 +39,7 @@
     if(shown||document.getElementById('ayMini'))return;shown=true;api();
     var L=T[lang()]||T.en,d=document.createElement('div');d.id='ayMini';d.className='dock';
     d.innerHTML='<div class="bar"><span>♪ '+L[0]+'</span><a target="_blank" rel="noopener" href="https://www.youtube.com/playlist?list='+LIST+'">'+L[1]+'</a><button type="button" aria-label="Mute the song">🔊</button><button type="button" aria-label="Close the song">✕</button></div><div class="v"><div></div></div>';
-    var wrap=document.querySelector('main.wrap');
+    var wrap=document.querySelector('.wrap');
     if(innerWidth<760&&wrap&&document.documentElement.classList.contains('w2'))wrap.parentNode.insertBefore(d,wrap.nextSibling);else document.body.appendChild(d);
     document.documentElement.classList.add('wsong');
     quiet();
