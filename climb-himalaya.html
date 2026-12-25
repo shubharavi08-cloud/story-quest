@@ -357,7 +357,7 @@ let last=0;function loop(now){const dt=Math.min(.033,(now-last)/1000||0);last=no
 const ok=i=>i&&i.complete&&i.naturalWidth;
 /* trimmed pictures: sw = how wide the standing surface is inside the picture, ty = where it sits from the top */
 const SP={rock1:{sw:.96,ty:.20},rock2:{sw:.96,ty:.19},rock3:{sw:.96,ty:.18},rk1a:{sw:.96,ty:.44},rk1b:{sw:.96,ty:.43},rk1c:{sw:.96,ty:.22},rk3a:{sw:.96,ty:.17},rk3b:{sw:.96,ty:.16},rk4a:{sw:.96,ty:.38},rk4b:{sw:.96,ty:.37},ice1:{sw:.97,ty:.18},ice2:{sw:.97,ty:.18},wood:{sw:.95,ty:.76},camp:{sw:1,ty:.6},
- summit:{sw:1,ty:.80,cy:.375,r:.24},drum:{sw:.80,ty:.13},cloud:{sw:.86,ty:.26},shelf:{sw:.98,ty:.20},icicle:{sw:.92,ty:.07},goal:{sw:.98,ty:.74}};
+ summit:{sw:1,ty:.80,cy:.375,r:.24},drum:{sw:.86,ty:.2},cloud:{sw:.86,ty:.26},shelf:{sw:.98,ty:.20},icicle:{sw:.92,ty:.07},goal:{sw:.98,ty:.74}};
 const ROCKS={1:['rk1a','rk1c','rk1b'],2:['rock1','rock2','rock3'],3:['rk3a','rk3b'],4:['rk4a','rk4b']};
 function sprite(n,x,y,w,o,c){c=c||cx;const i=A[n],m=SP[n];if(!ok(i))return;const s=w/(m.sw*i.naturalWidth),iw=i.naturalWidth*s,ih=i.naturalHeight*s;c.save();c.translate(x,y);if(o){if(o.rot)c.rotate(o.rot);if(o.flip)c.scale(-1,1);if(o.sy)c.scale(1,o.sy);if(o.a!=null)c.globalAlpha=o.a}c.drawImage(i,-iw*.5,-ih*m.ty,iw,ih);c.restore()}
 const pic=(i,x,y,w,rot,fl)=>{if(!ok(i))return;const h=w*i.naturalHeight/i.naturalWidth;cx.save();cx.translate(x,y);if(rot)cx.rotate(rot);if(fl)cx.scale(-1,1);cx.drawImage(i,-w/2,-h/2,w,h);cx.restore()};
