@@ -23,7 +23,7 @@ function sky(){
 }
 /* a little burst of sparks where a button or game picture is tapped */
 document.addEventListener('pointerdown',e=>{
-  if(!e.target.closest?.('.btn,.st,.gi,.gc,.jump button,.jump a')||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  if(!e.target.closest?.('.btn,.st,.gi,.gc,.pk,.menu button,.jump a')||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   const b=el('span','burst',`left:${e.clientX}px;top:${e.clientY}px`), C=['#ffd35a','#ff7a9c','#6fe0c2','#ff9d3a'];
   for(let i=0;i<8;i++){const p=document.createElement('i'),a=i*Math.PI/4;p.style.cssText=`--c:${C[i%4]};--x:${Math.cos(a)*rnd(24,40)}px;--y:${Math.sin(a)*rnd(24,40)}px`;b.appendChild(p)}
   document.body.appendChild(b);setTimeout(()=>b.remove(),750);

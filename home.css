@@ -1,7 +1,29 @@
-/* World of Wonders home page: same colours as before, one equal card for each set */
+/* World of Wonders home page: same colours as before, arranged as Songs, Games, Stories, Books and blog */
 .sets{display:flex;flex-direction:column;gap:16px;scroll-margin-top:10px}
-.jump{display:flex;gap:8px;flex-wrap:wrap}
-.jump button{font:700 14px var(--body);color:var(--ink);background:var(--night-2);border:1px solid #ffd35a55;border-radius:999px;padding:6px 14px;cursor:pointer}
+/* four big buttons, then one block for each group */
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.menu button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 6px;background:var(--night-2);border:1px solid #ffd35a66;border-radius:18px;color:var(--ink);cursor:pointer;font-family:var(--body)}
+.menu b{font:800 19px var(--display);color:var(--flame)}
+.menu small{font:600 13px var(--body);color:var(--muted)}
+.grp{display:flex;flex-direction:column;gap:14px;scroll-margin-top:12px;min-width:0}
+.grp-h{margin:22px 0 0;text-align:center;font-size:30px;color:var(--flame)}
+.cat{display:flex;flex-direction:column;gap:12px;min-width:0;background:var(--night-2);border:1px solid #ffd35a66;border-radius:22px;padding:14px 12px 16px;box-shadow:0 18px 34px -24px #000}
+.cat-h h4{margin:0;font:800 21px var(--display);color:var(--ink)}
+.cat-h p{margin:2px 0 0;color:var(--muted);font-size:14.5px;line-height:1.35}
+.cat .albums+.tabs{margin-top:-2px}
+.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pk{display:flex;flex-direction:column;gap:5px;min-width:0;padding:4px 4px 7px;background:#ffffff0a;border:2px solid #c7bce62e;border-radius:14px;color:var(--ink);font:700 13.5px/1.2 var(--body);cursor:pointer;text-align:center}
+.pk img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:9px;display:block}
+.pk.on{border-color:var(--flame);background:#ffd35a24;color:var(--flame)}
+.pane{display:flex;flex-direction:column;gap:10px;min-width:0;border-top:1px solid #ffd35a40;padding-top:12px}
+.pane[hidden]{display:none}
+.pane-h{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.pane-h h5{margin:0;font:800 20px var(--display);color:var(--flame)}
+.pane-h .btn{font-size:13.5px;padding:5px 14px;margin:0}
+.ggrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 8px;align-items:start}
+.ggrid .gi{min-width:0}
+.ggrid .gi img{width:min(96px,100%);height:auto;aspect-ratio:1;margin:0 auto 6px}
+.more-soon{margin:0;text-align:center;color:var(--muted);font-size:14px}
 .set-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:20px;align-items:start}
 .set{display:flex;flex-direction:column;min-width:0;background:var(--night-2);border:1px solid #ffd35a66;border-radius:22px;overflow:hidden;box-shadow:0 18px 34px -24px #000;scroll-margin-top:10px}
 .set>a{display:block}
@@ -41,7 +63,6 @@ body.wp-on{padding-bottom:280px}
 .al .st{border:0;background:transparent;padding:4px 4px;flex:1 1 150px;justify-content:flex-start}
 .al .st.on{box-shadow:0 0 0 2px var(--flame)}
 .yt{font:700 13px var(--body);color:#fff;background:#d11f26;border-radius:999px;padding:6px 12px;text-decoration:none;white-space:nowrap}
-.past-h{margin:34px auto 14px;text-align:center;scroll-margin-top:12px}.past-h h3{margin:0;font-size:24px}.past-h p{margin:2px 0 0;color:var(--muted)}
 .wow-top.crest{margin:0 calc(-1*max(16px,env(safe-area-inset-right,0px))) 0 calc(-1*max(16px,env(safe-area-inset-left,0px)))}
 .sets-h{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:14px 0 4px}
 .sets-h h2{display:flex;align-items:center;justify-content:center;gap:18px;width:100%;font-size:clamp(32px,5.4vw,66px);line-height:1.1;color:var(--flame);margin:0;text-shadow:0 3px 12px #0008}
@@ -50,7 +71,6 @@ body.wp-on{padding-bottom:280px}
 .sets-h .lede{margin:0;font-size:18px}
 .truth{margin:0;font:600 14px var(--body);color:var(--ink);border:1px solid #ffd35a55;border-radius:999px;padding:5px 16px}
 .sets-h .btn{margin-top:6px}
-.jump{justify-content:center}
 .set-list{grid-template-columns:minmax(0,1fr)}
 @media (max-width:520px){.sets-h h2::before,.sets-h h2::after{display:none}.truth{border-radius:14px}}
 /* laptops: use the whole width; each set is one wide card: picture, then songs beside it, games across the bottom */
@@ -64,6 +84,15 @@ body{padding-left:32px;padding-right:32px}
 .set>a:first-child .set-pic{position:absolute;inset:0}
 .set>.set-pic{position:relative}
 .set>.set-pic img,.set>a:first-child .set-pic img{position:absolute;inset:0}
+.menu{grid-template-columns:repeat(4,minmax(0,1fr))}
+.menu b{font-size:23px}
+.cat{padding:20px 24px 24px}
+.cat-h h4{font-size:26px}
+.pick{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.pk{font-size:15px}
+.ggrid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:18px 16px}
+.ggrid .gi img{width:112px}
+.grp-h{font-size:38px}
 .set-head{grid-area:head;padding:22px 24px 6px}
 .set-head h3{font-size:36px}
 .set-head p{font-size:18px}

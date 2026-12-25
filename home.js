@@ -1,4 +1,5 @@
-/* World of Wonders home page: one card per set, its songs as tabs, then its games.
+/* World of Wonders home page, arranged in four groups: Songs, Games, Stories, Books and blog.
+   Songs > category (Devotional, Songs of the heart, Rajyotsava) > pick a god > that god's albums and songs.
    Load after the main script of index.html (it uses V, SONGS, gameList, continueTile, surprise, setMusic, route). */
 (function(){
 /* clearer game pictures */
@@ -13,30 +14,77 @@ const KIND={'road-to-ayodhya':'Snakes and ladders','samudra-manthan':'Churning g
 
 /* albums (YouTube playlists) and single songs */
 const list=(name,id,first)=>({name,list:id,first});
+const one=(name,id)=>({name,ids:[id]});
 const songsOf=k=>{try{return ((SONGS.find(g=>g.k===k)||{}).items||[]).filter(s=>!s.from||Date.now()>=Date.parse(s.from)).map(s=>({name:s.t,ids:[s.yt]}))}catch(e){return []}};
-const joined=(name,L)=>({name,ids:L.flatMap(x=>x.ids||[])});
-function sets(){
-  const G=gameList(), cat=c=>G.filter(g=>g.cat===c), nav=songsOf('navratri');
+const thumb=id=>`https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+
+/* Devotional songs, one button for each god. Seasons that are over sit towards the end. */
+function gods(){
   return [
-   {id:'ayyappa',short:'Ayyappa',name:'Ayyappa · Sabarimala season',img:'img/ayyappa_hero.jpg',pos:'50% 22%',what:'Ayyappa song albums, then games on his story and the Sabarimala pilgrimage.',href:'ayyappa.html',open:'Stories and songs',
-    tabs:[list('Ayyappa collection','PLS77U4di8irM','UOGXzfLW8vc'),list('Album 2026','PLOUCdp5YDy-Q','qpoNL3ovpIY'),list('Mandala Pooja','PLT4_hdkzNIfk','OwmL_YRGo1s'),list('Makara Jyothi','PLWKeNSXRAx1w','j7Ey9b1Wn4U'),list('Pilgrim path · ಪೆರುವಳಿ','PLc6nG7U4q6EM','GGs99yxK47Q'),list('Ayyappa stories · ಕನ್ನಡ','PLbpjmfj6GFso','ov11Bo5TvrQ')],games:cat('ayyappa')},
-   {id:'dasara',past:true,short:'Dasara',name:'Dasara · Navratri',img:'img/dasara/navadurga.jpg',pos:'50% 4%',what:'A song or story for each of the nine nights of Maa Durga, then their games.',href:'#dasara',open:'Watch day by day',
-    tabs:[list('Navratri 2026 · all songs and stories','PLWhcZy7RCIhk','vly8tt2I7Js'),...nav],games:cat('dasara'),soon:[...DASARA,...DASARA_MORE].filter(e=>e.game&&!e.play).length},
-   {id:'deepavali',past:true,short:'Deepavali',name:'Deepavali',img:'img/ayodhya.jpg',pos:'50% 50%',what:'Lakshmi bhajans and Diya’s stories, then the games.',href:'#deepavali',open:'Watch and play',
-    tabs:[list('Lakshmi bhajans','PLY-WJTm-aVW4','Cf-DJ1Z4EKQ'),list('Diya’s stories · English','PLSGc72_SX6FQ','MzVcueVUos8'),list('ಕಥೆಗಳು · ಕನ್ನಡ','PLXr8q7jebt14','GFDDA8vcGnk'),list('कहानियाँ · हिंदी','PLUEIX2-ULyhg','yjNlnXLQzcM')],games:cat('deepavali')},
-   {id:'rajyotsava',past:true,short:'Rajyotsava',name:'Kannada Rajyotsava',img:'https://i.ytimg.com/vi/hjmwTk5WPKc/hqdefault.jpg',pos:'50% 50%',what:'Songs for Karnataka’s birthday.',
-    tabs:[list('Rajyotsava album','PLGBFO4BIjuYQ','FREzz3AOWq8')],games:[]},
-   {id:'devotion',short:'Devotion',name:'Daily devotion',img:'img/thought/tile.jpg',pos:'50% 30%',what:'Songs for each weekday, Shiva hymns and saints’ songs.',
-    tabs:[list('Weekday songs · ಕನ್ನಡ','PLPyA8deMXko8','vVYSq8Ba7MY'),list('Thursday albums','PLWU_uC_yePV4','TSU16s7iZzI'),list('Nirvana Shatakam · ಕನ್ನಡ','PLdBDtboXXLS4','QFOsaW-UNp0'),list('निर्वाण षट्कम् · हिंदी','PLLVIblVf8-FM','GWjqwkBmFNQ'),list('Shiva Sutras · ಕನ್ನಡ','PLFRx3oTSE8jI','f10KU0Xq7EQ'),list('Friday Shloka','PLGNRrK2rymHs','JSKJcQuO9kM'),list('ದಾಸರ ಪದಗಳು · Dasa songs','PLEmkD0GYQomg','se41d3jmqw8'),joined('Saints’ songs',songsOf('saints'))],games:[]},
-   {id:'heart',short:'Songs',name:'Songs for the heart',img:'img/celebrate.jpg',pos:'50% 50%',what:'Kannada bhavageethe and Hindi songs of memory.',
-    tabs:[list('ಭಾವದ ಬೆಳಕು · ಕನ್ನಡ','PLWNdU8umIaOs','dw9SZ9mvnQg'),list('Purana Sandook','PLQoBCJZs0aXE','qvAHe7jjFLo'),list('तेरी याद में · हिंदी','PLGoZ-0ETg-WY','v3zKDUQSsMk')],games:[]},
-   {id:'maths',short:'Maths',name:'Vedic Maths',img:'img/vm_tile.jpg',pos:'50% 40%',what:'Quick mental maths games for Class 6 to 10.',href:'vedic-maths/',open:'Open lessons',tabs:[],games:cat('vedicmaths')},
-   {id:'scam',short:'Scam Alert',name:'Scam Alert',img:'jagruth-bharath/img/tile.jpg',pos:'50% 40%',what:'Real scam cases with Mauna the owl: watch, then spot the trick.',href:'jagruth-bharath/',open:'Watch the cases',tabs:[],games:cat('scamalert')},
-   {id:'india',short:'Board games',name:'Games of India',img:'img/games/chowka-bhara.webp',pos:'50% 50%',what:'A cowrie board game from our grandparents, a sweet shop puzzle and a folk art matching journey.',tabs:[],
+   {id:'ayyappa',short:'Ayyappa',name:'Swami Ayyappa',img:'img/ayyappa_hero.jpg',pos:'50% 22%',href:'ayyappa.html',open:'Ayyappa page',
+    lists:[list('All Ayyappa songs','PLS77U4di8irM','UOGXzfLW8vc'),list('Ayyappa Album 2026','PLOUCdp5YDy-Q','qpoNL3ovpIY'),list('Album 3 · Mandala Pooja','PLT4_hdkzNIfk','OwmL_YRGo1s'),list('Album 4 · Pilgrim path','PLc6nG7U4q6EM','GGs99yxK47Q'),list('Album 5 · Makara Jyothi','PLWKeNSXRAx1w','j7Ey9b1Wn4U')],
+    songs:[one('తెలుగు · Telugu jukebox','OU2SqH6iktk'),one('தமிழ் · Tamil jukebox','MXp8coE-cFA'),one('മലയാളം · Malayalam jukebox','_oPo80L_Ktk')]},
+   {id:'shiva',short:'Shiva',name:'Shiva',img:thumb('GYXA58mC2eY'),
+    lists:[list('Nirvana Shatakam · ಕನ್ನಡ','PLdBDtboXXLS4','QFOsaW-UNp0'),list('निर्वाण षट्कम् · हिंदी','PLLVIblVf8-FM','GWjqwkBmFNQ')],
+    songs:[one('ಸೋಮವಾರ ಆಲ್ಬಮ್ · 33 min','8RlF52-tFfc'),one('ಶಿವನ ನೆನೆದರೆ ಸಾಕು','GYXA58mC2eY'),one('ನಿನ್ನ ದಾಸನ ದಾಸ','3Vg2gr8Mqb4'),one('ಮನದ ದೀಪ','CbsAOtDOtPY'),one('ಬಡವ ನಾನು','3W0zNB8riss'),one('ಲಾಲಿ ಶಿವ ಶಂಕರ','ICloeJXS724'),one('ಗಂಗಾಧರ ದರ್ಶನ','25h0mj5Wdao'),one('ನಂದಿ ಹರ ಹರ','vhL1FzIB79c'),one('ನೀಲಕಂಠ','44u1y1vcOYY'),one('ಬಿಲ್ವದಳ','-F1unHWr4nY'),one('ಅಮ್ಮನ ಕಾರ್ತೀಕ ದೀಪ','q8FNozE3FK4')]},
+   {id:'lakshmi',short:'Lakshmi',name:'Lakshmi',img:thumb('xNETKuFW1As'),
+    lists:[list('Lakshmi bhajans · Deepavali','PLY-WJTm-aVW4','Cf-DJ1Z4EKQ'),list('Friday Shloka','PLGNRrK2rymHs','JSKJcQuO9kM')],
+    songs:[one('ಶುಕ್ರವಾರ ಆಲ್ಬಮ್ · 28 min','gBK-SGv_CkM'),one('ಬಾರಮ್ಮ ಮಹಾಲಕ್ಷ್ಮಿ','Fm-4HHolSXM'),one('ಮನೆಗೆ ಬಾ ಮಹಾಲಕ್ಷ್ಮಿ','xNETKuFW1As'),one('108 नाम · हिंदी','0XkpE5ACYj8'),one('108 ನಾಮ · ಕನ್ನಡ','YE4N82lUPqE'),one('ಬೆಳಗಲಿ ದೀಪ','se41d3jmqw8'),one('कमलमुखि','Uv1SA1I2LnE')]},
+   {id:'rayaru',short:'Raghavendra',name:'Raghavendra Swamy',img:thumb('a-5hjabDZL4'),
+    lists:[list('Thursday albums','PLWU_uC_yePV4','TSU16s7iZzI')],
+    songs:[one('ರಾಯರ ಹಾಡುಗಳು · 7 songs','a-5hjabDZL4'),one('ಕರೆದರೆ ಬರುವ ಕಲ್ಪವೃಕ್ಷ','TSU16s7iZzI'),one('ತುಂಗಾ ತೀರದಲಿ','xi0DB0SVU-8'),one('ಕೈ ಬಿಡಬೇಡ ಗುರುವೇ','JaHw5hV_xnA'),one('ಸಿಹಿ ಸಿಹಿ ಪ್ರಸಾದ','ICiYmj_15gw')]},
+   {id:'sai',short:'Sai Baba',name:'Shirdi Sai Baba',img:thumb('vVYSq8Ba7MY'),lists:[],
+    songs:[one('ಸಾಯಿ ನಾಮವೇ ನೆರಳು','vVYSq8Ba7MY'),one('ಸಾಯಿ ಆರತಿ ಬೆಳಗೋಣ','FEdhATbMTPc'),one('ಶಿರಡಿ ಸಾಯಿ ಬಾರೋ','lr4KwYs6Yig')]},
+   {id:'hanuman',short:'Hanuman',name:'Hanuman',img:thumb('sM-DwoOoXHo'),lists:[],
+    songs:[one('ಮಂಗಳವಾರ ಆಲ್ಬಮ್ · 21 min','NWbZz36-0Pc'),one('ಜಯ ಹನುಮಂತ','sM-DwoOoXHo'),one('ಹನುಮಾನ್ ಚಾಲೀಸಾ · ಅರ್ಥ ಸಹಿತ 1','X6mSM-5z9p4')]},
+   {id:'ganesha',short:'Ganesha',name:'Ganesha',img:thumb('r9jLG_E8MHY'),lists:[],songs:[one('ಕಡಲ ತೀರದ ಗಣಪ','r9jLG_E8MHY')]},
+   {id:'shani',short:'Shani',name:'Shani Dev',img:thumb('uAAIYy-uPKM'),lists:[],songs:[one('ಶನಿವಾರ ಆಲ್ಬಮ್ · 12 min','Mz2MK2KEq7s'),one('ಶನಿದೇವ ಕರುಣಿಸು','uAAIYy-uPKM')]},
+   {id:'gowri',short:'Gowri',name:'Mangala Gowri',img:thumb('J8tuOKUbTso'),lists:[],songs:[one('ಮಂಗಳ ಗೌರಿ ಮನೆಗೆ ಬಾರೆ','J8tuOKUbTso')]},
+   {id:'durga',short:'Durga',name:'Durga · Navratri',img:'img/dasara/navadurga.jpg',pos:'50% 4%',href:'#dasara',open:'Day by day',
+    lists:[list('Navratri 2026 · all songs and stories','PLWhcZy7RCIhk','vly8tt2I7Js')],songs:songsOf('navratri')},
+   {id:'saints',short:'Saints',name:'Saints’ songs',img:thumb('m6Vml3Vmbak'),
+    lists:[list('ದಾಸರ ಪದಗಳು · Dasa songs','PLEmkD0GYQomg','se41d3jmqw8')],
+    songs:[one('ಆಚಾರವಿಲ್ಲದ ನಾಲಿಗೆ · Purandara Dasa','m6Vml3Vmbak'),one('ಕಳಬೇಡ ಕೊಲಬೇಡ · Basavanna','HI6SFdi_Rfk'),one('ಏಕೆ ಮನವೇ · Gita song','GvV_FnnKU2M')]},
+   {id:'week',short:'All weekdays',name:'Weekday songs',img:thumb('FEdhATbMTPc'),
+    lists:[list('A god for each day · ಕನ್ನಡ','PLPyA8deMXko8','vVYSq8Ba7MY')],songs:[]}
+  ];
+}
+const heart={id:'heart',name:'Songs of the heart',what:'Kannada bhavageethe and Hindi songs of love and memory.',
+  lists:[list('ಭಾವದ ಬೆಳಕು · ಕನ್ನಡ ಭಾವಗೀತೆ','PLWNdU8umIaOs','dw9SZ9mvnQg'),list('Purana Sandook · memory songs','PLQoBCJZs0aXE','qvAHe7jjFLo'),list('तेरी याद में · हिंदी','PLGoZ-0ETg-WY','v3zKDUQSsMk')],
+  songs:[one('Bas Paanch Minute · husband and wife','DEObQURQNYc')]};
+const rajya=()=>({id:'rajyotsava',name:'Kannada Rajyotsava',what:'Songs for Karnataka’s birthday, 1 November.',
+  lists:[list('Rajyotsava album','PLGBFO4BIjuYQ','FREzz3AOWq8')],songs:songsOf('rajyotsava')});
+
+/* Games, one button for each kind */
+function gameKinds(){
+  const G=gameList(), cat=c=>G.filter(g=>g.cat===c);
+  return [
+   {id:'g-ayyappa',short:'Ayyappa',name:'Ayyappa games',img:'img/ayyappa_hero.jpg',pos:'50% 22%',href:'ayyappa.html',open:'Ayyappa page',games:cat('ayyappa')},
+   {id:'g-board',short:'Board games',name:'Games of India',img:'img/games/chowka-bhara.webp',href:'traditional-indian-games.html',open:'Their history',
     games:[...cat('traditional'),{id:'match-journey',name:'Diya’s Bharat Yatra',href:'match-journey/',img:'img/games/match-journey.webp',kind:'Tile matching'}]},
-   {id:'thought',short:'Thought',name:'A Thought a Day',img:'img/thought/tile.jpg',pos:'50% 50%',what:'One story, one shloka and one small step each day.',href:'thought.html',open:'Read today’s',tabs:[list('All thoughts','PLOBn2iwv2ds4','LTFrzRDaWLA')],games:[]},
-   {id:'books',short:'Books',name:'Books',img:'img/book_vm1_cover.jpg',pos:'50% 18%',what:'Vedic Maths, workbooks with your child’s name, puzzle books and more.',href:'books.html',open:'See the books',tabs:[],games:[]},
-   {id:'blog',short:'Blog',name:'Blog',img:'img/lamps.jpg',pos:'50% 50%',what:'Stories, song words and festival guides to read.',href:'blog/',open:'Read the blog',tabs:[],games:[]}
+   {id:'g-maths',short:'Vedic Maths',name:'Vedic Maths games',img:'img/vm_tile.jpg',pos:'50% 40%',href:'vedic-maths/',open:'Open lessons',games:cat('vedicmaths')},
+   {id:'g-scam',short:'Scam Alert',name:'Scam Alert games',img:'jagruth-bharath/img/tile.jpg',pos:'50% 40%',href:'jagruth-bharath/',open:'Watch the cases',games:cat('scamalert')},
+   {id:'g-dasara',short:'Navratri',name:'Navratri games',img:'img/dasara/navadurga.jpg',pos:'50% 4%',href:'#dasara',open:'Day by day',games:cat('dasara'),soon:[...DASARA,...DASARA_MORE].filter(e=>e.game&&!e.play).length},
+   {id:'g-deepavali',short:'Deepavali',name:'Deepavali games',img:'img/ayodhya.jpg',href:'#deepavali',open:'Diya’s journey',games:cat('deepavali')}
+  ];
+}
+
+/* Stories and videos */
+function storyKinds(){
+  return [
+   {id:'s-thought',short:'A Thought a Day',name:'A Thought a Day',img:'img/thought/tile.jpg',href:'thought.html',open:'Read today’s',
+    lists:[list('All thoughts and Gita stories','PLOBn2iwv2ds4','LTFrzRDaWLA'),list('It’s My Way · choosing your path','PLGFvWTgBYAGY','GvV_FnnKU2M')],songs:[one('Hanuman Jayanti story · English','VliyzIrpX8E')]},
+   {id:'s-ayyappa',short:'Ayyappa',name:'Ayyappa stories',img:'img/ayyappa_steps.jpg',href:'ayyappa-stories.html',open:'Read the stories',
+    lists:[list('ಮಣಿಕಂಠನ ಕಥೆಗಳು · ಕನ್ನಡ','PLbpjmfj6GFso','ov11Bo5TvrQ'),list('Ayyappa Bhajan Kathe · ಕನ್ನಡ','PLD4ckoXbS3rg','Smd_yrZvu4M')],
+    songs:[one('The arrow that chose Sabarimala · English','AFTevYBb_vY'),one('41 days like monks · English','PQ6QZaZA74M'),one('Ayyappa and Vavar · English','sM0FmjZD80M')]},
+   {id:'s-shiva',short:'Shiva Sutras',name:'Shiva Sutra talks',img:thumb('f10KU0Xq7EQ'),
+    lists:[list('Shiva Sutras · ಕನ್ನಡ','PLFRx3oTSE8jI','f10KU0Xq7EQ'),list('शिव सूत्र · हिंदी','PLLXJ6_6bvTO0','LuIh-bJW1RY')],songs:[]},
+   {id:'s-scam',short:'Scam Alert',name:'Mauna’s scam stories',img:'jagruth-bharath/img/tile.jpg',href:'jagruth-bharath/',open:'All cases',
+    lists:[list('ಮೌನ ಸರಣಿ · ಕನ್ನಡ','PLMwIa4U5wkYg','T9o-p41DzJo'),list('मौना सीरीज़ · हिंदी','PLDKUXObzok5Y','Dhc87zqpmlw'),list('Mauna Series · English','PLYCPfJFI0FZg','ZBeYkkRE-1I')],songs:[]},
+   {id:'s-art',short:'Art & rangoli',name:'Art and rangoli',img:thumb('gHBzcSVhBr0'),
+    lists:[list('Watch it form · Indian art','PLZW3a60Q7ahA','WVxmAMvKoOg'),list('Step-by-step rangoli','PLWdNHZhSnBT0','gHBzcSVhBr0')],songs:[]},
+   {id:'s-deepavali',short:'Deepavali',name:'Deepavali stories',img:'img/ayodhya.jpg',href:'#deepavali',open:'Diya’s journey',
+    lists:[list('Diya’s stories · English','PLSGc72_SX6FQ','MzVcueVUos8'),list('ದೀಪಾವಳಿ ಕಥೆಗಳು · ಕನ್ನಡ','PLXr8q7jebt14','GFDDA8vcGnk'),list('दीवाली की कहानियाँ · हिंदी','PLUEIX2-ULyhg','yjNlnXLQzcM')],songs:[]}
   ];
 }
 
@@ -56,28 +104,26 @@ function play(key,label){
   document.body.classList.add('wp-on');
 }
 
-function songBlock(s){
-  if(!s.tabs.length)return '';
+function listRows(s,all){
   const q=(t,i)=>{const key=s.id+':'+i;QUEUE[key]=t;return key};
-  const albums=[], singles=[];
-  s.tabs.forEach((t,i)=>(t.list||t.name.endsWith('songs’')||t.name.includes('Saints')?albums:singles).push([t,q(t,i)]));
-  if(!albums.length&&singles.length>1){const all=joined('All songs',singles.map(x=>x[0]));albums.push([all,q(all,'all')])}
-  const rows=albums.map(([t,key])=>`<div class="al"><button type="button" class="st" data-q="${key}"><i aria-hidden="true">▶</i>${t.name}</button>${t.list?`<a class="yt" href="https://www.youtube.com/watch?v=${t.first}&list=${t.list}" target="_blank" rel="noopener">${/stor|ಕಥೆ|कहानि|thought/i.test(t.name)?'Play all on YouTube':'Play all songs on YouTube'}</a>`:''}</div>`).join('');
-  const many=singles.length>8;
-  const pills=singles.map(([t,key],i)=>`<button type="button" class="st${many&&i>5?' more':''}" data-q="${key}"><i aria-hidden="true">▶</i>${t.name}</button>`).join('');
-  return `<div class="set-part songs"><h4>${s.id==='thought'?'Videos':'Songs'} <small>tap a name and it keeps playing here</small></h4><div class="albums">${rows}</div>${singles.length?`<div class="tabs">${pills}${many?`<button type="button" class="st toggle" data-more>Show all ${singles.length} songs</button>`:''}</div>`:''}</div>`;
+  const rows=s.lists.map((t,i)=>`<div class="al"><button type="button" class="st" data-q="${q(t,i)}"><i aria-hidden="true">▶</i>${t.name}</button><a class="yt" href="https://www.youtube.com/watch?v=${t.first}&list=${t.list}" target="_blank" rel="noopener">${all}</a></div>`).join('');
+  const many=s.songs.length>8;
+  const pills=s.songs.map((t,i)=>`<button type="button" class="st${many&&i>5?' more':''}" data-q="${q(t,'s'+i)}"><i aria-hidden="true">▶</i>${t.name}</button>`).join('');
+  return `${rows?`<div class="albums">${rows}</div>`:''}${pills?`<div class="tabs">${pills}${many?`<button type="button" class="st toggle" data-more data-n="${s.songs.length}">Show all ${s.songs.length}</button>`:''}</div>`:''}`;
 }
-function gameBlock(s){
-  if(!s.games.length)return '';
-  const n=s.games.length;
-  return `<div class="set-part games"><h4>Games <small>${n} game${n>1?'s':''}${n>3?'<span class="swipe"> · swipe to see all</span>':''}${s.soon?` · ${s.soon} more coming`:''}</small></h4><div class="gstrip">${s.games.map(g=>
-    `<a class="gi" href="${g.href}"><img src="${g.img}" alt="" loading="lazy"><b>${g.name}</b><small>${g.kind||KIND[g.id]||(g.cat==='vedicmaths'?'Maths game':g.cat==='scamalert'?'Detective game':'Game')}</small></a>`).join('')}</div></div>`;
+function gameGrid(s){
+  return `<div class="ggrid">${s.games.map(g=>
+    `<a class="gi" href="${g.href}"><img src="${g.img}" alt="" loading="lazy"><b>${g.name}</b><small>${g.kind||KIND[g.id]||(g.cat==='vedicmaths'?'Maths game':g.cat==='scamalert'?'Detective game':'Game')}</small></a>`).join('')}</div>${s.soon?`<p class="more-soon">${s.soon} more coming</p>`:''}`;
 }
-function setCard(s){
-  const head=`<span class="set-pic"><img src="${s.img}" alt="" loading="lazy" style="object-position:${s.pos}"></span>`;
-  return `<article class="set${s.tabs.length?'':s.games.length?' nosongs':' bare'}" id="set-${s.id}">${s.href?`<a href="${s.href}" aria-label="${s.name}">${head}</a>`:head}
-    <div class="set-head"><div><h3>${s.name}</h3><p>${s.what}</p></div>${s.href?`<a class="btn" href="${s.href}">${s.open}</a>`:''}</div>
-    ${songBlock(s)}${gameBlock(s)}</article>`;
+/* a row of picture buttons; the one tapped shows its own list below */
+function picker(items,label,body){
+  return `<div class="pick" role="tablist" aria-label="${label}">${items.map((s,i)=>`<button type="button" role="tab" class="pk${i?'':' on'}" aria-selected="${!i}" data-pane="pane-${s.id}"><img src="${s.img}" alt="" loading="lazy"${s.pos?` style="object-position:${s.pos}"`:''}><span>${s.short}</span></button>`).join('')}</div>
+  ${items.map((s,i)=>`<div class="pane" role="tabpanel" id="pane-${s.id}" data-name="${s.name}"${i?' hidden':''}><div class="pane-h"><h5>${s.name}</h5>${s.href?`<a class="btn" href="${s.href}">${s.open}</a>`:''}</div>${body(s)}</div>`).join('')}`;
+}
+const cat=(title,what,inner,name)=>`<div class="cat"${name?` data-name="${name}"`:''}><div class="cat-h"><h4>${title}</h4><p>${what}</p></div>${inner}</div>`;
+function bare(id,name,img,pos,what,href,open){
+  return `<article class="set bare" id="set-${id}"><a href="${href}" aria-label="${name}"><span class="set-pic"><img src="${img}" alt="" loading="lazy" style="object-position:${pos}"></span></a>
+    <div class="set-head"><div><h3>${name}</h3><p>${what}</p></div><a class="btn" href="${href}">${open}</a></div></article>`;
 }
 
 /* festivals that are over go to the end; their songs and games stay open */
@@ -87,28 +133,47 @@ const oldHome=home;
 home=function(){
   oldHome();   /* keeps the welcome tile, the two app cards and the story strip exactly as they were */
   const cont=V.querySelector('.cont'), ads=[...V.querySelectorAll('.xad2')], tail=[...V.querySelectorAll('.hero,.worlds')];
-  const S=sets(), now=S.filter(s=>!s.past), past=S.filter(s=>s.past), soon=SECTIONS.filter(x=>!x.open).map(x=>`<span>${x.name}</span>`).join('');
+  const D=gods(), GK=gameKinds(), ST=storyKinds(), soon=SECTIONS.filter(x=>!x.open).map(x=>`<span>${x.name}</span>`).join('');
+  const ngames=GK.reduce((n,k)=>n+k.games.length,0);
+  const songRows=s=>listRows(s,'Play all on YouTube');
+  const menu=[['songs','🎵','Songs','Devotional and more'],['games','🎮','Games',ngames+' games'],['stories','📖','Stories','Videos to watch'],['books','📚','Books & blog','Read and learn']];
+  const head=(emo,t)=>`<h3 class="grp-h">${emo} ${t}</h3>`;
   V.innerHTML=`<section id="games" class="sets">
-    <div class="sets-h"><span class="eyebrow">Songs · Stories · Games</span><h2>Open a world of wonder</h2><p class="lede">Choose a set. Play its songs, then its games.</p>
+    <div class="sets-h"><span class="eyebrow">Songs · Stories · Games</span><h2>Open a world of wonder</h2><p class="lede">Pick Songs, Games, Stories or Books.</p>
       <p class="truth">Games free to play · Books sold separately · English, हिंदी, ಕನ್ನಡ</p>
       <button type="button" class="btn ghost" id="surprise">🎲 Surprise me</button></div>
-    <nav class="jump" aria-label="Jump to a set">${now.map(s=>`<button type="button" data-go="set-${s.id}">${s.short}</button>`).join('')}<button type="button" data-go="past">Past festivals</button></nav>
-    <div class="set-list">${now.map(setCard).join('')}</div>
-    <div class="past-h" id="past"><h3>Past festivals</h3><p>Back next year. Their songs and games still open.</p></div>
-    <div class="set-list">${past.map(setCard).join('')}</div>
+    <nav class="menu" aria-label="What would you like">${menu.map(([id,emo,t,sub])=>`<button type="button" data-go="grp-${id}"><b><span aria-hidden="true">${emo}</span> ${t}</b><small>${sub}</small></button>`).join('')}</nav>
+    <div class="grp" id="grp-songs">${head('🎵','Songs')}
+      ${cat('Devotional songs','Choose a god, then tap a song. It keeps playing here.',picker(D,'Devotional songs by god',songRows))}
+      ${cat(heart.name,heart.what,songRows(heart),heart.name)}
+      ${(r=>cat(r.name,r.what,songRows(r),r.name))(rajya())}
+    </div>
+    <div class="grp" id="grp-games">${head('🎮','Games')}
+      ${cat('Free games','Choose a set, then tap a game.',picker(GK,'Games by set',gameGrid))}
+    </div>
+    <div class="grp" id="grp-stories">${head('📖','Stories and videos')}
+      ${cat('Watch and listen','Choose a set, then tap a story.',picker(ST,'Stories by set',s=>listRows(s,'Play all on YouTube')))}
+    </div>
+    <div class="grp" id="grp-books">${head('📚','Books and blog')}
+      <div class="set-list">${bare('books','Books','img/book_vm1_cover.jpg','50% 18%','Vedic Maths, workbooks with your child’s name, puzzle books and more.','books.html','See the books')}
+      ${bare('blog','Blog','img/lamps.jpg','50% 50%','Stories, song words and festival guides to read.','blog/','Read the blog')}</div>
+    </div>
     <div class="soon"><h4>Coming soon</h4><div>${soon}</div></div>
   </section>`;
   const sec=V.querySelector('.sets');
   if(cont&&!/^#(dv|ds-)/.test(cont.getAttribute('href')))V.insertBefore(cont,sec);   /* no welcome tile for a festival that is over */
   ads.concat(tail).forEach(x=>V.appendChild(x));
-  const pool=now.flatMap(s=>s.games).filter(g=>!g.gate).map(g=>g.href);
+  const pool=GK.filter(k=>!/dasara|deepavali/.test(k.id)).flatMap(k=>k.games).filter(g=>!g.gate).map(g=>g.href);
   V.querySelector('#surprise').onclick=()=>{location.href=pool[Math.floor(Math.random()*pool.length)]};
   const start=V.querySelector('.hero a.btn[href="#deepavali"]');if(start){start.href='ayyappa.html';start.textContent='Start with Ayyappa'}
   const scene=V.querySelector('.hero .art .scene');if(scene){scene.src='img/ayyappa_hero.jpg';scene.alt='Swami Ayyappa at Sabarimala'}
   V.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.go).scrollIntoView({behavior:'smooth'}));
+  V.querySelectorAll('[data-pane]').forEach(b=>b.onclick=()=>{const c=b.closest('.cat');
+    c.querySelectorAll('.pk').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});
+    c.querySelectorAll('.pane').forEach(x=>x.hidden=x.id!==b.dataset.pane)});
   V.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{V.querySelectorAll('.st.on').forEach(x=>x.classList.remove('on'));b.classList.add('on');
-    const s=b.closest('.set').querySelector('h3').textContent;play(b.dataset.q,s+' · '+b.textContent.replace('▶',''))});
-  V.querySelectorAll('[data-more]').forEach(b=>b.onclick=()=>{const t=b.closest('.tabs');t.classList.toggle('open');b.textContent=t.classList.contains('open')?'Show fewer':`Show all ${t.querySelectorAll('.st:not(.toggle)').length} songs`});
+    const s=b.closest('.pane,.cat').dataset.name;play(b.dataset.q,s+' · '+b.textContent.replace('▶',''))});
+  V.querySelectorAll('[data-more]').forEach(b=>b.onclick=()=>{const t=b.closest('.tabs');t.classList.toggle('open');b.textContent=t.classList.contains('open')?'Show fewer':`Show all ${b.dataset.n}`});
 };
 route();
 })();
