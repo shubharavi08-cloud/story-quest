@@ -73,3 +73,7 @@ def build(key):
 keys=sys.argv[1:]
 if keys==['--all']:keys=[f[:-3] for f in sorted(os.listdir(SRC)) if f.endswith('.js')]
 for k in keys:build(k)
+
+# put the copy guard back on the rebuilt game pages
+import os, subprocess, sys
+subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'add_guard.py')], check=True)

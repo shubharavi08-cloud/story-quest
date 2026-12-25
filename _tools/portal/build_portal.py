@@ -25,6 +25,7 @@ src = os.path.join(ROOT, game + ".html")
 html = open(src, encoding="utf-8").read()
 
 # ---- strip site-only parts
+html = re.sub(r'<!-- guard:start.*?<!-- guard:end -->\s*', "", html, flags=re.S)
 html = re.sub(r'<script src="(gate|join|game-info|next)\.js[^"]*"[^>]*>\s*</script>\s*', "", html)
 html = re.sub(r'<a class="wow-top".*?</a>\s*', "", html, flags=re.S)
 html = re.sub(r'<footer class="wow-foot">.*?</footer>\s*', "", html, flags=re.S)

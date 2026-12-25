@@ -56,7 +56,9 @@ def build(out, qa_report=None, media=None):
         p = os.path.join(d, "index.html"); h = open(p, encoding="utf-8").read()
         h, n = re.subn(r"window\.WOW_PORTAL='[^']*'", "window.WOW_PORTAL='%s'" % cfg["portal"], h); assert n == 1
         h = re.sub(r"\?v=\d+\w*", "?v=" + VERSION, h)
-        if name != "standalone": h = h.replace('<meta name="robots" content="noindex">\n', '')
+        if name != "standalone":
+            h = h.replace('<meta name="robots" content="noindex">\n', '')
+            h = re.sub(r"<!-- guard:start.*?<!-- guard:end -->\n?", "", h, flags=re.S)
         open(p, "w", encoding="utf-8").write(h)
         # no test hooks in a release
         p = os.path.join(d, "game.js"); g = open(p, encoding="utf-8").read()

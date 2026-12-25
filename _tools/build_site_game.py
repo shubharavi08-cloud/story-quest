@@ -49,4 +49,6 @@ open(site_out, "w", encoding="utf-8").write(site)
 # ---------------- portal build (self-contained, one file) ----------------
 portal = common(s)
 open(portal_out, "w", encoding="utf-8").write(portal)
+import os, subprocess
+subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "add_guard.py")], check=True)
 print("site", len(site) // 1024, "KB · portal", len(portal) // 1024, "KB")

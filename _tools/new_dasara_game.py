@@ -57,3 +57,7 @@ html = f'''<!doctype html>
 </html>
 '''
 (root / f'{k}.html').write_text(html); print('wrote', k + '.html')
+
+# put the copy guard back on the rebuilt game pages
+import os, subprocess, sys
+subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'add_guard.py')], check=True)
