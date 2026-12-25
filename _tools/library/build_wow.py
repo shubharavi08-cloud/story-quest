@@ -157,7 +157,7 @@ html_out = f"""<!doctype html>
 <script type="application/ld+json">{ld}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;500;600;700;800&family=Noto+Serif+Devanagari:wght@500&family=Noto+Serif+Kannada:wght@500&family=Noto+Sans+Kannada:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="top.css?v=1">
-<link rel="stylesheet" href="fest.css?v=1"><script src="fest.js?v=1"></script>
+<link rel="stylesheet" href="fest.css?v=2"><script src="fest.js?v=2"></script>
 </head>
 <body>
 <a class="wow-top crest" href="index.html" aria-label="World of Wonders home"><img src="img/wow_logo_512.png" alt="" width="136" height="136"><span><b>World of Wonders</b><small>Music · Stories · Creation · Inspiration</small></span></a>

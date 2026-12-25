@@ -1,65 +1,20 @@
-/* World of Wonders festive looks: a day and an evening sky, flower toran, fairy lights and sparkle */
-.wow-top.crest{position:relative;overflow:hidden;isolation:isolate;padding-top:46px;padding-bottom:32px}
+/* World of Wonders festive extras, added on top of the page: flower toran, fairy lights and sparkle.
+   Colours, lettering and layout stay exactly as top.css and home.css set them. */
+.wow-top.crest{position:relative;overflow:hidden;isolation:isolate}
 .wow-top.crest>img,.wow-top.crest>span:not([class]){position:relative;z-index:2}
-.wow-top.crest b{background:linear-gradient(110deg,#ffd66b 0 40%,#fffdf0 50%,#ffd66b 60% 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;animation:wow-shine 5.5s linear infinite}
-.toran{position:absolute;left:0;right:0;top:0;height:50px;z-index:3;pointer-events:none;background:url(img/fest/toran.svg) repeat-x center top/auto 50px;filter:drop-shadow(0 4px 4px #0007)}
-.wow-top.crest .lights{position:absolute;left:0;right:0;bottom:9px;z-index:2;display:flex;justify-content:space-around;border-top:1px solid #e8b64c77;pointer-events:none}
-.lights i{width:7px;height:10px;margin-top:0;border-radius:45% 45% 50% 50%/35% 35% 65% 65%;background:var(--c);box-shadow:0 0 9px 3px var(--c);animation:wow-blink 2.4s ease-in-out var(--d) infinite}
+.toran{position:absolute;left:0;right:0;top:0;height:clamp(28px,3.3vw,46px);z-index:3;pointer-events:none;background:url(img/fest/toran.svg) repeat-x center top/auto 100%;filter:drop-shadow(0 3px 3px #0006)}
+.wow-top.crest .lights{position:absolute;left:0;right:0;bottom:6px;height:10px;z-index:2;display:flex;justify-content:space-around;border-top:1px solid #e8b64c66;pointer-events:none}
+.lights i{width:6px;height:9px;border-radius:45% 45% 50% 50%/35% 35% 65% 65%;background:var(--c);box-shadow:0 0 8px 2px var(--c);animation:wow-blink 2.4s ease-in-out var(--d) infinite}
 .tw{position:absolute;width:var(--s);height:var(--s);pointer-events:none;border-radius:50%;background:radial-gradient(circle,#ffd35a66,transparent 62%);animation:wow-twinkle var(--t) ease-in-out var(--d) infinite}
-.tw::after{content:"";position:absolute;inset:0;background:var(--tw,#fff3c4);clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%)}
+.tw::after{content:"";position:absolute;inset:0;background:#fff3c4;clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%)}
 .wow-top .tw{z-index:1}
+.wrap>.bar{position:relative;z-index:1}
 .wow-sky{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
 .shoot{position:absolute;top:18%;left:-160px;width:130px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#fff6c8);transform:rotate(18deg);opacity:0;animation:wow-shoot 9s ease-in 3s infinite}
-.petal{position:absolute;top:-24px;width:11px;height:15px;border-radius:80% 0 80% 0;background:linear-gradient(160deg,#ffc12e,#f0701a);opacity:0;animation:wow-fall var(--t) linear var(--d) infinite}
 .burst{position:fixed;z-index:80;width:0;height:0;pointer-events:none}
 .burst i{position:absolute;left:-6px;top:-6px;width:12px;height:12px;background:var(--c);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:wow-burst .7s ease-out forwards}
-.sets-h{position:relative}
-.set{box-shadow:0 0 34px -14px #ffc14d66,0 18px 34px -24px #000;transition:box-shadow .25s,border-color .25s}
-.set:hover{border-color:#ffd35a;box-shadow:0 0 46px -10px #ffc14d99,0 18px 34px -24px #000}
-.set-head h3::after{content:"✦";display:inline-block;margin-left:.35em;font-size:.55em;vertical-align:.45em;color:#ffd35a;animation:wow-twinkle 2.6s ease-in-out infinite}
-.sky-row{display:flex;justify-content:flex-end;margin:10px 0 -8px}
-.sky-btn{white-space:nowrap}
-.sky-row .sky-btn{font:700 14px var(--body);color:var(--ink);background:var(--night-2);border:1.5px solid var(--lb-line,var(--line));border-radius:999px;padding:7px 14px;cursor:pointer}
-html[data-sky="day"] .sky-row .sky-btn{background:#fffdf8;color:#2b1b5c;border-color:#d99a32}
-@media (max-width:520px){
-.wow-top.crest{padding-top:42px;padding-bottom:28px}
-.toran{height:40px;background-size:auto 40px}
-.bar{gap:6px}
-.bar .btn,.bar .music{padding:8px 10px;font-size:14px}
-.bar .sky-btn{padding:8px 9px}
-.sky-btn .t{display:none}
-}
-@media (max-width:380px){.bar{flex-wrap:wrap;justify-content:center}}
-@keyframes wow-shine{from{background-position:130% 0}to{background-position:-130% 0}}
 @keyframes wow-blink{0%,100%{opacity:1}50%{opacity:.35}}
 @keyframes wow-twinkle{0%,100%{opacity:.15;transform:scale(.55)}50%{opacity:1;transform:scale(1) rotate(25deg)}}
 @keyframes wow-shoot{0%{transform:translate(0,0) rotate(18deg);opacity:0}3%{opacity:1}14%{transform:translate(110vw,36vw) rotate(18deg);opacity:0}100%{opacity:0}}
-@keyframes wow-fall{0%{transform:translate(0,0) rotate(0);opacity:0}8%{opacity:.85}100%{transform:translate(60px,105vh) rotate(520deg);opacity:.6}}
 @keyframes wow-burst{to{transform:translate(var(--x),var(--y)) scale(.2) rotate(180deg);opacity:0}}
-
-/* ---------- day: a warm morning sky; the cards keep their indigo and gold ---------- */
-html[data-sky="day"]{color-scheme:light}
-html[data-sky="day"] body{--ink:#2b1b5c;--muted:#5b4a8a;--flame:#a23f08;--line:rgba(43,27,92,.22);
-  --lb-ink:#2b1b5c;--lb-mute:#5b4a8a;--lb-card:#fffdf8;--lb-bg:#ffefcd;--lb-line:rgba(200,135,30,.45);color:var(--ink);
-  background:radial-gradient(900px 460px at 50% 120px,#ffd57e 0,transparent 72%),radial-gradient(700px 500px at 0 70%,#ffd9e2 0,transparent 70%),radial-gradient(700px 500px at 100% 45%,#ffe0b0 0,transparent 70%),linear-gradient(#ffeec6,#fff8ec 60%,#fff0df);background-attachment:fixed}
-html[data-sky="day"] :where(.set,.gc,.ask,.cont,.ser,.gcard,.tile,.trail,.finale,.card,.bigplay,.moment,.video,.stats span,#wow-player,.gpop,.wow-foot){--ink:#fdf3dc;--muted:#c7bce6;--flame:#ffd35a;--line:rgba(253,243,220,.14);--marigold:#f6a723;color:var(--ink)}
-html[data-sky="day"] .wow-top.crest{background:linear-gradient(90deg,rgba(120,40,20,.22),rgba(92,26,36,.66) 50%,rgba(120,40,20,.22)),url(img/S03_diya_desert.jpg) center 42%/cover;box-shadow:0 14px 30px -20px #7a3c00}
-html[data-sky="day"] .trow .ser{--ink:#2b1b5c;--muted:#5b4a8a;--flame:#a23f08;--line:rgba(43,27,92,.22);color:var(--ink)}
-html[data-sky="day"] .eyebrow{color:#a85400}
-html[data-sky="day"] :is(.finale,.card,.trail,.ser:not(.trow .ser)) .eyebrow{color:#f6a723}
-html[data-sky="day"] .lang:not(.on){background:#fffdf8;color:#2b1b5c;border-color:#d99a32}
-html[data-sky="day"] .gsec h3 small{color:#fff}
-html[data-sky="day"] :is(.ser,.ask) .gsec h3 small{color:var(--night)}
-html[data-sky="day"] :is(.jump button,.music,.world:not(.on)){background:#fffdf8;color:#2b1b5c;border-color:#d99a32}
-html[data-sky="day"] .btn.ghost{background:#fffdf8;color:#2b1b5c;border-color:#d99a32}
-html[data-sky="day"] .truth{background:#fffdf8;border-color:#d99a32}
-html[data-sky="day"] .sets-h h2{text-shadow:0 2px 0 #fff}
-html[data-sky="day"] .tw{--tw:#f39a12}
-html[data-sky="day"] :is(.set,.wow-top) .tw{--tw:#fff3c4}
-html[data-sky="day"] .set{box-shadow:0 18px 34px -20px #a85a0088}
-html[data-sky="day"] .set:hover{box-shadow:0 22px 44px -18px #a85a00aa}
-html[data-sky="day"] h1 span{background:linear-gradient(90deg,#c2560a,#d1346f);-webkit-background-clip:text;background-clip:text}
-html[data-sky="day"] h2{color:#a23f08}
-html[data-sky="day"] :is(.set,.gc,.ask,.ser,.ep,.finale,.card,.trail,.bigplay) h2{color:var(--flame)}
-html[data-sky="day"] .trow .ser h2{color:#a23f08}
-@media (prefers-reduced-motion:reduce){.wow-top.crest b,.lights i,.tw,.shoot,.petal,.set-head h3::after{animation:none}.shoot,.petal,.burst{display:none}}
+@media (prefers-reduced-motion:reduce){.lights i,.tw,.shoot{animation:none}.shoot,.burst{display:none}}
