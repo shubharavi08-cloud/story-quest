@@ -145,7 +145,7 @@ AY.sanni=function(cx,W,H,t,steps){var G={steps:steps};function rnd(n){var x=Math
    YouTube's player rules ask. While it is open the game's own background music stays off; close it and the music comes back. */
 AY.PLAYLIST='PLS77U4di8irM';
 /* each visit starts one song further down the playlist (40 keeps the start inside the songs that are public) */
-AY.startAt=function(){var n=0;try{n=+localStorage.getItem('ay-list-at')||0;localStorage.setItem('ay-list-at',String((n+1)%40))}catch(e){}return n%40};
+AY.startAt=function(){var n=0,len=6;try{n=+localStorage.getItem('ay-list-at')||0;localStorage.setItem('ay-list-at',String((n+1)%1000));len=+localStorage.getItem('ay-len-'+AY.PLAYLIST)||6}catch(e){}return n%len};
 AY.ytLoad=function(cb){if(window.YT&&window.YT.Player){cb&&cb();return}
  if(!document.querySelector('script[src*="youtube.com/iframe_api"]')){var s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s)}
  if(!cb)return;var n=0,iv=setInterval(function(){if(window.YT&&window.YT.Player){clearInterval(iv);cb()}else if(++n>80)clearInterval(iv)},150)};
@@ -167,7 +167,7 @@ AY.ytWire=function(d,at,muted){var frame=d.querySelector('iframe'),mute=d.queryS
     setTimeout(function(){if(!played&&frame.isConnected)label('tapPlay')},4000)},
    onStateChange:function(e){if(e.data!==1)return;bad=0;played=true;stop();try{p.setLoop(true);icon(p.isMuted())}catch(x){}
     label('nowPlaying');
-    var v='';try{v=p.getVideoData().video_id}catch(x){}if(v&&v!==seen){if(seen)AY.fadeIn(p);seen=v;try{if(window.WOWHit)WOWHit('mini-video-'+v)}catch(x){}}},
+    var v='';try{v=p.getVideoData().video_id;var k=(p.getPlaylist()||[]).length;if(k)localStorage.setItem('ay-len-'+AY.PLAYLIST,k)}catch(x){}if(v&&v!==seen){if(seen)AY.fadeIn(p);seen=v;try{if(window.WOWHit)WOWHit('mini-video-'+v)}catch(x){}}},
    onError:function(){if(++bad<4)try{p.nextVideo()}catch(e){}}}});
   document.addEventListener('pointerup',tap,true);document.addEventListener('keydown',tap,true);
   if(list)list.addEventListener('click',function(){played=true;stop();try{p.pauseVideo()}catch(e){}})})};
