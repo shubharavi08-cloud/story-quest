@@ -19,9 +19,15 @@ import classify as C  # noqa: E402
 SITE = sys.argv[1]
 CHANNELS = {
     'wow': [('UCWoU0lHv5QaCD1BiidyE2ng', 'wow', C.WOW), ('UCQHpj5OWL4VXSR9UmMofMQw', 'wow', C.WOW)],
-    'quad': [('UCHbt889LZLim6aD4bz8XrLA', 'quad', C.QUAD), ('UCduKhInDqxD1qu-iegXY45A', 'osh', C.OSH)],
+    # QUAD channel only: OurSchoolHouse videos stay in the members area, so they are never added here
+    'quad': [('UCHbt889LZLim6aD4bz8XrLA', 'quad', C.QUAD)],
 }[SITE]
 JAGRUTH = 'UCQHpj5OWL4VXSR9UmMofMQw'
+# videos made to sell courses never go on a public page
+COURSE = re.compile(r'\bNIOS\b|\bcourses?\b|lesson\s*[0-9E]+\.\d|\((?:67[0-9]|2[01][0-9])\)', re.I)
+# from Jagruth Bharath only the scam-alert and AI stories belong here, not the news bulletins
+STORY = re.compile(r'mauna|मौना|ಮೌನ|scam|स्कैम|ಮೋಸ|\bAI\b', re.I)
+held = []
 HEAD = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36',
         'Accept-Language': 'en-IN,en;q=0.9', 'Cookie': 'SOCS=CAI; CONSENT=YES+1'}
 VID = re.compile(r'^[A-Za-z0-9_-]{11}$')
@@ -212,6 +218,11 @@ def main():
                 notes.append(f'{vid}: not added yet (check said {status})')
                 continue
             title = real or title
+            if COURSE.search(title):
+                held.append(f'{vid} {title}')
+                continue
+            if channel == JAGRUTH and not STORY.search(title):
+                continue
             cat = 'mauna' if channel == JAGRUTH else C.classify(rules, title)
             new.append({'id': vid, 't': title, 'c': cat, 'l': language(title), 's': int(short), 'ne': int(status == 401), 'ch': key})
             time.sleep(0.2)
@@ -241,7 +252,7 @@ def main():
     build(ROOT, vfile, gfile)
     status = {'when': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d %H:%M UTC'), 'added': len(added),
               'removed': removed, 'games_changed': games_changed, 'full_list': complete,
-              'listed_per_channel': {c: len(v) for c, v in lists.items()}, 'notes': notes[:40]}
+              'listed_per_channel': {c: len(v) for c, v in lists.items()}, 'held_course_videos': held[:200], 'notes': notes[:40]}
     json.dump(status, open(os.path.join(HERE, 'sync-status.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
 
