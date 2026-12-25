@@ -884,3 +884,6 @@ body.kidm{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
 .lhmore{display:flex;align-items:center;justify-content:flex-end;min-height:44px;padding:4px 10px} /* run 100: '+N more' lend links were 29 px tall */
 
 .tap:focus-visible{outline:3px solid var(--teal2);outline-offset:2px;border-radius:10px}
+
+/* run 103: laptop/desktop with a mouse - a sideways chip row cannot be scrolled with a normal mouse wheel, chips past the edge were out of reach -> chips wrap onto more lines (phones/tablets keep the swipe row) */
+@media (hover:hover) and (pointer:fine){.cochips{flex-wrap:wrap;overflow-x:visible;margin-left:0;margin-right:0;padding:2px 0 4px}}
