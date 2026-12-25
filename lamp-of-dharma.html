@@ -59,6 +59,8 @@ body{background:linear-gradient(rgba(18,10,40,.8),rgba(18,10,40,.94)),url(img/ay
 <div id="overlay"></div>
 <script>
 const T=DK.t;
+/* painted picture for each question */
+const QP=[0,1,2,3,4,5,6,7].map(k=>{const im=new Image();im.src='img/lamp-of-dharma/q'+k+'.webp';return im});
 const Q=[
  {i:'📿',q:{en:'You wear the mala and begin the 41-day vrata. A friend teases you to skip it for a party. You…',kn:'ನೀವು ಮಾಲೆ ಧರಿಸಿ 41 ದಿನದ ವ್ರತ ಶುರು ಮಾಡಿದ್ದೀರಿ. ಸ್ನೇಹಿತ ಪಾರ್ಟಿಗಾಗಿ ಅದನ್ನು ಬಿಡು ಎಂದು ಛೇಡಿಸುತ್ತಾನೆ. ನೀವು…',ta:'நீங்கள் மாலை அணிந்து 41 நாள் விரதம் தொடங்கியுள்ளீர்கள். ஒரு நண்பன் விருந்துக்காக அதை விடச் சொல்லிக் கிண்டல் செய்கிறான். நீங்கள்…',te:'మీరు మాల వేసుకొని 41 రోజుల దీక్ష మొదలుపెట్టారు. ఒక స్నేహితుడు పార్టీ కోసం దాన్ని వదిలేయమని ఆటపట్టిస్తాడు. మీరు…'},
   a:[[{en:'Smile and keep the vow, and invite him to the bhajan instead',kn:'ನಗುತ್ತ ವ್ರತ ಮುಂದುವರಿಸಿ, ಅವನನ್ನು ಭಜನೆಗೆ ಕರೆಯುತ್ತೀರಿ',ta:'புன்னகையுடன் விரதத்தைத் தொடர்ந்து, அவனைப் பஜனைக்கு அழைக்கிறீர்கள்',te:'నవ్వుతూ దీక్ష కొనసాగించి, అతన్ని భజనకు పిలుస్తారు'},1],[{en:'Skip the vow just this once',kn:'ಈ ಒಂದು ಸಲ ವ್ರತ ಬಿಡುತ್ತೀರಿ',ta:'இந்த ஒரு முறை விரதத்தை விடுகிறீர்கள்',te:'ఈ ఒక్కసారికి దీక్ష వదిలేస్తారు'},0]],
@@ -113,7 +115,7 @@ function bigLamp(cx,x,y,f,t){cx.save();cx.translate(x,y);const r=40+f*40;const g
  for(let i=0;i<5;i++){const a=-Math.PI+i/4*Math.PI,lx=Math.cos(a)*52;const fl=.3+f*.9,hh=18*fl+8;cx.fillStyle='#ffcf4a';cx.beginPath();cx.moveTo(lx,-62-hh-Math.sin(t*20+i)*2);cx.quadraticCurveTo(lx+7,-66,lx,-60);cx.quadraticCurveTo(lx-7,-66,lx,-62-hh);cx.fill();cx.fillStyle='#fff6c9';cx.beginPath();cx.ellipse(lx,-66,2.5,hh*.3,0,0,6.283);cx.fill()}
  cx.restore()}
 function layout(cx,S){/* the question card and choice buttons */const q=Q[S.qi];cx.font=`700 19px ${AG.FONT}`;const lines=AG.wrap(cx,T(q.q),340,19);const top=360;S.btns=[];
- AG.panel(cx,30,top,420,40+lines.length*26,20,{fill:'rgba(20,10,30,.75)'});AG.text(cx,q.i,62,top+44,30,'#fff',{lw:0});lines.forEach((l,i)=>AG.text(cx,l,92,top+34+i*26,19,'#fff',{align:'left',w:700,lw:4}));
+ AG.panel(cx,30,top,420,40+lines.length*26,20,{fill:'rgba(20,10,30,.75)'});const qp=QP[S.qi];if(qp&&qp.complete&&qp.naturalWidth){const k=Math.min(58/qp.naturalWidth,58/qp.naturalHeight),w=qp.naturalWidth*k,h=qp.naturalHeight*k;cx.drawImage(qp,62-w/2,top+37-h/2,w,h)}else AG.text(cx,q.i,62,top+44,30,'#fff',{lw:0});lines.forEach((l,i)=>AG.text(cx,l,92,top+34+i*26,19,'#fff',{align:'left',w:700,lw:4}));
  let y=top+60+lines.length*26;q.a.forEach((c,k)=>{const ls=AG.wrap(cx,T(c[0]),360,17),h=26+ls.length*22,picked=S.pick===k,good=picked&&c[1];
   AG.panel(cx,40,y,400,h,16,{fill:picked?(good?'rgba(60,140,70,.85)':'rgba(150,50,40,.8)'):'rgba(255,240,210,.12)',stroke:picked?(good?'#9dff9d':'#ff9d8a'):'rgba(255,211,90,.55)'});
   ls.forEach((l,i)=>AG.text(cx,l,240,y+28+i*22,17,'#fff',{w:700,lw:3}));S.btns.push([40,y,400,h,k]);y+=h+12});S.nextBtn=null;
