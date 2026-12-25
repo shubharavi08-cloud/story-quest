@@ -26,6 +26,8 @@
 
   /* phones: shrink the game board just enough that it ends above the video */
   function fit(){
+    var fr=document.querySelector('iframe.rta-frame');
+    if(fr&&shown&&!fit.moved&&innerWidth<760){fit.moved=true;fr.scrollIntoView({block:'start'})}
     var s=document.querySelector('.wrap .stage')||document.querySelector('.stage');
     if(!s||document.documentElement.classList.contains('w2'))return;
     s.style.maxWidth='';s.style.marginLeft='';s.style.marginRight='';
