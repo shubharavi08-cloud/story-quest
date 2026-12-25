@@ -111,3 +111,6 @@ window.WOWHit=hit; window.WOWHitOnce=once;
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
 })();
 })();
+
+/* lead on to our other games, songs, books and sites: see network.js */
+(function(){if(document.getElementById('wn-js'))return;var s=document.createElement('script');s.id='wn-js';s.src='/network.js?v=1';document.head.appendChild(s)})();
