@@ -6,3 +6,5 @@ cover_itch_630x500.png       -> itch.io cover image
 Title: Chowka Bhara - Indian Cowrie Board Game
 Short: Karnataka's traditional cowrie-shell race game. 5 or 7 houses, 2-4 players, play friends or the computer. English, Kannada, Hindi.
 Tags: board, ludo, traditional, multiplayer, family, india, strategy
+
+The zip files are no longer kept on the website (25 Dec 2026). Copies are in the project files under games/portal-zips/.
