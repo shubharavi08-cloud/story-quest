@@ -43,6 +43,7 @@ AY.ui={
  storyBtn:{en:'📖 The story behind this game',kn:'📖 ಈ ಆಟದ ಹಿಂದಿನ ಕಥೆ',ta:'📖 இந்த விளையாட்டின் பின்னணிக் கதை',te:'📖 ఈ ఆట వెనుక కథ'},
  nowPlaying:{en:'Our Ayyappa song',kn:'ನಮ್ಮ ಅಯ್ಯಪ್ಪ ಹಾಡು',ta:'நம் ஐயப்பன் பாடல்',te:'మా అయ్యప్ప పాట'},
  songNote:{en:'Tap ▶ in the small window to hear our Ayyappa songs while you play. Close it any time.',kn:'ನೀವು ಆಡುವಾಗ ನಮ್ಮ ಅಯ್ಯಪ್ಪ ಹಾಡುಗಳನ್ನು ಕೇಳಲು ಪುಟ್ಟ ಕಿಟಕಿಯಲ್ಲಿ ▶ ಒತ್ತಿ. ಯಾವಾಗ ಬೇಕಾದರೂ ಮುಚ್ಚಬಹುದು.',ta:'விளையாடும்போது நம் ஐயப்பன் பாடல்களைக் கேட்க, சிறிய சாளரத்தில் ▶ அழுத்துங்கள். எப்போது வேண்டுமானாலும் மூடலாம்.',te:'ఆడుతూ మా అయ్యప్ప పాటలు వినడానికి చిన్న కిటికీలో ▶ నొక్కండి. ఎప్పుడైనా మూసేయవచ్చు.'},
+allSongs:{en:'All songs ↗',kn:'ಎಲ್ಲಾ ಹಾಡುಗಳು ↗',ta:'எல்லா பாடல்களும் ↗',te:'అన్ని పాటలు ↗'},
  tapPlay:{en:'Tap ▶ for our Ayyappa songs',kn:'ನಮ್ಮ ಅಯ್ಯಪ್ಪ ಹಾಡುಗಳಿಗೆ ▶ ಒತ್ತಿ',ta:'நம் ஐயப்பன் பாடல்களுக்கு ▶ அழுத்துங்கள்',te:'మా అయ్యప్ప పాటలకు ▶ నొక్కండి'}
 };
 AY.t=function(o){return DK.t(o)};
@@ -138,21 +139,13 @@ AY.sanni=function(cx,W,H,t,steps){var G={steps:steps};function rnd(n){var x=Math
 };
 
 /* ---------- the song plays in a small window while you play (never blocks the game) ----------
-   AY.mini({kn:'id',ta:'id',en:'id'}, {muted:true}) : shows the song ready to play. The listener taps YouTube's own play button (only a play
-   started that way is sure to be eligible to count as a view), then the next songs follow by themselves. The window is never hidden and is
-   at least 200 x 200, as YouTube's player rules ask.
-   While the song plays, the game's own background music stays off; close the window and it comes back.
-   When a song ends the next one from AY.SONGS plays (never the same one on repeat), and every song starts soft.
-   To add a new song: put its YouTube id in the list for its language. */
-AY.SONGS={
- kn:['UOGXzfLW8vc','hfIpmrnAiIk','_Ig9Mpqf9hc','KplILYGBovg','7LZUlyJ3e0A','Cxt645UETr0','ShWWHNvews8','gxi3t39-Irg','jki7uSpnKRg','7yNX7sfAq2U','oA6UhJTOclg','l7Q5U9PREtk','-Wfl2yw55dk','qkox8X7Jn6k','ZFBbCYj2hBs','jA4_F2PyQ7k'],
- ta:['1Zo3yL76uYg','rn5pubakWH8','LTpRr5quyrc','7xvdqkWb_Yk','EEqNBXWsZvA','yluXhq6rGhI'],
- te:['0R8zl8cqfvE','AG_LJDOJBZs','FYMXrqG8NSo','k0k3bCflUws','CduOELOp7sU','0hp0oOqAw_g']};
-/* the song after the last one this visitor was given, so every visit moves through the list */
-AY.nextSong=function(cur){var k=AY.SONGS[DK.lang()]?DK.lang():'kn',L=AY.SONGS[k],last=null;try{last=localStorage.getItem('ay-song-'+k)}catch(e){}
- var i=L.indexOf(last);if(i<0)i=L.indexOf(cur);var n=L[(i+1)%L.length];if(n===cur)n=L[(i+2)%L.length];try{localStorage.setItem('ay-song-'+k,n)}catch(e){}return n};
-/* the tapped song is the one that can count, so each visit is offered a different one; the first visit hears the game's own song */
-AY.firstSong=function(own){var k=AY.SONGS[DK.lang()]?DK.lang():'kn',last=null;try{last=localStorage.getItem('ay-song-'+k);if(!last)localStorage.setItem('ay-song-'+k,own)}catch(e){}return last?AY.nextSong(own):own};
+   AY.mini({kn:'id',ta:'id',en:'id'}, {muted:true}) : shows our full Ayyappa playlist (AY.PLAYLIST) ready to play. The listener taps
+   YouTube's own play button (only a play started that way is sure to be eligible to count as a view), then the playlist runs on by itself.
+   Add or remove songs in the YouTube playlist; nothing to change here. The window is never hidden and is at least 200 x 200, as
+   YouTube's player rules ask. While it is open the game's own background music stays off; close it and the music comes back. */
+AY.PLAYLIST='PLS77U4di8irM';
+/* each visit starts one song further down the playlist (40 keeps the start inside the songs that are public) */
+AY.startAt=function(){var n=0;try{n=+localStorage.getItem('ay-list-at')||0;localStorage.setItem('ay-list-at',String((n+1)%40))}catch(e){}return n%40};
 AY.ytLoad=function(cb){if(window.YT&&window.YT.Player){cb&&cb();return}
  if(!document.querySelector('script[src*="youtube.com/iframe_api"]')){var s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s)}
  if(!cb)return;var n=0,iv=setInterval(function(){if(window.YT&&window.YT.Player){clearInterval(iv);cb()}else if(++n>80)clearInterval(iv)},150)};
@@ -160,13 +153,18 @@ AY.ytLoad=function(cb){if(window.YT&&window.YT.Player){cb&&cb();return}
 AY.SOFT=20;AY.FULL=55;
 AY.fadeIn=function(p){clearInterval(p._fade);var v=AY.SOFT;try{p.setVolume(v)}catch(e){return}
  p._fade=setInterval(function(){try{if(Math.abs(p.getVolume()-v)>2||v>=AY.FULL){clearInterval(p._fade);return}if(p.getPlayerState()!==1)return;v=Math.min(AY.FULL,v+5);p.setVolume(v)}catch(e){clearInterval(p._fade)}},2000)};
-/* drive the small window's player: soft start, next song at the end, skip one that cannot play */
-AY.ytWire=function(frame,first){var cur=first,bad=0;AY.ytLoad(function(){if(!frame.isConnected)return;
- var p=new YT.Player(frame,{events:{onReady:function(){AY.fadeIn(p)},
-  onStateChange:function(e){if(e.data===1){bad=0;var l=document.querySelector('#ayMini .bar span');if(l)l.textContent='♪ '+AY.t(AY.ui.nowPlaying)}if(e.data===0)next()},
-  onError:function(){if(++bad<4)next()}}});
- function next(){if(!frame.isConnected)return;cur=AY.nextSong(cur);p.loadVideoById(cur);AY.fadeIn(p);try{if(window.WOWHit)WOWHit('mini-video-'+cur)}catch(e){}}
-})};
+/* drive the small window's player: start at today's song, soft, keep the playlist running, mute button */
+AY.ytWire=function(d,at){var frame=d.querySelector('iframe'),mute=d.querySelector('[data-a=mute]'),list=d.querySelector('[data-a=list]');
+ AY.ytLoad(function(){if(!frame.isConnected)return;var bad=0,seen='';
+  function icon(m){mute.textContent=m?'🔇':'🔊';mute.setAttribute('aria-pressed',m?'true':'false')}
+  var p=new YT.Player(frame,{events:{
+   onReady:function(){try{p.cuePlaylist({listType:'playlist',list:AY.PLAYLIST,index:at})}catch(e){}AY.fadeIn(p);mute.hidden=false;
+    mute.onclick=function(){var m=!p.isMuted();p[m?'mute':'unMute']();icon(m)}},
+   onStateChange:function(e){if(e.data!==1)return;bad=0;try{p.setLoop(true);icon(p.isMuted())}catch(x){}
+    var l=d.querySelector('.bar span');if(l)l.textContent='♪ '+AY.t(AY.ui.nowPlaying);
+    var v='';try{v=p.getVideoData().video_id}catch(x){}if(v&&v!==seen){if(seen)AY.fadeIn(p);seen=v;try{if(window.WOWHit)WOWHit('mini-video-'+v)}catch(x){}}},
+   onError:function(){if(++bad<4)try{p.nextVideo()}catch(e){}}}});
+  if(list)list.addEventListener('click',function(){try{p.pauseVideo()}catch(e){}})})};
 AY.mini=function(ids,o){o=o||{};var id=ids[DK.lang()]||ids.en||ids[Object.keys(ids)[0]];if(!id)return;
  var ex=document.getElementById('ayMini');if(ex){if(ex.dataset.id===id)return;ex.remove()}
  if(!document.getElementById('ayMiniCss')){var st=document.createElement('style');st.id='ayMiniCss';st.textContent=
@@ -174,13 +172,14 @@ AY.mini=function(ids,o){o=o||{};var id=ids[DK.lang()]||ids.en||ids[Object.keys(i
   '#ayMini .bar{display:flex;align-items:center;gap:6px;padding:3px 6px;background:#2a1f5c}#ayMini .bar span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+
   '#ayMini button{all:unset;cursor:pointer;padding:2px 6px;border-radius:8px;background:#ffffff14}#ayMini .v{height:200px}#ayMini iframe{width:100%;height:100%;border:0;display:block}'+
   '#ayMini.dock{position:relative;right:auto;bottom:auto;margin:12px auto 0;width:min(356px,100%)}'+
+  '#ayMini a{color:#ffd35a;text-decoration:none;white-space:nowrap;padding:2px 4px}#ayMini button[hidden]{display:none!important}'+
   '@media(min-width:760px){#ayMini{z-index:75}}'+
   '@media(max-width:759px){html.w2 body:has(#ayMini.dock) .wrap{height:calc(100svh - 200px)!important}html.w2 #ayMini.dock{height:200px!important}html.w2 #ayMini.dock .v{width:240px!important;height:200px}html.w2 body:has(#ayMini.dock) .w2-dim{bottom:200px}html.w2 body:has(#ayMini.dock) .w2-sheet:not(.w2-end){max-height:calc(100svh - 212px)}}';document.head.appendChild(st)}
- var d=document.createElement('div');d.id='ayMini';d.dataset.id=id;var song=AY.firstSong(id);
- d.innerHTML='<div class="bar"><span>♪ '+DK.esc(AY.t(AY.ui.tapPlay))+'</span><button data-a="x" aria-label="Close the song">✕</button></div><div class="v"><iframe src="https://www.youtube.com/embed/'+song+'?playsinline=1&rel=0&modestbranding=1'+(o.muted?'&mute=1':'')+'&enablejsapi=1&origin='+encodeURIComponent(location.origin)+'" title="Ayyappa song" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>';
+ var d=document.createElement('div');d.id='ayMini';d.dataset.id=id;
+ d.innerHTML='<div class="bar"><span>♪ '+DK.esc(AY.t(AY.ui.tapPlay))+'</span><a data-a="list" href="https://www.youtube.com/playlist?list='+AY.PLAYLIST+'" target="_blank" rel="noopener">'+DK.esc(AY.t(AY.ui.allSongs))+'</a><button data-a="mute" aria-label="Mute the song" aria-pressed="'+(o.muted?'true':'false')+'" hidden>'+(o.muted?'🔇':'🔊')+'</button><button data-a="x" aria-label="Close the song">✕</button></div><div class="v"><iframe src="https://www.youtube.com/embed/videoseries?list='+AY.PLAYLIST+'&playsinline=1&rel=0&modestbranding=1'+(o.muted?'&mute=1':'')+'&enablejsapi=1&origin='+encodeURIComponent(location.origin)+'" title="Ayyappa song" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>';
  /* phones: a small card under the game (never over it); bigger screens: a small corner window */
- var small=innerWidth<760,wrap=document.querySelector('main.wrap');if(small&&wrap){d.classList.add('dock');wrap.parentNode.insertBefore(d,document.documentElement.classList.contains('w2')?wrap.nextSibling:wrap)}else document.body.appendChild(d);try{if(window.WOWHit)WOWHit('mini-video-'+song)}catch(e){}
- AY.ytWire(d.querySelector('iframe'),song);
+ var small=innerWidth<760,wrap=document.querySelector('main.wrap');if(small&&wrap){d.classList.add('dock');wrap.parentNode.insertBefore(d,document.documentElement.classList.contains('w2')?wrap.nextSibling:wrap)}else document.body.appendChild(d);try{if(window.WOWHit)WOWHit('mini-playlist')}catch(e){}
+ AY.ytWire(d,AY.startAt());
  d.querySelector('[data-a=x]').onclick=function(){d.remove();AY.musicOn()}};
 var realStart=DK.startMusic;DK.startMusic=function(){if(!document.getElementById('ayMini')&&AY._music)realStart()};
 AY.musicOn=function(){AY._music=true;realStart()};
