@@ -45,3 +45,4 @@ body.wp-on{padding-bottom:280px}
 .al .st.on{box-shadow:0 0 0 2px var(--flame)}
 .yt{font:700 13px var(--body);color:#fff;background:#d11f26;border-radius:999px;padding:6px 12px;text-decoration:none;white-space:nowrap}
 @media (min-width:720px){.set-list{grid-template-columns:minmax(0,1fr)!important;max-width:760px;margin-left:auto;margin-right:auto}}
+.past-h{margin:34px auto 14px;max-width:760px;text-align:center;scroll-margin-top:12px}.past-h h3{margin:0;font-size:24px}.past-h p{margin:2px 0 0;color:var(--muted)}

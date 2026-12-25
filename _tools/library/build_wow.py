@@ -10,20 +10,27 @@ V = json.load(open(vfile))['wow']
 G = json.load(open(gfile))
 TODAY = datetime.date.today().isoformat()
 
-CATS = [  # key, title, emoji (order on the page)
- ('albums', 'Albums & jukeboxes', '🎶'), ('ayyappa', 'Swami Ayyappa', '🛕'), ('weekday', 'Weekday devotional songs', '🌼'),
- ('deepavali', "Deepavali · Diya's Bharat Yatra", '🪔'), ('navratri', 'Navratri & Dasara', '🔱'),
- ('heart', 'Songs for the heart', '💛'), ('rajyotsava', 'Kannada Rajyotsava', '🟡'),
- ('thought', 'A Thought a Day · Gita stories', '🌱'), ('scripture', 'Shlokas & scripture series', '📿'),
- ('art', 'Watch it form · rangoli & art', '🎨'), ('mauna', 'Mauna · scam-alert stories (Jagruth Bharath)', '🦉'),
- ('ai', 'AI vs real India', '🤖'), ('more', 'More videos', '✨')]
+CATS = [  # key, title, emoji (order on the page; finished festivals last)
+ ('albums', 'Albums & jukeboxes', '🎶'),
+ ('ayyappa', 'Swami Ayyappa', '🛕'),
+ ('weekday', 'Weekday devotional songs', '🌼'),
+ ('heart', 'Songs for the heart', '💛'),
+ ('thought', 'A Thought a Day · Gita stories', '🌱'),
+ ('scripture', 'Shlokas & scripture series', '📿'),
+ ('art', 'Watch it form · rangoli & art', '🎨'),
+ ('mauna', 'Mauna · scam-alert stories (Jagruth Bharath)', '🦉'),
+ ('ai', 'AI vs real India', '🤖'),
+ ('more', 'More videos', '✨'),
+ ('navratri', 'Navratri & Dasara', '🔱'),
+ ('rajyotsava', 'Kannada Rajyotsava', '🟡'),
+ ('deepavali', "Deepavali · Diya's Bharat Yatra", '🪔')]
 
-GAME_GROUPS = [('deepavali', "Deepavali games · Diya's Bharat Yatra", '🪔', 'Watch each episode, then play its game.'),
-               ('dasara', 'Navratri & Dasara games', '🔱', 'One game for each Devi of Navratri.'),
-               ('ayyappa', 'Ayyappa season games', '🛕', '18 games, one for each of the 18 holy steps.'),
+GAME_GROUPS = [('ayyappa', 'Ayyappa season games', '🛕', '18 games, one for each of the 18 holy steps.'),
                ('traditional', 'Traditional Indian games', '🎲', 'The games our grandparents played, now on your phone.'),
                ('puzzles', 'Puzzle journeys', '🧩', 'Long-play puzzles that grow with new levels.'),
-               ('scamalert', 'Scam Alert games · Jagruth Bharath', '🦉', 'Learn to spot real Indian scams with Mauna the owl.')]
+               ('scamalert', 'Scam Alert games · Jagruth Bharath', '🦉', 'Learn to spot real Indian scams with Mauna the owl.'),
+               ('dasara', 'Navratri & Dasara games', '🔱', 'One game for each Devi of Navratri.'),
+               ('deepavali', "Deepavali games · Diya's Bharat Yatra", '🪔', 'Watch each episode, then play its game.')]
 
 EXTRA_GAMES = [
  {'cat': 'traditional', 'name': 'All traditional games', 'href': 'traditional-indian-games.html', 'img': 'img/games/pallanguzhi.webp',
@@ -35,8 +42,6 @@ EXTRA_GAMES = [
 ]
 
 HUBS = [  # pages that gather one theme (title, href, picture, one line)
- ('Deepavali hub', 'index.html#deepavali', 'img/S21_diya_night_fly.jpg', '8 story episodes, 8 games and the grand finale.'),
- ('Dasara · Navratri hub', 'index.html#dasara', 'img/dasara/d1.jpg', 'Nine nights, nine Devis: videos and a game for each day.'),
  ('Ayyappa songs & games', 'ayyappa.html', 'img/ayyappa_hero.jpg', 'Mandala season songs in many languages and 18 games.'),
  ('Ayyappa stories', 'ayyappa-stories.html', 'img/ayyappa_steps.jpg', 'Harihara Sudhan, Manikanta of Pandalam, the tiger milk and more.'),
  ('Songs', 'index.html#songs', thumb('hjmwTk5WPKc'), 'Festival songs and bhajans, grouped by occasion.'),
@@ -45,6 +50,8 @@ HUBS = [  # pages that gather one theme (title, href, picture, one line)
  ('A Thought a Day', 'thought.html', 'img/thought/tile.jpg', 'One story, one shloka, one small step, every day.'),
  ('Scam Alert · Jagruth Bharath', 'jagruth-bharath/', 'jagruth-bharath/img/mauna.webp', 'Real scam cases with Mauna the detective owl.'),
  ('Blog', 'blog/', 'img/og_share.jpg', 'The stories behind our songs, albums and games.'),
+ ('Dasara · Navratri hub', 'index.html#dasara', 'img/dasara/d1.jpg', 'Nine nights, nine Devis: videos and a game for each day.'),
+ ('Deepavali hub', 'index.html#deepavali', 'img/S21_diya_night_fly.jpg', '8 story episodes, 8 games and the grand finale.'),
 ]
 
 

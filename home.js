@@ -20,11 +20,11 @@ function sets(){
   return [
    {id:'ayyappa',short:'Ayyappa',name:'Ayyappa · Sabarimala season',img:'img/ayyappa_hero.jpg',pos:'50% 22%',what:'Ayyappa song albums, then games on his story and the Sabarimala pilgrimage.',href:'ayyappa.html',open:'Stories and songs',
     tabs:[list('Ayyappa collection','PLS77U4di8irM','UOGXzfLW8vc'),list('Album 2026','PLOUCdp5YDy-Q','qpoNL3ovpIY'),list('Mandala Pooja','PLT4_hdkzNIfk','OwmL_YRGo1s'),list('Makara Jyothi','PLWKeNSXRAx1w','j7Ey9b1Wn4U'),list('Pilgrim path · ಪೆರುವಳಿ','PLc6nG7U4q6EM','GGs99yxK47Q'),list('Ayyappa stories · ಕನ್ನಡ','PLbpjmfj6GFso','ov11Bo5TvrQ')],games:cat('ayyappa')},
-   {id:'dasara',short:'Dasara',name:'Dasara · Navratri',img:'img/dasara/navadurga.jpg',pos:'50% 4%',what:'A song or story for each of the nine nights of Maa Durga, then their games.',href:'#dasara',open:'Watch day by day',
+   {id:'dasara',past:true,short:'Dasara',name:'Dasara · Navratri',img:'img/dasara/navadurga.jpg',pos:'50% 4%',what:'A song or story for each of the nine nights of Maa Durga, then their games.',href:'#dasara',open:'Watch day by day',
     tabs:[list('Navratri 2026 · all songs and stories','PLWhcZy7RCIhk','vly8tt2I7Js'),...nav],games:cat('dasara'),soon:[...DASARA,...DASARA_MORE].filter(e=>e.game&&!e.play).length},
-   {id:'deepavali',short:'Deepavali',name:'Deepavali',img:'img/ayodhya.jpg',pos:'50% 50%',what:'Lakshmi bhajans and Diya’s stories, then the games.',href:'#deepavali',open:'Watch and play',
+   {id:'deepavali',past:true,short:'Deepavali',name:'Deepavali',img:'img/ayodhya.jpg',pos:'50% 50%',what:'Lakshmi bhajans and Diya’s stories, then the games.',href:'#deepavali',open:'Watch and play',
     tabs:[list('Lakshmi bhajans','PLY-WJTm-aVW4','Cf-DJ1Z4EKQ'),list('Diya’s stories · English','PLSGc72_SX6FQ','MzVcueVUos8'),list('ಕಥೆಗಳು · ಕನ್ನಡ','PLXr8q7jebt14','GFDDA8vcGnk'),list('कहानियाँ · हिंदी','PLUEIX2-ULyhg','yjNlnXLQzcM')],games:cat('deepavali')},
-   {id:'rajyotsava',short:'Rajyotsava',name:'Kannada Rajyotsava',img:'https://i.ytimg.com/vi/hjmwTk5WPKc/hqdefault.jpg',pos:'50% 50%',what:'Songs for Karnataka’s birthday.',
+   {id:'rajyotsava',past:true,short:'Rajyotsava',name:'Kannada Rajyotsava',img:'https://i.ytimg.com/vi/hjmwTk5WPKc/hqdefault.jpg',pos:'50% 50%',what:'Songs for Karnataka’s birthday.',
     tabs:[list('Rajyotsava album','PLGBFO4BIjuYQ','FREzz3AOWq8')],games:[]},
    {id:'devotion',short:'Devotion',name:'Daily devotion',img:'img/thought/tile.jpg',pos:'50% 30%',what:'Songs for each weekday, Shiva hymns and saints’ songs.',
     tabs:[list('Weekday songs · ಕನ್ನಡ','PLPyA8deMXko8','vVYSq8Ba7MY'),list('Thursday albums','PLWU_uC_yePV4','TSU16s7iZzI'),list('Nirvana Shatakam · ಕನ್ನಡ','PLdBDtboXXLS4','QFOsaW-UNp0'),list('निर्वाण षट्कम् · हिंदी','PLLVIblVf8-FM','GWjqwkBmFNQ'),list('Shiva Sutras · ಕನ್ನಡ','PLFRx3oTSE8jI','f10KU0Xq7EQ'),list('Friday Shloka','PLGNRrK2rymHs','JSKJcQuO9kM'),list('ದಾಸರ ಪದಗಳು · Dasa songs','PLEmkD0GYQomg','se41d3jmqw8'),joined('Saints’ songs',songsOf('saints'))],games:[]},
@@ -80,22 +80,30 @@ function setCard(s){
     ${songBlock(s)}${gameBlock(s)}</article>`;
 }
 
+/* festivals that are over go to the end; their songs and games stay open */
+try{const OVER=['navratri','rajyotsava','deepavali'];SONGS.sort((a,b)=>OVER.includes(a.k)-OVER.includes(b.k))}catch(e){}
+
 const oldHome=home;
 home=function(){
   oldHome();   /* keeps the welcome tile, the two app cards and the story strip exactly as they were */
   const cont=V.querySelector('.cont'), ads=[...V.querySelectorAll('.xad2')], tail=[...V.querySelectorAll('.hero,.worlds')];
-  const S=sets(), soon=SECTIONS.filter(x=>!x.open).map(x=>`<span>${x.name}</span>`).join('');
+  const S=sets(), now=S.filter(s=>!s.past), past=S.filter(s=>s.past), soon=SECTIONS.filter(x=>!x.open).map(x=>`<span>${x.name}</span>`).join('');
   V.innerHTML=`<section id="games" class="sets">
     <div class="sets-h"><div><span class="eyebrow">Free · No sign-up · English, हिंदी, ಕನ್ನಡ</span><h2>Open a world of wonder</h2><p class="lede">Choose a set. Play its songs, then its games.</p></div>
       <button type="button" class="btn ghost" id="surprise">🎲 Surprise me</button></div>
-    <nav class="jump" aria-label="Jump to a set">${S.map(s=>`<button type="button" data-go="set-${s.id}">${s.short}</button>`).join('')}</nav>
-    <div class="set-list">${S.map(setCard).join('')}</div>
+    <nav class="jump" aria-label="Jump to a set">${now.map(s=>`<button type="button" data-go="set-${s.id}">${s.short}</button>`).join('')}<button type="button" data-go="past">Past festivals</button></nav>
+    <div class="set-list">${now.map(setCard).join('')}</div>
+    <div class="past-h" id="past"><h3>Past festivals</h3><p>Back next year. Their songs and games still open.</p></div>
+    <div class="set-list">${past.map(setCard).join('')}</div>
     <div class="soon"><h4>Coming soon</h4><div>${soon}</div></div>
   </section>`;
   const sec=V.querySelector('.sets');
-  if(cont)V.insertBefore(cont,sec);
+  if(cont&&!/^#(dv|ds-)/.test(cont.getAttribute('href')))V.insertBefore(cont,sec);   /* no welcome tile for a festival that is over */
   ads.concat(tail).forEach(x=>V.appendChild(x));
-  V.querySelector('#surprise').onclick=surprise;
+  const pool=now.flatMap(s=>s.games).filter(g=>!g.gate).map(g=>g.href);
+  V.querySelector('#surprise').onclick=()=>{location.href=pool[Math.floor(Math.random()*pool.length)]};
+  const start=V.querySelector('.hero a.btn[href="#deepavali"]');if(start){start.href='ayyappa.html';start.textContent='Start with Ayyappa'}
+  const scene=V.querySelector('.hero .art .scene');if(scene){scene.src='img/ayyappa_hero.jpg';scene.alt='Swami Ayyappa at Sabarimala'}
   V.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.go).scrollIntoView({behavior:'smooth'}));
   V.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{V.querySelectorAll('.st.on').forEach(x=>x.classList.remove('on'));b.classList.add('on');
     const s=b.closest('.set').querySelector('h3').textContent;play(b.dataset.q,s+' · '+b.textContent.replace('▶',''))});
