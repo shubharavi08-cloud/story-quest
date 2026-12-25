@@ -25,7 +25,7 @@ function back(){
  hub()}
 /* older pages have no start-screen marker: any press on the game itself means "a game is under way" */
 document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;
- if(t.closest('#wgNav,#ayMini,footer,.wow-top,.ab,a'))return;
+ if(t.closest('#wgNav,#ayMini,#wowSong,#wowSongDot,footer,.wow-top,.ab,a'))return;
  if(t.closest('button,canvas,[role=button]')&&!t.closest('[data-lang],.langs,.lang'))started=true},true);
 var ICON={b:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5l-7 7 7 7"/></svg>',h:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4.5l8 7M6.5 10v9.5h4v-5.5h3v5.5h4V10"/></svg>'};
 function add(){if(document.getElementById('wgNav'))return;

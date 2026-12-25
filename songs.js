@@ -1,8 +1,9 @@
 /* World of Wonders: one song player for every game.
    Each game starts on its own theme song, then runs on through that theme's album or playlist in order,
-   each song once, and round again. The box sits in the corner (a strip under the game on phones),
-   starts soft so the game's sounds stay louder, and can be turned down, muted or closed.
-   YouTube asks that the video stays on screen and is at least 200 x 200.
+   each song once, and round again. The song waits as a small round button in a corner; drag it to any corner.
+   A tap opens a small player that starts soft so the game's sounds stay louder; "-" shrinks it back to the
+   round button and pauses the song. Nothing on the page moves or shrinks to make room for it.
+   YouTube asks that a playing video stays on screen and is at least 200 x 200, so it cannot play inside the circle.
    Change a game's song in THEME below: 'page-name':['first video id', playlist].
    <script src="songs.js" data-list="PLAYLIST_ID" defer></script>   (data-list is used only for a page not in THEME) */
 (function(){
@@ -61,97 +62,118 @@
   var QUIET={'saranam-echo':1,'sharanam-steps':1}; /* sound games: the song starts muted */
   var page=location.pathname.replace(/index\.html$/,'').replace(/\/+$/,'').split('/').pop().replace(/\.html$/,'');
   var theme=THEME[page]||[],FIRST=theme[0]||'',LIST=theme[1]||ATTR||A;
-  var p=null,shown=false,queued=false,played=false,done=false,muted=!!QUIET[page],onClose=null,fitMoved=false;
+  var p=null,open=false,queued=false,played=false,muted=!!QUIET[page],onClose=null,resume=null,dot=null,box=null;
   function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
   function set(k,v){try{localStorage.setItem(k,String(v))}catch(e){}}
   var vol=get('wow-song-vol')===null?20:+get('wow-song-vol')||0;
+  /* bl, br, tl or tr. Match Journey keeps its map buttons bottom right. */
+  var corner=/^[tb][lr]$/.test(get('wow-song-corner')||'')?get('wow-song-corner'):(page==='match-journey'?'bl':'br');
   /* iPhone and iPad ignore volume set by a page, so the - and + buttons are left out there */
   var IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   function lang(){var l=get('sq_lang')||get('jb_lang')||get('wow-lang')||document.documentElement.lang||'en';return l}
-  var T={en:['Our songs','All ↗'],kn:['ನಮ್ಮ ಹಾಡು','ಎಲ್ಲಾ ↗'],hi:['हमारे गीत','सारे ↗'],ta:['எங்கள் பாடல்','எல்லாம் ↗'],te:['మా పాటలు','అన్నీ ↗']};
+  var T={en:['Our songs','All songs'],kn:['ನಮ್ಮ ಹಾಡು','ಎಲ್ಲಾ ಹಾಡುಗಳು'],hi:['हमारे गीत','सारे गीत'],ta:['எங்கள் பாடல்','எல்லா பாடல்களும்'],te:['మా పాటలు','అన్ని పాటలు']};
 
   var css=document.createElement('style');css.textContent=
-   '#ayMini{position:fixed;right:8px;bottom:8px;z-index:75;box-sizing:content-box;width:200px;margin:0;background:#150f33;border:2px solid #f6a723;border-radius:14px;overflow:hidden;box-shadow:0 14px 34px -10px #000;font:700 12px/1.3 Mukta,"Noto Sans Kannada",system-ui,sans-serif;color:#fdf3dc}'+
-   '#ayMini .v{width:200px;height:200px}#ayMini iframe{width:100%;height:100%;border:0;display:block}'+
-   '#ayMini .bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px;padding:4px;background:#2a1f5c}'+
-   '#ayMini .bar span{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:4px}'+
-   '#ayMini a{color:#ffd35a;text-decoration:none;white-space:nowrap;padding-right:4px}#ayMini .br{flex:1 0 100%;height:0}'+
-   '#ayMini button{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;width:42px;line-height:30px;border-radius:9px;background:#ffffff1f;color:#fff;font-size:15px}'+
-   '#ayMini button:focus-visible{outline:2px solid #ffd35a}'+
-   '@media(min-width:760px){html.wside body{padding-right:220px!important}html.wside .w2-scr,html.wside .w2-dim,html.wside .ov,html.wside .dk-ov,html.wside #app,html.wside #wmap,html.wside #gate,html.wside #ov{right:220px!important}}'+
-   'html.wbot #ayMini{left:0;right:0;bottom:0;width:100%;height:200px;border:0;border-radius:0;display:flex;flex-direction:row-reverse;align-items:stretch}'+
-   'html.wbot #ayMini .v{flex:none}html.wbot #ayMini .bar{flex:1;min-width:0;background:none;align-content:center;justify-content:center;gap:8px;padding:6px 8px;font-size:14px}html.wbot #ayMini .bar span{flex:1 1 100%;white-space:normal;text-align:center}html.wbot #ayMini a{flex:1 0 100%;text-align:center}'+
-   'html.wbot #ayMini button{line-height:38px}'+
-   'html.wsong.wbot body .rta-frame{height:calc(100vh - 200px)!important;height:calc(100dvh - 200px)!important;min-height:0!important}'+
-   'html.wsong.wbot body .dk-ov,html.wsong.wbot body .ov{bottom:200px}html.wsong.wbot body .dk-ov>*,html.wsong.wbot body .ov>*{max-height:calc(100vh - 228px)!important;max-height:calc(100dvh - 228px)!important;overflow-y:auto}'+
-   'html.wsong.wbot body{padding-bottom:200px!important}html.wsong.wbot body .wow-top{display:none!important}html.w2.wsong.wbot body .dk-beat{bottom:208px!important}'+
-   'html.w2.wsong.wbot body{padding-bottom:0!important}html.w2.wsong.wbot body #ayMini.dock{position:relative;height:200px!important}html.w2.wsong.wbot body #ayMini.dock .v{width:200px!important;height:200px}html.w2.wsong.wbot body .wrap{height:calc(100svh - 200px)!important}'+
-   'html.w2.wsong.wbot body .w2-dim,html.w2.wsong.wbot body .w2-scr{bottom:200px}html.w2.wsong.wbot body .w2-sheet:not(.w2-end){max-height:calc(100svh - 212px)}';
+   '#wowSongDot{all:unset;position:fixed;z-index:9000;box-sizing:border-box;width:52px;height:52px;border-radius:50%;background:#2a1f5c;border:2px solid #f6a723;color:#ffd35a;font:700 24px/48px system-ui,sans-serif;text-align:center;box-shadow:0 8px 20px -6px #000;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}'+
+   '#wowSongDot:focus-visible,#wowSong button:focus-visible{outline:2px solid #fff}'+
+   '#wowSong{position:fixed;z-index:9000;width:200px;border:2px solid #f6a723;border-radius:14px;overflow:hidden;background:#2a1f5c;box-shadow:0 14px 34px -10px #000;color:#fdf3dc;font:700 14px/1 system-ui,sans-serif}'+
+   '#wowSong .wsbar{display:flex;align-items:center;justify-content:flex-end;gap:2px;padding:3px;cursor:move;touch-action:none;user-select:none;-webkit-user-select:none}'+
+   '#wowSong .wsgrip{flex:1;min-width:0;padding-left:5px;color:#ffd35a;white-space:nowrap;overflow:hidden}'+
+   '#wowSong button,#wowSong a{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;width:31px;line-height:32px;border-radius:9px;background:#ffffff1f;color:#fff;font-size:15px}'+
+   '#wowSong .wsv{width:200px;height:200px}#wowSong iframe{width:100%;height:100%;border:0;display:block}';
   document.head.appendChild(css);
 
-  /* Where the box goes. Phones: a strip under the game. The full-screen games keep a narrow centred column,
-     so the box stays in the corner when there is room beside it. Other pages move over when the box would cover them. */
-  function place(){
-    var h=document.documentElement;h.classList.remove('wside','wbot');
-    if(!shown)return;
-    var w2=h.classList.contains('w2');
-    if(innerWidth<760||(w2&&(innerWidth-Math.min(innerWidth,innerHeight*.56))/2<210)){h.classList.add('wbot');return}
-    if(w2)return;
-    var w=document.querySelector('.wrap,#app');
-    if(!w||w.getBoundingClientRect().right>innerWidth-214)h.classList.add('wside');
+  /* put the circle or the player in its corner; a bottom bar ad and the game's top bar stay clear */
+  function place(el){
+    el=el||(open?box:dot);if(!el)return;
+    var W=document.documentElement.clientWidth||innerWidth,H=innerHeight,w=el.offsetWidth,h=el.offsetHeight,top=8,bottom=8;
+    var ad=document.getElementById('wowAdBar');if(ad&&ad.offsetHeight)bottom=Math.max(bottom,H-ad.getBoundingClientRect().top+8);
+    [].forEach.call(document.querySelectorAll('.wow-top,#wgNav'),function(n){var r=n.getBoundingClientRect();
+      var x=corner.charAt(1)==='l'?8:W-w-8;if(r.height&&r.top<80&&r.left<x+w&&r.right>x)top=Math.max(top,r.bottom+8)});
+    el.style.setProperty('left',(corner.charAt(1)==='l'?8:Math.max(8,W-w-8))+'px','important');
+    el.style.setProperty('top',(corner.charAt(0)==='t'?top:Math.max(8,H-h-bottom))+'px','important');
   }
-  /* phones: shrink the game board just enough that it ends above the video */
-  function fit(){
-    var fr=document.querySelector('iframe.rta-frame');
-    var bot=document.documentElement.classList.contains('wbot');
-    if(fr&&shown&&!fitMoved&&bot){fitMoved=true;fr.scrollIntoView({block:'start'})}
-    var s=document.querySelector('.wrap .stage')||document.querySelector('.stage');
-    if(!s||document.documentElement.classList.contains('w2'))return;
-    s.style.maxWidth='';s.style.marginLeft='';s.style.marginRight='';
-    var tall=s.querySelector('canvas.st');if(tall)tall.style.height='';
-    if(!shown||!bot)return;
-    /* boards with a set height get shorter; the others get narrower */
-    if(tall){var top=Math.max(0,tall.getBoundingClientRect().top+scrollY),room=innerHeight-200-top-6;
-      if(tall.offsetHeight>room)tall.style.height=Math.max(330,room)+'px';return}
-    var r=s.getBoundingClientRect(),free=innerHeight-200-Math.max(0,r.top+scrollY)-6;
-    if(r.height>free&&free>240){s.style.maxWidth=Math.floor(r.width*free/r.height)+'px';s.style.marginLeft=s.style.marginRight='auto'}
+  /* drag by the circle or the player's bar; it settles in the nearest corner. Returns true just after a drag. */
+  function movable(el,handle){
+    var s=null,moved=false;
+    handle.addEventListener('pointerdown',function(e){
+      if(e.button>0||(handle!==el&&e.target.closest('button,a')))return;
+      var r=el.getBoundingClientRect();s={x:e.clientX,y:e.clientY,l:r.left,t:r.top};moved=false;
+      try{handle.setPointerCapture(e.pointerId)}catch(x){}
+    });
+    handle.addEventListener('pointermove',function(e){
+      if(!s)return;var dx=e.clientX-s.x,dy=e.clientY-s.y;
+      if(!moved&&dx*dx+dy*dy<64)return;moved=true;
+      el.style.setProperty('left',Math.max(0,Math.min(innerWidth-el.offsetWidth,s.l+dx))+'px','important');
+      el.style.setProperty('top',Math.max(0,Math.min(innerHeight-el.offsetHeight,s.t+dy))+'px','important');
+    });
+    function end(){
+      if(!s)return;s=null;if(!moved)return;
+      var r=el.getBoundingClientRect();
+      corner=(r.top+r.height/2<innerHeight/2?'t':'b')+(r.left+r.width/2<innerWidth/2?'l':'r');
+      set('wow-song-corner',corner);place(el);
+      setTimeout(function(){moved=false},0);
+    }
+    handle.addEventListener('pointerup',end);handle.addEventListener('pointercancel',end);
+    return function(){return moved};
   }
   function api(){if(window.YT&&window.YT.Player)return;if(document.querySelector('script[src*="youtube.com/iframe_api"]'))return;var t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';document.head.appendChild(t)}
   function ready(f){var n=0;(function w(){if(window.YT&&window.YT.Player)return f();if(++n<80)setTimeout(w,150)})()}
-  /* this game's song first, then the rest of its list in order, each song once, and round again */
+  /* this game's song first, then the rest of its list in order, each song once, and round again;
+     after shrinking to the circle it carries on from where it stopped */
   function queue(){
     var all=(LISTS[LIST]||'').split(' ').filter(Boolean),at=all.indexOf(FIRST),q=FIRST?[FIRST]:[];
     all.slice(at+1).concat(all.slice(0,at+1)).forEach(function(v){if(v!==FIRST)q.push(v)});
     queued=true;
-    if(q.length>1)p.loadPlaylist(q,0);else p.loadPlaylist({listType:'playlist',list:LIST});
+    var from=resume?q.indexOf(resume.v):-1;
+    if(q.length>1)p.loadPlaylist(q,from<0?0:from,from<0?0:resume.t);else p.loadPlaylist({listType:'playlist',list:LIST});
   }
   function loud(){try{p.setVolume(vol);if(muted)p.mute();else p.unMute()}catch(e){}}
-  function show(o){
-    o=o||{};if(o.onClose)onClose=o.onClose;
-    if(shown||document.getElementById('ayMini'))return;shown=true;done=false;queued=false;played=false;api();
-    var L=T[lang()]||T.en,d=document.createElement('div');d.id='ayMini';d.className='dock';
-    d.innerHTML='<div class="bar"><span>♪ '+L[0]+'</span><a target="_blank" rel="noopener" href="https://www.youtube.com/playlist?list='+LIST+'">'+L[1]+'</a><i class="br"></i>'+
+  function play(){
+    if(open)return;open=true;queued=false;played=false;api();
+    var L=T[lang()]||T.en,d=box=document.createElement('div');d.id='wowSong';
+    d.innerHTML='<div class="wsbar"><span class="wsgrip" title="'+L[0]+'">♪ ⠿</span>'+
       (IOS?'':'<button type="button" data-a="down" aria-label="Song softer">−</button>')+'<button type="button" data-a="mute" aria-label="Mute the song">'+(muted?'🔇':'🔊')+'</button>'+
-      (IOS?'':'<button type="button" data-a="up" aria-label="Song louder">+</button>')+'<button type="button" data-a="x" aria-label="Close the song">✕</button></div><div class="v"><div></div></div>';
-    var wrap=document.querySelector('.wrap');
-    place();
-    if(document.documentElement.classList.contains('wbot')&&wrap&&document.documentElement.classList.contains('w2'))wrap.parentNode.insertBefore(d,wrap.nextSibling);else document.body.appendChild(d);
-    document.documentElement.classList.add('wsong');
+      (IOS?'':'<button type="button" data-a="up" aria-label="Song louder">+</button>')+
+      '<a target="_blank" rel="noopener" aria-label="'+L[1]+'" title="'+L[1]+'" href="https://www.youtube.com/playlist?list='+LIST+'">↗</a>'+
+      '<button type="button" data-a="min" aria-label="Shrink to a circle">✕</button></div><div class="wsv"><div></div></div>';
+    document.body.appendChild(d);
+    dot.style.display='none';
+    movable(d,d.querySelector('.wsbar'));
+    place(d);
     quiet();
     var mute=d.querySelector('[data-a=mute]');
     function turn(by){return function(){vol=Math.max(0,Math.min(100,vol+by));set('wow-song-vol',vol);muted=false;mute.textContent='🔊';loud()}}
     mute.onclick=function(){muted=!muted;mute.textContent=muted?'🔇':'🔊';loud()};
     if(!IOS){d.querySelector('[data-a=down]').onclick=turn(-10);d.querySelector('[data-a=up]').onclick=turn(10)}
-    d.querySelector('[data-a=x]').onclick=function(){try{p.destroy()}catch(e){}p=null;d.remove();document.documentElement.classList.remove('wsong','wside','wbot');shown=false;done=true;fit();dispatchEvent(new Event('resize'));if(onClose)onClose()};
+    d.querySelector('[data-a=min]').onclick=shrink;
     ready(function(){
+      if(box!==d)return;
       var bad=0,seen='';
-      p=new YT.Player(d.querySelector('.v div'),{width:'100%',height:'100%',playerVars:{playsinline:1,rel:0},events:{
+      p=new window.YT.Player(d.querySelector('.wsv div'),{width:'100%',height:'100%',playerVars:{playsinline:1,rel:0},events:{
         onReady:function(){loud();queue()},
         onStateChange:function(e){if(e.data!==1||!queued)return;played=true;bad=0;try{p.setLoop(true);var v=p.getVideoData().video_id;if(v!==seen){seen=v;loud();if(window.WOWHit)WOWHit('mini-video-'+v)}}catch(x){}},
         onError:function(){if(queued&&++bad<6)try{p.nextVideo()}catch(e){}}
       }});
     });
-    setTimeout(function(){place();fit();dispatchEvent(new Event('resize'))},60);
+  }
+  function shrink(){
+    if(!open)return;open=false;
+    try{var v=p.getVideoData().video_id;if(v)resume={v:v,t:Math.floor(p.getCurrentTime()||0)}}catch(e){}
+    try{p.destroy()}catch(e){}p=null;box.remove();box=null;
+    dot.style.display='';place(dot);if(onClose)onClose();
+  }
+  /* the round button; games call show() and it stays small until the player taps it */
+  function show(o){
+    o=o||{};if(o.onClose)onClose=o.onClose;
+    if(dot||!document.body)return;
+    var L=T[lang()]||T.en;
+    dot=document.createElement('button');dot.type='button';dot.id='wowSongDot';dot.textContent='♪';
+    dot.setAttribute('aria-label',L[0]);dot.title=L[0];
+    document.body.appendChild(dot);place(dot);
+    var dragged=movable(dot,dot);
+    dot.addEventListener('click',function(){if(!dragged())play()});
+    setTimeout(place,800);
   }
   /* our song replaces a game's own background tune; the short game sounds stay */
   function quiet(){try{
@@ -159,11 +181,10 @@
     if(typeof window.startMusic==='function'){if(window.stopMusic)stopMusic();window.startMusic=function(){}}
     if(typeof window.setMusic==='function'){var sm=window.setMusic;sm(false);window.setMusic=function(){sm(false)}}
   }catch(e){}}
+  /* if the phone held the song back, the next tap on the game starts it */
   function tap(e){
-    if(done)return;
-    var t=e.target;if(t&&t.closest&&(t.closest('#wowGate')||t.closest('a')||t.closest('#wgNav')||t.closest('#ayMini')||t.closest('footer')||t.closest('form')))return;
-    if(document.getElementById('wowGate'))return;
-    if(!shown)show();else if(p&&queued&&!played)try{p.playVideo()}catch(x){}
+    var t=e.target;if(t&&t.closest&&t.closest('#wowSong,#wowSongDot,a'))return;
+    if(open&&p&&queued&&!played)try{p.playVideo()}catch(x){}
   }
   window.WOWSong={show:show,first:FIRST,list:LIST};
   addEventListener('pointerup',tap,true);
@@ -171,7 +192,8 @@
   function frames(){[].forEach.call(document.querySelectorAll('iframe.rta-frame'),function(f){
     function on(){try{f.contentDocument.addEventListener('pointerup',tap,true)}catch(e){}}
     f.addEventListener('load',on);on()})}
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',frames);else frames();
-  addEventListener('resize',function(e){if(shown&&e.isTrusted)requestAnimationFrame(function(){place();fit()})});
+  function start(){show();frames()}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+  addEventListener('resize',function(){place()});
   api();
 })();
