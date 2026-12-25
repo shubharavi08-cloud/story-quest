@@ -8,7 +8,7 @@
   var KEYP='wow-watched-';
   function has(k){try{return localStorage.getItem(KEYP+k)==='1'}catch(e){return false}}
   function mark(k){try{if(!localStorage.getItem(KEYP+k)&&window.WOWHit){WOWHit('video-starts');WOWHit('video-start-'+k)}localStorage.setItem(KEYP+k,'1')}catch(e){}}
-  function lang(){var l='en';try{l=localStorage.getItem('jb_lang')||localStorage.getItem('wow-lang')||'en'}catch(e){}return /^(en|hi|kn)$/.test(l)?l:'en'}
+  function lang(){var l='en';try{l=localStorage.getItem('sq_lang')||localStorage.getItem('jb_lang')||localStorage.getItem('wow-lang')||document.documentElement.lang||'en'}catch(e){}return /^(en|hi|kn)$/.test(l)?l:'en'}
   var T={
     en:{h:'First, watch the story',p:'Press play on the story to unlock the game. When the video ends, the game opens by itself. You only need to do this once.',bar:'Story',go:'▶ Play the game',done:'Unlocked! Your game is ready.',yt:'Watch on YouTube ↗',back:'← Back'},
     hi:{h:'पहले कहानी देखिए',p:'कहानी चलाइए, गेम खुल जाएगा। वीडियो ख़त्म होते ही गेम अपने-आप शुरू होगा। यह बस एक बार करना है।',bar:'कहानी',go:'▶ गेम खेलिए',done:'गेम खुल गया!',yt:'YouTube पर देखें ↗',back:'← वापस'},
@@ -69,7 +69,7 @@
   var back=ME.dataset.back||'index.html';
 
   var css=document.createElement('style');
-  css.textContent='#wowGate{position:fixed;inset:0;z-index:9999;background:radial-gradient(circle at 50% 0,#2a1f5c,#120c2e 70%);color:#fdf3dc;overflow:auto;font-family:Mukta,"Noto Sans Kannada","Segoe UI",system-ui,sans-serif;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}'+
+  css.textContent='#wowGate{position:fixed;inset:0;z-index:9999;background:radial-gradient(circle at 50% 0,#2a1f5c,#120c2e 70%);color:#fdf3dc;overflow:auto;font-family:Mukta,"Noto Sans Kannada","Segoe UI",system-ui,sans-serif;padding:max(64px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}'+
    '#wowGate .in{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:14px}'+
    '#wowGate h2{font:800 clamp(26px,5vw,40px)/1.1 "Baloo 2","Baloo Tamma 2",system-ui,sans-serif;margin:8px 0 0}'+
    '#wowGate p{margin:0;color:#c7bce6}'+
