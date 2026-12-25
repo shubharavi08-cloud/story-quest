@@ -35,7 +35,7 @@ function sets(){
    {id:'india',short:'Board games',name:'Games of India',img:'img/games/chowka-bhara.webp',pos:'50% 50%',what:'A cowrie board game from our grandparents, and a folk art matching journey.',tabs:[],
     games:[...cat('traditional'),{id:'match-journey',name:'Diya’s Bharat Yatra',href:'match-journey/',img:'img/games/match-journey.webp',kind:'Tile matching'}]},
    {id:'thought',short:'Thought',name:'A Thought a Day',img:'img/thought/tile.jpg',pos:'50% 50%',what:'One story, one shloka and one small step each day.',href:'thought.html',open:'Read today’s',tabs:[list('All thoughts','PLOBn2iwv2ds4','LTFrzRDaWLA')],games:[]},
-   {id:'books',short:'Books',name:'Books',img:'img/book_vm1_cover.jpg',pos:'50% 18%',what:'Maths workbooks and story books. Coming soon.',href:'books.html',open:'See the books',tabs:[],games:[]},
+   {id:'books',short:'Books',name:'Books',img:'img/book_vm1_cover.jpg',pos:'50% 18%',what:'Vedic Maths, workbooks with your child’s name, puzzle books and more.',href:'books.html',open:'See the books',tabs:[],games:[]},
    {id:'blog',short:'Blog',name:'Blog',img:'img/lamps.jpg',pos:'50% 50%',what:'Stories, song words and festival guides to read.',href:'blog/',open:'Read the blog',tabs:[],games:[]}
   ];
 }

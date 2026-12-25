@@ -339,7 +339,7 @@ const SECTIONS = [
  {k:'traditional', name:'Traditional Games', group:'Games of India', blurb:'Board games our grandparents played, with real cowrie shells and real rules. Start with Chowka Bhara, Karnataka\'s favourite.', img:'img/games/chowka-bhara.webp', open:true, href:'chowka-bhara.html', chip:'Play now', gcat:'traditional'},
  {k:'thought', name:'A Thought a Day', group:'Wisdom · Daily', blurb:'One story. One shloka. One small step. A new thought for your day, in English, Hindi and Kannada.', img:'img/thought/tile.jpg', open:true, href:'thought.html', chip:'Watch now'},
  {k:'songs', name:'Songs', group:'Music · Bhajans', blurb:'All our bhajans and festival songs: Deepavali, Rajyotsava, Navratri and Dasara, and more.', img:'img/celebrate.jpg', open:true, chip:'Listen now'},
- {k:'books', name:'Books', group:'Read', blurb:'Vedic Maths workbooks and story books from World of Wonders.', img:'img/book_vm1_cover.jpg', open:true, href:'books.html', chip:'Coming soon'},
+ {k:'books', name:'Books', group:'Read', blurb:'Vedic Maths, personalised workbooks, puzzle books and books for grown-ups.', img:'img/book_vm1_cover.jpg', open:true, href:'books.html', chip:'On sale'},
  {k:'gita', name:'Bhagavad Gita', group:'Scriptures', blurb:'Krishna and Arjuna, one chapter at a time.', emoji:'🪷'},
  {k:'panchatantra', name:'Panchatantra', group:'Wisdom tales', blurb:'Clever animals, smart lessons.', emoji:'🐒'},
  {k:'ramayana', name:'Ramayana', group:'Epics', blurb:'The journey of Shri Ram.', img:'img/exile.jpg'},
@@ -434,7 +434,7 @@ function seriesList(){
     videos:[...DASARA,...DASARA_MORE].filter(e=>e.yt&&e.yt.length).map(e=>({t:e.day+' · '+e.title,img:yt(e.yt[0][1]),href:'#ds-'+e.k,play:e.play})),
     soon:[...DASARA,...DASARA_MORE].filter(e=>e.game&&!e.play).length},
    {cat:'vedicmaths',icon:'🧮',name:'Vedic Maths · Brain Speed!',line:'Six lightning-fast mental maths tricks with Ganak, Meera, Acharya ji and Chintu. Class 6–10.',href:'vedic-maths/',
-    videos:[],videoNote:'Video lessons coming soon',extras:[['🧑‍🏫','6 lessons with Acharya ji, inside the games'],['📖','Book 1: Brain Speed! (workbook coming soon)','books.html']]},
+    videos:[],videoNote:'Video lessons coming soon',extras:[['🧑‍🏫','6 lessons with Acharya ji, inside the games'],['📖','Books on sale: see the shelf','books.html']]},
    {cat:'scamalert',icon:'🦉',name:'Scam Alert · Jagruth Bharath',line:'Real Indian scam cases solved by Mauna the detective owl: watch, read the case file, then play.',href:'jagruth-bharath/',
     videos:(window.WOW_JB_CASES||[]).map(c=>({t:c.t,img:yt(c.yt),href:'jagruth-bharath/#'+c.id})),extras:[['📂',(window.WOW_JB_CASES||[]).length+' case files to read'],['☎️','Lost money? Call 1930']]}
    ,{cat:'traditional',icon:'🐚',name:'Traditional Games · Games of India',line:'Board games our grandparents played, with real cowrie shells and real rules.',href:'chowka-bhara.html',

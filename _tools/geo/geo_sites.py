@@ -302,7 +302,7 @@ def wow_llms():
 - [Vedic Maths Gurukul Games]({W}vedic-maths/): free mental-maths practice games for Classes 6–10 with Ganak, Meera, Acharya ji and Chintu
 - [Scam Alert · Jagruth Bharath]({W}jagruth-bharath/): real Indian scam cases explained by Mauna the detective owl; games in English, Hindi and Kannada
 - [A Thought a Day]({W}thought.html): one story, one shloka, one small step, daily
-- [Books]({W}books.html): Vedic Maths workbooks and story books (coming soon)
+- [Books]({W}books.html): Vedic Maths, personalised kids workbooks, puzzle books and more, on Amazon and Gumroad
 
 ## Deepavali: Diya ki Bharat Yatra (8 episodes + finale)
 {g}
