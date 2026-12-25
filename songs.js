@@ -42,6 +42,7 @@
     var wrap=document.querySelector('main.wrap');
     if(innerWidth<760&&wrap&&document.documentElement.classList.contains('w2'))wrap.parentNode.insertBefore(d,wrap.nextSibling);else document.body.appendChild(d);
     document.body.classList.add('wsong');
+    quiet();
     var b=d.querySelectorAll('button');
     b[0].onclick=function(){muted=!muted;this.textContent=muted?'🔇':'🔊';try{muted?p.mute():p.unMute()}catch(e){}};
     b[1].onclick=function(){try{p.destroy()}catch(e){}p=null;d.remove();document.body.classList.remove('wsong');shown=false;fit();done=true;dispatchEvent(new Event('resize'))};
@@ -54,6 +55,12 @@
     });
     setTimeout(function(){fit();dispatchEvent(new Event('resize'))},60);
   }
+  /* our song replaces a game's own background tune; the short game sounds stay */
+  function quiet(){try{
+    if(window.DK&&DK.startMusic){if(DK.stopMusic)DK.stopMusic();DK.startMusic=function(){}}
+    if(typeof window.startMusic==='function'){if(window.stopMusic)stopMusic();window.startMusic=function(){}}
+    if(typeof window.setMusic==='function'){var sm=window.setMusic;sm(false);window.setMusic=function(){sm(false)}}
+  }catch(e){}}
   var done=false;
   function tap(e){
     if(done)return;
