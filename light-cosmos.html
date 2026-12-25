@@ -40,7 +40,7 @@
 <div id="overlay"></div>
 <script>
 const T=DK.t,$=s=>document.querySelector(s);
-const YT='H2eKJBSJWgs';
+const STORY_ID='H2eKJBSJWgs';
 const L={
  eyebrow:{en:'Dasara · Day 4 game',hi:'दशहरा · चौथे दिन का खेल',kn:'ದಸರಾ · ನಾಲ್ಕನೇ ದಿನದ ಆಟ'},
  title:{en:'Light the Cosmos',hi:'ब्रह्मांड को रोशन करो',kn:'ಬ್ರಹ್ಮಾಂಡವನ್ನು ಬೆಳಗಿಸಿ'},
@@ -74,7 +74,7 @@ const SH=[
  {p:[0,2,4,1,3].map(i=>{const a=-Math.PI/2+i*Math.PI*2/5;return[.5+Math.cos(a)*.42,.53+Math.sin(a)*.42]}),extra:[[4,0]],hide:3},
  {p:ring(12,.44,.24,-Math.PI/2),extra:[[11,0]],hide:3}
 ];
-let MAA=null;DK.art(YT).then(a=>MAA=a);
+let MAA=null;DK.art(STORY_ID).then(a=>MAA=a);
 const cv=$('#st'),cx=cv.getContext('2d');let W=800,H=600,DPR=1;
 function layout(){const r=cv.getBoundingClientRect();DPR=Math.min(2,window.devicePixelRatio||1);W=Math.max(300,r.width);H=Math.max(380,r.height);cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0)}
 window.addEventListener('resize',layout);
@@ -99,12 +99,12 @@ function tap(x,y){
 function finishShape(){G.done=true;G.fill=0;const bonus=Math.max(0,30-G.lvMiss*10);G.score+=bonus;DK.win();
   const P=pts();P.forEach(p=>burst(p.x,p.y,'#fff2c2',8));pop(W/2,H*.1,T(L.lit)(T(L.names[G.lv])),'#ffd35a',1.1);hud();
   setTimeout(()=>{if(G.lv>=SH.length-1){win();return}G.lv++;G.next=0;G.lvMiss=0;G.done=false;G.shown=0;G.idle=0;hud();
-    const b=L.beats[G.lv+1];if(b)DK.beat(T(b),YT);if(SH[G.lv].hide)setTimeout(()=>{if(!G.over)DK.beat(T(L.hide),YT,'✨')},4200)},2300)}
+    const b=L.beats[G.lv+1];if(b)DK.beat(T(b),STORY_ID);if(SH[G.lv].hide)setTimeout(()=>{if(!G.over)DK.beat(T(L.hide),STORY_ID,'✨')},4200)},2300)}
 function burst(x,y,c,n){for(let i=0;i<n;i++){const a=Math.random()*6.283,s=40+Math.random()*160;G.parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:.5+Math.random()*.6,c,r:1.5+Math.random()*3})}}
 function pop(x,y,txt,c,big){G.pops.push({x,y,txt,c,k:0,big:big||1})}
 function win(){G.over=true;burst(W/2,H/2,'#ffd35a',90);const s=G.miss<=2?3:G.miss<=6?2:1;DK.done('d4',s);
-  setTimeout(()=>DK.card({art:YT,label:T(L.eyebrow),stars:s,title:T(L.winT),paras:[T(L.winP),`<span class="dk-small">⭐ ${G.score} · 💫 ${G.miss}</span>`],buttons:[{label:T(L.next),href:'index.html#ds-d5'},{label:T(DK.ui.again),cls:'ghost',on:()=>start()}]}),1600)}
-function start(){newGame();G.over=false;DK.beat(T(L.beats[1]),YT)}
+  setTimeout(()=>DK.card({art:STORY_ID,label:T(L.eyebrow),stars:s,title:T(L.winT),paras:[T(L.winP),`<span class="dk-small">⭐ ${G.score} · 💫 ${G.miss}</span>`],buttons:[{label:T(L.next),href:'index.html#ds-d5'},{label:T(DK.ui.again),cls:'ghost',on:()=>start()}]}),1600)}
+function start(){newGame();G.over=false;DK.beat(T(L.beats[1]),STORY_ID)}
 function update(dt){if(!G)return;G.el+=dt;G.shake=Math.max(0,G.shake-dt);
   if(!G.over&&!G.done){G.shown+=dt;G.idle+=dt}if(G.done)G.fill=Math.min(1,G.fill+dt*.9);
   for(const q of G.parts){q.x+=q.vx*dt;q.y+=q.vy*dt;q.vx*=.95;q.vy*=.95;q.l-=dt}G.parts=G.parts.filter(q=>q.l>0);
@@ -141,7 +141,7 @@ function draw(){
 }
 let last=0;function loop(now){const dt=Math.min(.05,(now-last)/1000||0);last=now;update(dt);draw();requestAnimationFrame(loop)}
 cv.addEventListener('pointerdown',e=>{e.preventDefault();const r=cv.getBoundingClientRect();tap(e.clientX-r.left,e.clientY-r.top)});
-function intro(){DK.card({art:YT,label:T(L.eyebrow),title:T(L.storyT),paras:T(L.story),how:T(L.how),buttons:[{label:T(L.go),on:()=>start()}]})}
+function intro(){DK.card({art:STORY_ID,label:T(L.eyebrow),title:T(L.storyT),paras:T(L.story),how:T(L.how),buttons:[{label:T(L.go),on:()=>start()}]})}
 function applyLang(){$('#t-eyebrow').textContent=T(L.eyebrow);$('#t-title').textContent=T(L.title);$('#back').textContent=T(DK.ui.back);$('#t-lvl').textContent=T(L.lvl);$('#t-miss').textContent=T(L.miss);document.title=T(L.title)+' · World of Wonders'}
 DK.onLang(()=>{applyLang();if(DK.isOpen()&&G&&G.over&&!G.score)intro()});
 $('#newgame').onclick=()=>{newGame();intro()};
@@ -157,6 +157,6 @@ DK.whenUngated(()=>{layout();intro()});
 <script src="join.js?v=6" defer></script>
 <script src="game-info.js?v=9" data-game="light-cosmos" defer></script>
 <script src="gamenav.js?v=1" defer></script>
-<script src="songs.js?v=6" data-list="PLWhcZy7RCIhk" defer></script>
+<script src="songs.js?v=7" data-list="PLWhcZy7RCIhk" defer></script>
 </body>
 </html>

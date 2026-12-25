@@ -29,7 +29,11 @@
     var s=document.querySelector('.wrap .stage')||document.querySelector('.stage');
     if(!s||document.documentElement.classList.contains('w2'))return;
     s.style.maxWidth='';s.style.marginLeft='';s.style.marginRight='';
+    var tall=s.querySelector('canvas.st');if(tall)tall.style.height='';
     if(!shown||innerWidth>=760)return;
+    /* boards with a set height get shorter; the others get narrower */
+    if(tall){var top=Math.max(0,tall.getBoundingClientRect().top+scrollY),room=innerHeight-200-top-6;
+      if(tall.offsetHeight>room)tall.style.height=Math.max(330,room)+'px';return}
     var r=s.getBoundingClientRect(),free=innerHeight-200-Math.max(0,r.top+scrollY)-6;
     if(r.height>free&&free>240){s.style.maxWidth=Math.floor(r.width*free/r.height)+'px';s.style.marginLeft=s.style.marginRight='auto'}
   }

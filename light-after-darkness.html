@@ -47,7 +47,7 @@
 <div id="overlay"></div>
 <script>
 const T=DK.t,$=s=>document.querySelector(s);
-const YT='O5hzHeRdcuk';
+const STORY_ID='O5hzHeRdcuk';
 const L={
  eyebrow:{en:'Dasara · Day 7 game',hi:'दशहरा · सातवें दिन का खेल',kn:'ದಸರಾ · ಏಳನೇ ದಿನದ ಆಟ'},
  title:{en:'Light after Darkness',hi:'अंधेरे के बाद उजाला',kn:'ಕತ್ತಲೆಯ ನಂತರ ಬೆಳಕು'},
@@ -147,7 +147,7 @@ const NEED=Object.keys(A);['pot','fear','ring','petals','gate','bell','lamp'].fo
 const HAND={run:[.93,.335],wave:[.13,.02],cheer:[.92,.09]};
 for(const k in A)A[k].onload=()=>{B=null};
 const ok=i=>i&&i.complete&&i.naturalWidth,rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),ease=t=>t<.5?2*t*t:1-2*(1-t)*(1-t);
-let MAA=null;DK.art(YT).then(a=>{MAA=a;B=null});
+let MAA=null;DK.art(STORY_ID).then(a=>{MAA=a;B=null});
 const cv=$('#st'),cx=cv.getContext('2d');let W=800,H=600,DPR=1,B=null;
 const C=.866,WH=.235; /* the garden is seen from 60 degrees: rows are shorter, a wall rises by WH of a cell */
 function layout(){const r=cv.getBoundingClientRect();DPR=Math.min(2,window.devicePixelRatio||1);W=Math.max(300,r.width);H=Math.max(380,r.height);cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);B=null;if(G)G.cam=null}
@@ -182,7 +182,7 @@ function walkTo(tx,ty){const m=G.m,K=c=>c.y*m.cols+c.x,s=m.at(G.p.x,G.p.y),t=m.a
   const dx=tx-G.p.x,dy=ty-G.p.y,o=Math.abs(dx)>Math.abs(dy)?[[Math.sign(dx),0],[0,Math.sign(dy)]]:[[0,Math.sign(dy)],[Math.sign(dx),0]];for(const d of o)if((d[0]||d[1])&&canGo(G.p.x,G.p.y,...d)){run=d;queue=[];return}step(...o[0])}
 function arrived(){G.score+=40+Math.round(G.light*10);DK.win();DK.vib(60);pop(null,T(L.reached),'#ffe08a',1.2);hud();held=null;queue=[];run=null;G.fin={t:0}}
 function lampOut(){G.lives--;G.shake=.4;DK.noise(.5,.25,300);DK.tone(110,.5,'sawtooth',.07,.5);DK.vib(140);hud();G.out={t:0};held=null;queue=[];run=null;
-  if(G.lives<=0){lose();return}after(1.5,()=>{DK.beat(T(L.out),YT,'');loadLevel(true)})}
+  if(G.lives<=0){lose();return}after(1.5,()=>{DK.beat(T(L.out),STORY_ID,'');loadLevel(true)})}
 function update(dt){if(!G)return;if(DK.paused&&DK.paused())return;G.el+=dt;G.shake=Math.max(0,G.shake-dt);G.hurt=Math.max(0,G.hurt-dt);if(G.wipe>0)G.wipe=Math.max(0,G.wipe-dt*1.4);
   for(const q of G.timers)q.t-=dt;const due=G.timers.filter(q=>q.t<=0);if(due.length){G.timers=G.timers.filter(q=>q.t>0);const g0=G;for(const q of due)if(G===g0)q.fn()}
   for(const q of G.parts){q.x+=q.vx*dt;q.y+=q.vy*dt;q.vx*=.95;q.vy=q.vy*.95+(q.g||0)*dt;q.l-=dt;if(q.rot!=null)q.rot+=q.vr*dt}G.parts=G.parts.filter(q=>q.l>0);if(G.parts.length>240)G.parts.splice(0,G.parts.length-240);for(const q of G.pops)q.k+=dt;G.pops=G.pops.filter(q=>q.k<1.7);
@@ -229,9 +229,9 @@ function smoke(x,y){G.parts.push({k:'smoke',x,y,vx:rnd(-16,16),vy:rnd(-34,-10),l
 function pop(at,txt,c,big){G.pops.push({at,txt,c,k:0,big:big||1})}
 function win(){G.over=true;const n=G.lv+1,all=G.gheeGot>=LV[G.lv].ghee,br=G.light>=BRIGHT,left=LV[G.lv].ghee-G.gheeGot;W2Map.win(n,{stars:[1,all,br],text:!all?T(X.m2)(left):!br?T(X.m3):'',stats:[[P_+'pot.webp',G.gheeGot+'<i> / '+LV[G.lv].ghee+'</i>',all],[P_+'diya.webp',T(br?X.bright:X.dim),br]]})}
 /* the last maze: the painting of Maa Kalaratri in the result sheet, as before */
-function finalWin(n,bits,s){DK.done('d7',s);DK.card({art:YT,label:T(L.eyebrow),stars:s,title:T(L.winT),paras:[T(L.winP),W2Map.totalHTML()],buttons:[{label:W2Map.mapLabel(),on:()=>W2Map.open({at:n})},{label:T(L.next),href:'index.html#ds-d8'},{label:T(DK.ui.again),on:()=>W2Map.play(n)}]})}
+function finalWin(n,bits,s){DK.done('d7',s);DK.card({art:STORY_ID,label:T(L.eyebrow),stars:s,title:T(L.winT),paras:[T(L.winP),W2Map.totalHTML()],buttons:[{label:W2Map.mapLabel(),on:()=>W2Map.open({at:n})},{label:T(L.next),href:'index.html#ds-d8'},{label:T(DK.ui.again),on:()=>W2Map.play(n)}]})}
 function lose(){G.over=true;after(1.5,()=>W2Map.lose(G.lv+1,{title:T(L.loseT),text:T(X.loseP),stats:[[P_+'pot.webp',G.gheeGot+'<i> / '+LV[G.lv].ghee+'</i>',0]]}))}
-function playLevel(n){newGame(n);G.over=false;loadLevel();const i=[1,6,11,16,20].indexOf(n);if(i>=0)DK.beat(T(L.beats[i+1]),YT)}
+function playLevel(n){newGame(n);G.over=false;loadLevel();const i=[1,6,11,16,20].indexOf(n);if(i>=0)DK.beat(T(L.beats[i+1]),STORY_ID)}
 /* ---------- picture: the garden is painted once per maze in three lights: night, already visited, lit by the lamp ---------- */
 const mk=(w,h)=>{const k=document.createElement('canvas');k.width=Math.max(1,Math.round(w));k.height=Math.max(1,Math.round(h));return k};
 function put(c,n,x,y,ppu,flip){const m=M[n],s=ppu/m[4];c.save();c.translate(x,y);if(flip)c.scale(-1,1);c.drawImage(A[n],-m[2]*s,-m[3]*s,m[0]*s,m[1]*s);c.restore()}
@@ -374,7 +374,7 @@ W2Map.init({key:'light-after-darkness-levels',levels:20,perWorld:PER,worlds:WORL
  walker:'img/cast/ganak_run.webp',poses:{win:['img/cast/ganak_cheer.webp','img/cast/ganak_point.webp'],world:'img/cast/ganak_cheer.webp',lose:'img/cast/ganak_think.webp'},
  title:n=>T(LT[n-1][0]),line:n=>T(LT[n-1][1]),goals:n=>[T(X.g1),T(X.g2)(LV[n-1].ghee),T(X.g3)],isNew:n=>!!LT[n-1][2],art:cardArt,onPlay:playLevel,onMap:()=>{newGame()},onBack:()=>intro(),final:finalWin});
 let last=0;function loop(now){const dt=Math.min(.05,(now-last)/1000||0);last=now;update(dt);draw();requestAnimationFrame(loop)}
-function intro(){DK.card({art:YT,label:T(L.eyebrow),title:T(L.storyT),paras:T(L.story),how:T(L.how),buttons:[{label:T(L.go),on:()=>W2Map.open()}]})}
+function intro(){DK.card({art:STORY_ID,label:T(L.eyebrow),title:T(L.storyT),paras:T(L.story),how:T(L.how),buttons:[{label:T(L.go),on:()=>W2Map.open()}]})}
 function applyLang(){$('#t-eyebrow').textContent=T(L.eyebrow);$('#t-title').textContent=T(L.title);$('#back').textContent=T(DK.ui.back);$('#t-lvl').textContent=T(L.lvl);document.title=T(L.title)+' · World of Wonders'}
 DK.onLang(()=>{applyLang();if(DK.isOpen()&&G&&G.over&&!G.score)intro()});
 $('#newgame').onclick=()=>{if(W2Map.at)W2Map.play(W2Map.at)};
@@ -390,6 +390,6 @@ DK.whenUngated(()=>{layout();intro()});
 <script src="join.js?v=6" defer></script>
 <script src="game-info.js?v=9" data-game="light-after-darkness" defer></script>
 <script src="gamenav.js?v=1" defer></script>
-<script src="songs.js?v=6" data-list="PLWhcZy7RCIhk" defer></script>
+<script src="songs.js?v=7" data-list="PLWhcZy7RCIhk" defer></script>
 </body>
 </html>

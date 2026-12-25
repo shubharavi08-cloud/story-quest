@@ -40,7 +40,7 @@
 <div id="overlay"></div>
 <script>
 const T=DK.t,$=s=>document.querySelector(s);
-const YT='lgTVdgoBnQ0';
+const STORY_ID='lgTVdgoBnQ0';
 const L={
  eyebrow:{en:'Dasara · Day 3 game',hi:'दशहरा · तीसरे दिन का खेल',kn:'ದಸರಾ · ಮೂರನೇ ದಿನದ ಆಟ'},
  title:{en:'Ring the Bell',hi:'घंटा बजाओ',kn:'ಗಂಟೆ ಬಾರಿಸಿ'},
@@ -66,7 +66,7 @@ const L={
  next:{en:'🎬 Next: Day 4 · Watch the story →',hi:'🎬 आगे: चौथा दिन · कहानी देखें →',kn:'🎬 ಮುಂದೆ: ನಾಲ್ಕನೇ ದಿನ · ಕಥೆ ನೋಡಿ →'}
 };
 const LV=[{need:6,amp:.62,w:1.7,zone:.2,spawn:2.6,spd:38,drift:0},{need:8,amp:.66,w:2.0,zone:.17,spawn:2.2,spd:44,drift:0},{need:10,amp:.7,w:2.3,zone:.15,spawn:1.9,spd:50,drift:.25},{need:12,amp:.74,w:2.6,zone:.13,spawn:1.6,spd:56,drift:.35},{need:14,amp:.78,w:3.0,zone:.12,spawn:1.35,spd:62,drift:.45}];
-let MAA=null;DK.art(YT).then(a=>MAA=a);
+let MAA=null;DK.art(STORY_ID).then(a=>MAA=a);
 const cv=$('#st'),cx=cv.getContext('2d');let W=800,H=600,DPR=1;
 function layout(){const r=cv.getBoundingClientRect();DPR=Math.min(2,window.devicePixelRatio||1);W=Math.max(300,r.width);H=Math.max(380,r.height);cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0)}
 window.addEventListener('resize',layout);
@@ -110,11 +110,11 @@ function update(dt){
 function levelUp(){
   if(G.lv>=LV.length-1){win();return}
   G.lv++;G.cleared=0;G.shadows.forEach(s=>{if(!s.dead){s.dead=.001;burst(s.x,s.y,'#ffd35a',10)}});G.spawnT=2;DK.chime(2);setTimeout(()=>DK.chime(4),120);setTimeout(()=>DK.chime(7),240);
-  pop(W/2,H*.45,T(L.level)(G.lv+1),'#ffe9a8',1.4);const b=L.beats[G.lv+1];if(b)setTimeout(()=>DK.beat(T(b),YT),500);hud();
+  pop(W/2,H*.45,T(L.level)(G.lv+1),'#ffe9a8',1.4);const b=L.beats[G.lv+1];if(b)setTimeout(()=>DK.beat(T(b),STORY_ID),500);hud();
 }
 function win(){G.over=true;DK.win();burst(W/2,H*.4,'#ffd35a',70);const s=G.lives>=3?3:G.lives>=2?2:1;DK.done('d3',s);
-  setTimeout(()=>DK.card({art:YT,label:T(L.eyebrow),stars:s,title:T(L.winT),paras:[T(L.winP),`<span class="dk-small">⭐ ${G.score} · ✨ ${G.perf}</span>`],buttons:[{label:T(L.next),href:'index.html#ds-d4'},{label:T(DK.ui.again),cls:'ghost',on:()=>{start()}}]}),1500)}
-function lose(){G.over=true;setTimeout(()=>DK.card({art:YT,label:T(L.eyebrow),title:T(L.loseT),paras:[T(L.loseP)(G.lv+1),`<span class="dk-small">⭐ ${G.score}</span>`],buttons:[{label:T(DK.ui.again),on:()=>start()},{label:T(DK.ui.allGames),cls:'ghost',href:'index.html#dasara'}]}),900)}
+  setTimeout(()=>DK.card({art:STORY_ID,label:T(L.eyebrow),stars:s,title:T(L.winT),paras:[T(L.winP),`<span class="dk-small">⭐ ${G.score} · ✨ ${G.perf}</span>`],buttons:[{label:T(L.next),href:'index.html#ds-d4'},{label:T(DK.ui.again),cls:'ghost',on:()=>{start()}}]}),1500)}
+function lose(){G.over=true;setTimeout(()=>DK.card({art:STORY_ID,label:T(L.eyebrow),title:T(L.loseT),paras:[T(L.loseP)(G.lv+1),`<span class="dk-small">⭐ ${G.score}</span>`],buttons:[{label:T(DK.ui.again),on:()=>start()},{label:T(DK.ui.allGames),cls:'ghost',href:'index.html#dasara'}]}),900)}
 function start(){newGame();G.over=false;G.t=0}
 /* ---------- draw ---------- */
 function drawBell(x,y,a,s){
@@ -174,7 +174,7 @@ function draw(){
 let last=0;function loop(now){const dt=Math.min(.05,(now-last)/1000||0);last=now;update(dt);draw();requestAnimationFrame(loop)}
 cv.addEventListener('pointerdown',e=>{e.preventDefault();ring()});
 document.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!DK.isOpen()&&G&&!G.over){e.preventDefault();ring()}});
-function intro(){DK.card({art:YT,label:T(L.eyebrow),title:T(L.storyT),paras:T(L.story),how:T(L.how),buttons:[{label:T(L.go),on:()=>start()}]})}
+function intro(){DK.card({art:STORY_ID,label:T(L.eyebrow),title:T(L.storyT),paras:T(L.story),how:T(L.how),buttons:[{label:T(L.go),on:()=>start()}]})}
 function applyLang(){$('#t-eyebrow').textContent=T(L.eyebrow);$('#t-title').textContent=T(L.title);$('#back').textContent=T(DK.ui.back);$('#t-lvl').textContent=T(L.lvl);$('#t-best').textContent=T(L.best);document.title=T(L.title)+' · World of Wonders'}
 DK.onLang(()=>{applyLang();if(DK.isOpen()&&G&&G.over&&!G.score)intro()});
 $('#newgame').onclick=()=>{newGame();intro()};
@@ -190,6 +190,6 @@ DK.whenUngated(()=>{layout();intro()});
 <script src="join.js?v=6" defer></script>
 <script src="game-info.js?v=9" data-game="ring-the-bell" defer></script>
 <script src="gamenav.js?v=1" defer></script>
-<script src="songs.js?v=6" data-list="PLWhcZy7RCIhk" defer></script>
+<script src="songs.js?v=7" data-list="PLWhcZy7RCIhk" defer></script>
 </body>
 </html>

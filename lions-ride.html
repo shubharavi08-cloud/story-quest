@@ -40,7 +40,7 @@
 <div id="overlay"></div>
 <script>
 const T=DK.t,$=s=>document.querySelector(s);
-const YT='JFBAewcgXAw';
+const STORY_ID='JFBAewcgXAw';
 const L={
  eyebrow:{en:'Dasara · Day 6 game',hi:'दशहरा · छठे दिन का खेल',kn:'ದಸರಾ · ಆರನೇ ದಿನದ ಆಟ'},
  title:{en:"The Lion's Ride",hi:'सिंह की सवारी',kn:'ಸಿಂಹದ ಸವಾರಿ'},
@@ -69,7 +69,7 @@ const L={
  next:{en:'Next: Day 7 video →',hi:'आगे: सातवें दिन का वीडियो →',kn:'ಮುಂದೆ: ಏಳನೇ ದಿನದ ವಿಡಿಯೋ →'}
 };
 const LV=[{obs:4,pat:0},{obs:7,pat:0},{obs:7,pat:1},{obs:8,pat:2},{obs:9,pat:3}];
-let MAA=null;DK.art(YT).then(a=>MAA=a);
+let MAA=null;DK.art(STORY_ID).then(a=>MAA=a);
 const cv=$('#st'),cx=cv.getContext('2d');let W=800,H=600,DPR=1;
 function layout(){const r=cv.getBoundingClientRect();DPR=Math.min(2,window.devicePixelRatio||1);W=Math.max(300,r.width);H=Math.max(380,r.height);cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0)}
 window.addEventListener('resize',layout);
@@ -100,7 +100,7 @@ function down(x,y){if(!G||G.over||G.ride||DK.isOpen())return;DK.ac();const s=px(
   G.drawing=true;G.path=[{x:s.x,y:s.y}]}
 function move(x,y){if(!G||!G.drawing)return;const l=G.path[G.path.length-1];if(Math.hypot(x-l.x,y-l.y)>=6){G.path.push({x,y});if(G.path.length%6===0)DK.tone(900+G.path.length%40*8,.03,'sine',.02)}}
 function up(){if(!G||!G.drawing)return;G.drawing=false;const l=G.path[G.path.length-1],g=px(GOAL);
-  if(G.path.length<4||Math.hypot(l.x-g.x,l.y-g.y)>U()*.09){DK.beat(T(L.short),YT,'🦁');G.path=[];return}
+  if(G.path.length<4||Math.hypot(l.x-g.x,l.y-g.y)>U()*.09){DK.beat(T(L.short),STORY_ID,'🦁');G.path=[];return}
   G.path.push({x:g.x,y:g.y});G.ride={i:0,d:0,t:0};DK.noise(.7,.25,180);DK.tone(110,.6,'sawtooth',.07,.6)}
 function update(dt){if(!G)return;G.el+=dt;G.shake=Math.max(0,G.shake-dt);
   for(const q of G.parts){q.x+=q.vx*dt;q.y+=q.vy*dt;q.vx*=.95;q.vy*=.95;q.l-=dt}G.parts=G.parts.filter(q=>q.l>0);for(const q of G.pops)q.k+=dt;G.pops=G.pops.filter(q=>q.k<1.6);
@@ -115,13 +115,13 @@ function update(dt){if(!G)return;G.el+=dt;G.shake=Math.max(0,G.shake-dt);
 function crash(x,y){G.ride=null;G.lives--;G.shake=.4;DK.noise(.4,.3,300);DK.tone(140,.4,'square',.07,.5);DK.vib(120);burst(x,y,'#ff8a65',20);pop(x,y-40,T(L.hit),'#ff8a65');hud();
   if(G.lives<=0){lose();return}setTimeout(()=>{G.path=[];G.rider={x:S0.x,y:S0.y};G.lot.forEach(p=>p.got&&0)},700)}
 function arrive(){G.ride=null;G.score+=40+G.lives*5;DK.win();const g=px(GOAL);burst(g.x,g.y,'#ffd35a',50);pop(W/2,H*.12,T(L.arrived),'#ffd35a',1.2);hud();
-  setTimeout(()=>{if(G.lv>=LV.length-1){win();return}G.lv++;genLevel();const b=L.beats[G.lv+1];if(b)DK.beat(T(b),YT)},1800)}
+  setTimeout(()=>{if(G.lv>=LV.length-1){win();return}G.lv++;genLevel();const b=L.beats[G.lv+1];if(b)DK.beat(T(b),STORY_ID)},1800)}
 function burst(x,y,c,n){for(let i=0;i<n;i++){const a=Math.random()*6.283,s=40+Math.random()*170;G.parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:.5+Math.random()*.6,c,r:2+Math.random()*3})}}
 function pop(x,y,txt,c,big){G.pops.push({x,y,txt,c,k:0,big:big||1})}
 function win(){G.over=true;const s=G.lives>=3&&G.lotus>=10?3:G.lives>=2?2:1;DK.done('d6',s);
-  setTimeout(()=>DK.card({art:YT,label:T(L.eyebrow),stars:s,title:T(L.winT),paras:[T(L.winP),`<span class="dk-small">⭐ ${G.score} · 🪷 ${G.lotus}</span>`],buttons:[{label:T(L.next),href:'index.html#ds-d7'},{label:T(DK.ui.again),cls:'ghost',on:()=>start()}]}),1300)}
-function lose(){G.over=true;setTimeout(()=>DK.card({art:YT,label:T(L.eyebrow),title:T(L.loseT),paras:[T(L.loseP)(G.lv+1),`<span class="dk-small">⭐ ${G.score}</span>`],buttons:[{label:T(DK.ui.again),on:()=>start()},{label:T(DK.ui.allGames),cls:'ghost',href:'index.html#dasara'}]}),900)}
-function start(){newGame();G.over=false;genLevel();DK.beat(T(L.beats[1]),YT)}
+  setTimeout(()=>DK.card({art:STORY_ID,label:T(L.eyebrow),stars:s,title:T(L.winT),paras:[T(L.winP),`<span class="dk-small">⭐ ${G.score} · 🪷 ${G.lotus}</span>`],buttons:[{label:T(L.next),href:'index.html#ds-d7'},{label:T(DK.ui.again),cls:'ghost',on:()=>start()}]}),1300)}
+function lose(){G.over=true;setTimeout(()=>DK.card({art:STORY_ID,label:T(L.eyebrow),title:T(L.loseT),paras:[T(L.loseP)(G.lv+1),`<span class="dk-small">⭐ ${G.score}</span>`],buttons:[{label:T(DK.ui.again),on:()=>start()},{label:T(DK.ui.allGames),cls:'ghost',href:'index.html#dasara'}]}),900)}
+function start(){newGame();G.over=false;genLevel();DK.beat(T(L.beats[1]),STORY_ID)}
 function draw(){
   if(!G)return;cx.save();if(G.shake>0)cx.translate((Math.random()-.5)*10*G.shake,(Math.random()-.5)*10*G.shake);
   const bg=cx.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#1d3b24');bg.addColorStop(1,'#0f2216');cx.fillStyle=bg;cx.fillRect(-10,-10,W+20,H+20);
@@ -160,7 +160,7 @@ const XY=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.client
 cv.addEventListener('pointerdown',e=>{e.preventDefault();cv.setPointerCapture&&cv.setPointerCapture(e.pointerId);down(...XY(e))});
 cv.addEventListener('pointermove',e=>{if(G&&G.drawing){e.preventDefault();move(...XY(e))}});
 cv.addEventListener('pointerup',e=>up());cv.addEventListener('pointercancel',()=>up());
-function intro(){DK.card({art:YT,label:T(L.eyebrow),title:T(L.storyT),paras:T(L.story),how:T(L.how),buttons:[{label:T(L.go),on:()=>start()}]})}
+function intro(){DK.card({art:STORY_ID,label:T(L.eyebrow),title:T(L.storyT),paras:T(L.story),how:T(L.how),buttons:[{label:T(L.go),on:()=>start()}]})}
 function applyLang(){$('#t-eyebrow').textContent=T(L.eyebrow);$('#t-title').textContent=T(L.title);$('#back').textContent=T(DK.ui.back);$('#t-lvl').textContent=T(L.lvl);document.title=T(L.title)+' · World of Wonders'}
 DK.onLang(()=>{applyLang();if(DK.isOpen()&&G&&G.over&&!G.score)intro()});
 $('#newgame').onclick=()=>{newGame();intro()};
@@ -176,6 +176,6 @@ DK.whenUngated(()=>{layout();intro()});
 <script src="join.js?v=6" defer></script>
 <script src="game-info.js?v=9" data-game="lions-ride" defer></script>
 <script src="gamenav.js?v=1" defer></script>
-<script src="songs.js?v=6" data-list="PLWhcZy7RCIhk" defer></script>
+<script src="songs.js?v=7" data-list="PLWhcZy7RCIhk" defer></script>
 </body>
 </html>

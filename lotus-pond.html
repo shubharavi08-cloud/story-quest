@@ -47,7 +47,7 @@
 <div id="overlay"></div>
 <script>
 const T=DK.t,$=s=>document.querySelector(s);
-const YT='24KpyntW_PI';
+const STORY_ID='24KpyntW_PI';
 const L={
  eyebrow:{en:'Dasara · Day 5 game',hi:'दशहरा · पाँचवें दिन का खेल',kn:'ದಸರಾ · ಐದನೇ ದಿನದ ಆಟ'},
  title:{en:'Lotus Pond',hi:'कमल का तालाब',kn:'ಕಮಲದ ಕೊಳ'},
@@ -149,7 +149,7 @@ const LT=[
  [{en:'The Golden Throne',hi:'सुनहरा सिंहासन',kn:'ಚಿನ್ನದ ಸಿಂಹಾಸನ'},{en:'The last pond. Three lamps, then Maa takes her seat.',hi:'आख़िरी तालाब। तीन दीये, फिर माँ सिंहासन पर बैठेंगी।',kn:'ಕೊನೆಯ ಕೊಳ. ಮೂರು ದೀಪ, ಆಮೇಲೆ ಮಾತೆ ಆಸೀನಳಾಗುತ್ತಾಳೆ.'}]];
 const X={g1:{en:'Reach the golden throne',hi:'सुनहरे सिंहासन तक पहुँचो',kn:'ಚಿನ್ನದ ಸಿಂಹಾಸನ ತಲುಪಿ'},g:{en:n=>`Use ${n} hops or fewer`,hi:n=>`${n} या उससे कम छलाँग में`,kn:n=>`${n} ಅಥವಾ ಕಡಿಮೆ ಜಿಗಿತದಲ್ಲಿ`},hops:{en:n=>`${n} hops`,hi:n=>`${n} छलाँग`,kn:n=>`${n} ಜಿಗಿತ`},
  more:{en:n=>`It can be done in ${n} hops. Can you find the way?`,hi:n=>`यह ${n} छलाँग में हो सकता है। रास्ता ढूँढोगे?`,kn:n=>`ಇದನ್ನು ${n} ಜಿಗಿತದಲ್ಲಿ ಮಾಡಬಹುದು. ದಾರಿ ಹುಡುಕುವಿರಾ?`},noway:{en:'No way on from here. Tap ↺',hi:'यहाँ से रास्ता नहीं है। ↺ छुओ',kn:'ಇಲ್ಲಿಂದ ದಾರಿ ಇಲ್ಲ. ↺ ಮುಟ್ಟಿ'},lamps:{en:'Light the lamps first',hi:'पहले दीये जलाओ',kn:'ಮೊದಲು ದೀಪ ಹಚ್ಚಿ'},frog:{en:'The frog is there',hi:'वहाँ मेंढक है',kn:'ಅಲ್ಲಿ ಕಪ್ಪೆ ಇದೆ'},lit:{en:'Lamp lit!',hi:'दीया जल गया!',kn:'ದೀಪ ಬೆಳಗಿತು!'},open:{en:'The throne is open!',hi:'सिंहासन खुल गया!',kn:'ಸಿಂಹಾಸನ ತೆರೆಯಿತು!'}};
-let MAA=null;DK.art(YT).then(a=>MAA=a);
+let MAA=null;DK.art(STORY_ID).then(a=>MAA=a);
 const cv=$('#st'),cx=cv.getContext('2d');let W=800,H=600,DPR=1;
 function layout(){const r=cv.getBoundingClientRect();DPR=Math.min(2,window.devicePixelRatio||1);W=Math.max(300,r.width);H=Math.max(380,r.height);cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0)}
 window.addEventListener('resize',layout);
@@ -194,7 +194,7 @@ function land(){const h=G.hop,[r,c]=h.to,P=G.pond,was=G.st;G.pos=[r,c];G.hop=nul
 function settle(was){const P=G.pond,s=G.st;G.pos=[s.r,s.c];const p=cellXY(s.r,s.c),g=geom();
   P.lamps.forEach((q,i)=>{if(!(was.l>>i&1)&&s.l>>i&1){G.lampT[i]=0;const all=s.l===(1<<P.lamps.length)-1,w=cellXY(...q);DK.chime(5);DK.tone(392,.5,'triangle',.07,1.5);spark(w.x+g.s*.2,w.y-g.s*.3,18,150);pop(w.x,w.y-g.s*.95,T(all?X.open:X.lit),'#ffe28a',.72,1.5);if(all){DK.bell(700,.14,2.4);const e=cellXY(...P.E);spark(e.x,e.y-g.s*.3,26,200)}}});
   if(P.g[s.r][s.c].k==='E'){reached();return}
-  if(!movesOf(P,s).length){G.slips++;G.wait=true;splash(p.x,p.y,g.s,true);DK.oops();DK.beat(T(L.stuck),YT);later(.9,()=>{G.wait=false;hopTo(P.S,true)});return}
+  if(!movesOf(P,s).length){G.slips++;G.wait=true;splash(p.x,p.y,g.s,true);DK.oops();DK.beat(T(L.stuck),STORY_ID);later(.9,()=>{G.wait=false;hopTo(P.S,true)});return}
   /* the solver looks on: if the throne cannot be reached from here any more, say so */
   const st=s;later(.2,()=>{if(G.st!==st)return;const o=solve(P,s);G.way=o;if(!o){G.slips++;G.noway=.001;pop(W/2,Math.max(water0()+34,H*.40),T(X.noway),'#ffe28a',.72,2.6);DK.tone(260,.3,'sine',.06,.75)}})}
 function reached(){const best=G.pond.best;G.goal=.001;DK.win();const p=cellXY(...G.pos),g=geom();spark(p.x,p.y-g.s*.4,34,230);petals(16);pop(W/2,Math.max(water0()+30,H*.42),G.moves<=best?T(L.best):T(L.reached),'#ffe28a',1.15,1.7);
@@ -205,8 +205,8 @@ function pop(x,y,txt,c,big,life){G.pops.push({x,y,txt,c,k:0,big:big||1,life:life
 const two=n=>LV[n-1].b+Math.max(2,Math.ceil(LV[n-1].b*.4));
 function win(){G.over=true;const n=G.lv+1,b=LV[G.lv].b;W2Map.win(n,{stars:[1,G.moves<=two(n),G.moves<=b],text:T(X.more)(b),stats:[['img/lotus-pond/hop.webp',T(X.hops)(G.moves),G.moves<=b]]})}
 /* the last pond: Maa on her lotus throne, then her painting in the result sheet, as before */
-function finalWin(n,bits,s){DK.done('d5',s);DK.card({art:YT,label:T(L.eyebrow),stars:s,title:T(L.winT),paras:[T(L.winP),W2Map.totalHTML()],buttons:[{label:W2Map.mapLabel(),on:()=>W2Map.open({at:n})},{label:T(L.next),href:'index.html#ds-d6'},{label:T(DK.ui.again),on:()=>W2Map.play(n)}]})}
-function playLevel(n){newGame(n);G.over=false;loadLevel();const i=[1,6,11,16,25].indexOf(n);if(i>=0)DK.beat(T(L.beats[i+1]),YT)}
+function finalWin(n,bits,s){DK.done('d5',s);DK.card({art:STORY_ID,label:T(L.eyebrow),stars:s,title:T(L.winT),paras:[T(L.winP),W2Map.totalHTML()],buttons:[{label:W2Map.mapLabel(),on:()=>W2Map.open({at:n})},{label:T(L.next),href:'index.html#ds-d6'},{label:T(DK.ui.again),on:()=>W2Map.play(n)}]})}
+function playLevel(n){newGame(n);G.over=false;loadLevel();const i=[1,6,11,16,25].indexOf(n);if(i>=0)DK.beat(T(L.beats[i+1]),STORY_ID)}
 /* ---------- the living pond ---------- */
 let KOI=[],FLY=[];
 function fishes(){KOI=Array.from({length:6},(_,i)=>({x:rnd(.1,.9)*W,y:rnd(.3,.85)*H,a:rnd(0,6.28),v:rnd(20,34),n:'koi'+(1+i%3),s:rnd(.8,1.15),t:rnd(0,6),dash:0,w:rnd(.4,.9)}));
@@ -325,7 +325,7 @@ let last=0;function loop(now){const dt=Math.min(.05,(now-last)/1000||0);last=now
 cv.addEventListener('pointerdown',e=>{e.preventDefault();const r=cv.getBoundingClientRect();tap(e.clientX-r.left,e.clientY-r.top)});
 $('#restartLv').onclick=()=>{if(ready()&&G.moves){DK.tone(400,.1,'triangle',.06);hopTo(G.pond.S,true)}};
 document.addEventListener('DOMContentLoaded',()=>{const b=document.querySelector('.stage .w2-bar');if(b)b.insertBefore($('#restartLv'),b.lastChild)});
-function intro(){DK.card({art:YT,label:T(L.eyebrow),title:T(L.storyT),paras:T(L.story),how:T(L.how),buttons:[{label:T(L.go),on:()=>W2Map.open()}]})}
+function intro(){DK.card({art:STORY_ID,label:T(L.eyebrow),title:T(L.storyT),paras:T(L.story),how:T(L.how),buttons:[{label:T(L.go),on:()=>W2Map.open()}]})}
 function applyLang(){$('#t-eyebrow').textContent=T(L.eyebrow);$('#t-title').textContent=T(L.title);$('#back').textContent=T(DK.ui.back);$('#t-lvl').textContent=T(L.lvl);$('#t-moves').textContent=T(L.moves);document.title=T(L.title)+' · World of Wonders'}
 DK.onLang(()=>{applyLang();if(DK.isOpen()&&G&&G.over&&!G.score)intro()});
 $('#newgame').onclick=()=>{if(W2Map.at)W2Map.play(W2Map.at)};
@@ -341,6 +341,6 @@ DK.whenUngated(()=>{layout();intro()});
 <script src="join.js?v=6" defer></script>
 <script src="game-info.js?v=9" data-game="lotus-pond" defer></script>
 <script src="gamenav.js?v=1" defer></script>
-<script src="songs.js?v=6" data-list="PLWhcZy7RCIhk" defer></script>
+<script src="songs.js?v=7" data-list="PLWhcZy7RCIhk" defer></script>
 </body>
 </html>
