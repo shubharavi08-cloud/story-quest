@@ -240,5 +240,6 @@ function toast(m){const t=document.getElementById('toast');t.textContent=m;t.cla
 document.getElementById('share').onclick=async()=>{const u='https://worldofwondersstudio.com/ayyappa.html',d={title:'Swami Ayyappa Song Collection',text:'Ayyappa devotional songs, and climb the 18 sacred steps. Swamiye Sharanam!',url:u};
  try{if(navigator.share){await navigator.share(d)}else{await navigator.clipboard.writeText(u);toast('Link copied')}}catch(e){}};
 </script>
+<script src="/network.js?v=1" defer></script>
 </body>
 </html>

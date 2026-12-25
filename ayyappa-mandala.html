@@ -99,5 +99,6 @@ $$('button.song').forEach(b=>b.onclick=()=>{const d=document.createElement('div'
 $('#share').onclick=async()=>{const url='https://worldofwondersstudio.com/ayyappa-mandala.html';try{if(navigator.share)await navigator.share({title:document.title,url});else{await navigator.clipboard.writeText(url);$('#share').textContent='✓'}}catch(e){}};
 setLang(lang);
 </script>
+<script src="/network.js?v=1" defer></script>
 </body>
 </html>
