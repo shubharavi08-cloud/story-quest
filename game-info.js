@@ -182,6 +182,11 @@ var G=[
   fact:"A japa mala has <b>108 beads</b>. The pilgrim wears the mala for the whole 41-day vrata.",
   learn:["Reading", "Calm focus", "Prayer"]},
 /*AYY-END*/
+ {id:'modak-merge',cat:'traditional',tag:'Sweets · Puzzle',name:'Modak Merge',href:'modak-merge.html',img:'img/games/modak-merge.webp',players:'1 player',
+  hook:'Drop sweets, join two alike, and make your way up to the modak!',
+  how:'Drag to aim and let go to drop a sweet. Two of the same kind that touch become the next sweet: kaju katli, jalebi, jamun, peda, Mysore pak, laddu, karjikayi and then the modak. Keep the box from filling above the dotted line.',
+  fact:'<b>Modak</b> is the sweet offered to Ganesha, so one of his names is Modakapriya, the one who loves modak.',
+  learn:['Planning ahead','Names of Indian sweets']},
  {id:'chowka-bhara',cat:'traditional',tag:'Traditional · Karnataka',name:'Chowka Bhara',href:'chowka-bhara.html',img:'img/games/chowka-bhara.webp',players:'2–4 players',
   hook:'Throw real cowrie shells and race your pawns to the lotus in the centre!',
   how:'Throw the cowries and count the shells that land mouth-up. Race all your pawns round the board and into the centre. Hit a rival pawn to send it home. Two inner pawns together make a Jodi that blocks rivals. Pick the 5-house or 7-house board, Easy or Traditional rules, and play with family or against Ajji, Thatha and Atthe. New players can start with the step-by-step tutorial.',

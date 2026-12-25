@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<title>Modak Merge · World of Wonders</title>
+<meta name="description" content="Modak Merge: drop Indian sweets and join two alike into the next one, from kaju katli and jalebi up to the modak. Free to play in ಕನ್ನಡ and English.">
+<link rel="icon" href="img/wow_logo.png">
+<link rel="canonical" href="https://worldofwondersstudio.com/modak-merge.html">
+<meta property="og:title" content="Modak Merge · World of Wonders">
+<meta property="og:description" content="Join matching sweets until you make the modak. Free to play.">
+<meta property="og:image" content="https://worldofwondersstudio.com/img/games/modak-merge.webp">
+<meta property="og:url" content="https://worldofwondersstudio.com/modak-merge.html">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#1a0d2e;font-family:"Noto Sans Kannada",Mukta,system-ui,sans-serif;color:#fff6e0}
+#app{position:fixed;inset:0;display:flex;justify-content:center;align-items:flex-start}
+#wrap{position:relative}
+canvas{width:100%;height:100%;display:block;touch-action:none;user-select:none;-webkit-user-select:none}
+.ui{position:absolute;display:flex;gap:6px;right:12px}
+.ui button{height:28px;min-width:32px;padding:0 8px;border-radius:14px;border:2px solid #ffd35a;background:#2a1650e6;color:#fff6e0;font:800 15px inherit;cursor:pointer}
+.card{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:#12082699;padding:22px}
+.card.on{display:flex}
+.box{width:100%;max-width:360px;background:linear-gradient(#3b2070,#221044);border:3px solid #ffd35a;border-radius:26px;padding:22px 18px;text-align:center;box-shadow:0 24px 60px -18px #000}
+.box h1{font-size:30px;line-height:1.35;color:#ffd35a;margin-bottom:6px}
+.box p{font-size:17px;line-height:1.6;margin:6px 0 12px}
+.box img{width:120px;height:120px;object-fit:contain;display:block;margin:0 auto 4px}
+.go{width:100%;border:0;border-radius:18px;padding:14px;font:800 20px inherit;cursor:pointer;color:#3a1c00;background:linear-gradient(#ffe27a,#ff9f1c);box-shadow:0 5px 0 #b35a00}
+#songs{position:fixed;right:10px;bottom:10px;z-index:45;width:356px;background:#150f33;border:2px solid #f6a723;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+#songs .v{height:200px}#songs iframe{width:100%;height:100%;border:0;display:block}
+#songs .bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:6px 10px;font-weight:700;font-size:14px}
+#songs .bar span{flex:1 1 100%}#songs a{color:#ffd35a;text-decoration:none}
+#songs button{min-width:36px;min-height:36px;border:0;border-radius:10px;background:#ffffff1f;color:#fff;cursor:pointer;font-size:15px}
+@media(max-width:759px){body.song #app{bottom:200px}#songs{left:0;right:0;bottom:0;width:100%;height:200px;border:0;border-radius:0;flex-direction:row-reverse}#songs .v{width:240px;height:200px;flex:none}#songs .bar{flex:1;min-width:0;align-content:center}}
+</style>
+</head>
+<body>
+<div id="app"><div id="wrap">
+  <canvas id="cv" aria-label="Modak Merge"></canvas>
+  <div class="ui" id="ui">
+    <button id="lang" aria-label="Language">EN</button>
+    <button id="snd" aria-label="Sound">🔊</button>
+    <button id="again" aria-label="Start again">↻</button>
+  </div>
+  <div class="card on" id="startCard"><div class="box">
+    <img src="img/modak-merge/s7.webp" alt="">
+    <h1 data-t="title"></h1>
+    <p data-t="how"></p>
+    <button class="go" id="play" data-t="play"></button>
+  </div></div>
+  <div class="card" id="endCard"><div class="box">
+    <img id="endImg" src="img/modak-merge/s2.webp" alt="">
+    <h1 id="endTitle"></h1>
+    <p id="endText"></p>
+    <button class="go" id="replay" data-t="again"></button>
+  </div></div>
+</div></div>
+<script>
+'use strict';
+var W=360,H=640;
+var JAR={l:16,r:344,top:112,bottom:492};
+var LINE=134;
+var SIZE=[36,46,52,62,72,82,102,112];
+var PTS=[2,4,8,14,22,32,45,70];
+var SHAPE=[{"w":1.0,"h":0.935672514619883,"ox":0.0095,"oy":0.0003,"c":[[-0.0062,0.0003,0.3719],[0.3063,0.0003,0.175],[-0.3499,0.0159,0.1529],[-0.0062,-0.2809,0.1656],[-0.0062,0.2659,0.1656]]},{"w":1.0,"h":0.9888268156424581,"ox":0.0156,"oy":0.0078,"c":[[0.0,0.0,0.487]]},{"w":1.0,"h":1.0,"ox":0.0,"oy":0.0157,"c":[[0.0,0.0,0.49]]},{"w":1.0,"h":0.9941520467836257,"ox":0.0157,"oy":0.0,"c":[[0.0,0.0,0.487]]},{"w":1.0,"h":0.8029556650246306,"ox":-0.0285,"oy":0.0236,"c":[[-0.0442,0.0001,0.3308],[0.159,0.0158,0.284],[-0.2942,-0.0155,0.2403],[0.0965,0.2189,0.175],[-0.1535,-0.1405,0.2248],[0.2215,0.0001,0.2497]]},{"w":1.0,"h":1.0058479532163742,"ox":0.0,"oy":0.0,"c":[[0.0,0.0,0.4873]]},{"w":1.0,"h":0.7815533980582524,"ox":-0.0029,"oy":-0.0084,"c":[[0.0596,-0.024,0.3589],[-0.2217,0.1166,0.2591],[0.1846,-0.0865,0.3125],[-0.0967,0.0385,0.3278],[0.3565,-0.2584,0.1406],[-0.3623,0.226,0.1437]]},{"w":1.0,"h":1.1280487804878048,"ox":0.0024,"oy":-0.1558,"c":[[0.0024,-0.0152,0.4219],[-0.1695,0.0317,0.3246],[0.1899,0.0473,0.3029],[0.0024,-0.4996,0.0999]]}];
+var NAMES_KN=['ಕಾಜು ಕತ್ಲಿ','ಜಿಲೇಬಿ','ಜಾಮೂನು','ಪೇಡಾ','ಮೈಸೂರು ಪಾಕ್','ಲಾಡು','ಕರ್ಜಿಕಾಯಿ','ಮೋದಕ'];
+var NAMES_EN=['Kaju katli','Jalebi','Jamun','Peda','Mysore pak','Laddu','Karjikayi','Modak'];
+var TEXT={
+  kn:{title:'ಮೋದಕ ಮಿಲನ',how:'ಎಳೆದು ಗುರಿ ಇಡಿ, ಬಿಟ್ಟರೆ ಸಿಹಿ ಬೀಳುತ್ತದೆ. ಒಂದೇ ರೀತಿಯ ಎರಡು ಸಿಹಿ ತಾಗಿದರೆ ಮುಂದಿನ ಸಿಹಿ ಆಗುತ್ತದೆ. ಕೊನೆಯದು ಮೋದಕ!',play:'▶ ಆಡಿ',score:'ಅಂಕ',best:'ಗರಿಷ್ಠ',next:'ಮುಂದೆ',full:'ಡಬ್ಬಿ ತುಂಬಿತು!',your:'ನಿಮ್ಮ ಅಂಕ',again:'ಮತ್ತೆ ಆಡಿ',won:'ಮೋದಕ ಸಿದ್ಧ!',btn:'EN',chain:'ಯಾವುದು ಏನಾಗುತ್ತದೆ'},
+  en:{title:'Modak Merge',how:'Drag to aim, let go to drop. Two sweets of the same kind join into the next sweet. The last one is the modak!',play:'▶ Play',score:'Score',best:'Best',next:'Next',full:'The box is full!',your:'Your score',again:'Play again',won:'Modak made!',btn:'ಕ',chain:'What becomes what'}
+};
+var lang='kn',soundOn=true,best=0;
+try{lang=localStorage.getItem('sq_lang')||'kn';best=+localStorage.getItem('mm-best')||0}catch(e){}
+if(!TEXT[lang])lang='kn';
+var $=function(id){return document.getElementById(id)};
+var cv=$('cv'),ctx=cv.getContext('2d');
+var imgs=[],bg=new Image();bg.src='img/modak-merge/bg.webp';
+for(var i=0;i<8;i++){var im=new Image();im.src='img/modak-merge/s'+i+'.webp';imgs.push(im)}
+
+var balls,score,aim,nowL,nextL,cool,over,running=false,fx,pops,banner,merges;
+function pick(){var p=Math.random();return p<0.38?0:p<0.68?1:p<0.88?2:3}
+function reset(){balls=[];score=0;aim=W/2;nowL=pick();nextL=pick();cool=0;over=false;fx=[];pops=[];banner=null;merges=0;$('endCard').classList.remove('on')}
+reset();
+
+/* sound */
+var ac=null;
+function tone(f,d,type,vol){if(!soundOn)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();var o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type=type||'sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.5,t+d);g.gain.setValueAtTime(vol||0.14,t);g.gain.exponentialRampToValueAtTime(0.001,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}}
+
+/* physics: each sweet is a rigid cluster of circles that follows its real outline */
+function make(l,x,y){
+  var sh=SHAPE[l],S=SIZE[l],one=sh.c.length===1,m=0,R=0;
+  var p=sh.c.map(function(c){var rx=one?0:c[0]*S,ry=one?0:c[1]*S,r=c[2]*S;return {x:x+rx,y:y+ry,px:x+rx,py:y+ry,rx:rx,ry:ry,r:r,w:r*r}});
+  p.forEach(function(q){m+=q.w;R=Math.max(R,Math.hypot(q.rx,q.ry)+q.r)});
+  return {l:l,p:p,m:m,R:R,x:x,y:y,ang:0,age:0,high:0,dead:false,pop:0};
+}
+function ext(l){var sh=SHAPE[l],S=SIZE[l],one=sh.c.length===1,a=0,b=0,t=0,u=0;sh.c.forEach(function(c){var x=one?0:c[0]*S,y=one?0:c[1]*S,r=c[2]*S;a=Math.min(a,x-r);b=Math.max(b,x+r);t=Math.min(t,y-r);u=Math.max(u,y+r)});return {l:a,r:b,t:t,b:u}}
+function clampX(x,l){var e=ext(l);return Math.max(JAR.l-e.l,Math.min(JAR.r-e.r,x))}
+function drop(){
+  if(over||!running||cool>0)return;
+  var x=clampX(aim,nowL),e=ext(nowL);
+  balls.push(make(nowL,x,JAR.top-e.b*0.3));
+  tone(240+nowL*30,0.09,'triangle',0.08);
+  nowL=nextL;nextL=pick();cool=0.45;
+}
+function match(b){
+  var p=b.p,cx=0,cy=0,i,q;
+  for(i=0;i<p.length;i++){q=p[i];cx+=q.x*q.w;cy+=q.y*q.w}
+  cx/=b.m;cy/=b.m;b.x=cx;b.y=cy;
+  if(p.length===1)return;
+  var s=0,c=0;
+  for(i=0;i<p.length;i++){q=p[i];var dx=q.x-cx,dy=q.y-cy;s+=q.w*(q.rx*dy-q.ry*dx);c+=q.w*(q.rx*dx+q.ry*dy)}
+  var an=Math.atan2(s,c)*0.997;b.ang=an; /* a gentle pull upright keeps each sweet easy to read */
+  var co=Math.cos(an),si=Math.sin(an);
+  for(i=0;i<p.length;i++){q=p[i];q.x=cx+q.rx*co-q.ry*si;q.y=cy+q.rx*si+q.ry*co}
+}
+function collide(a,c){
+  var touch=false,wa=c.m/(a.m+c.m),wc=1-wa,same=a.l===c.l;
+  for(var i=0;i<a.p.length;i++){var p=a.p[i];
+    for(var j=0;j<c.p.length;j++){var q=c.p[j];
+      var dx=q.x-p.x,dy=q.y-p.y,min=p.r+q.r,d2=dx*dx+dy*dy;
+      if(d2>=(min+0.8)*(min+0.8))continue;
+      if(same)return true;
+      if(d2>=min*min)continue;
+      var d=Math.sqrt(d2)||0.01,o=Math.min((min-d)*0.6,1.2),nx=dx/d,ny=dy/d;
+      p.x-=nx*o*wa;p.y-=ny*o*wa;q.x+=nx*o*wc;q.y+=ny*o*wc;
+    }
+  }
+  return false;
+}
+function step(dt){
+  var sub=6,h=dt/sub,g=1500,s,i,j,k,it,b,q;
+  for(s=0;s<sub;s++){
+    for(i=0;i<balls.length;i++){b=balls[i];
+      for(k=0;k<b.p.length;k++){q=b.p[k];
+        var vx=(q.x-q.px)*0.992,vy=(q.y-q.py)*0.996,sp=Math.hypot(vx,vy);
+        if(sp>3){vx*=3/sp;vy*=3/sp}
+        q.px=q.x;q.py=q.y;q.x+=vx;q.y+=vy+g*h*h;
+      }
+    }
+    for(it=0;it<3;it++){
+      for(i=0;i<balls.length;i++){
+        var a=balls[i];if(a.dead)continue;
+        for(j=i+1;j<balls.length;j++){
+          var c=balls[j];if(c.dead||a.dead)continue;
+          if(Math.hypot(c.x-a.x,c.y-a.y)>a.R+c.R+4)continue;
+          if(collide(a,c))merge(a,c);
+        }
+      }
+      for(i=0;i<balls.length;i++){b=balls[i];
+        for(k=0;k<b.p.length;k++){q=b.p[k];
+          if(q.x<JAR.l+q.r)q.x=JAR.l+q.r;
+          if(q.x>JAR.r-q.r)q.x=JAR.r-q.r;
+          if(q.y>JAR.bottom-q.r){q.y=JAR.bottom-q.r;q.px=q.x-(q.x-q.px)*0.9}
+        }
+        match(b);
+      }
+    }
+    if(balls.some(function(b){return b.dead}))balls=balls.filter(function(b){return !b.dead});
+  }
+}
+function merge(a,c){
+  var x=(a.x+c.x)/2,y=(a.y+c.y)/2,l=a.l;
+  a.dead=c.dead=true;merges++;
+  if(l===7){score+=200;burst(x,y,40);banner={t:2.4};tone(880,0.5,'sine',0.2)}
+  else{
+    var n=make(l+1,clampX(x,l+1),Math.min(y,JAR.bottom-ext(l+1).b));n.pop=1;n.age=1;balls.push(n);
+    score+=PTS[l];burst(x,y,8+l*2);pops.push({x:x,y:y,l:l+1,t:1.1});
+    tone(330+l*70,0.14,'sine',0.16);
+    if(l+1===7){banner={t:2.4};tone(990,0.6,'triangle',0.2)}
+  }
+  if(score>best){best=score;try{localStorage.setItem('mm-best',best)}catch(e){}}
+}
+function burst(x,y,n){for(var i=0;i<n;i++){var an=Math.random()*6.283,v=60+Math.random()*170;fx.push({x:x,y:y,vx:Math.cos(an)*v,vy:Math.sin(an)*v-60,t:0.7,c:['#ffd35a','#ff8a3d','#ff5fa2','#7ef0c0'][i%4],r:2+Math.random()*3.5})}}
+function topOf(b){var m=1e9;for(var k=0;k<b.p.length;k++)m=Math.min(m,b.p[k].y-b.p[k].r);return m}
+
+function update(dt){
+  if(!running||over)return;
+  cool=Math.max(0,cool-dt);
+  step(dt);
+  for(var i=0;i<balls.length;i++){
+    var b=balls[i];b.age+=dt;b.pop=Math.max(0,b.pop-dt*4);
+    if(b.age>1.2&&topOf(b)<LINE)b.high+=dt;else b.high=0;
+    if(b.high>2.2){end();return}
+  }
+  for(var i=fx.length-1;i>=0;i--){var p=fx[i];p.t-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=380*dt;if(p.t<=0)fx.splice(i,1)}
+  for(var i=pops.length-1;i>=0;i--){pops[i].t-=dt;pops[i].y-=34*dt;if(pops[i].t<=0)pops.splice(i,1)}
+  if(banner){banner.t-=dt;if(banner.t<=0)banner=null}
+}
+function end(){
+  over=true;var T=TEXT[lang];
+  var top=balls.reduce(function(m,b){return Math.max(m,b.l)},0);
+  $('endImg').src='img/modak-merge/s'+top+'.webp';
+  $('endTitle').textContent=T.full;
+  $('endText').textContent=T.your+': '+score+' · '+T.best+': '+best;
+  $('endCard').classList.add('on');
+  tone(200,0.5,'sawtooth',0.07);
+}
+
+/* drawing */
+function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function sweet(l,x,y,S,ang){
+  var sh=SHAPE[l],im=imgs[l];if(!im.complete||!im.width)return;
+  ctx.save();ctx.translate(x,y);if(ang)ctx.rotate(ang);
+  ctx.drawImage(im,sh.ox*S-S/2,sh.oy*S-sh.h*S/2,S,sh.h*S);ctx.restore();
+}
+function icon(l,x,y,box){var sh=SHAPE[l],S=Math.min(box,box/sh.h),im=imgs[l];if(!im.complete||!im.width)return;ctx.drawImage(im,x-S/2,y-sh.h*S/2,S,sh.h*S)}
+function label(t,x,y,size,col,align){ctx.font='800 '+size+'px "Noto Sans Kannada",system-ui,sans-serif';ctx.textAlign=align||'center';ctx.lineWidth=4;ctx.lineJoin='round';ctx.strokeStyle='rgba(30,8,40,.92)';ctx.strokeText(t,x,y);ctx.fillStyle=col||'#fff6e0';ctx.fillText(t,x,y)}
+function panel(x,y,w,h){ctx.fillStyle='rgba(42,22,80,.93)';rr(x,y,w,h,16);ctx.fill();ctx.strokeStyle='#ffd35a';ctx.lineWidth=2;ctx.stroke()}
+function chip(x,y,w,t,val){panel(x,y,w,48);label(t,x+w/2,y+18,13,'#ffd35a');ctx.fillStyle='#fff6e0';ctx.font='800 20px system-ui';ctx.textAlign='center';ctx.fillText(val,x+w/2,y+40)}
+function draw(){
+  var T=TEXT[lang];
+  ctx.clearRect(0,0,W,H);
+  if(bg.complete&&bg.width){var k=Math.max(W/bg.width,H/bg.height);ctx.drawImage(bg,(W-bg.width*k)/2,(H-bg.height*k)/2,bg.width*k,bg.height*k)}else{ctx.fillStyle='#2a1650';ctx.fillRect(0,0,W,H)}
+  ctx.fillStyle='rgba(20,8,40,.58)';rr(JAR.l-6,JAR.top-6,JAR.r-JAR.l+12,JAR.bottom-JAR.top+12,24);ctx.fill();
+  ctx.strokeStyle='rgba(255,222,140,.85)';ctx.lineWidth=3;ctx.stroke();
+  ctx.setLineDash([8,8]);ctx.strokeStyle=balls.some(function(b){return b.high>0.3})?'#ff5a5a':'rgba(255,255,255,.35)';ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(JAR.l,LINE);ctx.lineTo(JAR.r,LINE);ctx.stroke();ctx.setLineDash([]);
+  chip(104,6,62,T.score,score);chip(170,6,62,T.best,best);
+  panel(236,6,118,48);label(T.next,243,21,11,'#ffd35a','left');label(NAMES_KN[nextL],243,36,11,'#fff6e0','left');label(NAMES_EN[nextL],243,49,10,'#fff6e0','left');icon(nextL,335,30,30);
+  if(running&&!over){
+    var x=clampX(aim,nowL),e=ext(nowL),y=JAR.top-e.b*0.3-4;
+    ctx.strokeStyle='rgba(255,255,255,.28)';ctx.lineWidth=2;ctx.setLineDash([3,7]);ctx.beginPath();ctx.moveTo(x,JAR.top+14);ctx.lineTo(x,JAR.bottom);ctx.stroke();ctx.setLineDash([]);
+    ctx.globalAlpha=cool>0?0.45:1;sweet(nowL,x,y,SIZE[nowL]);ctx.globalAlpha=1;
+    var right=x<W/2,lx=right?x+SIZE[nowL]/2+8:x-SIZE[nowL]/2-8;
+    label(NAMES_KN[nowL],lx,y-4,14,'#ffd35a',right?'left':'right');label(NAMES_EN[nowL],lx,y+13,13,'#fff6e0',right?'left':'right');
+  }
+  for(var i=0;i<balls.length;i++){var b=balls[i];sweet(b.l,b.x,b.y,SIZE[b.l]*(1+b.pop*0.14),b.ang)}
+  for(var i=0;i<fx.length;i++){var p=fx[i];ctx.globalAlpha=Math.min(1,p.t*2);ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.283);ctx.fill()}
+  ctx.globalAlpha=1;
+  for(var i=0;i<pops.length;i++){var p=pops[i],px=Math.max(78,Math.min(W-78,p.x));ctx.globalAlpha=Math.min(1,p.t*2);label(NAMES_KN[p.l]+' · '+NAMES_EN[p.l],px,p.y-26,15,'#ffe27a');ctx.globalAlpha=1}
+  /* what becomes what */
+  var P=H-140;panel(6,P,W-12,136);label(T.chain,16,P+19,12,'#ffd35a','left');
+  for(var i=0;i<8;i++){var col=i%4,row=i>>2,cx=50+col*87,y0=P+28+row*53;
+    if(i===7){ctx.fillStyle='rgba(255,211,90,.22)';rr(cx-40,y0,80,53,12);ctx.fill()}
+    icon(i,cx,y0+13,i===7?30:26);
+    label(NAMES_KN[i],cx,y0+37,11,i===7?'#ffe27a':'#fff6e0');label(NAMES_EN[i],cx,y0+50,11,i===7?'#ffe27a':'#d9ccff');
+    if(i<7)label('›',col===3?cx+38:cx+43,y0+20,20,'#ffd35a');
+  }
+  if(banner){label(T.won,W/2,JAR.top+40,26,'#ffd35a')}
+}
+
+/* input */
+var down=false,scale=1;
+function size(){
+  var app=$('app'),availH=app.clientHeight||640,availW=app.clientWidth||360;
+  var w=Math.min(availW,availH*360/540);
+  H=Math.round(Math.max(540,Math.min(680,360*availH/w)));
+  var h=w*H/360;JAR.bottom=H-148;
+  var wrap=$('wrap');wrap.style.width=w+'px';wrap.style.height=h+'px';
+  var d=Math.min(window.devicePixelRatio||1,2.5);cv.width=Math.round(w*d);cv.height=Math.round(h*d);
+  scale=cv.width/W;ctx.setTransform(scale,0,0,scale,0,0);ctx.imageSmoothingQuality='high';
+  $('ui').style.top=((H-140+5)*w/360)+'px';
+}
+
+/* our songs play while the game is played */
+var PLAYLIST='PLS77U4di8irM',player=null,songPlayed=false,muted=false;
+function songWords(){var d=$('songs');if(!d||!d.querySelector)return;d.querySelector('span').textContent=lang==='kn'?'♪ ನಮ್ಮ ಅಯ್ಯಪ್ಪ ಹಾಡು':'♪ Our Ayyappa songs';d.querySelector('a').textContent=lang==='kn'?'ಎಲ್ಲಾ ಹಾಡುಗಳು ↗':'All songs ↗'}
+function songs(){
+  if(!document.createElement||document.getElementById('songs'))return;
+  var d=document.createElement('div');d.id='songs';
+  d.innerHTML='<div class="v"><div id="yt"></div></div><div class="bar"><span></span><a target="_blank" rel="noopener" href="https://www.youtube.com/playlist?list='+PLAYLIST+'"></a><button type="button" aria-label="Mute the song">🔊</button><button type="button" aria-label="Close the song">✕</button></div>';
+  document.body.appendChild(d);document.body.classList.add('song');songWords();size();
+  var b=d.querySelectorAll('button');
+  b[0].onclick=function(){muted=!muted;this.textContent=muted?'🔇':'🔊';try{muted?player.mute():player.unMute()}catch(e){}};
+  b[1].onclick=function(){try{player.destroy()}catch(e){}player=null;d.remove();document.body.classList.remove('song');size()};
+  var at=Math.floor(Math.random()*8);
+  function start(){
+    player=new YT.Player('yt',{width:'100%',height:'100%',playerVars:{playsinline:1,rel:0},events:{
+      onReady:function(){player.setVolume(20);player.loadPlaylist({listType:'playlist',list:PLAYLIST,index:at});var v=20,iv=setInterval(function(){v+=5;if(v>=55)clearInterval(iv);try{player.setVolume(v)}catch(e){clearInterval(iv)}},600)},
+      onStateChange:function(e){if(e.data===1){songPlayed=true;player.setLoop(true)}}
+    }});
+  }
+  if(window.YT&&window.YT.Player)start();else{window.onYouTubeIframeAPIReady=start;var t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';document.head.appendChild(t)}
+}
+document.addEventListener&&document.addEventListener('pointerup',function(){if(player&&!songPlayed)try{player.playVideo()}catch(e){}},true);
+function px(e){var b=cv.getBoundingClientRect();return (e.clientX-b.left)*W/b.width}
+cv.addEventListener('pointerdown',function(e){e.preventDefault();down=true;aim=px(e);try{cv.setPointerCapture(e.pointerId)}catch(x){}});
+cv.addEventListener('pointermove',function(e){if(down||e.pointerType==='mouse')aim=px(e)});
+cv.addEventListener('pointerup',function(e){if(!down)return;down=false;aim=px(e);drop()});
+cv.addEventListener('pointercancel',function(){down=false});
+window.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')aim=clampX(aim-14,nowL);if(e.key==='ArrowRight')aim=clampX(aim+14,nowL);if(e.key===' '){e.preventDefault();drop()}});
+function words(){var T=TEXT[lang];document.documentElement.lang=lang;var n=document.querySelectorAll('[data-t]');for(var i=0;i<n.length;i++)n[i].textContent=T[n[i].getAttribute('data-t')];$('lang').textContent=T.btn;songWords();if(over)$('endText').textContent=T.your+': '+score+' · '+T.best+': '+best,$('endTitle').textContent=T.full}
+$('lang').onclick=function(){lang=lang==='kn'?'en':'kn';try{localStorage.setItem('sq_lang',lang)}catch(e){}words()};
+$('snd').onclick=function(){soundOn=!soundOn;this.textContent=soundOn?'🔊':'🔇'};
+$('again').onclick=function(){reset()};
+$('replay').onclick=function(){reset();running=true};
+$('play').onclick=function(){$('startCard').classList.remove('on');reset();running=true;songs()};
+window.addEventListener('resize',size);
+words();size();
+var last=0;
+function loop(t){var dt=Math.min(0.033,(t-last)/1000||0.016);last=t;update(dt);draw();requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+</script>
+<script src="gamenav.js?v=1" defer></script>
+</body>
+</html>

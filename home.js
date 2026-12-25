@@ -9,7 +9,7 @@ const LOOK=new Set('archery,carry-irumudi,catch-drops,climb-himalaya,deeparadhan
 const KIND={'road-to-ayodhya':'Snakes and ladders','samudra-manthan':'Churning game','lagori':'Ball throw game','archery':'Archery game','pallanguzhi':'Cowrie board game','catch-drops':'Catching game','navakankari':'Strategy board game','yamuna-thali':'Memory cards','finale':'Quiz and rangoli',
 'navadurga-match':'Sliding puzzle','climb-himalaya':'Jumping game','japa-mala':'Pattern game','ring-the-bell':'Timing game','light-cosmos':'Join the stars','lotus-pond':'Hopping puzzle','lions-ride':'Draw the road','light-after-darkness':'Maze game',
 'sabari-yatra':'Running game','irumudi':'Packing game','sharanam-steps':'Rhythm game','mandala-deepam':'Daily quiz','tiger-ride':'Jumping game','carry-irumudi':'Balance game','mountain-path':'Path puzzle','pamba-lamps':'Steering game','steps-puzzle':'Picture puzzle','way-home':'Memory game','harihara-pairs':'Sorting game','deeparadhana':'Aarti circles','lamp-of-dharma':'Good choices','sabarigiri-climb':'Walking adventure','saranam-echo':'Music memory','pandalam-palace':'Find the difference','sabarimala-jigsaw':'Jigsaw puzzle','names-mala':'108 names chanting',
-'chowka-bhara':'Cowrie board game'};
+'chowka-bhara':'Cowrie board game','modak-merge':'Sweet merge puzzle'};
 
 /* albums (YouTube playlists) and single songs */
 const list=(name,id,first)=>({name,list:id,first});
@@ -32,7 +32,7 @@ function sets(){
     tabs:[list('ಭಾವದ ಬೆಳಕು · ಕನ್ನಡ','PLWNdU8umIaOs','dw9SZ9mvnQg'),list('Purana Sandook','PLQoBCJZs0aXE','qvAHe7jjFLo'),list('तेरी याद में · हिंदी','PLGoZ-0ETg-WY','v3zKDUQSsMk')],games:[]},
    {id:'maths',short:'Maths',name:'Vedic Maths',img:'img/vm_tile.jpg',pos:'50% 40%',what:'Quick mental maths games for Class 6 to 10.',href:'vedic-maths/',open:'Open lessons',tabs:[],games:cat('vedicmaths')},
    {id:'scam',short:'Scam Alert',name:'Scam Alert',img:'jagruth-bharath/img/tile.jpg',pos:'50% 40%',what:'Real scam cases with Mauna the owl: watch, then spot the trick.',href:'jagruth-bharath/',open:'Watch the cases',tabs:[],games:cat('scamalert')},
-   {id:'india',short:'Board games',name:'Games of India',img:'img/games/chowka-bhara.webp',pos:'50% 50%',what:'A cowrie board game from our grandparents, and a folk art matching journey.',tabs:[],
+   {id:'india',short:'Board games',name:'Games of India',img:'img/games/chowka-bhara.webp',pos:'50% 50%',what:'A cowrie board game from our grandparents, a sweet shop puzzle and a folk art matching journey.',tabs:[],
     games:[...cat('traditional'),{id:'match-journey',name:'Diya’s Bharat Yatra',href:'match-journey/',img:'img/games/match-journey.webp',kind:'Tile matching'}]},
    {id:'thought',short:'Thought',name:'A Thought a Day',img:'img/thought/tile.jpg',pos:'50% 50%',what:'One story, one shloka and one small step each day.',href:'thought.html',open:'Read today’s',tabs:[list('All thoughts','PLOBn2iwv2ds4','LTFrzRDaWLA')],games:[]},
    {id:'books',short:'Books',name:'Books',img:'img/book_vm1_cover.jpg',pos:'50% 18%',what:'Vedic Maths, workbooks with your child’s name, puzzle books and more.',href:'books.html',open:'See the books',tabs:[],games:[]},
