@@ -71,34 +71,37 @@
    '#ayMini button{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;width:42px;line-height:30px;border-radius:9px;background:#ffffff1f;color:#fff;font-size:15px}'+
    '#ayMini button:focus-visible{outline:2px solid #ffd35a}'+
    '@media(min-width:760px){html.wside body{padding-right:220px!important}html.wside .w2-scr,html.wside .w2-dim,html.wside .ov,html.wside .dk-ov,html.wside #app,html.wside #wmap,html.wside #gate,html.wside #ov{right:220px!important}}'+
-   '@media(max-width:759px){#ayMini{left:0;right:0;bottom:0;width:100%;height:200px;border:0;border-radius:0;display:flex;flex-direction:row-reverse;align-items:stretch}'+
-   '#ayMini .v{flex:none}#ayMini .bar{flex:1;min-width:0;background:none;align-content:center;gap:8px;padding:6px 8px;font-size:14px}#ayMini .bar span{flex:1 1 100%;white-space:normal;text-align:center}#ayMini a{flex:1 0 100%;text-align:center}'+
-   '#ayMini button{line-height:38px}'+
-   'html.wsong body .rta-frame{height:calc(100vh - 200px)!important;height:calc(100dvh - 200px)!important;min-height:0!important}'+
-   'html.wsong body .dk-ov,html.wsong body .ov{bottom:200px}html.wsong body .dk-ov>*,html.wsong body .ov>*{max-height:calc(100vh - 228px)!important;max-height:calc(100dvh - 228px)!important;overflow-y:auto}'+
-   'html.wsong body{padding-bottom:200px!important}html.wsong body .wow-top{display:none!important}html.w2.wsong body .dk-beat{bottom:208px!important}'+
-   'html.w2.wsong body{padding-bottom:0!important}html.w2.wsong body #ayMini.dock{position:relative;height:200px!important}html.w2.wsong body #ayMini.dock .v{width:200px!important;height:200px}html.w2.wsong body .wrap{height:calc(100svh - 200px)!important}'+
-   'html.w2.wsong body .w2-dim,html.w2.wsong body .w2-scr{bottom:200px}html.w2.wsong body .w2-sheet:not(.w2-end){max-height:calc(100svh - 212px)}}';
+   'html.wbot #ayMini{left:0;right:0;bottom:0;width:100%;height:200px;border:0;border-radius:0;display:flex;flex-direction:row-reverse;align-items:stretch}'+
+   'html.wbot #ayMini .v{flex:none}html.wbot #ayMini .bar{flex:1;min-width:0;background:none;align-content:center;justify-content:center;gap:8px;padding:6px 8px;font-size:14px}html.wbot #ayMini .bar span{flex:1 1 100%;white-space:normal;text-align:center}html.wbot #ayMini a{flex:1 0 100%;text-align:center}'+
+   'html.wbot #ayMini button{line-height:38px}'+
+   'html.wsong.wbot body .rta-frame{height:calc(100vh - 200px)!important;height:calc(100dvh - 200px)!important;min-height:0!important}'+
+   'html.wsong.wbot body .dk-ov,html.wsong.wbot body .ov{bottom:200px}html.wsong.wbot body .dk-ov>*,html.wsong.wbot body .ov>*{max-height:calc(100vh - 228px)!important;max-height:calc(100dvh - 228px)!important;overflow-y:auto}'+
+   'html.wsong.wbot body{padding-bottom:200px!important}html.wsong.wbot body .wow-top{display:none!important}html.w2.wsong.wbot body .dk-beat{bottom:208px!important}'+
+   'html.w2.wsong.wbot body{padding-bottom:0!important}html.w2.wsong.wbot body #ayMini.dock{position:relative;height:200px!important}html.w2.wsong.wbot body #ayMini.dock .v{width:200px!important;height:200px}html.w2.wsong.wbot body .wrap{height:calc(100svh - 200px)!important}'+
+   'html.w2.wsong.wbot body .w2-dim,html.w2.wsong.wbot body .w2-scr{bottom:200px}html.w2.wsong.wbot body .w2-sheet:not(.w2-end){max-height:calc(100svh - 212px)}';
   document.head.appendChild(css);
 
-  /* laptops and tablets: if the box would cover the game, the game moves over and the box keeps its own strip */
-  function side(){
-    var h=document.documentElement;h.classList.remove('wside');
-    if(!shown||innerWidth<760)return;
-    var tight;
-    if(h.classList.contains('w2'))tight=innerWidth<1150;
-    else{var w=document.querySelector('.wrap,#app');tight=!w||w.getBoundingClientRect().right>innerWidth-220}
-    if(tight)h.classList.add('wside');
+  /* Where the box goes. Phones: a strip under the game. The full-screen games keep a narrow centred column,
+     so the box stays in the corner when there is room beside it. Other pages move over when the box would cover them. */
+  function place(){
+    var h=document.documentElement;h.classList.remove('wside','wbot');
+    if(!shown)return;
+    var w2=h.classList.contains('w2');
+    if(innerWidth<760||(w2&&(innerWidth-Math.min(innerWidth,innerHeight*.56))/2<210)){h.classList.add('wbot');return}
+    if(w2)return;
+    var w=document.querySelector('.wrap,#app');
+    if(!w||w.getBoundingClientRect().right>innerWidth-214)h.classList.add('wside');
   }
   /* phones: shrink the game board just enough that it ends above the video */
   function fit(){
     var fr=document.querySelector('iframe.rta-frame');
-    if(fr&&shown&&!fitMoved&&innerWidth<760){fitMoved=true;fr.scrollIntoView({block:'start'})}
+    var bot=document.documentElement.classList.contains('wbot');
+    if(fr&&shown&&!fitMoved&&bot){fitMoved=true;fr.scrollIntoView({block:'start'})}
     var s=document.querySelector('.wrap .stage')||document.querySelector('.stage');
     if(!s||document.documentElement.classList.contains('w2'))return;
     s.style.maxWidth='';s.style.marginLeft='';s.style.marginRight='';
     var tall=s.querySelector('canvas.st');if(tall)tall.style.height='';
-    if(!shown||innerWidth>=760)return;
+    if(!shown||!bot)return;
     /* boards with a set height get shorter; the others get narrower */
     if(tall){var top=Math.max(0,tall.getBoundingClientRect().top+scrollY),room=innerHeight-200-top-6;
       if(tall.offsetHeight>room)tall.style.height=Math.max(330,room)+'px';return}
@@ -131,14 +134,15 @@
       (IOS?'':'<button type="button" data-a="down" aria-label="Song softer">−</button>')+'<button type="button" data-a="mute" aria-label="Mute the song">'+(muted?'🔇':'🔊')+'</button>'+
       (IOS?'':'<button type="button" data-a="up" aria-label="Song louder">+</button>')+'<button type="button" data-a="x" aria-label="Close the song">✕</button></div><div class="v"><div></div></div>';
     var wrap=document.querySelector('.wrap');
-    if(innerWidth<760&&wrap&&document.documentElement.classList.contains('w2'))wrap.parentNode.insertBefore(d,wrap.nextSibling);else document.body.appendChild(d);
+    place();
+    if(document.documentElement.classList.contains('wbot')&&wrap&&document.documentElement.classList.contains('w2'))wrap.parentNode.insertBefore(d,wrap.nextSibling);else document.body.appendChild(d);
     document.documentElement.classList.add('wsong');
     quiet();
     var mute=d.querySelector('[data-a=mute]');
     function turn(by){return function(){vol=Math.max(0,Math.min(100,vol+by));set('wow-song-vol',vol);muted=false;mute.textContent='🔊';loud()}}
     mute.onclick=function(){muted=!muted;mute.textContent=muted?'🔇':'🔊';loud()};
     if(!IOS){d.querySelector('[data-a=down]').onclick=turn(-10);d.querySelector('[data-a=up]').onclick=turn(10)}
-    d.querySelector('[data-a=x]').onclick=function(){try{p.destroy()}catch(e){}p=null;d.remove();document.documentElement.classList.remove('wsong','wside');shown=false;done=true;fit();dispatchEvent(new Event('resize'));if(onClose)onClose()};
+    d.querySelector('[data-a=x]').onclick=function(){try{p.destroy()}catch(e){}p=null;d.remove();document.documentElement.classList.remove('wsong','wside','wbot');shown=false;done=true;fit();dispatchEvent(new Event('resize'));if(onClose)onClose()};
     ready(function(){
       var bad=0,seen='';
       p=new YT.Player(d.querySelector('.v div'),{width:'100%',height:'100%',playerVars:{playsinline:1,rel:0},events:{
@@ -147,7 +151,7 @@
         onError:function(){if(queued&&++bad<6)try{p.nextVideo()}catch(e){}}
       }});
     });
-    setTimeout(function(){side();fit();dispatchEvent(new Event('resize'))},60);
+    setTimeout(function(){place();fit();dispatchEvent(new Event('resize'))},60);
   }
   /* our song replaces a game's own background tune; the short game sounds stay */
   function quiet(){try{
@@ -168,6 +172,6 @@
     function on(){try{f.contentDocument.addEventListener('pointerup',tap,true)}catch(e){}}
     f.addEventListener('load',on);on()})}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',frames);else frames();
-  addEventListener('resize',function(e){if(shown&&e.isTrusted)requestAnimationFrame(function(){side();fit()})});
+  addEventListener('resize',function(e){if(shown&&e.isTrusted)requestAnimationFrame(function(){place();fit()})});
   api();
 })();
