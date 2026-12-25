@@ -11,6 +11,7 @@ G = json.load(open(gfile))
 TODAY = datetime.date.today().isoformat()
 
 CATS = [  # key, title, emoji (order on the page; finished festivals last)
+ ('games', 'Game videos & how to play', '🎮'),
  ('albums', 'Albums & jukeboxes', '🎶'),
  ('ayyappa', 'Swami Ayyappa', '🛕'),
  ('weekday', 'Weekday devotional songs', '🌼'),
