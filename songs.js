@@ -18,10 +18,10 @@
    '#ayMini a{color:#ffd35a;text-decoration:none;white-space:nowrap}#ayMini button{all:unset;cursor:pointer;text-align:center;min-width:34px;line-height:34px;border-radius:10px;background:#ffffff1f}'+
    '@media(max-width:759px){#ayMini{left:0;right:0;bottom:0;width:100%;height:200px;border:0;border-radius:0;display:flex;flex-direction:row-reverse;align-items:stretch}'+
    '#ayMini .v{width:240px;height:200px;flex:none}#ayMini .bar{flex:1;min-width:0;background:none;flex-wrap:wrap;align-content:center;gap:8px;padding:6px 10px}#ayMini .bar span{flex:1 1 100%;white-space:normal}'+
-   'body.wsong .rta-frame{height:calc(100vh - 200px)!important;height:calc(100dvh - 200px)!important;min-height:0!important}'+
-   'body.wsong{padding-bottom:200px!important}body.wsong .wow-top{display:none!important}body.wsong .dk-beat{bottom:208px!important}'+
-   'html.w2 body.wsong{padding-bottom:0!important}html.w2 body.wsong #ayMini.dock{position:relative;height:200px}html.w2 body.wsong .wrap{height:calc(100svh - 200px)!important}'+
-   'html.w2 body.wsong .w2-dim,html.w2 body.wsong .w2-scr{bottom:200px}html.w2 body.wsong .w2-sheet:not(.w2-end){max-height:calc(100svh - 212px)}}';
+   'html.wsong body .rta-frame{height:calc(100vh - 200px)!important;height:calc(100dvh - 200px)!important;min-height:0!important}'+
+   'html.wsong body{padding-bottom:200px!important}html.wsong body .wow-top{display:none!important}html.wsong body .dk-beat{bottom:208px!important}'+
+   'html.w2.wsong body{padding-bottom:0!important}html.w2.wsong body #ayMini.dock{position:relative;height:200px}html.w2.wsong body .wrap{height:calc(100svh - 200px)!important}'+
+   'html.w2.wsong body .w2-dim,html.w2.wsong body .w2-scr{bottom:200px}html.w2.wsong body .w2-sheet:not(.w2-end){max-height:calc(100svh - 212px)}}';
   document.head.appendChild(css);
 
   /* phones: shrink the game board just enough that it ends above the video */
@@ -41,11 +41,11 @@
     d.innerHTML='<div class="bar"><span>♪ '+L[0]+'</span><a target="_blank" rel="noopener" href="https://www.youtube.com/playlist?list='+LIST+'">'+L[1]+'</a><button type="button" aria-label="Mute the song">🔊</button><button type="button" aria-label="Close the song">✕</button></div><div class="v"><div></div></div>';
     var wrap=document.querySelector('main.wrap');
     if(innerWidth<760&&wrap&&document.documentElement.classList.contains('w2'))wrap.parentNode.insertBefore(d,wrap.nextSibling);else document.body.appendChild(d);
-    document.body.classList.add('wsong');
+    document.documentElement.classList.add('wsong');
     quiet();
     var b=d.querySelectorAll('button');
     b[0].onclick=function(){muted=!muted;this.textContent=muted?'🔇':'🔊';try{muted?p.mute():p.unMute()}catch(e){}};
-    b[1].onclick=function(){try{p.destroy()}catch(e){}p=null;d.remove();document.body.classList.remove('wsong');shown=false;fit();done=true;dispatchEvent(new Event('resize'))};
+    b[1].onclick=function(){try{p.destroy()}catch(e){}p=null;d.remove();document.documentElement.classList.remove('wsong');shown=false;fit();done=true;dispatchEvent(new Event('resize'))};
     var key='ay-len-'+LIST,len=get(key)||6,at=next%len;
     ready(function(){
       p=new YT.Player(d.querySelector('.v div'),{width:'100%',height:'100%',playerVars:{playsinline:1,rel:0},events:{
