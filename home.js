@@ -27,14 +27,14 @@ function gods(){
    {id:'shiva',short:'Shiva',name:'Shiva',img:thumb('GYXA58mC2eY'),
     lists:[list('Nirvana Shatakam · ಕನ್ನಡ','PLdBDtboXXLS4','QFOsaW-UNp0'),list('निर्वाण षट्कम् · हिंदी','PLLVIblVf8-FM','GWjqwkBmFNQ')],
     songs:[one('ಸೋಮವಾರ ಆಲ್ಬಮ್ · 33 min','8RlF52-tFfc'),one('ಶಿವನ ನೆನೆದರೆ ಸಾಕು','GYXA58mC2eY'),one('ನಿನ್ನ ದಾಸನ ದಾಸ','3Vg2gr8Mqb4'),one('ಮನದ ದೀಪ','CbsAOtDOtPY'),one('ಬಡವ ನಾನು','3W0zNB8riss'),one('ಲಾಲಿ ಶಿವ ಶಂಕರ','ICloeJXS724'),one('ಗಂಗಾಧರ ದರ್ಶನ','25h0mj5Wdao'),one('ನಂದಿ ಹರ ಹರ','vhL1FzIB79c'),one('ನೀಲಕಂಠ','44u1y1vcOYY'),one('ಬಿಲ್ವದಳ','-F1unHWr4nY'),one('ಅಮ್ಮನ ಕಾರ್ತೀಕ ದೀಪ','q8FNozE3FK4')]},
-   {id:'lakshmi',short:'Lakshmi',name:'Lakshmi',img:thumb('xNETKuFW1As'),
+   {id:'lakshmi',short:'Lakshmi',name:'Lakshmi',img:thumb('gBK-SGv_CkM'),
     lists:[list('Lakshmi bhajans · Deepavali','PLY-WJTm-aVW4','Cf-DJ1Z4EKQ'),list('Friday Shloka','PLGNRrK2rymHs','JSKJcQuO9kM')],
-    songs:[one('ಶುಕ್ರವಾರ ಆಲ್ಬಮ್ · 28 min','gBK-SGv_CkM'),one('ಬಾರಮ್ಮ ಮಹಾಲಕ್ಷ್ಮಿ','Fm-4HHolSXM'),one('ಮನೆಗೆ ಬಾ ಮಹಾಲಕ್ಷ್ಮಿ','xNETKuFW1As'),one('108 नाम · हिंदी','0XkpE5ACYj8'),one('108 ನಾಮ · ಕನ್ನಡ','YE4N82lUPqE'),one('ಬೆಳಗಲಿ ದೀಪ','se41d3jmqw8'),one('कमलमुखि','Uv1SA1I2LnE')]},
+    songs:[one('ಶುಕ್ರವಾರ ಆಲ್ಬಮ್ · 28 min','gBK-SGv_CkM'),one('108 नाम · हिंदी','0XkpE5ACYj8'),one('108 ನಾಮ · ಕನ್ನಡ','YE4N82lUPqE'),one('ಬೆಳಗಲಿ ದೀಪ','se41d3jmqw8'),one('कमलमुखि','Uv1SA1I2LnE')]},
    {id:'rayaru',short:'Raghavendra',name:'Raghavendra Swamy',img:thumb('a-5hjabDZL4'),
     lists:[list('Thursday albums','PLWU_uC_yePV4','TSU16s7iZzI')],
-    songs:[one('ರಾಯರ ಹಾಡುಗಳು · 7 songs','a-5hjabDZL4'),one('ಕರೆದರೆ ಬರುವ ಕಲ್ಪವೃಕ್ಷ','TSU16s7iZzI'),one('ತುಂಗಾ ತೀರದಲಿ','xi0DB0SVU-8'),one('ಕೈ ಬಿಡಬೇಡ ಗುರುವೇ','JaHw5hV_xnA'),one('ಸಿಹಿ ಸಿಹಿ ಪ್ರಸಾದ','ICiYmj_15gw')]},
+    songs:[one('ರಾಯರ ಹಾಡುಗಳು · 7 songs','a-5hjabDZL4'),one('ಕರೆದರೆ ಬರುವ ಕಲ್ಪವೃಕ್ಷ','TSU16s7iZzI'),one('ಸಿಹಿ ಸಿಹಿ ಪ್ರಸಾದ','ICiYmj_15gw')]},
    {id:'sai',short:'Sai Baba',name:'Shirdi Sai Baba',img:thumb('vVYSq8Ba7MY'),lists:[],
-    songs:[one('ಸಾಯಿ ನಾಮವೇ ನೆರಳು','vVYSq8Ba7MY'),one('ಸಾಯಿ ಆರತಿ ಬೆಳಗೋಣ','FEdhATbMTPc'),one('ಶಿರಡಿ ಸಾಯಿ ಬಾರೋ','lr4KwYs6Yig')]},
+    songs:[one('ಸಾಯಿ ನಾಮವೇ ನೆರಳು','vVYSq8Ba7MY'),one('ಗುರುವಾರ ಆಲ್ಬಮ್ · 17 min','Ulws2s0CPzk')]},
    {id:'hanuman',short:'Hanuman',name:'Hanuman',img:thumb('sM-DwoOoXHo'),lists:[],
     songs:[one('ಮಂಗಳವಾರ ಆಲ್ಬಮ್ · 21 min','NWbZz36-0Pc'),one('ಜಯ ಹನುಮಂತ','sM-DwoOoXHo'),one('ಹನುಮಾನ್ ಚಾಲೀಸಾ · ಅರ್ಥ ಸಹಿತ 1','X6mSM-5z9p4')]},
    {id:'ganesha',short:'Ganesha',name:'Ganesha',img:thumb('r9jLG_E8MHY'),lists:[],songs:[one('ಕಡಲ ತೀರದ ಗಣಪ','r9jLG_E8MHY')]},
@@ -45,8 +45,9 @@ function gods(){
    {id:'saints',short:'Saints',name:'Saints’ songs',img:thumb('m6Vml3Vmbak'),
     lists:[list('ದಾಸರ ಪದಗಳು · Dasa songs','PLEmkD0GYQomg','se41d3jmqw8')],
     songs:[one('ಆಚಾರವಿಲ್ಲದ ನಾಲಿಗೆ · Purandara Dasa','m6Vml3Vmbak'),one('ಕಳಬೇಡ ಕೊಲಬೇಡ · Basavanna','HI6SFdi_Rfk'),one('ಏಕೆ ಮನವೇ · Gita song','GvV_FnnKU2M')]},
-   {id:'week',short:'All weekdays',name:'Weekday songs',img:thumb('FEdhATbMTPc'),
-    lists:[list('A god for each day · ಕನ್ನಡ','PLPyA8deMXko8','vVYSq8Ba7MY')],songs:[]}
+   {id:'week',short:'All weekdays',name:'Weekday songs',img:thumb('YmBxjjq_Olg'),
+    lists:[list('A god for each day · ಕನ್ನಡ','PLPyA8deMXko8','vVYSq8Ba7MY')],
+    songs:[one('ಭಾನುವಾರ · ಮೂಡಣದ ಬೆಳಕೇ (Surya)','YmBxjjq_Olg')]}
   ];
 }
 const heart={id:'heart',name:'Songs of the heart',what:'Kannada bhavageethe and Hindi songs of love and memory.',
