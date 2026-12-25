@@ -65,17 +65,17 @@ function songBlock(s){
   const rows=albums.map(([t,key])=>`<div class="al"><button type="button" class="st" data-q="${key}"><i aria-hidden="true">▶</i>${t.name}</button>${t.list?`<a class="yt" href="https://www.youtube.com/watch?v=${t.first}&list=${t.list}" target="_blank" rel="noopener">${/stor|ಕಥೆ|कहानि|thought/i.test(t.name)?'Play all on YouTube':'Play all songs on YouTube'}</a>`:''}</div>`).join('');
   const many=singles.length>8;
   const pills=singles.map(([t,key],i)=>`<button type="button" class="st${many&&i>5?' more':''}" data-q="${key}"><i aria-hidden="true">▶</i>${t.name}</button>`).join('');
-  return `<div class="set-part"><h4>${s.id==='thought'?'Videos':'Songs'} <small>tap a name and it keeps playing here</small></h4><div class="albums">${rows}</div>${singles.length?`<div class="tabs">${pills}${many?`<button type="button" class="st toggle" data-more>Show all ${singles.length} songs</button>`:''}</div>`:''}</div>`;
+  return `<div class="set-part songs"><h4>${s.id==='thought'?'Videos':'Songs'} <small>tap a name and it keeps playing here</small></h4><div class="albums">${rows}</div>${singles.length?`<div class="tabs">${pills}${many?`<button type="button" class="st toggle" data-more>Show all ${singles.length} songs</button>`:''}</div>`:''}</div>`;
 }
 function gameBlock(s){
   if(!s.games.length)return '';
   const n=s.games.length;
-  return `<div class="set-part"><h4>Games <small>${n} game${n>1?'s':''}${n>3?' · swipe to see all':''}${s.soon?` · ${s.soon} more coming`:''}</small></h4><div class="gstrip">${s.games.map(g=>
+  return `<div class="set-part games"><h4>Games <small>${n} game${n>1?'s':''}${n>3?'<span class="swipe"> · swipe to see all</span>':''}${s.soon?` · ${s.soon} more coming`:''}</small></h4><div class="gstrip">${s.games.map(g=>
     `<a class="gi" href="${g.href}"><img src="${g.img}" alt="" loading="lazy"><b>${g.name}</b><small>${g.kind||KIND[g.id]||(g.cat==='vedicmaths'?'Maths game':g.cat==='scamalert'?'Detective game':'Game')}</small></a>`).join('')}</div></div>`;
 }
 function setCard(s){
   const head=`<span class="set-pic"><img src="${s.img}" alt="" loading="lazy" style="object-position:${s.pos}"></span>`;
-  return `<article class="set" id="set-${s.id}">${s.href?`<a href="${s.href}" aria-label="${s.name}">${head}</a>`:head}
+  return `<article class="set${s.tabs.length?'':s.games.length?' nosongs':' bare'}" id="set-${s.id}">${s.href?`<a href="${s.href}" aria-label="${s.name}">${head}</a>`:head}
     <div class="set-head"><div><h3>${s.name}</h3><p>${s.what}</p></div>${s.href?`<a class="btn" href="${s.href}">${s.open}</a>`:''}</div>
     ${songBlock(s)}${gameBlock(s)}</article>`;
 }
@@ -89,7 +89,8 @@ home=function(){
   const cont=V.querySelector('.cont'), ads=[...V.querySelectorAll('.xad2')], tail=[...V.querySelectorAll('.hero,.worlds')];
   const S=sets(), now=S.filter(s=>!s.past), past=S.filter(s=>s.past), soon=SECTIONS.filter(x=>!x.open).map(x=>`<span>${x.name}</span>`).join('');
   V.innerHTML=`<section id="games" class="sets">
-    <div class="sets-h"><div><span class="eyebrow">Free · No sign-up · English, हिंदी, ಕನ್ನಡ</span><h2>Open a world of wonder</h2><p class="lede">Choose a set. Play its songs, then its games.</p></div>
+    <div class="sets-h"><span class="eyebrow">Songs · Stories · Games</span><h2>Open a world of wonder</h2><p class="lede">Choose a set. Play its songs, then its games.</p>
+      <p class="truth">Games free to play · Books sold separately · English, हिंदी, ಕನ್ನಡ</p>
       <button type="button" class="btn ghost" id="surprise">🎲 Surprise me</button></div>
     <nav class="jump" aria-label="Jump to a set">${now.map(s=>`<button type="button" data-go="set-${s.id}">${s.short}</button>`).join('')}<button type="button" data-go="past">Past festivals</button></nav>
     <div class="set-list">${now.map(setCard).join('')}</div>

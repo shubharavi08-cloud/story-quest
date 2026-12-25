@@ -105,7 +105,7 @@ PAGE_CSS = r"""
 body{margin:0;color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;
   background:radial-gradient(1200px 500px at 10% -10%,#3b2a85 0,transparent 60%),radial-gradient(900px 500px at 110% 10%,#5a1f5c 0,transparent 55%),var(--night)}
 a{color:var(--flame)}
-.wrap{max-width:1180px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px)) 60px}
+.wrap{max-width:1500px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px)) 60px}
 h1{font:800 clamp(32px,6vw,56px)/1.05 var(--display);margin:22px 0 8px} h1 span{background:linear-gradient(90deg,#ffd35a,#f6a723,#ff7aa8);-webkit-background-clip:text;background-clip:text;color:transparent}
 h2{font:800 clamp(26px,4vw,36px)/1.1 var(--display);margin:40px 0 6px;color:var(--marigold);scroll-margin-top:64px}
 .lede{color:var(--muted);margin:0 0 12px;max-width:62ch;font-size:1.1rem}
@@ -155,9 +155,11 @@ html_out = f"""<!doctype html>
 <link rel="preconnect" href="https://i.ytimg.com">
 <style>{PAGE_CSS}{CSS}</style>
 <script type="application/ld+json">{ld}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;500;600;700;800&family=Noto+Serif+Devanagari:wght@500&family=Noto+Serif+Kannada:wght@500&family=Noto+Sans+Kannada:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="top.css?v=1">
 </head>
 <body>
-<a class="wow-top" href="index.html" aria-label="World of Wonders home"><img src="img/wow_banner.jpg?v=2" alt="World of Wonders · Music · Stories · Creation · Inspiration"></a>
+<a class="wow-top crest" href="index.html" aria-label="World of Wonders home"><img src="img/wow_logo_512.png" alt="" width="136" height="136"><span><b>World of Wonders</b><small>Music · Stories · Creation · Inspiration</small></span></a>
 <div class="wrap">
 {chr(10).join(parts)}
 </div>

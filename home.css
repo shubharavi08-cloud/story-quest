@@ -1,8 +1,5 @@
 /* World of Wonders home page: same colours as before, one equal card for each set */
-.wow-top img{border-radius:14px;box-shadow:0 0 0 1px #ffd35a88,0 14px 30px -18px #000}
 .sets{display:flex;flex-direction:column;gap:16px;scroll-margin-top:10px}
-.sets-h{display:flex;gap:14px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
-.sets-h h2{font-size:clamp(28px,5vw,44px);margin:2px 0 0}.sets-h .lede{margin:4px 0 0}
 .jump{display:flex;gap:8px;flex-wrap:wrap}
 .jump button{font:700 14px var(--body);color:var(--ink);background:var(--night-2);border:1px solid #ffd35a55;border-radius:999px;padding:6px 14px;cursor:pointer}
 .set-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:20px;align-items:start}
@@ -44,5 +41,46 @@ body.wp-on{padding-bottom:280px}
 .al .st{border:0;background:transparent;padding:4px 4px;flex:1 1 150px;justify-content:flex-start}
 .al .st.on{box-shadow:0 0 0 2px var(--flame)}
 .yt{font:700 13px var(--body);color:#fff;background:#d11f26;border-radius:999px;padding:6px 12px;text-decoration:none;white-space:nowrap}
-@media (min-width:720px){.set-list{grid-template-columns:minmax(0,1fr)!important;max-width:760px;margin-left:auto;margin-right:auto}}
-.past-h{margin:34px auto 14px;max-width:760px;text-align:center;scroll-margin-top:12px}.past-h h3{margin:0;font-size:24px}.past-h p{margin:2px 0 0;color:var(--muted)}
+.past-h{margin:34px auto 14px;text-align:center;scroll-margin-top:12px}.past-h h3{margin:0;font-size:24px}.past-h p{margin:2px 0 0;color:var(--muted)}
+.wow-top.crest{margin:0 calc(-1*max(16px,env(safe-area-inset-right,0px))) 0 calc(-1*max(16px,env(safe-area-inset-left,0px)))}
+.sets-h{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:14px 0 4px}
+.sets-h h2{display:flex;align-items:center;justify-content:center;gap:18px;width:100%;font-size:clamp(32px,5.4vw,66px);line-height:1.1;color:var(--flame);margin:0;text-shadow:0 3px 12px #0008}
+.sets-h h2::before,.sets-h h2::after{content:"";height:1px;flex:1;max-width:190px;background:linear-gradient(90deg,transparent,#e8b64c)}
+.sets-h h2::after{transform:scaleX(-1)}
+.sets-h .lede{margin:0;font-size:18px}
+.truth{margin:0;font:600 14px var(--body);color:var(--ink);border:1px solid #ffd35a55;border-radius:999px;padding:5px 16px}
+.sets-h .btn{margin-top:6px}
+.jump{justify-content:center}
+.set-list{grid-template-columns:minmax(0,1fr)}
+@media (max-width:520px){.sets-h h2::before,.sets-h h2::after{display:none}.truth{border-radius:14px}}
+/* laptops: use the whole width; each set is one wide card: picture, then songs beside it, games across the bottom */
+@media (min-width:1000px){
+body{padding-left:32px;padding-right:32px}
+.wow-top.crest{margin:0 -32px}
+.wrap{max-width:1500px;width:100%;margin-left:auto;margin-right:auto}
+.set{display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr);grid-template-rows:auto 1fr auto;grid-template-areas:"pic head" "pic songs" "games games"}
+.set>a:first-child,.set>.set-pic{grid-area:pic;position:relative;min-height:340px}
+.set>a:first-child .set-pic,.set>.set-pic{aspect-ratio:auto}
+.set>a:first-child .set-pic{position:absolute;inset:0}
+.set>.set-pic{position:relative}
+.set>.set-pic img,.set>a:first-child .set-pic img{position:absolute;inset:0}
+.set-head{grid-area:head;padding:22px 24px 6px}
+.set-head h3{font-size:36px}
+.set-head p{font-size:18px}
+.set .set-head .btn{font-size:16px;padding:9px 22px}
+.set-part{padding:12px 24px 18px}
+.set-part.songs{grid-area:songs;align-self:start}
+.set-part.games{grid-area:games}
+.set-part h4{font-size:21px}
+.albums{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr))}
+.st{font-size:15px}
+.gstrip{flex-wrap:wrap;overflow:visible;gap:18px 16px}
+.gi{flex-basis:112px}
+.gi img{width:112px;height:112px}
+.swipe{display:none}
+.set.nosongs .set-part.games{grid-area:songs}
+.set.nosongs>a:first-child,.set.nosongs>.set-pic,.set.bare>a:first-child,.set.bare>.set-pic{min-height:300px}
+.set.bare .set-head{grid-row:1/3;align-self:center}
+.bar{justify-content:center;gap:16px}
+}
+@media (max-width:520px){.bar{gap:8px;flex-wrap:nowrap}.bar .btn,.bar .music{padding:8px 13px;font-size:14.5px;white-space:nowrap}}

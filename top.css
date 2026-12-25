@@ -1,0 +1,10 @@
+/* World of Wonders: finer type and the crest header, shared by the home page and Everything */
+:root{--display:"Marcellus","Noto Serif Devanagari","Noto Serif Kannada",Georgia,serif;--body:"Figtree","Mukta","Noto Sans Kannada",system-ui,sans-serif;--lb-font:var(--display);--lb-body:var(--body)}
+h1,h2,h3{font-weight:400;letter-spacing:.01em}
+.wow-top.crest{display:flex;align-items:center;justify-content:center;gap:clamp(12px,2vw,28px);min-height:clamp(128px,17vw,232px);padding:18px 16px;line-height:1.15;text-decoration:none;color:#fdf3dc;border-bottom:2px solid #e8b64c;
+  background:linear-gradient(90deg,rgba(20,14,50,.55),rgba(20,14,50,.86) 50%,rgba(20,14,50,.55)),url(img/S21_diya_night_fly.jpg) center 38%/cover;box-shadow:0 14px 30px -20px #000}
+.wow-top.crest img{width:clamp(72px,10vw,136px);height:clamp(72px,10vw,136px);max-width:none;margin:0;flex:none;border-radius:50%;box-shadow:0 0 0 2px #ffdc8a,0 0 0 6px rgba(20,14,50,.6),0 0 0 7px rgba(255,220,138,.55),0 0 34px rgba(255,200,90,.45)}
+.wow-top.crest span{display:block;min-width:0}
+.wow-top.crest b{display:block;font:400 clamp(30px,6vw,78px)/1.05 var(--display);letter-spacing:.015em;color:#ffdc8a;background:linear-gradient(180deg,#fff3c8 10%,#ffd66b 55%,#d99a32);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 6px #000a)}
+.wow-top.crest small{display:block;margin-top:8px;font:600 clamp(10px,1.3vw,15px)/1.5 var(--body);letter-spacing:.24em;text-transform:uppercase;color:#f3e6c4;text-shadow:0 2px 4px #000}
+.jump a,.chip{font-family:var(--body)}
