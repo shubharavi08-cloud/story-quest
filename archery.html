@@ -199,10 +199,10 @@ function keepBest(key,n,v){let b={};try{b=JSON.parse(localStorage.getItem(key)||
 const A={},P_='img/archery/';['bow','arrow','rock','rock2','fire','water','shield','sh_rock','sh_fire','sh_water','rail','naraka','smoke'].forEach(n=>A[n]=IMG(P_+n+'.webp'));
 A.w0=IMG('img/light-after-darkness/wx0.webp');A.w1=IMG('img/light-after-darkness/wx1.webp');A.w2=IMG('img/light-after-darkness/wx2.webp');A.post=IMG('img/light-after-darkness/post2.webp');A.lamp=IMG('img/lamp-of-dharma/diya.webp');A.heart=IMG('img/climb/heart.webp');A.hand=IMG('img/lagori/hand.webp');A.petals=IMG('img/lagori/petals.webp');
 const BGS=[1,2,3,4].map(i=>IMG(P_+'bg'+i+'.jpg')),TI=['rock','fire','water'],COL=['226,206,255','255,150,50','120,220,255'],GRAV=520,NLV=15,PER=4;
-let BY=690,YT=620;
-function layout(){const r=DK.fit(cv);W=r.W;H=r.H;DPR=r.D;U=Math.min(W/390,(H-58)/690);BY=H-152*U;YT=(BY-62)/U}
+let BY=690,WALLTOP=620;
+function layout(){const r=DK.fit(cv);W=r.W;H=r.H;DPR=r.D;U=Math.min(W/390,(H-58)/690);BY=H-152*U;WALLTOP=(BY-62)/U}
 addEventListener('resize',()=>{if(cv.isConnected)layout()});
-const X_=x=>W/2+x*U,Y_=y=>BY-y*U,FY_=f=>222+f*(YT-222-54); /* f: 0 = lowest wall, 1 = highest */
+const X_=x=>W/2+x*U,Y_=y=>BY-y*U,FY_=f=>222+f*(WALLTOP-222-54); /* f: 0 = lowest wall, 1 = highest */
 /* k 0 rock 1 fire 2 water · x, f place · r size · ax ay move · sp speed · c carries a shield in front · s splits in two · o shields that go round · th throws fire
    w walls with a gap: f height, g gap, a sway, sp · l lamps x,f · wind · n arrows · m misses allowed for star 2 · b bull's eyes for star 3 (l = all lamps) */
 const LV=[
@@ -357,7 +357,7 @@ function drawBow(){const v=tip0(0),a=G.aim,p=G.pull,X=W/2,tw=G.twang>0?Math.sin(
  if(G.lit)for(let i=0;i<9;i++){const x=W*(.07+.86*i/8),y=ry+13*U;pic(A.lamp,x,y,38*U);if(i<G.lit){glow(cx,x,y-14*U,44*U,'255,196,90',.8);flame(x,y-7*U,34*U,i*1.7)}}
  /* arrows left, in the corner of the rail */
  }
-function drawAim(){if(!canAim())return;const v=G.drag?launch(G.drag):G.kT>0?vel(G.kA||0,G.kP==null?.75:G.kP):null;if(v&&v.pw>.12){const p=tip0(v.a),T=G.l.dots*(.55+.45*v.pw)*(YT/620),n=13;for(let k=1;k<=n;k++){const s=T*k/n,x=p[0]+v.vx*s+.5*(G.l.wind||0)*s*s,y=p[1]+v.vy*s-.5*GRAV*s*s,q=((k/n)+G.el*.9)%1;cx.globalAlpha=1-k/n*.75;cx.fillStyle='rgba(60,16,70,.55)';cx.beginPath();cx.arc(X_(x),Y_(y),(6.6-3*k/n)*U,0,6.283);cx.fill();cx.fillStyle=k===1||q>.86?'#ffffff':'#ffe48a';cx.beginPath();cx.arc(X_(x),Y_(y),(4.8-2.4*k/n)*U,0,6.283);cx.fill()}cx.globalAlpha=1}
+function drawAim(){if(!canAim())return;const v=G.drag?launch(G.drag):G.kT>0?vel(G.kA||0,G.kP==null?.75:G.kP):null;if(v&&v.pw>.12){const p=tip0(v.a),T=G.l.dots*(.55+.45*v.pw)*(WALLTOP/620),n=13;for(let k=1;k<=n;k++){const s=T*k/n,x=p[0]+v.vx*s+.5*(G.l.wind||0)*s*s,y=p[1]+v.vy*s-.5*GRAV*s*s,q=((k/n)+G.el*.9)%1;cx.globalAlpha=1-k/n*.75;cx.fillStyle='rgba(60,16,70,.55)';cx.beginPath();cx.arc(X_(x),Y_(y),(6.6-3*k/n)*U,0,6.283);cx.fill();cx.fillStyle=k===1||q>.86?'#ffffff':'#ffe48a';cx.beginPath();cx.arc(X_(x),Y_(y),(4.8-2.4*k/n)*U,0,6.283);cx.fill()}cx.globalAlpha=1}
  if(G.drag){const d=G.drag,R=30*U;cx.lineWidth=7*U;cx.lineCap='round';cx.strokeStyle='rgba(40,12,60,.5)';cx.beginPath();cx.arc(d.x,d.y,R,0,6.283);cx.stroke();cx.strokeStyle=`hsl(${52-G.pull*44},100%,60%)`;cx.beginPath();cx.arc(d.x,d.y,R,-Math.PI/2,-Math.PI/2+G.pull*6.283);cx.stroke()}
 }
 function drawHand(){if(!canAim()||G.drag)return;if(G.idle>(G.lv===1&&!G.streak?0:5)&&!(G.kT>0)){const q=(G.idle*.62)%1,k=q<.2?0:q<.7?io((q-.2)/.5):1,a=q>.88?1-(q-.88)/.12:cl(q*8);G.pull=Math.max(G.pull,k*.8*a);pic(A.hand,W/2+64*U,H-190*U+k*92*U,48*U,-.15,a,.3,.05)}}

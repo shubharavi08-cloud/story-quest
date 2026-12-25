@@ -192,8 +192,8 @@ function doneKey(k){try{const p=JSON.parse(localStorage.getItem('storyquest')||'
 function keepBest(key,n,v){let b={};try{b=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch(e){}b[n]=Math.max(b[n]||0,v);try{localStorage.setItem(key,JSON.stringify(b))}catch(e){}return Object.values(b).reduce((a,c)=>a+(+c||0),0)}
 /* ---------- v2: a golden lotus bowl, shining drops, 15 levels on a map (img/catch-drops) ---------- */
 const A={},P_='img/catch-drops/';['vessel','drop','gold','hibi','ember','kali','rakta','rakta2','storm'].forEach(n=>A[n]=IMG(P_+n+'.webp'));A.lamp=IMG('img/lamp-of-dharma/diya.webp');A.hand=IMG('img/lagori/hand.webp');A.petals=IMG('img/lagori/petals.webp');A.mauna=IMG('img/cast/mauna_fly.webp');A.puff=IMG('img/climb/puff1.webp');
-const BGS=[1,2,3].map(i=>IMG(P_+'bg'+i+'.jpg')),NLV=15,PER=5,MAXC=6,CY=92,KH=268,MY=136;let GY=750,YT=640,HW=195;
-function layout(){const r=DK.fit(cv);W=r.W;H=r.H;DPR=r.D;U=Math.min(W/390,(H-58)/690);GY=H-96*U;YT=(GY-60)/U;HW=Math.min(W/2/U,225)}
+const BGS=[1,2,3].map(i=>IMG(P_+'bg'+i+'.jpg')),NLV=15,PER=5,MAXC=6,CY=92,KH=268,MY=136;let GY=750,SKYTOP=640,HW=195;
+function layout(){const r=DK.fit(cv);W=r.W;H=r.H;DPR=r.D;U=Math.min(W/390,(H-58)/690);GY=H-96*U;SKYTOP=(GY-60)/U;HW=Math.min(W/2/U,225)}
 addEventListener('resize',()=>{if(cv.isConnected)layout()});
 const X_=x=>W/2+x*U,Y_=y=>GY-y*U;
 /* n drops · iv seconds between them · g fall · gold, hib, emb, split, zig: chances · thr a clone throws every so many seconds · wind · burst drops at once · dark night · m clones allowed for star 2 · c streak for star 3 */
@@ -255,7 +255,7 @@ cv.addEventListener('pointermove',e=>{if(!live())return;const x=posX(e);let i=pt
 ['pointerup','pointercancel'].forEach(k=>cv.addEventListener(k,e=>{delete ptr[e.pointerId]}));
 const keys={};addEventListener('keydown',e=>{const k=e.key.toLowerCase();keys[k]=1;if(live()&&(k==='arrowleft'||k==='arrowright')){e.preventDefault();G.touched=1}});addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=0});addEventListener('blur',()=>{for(const k in keys)keys[k]=0});
 /* ---------- falling things ---------- */
-const rakX=e=>Math.sin(e*(G.l.fury?.75:.5)+.6)*(HW-104),rakY=()=>YT-100,bowlR=p=>44+22*(p.w-1);
+const rakX=e=>Math.sin(e*(G.l.fury?.75:.5)+.6)*(HW-104),rakY=()=>SKYTOP-100,bowlR=p=>44+22*(p.w-1);
 const wall=()=>HW-26;
 function stepD(d,h){d.t+=h;d.vy-=G.l.g*h;if(G.l.wind)d.vx+=G.l.wind*h;d.x+=(d.vx+(d.zig?Math.cos(d.t*3.1+d.ph)*105:0))*h;d.y+=d.vy*h;const w=wall();if(d.x<-w){d.x=-w;d.vx=Math.abs(d.vx)*.8;if(d.zig)d.ph+=0}if(d.x>w){d.x=w;d.vx=-Math.abs(d.vx)*.8}}
 function land(d){const q={...d};let t=0;while((q.y>CY||q.vy>0)&&t<9){stepD(q,1/60);t+=1/60}return{x:q.x,t:t+G.el}}
@@ -323,7 +323,7 @@ function draw(){if(!G)return;cx.save();if(G.shake>0)cx.translate(Math.sin(G.el*7
  for(const d of G.drops)drawMark(d);G.pl.forEach((p,i)=>i?drawMauna(p):drawKali(p));G.pl.forEach(drawVessel);drawLamps();for(const d of G.drops)drawThing(d);
  if(!G.touched&&G.lv<=2&&!G.over){const q=Math.sin(G.el*2.2);pic(A.hand,W/2+q*92*U+(G.players===2?-95*U:0),Y_(14),50*U,-.12,1,.3,.05)}
  if(G.sweep){const k=G.sweep/1.3,x=-W*.4+k*W*1.8,g=cx.createLinearGradient(x-160*U,0,x+160*U,0);g.addColorStop(0,'rgba(255,240,200,0)');g.addColorStop(.5,'rgba(255,240,200,.6)');g.addColorStop(1,'rgba(255,240,200,0)');cx.fillStyle=g;cx.fillRect(0,0,W,H)}
- drawFx();drawWords();if(G.flash>0){cx.fillStyle=`rgba(255,240,200,${G.flash*.4})`;cx.fillRect(-20,-20,W+40,H+40)}drawWindPill();cx.restore();if(!G.over)drawMsg(Y_(YT-208)+6)}
+ drawFx();drawWords();if(G.flash>0){cx.fillStyle=`rgba(255,240,200,${G.flash*.4})`;cx.fillRect(-20,-20,W+40,H+40)}drawWindPill();cx.restore();if(!G.over)drawMsg(Y_(SKYTOP-208)+6)}
 let last=0;function loop(now){const dt=Math.min(.05,(now-last)/1000||0);last=now;if(G){update(dt);draw()}requestAnimationFrame(loop)}
 /* ---------- screens and map ---------- */
 function renderScore(){const h=$('#score');if(!G){h.innerHTML='';return}const left=Math.max(0,G.l.n-G.spawned),st='<img src="img/lagori/ic_star.webp" alt="">',d=`<span><img src="${P_}drop.webp" alt=""><b>${left}</b></span>`,s=G.players===1?d+`<span>${st}<b>${G.scores[0]}</b></span>`:d+`<span><img src="${P_}vessel.webp" alt="${t('kali')}"><b>${G.scores[0]}</b></span><span><img src="img/chowka-bhara/h_mauna.webp" alt="${t('p2')}" style="border-radius:50%"><b>${G.scores[1]}</b></span>`;if(h._s!==s){h._s=s;h.innerHTML=s}}

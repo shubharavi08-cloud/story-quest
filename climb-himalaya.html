@@ -232,11 +232,11 @@ const L={
 };
 
 /* ---------- images ---------- */
-const T=DK.t,$=s=>document.querySelector(s),YT='T96jKddkIhw';
+const T=DK.t,$=s=>document.querySelector(s),ARTID='T96jKddkIhw';
 const IMG=n=>{const i=new Image();i.src=n;return i};
 const POSE={};['jump','caught','confused','eat','sneaky','runaway'].forEach(n=>POSE[n]=IMG('img/cast/chintu_'+n+'.webp'));const OWL=IMG('img/cast/mauna_fly.webp');
 const A={};['rk1a','rk1b','rk1c','rock1','rock2','rock3','rk3a','rk3b','rk4a','rk4b','ice1','ice2','wood','camp','summit','lotus','drum','cloud','snowball','icicle','banana','bell','shelf','goal','wave','heart','star','star0','n1','n2','n3','n4','nl','puff1','puff2','pine'].forEach(n=>A[n]=IMG('img/climb/'+n+'.webp'));[1,2,3,4].forEach(n=>A['bg'+n]=IMG('img/climb/bg'+n+'.jpg'));
-let MAA=null;DK.art(YT).then(a=>{MAA=a;typeof mapDirty==='function'&&mapDirty()});
+let MAA=null;DK.art(ARTID).then(a=>{MAA=a;typeof mapDirty==='function'&&mapDirty()});
 /* ---------- canvas ---------- */
 const cv=$('#st'),cx=cv.getContext('2d');let W=800,H=600,DPR=1,PW=420,K=1,OX=0,SAFE=60;
 function layout(){const r=cv.getBoundingClientRect();DPR=Math.min(2,window.devicePixelRatio||1);W=Math.max(300,r.width);H=Math.max(380,r.height);cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);
@@ -543,11 +543,11 @@ function winSheet(){const g=G,n=g.n,run=1|(g.lotus>=g.c.need?2:0)|(g.falls?0:4),
 function loseSheet(){const g=G,n=g.n;PR.cur=n;save();const d=endSheet({w:g.world,pose:'confused',title:T(g.pct>=60?X.lose:X.lose2),text:T(X.loseP)(g.pct),g,btn:`<button type="button" class="w2-play nx">${T(X.retry)}</button><button type="button" class="w2-ghost mp">${T(X.map)}</button>`});d.dataset.lose=n;click(d,'.nx',()=>play(n));click(d,'.mp',()=>openMap({at:n}))}
 /* the last level: the painting of Maa Shailaputri in the result sheet, as before */
 function finalWin(run,g){const s=cnt(run);DK.done('d1',s);clearOV();
-  DK.card({art:YT,label:T(L.eyebrow),stars:s,title:T(L.winT),paras:[T(L.winP),`<span class="cf-t">${st(1)}<b>${total()}</b> / 72</span>`],buttons:[{label:T(X.map),on:()=>openMap({at:24})},{label:T(L.next),href:'index.html#ds-d2'},{label:T(X.again),on:()=>play(24)}]})}
+  DK.card({art:ARTID,label:T(L.eyebrow),stars:s,title:T(L.winT),paras:[T(L.winP),`<span class="cf-t">${st(1)}<b>${total()}</b> / 72</span>`],buttons:[{label:T(X.map),on:()=>openMap({at:24})},{label:T(L.next),href:'index.html#ds-d2'},{label:T(X.again),on:()=>play(24)}]})}
 /* ---------- pause sheet: one more button, "Map" ---------- */
 new MutationObserver(()=>{if(!DK.paused||!DK.paused()||!G||MAP)return;const c=document.querySelector('.w2-dim:not(.cm-dim) .w2-col .r');if(!c||c.parentNode.querySelector('.cm-pm'))return;const b=el(`<button type="button" class="w2-ghost cm-pm">${T(X.map)}</button>`);c.before(b);b.onclick=()=>{const n=G.n;document.querySelector('.w2-dim .x').click();openMap({at:n})}}).observe(document.body,{childList:true});
 /* ---------- screens ---------- */
-function intro(){MAP=null;G=null;DK.card({art:YT,label:T(L.eyebrow),title:T(L.storyT),paras:T(L.story),how:T(L.how),buttons:[{label:T(L.go),on:()=>openMap()}]})}
+function intro(){MAP=null;G=null;DK.card({art:ARTID,label:T(L.eyebrow),title:T(L.storyT),paras:T(L.story),how:T(L.how),buttons:[{label:T(L.go),on:()=>openMap()}]})}
 function applyLang(){$('#t-eyebrow').textContent=T(L.eyebrow);$('#t-title').textContent=T(L.title);$('#back').textContent=T(DK.ui.back);document.title=T(L.title)+' · World of Wonders'}
 DK.onLang(()=>{applyLang();if($('.w2-poster'))intro()});
 $('#newgame').onclick=()=>{if(G)play(G.n)};
