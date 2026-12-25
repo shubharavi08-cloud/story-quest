@@ -1,5 +1,7 @@
 /* World of Wonders festive extras: a flower toran, fairy lights, twinkling stars and a little spark on tap. */
 (function(){
+/* the removed day look saved a choice in the browser; clear it */
+try{localStorage.removeItem('wow-sky');delete document.documentElement.dataset.sky}catch(e){}
 const el=(tag,cls,style)=>{const x=document.createElement(tag);x.className=cls;x.setAttribute('aria-hidden','true');if(style)x.style.cssText=style;return x};
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const star=(left,top,size)=>el('span','tw',`left:${left}%;top:${top}%;--s:${size}px;--t:${rnd(1.8,3.8).toFixed(1)}s;--d:${(-rnd(0,3.8)).toFixed(1)}s`);
