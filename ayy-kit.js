@@ -175,7 +175,7 @@ AY.mini=function(ids,o){o=o||{};var id=ids[DK.lang()]||ids.en||ids[Object.keys(i
   '#ayMini button{all:unset;cursor:pointer;padding:2px 6px;border-radius:8px;background:#ffffff14}#ayMini .v{height:200px}#ayMini iframe{width:100%;height:100%;border:0;display:block}'+
   '#ayMini.dock{position:relative;right:auto;bottom:auto;margin:12px auto 0;width:min(356px,100%)}'+
   '@media(min-width:760px){#ayMini{z-index:75}}'+
-  '@media(max-width:759px){html.w2 body:has(#ayMini.dock) .wrap{height:calc(100svh - 200px)!important}html.w2 #ayMini.dock{height:200px!important}html.w2 #ayMini.dock .v{width:240px!important;height:200px}}';document.head.appendChild(st)}
+  '@media(max-width:759px){html.w2 body:has(#ayMini.dock) .wrap{height:calc(100svh - 200px)!important}html.w2 #ayMini.dock{height:200px!important}html.w2 #ayMini.dock .v{width:240px!important;height:200px}html.w2 body:has(#ayMini.dock) .w2-dim{bottom:200px}html.w2 body:has(#ayMini.dock) .w2-sheet:not(.w2-end){max-height:calc(100svh - 212px)}}';document.head.appendChild(st)}
  var d=document.createElement('div');d.id='ayMini';d.dataset.id=id;var song=AY.firstSong(id);
  d.innerHTML='<div class="bar"><span>♪ '+DK.esc(AY.t(AY.ui.tapPlay))+'</span><button data-a="x" aria-label="Close the song">✕</button></div><div class="v"><iframe src="https://www.youtube.com/embed/'+song+'?playsinline=1&rel=0&modestbranding=1'+(o.muted?'&mute=1':'')+'&enablejsapi=1&origin='+encodeURIComponent(location.origin)+'" title="Ayyappa song" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>';
  /* phones: a small card under the game (never over it); bigger screens: a small corner window */
