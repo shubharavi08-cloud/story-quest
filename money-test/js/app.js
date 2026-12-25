@@ -525,6 +525,7 @@ function kGoalCard(k, b, kid) {
   return `<div class="card" id="kGoalC"><div class="goal"><div class="ring">${ring(Math.max(0, b) / g.amt, hit ? '#1E9E62' : '#F4A51C')}<div class="e">🎯</div></div><div class="tx"><small class="klbl">${esc(kid ? t('kMyGoal') : t('kGoal'))}</small><b class="kwrap" id="kGN0">${esc(g.name)}</b><div class="amts"><b>${kR(Math.max(0, Math.min(b, g.amt)))}</b> / ${kR(g.amt)} · ${kPct(b, g)}%</div><div class="plan${hit ? ' khit' : ''}" id="kGL">${esc(hit ? (kid ? t('kGoalReachedKid') : t('kGoalHit')) : t('kGoalLeft', kR(g.amt - Math.max(0, b))))}</div></div></div>
   <button class="btn sm line kged" id="kGs" type="button">✏️ ${esc(t('kGoalEdit'))}</button></div>`;
 }
+let kHKeyR = ''; /* run 103: screen key of the last render (focus kept on same screen) */
 let kHN = 30, kHKey = ''; /* run 97: 30 newest first, 'Show older (N)' brings 30 more (older ones were hidden without a word) */
 function kHistory(k, canDel) {
   const L = k.items.slice(-kHN).reverse(), older = k.items.length - L.length; if (!L.length) return `<p class="muted" style="margin:6px 0 0" id="kEmpty">${esc(t('kEmpty'))}</p>`;
@@ -1322,8 +1323,10 @@ function lnIcs(x) {
 }
 /* run 59: phone browsers turn a Kannada/Hindi file name into 'download' (no .ics, calendar will not open it) -> ASCII name only, event text stays in her language */
 const icsName = (s, fb) => String(s || '').normalize('NFKD').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || fb;
-function lnCalFile(x) { const blob = new Blob([lnIcs(x)], { type: 'text/calendar' }); saveBlob(blob, icsName(x.name, 'lend-reminder') + '-' + x.by + '.ics', false) }
-function calendarFile(b) { const blob = new Blob([icsFor(b, today())], { type: 'text/calendar' }); saveBlob(blob, icsName(b.name, 'bill-reminder') + '.ics', false) }
+/* run 103: the .ics file saved with no message - now 'Calendar file saved ✔ Open it and the phone will remind you.' */
+const calSaid = r => { if (r) toast(t('calDone')) };
+function lnCalFile(x) { const blob = new Blob([lnIcs(x)], { type: 'text/calendar' }); saveBlob(blob, icsName(x.name, 'lend-reminder') + '-' + x.by + '.ics', false).then(calSaid) }
+function calendarFile(b) { const blob = new Blob([icsFor(b, today())], { type: 'text/calendar' }); saveBlob(blob, icsName(b.name, 'bill-reminder') + '.ics', false).then(calSaid) }
 
 /* calculators */
 let calcTab = 'emi'; const calcVals = {};
@@ -1802,8 +1805,12 @@ function render() { warnOff();
   if (cur !== 'entries') { entQ = ''; entC = 'all'; entP = 'all' }
   if (cur !== 'lend') lnOpenD = false;
   const kk = cur + '/' + (arg || ''); if (kk !== kHKey) { kHKey = kk; kHN = 30 }
+  /* run 103: laptop keyboard - month arrows, filter chips and Month/Year buttons redraw the page and focus fell to the page top (a 2nd Enter did nothing; Tab started again from the top) -> same button gets focus back after a redraw of the same screen (not for typing boxes: no phone keyboard pop-up) */
+  let fKey = ''; try { const a = document.activeElement, vw = $('#view'); if (a && a !== vw && vw.contains(a) && kk === kHKeyR && !/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) { if (a.id) fKey = '#' + CSS.escape(a.id); else { const d = Object.keys(a.dataset)[0]; if (d) { const at = 'data-' + d.replace(/[A-Z]/g, m => '-' + m.toLowerCase()); fKey = a.tagName.toLowerCase() + '[' + at + '="' + CSS.escape(a.dataset[d]) + '"]' } } } } catch (x) { fKey = '' }
+  kHKeyR = kk;
   const v = $('#view'); v.innerHTML = V[cur](arg); V[cur].mount && V[cur].mount(v, arg);
   fitAmts(v);
+  if (fKey) try { const n = v.querySelector(fKey), a = document.activeElement; if (n && (!a || a === document.body || !document.contains(a))) n.focus({ preventScroll: true }) } catch (x) {}
   $$('#tabs a').forEach(a => { const on = a.dataset.t === (PARENT[cur] || cur); a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current') }); /* run 88: screen readers hear which tab is open */
   $('#back').hidden = kid ? cur === 'kid' : TOP.includes(cur);
 }
