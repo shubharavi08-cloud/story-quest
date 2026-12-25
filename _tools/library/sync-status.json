@@ -1,28 +1,13 @@
 {
- "when": "2026-12-25 03:29 UTC",
- "added": 189,
- "removed": [
-  "0R8zl8cqfvE",
-  "9wi5h8KIJHk",
-  "GvSMaQeSTeo",
-  "Ha3i9dlxulo",
-  "JijbqhJhXH4",
-  "QDJaN9Sd10Y",
-  "TIp46rLAncA",
-  "deUjhnvWv6c",
-  "is26HIXyGXM",
-  "jkdK2bvTfmI",
-  "mmgG_6GJyrw",
-  "p9j-0zbMQHA",
-  "qvzUc6WJilY",
-  "rfq0sQD0yG0",
-  "x7ZN20V4Rsc"
- ],
+ "when": "2026-12-25 03:33 UTC",
+ "added": 1,
+ "removed": [],
  "games_changed": false,
  "full_list": true,
  "listed_per_channel": {
-  "UCWoU0lHv5QaCD1BiidyE2ng": 477,
+  "UCWoU0lHv5QaCD1BiidyE2ng": 478,
   "UCQHpj5OWL4VXSR9UmMofMQw": 122
  },
+ "held_course_videos": [],
  "notes": []
 }
