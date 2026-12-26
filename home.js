@@ -60,13 +60,13 @@ const rajya=()=>({id:'rajyotsava',name:'Kannada Rajyotsava',what:'Songs for Karn
 function gameKinds(){
   const G=gameList(), cat=c=>G.filter(g=>g.cat===c);
   return [
-   {id:'g-ayyappa',short:'Ayyappa',name:'Ayyappa games',img:'img/ayyappa_hero.jpg',pos:'50% 22%',href:'ayyappa.html',open:'Ayyappa page',games:cat('ayyappa')},
-   {id:'g-board',short:'Board games',name:'Games of India',img:'img/games/chowka-bhara.webp',href:'traditional-indian-games.html',open:'Their history',
+   {id:'g-ayyappa',short:'Ayyappa',name:'Ayyappa’s Sabarimala Yatra',img:'img/ayyappa_hero.jpg',pos:'50% 22%',href:'ayyappa.html',open:'Ayyappa page',games:cat('ayyappa')},
+   {id:'g-board',short:'Desi games',name:'Games of Bharat',img:'img/games/chowka-bhara.webp',href:'traditional-indian-games.html',open:'Their history',
     games:[...cat('traditional'),{id:'match-journey',name:'Diya’s Bharat Yatra',href:'match-journey/',img:'img/games/match-journey.webp',kind:'Tile matching'}]},
-   {id:'g-maths',short:'Vedic Maths',name:'Vedic Maths games',img:'img/vm_tile.jpg',pos:'50% 40%',href:'vedic-maths/',open:'Open lessons',games:cat('vedicmaths')},
-   {id:'g-scam',short:'Scam Alert',name:'Scam Alert games',img:'jagruth-bharath/img/tile.jpg',pos:'50% 40%',href:'jagruth-bharath/',open:'Watch the cases',games:cat('scamalert')},
-   {id:'g-dasara',short:'Navratri',name:'Navratri games',img:'img/dasara/navadurga.jpg',pos:'50% 4%',href:'#dasara',open:'Day by day',games:cat('dasara'),soon:[...DASARA,...DASARA_MORE].filter(e=>e.game&&!e.play).length},
-   {id:'g-deepavali',short:'Deepavali',name:'Deepavali games',img:'img/ayodhya.jpg',href:'#deepavali',open:'Diya’s journey',games:cat('deepavali')}
+   {id:'g-maths',short:'Vedic Maths',name:'Vedic Maths Fun',img:'img/vm_tile.jpg',pos:'50% 40%',href:'vedic-maths/',open:'Open lessons',games:cat('vedicmaths')},
+   {id:'g-scam',short:'Scam Alert',name:'Scam Alert Detective',img:'jagruth-bharath/img/tile.jpg',pos:'50% 40%',href:'jagruth-bharath/',open:'Watch the cases',games:cat('scamalert')},
+   {id:'g-dasara',short:'Navratri',name:'Navratri Nine Nights',img:'img/dasara/navadurga.jpg',pos:'50% 4%',href:'#dasara',open:'Day by day',games:cat('dasara'),soon:[...DASARA,...DASARA_MORE].filter(e=>e.game&&!e.play).length},
+   {id:'g-deepavali',short:'Deepavali',name:'Deepavali Diya Trail',img:'img/ayodhya.jpg',href:'#deepavali',open:'Diya’s journey',games:cat('deepavali')}
   ];
 }
 
@@ -150,7 +150,7 @@ home=function(){
       ${(r=>cat(r.name,r.what,songRows(r),r.name))(rajya())}
     </div>
     <div class="grp" id="grp-games">${head('🎮','Games')}
-      ${cat('Free games','Choose a set, then tap a game.',picker(GK,'Games by set',gameGrid))}
+      ${cat('Play and enjoy','Pick a world, then tap a game.',picker(GK,'Games by set',gameGrid))}
     </div>
     <div class="grp" id="grp-stories">${head('📖','Stories and videos')}
       ${cat('Watch and listen','Choose a set, then tap a story.',picker(ST,'Stories by set',s=>listRows(s,'Play all on YouTube')))}
