@@ -46,14 +46,16 @@ const SFX={
  lose(){[392,349,311,262].forEach((f,i)=>tone(f,.35,'triangle',.12,i*.18))},
  click(){tone(900,.04,'sine',.06)}};
 /* Music: soft tanpura drone (Pa–Sa–Sa–Sa) with a slow bansuri-like phrase. Loops while musicOn. */
-function startMusic(){const a=ac();if(!a||musicNode)return;const out=a.createGain();out.gain.value=musicOn?.5:0;out.connect(a.destination);musicNode=out;
+/* on our website the page around the game plays the song (songs.js), so this tune stays quiet there */
+const OWN=()=>{try{return parent===window||!parent.SongDot}catch(e){return true}};
+function startMusic(){const a=ac();if(!a||musicNode)return;const out=a.createGain();out.gain.value=musicOn&&OWN()?.5:0;out.connect(a.destination);musicNode=out;
  const sa=146.83, pa=sa*1.5;let n=0;
  const pluck=(f,v)=>{const t0=a.currentTime;[1,2,3,4].forEach((h,i)=>{const o=a.createOscillator(),g=a.createGain();o.type=i?'sine':'triangle';o.frequency.value=f*h;g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(v/(h*1.4),t0+.03);g.gain.exponentialRampToValueAtTime(.0001,t0+2.6);o.connect(g).connect(out);o.start(t0);o.stop(t0+2.7)})};
  const mel=[0,2,4,7,9,7,4,2,0,null,4,7,9,12,9,7,null,null];const scale=r=>sa*2*Math.pow(2,r/12);let m=0;
  setInterval(()=>{if(!musicOn)return;const seq=[pa/2,sa,sa,sa/2];pluck(seq[n%4],.05);n++;
   if(n%2===0){const r=mel[m++%mel.length];if(r!==null){const t0=a.currentTime,o=a.createOscillator(),g=a.createGain(),v=a.createOscillator(),vg=a.createGain();o.type='sine';o.frequency.value=scale(r);v.frequency.value=5;vg.gain.value=3;v.connect(vg).connect(o.frequency);
    g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(.025,t0+.12);g.gain.exponentialRampToValueAtTime(.0001,t0+1.1);o.connect(g).connect(out);o.start(t0);v.start(t0);o.stop(t0+1.2);v.stop(t0+1.2)}}},700)}
-function setMusic(on){musicOn=on;SAVE.set.music=on;persist();if(musicNode)musicNode.gain.value=on?.5:0;syncButtons()}
+function setMusic(on){musicOn=on;SAVE.set.music=on;persist();if(musicNode)musicNode.gain.value=on&&OWN()?.5:0;syncButtons()}
 function setSfx(on){sfxOn=on;SAVE.set.sfx=on;persist();syncButtons()}
 function syncButtons(){$('#music').setAttribute('aria-pressed',musicOn);$('#sound').setAttribute('aria-pressed',sfxOn);$('#sound').textContent=sfxOn?'🔊':'🔇'}
 
