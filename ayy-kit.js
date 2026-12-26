@@ -138,62 +138,14 @@ AY.sanni=function(cx,W,H,t,steps){var G={steps:steps};function rnd(n){var x=Math
   if(i%3===0){AY.deepam(cx,W/2-wa-14,ya-2,7-f*3,t+i,true);AY.deepam(cx,W/2+wa+14,ya-2,7-f*3,t+i+9,true)}}
 };
 
-/* ---------- the song plays in a small window while you play (never blocks the game) ----------
-   AY.mini({kn:'id',ta:'id',en:'id'}, {muted:true}) : shows our full Ayyappa playlist (AY.PLAYLIST) ready to play. It starts by itself when the game
-   starts and runs on through the playlist (YouTube does not promise that a song started this way counts as a view).
-   Add or remove songs in the YouTube playlist; nothing to change here. The window is never hidden and is at least 200 x 200, as
-   YouTube's player rules ask. While it is open the game's own background music stays off; close it and the music comes back. */
-AY.PLAYLIST='PLS77U4di8irM';
-/* each visit starts one song further down the playlist (40 keeps the start inside the songs that are public) */
-AY.startAt=function(){var n=0,len=6;try{n=+localStorage.getItem('ay-list-at')||0;localStorage.setItem('ay-list-at',String((n+1)%1000));len=+localStorage.getItem('ay-len-'+AY.PLAYLIST)||6}catch(e){}return n%len};
-AY.ytLoad=function(cb){if(window.YT&&window.YT.Player){cb&&cb();return}
- if(!document.querySelector('script[src*="youtube.com/iframe_api"]')){var s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s)}
- if(!cb)return;var n=0,iv=setInterval(function(){if(window.YT&&window.YT.Player){clearInterval(iv);cb()}else if(++n>80)clearInterval(iv)},150)};
-/* start soft and rise gently; stops rising as soon as the listener changes the volume (iPhones ignore this: only the phone's buttons work there) */
-AY.SOFT=20;AY.FULL=55;
-AY.fadeIn=function(p){clearInterval(p._fade);var v=AY.SOFT;try{p.setVolume(v)}catch(e){return}
- p._fade=setInterval(function(){try{if(Math.abs(p.getVolume()-v)>2||v>=AY.FULL){clearInterval(p._fade);return}if(p.getPlayerState()!==1)return;v=Math.min(AY.FULL,v+5);p.setVolume(v)}catch(e){clearInterval(p._fade)}},2000)};
-/* drive the small window's player: the playlist starts by itself at today's song, soft, and keeps running. If a phone or browser
-   holds autoplay back, the player's first tap anywhere in the game starts it. A song the listener has paused stays paused. */
-AY.ytWire=function(d,at,muted){var frame=d.querySelector('iframe'),mute=d.querySelector('[data-a=mute]'),list=d.querySelector('[data-a=list]');
- AY.ytLoad(function(){if(!frame.isConnected)return;var bad=0,seen='',played=false,ready=false,p;
-  function icon(m){mute.textContent=m?'🔇':'🔊';mute.setAttribute('aria-pressed',m?'true':'false')}
-  function label(k){var l=d.querySelector('.bar span');if(l)l.textContent='♪ '+AY.t(AY.ui[k])}
-  function tap(e){if(played||!frame.isConnected)return stop();if(e&&e.target&&d.contains(e.target))return;if(ready)try{p.playVideo()}catch(x){}}
-  function stop(){document.removeEventListener('pointerup',tap,true);document.removeEventListener('keydown',tap,true)}
-  p=new YT.Player(frame,{events:{
-   onReady:function(){ready=true;try{if(muted)p.mute();p.setVolume(AY.SOFT);p.loadPlaylist({listType:'playlist',list:AY.PLAYLIST,index:at})}catch(e){}AY.fadeIn(p);mute.hidden=false;
-    mute.onclick=function(){var m=!p.isMuted();p[m?'mute':'unMute']();icon(m)};
-    setTimeout(function(){if(!played&&frame.isConnected)label('tapPlay')},4000)},
-   onStateChange:function(e){if(e.data!==1)return;bad=0;played=true;stop();try{p.setLoop(true);icon(p.isMuted())}catch(x){}
-    label('nowPlaying');
-    var v='';try{v=p.getVideoData().video_id;var k=(p.getPlaylist()||[]).length;if(k)localStorage.setItem('ay-len-'+AY.PLAYLIST,k)}catch(x){}if(v&&v!==seen){if(seen)AY.fadeIn(p);seen=v;try{if(window.WOWHit)WOWHit('mini-video-'+v)}catch(x){}}},
-   onError:function(){if(++bad<4)try{p.nextVideo()}catch(e){}}}});
-  document.addEventListener('pointerup',tap,true);document.addEventListener('keydown',tap,true);
-  if(list)list.addEventListener('click',function(){played=true;stop();try{p.pauseVideo()}catch(e){}})})};
-AY.mini=function(ids,o){o=o||{};if(window.WOWSong){WOWSong.show({onClose:AY.musicOn});return}var id=ids[DK.lang()]||ids.en||ids[Object.keys(ids)[0]];if(!id)return;
- var ex=document.getElementById('ayMini');if(ex){if(ex.dataset.id===id)return;ex.remove()}
- if(!document.getElementById('ayMiniCss')){var st=document.createElement('style');st.id='ayMiniCss';st.textContent=
-  '#ayMini{position:fixed;right:10px;bottom:10px;z-index:45;width:min(356px,94vw);background:#120c30;border:2px solid #f6a723;border-radius:14px;overflow:hidden;box-shadow:0 14px 34px -10px #000;font:700 12px Mukta,system-ui,sans-serif;color:#fdf3dc}'+
-  '#ayMini .bar{display:flex;align-items:center;gap:6px;padding:3px 6px;background:#2a1f5c}#ayMini .bar span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+
-  '#ayMini button{all:unset;cursor:pointer;padding:2px 6px;border-radius:8px;background:#ffffff14}#ayMini .v{height:200px}#ayMini iframe{width:100%;height:100%;border:0;display:block}'+
-  '#ayMini.dock{position:relative;right:auto;bottom:auto;margin:12px auto 0;width:min(356px,100%)}'+
-  '#ayMini a{color:#ffd35a;text-decoration:none;white-space:nowrap;padding:2px 4px}#ayMini button[hidden]{display:none!important}'+
-  '@media(min-width:760px){#ayMini{z-index:75}}'+
-  '@media(max-width:759px){html.w2 body:has(#ayMini.dock) .wrap{height:calc(100svh - 200px)!important}html.w2 #ayMini.dock{height:200px!important}html.w2 #ayMini.dock .v{width:240px!important;height:200px}html.w2 body:has(#ayMini.dock) .w2-dim{bottom:200px}html.w2 body:has(#ayMini.dock) .w2-scr{bottom:200px}html.w2 body:has(#ayMini.dock) .dk-beat{bottom:208px!important}html.w2 body:has(#ayMini.dock) .w2-sheet:not(.w2-end){max-height:calc(100svh - 212px)}}';document.head.appendChild(st)}
- var d=document.createElement('div');d.id='ayMini';d.dataset.id=id;
- d.innerHTML='<div class="bar"><span>♪ '+DK.esc(AY.t(AY.ui.nowPlaying))+'</span><a data-a="list" href="https://www.youtube.com/playlist?list='+AY.PLAYLIST+'" target="_blank" rel="noopener">'+DK.esc(AY.t(AY.ui.allSongs))+'</a><button data-a="mute" aria-label="Mute the song" aria-pressed="'+(o.muted?'true':'false')+'" hidden>'+(o.muted?'🔇':'🔊')+'</button><button data-a="x" aria-label="Close the song">✕</button></div><div class="v"><iframe src="https://www.youtube.com/embed/videoseries?list='+AY.PLAYLIST+'&playsinline=1&rel=0&modestbranding=1'+(o.muted?'&mute=1':'')+'&enablejsapi=1&origin='+encodeURIComponent(location.origin)+'" title="Ayyappa song" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>';
- /* phones: a small card under the game (never over it); bigger screens: a small corner window */
- var small=innerWidth<760,wrap=document.querySelector('main.wrap');if(small&&wrap){d.classList.add('dock');wrap.parentNode.insertBefore(d,document.documentElement.classList.contains('w2')?wrap.nextSibling:wrap)}else document.body.appendChild(d);try{if(window.WOWHit)WOWHit('mini-playlist')}catch(e){}
- AY.ytWire(d,AY.startAt(),o.muted);
- d.querySelector('[data-a=x]').onclick=function(){d.remove();AY.musicOn()}};
-var realStart=DK.startMusic;DK.startMusic=function(){if(!document.getElementById('ayMini')&&AY._music)realStart()};
+/* no YouTube song window in the games (owner's decision, 26 Dec 2026); games still call AY.mini, so it stays and does nothing */
+AY.mini=function(){};
+var realStart=DK.startMusic;DK.startMusic=function(){if(AY._music)realStart()};
 AY.musicOn=function(){AY._music=true;realStart()};
 /* ---------- how-to-play card: painting, a small moving demo, numbered steps, one big Play button ---------- */
 AY.how=function(c){
- if(c.video)AY.ytLoad(); /* ready before the Play tap, so the song can start with that tap */
  DK.card({art:c.art,label:c.label,title:c.title,paras:c.paras||[],how:c.steps.map(function(s,i){return [['1️⃣','2️⃣','3️⃣','4️⃣'][i],s]}),opts:c.opts,
-  buttons:[{label:c.go,on:function(v){if(c.video)AY.mini(c.video,{muted:c.muted});c.on&&c.on(v)}}],foot:c.video?AY.t(AY.ui.songNote):''});
+  buttons:[{label:c.go,on:function(v){if(c.video)AY.mini(c.video,{muted:c.muted});c.on&&c.on(v)}}]});
  if(!c.demo)return;var card=document.querySelector('.dk-card'),how=card&&card.querySelector('.how');if(!how)return;
  var w=document.createElement('div');w.style.cssText='position:relative;border-radius:14px;overflow:hidden;margin:6px 0 10px;background:#1c1442;border:2px solid #e8d2a6';
  var lab=document.createElement('b');lab.textContent=AY.t(AY.ui.howT);lab.style.cssText='position:absolute;left:8px;top:6px;z-index:2;background:#1c1442d9;color:#ffd35a;padding:2px 10px;border-radius:99px;font:800 12px Mukta,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase';

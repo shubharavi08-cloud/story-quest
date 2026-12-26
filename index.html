@@ -415,14 +415,13 @@ const gSoonBunch=()=>{const all=[...DASARA,...DASARA_MORE].filter(e=>e.game),rea
 const gBunch=(cat,cta)=>{const L=gameList().filter(g=>g.cat===cat);return `<span class="gbunch"><span class="gb-pics" style="--c:${Math.min(5,Math.ceil(L.length/(L.length>3?2:1)))}">${L.map((g,i)=>`<img src="${g.img}" alt="${g.name}" title="${g.name}" loading="lazy">`).join('')}</span><span class="gb-foot"><span class="game">🎮 ${L.length} game${L.length>1?'s':''} inside</span><span class="btn grow-b">${L.some(g=>g.gate)?'🎬 Watch &amp; play':cta} ▶</span></span></span>`};
 const gRow=(src,name,cta)=>`<span class="grow">${gSticker(src,name)}<span class="grow-t"><span class="game">🎮 ${name}</span><span class="btn grow-b">${cta} ▶</span></span></span>`;
 const gSticker=(src,alt)=>`<span class="gsticker" title="${alt||'Game inside'}"><img src="${src}" alt="${alt||'Game inside'}" loading="lazy"><b>🎮 Game</b></span>`;
-const gUnlocked=g=>{if(!g.gate)return true;try{return localStorage.getItem('wow-watched-'+g.gate)==='1'}catch(e){return false}};
 function gameCard(g,o={}){
-  const open=gUnlocked(g), wp=!!(g.gate&&g.vid);
+  const wp=!!(o.href&&g.gate&&g.vid); /* a card that leads to the story page shows story + game; a card that opens the game shows the game */
   const pic=wp?`<div class="gpic wp"><span class="wp-v"><img src="https://i.ytimg.com/vi/${g.vid}/mqdefault.jpg" alt="${g.name}: story video" loading="lazy"><span class="wp-yt" aria-hidden="true">▶</span><span class="wp-tag">① Watch</span></span><span class="wp-g"><img src="${g.img}" alt="${g.name}: game screen" loading="lazy"><span class="wp-tag">② Play</span></span><span class="wp-arrow" aria-hidden="true">➜</span>`
     :`<div class="gpic"><img src="${g.img}" alt="${g.name} game screen" loading="lazy"><span class="gplay" aria-hidden="true">▶</span>`;
   return `<a class="gcard${o.href?' pair':''}" data-cat="${g.cat}" data-id="${g.id}" href="${o.href||g.href}">
-    ${pic}<span class="chip">${g.players}</span>${g.gate?`<span class="glock ${open?'on':''}">${open?'🔓 Unlocked':'🎬 Watch to unlock'}</span>`:'<span class="glock on">✨ Free to play</span>'}</div>
-    <div class="gbody"><span class="eyebrow">${o.eyebrow||g.tag}</span><h3>${g.name}</h3><p>${g.hook}</p><span class="btn">${o.href?(open?'🎬 Watch again &amp; play ▶':'🎬 Watch &amp; play ▶'):wp?(open?'▶ Play (story watched)':'🎬 Watch &amp; play ▶'):'Play ▶'}</span></div></a>`;
+    ${pic}<span class="chip">${g.players}</span><span class="glock on">✨ Free to play</span></div>
+    <div class="gbody"><span class="eyebrow">${o.eyebrow||g.tag}</span><h3>${g.name}</h3><p>${g.hook}</p><span class="btn">${o.href?'🎬 Watch &amp; play ▶':'Play ▶'}</span></div></a>`;
 }
 /* home "Explore every series": each series as one complete set (videos + games + lessons + books) */
 function seriesList(){
@@ -464,27 +463,8 @@ function allGames(){
   return `<div class="gfilter" role="group" aria-label="Show series">${cats.map(([k,t,n],i)=>`<button type="button" data-f="${k}" aria-pressed="${i===0}">${t} <small>${n}</small></button>`).join('')}<button type="button" class="gsurprise" id="gSurprise">🎲 Surprise me</button></div>
    <div class="sers" id="gGrid">${S.map(seriesBlock).join('')}</div>`;
 }
-/* first tap on a locked game: a short, fun nudge to watch its story video once */
-const UNLOCK_LINES=[
- ['🪔 Psst… this game has a magic lock!','Watch its short story video just once and the game is yours forever. Diya promises it is worth it!'],
- ['🎬 Story first, then the fun!','Every game here begins with a little cartoon. Watch it once, and the game unlocks for good. No waiting next time!'],
- ['✨ Unlock it in one go!','Press play on the short story. When it ends, the game opens by itself and stays open forever on this phone.']];
-function unlockPop(g){
-  let seen={};try{seen=JSON.parse(localStorage.getItem('wow-pop')||'{}')}catch(e){}
-  if(gUnlocked(g)||seen[g.id]){location.href=g.href;return}
-  seen[g.id]=1;try{localStorage.setItem('wow-pop',JSON.stringify(seen))}catch(e){}
-  const [h,t]=UNLOCK_LINES[Math.floor(Math.random()*UNLOCK_LINES.length)];
-  const d=document.createElement('div');d.className='gpop';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label',h);
-  d.innerHTML=`<div class="gpop-in"><img class="gpop-diya" src="img/diya_wave.png" alt=""><img class="gpop-pic" src="${g.img}" alt=""><h2>${h}</h2><p>${t}</p>
-    <p class="gpop-g"><b>${g.name}</b> · ${g.players}</p>
-    <div class="gpop-b"><a class="btn" href="${g.href}">🎬 Watch &amp; unlock</a><button type="button" class="btn ghost" data-x>Maybe later</button></div></div>`;
-  document.body.appendChild(d);const[x,y]=[innerWidth/2,innerHeight/2];burst(x,y,'spark',40);try{sfx.right()}catch(e){}
-  const close=()=>d.remove();d.querySelector('[data-x]').onclick=close;d.onclick=e=>{if(e.target===d)close()};
-  addEventListener('keydown',function k(e){if(e.key==='Escape'){close();removeEventListener('keydown',k)}});d.querySelector('a.btn').focus();
-}
 function wireGames(){
   const grid=document.getElementById('gGrid');if(!grid)return;
-  grid.querySelectorAll('.gcard:not(.pair)').forEach(c=>c.onclick=e=>{const g=gameList().find(x=>x.id===c.dataset.id);if(!g||e.metaKey||e.ctrlKey)return;e.preventDefault();unlockPop(g)});
   document.querySelectorAll('.gfilter [data-f]').forEach(b=>b.onclick=()=>{const f=b.dataset.f;
     document.querySelectorAll('.gfilter [data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));
     grid.querySelectorAll('.ser').forEach(c=>c.hidden=!(f==='all'||c.dataset.cat===f))});
@@ -737,7 +717,7 @@ addEventListener('hashchange',route);route();
 <div class="wf-sis">Sister sites: <a href="https://ourschoolhouse.in" target="_blank" rel="noopener">OurSchoolHouse</a> · <a href="https://quadacademy.org" target="_blank" rel="noopener">QUAD Academy</a></div>
 <div class="wf-c">© 2026 World of Wonders Studio · Watch the story, play the game, learn together.</div>
 </div></footer>
-<script src="gate.js?v=6"></script>
+<script src="gate.js?v=7"></script>
 <script src="join.js?v=6" defer></script>
 </body>
 </html>

@@ -1,4 +1,6 @@
-/* World of Wonders: "watch first, then play".
+/* 26 Dec 2026: World of Wonders games open straight away; no YouTube video plays in or before them (owner's decision).
+   The "watch first" screen below is left only for the Scam Alert pages of Jagruth Bharath (data-key starts with "jb-").
+   "watch first, then play":
    A game page includes:  <script src="gate.js" data-key="lagori" data-yt='{"en":"ID","hi":"ID"}' data-back="index.html#dv3"></script>
    The game stays covered until the visitor presses play on the story video (a YouTube embed, so the view counts on YouTube); it unlocks at play and opens by itself when the video ends. Once unlocked, never asked again in that browser.
    Episode pages can call WOWGate.track(iframe, key) on their own YouTube iframe so a watch there unlocks the game too.
@@ -58,7 +60,7 @@
 
   /* game-page mode */
   if(!ME||!ME.dataset.key)return;
-  var key=ME.dataset.key; if(has(key))return;
+  var key=ME.dataset.key; if(!/^jb-/.test(key)||has(key))return;
   /* arriving from a finished story video (Scam Alert guided flow) counts as watched */
   if(/[?&]flow=1(&|$)/.test(location.search)){mark(key);return}
   /* visitors who came from our ads already watched the story in the ad: games open straight away */
