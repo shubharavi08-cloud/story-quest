@@ -34,6 +34,8 @@ GAME_GROUPS = [('ayyappa', 'Ayyappa season games', '🛕', '18 games, one for ea
                ('deepavali', "Deepavali games · Diya's Bharat Yatra", '🪔', 'Watch each episode, then play its game.')]
 
 EXTRA_GAMES = [
+ {'cat': 'puzzles', 'name': 'Learn Hanuman Chalisa by playing', 'href': 'hanuman-chalisa/', 'img': 'img/games/hanuman-chalisa.webp',
+  'hook': 'Hear each line, put the words in order and open the paintings.'},
  {'cat': 'traditional', 'name': 'All traditional games', 'href': 'traditional-indian-games.html', 'img': 'img/games/pallanguzhi.webp',
   'hook': 'Chowka Bhara, Pallanguzhi, Lagori, Navakankari and Snakes & Ladders, with their history.'},
  {'cat': 'puzzles', 'name': "Match Journey · Diya's Bharat Yatra", 'href': 'match-journey/', 'img': 'img/games/match-journey.webp',

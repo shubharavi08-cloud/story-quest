@@ -10,7 +10,7 @@ it cannot make it impossible. Portal builds (itch, CrazyGames) must leave it out
 import glob, os, re
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-EXTRA = ["vedic-maths/index.html", "jagruth-bharath/family-safety-check.html",
+EXTRA = ["hanuman-chalisa/index.html", "vedic-maths/index.html", "jagruth-bharath/family-safety-check.html",
          "jagruth-bharath/mr-promise-calling.html", "jagruth-bharath/spot-the-scam.html"]
 
 BLOCK = r"""<!-- guard:start (added by _tools/add_guard.py) -->

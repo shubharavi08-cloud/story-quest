@@ -60,6 +60,8 @@ const rajya=()=>({id:'rajyotsava',name:'Kannada Rajyotsava',what:'Songs for Karn
 function gameKinds(){
   const G=gameList(), cat=c=>G.filter(g=>g.cat===c);
   return [
+   {id:'g-hanuman',short:'Hanuman',name:'Learn Hanuman Chalisa by playing',img:'img/games/hanuman-chalisa.webp',href:'hanuman-chalisa/',open:'Play',
+    games:[{id:'hanuman-chalisa',name:'Hanuman Chalisa Game',href:'hanuman-chalisa/',img:'img/games/hanuman-chalisa.webp',kind:'Listen and arrange'}]},
    {id:'g-ayyappa',short:'Ayyappa',name:'Ayyappa’s Sabarimala Yatra',img:'img/ayyappa_hero.jpg',pos:'50% 22%',href:'ayyappa.html',open:'Ayyappa page',games:cat('ayyappa')},
    {id:'g-board',short:'Desi games',name:'Games of Bharat',img:'img/games/chowka-bhara.webp',href:'traditional-indian-games.html',open:'Their history',
     games:[...cat('traditional'),{id:'match-journey',name:'Diya’s Bharat Yatra',href:'match-journey/',img:'img/games/match-journey.webp',kind:'Tile matching'}]},

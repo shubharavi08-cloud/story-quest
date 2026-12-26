@@ -15,7 +15,7 @@ function G(id,name){return {k:'play',t:name,h:'/'+id+'.html',i:'/img/look/'+id+'
 var AYY=[G('sabari-yatra','Sabari Yatra'),G('sabarimala-jigsaw','Sabarimala Jigsaw'),G('irumudi','Irumudi Packing'),G('tiger-ride','Tiger Ride'),G('sharanam-steps','Sharanam Steps'),G('saranam-echo','Saranam Echo'),G('pandalam-palace','Pandalam Palace'),G('pamba-lamps','Pamba Lamps'),G('harihara-pairs','Harihara Pairs'),G('way-home','Way Home')];
 var DEEPA=[G('road-to-ayodhya','Road to Ayodhya'),G('samudra-manthan','Samudra Manthan'),G('archery','Satyabhama’s Arrow'),G('pallanguzhi','Lakshmi’s Cowries'),G('navakankari','Navakankari'),G('yamuna-thali','Yamuna Thali')];
 var DASARA=[G('navadurga-match','Navadurga Match'),G('light-cosmos','Light the Cosmos'),G('lotus-pond','Lotus Pond'),G('lions-ride','Lion’s Ride'),G('light-after-darkness','Light After Darkness')];
-var CALM=[G('japa-mala','Japa Mala'),G('names-mala','108 Names Mala'),G('lotus-pond','Lotus Pond'),G('deeparadhana','Deeparadhana')];
+var CALM=[{k:'play',t:'Learn Hanuman Chalisa',h:'/hanuman-chalisa/',i:'/img/games/hanuman-chalisa.webp',id:'hanuman-chalisa'},G('japa-mala','Japa Mala'),G('names-mala','108 Names Mala'),G('lotus-pond','Lotus Pond'),G('deeparadhana','Deeparadhana')];
 var BOARD=[{k:'play',t:'Modak Merge',h:'/modak-merge.html',i:'/img/games/modak-merge.webp',id:'modak-merge'},
   {k:'play',t:'Chowka Bhara',h:'/chowka-bhara.html',i:'/img/games/chowka-bhara.webp',id:'chowka-bhara'},
   {k:'play',t:'Diya’s Bharat Yatra',h:'/match-journey/',i:'/img/games/match-journey.webp',id:'match-journey'}];
@@ -58,7 +58,7 @@ function family(){
   if(/^(ayyappa|ayyappa-stories|ayyappa-mandala|mandala-deepam|carry-irumudi|mountain-path|steps-puzzle|lamp-of-dharma|sabarigiri-climb)$/.test(path)||has(AYY))return 'ayyappa';
   if(has(DEEPA)||/^(lagori|catch-drops|finale)$/.test(path))return 'deepavali';
   if(has(DASARA)||/^(climb-himalaya|ring-the-bell)$/.test(path))return 'dasara';
-  if(/^(japa-mala|thought|weekday-devotional-songs|bhagavad-gita-stories-for-children)$/.test(path))return 'devotion';
+  if(/^(hanuman-chalisa|japa-mala|thought|weekday-devotional-songs|bhagavad-gita-stories-for-children)$/.test(path))return 'devotion';
   if(/^(|about|library|blog)$/.test(path))return 'home';
   return '';   /* legal, stats, private and unknown pages: nothing added */
 }
