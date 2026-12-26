@@ -113,17 +113,18 @@ function down(x,y){if(!G||G.over||G.ride||DK.isOpen())return;DK.ac();const s=px(
 function move(x,y){if(!G||!G.drawing)return;const l=G.path[G.path.length-1];if(Math.hypot(x-l.x,y-l.y)>=6){G.path.push({x,y});if(G.path.length%6===0)DK.tone(900+G.path.length%40*8,.03,'sine',.02)}}
 function up(){if(!G||!G.drawing)return;G.drawing=false;const l=G.path[G.path.length-1],g=px(GOAL);
   if(G.path.length<4||Math.hypot(l.x-g.x,l.y-g.y)>U()*.09){DK.beat(T(L.short),STORY_ID,'🦁');G.path=[];return}
-  G.path.push({x:g.x,y:g.y});G.ride={i:0,d:0,t:0};DK.noise(.7,.25,180);DK.tone(110,.6,'sawtooth',.07,.6)}
+  G.path.push({x:g.x,y:g.y});G.ride={i:0,d:0,t:0,sp:Math.max(U()*.38,G.path.reduce((s,p,i)=>i?s+Math.hypot(p.x-G.path[i-1].x,p.y-G.path[i-1].y):0,0)/1.7)};DK.noise(.7,.25,180);DK.tone(110,.6,'sawtooth',.07,.6)}
 function update(dt){if(!G)return;G.el+=dt;G.shake=Math.max(0,G.shake-dt);
   for(const q of G.parts){q.x+=q.vx*dt;q.y+=q.vy*dt;q.vx*=.95;q.vy*=.95;q.l-=dt}G.parts=G.parts.filter(q=>q.l>0);for(const q of G.pops)q.k+=dt;G.pops=G.pops.filter(q=>q.k<1.6);
   if(G.over||!G.ride)return;
-  const sp=U()*.38;let rem=sp*dt;const P=G.path;
+  const sp=G.ride.sp,steps=Math.max(1,Math.ceil(sp*dt/(U()*.0064))),P=G.path;
+  for(let n=0;n<steps;n++){let rem=sp*dt/steps;   // short steps, so a fast ride still touches every rock and lotus
   while(rem>0&&G.ride.i<P.length-1){const a=P[G.ride.i],b=P[G.ride.i+1],seg=Math.hypot(b.x-a.x,b.y-a.y)||1,left=seg-G.ride.d;if(rem<left){G.ride.d+=rem;rem=0}else{rem-=left;G.ride.i++;G.ride.d=0}}
   const a=P[G.ride.i],b=P[Math.min(P.length-1,G.ride.i+1)],seg=Math.hypot(b.x-a.x,b.y-a.y)||1,f=G.ride.d/seg,x=a.x+(b.x-a.x)*f,y=a.y+(b.y-a.y)*f;
-  G.rider={x:x/W,y:y/H};if(Math.random()<.5)G.parts.push({x,y:y+8,vx:(Math.random()-.5)*30,vy:(Math.random()-.5)*30,l:.5,c:'rgba(255,211,90,.6)',r:2});
+  G.rider={x:x/W,y:y/H};if(Math.random()<.5/steps)G.parts.push({x,y:y+8,vx:(Math.random()-.5)*30,vy:(Math.random()-.5)*30,l:.5,c:'rgba(255,211,90,.6)',r:2});
   for(const p of G.lot){if(!p.got&&Math.hypot(p.x*W-x,p.y*H-y)<U()*.05){p.got=true;G.lotus++;G.score+=15;DK.chime(G.lotus+2);burst(p.x*W,p.y*H,'#f48fb1',14);hud()}}
   const h=hitAt(x,y,G.el);if(h){crash(x,y);return}
-  if(G.ride.i>=P.length-1)arrive()}
+  if(G.ride.i>=P.length-1){arrive();return}}}
 function crash(x,y){G.ride=null;G.lives--;G.shake=.4;DK.noise(.4,.3,300);DK.tone(140,.4,'square',.07,.5);DK.vib(120);burst(x,y,'#ff8a65',20);pop(x,y-40,T(L.hit),'#ff8a65');hud();
   if(G.lives<=0){lose();return}setTimeout(()=>{G.path=[];G.rider={x:S0.x,y:S0.y};G.lot.forEach(p=>p.got&&0)},700)}
 function arrive(){G.ride=null;G.score+=40+G.lives*5;DK.win();const g=px(GOAL);burst(g.x,g.y,'#ffd35a',50);pop(W/2,H*.12,T(L.arrived),'#ffd35a',1.2);hud();

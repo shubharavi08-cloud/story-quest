@@ -133,7 +133,7 @@ const BIRD=[0,1,2,3].map(i=>({x:-60-i*26,y:128+(i%2)*13+i*5,p:i*1.3}));
 /* a short screen: the story line would hide the first places, so it goes to the top while he is low on the hill */
 const LOW=H<800;
 const api=AG.game({key:'way-home',art:'img/way-home/poster.jpg',L,W,H,demo,demoH:250,bokeh:false,endDelay:1700,video:{en:'1Zo3yL76uYg',kn:'1Zo3yL76uYg',ta:'1Zo3yL76uYg',te:'1Zo3yL76uYg'},music:{sa:146.83,scale:[0,2,4,7,9,12,14,16],tempo:.55},
- init(S,a){Object.assign(S,{rd:0,idx:0,miss:0,wrongs:0,seq:[],show:-1,showT:0,flash:STOPS.map(()=>0),lit:STOPS.map(()=>0),pos:CL[17],q:[],d:0,mv:0,arr:0,zoom:0,tod:0,ban:0,round3:0,after:null,ring:[],busy:false,hint:null,skip:false,name:-1});Object.assign(CAM,REST);tipAt(false);hud(S)},
+ init(S,a){Object.assign(S,{rd:0,idx:0,miss:0,wrongs:0,seq:[],show:-1,showT:0,flash:STOPS.map(()=>0),lit:STOPS.map(()=>0),pos:CL[17],q:[],d:0,mv:0,arr:0,zoom:0,tod:0,ban:0,round3:0,after:null,ring:[],busy:false,hint:null,skip:false,vk:null,name:-1});Object.assign(CAM,REST);tipAt(false);hud(S)},
  start(S,a){S.ban=2.4;tipAt(LOW);say(a,T(L.next)+' <b>'+T(STOPS[0].n)+'</b>','',5200)},
  lang(S,a){for(const k in TW)delete TW[k];S.L=1},
  down(p,S,a){if(S.show>=0||S.busy||DK.paused())return;const x=wx(p.x),y=wy(p.y);let hit=-1,bd=1e9;SP.forEach((s,i)=>{const dx=x-s.x,dy=y-(s.y-34);if(Math.abs(dx)<66&&dy>-70&&dy<72){const d=Math.hypot(dx,dy*.9);if(d<bd){bd=d;hit=i}}});
@@ -152,7 +152,7 @@ const api=AG.game({key:'way-home',art:'img/way-home/poster.jpg',L,W,H,demo,demoH
   for(let i=0;i<S.flash.length;i++)S.flash[i]=Math.max(0,S.flash[i]-dt*1.35);if(S.shake&&(S.shake.t-=dt)<=0)S.shake=null;S.ring.forEach(r=>r.t+=dt);S.ring=S.ring.filter(r=>r.t<1);S.ban=Math.max(0,S.ban-dt);S.turn=Math.max(0,(S.turn||0)-dt);
   S.tod+=Math.max(-dt*.6,Math.min(dt*.6,S.rd-S.tod));
   /* walk */
-  if(S.q.length){const to=KL[S.q[0]],df=to-S.pos,v=(S.q.length>1||S.skip?270:128)*dt;if(Math.abs(df)<=v){S.pos=to;const i=S.q.shift();S.mv=0;S.at=i;if(!S.q.length){S.arr=.55;S.skip=false;for(let k=0;k<2;k++)a.burst(sx(SP[i].x),sy(SP[i].y-30),k?'#ffb0d0':'#ffe08a',10,.7)}}else{S.pos+=Math.sign(df)*v;S.d+=v;S.mv=Math.sign(df)}}
+  if(S.q.length){const to=KL[S.q[0]],df=to-S.pos;if(S.vk!==S.q[0]){S.vk=S.q[0];S.vv=Math.max(320,Math.abs(df)/1.2)}const v=(S.q.length>1||S.skip?Math.max(900,S.vv*2):S.vv)*dt;if(Math.abs(df)<=v){S.pos=to;const i=S.q.shift();S.vk=null;S.mv=0;S.at=i;if(!S.q.length){S.arr=.55;S.skip=false;for(let k=0;k<2;k++)a.burst(sx(SP[i].x),sy(SP[i].y-30),k?'#ffb0d0':'#ffe08a',10,.7)}}else{S.pos+=Math.sign(df)*v;S.d+=v;S.mv=Math.sign(df)}}
   else{S.mv=0;S.arr=Math.max(0,S.arr-dt);if(S.endRound&&S.arr<=0){S.endRound=false;S.after={t:.9,f:()=>{S.busy=false;nextRound(S,a)}}}}
   if(S.after&&(S.after.t-=dt)<=0){const f=S.after.f;S.after=null;f()}
   /* camera: comes close while he walks, steps back so that every place can be seen */

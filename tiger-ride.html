@@ -240,7 +240,7 @@ let LH='';const api=AG.game({key:'tiger-ride',art:D+'end.jpg',L,W,H,demo,demoH:L
  init(S,a){load(S,1);hud(S)},start(){W2Map.open()},
  down(p,S,a){if(S.run&&!DK.isOpen())hop(S)},key_(e,S){if([' ','ArrowUp','Enter','w'].includes(e.key)&&!e.repeat&&S.run){hop(S);e.preventDefault&&e.preventDefault()}},
  update(dt,S,a){if(DK.isOpen()||(DK.paused&&DK.paused()))return;const s=S.r,z=S.z;S.sq=(S.sq||0)*Math.exp(-dt*11);S.landT=Math.max(0,S.landT-dt);S.shake=Math.max(0,S.shake-dt*2.6);
-  if(S.end>0){S.end+=dt;const v=Math.max(0,1-S.end/1.1);s.d+=s.v*v*dt;S.ph+=dt*(.6+1.6*v);if(s.air){s.vy-=G_*dt;s.h=Math.max(0,s.h+s.vy*dt);if(!s.h){s.air=0;s.on=null}}if(S.end>.35&&!S.cheer){S.cheer=1;DK.win();for(let i=0;i<3;i++)bits(S,TX+60*i,GY-150,16,['#ffd35a','#ff7a9a','#fff3c4','#8fe07a'],210,120)}if(S.end>(S.lv===12?2.6:1.9)&&!S.told){S.told=1;done(S)}return}
+  if(S.end>0){S.end+=dt;const v=Math.max(0,1-S.end/1.1);s.d+=s.v*v*dt;S.ph+=dt*(.6+1.6*v);if(s.air){s.vy-=G_*dt;s.h=Math.max(0,s.h+s.vy*dt);if(!s.h){s.air=0;s.on=null}}if(S.end>.35&&!S.cheer){S.cheer=1;DK.win();for(let i=0;i<3;i++)bits(S,TX+60*i,GY-150,16,['#ffd35a','#ff7a9a','#fff3c4','#8fe07a'],210,120)}if(S.end>(S.lv===12?1.9:1.4)&&!S.told){S.told=1;done(S)}return}
   S.acc=(S.acc||0)+dt;while(S.acc>=1/120){S.acc-=1/120;s.ev.length=0;tick(S.L,s,1/120);for(const e of s.ev)event(S,a,e);if(s.hearts<=0||s.home)break}
   S.ph+=dt*(.9+s.v/250);const hz=S.r.d/S.L.len;S.herd=cl(S.herd+(Math.sin(S.t*.55+S.lv)>-.15||S.lv===12&&hz>.5?dt*.5:-dt*.4),0,LAND?.58:.62);
   if(!s.air&&Math.random()<dt*24)dust(S,TX-62,GY+6,1);
