@@ -1,98 +1,78 @@
 ---
-title: "Ayyappa Songs in Telugu for Ayyappa Deeksha: Konda Ekkudam Swami and 6 Bhakti Geethalu for Morning Puja and Evening Bhajan"
+title: "Ayyappa Deeksha: The 41-Day Vow and the Pilgrim's Road from Erumeli to the 18 Steps of Sabarimala"
 slug: ayyappa-songs-telugu-deeksha-bhajan
 date: 2026-12-04
-description: Today's Telugu Ayyappa bhajan Konda Ekkudam Swami, the six songs of our Telugu Ayyappa jukebox with what each title means, the journey the songs follow from Erumeli to the 18 steps, and a short family bhajan plan for the 41-day deeksha.
+description: What is Ayyappa deeksha? The 41-day vow, the guru and the mala, and the pilgrim's road stage by stage: Erumeli and Petta Thullal, Azhutha, Karimala, the Pamba river, the 18 steps, Harivarasanam and Makaravilakku, with the stories behind each stop and our Telugu songs at the end.
 series: Songs
-tags: Ayyappa songs Telugu, Ayyappa bhajan Telugu, Ayyappa deeksha, Konda Ekkudam Swami, Telugu Ayyappa jukebox, Swamiye Saranam Ayyappa, Pamba river, Pathinettambadi, Petta Thullal, Sabarimala songs, Telugu devotional songs, bhajan for children
+tags: Ayyappa deeksha, Ayyappa mala, Sabarimala yatra, Erumeli, Petta Thullal, Pamba river, Pathinettambadi, Harivarasanam, Makaravilakku, Guruswamy, Ayyappa bhajan Telugu, Ayyappa songs Telugu, Konda Ekkudam Swami
 video: 0R8zl8cqfvE
 page: ayyappa.html
 ---
-In Telugu homes, the **Ayyappa deeksha** changes the whole house for 41 days. Someone wears black clothes and the mala, everyone calls him "Swamy", the morning starts with a cold bath and a lamp, and the evening ends with a bhajan. If you are looking for **Ayyappa songs in Telugu** to sing along with at home, start with the video above: **కొండ ఎక్కుదాం స్వామి (Konda Ekkudam Swami)**, a fast bhajan for the climb, released today by World of Wonders Studio.
-
-Below you will find what today's song is about, the six songs of our Telugu Ayyappa jukebox with what each title means, and a simple family bhajan plan that even small children can follow.
+In Telugu homes the **Ayyappa deeksha** changes the whole house for 41 days. Someone wears black clothes and the mala, everyone calls him *Swamy*, the day begins with a cold bath and a lamp, and it ends with a bhajan. At the end of the vow comes a journey on foot through the forest to a hill temple in Kerala. This is the road, stage by stage, and the stories that line it.
 
 Join our WhatsApp Channel for daily updates: [World of Wonders on WhatsApp](https://whatsapp.com/channel/0029VbDbyex4o7qNAsIg0H21)
 
-## Today's song: Konda Ekkudam Swami, "Let us climb the hill, Swami"
+## 1. What is deeksha?
 
-The full title is **కొండ ఎక్కుదాం స్వామి, గుండె నిండా నీ పేరే**: "Let us climb the hill, Swami, with your name filling our hearts." It is the song of the last stage of the deeksha. After 41 days of black clothes, sandal paste and the mala, the group sets out together, calling *Swamiye Saranam Ayyappa* all the way. Harmonium, tabla and jalra keep the beat quick, because this is a walking song.
+*Deeksha* means a vow taken with a teacher's blessing. A devotee approaches a **Guruswamy**, an experienced pilgrim who has climbed many times, and receives a **mala** of tulsi or rudraksha beads in a temple or at home. From that moment, for **41 days** (one *mandala*), he keeps a simple life: black or blue clothes, early cold baths, no footwear, vegetarian food, no alcohol or harsh words, and prayer morning and evening. The old reason is that 41 days is how long it takes to build a lasting habit, and that the one who climbs the hill should arrive with a calm and humble mind.
 
-The song follows the real route that pilgrims on the traditional path take:
+Most of all he is called **Swamy**, and so is everyone else, rich or poor, young or old: Ayyappa's teaching is that God is in every person. Read about the mala in [What Is Mala Dharana?](/blog/mala-dharana-mandala-vratham-for-children/?utm_source=site&utm_medium=post&utm_campaign=wow-20261204-ayyappa-telugu).
 
-- **Erumeli.** The group dances the **Petta Thullal**, faces painted, with small bows, arrows and green branches, remembering Manikanta's victory over Mahishi. Read the story in [What Is Petta Thullal?](/blog/petta-thullal-erumeli-for-children/?utm_source=site&utm_medium=post&utm_campaign=wow-20261204-ayyappa-telugu)
-- **Azhutha to Kallidamkunnu.** Pilgrims pick up a small stone from the Azhutha river and drop it at **Kallidamkunnu**, the "hill where the stones are placed", on the way up.
-- **Karimala.** The steepest climb of the forest path, where the group helps one another and the *saranam* calls get louder.
-- **Pathinettambadi.** The **18 holy steps** to Ayyappa's shrine, climbed only by those who have kept the vratham and carry the irumudi on their head. Meet the guardian of the steps in [Who Is Kadutha Swami?](/blog/kadutha-swami-guardian-18-steps-for-children/?utm_source=site&utm_medium=post&utm_campaign=wow-20261204-ayyappa-telugu)
+## 2. Who is the god at the end of the road?
 
-Children can walk the same route, stop by stop, in our free [Sabarimala Yatra](/sabari-yatra.html?utm_source=site&utm_medium=post&utm_campaign=wow-20261204-ayyappa-telugu) game.
+**Ayyappa**, also called **Manikanta** and **Hariharaputra**, is told in the tradition to be the son of Shiva and Vishnu in his form as Mohini. As a baby he was found on the banks of the river Pampa by the king of Pandalam, grew up as a prince, defeated the demoness Mahishi, and then chose the hill of Sabarimala for his temple. The full story is in [The Story of Ayyappa for Children](/blog/ayyappa-story-for-children-sabarimala/?utm_source=site&utm_medium=post&utm_campaign=wow-20261204-ayyappa-telugu) and the full set of tales in [Swami Ayyappa: the stories of Manikanta, Mohini and Mahishi](/blog/ayyappa-songs-kannada-mandala-vratham-bhajan/?utm_source=site&utm_medium=post&utm_campaign=wow-20261204-ayyappa-telugu).
 
-## The Telugu Ayyappa jukebox: 6 songs and what their names mean
+## 3. The road, stage by stage
 
-Today's song is also the last of the six songs in our **Telugu Ayyappa jukebox**, **అయ్యప్ప భక్తి గీతాలు** (about 21 minutes): [watch the full jukebox on YouTube](https://www.youtube.com/watch?v=OU2SqH6iktk). The songs move from the river to the hill, so you can play them in order like a small yatra.
+**Erumeli: the dance of victory.** The traditional walk begins here. Pilgrims first visit the shrine of Ayyappa's friend **Vavar** ([Vavar Swami](/blog/vavar-swami-story-for-children/?utm_source=site&utm_medium=post&utm_campaign=wow-20261204-ayyappa-telugu)) and then dance the **Petta Thullal**, faces painted, carrying small bows, arrows and green branches. It remembers the joy of the gods and people after Mahishi's defeat: [What is Petta Thullal?](/blog/petta-thullal-erumeli-for-children/?utm_source=site&utm_medium=post&utm_campaign=wow-20261204-ayyappa-telugu).
 
-| # | Song | Starts at | What the title means |
-|---|---|---|---|
-| 1 | పంబా నదీ తీరాన, Pamba Nadi Theerana | 0:00 | "On the banks of the Pamba river" |
-| 2 | హరిహరాత్మజ శరణం, Hariharatmaja Sharanam | 3:02 | "Refuge in the son of Hari and Hara" |
-| 3 | దీపారాధన వేళలో, Deeparadhana Velalo | 6:49 | "At the hour of the lamp worship" |
-| 4 | ధర్మదీపమై, Dharmadeepamai | 10:46 | "Shining as the lamp of dharma" |
-| 5 | శబరిగిరి పిలిచిందిరా, Sabarigiri Pilichindira | 14:40 | "The Sabari hill is calling" |
-| 6 | కొండ ఎక్కుదాం స్వామి, Konda Ekkudam Swami | 18:49 | "Let us climb the hill, Swami" |
+**Azhutha and Kallidamkunnu: a stone for a stone.** Tradition says that after the battle the gods threw the body of Mahishi into the forest and piled stones over her. Pilgrims pick up a small stone from the **Azhutha river** and drop it at **Kallidamkunnu**, the "hill of dropped stones", to keep the demon's memory buried.
 
-A few words about the stories behind them:
+**Karimala: the steepest climb.** The forest path climbs the **Karimala** hill, the hardest part of the walk. Pilgrims help each other, share water and keep calling *Swamiye Saranam Ayyappa* to give each other strength.
 
-- **Pamba Nadi Theerana** remembers where it all began. On the banks of the Pamba, the king of Pandalam, out hunting in the forest, heard a baby crying. The child had a bell-jewel (*mani*) around his neck, so he was named **Manikanta**. That is why pilgrims still bathe in the Pamba before the climb. Read the whole story in [The Story of Ayyappa for Children](/blog/ayyappa-story-for-children-sabarimala/?utm_source=site&utm_medium=post&utm_campaign=wow-20261204-ayyappa-telugu).
-- **Hariharatmaja Sharanam** praises Ayyappa as **Hariharaputra**, the son of Hari (Vishnu, as Mohini) and Hara (Shiva). Children can match the two halves of this idea in [Harihara Pairs](/harihara-pairs.html?utm_source=site&utm_medium=post&utm_campaign=wow-20261204-ayyappa-telugu).
-- **Deeparadhana Velalo** and **Dharmadeepamai** are lamp songs, good for the evening puja when the deepam is lit. Ayyappa is also worshipped as **Dharma Sastha**, the teacher who keeps dharma.
-- **Sabarigiri Pilichindira** is about the pull of the hill shrine that every Swamy feels during the 41 days.
+**Pamba: the washing of the road.** The river **Pampa (Pamba)** is where baby Manikanta was found. Pilgrims bathe here, and many offer prayers for their ancestors, before the final climb through **Neelimala** and **Appachimedu**.
 
-## A short prayer to begin
+**Sabari Peetham.** A small shrine near the temple remembers **Shabari**, the old woman of the Ramayana who waited her whole life to offer berries to Rama, which is where the hill's name is said to come from.
 
-Many families start the evening bhajan with this well-known Sanskrit shloka to Sastha:
+## 4. The 18 holy steps and the message above them
+
+The **Pathinettambadi**, the eighteen steps, is the heart of the journey. Only pilgrims who have kept the full vow and carry the **Irumudi** (the sacred bundle, see [What is the Irumudi?](/blog/what-is-irumudi-ayyappa-for-children/?utm_source=site&utm_medium=post&utm_campaign=wow-20261204-ayyappa-telugu)) climb them; the others use a side path. At the sides the guardian **Kadutha Swami** keeps watch: [Who is Kadutha Swami?](/blog/kadutha-swami-guardian-18-steps-for-children/?utm_source=site&utm_medium=post&utm_campaign=wow-20261204-ayyappa-telugu). Elders say the eighteen steps stand for what we must rise above: five senses, eight desires and emotions, three qualities (*gunas*), and both knowledge and ignorance.
+
+At the top, above the temple door, are the words ***Tat Tvam Asi***, "That you are". After a long walk of effort and surrender, the pilgrim is reminded that the divine he came to see is also inside him.
+
+## 5. Inside the temple and the night lullaby
+
+Pilgrims offer the **ghee-filled coconut** from the Irumudi and receive **prasadam**. Each night, before the temple closes, a gentle lullaby called **Harivarasanam** is sung to put Ayyappa to rest. It was written in the twentieth century and is a favourite of devotees everywhere.
+
+The season peaks at **Makara Sankranti** in mid-January with **Makaravilakku**, the lamp seen on a distant hill, and the festivals of the **Mandala Pooja** (end of the 41 days), **Vishu** and **Panguni Uthram**.
+
+## 6. How to keep Ayyappa at home
+
+Many families start the evening bhajan with the well-known Sanskrit shloka to Sastha:
 
 > भूतनाथ सदानन्द सर्वभूतदयापर ।
 > रक्ष रक्ष महाबाहो शास्त्रे तुभ्यं नमो नमः ॥
 
-*Bhūtanātha sadānanda sarvabhūtadayāpara, rakṣa rakṣa mahābāho śāstre tubhyaṃ namo namaḥ.* "O Lord of all beings, ever joyful, kind to every living being, protect us, O mighty-armed one. Salutations to you, Sastha, again and again."
+*Bhūtanātha sadānanda sarvabhūtadayāpara, rakṣa rakṣa mahābāho śāstre tubhyaṃ namo namaḥ.* "O Lord of all beings, ever joyful, kind to every living being, protect us, O mighty-armed one. Salutations to you, Sastha."
 
-## A 15-minute family bhajan plan for the deeksha
+Then light a lamp, offer a flower, call *Swamiye Saranam Ayyappa* three times and tell the children one story. Children can walk the same road stop by stop in our free [Sabarimala Yatra](/sabari-yatra.html?utm_source=site&utm_medium=post&utm_campaign=wow-20261204-ayyappa-telugu) game, light a lamp each day in [Mandala Deepam](/mandala-deepam.html?utm_source=site&utm_medium=post&utm_campaign=wow-20261204-ayyappa-telugu) and match the two halves of Hariharaputra in [Harihara Pairs](/harihara-pairs.html?utm_source=site&utm_medium=post&utm_campaign=wow-20261204-ayyappa-telugu).
 
-You do not need a big puja to make the season special for children. Try this, morning or evening:
+## About our Telugu Ayyappa songs
 
-- **Minute 0-2: light the lamp.** Let your child place the lamp and a flower before Ayyappa's picture. Say the shloka above, then *Swamiye Saranam Ayyappa* three times together.
-- **Minute 2-6: the river song.** Play song 1 and tell the story of baby Manikanta on the Pamba bank in three sentences.
-- **Minute 6-11: a lamp song.** Song 3 or 4, with everyone clapping the beat.
-- **Minute 11-15: the climb.** End with today's song, *Konda Ekkudam Swami*. Little ones can march on the spot and shout "Saranam!" with the chorus.
-
-On busy days, one song and the lamp are enough. The habit matters more than the length.
-
-## Why Telugu bhajans help children
-
-Singing together gives children rhythm, new words and a calm few minutes with the family. Telugu bhajans also build the **mother-tongue words** that busy school days leave little time for: *konda* (hill), *nadi* (river), *deepam* (lamp), *sharanam* (refuge), *gunde* (heart). Pick one word from today's song and use it again at dinner.
-
-## Things to do together this week
-
-- **Climb the 18 steps** in [Sharanam Steps](/sharanam-steps.html?utm_source=site&utm_medium=post&utm_campaign=wow-20261204-ayyappa-telugu), and **light a lamp a day** in [Mandala Deepam](/mandala-deepam.html?utm_source=site&utm_medium=post&utm_campaign=wow-20261204-ayyappa-telugu).
-- **Learn what the mala means** in [What Is Mala Dharana?](/blog/mala-dharana-mandala-vratham-for-children/?utm_source=site&utm_medium=post&utm_campaign=wow-20261204-ayyappa-telugu) and what pilgrims carry in [What Is the Irumudi?](/blog/what-is-irumudi-ayyappa-for-children/?utm_source=site&utm_medium=post&utm_campaign=wow-20261204-ayyappa-telugu)
-- **Share today's song** with your Ayyappa group on WhatsApp, and tell us in the video's comments how many times your family has been to Sabarimala.
+The video above is *Konda Ekkudam Swami* (కొండ ఎక్కుదాం స్వామి), a walking song of the last stage of the deeksha. It is also the last song of our Telugu jukebox **అయ్యప్ప భక్తి గీతాలు**, six songs in about 21 minutes that follow the same road: *Pamba Nadi Theerana* (0:00), *Hariharatmaja Sharanam* (3:02), *Deeparadhana Velalo* (6:49), *Dharmadeepamai* (10:46), *Sabarigiri Pilichindira* (14:40) and *Konda Ekkudam Swami* (18:49). They are new songs by World of Wonders Studio, made with AI-assisted music and artwork. [Watch the full jukebox on YouTube](https://www.youtube.com/watch?v=OU2SqH6iktk).
 
 ## FAQ
 
-### Are these traditional Ayyappa songs?
+### How long is the Ayyappa deeksha?
 
-They are new devotional songs made by World of Wonders Studio for this season, with AI-assisted music and artwork, written around the places, names and stories that Ayyappa devotees know and love.
+Traditionally 41 days, one mandala. Follow your Guruswamy and your family's custom.
 
-### Are there Ayyappa songs in other languages?
+### Where can I check the dates for this season?
 
-Yes. We have jukeboxes in Kannada and Tamil too: read about the Kannada one in [Ayyappa Songs in Kannada for Mandala Vratham](/blog/ayyappa-songs-kannada-mandala-vratham-bhajan/?utm_source=site&utm_medium=post&utm_campaign=wow-20261204-ayyappa-telugu), and find songs in Kannada, Tamil, Telugu and Malayalam on our [Swami Ayyappa songs page](/ayyappa.html?utm_source=site&utm_medium=post&utm_campaign=wow-20261204-ayyappa-telugu).
+Check the Travancore Devaswom Board for this year's dates, booking and rules before you travel.
 
-### What does "Swamiye Saranam Ayyappa" mean?
+## Keep reading
 
-"O Lord, you are my refuge, Ayyappa." Read it word by word in [Swamiye Saranam Ayyappa, explained for children](/blog/swamiye-saranam-ayyappa-meaning-for-children/?utm_source=site&utm_medium=post&utm_campaign=wow-20261204-ayyappa-telugu).
+For a short Gita story every day, try [A Thought a Day](/thought.html?utm_source=site&utm_medium=post&utm_campaign=wow-20261204-ayyappa-telugu). World of Wonders Studio is part of the OurSchoolHouse family.
 
-## Listen, sing and play
-
-Read the whole journey in [Swami Ayyappa: stories and rituals](/ayyappa-stories.html?utm_source=site&utm_medium=post&utm_campaign=wow-20261204-ayyappa-telugu). For a short Gita story every day, try [A Thought a Day](/thought.html?utm_source=site&utm_medium=post&utm_campaign=wow-20261204-ayyappa-telugu). World of Wonders Studio is part of the OurSchoolHouse family.
-
-*Song meanings are simple English renderings of the Telugu titles. Deeksha customs vary from family to family; follow your Guruswami and elders, and check the Travancore Devaswom Board for this year's temple dates and rules before you travel.*
+*Customs and stories are told in slightly different ways by different families and regions: ask your Guruswamy and elders.*
