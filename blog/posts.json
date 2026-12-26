@@ -1,6 +1,12 @@
 {
  "posts": [
   {
+   "title": "Do Your Best: Kabir's First Swimming Test and Bhagavad Gita 2.47 (Karmanye Vadhikaraste) for Children",
+   "url": "https://worldofwondersstudio.com/blog/do-your-best-kabir-swimming-gita-2-47/",
+   "date": "2026-12-26",
+   "description": "What does Karmanye Vadhikaraste mean? A short story about Kabir's first swimming test, the meaning of Bhagavad Gita 2.47 for children, and one small step for exam and test fear."
+  },
+  {
    "title": "Who Is Mahalakshmi? The Ocean-Born Goddess, Varamahalakshmi and the Eight Forms of Wealth, for Children and Families",
    "url": "https://worldofwondersstudio.com/blog/mahalakshmi-kannada-songs-friday-album/",
    "date": "2026-12-09",
@@ -167,6 +173,10 @@
   {
    "path": "blog/index.html",
    "priority": 0.7
+  },
+  {
+   "path": "blog/do-your-best-kabir-swimming-gita-2-47/index.html",
+   "priority": 0.6
   },
   {
    "path": "blog/mahalakshmi-kannada-songs-friday-album/index.html",
