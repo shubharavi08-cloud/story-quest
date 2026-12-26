@@ -1,8 +1,9 @@
 /* World of Wonders: one song player for every game.
    Each game starts on its own theme song, then runs on through that theme's album or playlist in order,
-   each song once, and round again. The song waits as a small round button in a corner; drag it to any corner.
-   A tap opens a small player that starts soft so the game's sounds stay louder; "-" shrinks it back to the
-   round button and pauses the song. Nothing on the page moves or shrinks to make room for it.
+   each song once, and round again. The first tap on the game opens a small player in a corner and the song
+   starts by itself, soft so the game's sounds stay louder. It can be paused, muted or dragged to any corner.
+   "X" shrinks it to a round button, pauses the song and keeps it that way until the button is tapped.
+   Nothing on the page moves or shrinks to make room for it.
    YouTube asks that a playing video stays on screen and is at least 200 x 200, so it cannot play inside the circle.
    Change a game's song in THEME below: 'page-name':['first video id', playlist].
    <script src="songs.js" data-list="PLAYLIST_ID" defer></script>   (data-list is used only for a page not in THEME) */
@@ -78,20 +79,22 @@
    '#wowSongDot:focus-visible,#wowSong button:focus-visible{outline:2px solid #fff}'+
    '#wowSong{position:fixed;z-index:9000;width:200px;border:2px solid #f6a723;border-radius:14px;overflow:hidden;background:#2a1f5c;box-shadow:0 14px 34px -10px #000;color:#fdf3dc;font:700 14px/1 system-ui,sans-serif}'+
    '#wowSong .wsbar{display:flex;align-items:center;justify-content:flex-end;gap:2px;padding:3px;cursor:move;touch-action:none;user-select:none;-webkit-user-select:none}'+
-   '#wowSong .wsgrip{flex:1;min-width:0;padding-left:5px;color:#ffd35a;white-space:nowrap;overflow:hidden}'+
-   '#wowSong button,#wowSong a{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;width:31px;line-height:32px;border-radius:9px;background:#ffffff1f;color:#fff;font-size:15px}'+
+   '#wowSong .wsgrip{flex:1;min-width:0;padding-left:3px;color:#ffd35a;white-space:nowrap;overflow:hidden}'+
+   '#wowSong button,#wowSong a{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;width:27px;line-height:32px;border-radius:9px;background:#ffffff1f;color:#fff;font-size:15px}'+
    '#wowSong .wsv{width:200px;height:200px}#wowSong iframe{width:100%;height:100%;border:0;display:block}';
   document.head.appendChild(css);
 
   /* put the circle or the player in its corner; a bottom bar ad and the game's top bar stay clear */
   function place(el){
     el=el||(open?box:dot);if(!el)return;
+    /* on a phone the open player starts at the top, so it stays off the buttons you play with */
+    var c=corner;if(el===box&&innerWidth<760&&!get('wow-song-corner'))c='t'+corner.charAt(1);
     var W=document.documentElement.clientWidth||innerWidth,H=innerHeight,w=el.offsetWidth,h=el.offsetHeight,top=8,bottom=8;
     var ad=document.getElementById('wowAdBar');if(ad&&ad.offsetHeight)bottom=Math.max(bottom,H-ad.getBoundingClientRect().top+8);
     [].forEach.call(document.querySelectorAll('.wow-top,#wgNav'),function(n){var r=n.getBoundingClientRect();
-      var x=corner.charAt(1)==='l'?8:W-w-8;if(r.height&&r.top<80&&r.left<x+w&&r.right>x)top=Math.max(top,r.bottom+8)});
-    el.style.setProperty('left',(corner.charAt(1)==='l'?8:Math.max(8,W-w-8))+'px','important');
-    el.style.setProperty('top',(corner.charAt(0)==='t'?top:Math.max(8,H-h-bottom))+'px','important');
+      var x=c.charAt(1)==='l'?8:W-w-8;if(r.height&&r.top<80&&r.left<x+w&&r.right>x)top=Math.max(top,r.bottom+8)});
+    el.style.setProperty('left',(c.charAt(1)==='l'?8:Math.max(8,W-w-8))+'px','important');
+    el.style.setProperty('top',(c.charAt(0)==='t'?top:Math.max(8,H-h-bottom))+'px','important');
   }
   /* drag by the circle or the player's bar; it settles in the nearest corner. Returns true just after a drag. */
   function movable(el,handle){
@@ -132,7 +135,8 @@
   function play(){
     if(open)return;open=true;queued=false;played=false;api();
     var L=T[lang()]||T.en,d=box=document.createElement('div');d.id='wowSong';
-    d.innerHTML='<div class="wsbar"><span class="wsgrip" title="'+L[0]+'">♪ ⠿</span>'+
+    d.innerHTML='<div class="wsbar"><span class="wsgrip" title="'+L[0]+'">⠿</span>'+
+      '<button type="button" data-a="pause" aria-label="Pause the song">⏸</button>'+
       (IOS?'':'<button type="button" data-a="down" aria-label="Song softer">−</button>')+'<button type="button" data-a="mute" aria-label="Mute the song">'+(muted?'🔇':'🔊')+'</button>'+
       (IOS?'':'<button type="button" data-a="up" aria-label="Song louder">+</button>')+
       '<a target="_blank" rel="noopener" aria-label="'+L[1]+'" title="'+L[1]+'" href="https://www.youtube.com/playlist?list='+LIST+'">↗</a>'+
@@ -142,17 +146,19 @@
     movable(d,d.querySelector('.wsbar'));
     place(d);
     quiet();
-    var mute=d.querySelector('[data-a=mute]');
+    var mute=d.querySelector('[data-a=mute]'),pause=d.querySelector('[data-a=pause]');
+    function icon(on){pause.textContent=on?'⏸':'▶';pause.setAttribute('aria-label',on?'Pause the song':'Play the song')}
+    pause.onclick=function(){if(!p||!queued)return;try{if(pause.textContent==='⏸'){played=true;p.pauseVideo();icon(false)}else{p.playVideo();icon(true)}}catch(x){}};
     function turn(by){return function(){vol=Math.max(0,Math.min(100,vol+by));set('wow-song-vol',vol);muted=false;mute.textContent='🔊';loud()}}
     mute.onclick=function(){muted=!muted;mute.textContent=muted?'🔇':'🔊';loud()};
     if(!IOS){d.querySelector('[data-a=down]').onclick=turn(-10);d.querySelector('[data-a=up]').onclick=turn(10)}
-    d.querySelector('[data-a=min]').onclick=shrink;
+    d.querySelector('[data-a=min]').onclick=function(){off(true);shrink()};
     ready(function(){
       if(box!==d)return;
       var bad=0,seen='';
       p=new window.YT.Player(d.querySelector('.wsv div'),{width:'100%',height:'100%',playerVars:{playsinline:1,rel:0},events:{
         onReady:function(){loud();queue()},
-        onStateChange:function(e){if(e.data!==1||!queued)return;played=true;bad=0;try{p.setLoop(true);var v=p.getVideoData().video_id;if(v!==seen){seen=v;loud();if(window.WOWHit)WOWHit('mini-video-'+v)}}catch(x){}},
+        onStateChange:function(e){if(e.data===2)icon(false);else if(e.data===1)icon(true);if(e.data!==1||!queued)return;played=true;bad=0;try{p.setLoop(true);var v=p.getVideoData().video_id;if(v!==seen){seen=v;loud();if(window.WOWHit)WOWHit('mini-video-'+v)}}catch(x){}},
         onError:function(){if(queued&&++bad<6)try{p.nextVideo()}catch(e){}}
       }});
     });
@@ -172,7 +178,7 @@
     dot.setAttribute('aria-label',L[0]);dot.title=L[0];
     document.body.appendChild(dot);place(dot);
     var dragged=movable(dot,dot);
-    dot.addEventListener('click',function(){if(!dragged())play()});
+    dot.addEventListener('click',function(){if(!dragged()){off(false);play()}});
     setTimeout(place,800);
   }
   /* our song replaces a game's own background tune; the short game sounds stay */
@@ -181,10 +187,15 @@
     if(typeof window.startMusic==='function'){if(window.stopMusic)stopMusic();window.startMusic=function(){}}
     if(typeof window.setMusic==='function'){var sm=window.setMusic;sm(false);window.setMusic=function(){sm(false)}}
   }catch(e){}}
-  /* if the phone held the song back, the next tap on the game starts it */
+  /* closed by the player: stay a circle on every game until the circle is tapped */
+  function off(v){try{if(v===undefined)return sessionStorage.getItem('wow-song-off')==='1';if(v)sessionStorage.setItem('wow-song-off','1');else sessionStorage.removeItem('wow-song-off')}catch(e){return false}}
+  /* browsers allow sound only after a tap, so the first tap on the game starts the song
+     (not on the sound games, where it would only play muted). If the phone held it back, the next tap tries again. */
   function tap(e){
-    var t=e.target;if(t&&t.closest&&t.closest('#wowSong,#wowSongDot,a'))return;
-    if(open&&p&&queued&&!played)try{p.playVideo()}catch(x){}
+    var t=e.target;if(t&&t.closest&&t.closest('#wowGate,#wowSong,#wowSongDot,#wgNav,a,footer,form'))return;
+    if(document.getElementById('wowGate'))return;
+    if(!open){if(!QUIET[page]&&!off()){show();play()}}
+    else if(p&&queued&&!played)try{p.playVideo()}catch(x){}
   }
   window.WOWSong={show:show,first:FIRST,list:LIST};
   addEventListener('pointerup',tap,true);
