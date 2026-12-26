@@ -412,13 +412,13 @@ button:focus-visible{outline:3px solid var(--flame);outline-offset:2px}
 /* ---- 26 Dec: Diya moves on as soon as a level is won, and tells the story on the way ---- */
 .rs{position:relative;height:118px;border-radius:14px;overflow:hidden;margin:8px 0 2px;box-shadow:0 0 0 2px var(--gold);background:#7cc3e8;isolation:isolate}
 .rs>.sk,.rs>.l1,.rs>.l2{position:absolute;inset:0}.rs .sun{position:absolute;left:14%;top:12px;width:26px;height:26px;border-radius:50%;background:#fff6c8;box-shadow:0 0 18px 8px #fff3b0aa}
-.rs>.l1{background:0 100%/320px 60px repeat-x;bottom:26px;animation:rl1 14s linear infinite}@keyframes rl1{to{background-position:-320px 100%}}
-.rs>.l2{background:0 100%/400px 60px repeat-x;bottom:26px;animation:rl2 5.2s linear infinite}@keyframes rl2{to{background-position:-400px 100%}}
-.rs .rd{position:absolute;left:0;right:0;bottom:0;height:27px;background:repeating-linear-gradient(90deg,#fff3c4 0 18px,#0000 18px 44px) 0 12px/44px 3px repeat-x,linear-gradient(#8b7a63,#6d5f4c);border-top:4px solid #5da04a;animation:rsr .42s linear infinite}@keyframes rsr{to{background-position:-44px 12px,0 0}}
+.rs>.l1{background:0 100%/320px 60px repeat-x;bottom:26px;animation:rl1 10s linear infinite}@keyframes rl1{to{background-position:-320px 100%}}
+.rs>.l2{background:0 100%/400px 60px repeat-x;bottom:26px;animation:rl2 3.4s linear infinite}@keyframes rl2{to{background-position:-400px 100%}}
+.rs .rd{position:absolute;left:0;right:0;bottom:0;height:27px;background:repeating-linear-gradient(90deg,#fff3c4 0 18px,#0000 18px 44px) 0 12px/44px 3px repeat-x,linear-gradient(#8b7a63,#6d5f4c);border-top:4px solid #5da04a;animation:rsr .3s linear infinite}@keyframes rsr{to{background-position:-44px 12px,0 0}}
 .rs.t .rd{background:repeating-linear-gradient(90deg,#4a3320 0 7px,#0000 7px 22px) 0 5px/22px 16px repeat-x,linear-gradient(#b9a27a,#a58d66);animation-name:rst}@keyframes rst{to{background-position:-22px 5px,0 0}}
-.rs.f .rd{background:repeating-radial-gradient(circle at 50% 140%,#fff6 0 2px,#0000 2px 12px) 0 0/44px 27px repeat-x,linear-gradient(#3aa3cf,#1f79a8);border-color:#bfeaff;animation-name:rsf;animation-duration:1.1s}@keyframes rsf{to{background-position:-44px 0,0 0}}
+.rs.f .rd{background:repeating-radial-gradient(circle at 50% 140%,#fff6 0 2px,#0000 2px 12px) 0 0/44px 27px repeat-x,linear-gradient(#3aa3cf,#1f79a8);border-color:#bfeaff;animation-name:rsf;animation-duration:.8s}@keyframes rsf{to{background-position:-44px 0,0 0}}
 .rs.p .rd{background:linear-gradient(#7fb35f,#5b9547);height:16px;animation:none}
-.rs .vh{position:absolute;bottom:-14px;left:0;width:126px;height:126px;animation:rsv 5.2s cubic-bezier(.3,.1,.5,1) infinite;z-index:2}@keyframes rsv{0%{transform:translateX(-130px)}30%,68%{transform:translateX(var(--mid,110px))}100%{transform:translateX(var(--end,520px))}}
+.rs .vh{position:absolute;bottom:-14px;left:0;width:126px;height:126px;animation:rsv 3.4s cubic-bezier(.3,.1,.5,1) infinite;z-index:2}@keyframes rsv{0%{transform:translateX(-130px)}30%,68%{transform:translateX(var(--mid,110px))}100%{transform:translateX(var(--end,520px))}}
 .rs.p .vh{bottom:-12px}.rs .vh i{position:absolute;inset:0;background-size:1008px auto;animation:rsj .28s ease-in-out infinite alternate}@keyframes rsj{to{transform:translateY(-2px)}}
 .rs .vh .co{left:-78px;right:auto;width:126px}.rs .vh .co+.co{left:-146px}
 .rs .vh img{position:absolute;left:50%;top:4px;width:38px;height:38px;margin-left:-19px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 6px #0007;background:#ffe9b8;object-fit:cover}
@@ -1336,8 +1336,8 @@ function miniRoute(li){const a=PL(li),b=PL(li+1);if(!b)return '';
    <div class="ms" style="left:13%;top:62px">${a?a.icon:''}<i>★</i></div><div class="ms nx" style="left:87%;top:38px">${b.icon}</div>
    <div class="mme"><img src="${A('img/match/diya_face.png')}" alt="Diya"></div></div>
    <div class="fact" style="text-align:left">${t('nextStop')} <b>${b.icon} ${b.name}</b><br><span style="font-size:14px">💡 ${b.fact}</span></div>`}
-function showPlace(i){const st=PG().stars,pl=PL(i)||{icon:'',name:'',fact:''};const sto=CH[CI].story.find(x=>x.at===i);
-  const tale=i>0?rideOf(i-1):null;overlay(`<div class="ab"><div class="aw">${placeArt(i)}</div><span class="ap">${pl.icon}</span><div class="lvbadge">${t('lvl')(glv(i))}</div><img class="dw" src="${A('img/match/diya_face.png')}" alt="Diya"></div><h2>${pl.name}</h2>${tale?`<p class="ast">${esc(tale[1])}</p>`:''}<p class="muted">${CH[CI].name[lang]} · ${s2('tilesN')(LV[i].n)}</p><div class="fact">💡 ${pl.fact}</div>${st[i]?`<div class="bigstars" style="font-size:30px">${'★'.repeat(st[i])}<span class="off">${'★'.repeat(3-st[i])}</span></div>`:''}
+function showPlace(i,rode){const st=PG().stars,pl=PL(i)||{icon:'',name:'',fact:''};const sto=CH[CI].story.find(x=>x.at===i);
+  const tale=i>0?rideOf(i-1):null;overlay(`<div class="ab"><div class="aw">${placeArt(i)}</div><span class="ap">${pl.icon}</span><div class="lvbadge">${t('lvl')(glv(i))}</div><img class="dw" src="${A('img/match/diya_face.png')}" alt="Diya"></div><h2>${pl.name}</h2>${rode&&tale?`<p class="ast">${esc(tale[0])}</p>`:''}${tale?`<p class="ast">${esc(tale[1])}</p>`:''}<p class="muted">${CH[CI].name[lang]} · ${s2('tilesN')(LV[i].n)}</p><div class="fact">💡 ${pl.fact}</div>${st[i]?`<div class="bigstars" style="font-size:30px">${'★'.repeat(st[i])}<span class="off">${'★'.repeat(3-st[i])}</span></div>`:''}
    <div class="pb"><button class="go" onclick="${i===0&&!st[0]?'showStory(0,0)':sto&&!st[i]?`showStory(${CH[CI].story.indexOf(sto)},${i})`:`startLevel(${i})`}">${t('play')}</button><button class="go alt" onclick="showMap()">${t('map')}</button></div>${SB.visit[CH[CI].key]?`<button class="vis" onclick="grownUp(()=>openExt(SB.visit[CH[CI].key]))">🧳 ${s2('visit')}</button>`:''}`)}
 function scrollRoute(){const r=document.getElementById('route'),c=$('#card');if(!r||!c)return;const cur=r.querySelector('.stop.cur')||r.querySelector('.me');if(cur){c.scrollTop=Math.max(0,cur.offsetTop+r.offsetTop-c.clientHeight/2)}}
 function setLang(l){lang=l;store.set('lang',l);document.documentElement.lang=l;labels();showMap()}
@@ -1606,7 +1606,7 @@ function showIndia(o={}){const w=$('#windia'),sc=$('#wscroll');if(!w||!sc)return
   window.__iL0=null;const md=o.from!=null?(MODE[keys[o.to]]||'train'):'train';
   if(o.from!=null&&md!=='train'){legRide(md,I.c[keys[o.from]],I.c[keys[o.to]],()=>{hideIndia();setChapMap(o.to)});return}
   if(o.from!=null){const L0=at(keys[o.from]),L1=at(keys[o.to]),t0=performance.now();window.__iL0=L0;w.classList.add('trav');put(L0);whistle();
-    (function f(t){const k=Math.min(1,(t-t0)/3200),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;put(L0+(L1-L0)*e);if(k<1)requestAnimationFrame(f);else{SFX.match(3);vib(40);setTimeout(()=>{hideIndia();setChapMap(o.to)},900)}})(t0)}
+    (function f(t){const k=Math.min(1,(t-t0)/1700),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;put(L0+(L1-L0)*e);if(k<1)requestAnimationFrame(f);else{SFX.match(3);vib(40);setTimeout(()=>{hideIndia();setChapMap(o.to)},500)}})(t0)}
   else put(at(keys[CI]))}
 function hideIndia(back){const w=$('#windia');if(w){w.classList.remove('on');w.innerHTML=''}const m=$('#wmap');m&&m.classList.remove('ind');if(back){const g=GEO[CH[CI].key];glideZoom(fitZoom(),g.w/2,g.h/2)}}
 function trainTo(i){showIndia({from:CI,to:i})}
@@ -1619,12 +1619,12 @@ function legRide(md,a,b,done){const svg=$('#windia svg');if(!svg)return done();c
   // plane: high arc; ship: wide curve out to sea; jeep: gentle winding road
   const k=md==='plane'?.35:md==='ship'?.45:.15,sg=md==='ship'?1:-1,cx=(a[0]+b[0])/2-dy*k*sg,cy=(a[1]+b[1])/2+dx*k*sg-(md==='plane'?L*.15:0);
   const pth=document.createElementNS(NS,'path');pth.setAttribute('d',`M${a[0]} ${a[1]} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${b[0]} ${b[1]}`);pth.setAttribute('class','ileg '+md);svg.appendChild(pth);
-  const v=document.createElementNS(NS,'g');v.innerHTML=VEH[md]||VEH.plane;svg.appendChild(v);const tot=pth.getTotalLength(),t0=performance.now(),dur=md==='plane'?2600:3400;
+  const v=document.createElementNS(NS,'g');v.innerHTML=VEH[md]||VEH.plane;svg.appendChild(v);const tot=pth.getTotalLength(),t0=performance.now(),dur=md==='plane'?1600:2000;
   $('#windia').classList.add('trav','leg');md==='ship'?SFX.whoosh():whistle();
   (function f(t){const kk=Math.min(1,(t-t0)/dur),e=kk<.5?2*kk*kk:1-Math.pow(-2*kk+2,2)/2,l=tot*e,q=pth.getPointAtLength(l),q2=pth.getPointAtLength(Math.min(tot,l+1.5));
     let ang=Math.atan2(q2.y-q.y,q2.x-q.x)*180/Math.PI;if(l+1.5>tot)ang=Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI;
     const sc=md==='plane'?1+Math.sin(kk*Math.PI)*.5:1;v.setAttribute('transform',`translate(${q.x} ${q.y}) rotate(${ang})${Math.abs(ang)>90?' scale(1 -1)':''} scale(${sc})`);
-    pth.style.strokeDashoffset=String(tot-l);if(kk<1)requestAnimationFrame(f);else{SFX.match(3);vib(40);setTimeout(done,900)}})(t0)}
+    pth.style.strokeDashoffset=String(tot-l);if(kk<1)requestAnimationFrame(f);else{SFX.match(3);vib(40);setTimeout(done,500)}})(t0)}
 /* End of the line: the next station is still being built. Opening date lives in NEXT_ST (update on each release). */
 const NEXT_ST={name:{en:'new states',hi:'नए राज्य',kn:'ಹೊಸ ರಾಜ್ಯಗಳು'},t:{en:'Track being laid to new states',hi:'नए राज्यों तक पटरी बिछ रही है',kn:'ಹೊಸ ರಾಜ್ಯಗಳಿಗೆ ಹಳಿ ಹಾಕುತ್ತಿದ್ದಾರೆ'}};
 function showTrack(){const nm=NEXT_ST.name[lang]||NEXT_ST.name.en,last=CH[CH.length-1],done=chapDone(CH.length-1);SFX.tap(4);clearInterval(window.__tlT);
@@ -2549,16 +2549,16 @@ function whistle(){jHorn('t')}
 function jPark(i){const m=mapM(),v=$('#jv');if(!v)return;if(i>=m.legs.length){v.innerHTML='';__jv=null;return}const ty=m.legs[i];jVeh(ty);jPut(m.sl[i]+(ty==='t'?152:102),1,0,false)}
 function jDots(L){const m=mapM();let h='';for(let l=m.sl[0]+42;l<L-34;l+=26){const p=jAt(m,l);if(m.stops.every(q=>Math.hypot(q[0]-p.x,q[1]-p.y)>46))h+=`<u style="left:${p.x.toFixed(0)}px;top:${p.y.toFixed(0)}px"></u>`}
   m.legs.split('').forEach((c,i)=>{if((c==='f'||c==='p')&&m.sl[i+1]>L)for(let l=m.sl[i]+70;l<m.sl[i+1]-60;l+=22){const p=jAt(m,l);h+=`<u class="w" style="left:${p.x.toFixed(0)}px;top:${p.y.toFixed(0)}px"></u>`}});return h}
-function walkTo(a,b){const me_=$('#wme'),m=mapM();if(!me_)return;const tale=b===a+1?rideOf(a):null;$('#wmap').classList.add('riding');if(tale)jSay(tale[0]);const ty=m.legs[Math.min(a,b)],L0=m.sl[a],L1=m.sl[b],d=L1>=L0?1:-1;SFX.tap(6);
-  jVeh(ty);const lead=ty==='t'?152:102,S=L0+d*Math.min(lead,Math.abs(L1-L0)*.5),dur=Math.max(1500+Math.abs(L1-S)*(ty==='p'?6.2:ty==='c'?9:7.2),tale?2800+tale[0].length*48:0);jPut(S,d,0,false);jHorn(ty);me_.classList.remove('idle');me_.classList.add('going');camStop();const id=CAM.anim,v=camView(),p0=nodeXY(a),q0=jAt(m,S),bz=CAM.z;let t0=0;window.__jskip=()=>{if(t0)t0=Math.min(t0,performance.now()-480-dur*.93)};
+function walkTo(a,b){const me_=$('#wme'),m=mapM();if(!me_)return;const tale=b===a+1?rideOf(a):null;$('#wmap').classList.add('riding');const ty=m.legs[Math.min(a,b)],L0=m.sl[a],L1=m.sl[b],d=L1>=L0?1:-1;SFX.tap(6);
+  jVeh(ty);const lead=ty==='t'?152:102,S=L0+d*Math.min(lead,Math.abs(L1-L0)*.5),dur=Math.min(2000,650+Math.abs(L1-S)*(ty==='c'?4.6:3.8));jPut(S,d,0,false);jHorn(ty);me_.classList.remove('idle');me_.classList.add('going');camStop();const id=CAM.anim,v=camView(),p0=nodeXY(a),q0=jAt(m,S),bz=CAM.z;let t0=0;window.__jskip=()=>{if(t0)t0=Math.min(t0,performance.now()-300-dur*.93)};
   requestAnimationFrame(function f(t){if(!$('#jv')||$('#wme')!==me_)return;if(!t0)t0=t;let el=t-t0;
-    if(el<480){const k=el/480;jMe(p0.x+(q0.x-p0.x)*k,p0.y-18+(q0.y-(ty==='p'?62:ty==='c'?58:46)-p0.y+18)*k-Math.sin(k*Math.PI)*46);return requestAnimationFrame(f)}
-    const k=Math.min(1,(el-480)/dur),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,L=S+(L1-S)*e,lift=ty==='p'?Math.pow(Math.sin(Math.PI*e),.7)*74:0;if(__jv)__jv.step+=1;const h=jPut(L,d,lift,k<1);
+    if(el<300){const k=el/300;jMe(p0.x+(q0.x-p0.x)*k,p0.y-18+(q0.y-(ty==='p'?62:ty==='c'?58:46)-p0.y+18)*k-Math.sin(k*Math.PI)*46);return requestAnimationFrame(f)}
+    const k=Math.min(1,(el-300)/dur),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,L=S+(L1-S)*e,lift=ty==='p'?Math.pow(Math.sin(Math.PI*e),.7)*74:0;if(__jv)__jv.step+=1;const h=jPut(L,d,lift,k<1);
     jMe(h.x,h.y-(ty==='p'?62:ty==='c'?58:46));if(k>.03&&k<.93)jPuff(h);
-    if(id===CAM.anim){const c=camOf(h),cx=CAM.x+v.w/2/CAM.z,cy=CAM.y+v.h*.55/CAM.z;camCenter(cx+(c.x-cx)*.09,cy+(c.y+lift*.6-cy)*.09,bz*(tale?1+.2*Math.min(1,k*5,(1-k)*8):1))}
+    if(id===CAM.anim){const c=camOf(h),cx=CAM.x+v.w/2/CAM.z,cy=CAM.y+v.h*.55/CAM.z;camCenter(cx+(c.x-cx)*.16,cy+(c.y+lift*.6-cy)*.16,bz*(tale?1+.06*Math.sin(Math.PI*k):1))}
     if(k<1)return requestAnimationFrame(f);
     window.__jskip=null;jSayOff();const n=document.querySelector(`.jn[data-i="${b}"]`),q=nodeXY(b);me_.animate([{translate:'0 0'},{translate:'0 -30px'},{translate:'0 0'}],{duration:420,easing:'ease-out'});jMe(q.x,q.y-20);me_.classList.remove('going');me_.classList.add('idle');
-    if(n){n.classList.add('pop');sparks(n)}const jd=$('#jd');if(jd)jd.innerHTML=jDots(L1);SFX.match(2);vib(30);setTimeout(()=>{if($('#wme')===me_)jPark(b)},350);setTimeout(()=>showPlace(b),800)})}
+    if(n){n.classList.add('pop');sparks(n)}const jd=$('#jd');if(jd)jd.innerHTML=jDots(L1);SFX.match(2);vib(30);setTimeout(()=>{if($('#wme')===me_)jPark(b)},250);setTimeout(()=>showPlace(b,!!tale),450)})}
 function showMap(opt={}){closeOv();const st=PG().stars,done=st.filter(Boolean).length,unlocked=Math.min(LV.length-1,done),ch=CH[CI],m=me(),key=ch.key,g=GEO[key],M=mapM();
   const at=opt.from!=null?opt.from:unlocked,col=MAPCOL[key]||'#b8860b',nx=CH[CI+1],pc=(x,y,w,h,n,lo)=>`<img src="${A(`img/map/${key}_${n}.webp`)}" alt="" decoding="async" ${lo?'fetchpriority="low"':''} style="left:${x}px;top:${y}px;width:${w}px;height:${h}px">`;
   const sh=M.sh,bg=[0,1,2,3].map(r=>pc(370,r*sh,860,sh+2,'c'+r)).join('')+[0,1].map(r=>pc(0,r*sh*2,372,sh*2+2,'l'+r,1)+pc(1228,r*sh*2,372,sh*2+2,'r'+r,1)).join('');
@@ -2590,7 +2590,7 @@ function showMap(opt={}){closeOv();const st=PG().stars,done=st.filter(Boolean).l
    <button class="wjump" id="wjump" onclick="mapZoom(1)">📍 ${t('lvl')(glv(unlocked))}</button>`;
   $('#wmap').classList.add('on');$('#wmap').classList.remove('far','ind');camStop();window.__unl=unlocked;window.__mz=CAM.z=baseZoom();mapGestures();
   const p0=nodeXY(at);jMe(p0.x,p0.y-20);jPark(at);scrollToNode(at,false);requestAnimationFrame(()=>scrollToNode(at,false));
-  if(opt.from!=null&&opt.to!=null){const go=()=>walkTo(opt.from,opt.to);const im=[...document.querySelectorAll('.jbg img')].slice(0,4);Promise.race([Promise.all(im.map(i=>i.decode?i.decode().catch(()=>0):1)),new Promise(r=>setTimeout(r,2500))]).then(()=>setTimeout(go,450))}}
+  if(opt.from!=null&&opt.to!=null){const go=()=>walkTo(opt.from,opt.to);const im=[...document.querySelectorAll('.jbg img')].slice(0,4);Promise.race([Promise.all(im.map(i=>i.decode?i.decode().catch(()=>0):1)),new Promise(r=>setTimeout(r,2500))]).then(()=>setTimeout(go,150))}}
 /* the train on the India map is the same steam engine, turned the way it travels */
 function jSvg(n,sz){return `<svg x="${-sz/2}" y="${-sz*.6}" width="${sz}" height="${sz}" viewBox="0 0 126 126" id="jsv"><image href="${A('img/map/'+n+'.webp')}" width="1008" height="504"/></svg>`}
 function jTurn(el,dx,dy){const f=((Math.round(Math.atan2(-dy,dx)/(2*Math.PI)*32)%32)+32)%32;el&&el.setAttribute('viewBox',`${126*(f&7)} ${126*(f>>3)} 126 126`)}
