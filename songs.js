@@ -1,6 +1,6 @@
 /* World of Wonders: one song player for every game.
    Each game starts on its own theme song, then runs on through that theme's album or playlist in order,
-   each song once, and round again. The first tap on the game opens a small player in a corner and the song
+   each song once, and round again. On a computer the first tap on the game opens a small player in a corner and the song
    starts by itself, soft so the game's sounds stay louder. It can be paused, muted or dragged to any corner.
    "X" shrinks it to a round button, pauses the song and keeps it that way until the button is tapped.
    Nothing on the page moves or shrinks to make room for it.
@@ -194,9 +194,11 @@
   function tap(e){
     var t=e.target;if(t&&t.closest&&t.closest('#wowGate,#wowSong,#wowSongDot,#wgNav,a,footer,form'))return;
     if(document.getElementById('wowGate'))return;
-    if(!open){if(!QUIET[page]&&!off()){show();play()}}
+    if(!open){if(!QUIET[page]&&!off()){show();if(innerWidth>=760)play()}}
     else if(p&&queued&&!played)try{p.playVideo()}catch(x){}
   }
+  /* a phone screen is too small to share: the player never opens by itself there, only when the round button is tapped; it pauses when the page is hidden */
+  document.addEventListener('visibilitychange',function(){if(document.hidden&&p&&queued)try{p.pauseVideo()}catch(x){}});
   window.WOWSong={show:show,first:FIRST,list:LIST};
   addEventListener('pointerup',tap,true);
   /* a game inside its own frame (Road to Ayodhya): hear the taps there too */
