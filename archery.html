@@ -66,6 +66,7 @@ canvas#st{display:block;width:100%;height:auto;touch-action:none;user-select:non
 .by{text-align:center;color:var(--muted);font-size:13px;margin:14px 0 0}.by a{color:var(--flame)}
 @keyframes pop{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.wm-c canvas{position:absolute;bottom:0;display:block;filter:brightness(1.22) drop-shadow(0 0 5px #ffe2a0cc) drop-shadow(0 4px 4px #1a1250a0)}.we .med canvas{position:absolute;left:0;top:0;width:100%;height:100%}
 </style>
 <link rel="stylesheet" href="family.css?v=20261105c">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rozha+One&display=swap">
@@ -101,8 +102,8 @@ canvas#st{display:block;width:100%;height:auto;touch-action:none;user-select:non
 <script src="wow2-deepavali.js?v=1"></script>
 <script>window.W2={"key": "archery-levels", "poster": "img/archery/poster.jpg", "bg": "img/archery/bg2.jpg", "tall": 1, "ar": "9/15", "side": 0, "focus": "50% 0%", "icons": ["img/archery/bow.webp", "img/archery/rock.webp", "img/climb/puff1.webp", "img/archery/fire.webp"], "music": {"sa": 138.59, "scale": [0, 2, 3, 7, 8, 12, 14, 15, 19], "bpm": 112, "drum": 1}, "hook": {"en": "15 levels: draw the bow, break the magic walls and face Narakasura!", "hi": "15 स्तर: धनुष तानो, जादुई दीवारें तोड़ो और नरकासुर का सामना करो!", "kn": "15 ಹಂತ: ಬಿಲ್ಲು ಬಿಗಿಯಿರಿ, ಮಾಯಾ ಗೋಡೆ ಒಡೆಯಿರಿ, ನರಕಾಸುರನನ್ನು ಎದುರಿಸಿ!"}}</script>
 <script src="wow2.js?v=1"></script>
-<script src="wow2-map.js?v=2"></script>
-<script src="story-scene.js?v=1"></script>
+<script src="wow2-map.js?v=3"></script>
+<script src="story-scene.js?v=3"></script>
 <script src="star-shop.js?v=1"></script>
 <script>
 const L={
@@ -202,9 +203,9 @@ const A={},P_='img/archery/';['bow','arrow','rock','rock2','fire','water','shiel
 A.w0=IMG('img/light-after-darkness/wx0.webp');A.w1=IMG('img/light-after-darkness/wx1.webp');A.w2=IMG('img/light-after-darkness/wx2.webp');A.post=IMG('img/light-after-darkness/post2.webp');A.lamp=IMG('img/lamp-of-dharma/diya.webp');A.heart=IMG('img/climb/heart.webp');A.hand=IMG('img/lagori/hand.webp');A.petals=IMG('img/lagori/petals.webp');
 const BGS=[1,2,3,4].map(i=>IMG(P_+'bg'+i+'.jpg')),TI=['rock','fire','water'],COL=['226,206,255','255,150,50','120,220,255'],GRAV=520,NLV=15,PER=4;
 let BY=690,WALLTOP=620;
-function layout(){const r=DK.fit(cv);W=r.W;H=r.H;DPR=r.D;U=Math.min(W/390,(H-58)/690);BY=H-152*U;WALLTOP=(BY-62)/U}
+function layout(){const r=DK.fit(cv);W=r.W;H=r.H;DPR=r.D;U=Math.min(W/390,(H-58)/690);BY=H-212*U;WALLTOP=(BY-62)/U}
 addEventListener('resize',()=>{if(cv.isConnected)layout()});
-const X_=x=>W/2+x*U,Y_=y=>BY-y*U,FY_=f=>222+f*(WALLTOP-222-54); /* f: 0 = lowest wall, 1 = highest */
+const X_=x=>W/2+x*U,Y_=y=>BY-y*U,FY_=f=>178+f*(WALLTOP-178-54); /* f: 0 = lowest wall, 1 = highest */
 /* k 0 rock 1 fire 2 water · x, f place · r size · ax ay move · sp speed · c carries a shield in front · s splits in two · o shields that go round · th throws fire
    w walls with a gap: f height, g gap, a sway, sp · l lamps x,f · wind · n arrows · m misses allowed for star 2 · b bull's eyes for star 3 (l = all lamps) */
 const LV=[
@@ -223,8 +224,6 @@ const LV=[
  {n:14,m:4,b:2,dots:.40,fire:2.9,t:[{k:1,x:-100,f:.30,r:42,ax:24,ay:10,sp:1,th:1},{k:0,x:95,f:.25,r:42,ax:24,ay:10,sp:1.1,c:1},{k:1,x:90,f:.75,r:42,ax:36,ay:10,sp:1,th:1},{k:2,x:-70,f:.92,r:42,ax:36,ay:14,sp:1.2}]},
  {n:15,m:5,b:2,dots:.40,fire:3.0,wind:-65,w:[{f:.08,g:140,a:45,sp:.8}],t:[{k:1,x:0,f:.72,r:56,hp:3,o:3,ax:44,ay:14,sp:.8,th:1},{k:0,x:-130,f:.98,r:36,c:1},{k:2,x:130,f:.98,r:36}]},
  {n:14,m:5,b:2,dots:.40,boss:1,wind:45,t:[]}];
-/* she stands on the left, so the targets, lamps and gaps sit a little to the right */
-const MX=x=>22+x*.84;for(const l of LV){for(const o of l.t)o.x=MX(o.x);for(const q of l.l||[])q[0]=MX(q[0]);for(const w of l.w||[])w.c=w.f<.12?-34:-22}
 /* [name, line, 1 = something new] */
 const WORLDS=[0,1,2,3].map(i=>({en:L.en.S[i],hi:L.hi.S[i],kn:L.kn.S[i]}));
 const LT=[
@@ -260,25 +259,25 @@ let G=null,mode='solo';
 /* what the player bought with stars changes the level a little */
 const UP=k=>!!(window.StarShop&&StarShop.has(k)),boost=l=>({...l,n:l.n+(UP('quiver')?2:0),dots:l.dots*(UP('eyes')?1.5:1),wind:l.wind&&UP('bow')?Math.round(l.wind*.5):l.wind});
 function fresh(n){const l=boost(LV[n-1]),duo=mode==='duo'&&G&&G.duoOn;return{lv:n,l,players:mode==='duo'?2:1,cur:0,scores:[0,0],res:[],tg:[],arr:[],drag:null,dead:[],lamps:[],walls:[],fb:[],parts:[],pops:[],rings:[],q:[],msg:null,msgT:0,msgK:0,big:null,bigF:()=>BY-256*U,el:0,over:false,stop:0,slow:0,shake:0,flash:0,phase:'in',inK:0,aim:0,pull:0,twang:0,cool:0,boss:null,hearts:3,hurt:0,lit:0,idle:0,wx:0,lastPw:0}}
-function setup(){const l=G.l;Object.assign(G,{tg:l.t.map((o,i)=>Object.assign({ax:0,ay:0,sp:1,ph:i*1.7,hp:1,k0:-i*.12,hit:0,alive:true},o)),lamps:(l.l||[]).map((q,i)=>({x:q[0],f:q[1],on:0,sw:i*2})),walls:(l.w||[]).map(w=>({...w,hit:0})),arr:[],dead:[],fb:[],arrows:l.n,streak:0,miss:0,bulls:0,hearts:UP('shield')?4:3,agni:UP('agni')?1:0,fireOn:0,phase:'in',inK:0,inT:l.boss?1.9:1.6,aim:REST,pull:0,lit:0,drag:null,fireT:l.fire?l.fire*.8:0,
-  boss:l.boss?{hp:5,max:5,hit:0,dead:0,enter:0,atk:3.4,wind:0}:null,idle:0});
+function setup(){const l=G.l;Object.assign(G,{tg:l.t.map((o,i)=>Object.assign({ax:0,ay:0,sp:1,ph:i*1.7,hp:1,k0:-i*.12,hit:0,alive:true},o)),lamps:(l.l||[]).map((q,i)=>({x:q[0],f:q[1],on:0,sw:i*2})),walls:(l.w||[]).map(w=>({...w,hit:0})),arr:[],dead:[],fb:[],arrows:l.n,streak:0,miss:0,bulls:0,hearts:UP('shield')?4:3,agni:UP('agni')?1:0,fireOn:0,phase:'in',inK:0,v0:WALKED[G.lv]||G.cur?26:-10,wait:0,fast:0,wonT:0,aim:REST,pull:0,lit:0,drag:null,fireT:l.fire?l.fire*.8:0,
+  boss:l.boss?{hp:5,max:5,hit:0,dead:0,enter:0,atk:3.4,wind:0}:null,idle:0});G.inT=(VE-G.v0)/28+.65;film();
  if(G.boss){SFX.roar();G.shake=.5}else SFX.door();say(l.boss?t('boss'):(G.players===2?t('turn')(G.cur+1):TT(LT[G.lv-1][0])),2.2);renderScore()}
 function playLevel(n){G=fresh(n);setup()}
 function newGame(){G=fresh(1);setup();G.over=true;G.msg=null}
 function tgAt(o,e){const q=e*o.sp*1.15+o.ph;return[o.x+Math.sin(q)*o.ax,FY_(o.f)+(o.ax&&o.ay?Math.cos(q*1.15):Math.sin(q*1.4))*o.ay]}
 function shAt(o,i,e){const[x,y]=tgAt(o,e),a=e*1.05*(o.ph%2>1?-1:1)+i/o.o*6.283,r=o.r+27;return[x+Math.cos(a)*r,y+Math.sin(a)*r]}
-function gapAt(w,e){return(w.c||0)+(w.a||0)*Math.sin(e*(w.sp||1))}
+function gapAt(w,e){return(w.a||0)*Math.sin(e*(w.sp||1))}
 function bossAt(e){return[Math.sin(e*.8)*58,FY_(.50)+Math.sin(e*1.7)*22]}
 /* ---------- input: pull back anywhere ---------- */
 function pos(e){const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H]}
 const canAim=()=>live()&&G.phase==='aim'&&G.arrows>0&&!(G.boss&&G.boss.dead);
-cv.addEventListener('pointerdown',e=>{ac();if(!canAim()||G.drag)return;const[X,Y]=pos(e);if(G.agni){const q=agniAt();if(Math.hypot(X-q[0],Y-q[1])<38*U){G.fireOn=G.fireOn?0:1;G.idle=0;SFX.fire();return}}G.drag={x0:X,y0:Y,x:X,y:Y,id:e.pointerId};G.idle=0;try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+cv.addEventListener('pointerdown',e=>{ac();if(G&&G.phase==='in')G.fast=1;if(!canAim()||G.drag)return;const[X,Y]=pos(e);if(G.agni){const q=agniAt();if(Math.hypot(X-q[0],Y-q[1])<38*U){G.fireOn=G.fireOn?0:1;G.idle=0;SFX.fire();return}}G.drag={x0:X,y0:Y,x:X,y:Y,id:e.pointerId};G.idle=0;try{cv.setPointerCapture(e.pointerId)}catch(_){}});
 cv.addEventListener('pointermove',e=>{if(!G||!G.drag||G.drag.id!==e.pointerId)return;const[X,Y]=pos(e);G.drag.x=X;G.drag.y=Y});
 ['pointerup','pointercancel'].forEach(k=>cv.addEventListener(k,e=>{if(!G||!G.drag||G.drag.id!==e.pointerId)return;const d=G.drag;G.drag=null;if(k==='pointercancel'||!live())return;const v=launch(d);if(v.pw>.12&&canAim()&&G.cool<=0)shoot(v)}));
-const FULL=128,AMIN=-.14,AMAX=1.22,REST=.62;function launch(d){const dx=(d.x0-d.x)/U,dy=(d.y-d.y0)/U,len=Math.hypot(dx,dy);if(dy<4&&dx<4)return{pw:0,a:G?G.aim:0,vx:0,vy:0};const pw=Math.min(1,len/FULL),a=cl(Math.atan2(dx,dy),AMIN,AMAX);return vel(a,pw)}
+const FULL=128,AMIN=-1.05,AMAX=1.05,REST=0;function launch(d){const dx=(d.x0-d.x)/U,dy=(d.y-d.y0)/U,len=Math.hypot(dx,dy);if(dy<4)return{pw:0,a:G?G.aim:0,vx:0,vy:0};const pw=Math.min(1,len/FULL),a=cl(Math.atan2(dx,dy),AMIN,AMAX);return vel(a,pw)}
 function vel(a,pw){const s=440+760*pw;return{a,pw,vx:Math.sin(a)*s,vy:Math.cos(a)*s}}
 addEventListener('keydown',e=>{if(!canAim()||e.target.closest&&e.target.closest('button,a'))return;const k=e.key;if(k==='ArrowLeft'||k==='ArrowRight'){G.kA=cl((G.kA==null?REST:G.kA)+(k==='ArrowLeft'?-.05:.05),AMIN,AMAX);G.kT=2.5;e.preventDefault()}else if(k==='ArrowUp'||k==='ArrowDown'){G.kP=cl((G.kP==null?.75:G.kP)+(k==='ArrowUp'?.06:-.06),.2,1);G.kT=2.5;e.preventDefault()}else if((k===' '||k==='Enter')&&G.cool<=0){shoot(vel(G.kA==null?REST:G.kA,G.kP==null?.75:G.kP));e.preventDefault()}});
-const tip0=a=>{const r=rig(a,1);return[r.tx,r.ty]};
+const tip0=a=>[Math.sin(a)*58,Math.cos(a)*58];
 function shoot(v){const p=tip0(v.a);G.arrows--;G.cool=.32;G.twang=1;G.aim=v.a;G.pull=0;G.arr.push({x:p[0],y:p[1],vx:v.vx,vy:v.vy,life:0,tr:[],agni:G.fireOn,lit:G.fireOn});if(G.fireOn){G.fireOn=0;G.agni=0;SFX.fire()};SFX.twang(v.pw);SFX.whoosh();vib(18);renderScore()}
 /* ---------- hits ---------- */
 function addScore(p){G.scores[G.cur]+=p;renderScore()}
@@ -288,21 +287,21 @@ function hitTarget(o,ax,ay,bull){const[tx,ty]=tgAt(o,G.el),X=X_(tx),Y=Y_(ty);
  if(--o.hp>0){o.hit=1;shards(X,Y,A['sh_'+TI[o.k]],5,20);burst(X,Y,COL[o.k],14);return}
  o.alive=false;shards(X,Y,A['sh_'+TI[o.k]],12,o.r*.62);burst(X,Y,COL[o.k],22,1.1);ring(X,Y,o.r*1.4,COL[o.k]);glow(cx,X,Y,1,COL[o.k]);
  if(o.o)for(let i=0;i<o.o;i++){const q=shAt(o,i,G.el);G.dead.push({x:X_(q[0]),y:Y_(q[1]),vx:rnd(-160,160),vy:rnd(-260,-80),ro:0,vr:rnd(-7,7),im:'shield',w:46,l:1.5})}
- if(o.s)for(const s of[-1,1])G.tg.push({k:o.k,x:cl(o.x+s*62,-108,146),f:cl(o.f+(s>0?.05:-.03),0,1),r:30,ax:26,ay:20,sp:1.35,ph:o.ph+s,hp:1,k0:0,fx:tx,fy:ty,hit:0,alive:true});
+ if(o.s)for(const s of[-1,1])G.tg.push({k:o.k,x:cl(o.x+s*62,-140,140),f:cl(o.f+(s>0?.05:-.03),0,1),r:30,ax:26,ay:20,sp:1.35,ph:o.ph+s,hp:1,k0:0,fx:tx,fy:ty,hit:0,alive:true});
  if(bull){SFX.bull();G.big={txt:t('bull'),k:0};G.flash=.35}else if(G.streak>=3)G.big={txt:t('combo')(G.streak),k:0};
  if(G.tg.every(q=>!q.alive)){G.slow=.45;cleared()}}
 const agniAt=()=>[W/2+152*U,H-138*U];
 /* the fire arrow breaks its target, shields and all, and everything near it */
 function agniHit(o,x,y,bull){const near=G.tg.filter(q=>q.alive&&q.k0>.1&&(q===o||Math.hypot(tgAt(q,G.el)[0]-x,tgAt(q,G.el)[1]-y)<178));for(let i=0;i<3;i++)burst(X_(x),Y_(y),['255,211,90','255,120,40','255,240,190'][i],26,1.5);ring(X_(x),Y_(y),150,'255,160,60');G.flash=.45;G.shake=.8;SFX.shatter();for(const q of near){if(!q.alive||G.phase!=='aim')continue;q.c=0;q.hp=1;q.s=0;hitTarget(q,x,y,q===o&&bull)}}
 function drawAgni(){if(!G.agni||G.phase!=='aim'||G.over)return;const[X,Y]=agniAt(),e=G.el,on=G.fireOn,R=30*U*(on?1.08+.04*Math.sin(e*8):1);glow(cx,X,Y,R*1.9,'255,130,40',on?.95:.5+.15*Math.sin(e*3));cx.fillStyle=on?'rgba(150,34,10,.95)':'rgba(48,16,78,.88)';cx.beginPath();cx.arc(X,Y,R,0,6.283);cx.fill();cx.lineWidth=3*U;cx.strokeStyle='#ffd24a';cx.stroke();flame(X,Y+15*U,54*U,3.1);cx.save();cx.translate(X,Y);cx.rotate(.75);pic(A.arrow,0,0,6.5*U,0,1,.5,.5,52*U);cx.restore();txt(TT(Z.agni),Math.min(X,W-46*U),Y+R+13*U,Math.max(15,15*U),'#ffe9a8')}
-function cleared(){G.phase='won';G.drag=null;G.fb=[];const bonus=G.arrows*5;addScore(bonus);later(.35,()=>{G.big={txt:t('clear'),k:0};if(bonus)popup(W/2,H*.52,'+'+bonus,'#9dffb0',30);SFX.win()});show(7,.4);later(2.1,()=>turnOver(true))}
+function cleared(){G.phase='won';G.drag=null;G.fb=[];const bonus=G.arrows*5;addScore(bonus);later(.35,()=>{G.big={txt:t('clear'),k:0};if(bonus)popup(W/2,H*.52,'+'+bonus,'#9dffb0',30);SFX.win()});show(7,.4);later(4.4,()=>turnOver(true))}
 function hitBoss(X,Y,bull){const b=G.boss,dmg=bull?2:1;b.hp=Math.max(0,b.hp-dmg);b.hit=1;G.streak++;if(bull)G.bulls++;const pts=30+(bull?30:0);addScore(pts);popup(X,Y-30*U,'+'+pts,'#ffe066',32);burst(X,Y,'255,211,90',30,1.2);burst(X,Y,'255,107,61',16);ring(X,Y,80,'255,200,90');SFX.boss();vib([40,30,80]);G.stop=.1;G.shake=.7;G.flash=.45;b.atk=Math.max(b.atk,1.2);
  if(b.hp<=0){b.dead=.01;G.phase='won';G.drag=null;G.fb=[];G.slow=.6;const bonus=50+G.arrows*10+G.hearts*30;addScore(bonus);SFX.beam();vib([60,40,60,40,200]);
   later(1.2,()=>{SFX.shatter();G.flash=.9;G.shake=1;const[bx,by]=bossAt(G.el);for(let k=0;k<3;k++){burst(X_(bx),Y_(by),['255,211,90','255,120,60','255,255,220'][k],40,1.6);ring(X_(bx),Y_(by),120+k*50,'255,220,140')}});
-  later(1.7,()=>{G.big={txt:t('win'),k:0};SFX.win();cheer();popup(W/2,H*.52,'+'+bonus,'#9dffb0',30)});show(14,1.8);later(2.6,()=>say(t('lamps'),2.2));for(let k=0;k<9;k++)later(2.7+k*.2,()=>{G.lit=k+1;SFX.lamp(k)});later(5.4,()=>turnOver(true))}
+  later(1.7,()=>{G.big={txt:t('win'),k:0};SFX.win();cheer();popup(W/2,H*.52,'+'+bonus,'#9dffb0',30)});show(14,1.8);later(2.6,()=>say(t('lamps'),2.2));for(let k=0;k<9;k++)later(2.7+k*.2,()=>{G.lit=k+1;SFX.lamp(k)});later(6.2,()=>turnOver(true))}
  else G.big={txt:t(bull?'bull':'bossHit'),k:0}}
 /* the thrower sends a fireball in a slow arc to the bow */
-function throwFire(x,y){const T=rnd(2.1,2.6),g=170,tx=OX+rnd(-34,40);G.fb.push({x,y,vx:(tx-x)/T,vy:(50-y)/T+.5*g*T,g,r:22,t:0});SFX.fire()}
+function throwFire(x,y){const T=rnd(2.1,2.6),g=170,tx=rnd(-40,40);G.fb.push({x,y,vx:(tx-x)/T,vy:(30-y)/T+.5*g*T,g,r:22,t:0});SFX.fire()}
 function hurt(f){G.hearts--;G.hurt=1;G.shake=.8;G.flash=.3;burst(X_(f.x),Y_(f.y),'255,122,46',26);SFX.ouch();vib([80,40,80]);say(G.boss?t('hurt'):TT(Z.ouch),1.4);if(G.hearts<=0){G.phase='lost';G.drag=null;G.fb=[];later(1.5,()=>turnOver(false,'burnt'))}}
 function goalsMet(){return[1,G.miss<=G.l.m?1:0,G.miss<=Math.max(0,G.l.m-2)?1:0]}
 /* one player has finished this level */
@@ -317,14 +316,15 @@ function finalWin(n,bits,s){doneKey('dv4');const sc=G.scores,two=G.players===2,w
 function update(dt){if(!G||(DK.paused&&DK.paused()))return;if(G.over&&!G.q.length){G.el+=dt*.5;return}if(G.stop>0){G.stop-=dt;return}if(G.slow>0){G.slow-=dt;dt*=.4}
  const e0=G.el;fxStep(dt);G.cool=Math.max(0,G.cool-dt);G.twang=Math.max(0,G.twang-dt*2.6);G.hurt=Math.max(0,G.hurt-dt*2);G.idle+=dt;G.wx+=(G.l.wind||0)*dt*2.2;if(G.kT>0)G.kT-=dt;
  let v=null;if(G.drag)v=launch(G.drag);else if(G.kT>0)v=vel(G.kA==null?REST:G.kA,G.kP==null?.75:G.kP);const ta=v&&v.pw?v.a:REST,tp=v?v.pw:0;G.aim+=(ta-G.aim)*Math.min(1,dt*(v?22:5));G.pull+=(tp-G.pull)*Math.min(1,dt*24);if(G.drag&&Math.abs(tp-G.lastPw)>.08){G.lastPw=tp;SFX.charge(tp)}
- if(G.phase==='in'){G.inK+=dt;if(G.boss)G.boss.enter=Math.min(1,G.inK/1.2);if(G.inK>G.inT)G.phase='aim'}
+ if(G.phase==='won')G.wonT+=dt;
+ if(G.phase==='in'){if(!filmOk()&&G.wait<4)G.wait+=dt;else G.inK+=dt*(G.fast?5:1);if(G.boss)G.boss.enter=Math.min(1,G.inK/1.2);if(G.inK>G.inT){G.phase='aim';WALKED[G.lv]=1}}
  for(const o of G.tg){o.k0+=dt;if(o.hit>0)o.hit=Math.max(0,o.hit-dt*3)}for(const w of G.walls)w.hit=Math.max(0,w.hit-dt*3);for(const q of G.lamps)if(q.on&&q.on<1)q.on=Math.min(1,q.on+dt*3);
  for(const d of G.dead){d.vy+=760*U*dt;d.x+=d.vx*U*dt;d.y+=d.vy*dt;d.ro+=d.vr*dt;d.l-=dt}G.dead=G.dead.filter(d=>d.l>0&&d.y<H+80);
  if(G.phase==='aim'){const b=G.boss;
   if(b){b.atk-=dt;const rage=b.hp<=2;if(b.atk<=.6&&!b.wind){b.wind=.01;SFX.roar()}if(b.wind)b.wind+=dt;if(b.atk<=0){const[x,y]=bossAt(G.el);throwFire(x-96,y+52);if(rage)later(.45,()=>{if(G.phase==='aim'){const[p,q]=bossAt(G.el);throwFire(p+96,q+60)}});b.wind=0;b.atk=(rage?3:3.7)+Math.random()*1.1}}
   else if(G.l.fire){G.fireT-=dt;if(G.fireT<=0){const th=G.tg.filter(o=>o.alive&&o.th);if(th.length){const o=th[Math.random()*th.length|0],[x,y]=tgAt(o,G.el);o.hit=.8;throwFire(x,y)}G.fireT=G.l.fire*rnd(.9,1.35)}}}
  if(G.boss){const b=G.boss;b.hit=Math.max(0,b.hit-dt*2.5);if(b.dead)b.dead+=dt}
- for(const f of G.fb){f.t+=dt;f.vy-=f.g*dt;f.x+=f.vx*dt;f.y+=f.vy*dt;if(Math.random()<dt*34)G.parts.push({x:X_(f.x)+rnd(-8,8)*U,y:Y_(f.y),vx:rnd(-20,20),vy:-60,l:.55,c:Math.random()<.5?'255,122,46':'255,211,90',r:rnd(8,15)*U,g:-60,t:0});if(f.y<62){f.dead=1;if(G.phase==='aim')hurt(f)}}G.fb=G.fb.filter(f=>!f.dead);
+ for(const f of G.fb){f.t+=dt;f.vy-=f.g*dt;f.x+=f.vx*dt;f.y+=f.vy*dt;if(Math.random()<dt*34)G.parts.push({x:X_(f.x)+rnd(-8,8)*U,y:Y_(f.y),vx:rnd(-20,20),vy:-60,l:.55,c:Math.random()<.5?'255,122,46':'255,211,90',r:rnd(8,15)*U,g:-60,t:0});if(f.y<48){f.dead=1;if(G.phase==='aim')hurt(f)}}G.fb=G.fb.filter(f=>!f.dead);
  for(const a of G.arr){const n=Math.max(1,Math.ceil(dt*Math.hypot(a.vx,a.vy)/9)),h=dt/n;a.life+=dt;for(let i=0;i<n&&!a.dead;i++){a.vy-=GRAV*h;a.vx+=(G.l.wind||0)*h;a.x+=a.vx*h;a.y+=a.vy*h;collide(a,e0+(i+1)*h)}a.tr.push([a.x,a.y]);if(a.tr.length>12)a.tr.shift();if(!a.dead&&(a.y<-140||Math.abs(a.x)>W/2/U+70)){a.dead=2}
   if(a.dead===2&&!a.good){G.streak=0;G.miss++;SFX.miss();if(G.phase==='aim')say(t('miss')+' · '+t('arrows')(G.arrows),1.1)}}
  G.arr=G.arr.filter(a=>!a.dead);
@@ -356,7 +356,7 @@ function drawBoss(){const b=G.boss;if(!b)return;const e=G.el,[bx,by]=bossAt(e),k
  if(d&&d<1.8){cx.save();cx.translate(X,Y);cx.globalCompositeOperation='lighter';for(let i=0;i<14;i++){cx.save();cx.rotate(i*.449+e*.6);const g=cx.createLinearGradient(0,0,0,-260*U);g.addColorStop(0,`rgba(255,240,170,${.5*cl(d)})`);g.addColorStop(1,'rgba(255,200,90,0)');cx.fillStyle=g;cx.beginPath();cx.moveTo(-4*U,0);cx.lineTo(-22*U,-260*U*cl(d*1.2));cx.lineTo(22*U,-260*U*cl(d*1.2));cx.lineTo(4*U,0);cx.fill();cx.restore()}cx.restore()}
  for(let i=0;i<4;i++)pic(A.smoke,X+(i-1.5)*82*U+Math.sin(e*.7+i)*10*U,Y+(112+(i%2)*14)*U,190*U,0,.92*(d?a:k))}
 function drawStand(X,y0,y1){const w=9*U,g=cx.createLinearGradient(X-w,0,X+w,0);g.addColorStop(0,'#7a3f08');g.addColorStop(.30,'#ffe08a');g.addColorStop(.55,'#d98f1e');g.addColorStop(1,'#6a3206');cx.fillStyle=g;cx.beginPath();cx.moveTo(X-w*.5,y0);cx.lineTo(X+w*.5,y0);cx.lineTo(X+w,y1);cx.lineTo(X-w,y1);cx.fill();for(const[k,q]of[[.42,1.25],[.50,1.7],[.58,1.25],[.92,1.9]]){const y=mix(y0,y1,k);cx.beginPath();cx.ellipse(X,y,w*q,w*.62,0,0,6.283);cx.fill()}}
-function drawBow(){const X=W/2,rw=Math.max(W*1.03,400*U),rh=rw*238/900,ry=H-86*U;
+function drawBow(){const X=W/2,rw=Math.max(W*1.03,400*U),rh=rw*238/900,ry=H-56*U;
  drawSatya();
  cx.save();if(G.hurt>0)cx.translate(0,Math.sin(G.el*60)*4*G.hurt);pic(A.rail,X,ry,rw,0,1,.5,0,rh);cx.restore();if(ry+rh<H){cx.fillStyle='#4a1a1c';cx.fillRect(0,ry+rh-2,W,H-ry-rh+2)}
  if(G.lit)for(let i=0;i<9;i++){const x=W*(.07+.86*i/8),y=ry+13*U;pic(A.lamp,x,y,38*U);if(i<G.lit){glow(cx,x,y-14*U,44*U,'255,196,90',.8);flame(x,y-7*U,34*U,i*1.7)}}
@@ -364,7 +364,7 @@ function drawBow(){const X=W/2,rw=Math.max(W*1.03,400*U),rh=rw*238/900,ry=H-86*U
 function drawAim(){if(!canAim())return;const v=G.drag?launch(G.drag):G.kT>0?vel(G.kA==null?REST:G.kA,G.kP==null?.75:G.kP):null;if(v&&v.pw>.12){const p=tip0(v.a),T=G.l.dots*(.55+.45*v.pw)*(WALLTOP/620),n=13;for(let k=1;k<=n;k++){const s=T*k/n,x=p[0]+v.vx*s+.5*(G.l.wind||0)*s*s,y=p[1]+v.vy*s-.5*GRAV*s*s,q=((k/n)+G.el*.9)%1;cx.globalAlpha=1-k/n*.75;cx.fillStyle='rgba(60,16,70,.55)';cx.beginPath();cx.arc(X_(x),Y_(y),(6.6-3*k/n)*U,0,6.283);cx.fill();cx.fillStyle=k===1||q>.86?'#ffffff':'#ffe48a';cx.beginPath();cx.arc(X_(x),Y_(y),(4.8-2.4*k/n)*U,0,6.283);cx.fill()}cx.globalAlpha=1}
  if(G.drag){const d=G.drag,R=30*U;cx.lineWidth=7*U;cx.lineCap='round';cx.strokeStyle='rgba(40,12,60,.5)';cx.beginPath();cx.arc(d.x,d.y,R,0,6.283);cx.stroke();cx.strokeStyle=`hsl(${52-G.pull*44},100%,60%)`;cx.beginPath();cx.arc(d.x,d.y,R,-Math.PI/2,-Math.PI/2+G.pull*6.283);cx.stroke()}
 }
-function drawHand(){drawAgni();if(!canAim()||G.drag)return;if(G.idle>(G.lv===1&&!G.streak?0:5)&&!(G.kT>0)){const q=(G.idle*.62)%1,k=q<.2?0:q<.7?io((q-.2)/.5):1,a=q>.88?1-(q-.88)/.12:cl(q*8);G.pull=Math.max(G.pull,k*.8*a);G.aim+=(REST-G.aim)*.2;pic(A.hand,W/2+(92-k*58)*U,H-250*U+k*82*U,48*U,-.15,a,.3,.05)}}
+function drawHand(){drawAgni();if(!canAim()||G.drag)return;if(G.idle>(G.lv===1&&!G.streak?0:5)&&!(G.kT>0)){const q=(G.idle*.62)%1,k=q<.2?0:q<.7?io((q-.2)/.5):1,a=q>.88?1-(q-.88)/.12:cl(q*8);G.pull=Math.max(G.pull,k*.8*a);G.aim+=(REST-G.aim)*.2;pic(A.hand,W/2+92*U,BY+46*U+k*78*U,46*U,-.12,a,.3,.05)}}
 function drawInfo(){if(G.over&&!G.q.length)return;let y=66;if(G.boss){const b=G.boss,bw=Math.min(W-60,250*U),h=Math.max(16,18*U),x=(W-bw)/2,px=Math.max(16,18*U);txt(TT({en:'Narakasura',hi:'नरकासुर',kn:'ನರಕಾಸುರ'}),W/2,y+px*.55,px,'#ffe6a0');y+=px*1.25;rr(x-4,y-3,bw+8,h+6,h);cx.fillStyle='rgba(38,14,62,.85)';cx.fill();cx.strokeStyle='#ffc94a';cx.lineWidth=2;cx.stroke();for(let i=0;i<5;i++){rr(x+i*bw/5+2,y+1,bw/5-4,h-2,h/2);const g=cx.createLinearGradient(0,y,0,y+h);g.addColorStop(0,'#ff8a70');g.addColorStop(1,'#d8123a');cx.fillStyle=i<b.hp?g:'rgba(255,255,255,.16)';cx.fill()}y+=h+10}
  const s=Math.max(.8,U);if(G.l.wind){const w=G.l.wind,d=Math.sign(w),px=Math.max(15,16*U),l=t('wind');cx.font=`800 ${px}px ${FONT}`;const tw=cx.measureText(l).width,n=Math.abs(w)>85?3:Math.abs(w)>60?2:1,bw=tw+(26+n*15)*s+12;rr(12,y,bw,32*s,16*s);cx.fillStyle='rgba(38,14,62,.78)';cx.fill();txt(l,24,y+16.500*s,px,'#d8f0ff',null,0,'left');cx.strokeStyle='#7fe0ff';cx.lineWidth=4*s;cx.lineCap=cx.lineJoin='round';for(let i=0;i<n;i++){const X=24+tw+(17+i*15)*s,ph=(G.el*2.2-(d>0?i:n-1-i)*.25)%1;cx.globalAlpha=.55+.45*Math.max(0,Math.sin(ph*6.283));cx.beginPath();cx.moveTo(X-d*4*s,y+9*s);cx.lineTo(X+d*4*s,y+16*s);cx.lineTo(X-d*4*s,y+23*s);cx.stroke()}cx.globalAlpha=1}
  if(G.boss||G.l.fire)for(let i=0;i<(UP('shield')?4:3);i++)pic(A.heart,W-24*s-i*32*s,y+16*s,29*s,0,i<G.hearts?1:.25);G.yMsg=y+(G.l.wind||G.boss||G.l.fire?42*s:4)}
@@ -382,7 +382,7 @@ let last=0;function loop(now){const dt=Math.min(.05,(now-last)/1000||0);last=now
 /* ---------- the story of Satyabhama and Narakasura, told in moving pictures before, between and after the levels ---------- */
 const S_=(en,hi,kn)=>({en,hi,kn}),ST_=n=>P_+'st_'+n+'.jpg',SW=P_+'s_walk.webp',SA=P_+'s_aim.webp',NK=P_+'naraka.webp',AR=P_+'arrow.webp';
 /* small building blocks */
-const walkR=(a,b,y=.70,h=.44,t=[0,3.4])=>({img:SW,h,x:[a,b],y,t}),aimAt=(x,y=.70,h=.44)=>({img:SA,h,x:[x,x],y,t:[0,1]}),
+const walkR=(a,b,y=.70,h=.44,e=70)=>({draw(c,W,H,t){strideIn(this,a,b,y,h,e,c,W,H,t)}}),aimAt=(x,y=.70,h=.44)=>({get img(){return AIMP()},h,x:[x,x],y,t:[0,1]}),
  shot=(k,x0,x1,y0,y1,t0=1.1)=>[{img:P_+k+'.webp',h:.17,x:[x1,x1],y:y1+.08,t:[0,t0+.5],float:.05,gone:1,boom:P_+'sh_'+(k==='rock2'?'rock':k)+'.webp',shadow:0},{img:AR,h:.17,x:[x0,x1],y:[y0,y1],t:[t0,t0+.5],lin:1,rot:1.35,mid:1,bob:0,rock:0,gone:1,shadow:0}],
  naraka=(x=.72,y=.66,h=.40,o)=>Object.assign({img:NK,h,x:[x+.35,x],y,t:[0,1.6],bob:.01,shake:7,shadow:0,glow:'255,90,40'},o);
 const INTRO=[
@@ -401,43 +401,73 @@ const TALE=[
  {bg:ST_('water'),pan:[.8,.35],fx:['spray','cloud'],cast:[aimAt(.27),...shot('water',.52,.80,.48,.38)],text:S_('Waves rise as tall as temples. Garuda beats his wings and lifts her above them all.','मंदिर जितनी ऊँची लहरें उठती हैं। गरुड़ पंख फड़फड़ाकर उन्हें सबके ऊपर ले जाते हैं।','ದೇವಸ್ಥಾನದಷ್ಟು ಎತ್ತರದ ಅಲೆಗಳು ಏಳುತ್ತವೆ. ಗರುಡ ರೆಕ್ಕೆ ಬಡಿದು ಅವಳನ್ನು ಎಲ್ಲದರ ಮೇಲೆ ಎತ್ತುತ್ತಾನೆ.')},
  {bg:ST_('water'),pan:[.3,.8],fx:['spray'],cast:[aimAt(.24),...shot('water',.50,.72,.48,.34),...shot('water',.50,.88,.48,.54,1.9)],text:S_('One big wave turns into two. She breaks them both, and the guards run for the gate.','एक बड़ी लहर दो बन जाती है। वह दोनों को तोड़ देती हैं और पहरेदार फाटक की ओर भागते हैं।','ಒಂದು ದೊಡ್ಡ ಅಲೆ ಎರಡಾಗುತ್ತದೆ. ಅವಳು ಎರಡನ್ನೂ ಒಡೆಯುತ್ತಾಳೆ. ಕಾವಲುಗಾರರು ಬಾಗಿಲಿನತ್ತ ಓಡುತ್ತಾರೆ.')},
  {bg:ST_('gate'),pan:[.9,.6],fx:['ember'],cast:[naraka(.50,.66,.46)],text:S_('Narakasura hears the noise and his eyes open wide. "Did one queen do all this?"','नरकासुर शोर सुनता है और उसकी आँखें फैल जाती हैं। "यह सब एक ही रानी ने किया?"','ಸದ್ದು ಕೇಳಿ ನರಕಾಸುರನ ಕಣ್ಣು ಅರಳುತ್ತದೆ. "ಇದೆಲ್ಲವನ್ನೂ ಒಬ್ಬಳೇ ರಾಣಿ ಮಾಡಿದಳೇ?"')},
- {bg:ST_('gate'),pan:[.1,.7],fx:['ember'],cast:[walkR(-.2,.34)],text:S_('The water sinks away. Satyabhama steps into the courtyard, and only the last gate is left.','पानी उतर गया। सत्यभामा आँगन में कदम रखती हैं। अब बस आखिरी फाटक बचा है।','ನೀರು ಇಳಿಯಿತು. ಸತ್ಯಭಾಮೆ ಅಂಗಳಕ್ಕೆ ಕಾಲಿಡುತ್ತಾಳೆ. ಇನ್ನು ಉಳಿದಿರುವುದು ಕೊನೆಯ ಬಾಗಿಲು ಮಾತ್ರ.')},
+ {bg:ST_('gate'),pan:[.1,.7],fx:['ember'],cast:[walkR(-.2,.34,.70,.44,82)],text:S_('The water sinks away. Satyabhama steps into the courtyard, and only the last gate is left.','पानी उतर गया। सत्यभामा आँगन में कदम रखती हैं। अब बस आखिरी फाटक बचा है।','ನೀರು ಇಳಿಯಿತು. ಸತ್ಯಭಾಮೆ ಅಂಗಳಕ್ಕೆ ಕಾಲಿಡುತ್ತಾಳೆ. ಇನ್ನು ಉಳಿದಿರುವುದು ಕೊನೆಯ ಬಾಗಿಲು ಮಾತ್ರ.')},
  {bg:ST_('gate'),pan:[.7,.5],shade:'rgba(120,20,10,.18)',fx:['ember','ember'],cast:[aimAt(.27),...shot('fire',.52,.76,.48,.34),...shot('fire',.52,.88,.48,.52,1.8)],text:S_('Fire rains from the towers. Even Krishna stops to rest. Satyabhama steps in front of him and lifts her bow.','मीनारों से आग बरसती है। कृष्ण भी पल भर रुक जाते हैं। सत्यभामा उनके आगे आकर धनुष उठाती हैं।','ಗೋಪುರಗಳಿಂದ ಬೆಂಕಿ ಸುರಿಯುತ್ತದೆ. ಕೃಷ್ಣನೂ ಕ್ಷಣ ನಿಲ್ಲುತ್ತಾನೆ. ಸತ್ಯಭಾಮೆ ಅವನ ಮುಂದೆ ಬಂದು ಬಿಲ್ಲು ಎತ್ತುತ್ತಾಳೆ.')},
  {bg:ST_('gate'),pan:[.9,.8],shade:'rgba(120,20,10,.22)',fx:['ember','ember'],cast:[aimAt(.22,.72,.36),naraka(.74,.62,.36)],text:S_('The last gate breaks open. The ground shakes. Narakasura himself is coming out!','आखिरी फाटक टूट गया। धरती काँप उठी। नरकासुर खुद बाहर आ रहा है!','ಕೊನೆಯ ಬಾಗಿಲು ಒಡೆಯಿತು. ನೆಲ ನಡುಗಿತು. ನರಕಾಸುರನೇ ಹೊರಗೆ ಬರುತ್ತಿದ್ದಾನೆ!')}];
 const FINALE=[
  {bg:ST_('gate'),pan:[.8,.6],fx:['star'],cast:[aimAt(.22,.72,.36),{img:NK,h:.36,x:[.74,.74],y:[.62,.70],t:[.8,3.4],bob:0,rock:0,rot:.05,fade:[.01,1.2],shadow:0,glow:'255,220,130'}],text:S_('Her arrow finds him. Narakasura bows his head and asks for one thing: "Let people remember this day with lamps and joy."','उनका बाण उसे लग जाता है। नरकासुर सिर झुकाकर एक ही वर माँगता है, "लोग इस दिन को दीपों और खुशी से याद रखें।"','ಅವಳ ಬಾಣ ಅವನಿಗೆ ತಾಗುತ್ತದೆ. ನರಕಾಸುರ ತಲೆಬಾಗಿ ಒಂದೇ ವರ ಕೇಳುತ್ತಾನೆ: "ಜನ ಈ ದಿನವನ್ನು ದೀಪ ಮತ್ತು ಸಂತೋಷದಿಂದ ನೆನೆಯಲಿ."')},
- {bg:ST_('fort'),pan:[.3,.7],shade:'rgba(255,190,90,.14)',fx:['lamp','star'],cast:[walkR(-.2,.42)],text:S_('The doors of the fort open. The princesses are free, and the earrings go back to Mother Aditi.','किले के द्वार खुल जाते हैं। राजकुमारियाँ आज़ाद हैं और कुंडल माता अदिति को लौटा दिए जाते हैं।','ಕೋಟೆಯ ಬಾಗಿಲು ತೆರೆಯುತ್ತವೆ. ರಾಜಕುಮಾರಿಯರು ಬಿಡುಗಡೆಯಾಗುತ್ತಾರೆ. ಕಿವಿಯೋಲೆ ತಾಯಿ ಅದಿತಿಗೆ ಮರಳುತ್ತದೆ.')},
+ {bg:ST_('fort'),pan:[.3,.7],shade:'rgba(255,190,90,.14)',fx:['lamp','star'],cast:[walkR(-.2,.42,.70,.44,44)],text:S_('The doors of the fort open. The princesses are free, and the earrings go back to Mother Aditi.','किले के द्वार खुल जाते हैं। राजकुमारियाँ आज़ाद हैं और कुंडल माता अदिति को लौटा दिए जाते हैं।','ಕೋಟೆಯ ಬಾಗಿಲು ತೆರೆಯುತ್ತವೆ. ರಾಜಕುಮಾರಿಯರು ಬಿಡುಗಡೆಯಾಗುತ್ತಾರೆ. ಕಿವಿಯೋಲೆ ತಾಯಿ ಅದಿತಿಗೆ ಮರಳುತ್ತದೆ.')},
  {bg:ST_('two'),fit:'pic',pan:[.60,.63],ph:.53,py:.12,fx:['lamp','lamp'],text:S_('That is why, on Naraka Chaturdashi, homes light lamps before the sun comes up. Thank you for fighting beside Satyabhama!','इसीलिए नरक चतुर्दशी पर सूरज उगने से पहले घरों में दीप जलते हैं। सत्यभामा का साथ देने के लिए धन्यवाद!','ಅದಕ್ಕೇ ನರಕ ಚತುರ್ದಶಿಯಂದು ಸೂರ್ಯ ಹುಟ್ಟುವ ಮೊದಲೇ ಮನೆಗಳಲ್ಲಿ ದೀಪ ಬೆಳಗುತ್ತವೆ. ಸತ್ಯಭಾಮೆಯ ಜೊತೆ ಹೋರಾಡಿದ್ದಕ್ಕೆ ಧನ್ಯವಾದ!')}];
 const SGO=S_('Go on','आगे','ಮುಂದೆ'),SSK=S_('Skip story','कहानी छोड़ें','ಕಥೆ ಬಿಡಿ'),SNAME=S_('Satyabhama','सत्यभामा','ಸತ್ಯಭಾಮೆ');
 /* each part plays by itself the first time only */
 let SEEN={};try{SEEN=JSON.parse(localStorage.getItem('archery-story')||'{}')||{}}catch(e){}
-function tell(key,P,done){if(SEEN[key]||!window.StoryScene)return done();SEEN[key]=1;try{localStorage.setItem('archery-story',JSON.stringify(SEEN))}catch(e){}StoryScene.play(P.map(p=>({...p,cast:(p.cast||[]).map(a=>({...a})),text:TT(p.text)})),{go:TT(SGO),skip:TT(SSK),font:FONT,sound:k=>k==='hit'?SFX.crack():DK.chime(3)},done)}
-/* Satyabhama holds the bow herself. Her own painting in four parts: body, bow arm with bow, upper arm and forearm of the string hand.
-   rig(a,p): a = aim from straight up, p = how far the string is pulled; numbers in the painting's pixels, tx,ty = tip of the arrow in game units */
-const OX=-98,OY=56,RS=.41,AK=1.1;A.sfo=IMG(P_+'sr_fore.webp');for(const k of['','_s'])A['sb'+k]=IMG(P_+'sr_body'+k+'.webp'),A['sup'+k]=IMG(P_+'sr_up'+k+'.webp');for(const k of['','_s','_b','_sb'])A['sbow'+k]=IMG(P_+'sr_bow'+k+'.webp'),A['sw'+k]=IMG(P_+'s_walk'+k+'.webp');
-const worn=()=>{const q=window.StarShop,a=q&&q.on('saree')?'s':'',b=q&&q.on('bow')?'b':'';return[a?'_s':'',a+b?'_'+a+b:'']},LOOK=()=>P_+'s_walk'+worn()[1]+'.webp';
-function rig(a,p){const st=cl((Math.PI/2-a-.7)/.75),sx=214+15*st,sy=218-5*st,c=(25-11*st)*AK,dx=Math.sin(a),dy=-Math.cos(a),/* across the arrow, to its upper side */nx=dy,ny=-dx,d=(112+(94-22*st)*p)*AK,rx=sx+dx*137*AK+nx*c,ry=sy+dy*137*AK+ny*c;
- const hx=rx-dx*d,hy=ry-dy*d,L=300,X=hx+dx*L,Y=hy+dy*L;return{st,sx,sy,dx,dy,rx,ry,hx,hy,L,tx:OX+(X-214)*RS,ty:OY-(Y-218)*RS}}
-function drawSatya(){const[ws,wb]=worn(),sb=A['sb'+ws],sbow=A['sbow'+wb],swk=A['sw'+wb],sup=A['sup'+ws];if(!ok(sb)||!ok(sbow))return;const e=G.el,win=G.phase==='won'&&!G.over,lost=G.phase==='lost',k=RS*U,come=G.phase==='in'?cl(G.inK/G.inT):1,wk=cl(come/.72),up=io(cl((come-.68)/.32)),gx=W/2+OX*U-214*k,fy=H-70*U;
- const walk=(1-io(wk))*-250*U,step=wk<1?Math.sin(wk*22):0,hop=win?Math.abs(Math.sin(e*7))*13*U:0;
- cx.save();cx.translate(gx+walk+(G.hurt>0?Math.sin(e*60)*6*G.hurt*U:0),fy-560*k-Math.abs(step)*7*U-hop);if(lost)cx.filter='saturate(.7) brightness(.85)';
- glow(cx,190*k,300*k,125*U,win?'255,226,120':'255,206,130',win?.7:.32);cx.translate(150*k,555*k);cx.rotate(step*.035+Math.sin(e*1.6)*.006);cx.scale(1,1+Math.sin(e*2.3)*.006);cx.translate(-150*k,-555*k);cx.scale(k,k);
- if(up<=0){if(ok(swk))cx.drawImage(swk,0,0,351,560);cx.restore();return}
- /* while she lifts the bow it swings up from low */
- const a=mix(1.75,G.aim,up),tw=G.twang>0?Math.sin(G.twang*34)*G.twang*9:0,p=G.pull*up,r=rig(a,p),ang=a-Math.PI/2+.18,el=Math.PI/2-a;
- const has=G.arrows>0&&!lost&&!win&&G.cool<.12&&!(G.boss&&G.boss.dead)&&up>.8;
- cx.save();cx.translate(r.sx,r.sy);cx.rotate(ang);cx.scale(AK,AK);cx.drawImage(sbow,-250,-238,476,560);cx.restore();
- const T=(x,y)=>{const q=(x-250)*AK,z=(y-238)*AK,co=Math.cos(ang),si=Math.sin(ang);return[r.sx+q*co-z*si,r.sy+q*si+z*co]},t1=T(312,8),t2=T(308,437),back=G.cool>.12||win||lost,mx=(t1[0]+t2[0])/2+r.dx*tw,my=(t1[1]+t2[1])/2+r.dy*tw;
- const str=f=>{cx.strokeStyle='#fff0c4';cx.lineWidth=3.4;cx.lineCap='round';cx.lineJoin='round';cx.beginPath();if(!f)cx.moveTo(t1[0],t1[1]);cx.lineTo(back?mx:r.hx,back?my:r.hy);cx.lineTo(t2[0],t2[1]);cx.stroke()};
- str();cx.drawImage(sb,0,0,351,560);
- /* string arm: shoulder, elbow, hand */
- const fa=a-Math.PI/2+el*.62,fx=r.hx-Math.cos(fa)*120*AK,fy_=r.hy-Math.sin(fa)*120*AK,sx=112,sy=214,ua=Math.atan2(fy_-sy,fx-sx),ul=Math.hypot(fx-sx,fy_-sy);
- cx.save();cx.translate(sx,sy);cx.rotate(ua);cx.scale((ul+8)/88,-AK);cx.drawImage(sup,-16,-32,106,64);cx.restore();
- if(!back){str(1)}
- if(has){const al=1-G.cool/.12,w=15.5/RS;cx.save();cx.translate(r.hx+r.dx*r.L,r.hy+r.dy*r.L);cx.rotate(a);cx.globalAlpha=al;if(ok(A.arrow))cx.drawImage(A.arrow,-w/2,0,w,r.L+8);cx.restore();if(G.fireOn){const k=1/RS/U;cx.save();cx.translate(r.hx+r.dx*r.L*.9,r.hy+r.dy*r.L*.9);cx.rotate(a);cx.scale(k,k);glow(cx,0,0,52*U,'255,120,40',.9);flame(0,16*U,62*U,2);cx.restore()}if(p>.05)glow(cx,r.hx+r.dx*r.L,r.hy+r.dy*r.L,(16+30*p)/RS,'255,226,120',.5+p*.5)}
- cx.save();cx.translate(r.hx,r.hy);cx.rotate(fa-.07);cx.scale(AK,AK);cx.drawImage(A.sfo,-130,-22,144,64);cx.restore();
- cx.restore();
- if(G.lv===1&&G.phase!=='in'&&!G.streak&&e<9&&!G.drag)txt(TT(SNAME),W/2+OX*U+112*U,fy-26*U,Math.max(17,18*U),'#ffe9a8')}
+function tell(key,P,done){if(SEEN[key]||!window.StoryScene)return done();SEEN[key]=1;try{localStorage.setItem('archery-story',JSON.stringify(SEEN))}catch(e){}StoryScene.play(P.map(p=>({...p,cast:(p.cast||[]).map(a=>({...a})),text:TT(p.text)})),{go:TT(SGO),skip:TT(SSK),font:FONT,sound:k=>k==='hit'?SFX.crack():DK.chime(3),music:storyMusic},done)}
+/* We see the field through Satyabhama's eyes: she walks in, then only her two hands show, holding the bow; after a win she comes out and walks on.
+   One painting in four parts: bow with her left hand, left arm, right hand, right arm. HC = middle of the bow; numbers are the painting's pixels, HK its size in game units */
+const HK=.24,HC=[497,355],JL=[354,520],EL=[104,1010],HP=[505,487],JR=[622,808],ER=[790,1150];
+for(const k of['','_s'])A['hl'+k]=IMG(P_+'h_larm'+k+'.webp'),A['hr'+k]=IMG(P_+'h_rarm'+k+'.webp');for(const k of['','_b'])A['hb'+k]=IMG(P_+'h_bow'+k+'.webp');A.hh=IMG(P_+'h_right.webp');
+const worn=()=>{const q=window.StarShop,a=q&&q.on('saree')?'s':'',b=q&&q.on('bow')?'b':'';return[a?'_s':'',a+b?'_'+a+b:'',b?'_b':'']},LOOK=()=>P_+'s_walk'+worn()[1]+'.webp';
+const turn=(x,y,a)=>[x*Math.cos(a)-y*Math.sin(a),x*Math.sin(a)+y*Math.cos(a)];
+function limb(i,ox,oy,j,e,J,E){if(!ok(i))return;const r=Math.atan2(E[1]-J[1],E[0]-J[0])-Math.atan2(e[1]-j[1],e[0]-j[0]);cx.save();cx.translate(J[0],J[1]);cx.rotate(r);cx.translate(-j[0],-j[1]);cx.drawImage(i,ox,oy,i.naturalWidth/.72,i.naturalHeight/.72);cx.restore()}
+/* she herself, from one filmed walk (5 s, 24 pictures a second): walk 10..38 can repeat, 39..60 turns away, 61..82 lifts the bow. Each entry: sheet, x, y, w, h, and where it sits from the spot she stops on */
+const SHOT=[[2,953,418,311,411,-413,-415],[2,0,418,309,412,-406,-416],[2,328,0,309,413,-399,-417],[2,639,0,309,413,-394,-417],[2,950,0,309,413,-388,-417],[2,1261,0,311,413,-384,-417],[2,311,418,314,412,-380,-416],[2,1266,418,316,411,-376,-415],[2,1584,418,316,411,-370,-414],[2,0,832,318,410,-365,-413],[2,320,832,321,410,-360,-413],[2,643,832,321,410,-354,-413],[2,627,418,324,412,-349,-415],[2,1574,0,326,413,-341,-416],[1,1650,1282,324,416,-333,-419],[2,0,0,326,416,-326,-419],[1,990,1282,328,417,-320,-420],[1,1319,859,328,419,-312,-421],[1,327,1282,329,418,-305,-421],[1,327,859,328,420,-298,-421],[1,657,859,330,420,-292,-421],[1,658,1282,330,418,-285,-421],[1,1320,1282,328,417,-277,-420],[1,989,859,328,420,-271,-420],[1,1649,859,327,419,-264,-419],[1,0,1282,325,419,-256,-419],[1,0,859,325,421,-249,-420],[1,1500,430,325,422,-244,-421],[1,1174,430,324,424,-238,-423],[1,850,430,322,425,-231,-424],[0,466,1327,318,428,-222,-426],[0,786,1327,313,428,-214,-427],[0,842,894,306,429,-206,-428],[0,705,0,304,431,-202,-430],[0,1011,0,308,431,-206,-430],[0,1321,0,311,431,-211,-430],[0,1634,0,313,431,-214,-430],[0,1150,894,314,429,-218,-428],[0,1466,894,313,429,-221,-428],[0,1101,1327,311,428,-224,-427],[1,246,0,307,427,-226,-426],[1,555,0,301,427,-228,-426],[1,858,0,294,427,-229,-426],[1,1154,0,291,427,-229,-426],[1,263,430,293,426,-228,-426],[1,558,430,290,426,-224,-426],[1,1447,0,287,427,-221,-427],[1,1736,0,279,427,-214,-427],[0,1414,1327,270,428,-207,-428],[1,0,430,261,427,-200,-427],[0,1686,1327,250,428,-191,-428],[1,0,0,244,428,-180,-428],[0,1781,894,240,429,-171,-428],[0,0,1327,234,429,-160,-428],[0,236,1327,228,429,-151,-428],[0,175,894,224,430,-142,-429],[0,401,894,221,430,-134,-429],[0,624,894,216,430,-126,-429],[0,0,461,210,431,-117,-430],[0,212,461,206,431,-111,-430],[0,420,461,202,431,-104,-430],[0,624,461,196,431,-97,-430],[0,822,461,192,431,-92,-430],[0,1016,461,188,431,-86,-430],[0,1206,461,184,431,-82,-430],[0,1392,461,182,431,-79,-430],[0,1576,461,177,431,-75,-430],[0,1755,461,175,431,-73,-430],[0,0,894,173,431,-70,-430],[0,530,0,173,436,-66,-435],[0,354,0,174,444,-64,-443],[0,177,0,175,452,-64,-451],[0,0,0,175,459,-63,-458]],WP=29,WD=188,VE=82,SK=.628;
+const film=()=>{const n=worn()[1],k='wk'+n;return A[k]||(A[k]=[0,1,2].map(g=>IMG(P_+'sw'+n+'_'+g+'.webp')))},filmOk=()=>film().every(ok),WALKED={};
+function drawShe(v,s,d,al){if(al<=0)return;let o=0;while(v<10){v+=WP;o-=WD}while(v>=1e3+10+WP){v-=WP;o+=WD}if(v>=1e3)v-=1e3;const q=SHOT[Math.max(0,Math.min(72,Math.round(v)-10))],i=film()[q[0]];if(!ok(i))return;const k=SK*U*s,X=W/2+o*k,Y=H-62*U+d*U;
+ cx.save();cx.globalAlpha=al;glow(cx,X+(q[5]+q[3]/2)*k,Y-130*U*s,130*U*s,'255,210,130',.26*al);cx.fillStyle='rgba(20,8,30,.34)';cx.beginPath();cx.ellipse(X+(v<44?q[5]+q[3]*.46:0)*k,Y-3*U,46*U*s,7*U*s,0,0,7);cx.fill();cx.drawImage(i,q[1],q[2],q[3],q[4],X+q[5]*k,Y+q[6]*k,q[3]*k,q[4]*k);
+ /* where the step repeats, the old step melts into the new one */
+ if(v<14&&s<1.01){const p=SHOT[Math.round(v)+WP-10],j=film()[p[0]];cx.globalAlpha=al*Math.min(1,1.1-(v-10)/4);if(ok(j))cx.drawImage(j,p[1],p[2],p[3],p[4],X+(p[5]-WD)*k,Y+p[6]*k,p[3]*k,p[4]*k)}cx.restore()}
+/* the same filmed walk wherever else she walks: story pictures, the way from level to level, the card after a level.
+   HD = where her head is in picture v; she covers 6.48 a picture. sheAt draws picture v with the stopping spot at X */
+const HX=v=>v<=38?-103+(v-38)*6.48:v<=48?-103+(v-38)*4.5:v<=70?-58+(v-48)*2.7:2;
+function sheAt(c,v,X,Y,k){let o=0;while(v<10){v+=WP;o-=WD}v=Math.min(VE,v);const put=(n,u,al)=>{const q=SHOT[n],i=film()[q[0]];if(!ok(i))return;c.globalAlpha=al;c.drawImage(i,q[1],q[2],q[3],q[4],X+(o+u+q[5])*k,Y+q[6]*k,q[3]*k,q[4]*k)},n=Math.round(v)-10,a=c.globalAlpha;put(n,0,a);if(v<14)put(n+WP,-WD,a*Math.min(1,1.1-(v-10)/4));c.globalAlpha=a}
+/* first picture for a walk of d that ends on picture e */
+const v0For=(d,k,e)=>38-Math.max(0,d/k-(HX(e)+103))/6.48;
+function sheShade(c,X,Y,k){c.save();c.fillStyle='rgba(16,6,26,.36)';c.beginPath();c.ellipse(X,Y-3*k,78*k,12*k,0,0,7);c.fill();c.restore()}
+/* story: she walks in from a to b (parts of the width) and ends on picture e: 48 stands, 70 looks to the fort, 82 lifts her bow */
+const AIMP=()=>P_+'s_aim'+worn()[1]+'.webp';
+function strideIn(me,a,b,y,h,e,c,W,H,t){if(!filmOk()){if(t>3){const i=A.sw0||(A.sw0=IMG(P_+'s_walk.webp'));if(ok(i))c.drawImage(i,W*b-H*h*.313,H*(y-h),H*h*.627,H*h)}return}if(me.s0==null)me.s0=Math.max(.1,t);
+ const k=H*h/425,d=Math.max(W*(b-a),W*b+165*k),v=Math.min(e,v0For(d,k,e)+Math.max(0,t-me.s0)*26),X=W*b-HX(e)*k,Y=H*y,still=v>=e;sheShade(c,X+HX(v)*k,Y,k);c.save();if(still){c.translate(0,Y);c.scale(1,1+Math.sin((t-me.s0)*2)*.005);c.translate(0,-Y)}sheAt(c,v,X,Y,k);c.restore()}
+/* map and card: the still picture gives way to the film once it is there */
+function liveShe(im,kind,src){if(!im||!/s_walk/.test(src))return null;const cv=document.createElement('canvas'),c=cv.getContext('2d'),D=Math.min(2,devicePixelRatio||1),map=kind==='map';film();cv.className='she-'+kind;im.after(cv);let k,w,h,Y,key='',w0=null,t0=performance.now();
+ if(map){const mh=im.parentNode.offsetWidth*1.9;k=mh/425;w=Math.ceil(400*k);h=Math.ceil(455*k);Y=h-6*k;cv.style.cssText=`top:auto;bottom:0;right:auto;left:${-w/2}px;width:${w}px;height:${h}px`}
+ else{const r=im.parentNode;w=r.offsetWidth;h=r.offsetHeight;k=h*.98/425;Y=h*1.08}
+ cv.width=w*D;cv.height=h*D;const show=()=>{im.style.visibility='hidden'},go={face:0,
+  ms(q){return Math.round(Math.max(900,Math.min(2600,q.len/(k*6.48)/30*1000)))},
+  go(q){const m=go.ms(q);w0={t:performance.now(),m,n:Math.min(m/1000*36,q.len/(k*6.48)),q};return m}};
+ (function f(now){if(!cv.isConnected)return;requestAnimationFrame(f);if(!filmOk())return;let v,X,br=0;
+  if(map){v=44;if(w0){const u=(now-w0.t)/w0.m;v=44-(1-Math.min(1,u))*w0.n;const q=w0.q,i=Math.max(1,q.findIndex(z=>z[2]>=Math.min(1,u))),dx=q[i][0]-q[i-1][0];if(Math.abs(dx)>1.2)go.face=dx<0?-1:1;if(u>=1)w0=null}const q=worn()[1]+Math.round(v)+go.face;if(q===key)return;key=q;X=w/2-HX(v)*k}
+  else{if(key===''){key='x';t0=now+150}const s=Math.max(0,now-t0)/1000;v=Math.min(44,v0For(w/2+175*k,k,44)+s*27);X=w/2-HX(44)*k;br=v>=44?Math.sin(s*2)*.005:0}
+  show();c.setTransform(D,0,0,D,0,0);c.clearRect(0,0,w,h);if(map&&go.face)cv.style.scale=go.face+' 1';c.translate(0,Y);c.scale(1,1+br);c.translate(0,-Y);sheAt(c,v,X,Y,k)})(t0);return go}
+function drawSatya(){const[ws,,wb]=worn(),e=G.el,won=G.phase==='won',lost=G.phase==='lost',c=G.phase==='in'?cl(G.inK/G.inT):1,w=won?G.wonT:0,go=G.boss?2.9:1.1,z=G.inK-G.inT+.65;
+ /* 0 = hands out of sight, 1 = hands on the bow */
+ const up=won?1-io(cl((w-.35)/.45)):G.phase==='in'?io(cl((z-.12)/.5)):1;
+ if(G.phase==='in'&&z<.6){const q=io(cl(z/.55));drawShe(Math.min(VE,G.v0+G.inK*28),1+q*1.1,q*300,1-cl((q-.45)/.5))}
+ if(won&&w>.6){const q=1-io(cl((w-.6)/.5)),g=(w-go)*44,v=w<go?VE:g<VE-41?VE-g:1e3+12+(g-VE+41)*.75,x=v>=1e3?1:0;cx.save();if(x)cx.translate(WD*SK*U,0);drawShe(v,1+q*1.1,q*300,1-cl((q-.45)/.5));cx.restore()}
+ if(up<=0)return;const sb=A['hb'+wb],a=G.aim,p=G.pull*up,tw=G.twang>0?Math.sin(G.twang*34)*G.twang*30:0,rec=G.twang>.7?(G.twang-.7)*20:0,k=HK*U;
+ cx.save();cx.translate(W/2+(G.hurt>0?Math.sin(e*60)*6*G.hurt*U:0),BY+(rec+(1-up)*265+(lost?34:0)+Math.sin(e*1.7)*1.6)*U);cx.scale(k,k);if(lost)cx.filter='saturate(.75) brightness(.88)';
+ const loose=G.cool>.12||won||lost||G.arrows<1,has=!loose&&!(G.boss&&G.boss.dead)&&up>.8,sy=258+p*165,R=(q,r)=>turn(q[0]-HC[0],q[1]-HC[1],r);
+ limb(A['hl'+ws],-200,450,JL,EL,R(JL,a),R(EL,a*.42));
+ cx.save();cx.rotate(a);if(ok(sb))cx.drawImage(sb,-HC[0],270-HC[1],1000,390);
+ cx.strokeStyle='#fff3cf';cx.lineWidth=9;cx.lineCap='round';cx.lineJoin='round';cx.beginPath();cx.moveTo(-452,256);cx.lineTo(0,(loose?256+tw:sy));cx.lineTo(452,256);cx.stroke();cx.restore();
+ const n=turn(0,loose?300:sy,a),h=a*.6,o=turn(JR[0]-HP[0],JR[1]-HP[1],h),j=[n[0]+o[0],n[1]+o[1]],E0=turn(ER[0]-HC[0],ER[1]-HC[1],a*.85);
+ limb(A['hr'+ws],500,725,JR,ER,j,[E0[0],E0[1]+p*110]);
+ if(has){const al=1-G.cool/.12,w_=15.5/HK,l=158/HK;cx.save();cx.rotate(a);cx.globalAlpha=al;if(ok(A.arrow))cx.drawImage(A.arrow,-w_/2,sy+10-l,w_,l);cx.globalAlpha=1;if(G.fireOn){cx.save();cx.translate(0,sy-l*.92);cx.scale(1/k,1/k);glow(cx,0,0,52*U,'255,120,40',.9);flame(0,16*U,62*U,2);cx.restore()}if(p>.05)glow(cx,0,sy-l+30,(16+30*p)/HK,'255,226,120',.5+p*.5);cx.restore()}
+ cx.save();cx.translate(n[0],n[1]);cx.rotate(h);if(ok(A.hh))cx.drawImage(A.hh,480-HP[0],465-HP[1],220,395);cx.restore();cx.restore();
+ if(G.lv===1&&G.phase==='in'&&c<.62)txt(TT(SNAME),W/2,H-36*U,Math.max(17,18*U),'#ffe9a8')}
+/* a little of our own song under the story, and nowhere else */
+let SB=null,SL=null;function storyMusic(){const c=ac();let g=null,s=null,off=0;if(!c||(DK.sound&&!DK.sound()))return()=>{};const go=()=>{if(off)return;s=c.createBufferSource();g=c.createGain();s.buffer=SB;s.loop=true;g.gain.setValueAtTime(0,c.currentTime);g.gain.linearRampToValueAtTime(.34,c.currentTime+.9);s.connect(g);g.connect(c.destination);s.start()};
+ if(SB)go();else(SL||(SL=fetch('audio/story/belagali-deepa-soft.mp3').then(r=>r.arrayBuffer()).then(b=>new Promise((y,n)=>c.decodeAudioData(b,y,n))).then(b=>{SB=b}).catch(()=>{SL=null}))).then(()=>SB&&go());
+ return()=>{off=1;if(g){const t=c.currentTime;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+.8);s.stop(t+.9)}}}
 
 /* ---------- screens and map ---------- */
 function renderScore(){const h=$('#score');if(!G){h.innerHTML='';return}const st='<img src="img/lagori/ic_star.webp" alt="">',ar=`<span><img src="${P_}ic_arrow.webp" alt="" class="ar"><b>${G.arrows}</b></span>`;const s=G.players===1?ar+`<span>${st}<b>${G.scores[0]}</b></span>`:ar+[0,1].map(i=>`<span class="${i===G.cur?'me':''}">${i+1} ${i===G.cur?st:''}<b>${G.scores[i]}</b></span>`).join('');if(h._s!==s){h._s=s;h.innerHTML=s}}
@@ -455,8 +485,8 @@ function cardArt(n){const a=ART[n-1];let s='';for(let i=0;i<a.length;i+=2)s+=`<i
 const D_=P_,LD='img/light-after-darkness/',DECO=[[LD+'bush1.webp',.3,.42,.25],[D_+'rock.webp',.95,.36,.20],['img/lamp-of-dharma/diya.webp',1.6,.33,.13],[D_+'rock2.webp',2.3,.40,.24],[LD+'bush0.webp',3.1,.42,.24],[D_+'fire.webp',4.2,.36,.20,0,1.1],[D_+'shield.webp',5.1,.36,.15],[D_+'fire.webp',5.9,.40,.24,0,1.1],[LD+'wx1.webp',6.9,.36,.27],[D_+'water.webp',8.1,.37,.22,0,.9],[D_+'shield.webp',9.1,.36,.15],[D_+'water.webp',9.9,.40,.25,0,.9],['img/lamp-of-dharma/diya.webp',10.8,.34,.13],[D_+'fire.webp',12.2,.38,.20,0,1.1],[D_+'shield.webp',13.1,.36,.17]];
 W2Map.init({key:'archery-levels',levels:NLV,perWorld:PER,worlds:WORLDS.map((n,i)=>({name:n,bg:P_+'bg'+(i+1)+'.jpg',medal:'img/w2map/m'+[1,2,3,4][i]+'.webp',crop:[[.16,.80],[.14,.74],[.14,.74],[.10,.72]][i],py:[46,42,42,40][i]})),
  path:{img:[0,1,2].map(k=>'img/w2map/slab_a'+k+'.webp'),w:.125,gap:.47,size:1.06,turn:1,edge:'30,8,50',ea:1.4,bed:'#5a2f5a',lit:'255,200,90'},deco:DECO,joint:{img:['img/climb/cloud.webp',P_+'smoke.webp'],w:.42,n:8,v:34,a:.80,dy:0},
- sky:['#2a1a6e','#3b2a8c'],topH:1.45,topY:1.05,fill:1,top:{img:P_+'naraka.webp',w:.62},air:'fly',get walker(){return LOOK()},get poses(){const l=LOOK();return worn()[1]?{win:[l],world:l,lose:l}:{win:[SW,SA],world:SA,lose:SW}},
- title:n=>TT(LT[n-1][0]),line:n=>TT(LT[n-1][1]),goals:n=>[TT(LV[n-1].boss?Z.gb:Z.g1),TT(Z.g2)(LV[n-1].m),LV[n-1].m>2?TT(Z.g2)(LV[n-1].m-2):TT(Z.g0)],isNew:n=>!!LT[n-1][2],art:cardArt,hero:()=>worn()[1]?LOOK():SA,onPlay:playLevel,onMap:()=>{newGame()},onBack:()=>start(),final:finalWin});
+ sky:['#2a1a6e','#3b2a8c'],topH:1.45,topY:1.05,fill:1,top:{img:P_+'naraka.webp',w:.62},air:'fly',get walker(){return LOOK()},live:liveShe,get poses(){const l=LOOK(),a=AIMP();return{win:[l],world:a,lose:l}},
+ title:n=>TT(LT[n-1][0]),line:n=>TT(LT[n-1][1]),goals:n=>[TT(LV[n-1].boss?Z.gb:Z.g1),TT(Z.g2)(LV[n-1].m),LV[n-1].m>2?TT(Z.g2)(LV[n-1].m-2):TT(Z.g0)],isNew:n=>!!LT[n-1][2],art:cardArt,hero:()=>AIMP(),onPlay:playLevel,onMap:()=>{newGame()},onBack:()=>start(),final:finalWin});
 StarShop.init({key:'archery-upgrades',total:()=>W2Map.total(),items:UPS,T:TT,font:FONT,title:S_("Satyabhama's upgrades",'सत्यभामा के अपग्रेड','ಸತ್ಯಭಾಮೆಯ ಅಪ್‌ಗ್ರೇಡ್'),onBuy:(id,w)=>{if(!w){DK.chime(4);DK.chime(8)}const c=document.querySelector('.wm-c img');if(c)c.src=LOOK()}});
 function applyLang(){ document.documentElement.lang=lang; $('#t-eyebrow').textContent=t('eyebrow'); $('#t-title').textContent=t('title'); $('#back').textContent=t('back'); document.title=t('title')+' · World of Wonders';
   document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang)); renderScore() }
