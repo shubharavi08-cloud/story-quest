@@ -1,16 +1,11 @@
 {
- "when": "2026-12-26 17:44 UTC",
+ "when": "2026-12-27 05:57 UTC",
  "added": 1,
- "removed": [
-  "1cDyBk3clQE",
-  "PdE7u_Q5te8",
-  "QLrL-ufaleA",
-  "YkxDC6ngASM"
- ],
+ "removed": [],
  "games_changed": false,
  "full_list": true,
  "listed_per_channel": {
-  "UCWoU0lHv5QaCD1BiidyE2ng": 478,
+  "UCWoU0lHv5QaCD1BiidyE2ng": 479,
   "UCQHpj5OWL4VXSR9UmMofMQw": 125
  },
  "held_course_videos": [],
