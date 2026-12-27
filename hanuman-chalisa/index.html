@@ -121,8 +121,8 @@ function lamps(i){return st.lamps[i]||0}
 function totalLamps(){var t=0;for(var i=0;i<V.length;i++)t+=lamps(i);return t}
 
 /* sound */
-var voice=new Audio(),bg=new Audio('audio/jaap.mp3'),ac=null,token=0;
-bg.loop=true;bg.volume=.35;voice.preload='auto';
+var voice=new Audio(),bg=new Audio(),ac=null,token=0;
+voice.preload='auto';
 function ctx(){if(!ac){var C=window.AudioContext||window.webkitAudioContext;if(C)ac=new C()}if(ac&&ac.state==='suspended')ac.resume();return ac}
 function tone(f,t,d,type,v){var a=ctx();if(!a||st.mute)return;var o=a.createOscillator(),g=a.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(v||.16,a.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+t+d);o.connect(g);g.connect(a.destination);o.start(a.currentTime+t);o.stop(a.currentTime+t+d)}
 function bell(n){var base=[523,587,659,784,880,988,1047][n%7];tone(base,0,.7);tone(base*2.01,0,.45,'sine',.07);tone(base*3.02,0,.25,'sine',.04)}
@@ -131,7 +131,8 @@ function fanfare(){[523,659,784,1047].forEach(function(f,i){tone(f,i*.11,.8);ton
 function say(file,done){var me=++token;bg.pause();voice.onended=voice.onerror=null;if(st.mute){if(done)setTimeout(function(){if(me===token)done()},2600);return}
   voice.src='audio/'+file;voice.onended=function(){if(me===token&&done)done()};var p=voice.play();if(p&&p.catch)p.catch(function(){})}
 function hush(){token++;voice.pause();voice.onended=voice.ontimeupdate=null}
-function ambient(){if(!st.mute){var p=bg.play();if(p&&p.catch)p.catch(function(){})}}
+/* no background chant (owner's decision, 27 Dec 2026) */
+function ambient(){}
 var armed=false,screen='home';
 document.addEventListener('pointerdown',function(){ctx();if(!armed){armed=true;if(screen==='home'||screen==='map')ambient()}});
 function toggleMute(btn){st.mute=!st.mute;save();if(st.mute){hush();bg.pause()}else if(screen==='home'||screen==='map')ambient();btn.textContent=st.mute?'🔇':'🔊'}

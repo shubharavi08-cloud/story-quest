@@ -1093,7 +1093,7 @@ const SFX={tap:k=>tone(note(k%6)*2,.09,'sine',.1),
   whoosh:()=>tone(500,.25,'sine',.05,0,2.2)};
 /* Music: an instrumental file audio/match/<chapter>.mp3 if one exists (a Suno instrumental, no lyrics);
    otherwise a soft generative bed in raga Mohanam: tanpura drone + veena-like plucks that never loop the same way. */
-function startMusic(){if(!soundOn||music||!ac())return;music='loading';
+function startMusic(){return;/* no background music (owner's decision, 27 Dec 2026) */if(!soundOn||music||!ac())return;music='loading';
   musicGain=AC.createGain();musicGain.gain.value=0;musicGain.connect(AC.destination);musicGain.gain.linearRampToValueAtTime(soundOn?.32:0,AC.currentTime+2);
   (CH[CI].music?fetch(CH[CI].music):Promise.reject()).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>AC.decodeAudioData(b)).then(buf=>{
     const s=AC.createBufferSource();s.buffer=buf;s.loop=true;s.connect(musicGain);s.start();music=s}).catch(()=>{music='bed';bed()})}
@@ -2657,6 +2657,6 @@ Promise.all([...new Set((G?G.tiles:[]).map(q=>q.type))].map(i=>pic(`img/match/${
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 <script src="../gamenav.js?v=2" defer></script>
-<script src="../songs.js?v=17" data-list="PLS77U4di8irM" defer></script>
+<script src="../songs.js?v=18" data-list="PLS77U4di8irM" defer></script>
 </body>
 </html>

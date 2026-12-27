@@ -121,14 +121,6 @@ function initAudio(){
   const conv=AC.createConvolver(),len=AC.sampleRate*2.2,b=AC.createBuffer(2,len,AC.sampleRate);
   for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)}
   conv.buffer=b; window.REV=AC.createGain(); REV.gain.value=.35; REV.connect(conv); conv.connect(mGain);
-  // tanpura-like drone: Pa (low) and Sa
-  [[SA/2,.05],[SA*3/4/2*2*0.5*2,.035],[SA,.025]].forEach(([f,g],k)=>{
-    const o=AC.createOscillator(),o2=AC.createOscillator(),lp=AC.createBiquadFilter(),gn=AC.createGain(),lfo=AC.createOscillator(),lg=AC.createGain();
-    o.type='sawtooth';o2.type='sawtooth';o.frequency.value=f;o2.frequency.value=f*1.003;
-    lp.type='lowpass';lp.frequency.value=700;lfo.frequency.value=.12+k*.05;lg.gain.value=350;lfo.connect(lg);lg.connect(lp.frequency);
-    gn.gain.value=g;o.connect(lp);o2.connect(lp);lp.connect(gn);gn.connect(mGain);gn.connect(REV);
-    o.start();o2.start();lfo.start();
-  });
 }
 function flute(f,t,dur,vol){
   const o=AC.createOscillator(),o2=AC.createOscillator(),g=AC.createGain(),v=AC.createOscillator(),vg=AC.createGain();
@@ -163,7 +155,7 @@ function tick(){
     nextT+=beat/2;step++;
   }
 }
-function setMusic(on){initAudio();if(!AC)return;musicOn=on;const t=AC.currentTime;mGain.gain.cancelScheduledValues(t);mGain.gain.setValueAtTime(mGain.gain.value,t);mGain.gain.linearRampToValueAtTime(on?.55:0,t+1.2);if(on&&!sched){nextT=AC.currentTime+.1;sched=setInterval(tick,90)}if(!on&&sched){setTimeout(()=>{if(!musicOn){clearInterval(sched);sched=null}},1300)}try{localStorage.setItem('deepavali-osh-music',on?'1':'0')}catch(e){}}
+function setMusic(on){initAudio();if(!AC)return;musicOn=on;const t=AC.currentTime;mGain.gain.cancelScheduledValues(t);mGain.gain.setValueAtTime(mGain.gain.value,t);mGain.gain.linearRampToValueAtTime(on?.55:0,t+1.2);/* no background tune (owner's decision, 27 Dec 2026): mGain stays open for the game sounds */if(!on&&sched){setTimeout(()=>{if(!musicOn){clearInterval(sched);sched=null}},1300)}try{localStorage.setItem('deepavali-osh-music',on?'1':'0')}catch(e){}}
 function pop(t){const n=AC.createBufferSource(),b=AC.createBuffer(1,AC.sampleRate*.4,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3);
   n.buffer=b;const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=900;const g=AC.createGain();g.gain.value=.25;n.connect(f);f.connect(g);g.connect(master);n.start(t);for(let k=0;k<5;k++)bell(1800+Math.random()*1600,t+.08+k*.05,.02)}
 const okA=()=>SND&&ac(),sfx={right(){if(!okA())return;const t=AC.currentTime;[5,7,8,10].forEach((d,i)=>bell(hz(d),t+i*.09,.12))},wrong(){if(!okA())return;const t=AC.currentTime;flute(hz(4),t,.18,.12);flute(hz(2),t+.18,.3,.12)},lamp(i){if(!okA())return;const t=AC.currentTime;bell(hz(5+i%8),t,.13);bell(hz(10+i%5),t+.1,.07)},pluck(){if(okA())bell(hz(7+Math.floor(Math.random()*5)),AC.currentTime,.05)},tap(){tone(640,.07,'triangle',.05)},
@@ -416,5 +408,5 @@ layout();applyLang();start();requestAnimationFrame(loop);
 <script src="join.js?v=6" defer></script>
 <script src="game-info.js?v=9" data-game="finale" defer></script>
 <script src="gamenav.js?v=2" defer></script>
-<script src="songs.js?v=17" data-list="PLY-WJTm-aVW4" defer></script>
+<script src="songs.js?v=18" data-list="PLY-WJTm-aVW4" defer></script>
 </body></html>

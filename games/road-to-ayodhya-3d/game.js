@@ -46,9 +46,9 @@ const SFX={
  lose(){[392,349,311,262].forEach((f,i)=>tone(f,.35,'triangle',.12,i*.18))},
  click(){tone(900,.04,'sine',.06)}};
 /* Music: soft tanpura drone (Pa–Sa–Sa–Sa) with a slow bansuri-like phrase. Loops while musicOn. */
-/* on our website the page around the game plays the song (songs.js), so this tune stays quiet there */
-const OWN=()=>{try{return parent===window||!parent.SongDot}catch(e){return true}};
-function startMusic(){const a=ac();if(!a||musicNode)return;const out=a.createGain();out.gain.value=musicOn&&OWN()?.5:0;out.connect(a.destination);musicNode=out;
+/* no background music on our website (owner's decision, 27 Dec 2026); game-portal builds keep the tune */
+const OWN=()=>!!window.WOW_PORTAL&&window.WOW_PORTAL!=='standalone';
+function startMusic(){if(!OWN())return;const a=ac();if(!a||musicNode)return;const out=a.createGain();out.gain.value=musicOn&&OWN()?.5:0;out.connect(a.destination);musicNode=out;
  const sa=146.83, pa=sa*1.5;let n=0;
  const pluck=(f,v)=>{const t0=a.currentTime;[1,2,3,4].forEach((h,i)=>{const o=a.createOscillator(),g=a.createGain();o.type=i?'sine':'triangle';o.frequency.value=f*h;g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(v/(h*1.4),t0+.03);g.gain.exponentialRampToValueAtTime(.0001,t0+2.6);o.connect(g).connect(out);o.start(t0);o.stop(t0+2.7)})};
  const mel=[0,2,4,7,9,7,4,2,0,null,4,7,9,12,9,7,null,null];const scale=r=>sa*2*Math.pow(2,r/12);let m=0;
@@ -417,7 +417,7 @@ function showMenu(){if(G&&(G.busy||G.intro))return;SFX.click();WOW.stop();
  const seg=(id,opts,cur)=>`<div class="seg" id="${id}">${opts.map(([v,l])=>`<button data-v="${v}" aria-pressed="${String(v)===String(cur)}">${l}</button>`).join('')}</div>`,onoff=[[1,t('on')],[0,t('off')]];
  const c=overlay(`<span class="tag">☰ ${t('menu')}</span>
   <div class="setrow" style="margin-top:10px"><label>${t('language')}</label>${seg('s-lang',[['en','EN'],['hi','हिं'],['kn','ಕನ್ನಡ']],lang)}</div>
-  <div class="setrow"><label>${t('music')}</label>${seg('s-mus',onoff,musicOn?1:0)}</div>
+  ${OWN()?`<div class="setrow"><label>${t('music')}</label>${seg('s-mus',onoff,musicOn?1:0)}</div>`:''}
   <div class="setrow"><label>${t('sound')}</label>${seg('s-sfx',onoff,sfxOn?1:0)}</div>
   <div class="setrow"><label>${t('fast')}</label>${seg('s-fast',onoff,SAVE.set.fast?1:0)}</div>
   <div class="setrow"><label>${t('qLevel')}</label>${seg('s-diff',t('diff').map((l,i)=>[i,l]),SAVE.set.diff)}</div>
@@ -458,7 +458,7 @@ addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.target.tagName==
  if((e.key==='m'||e.key==='M')&&!ovOpen())showMenu()});
 addEventListener('pointerdown',firstGesture,{once:true});
 $('#sound').onclick=()=>{setSfx(!sfxOn);SFX.click()};
-$('#music').onclick=()=>{firstGesture();setMusic(!musicOn)};
+$('#music').onclick=()=>{firstGesture();setMusic(!musicOn)};$('#music').hidden=!OWN();
 $('#menu').onclick=showMenu;$('#book').onclick=showBook;$('#lvchip').onclick=()=>{if(G&&(G.busy||G.intro))return;showMap()};
 const ray=new THREE.Raycaster(),mv=new THREE.Vector2();const tip=$('#tip');
 canvas.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;
