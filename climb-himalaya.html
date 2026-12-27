@@ -110,7 +110,7 @@ addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&(e.code==='Key
    nw = the new thing (picture on the level card)   seed = changes the random part; the level is the same every time */
 const LEVELS=[
  /* ---- 1 Pine Valley ---- */
- {nw:'steer',seed:11,gap:[94,106],wd:[122,134],sp:70, side:0,  need:6, plan:'R5* R4 R6* R4 R3* R5 R6* R4 R3* R5 C R6 R4* R3 R5* R6 R4* R5 R3* R4 R6* R4 R3* R5'},
+ {nw:'steer',seed:11,gap:[94,106],wd:[122,134],sp:70, side:0,  need:5, plan:'R7* R8 R6* R4 R2* R1 R3* R5 R7* R6 R4* C R2* R1 R3* R5 R7* R8 R6* R4 R2* R3 R5* R7 R8*'},
  {nw:'door', seed:12,gap:[96,110],wd:[112,124],sp:85, side:0,  need:8, plan:'R6* R8 R9* R0* R1 R3* R1 R9* R8 R6* C R4 R2* R0 R9* R7 R9* R0 R2* R1 R9* R8 R5* R6 R8* R0 R2* R4'},
  {nw:'drum', seed:13,gap:[98,112],wd:[106,118],sp:95, side:.1, need:18,plan:'R* r r* D5 R5 r* r r* D4 R4+ r* C r r* D R r* r D R+ r* r r*'},
  {nw:'side', seed:24,gap:[102,116],wd:[98,112], sp:120,side:.55,need:15,plan:'R* r r* r r* D R r r* r r* C r r* r r* r r* D R r* r r* r'},
@@ -255,11 +255,16 @@ function hud(){if(!G)return;const h=$('#hh');if(h&&h.dataset.n!=G.hearts){h.data
 /* the story line at the bottom, with a small Chintu or lotus picture (the painting of Maa is kept for the summit) */
 function beat(t){DK.beat(t.replace(/<(\/?)b>/g,'<$1strong>'));/* the shell hides b in this box */const i=document.querySelector('.dk-beat i');if(i)i.style.cssText='background:#2a1f5c url(img/climb/lotus.webp) center/80% no-repeat'}
 /* ---------- input ---------- */
-const ptr=e=>e.clientX-cv.getBoundingClientRect().left;
+const ptr=e=>{const r=cv.getBoundingClientRect();return Math.max(6,Math.min(W-6,(e.clientX-r.left)*W/r.width))};
 function wake(){if(G&&G.wait>0&&!G.over&&G.el>.35)G.wait=Math.min(G.wait,.12)}
 cv.addEventListener('pointerdown',e=>{DK.ac();if(G){G.steer=ptr(e);wake()}cv.setPointerCapture&&cv.setPointerCapture(e.pointerId)});
 cv.addEventListener('pointermove',e=>{if(G&&(G.steer!=null||e.pointerType==='mouse'))G.steer=ptr(e)});
-['pointerup','pointercancel'].forEach(ev=>cv.addEventListener(ev,e=>{if(G&&e.pointerType!=='mouse')G.steer=null}));cv.addEventListener('pointerleave',()=>{if(G)G.steer=null});
+['pointerup','pointercancel'].forEach(ev=>cv.addEventListener(ev,e=>{if(G&&e.pointerType!=='mouse')G.steer=null}));
+/* beside the picture (wide screens, phone on its side) a finger or the mouse steers too */
+const beside=e=>G&&!G.over&&e.target!==cv&&!DK.isOpen()&&!(e.target.closest&&e.target.closest('button,a,.w2-dim'));
+document.addEventListener('pointerdown',e=>{if(beside(e)){G.steer=ptr(e);G.side=e.pointerId;wake()}});
+document.addEventListener('pointermove',e=>{if(beside(e)&&(e.pointerType==='mouse'||G.side===e.pointerId))G.steer=ptr(e)});
+['pointerup','pointercancel'].forEach(ev=>document.addEventListener(ev,e=>{if(G&&e.pointerType!=='mouse'&&G.side===e.pointerId)G.steer=null}));
 const KEY=k=>({arrowleft:'left',a:'left',arrowright:'right',d:'right'})[k.toLowerCase()];
 document.addEventListener('keydown',e=>{const k=KEY(e.key);if(!G||!k||DK.isOpen())return;G.keys[k]=true;G.steer=null;wake();e.preventDefault()});
 document.addEventListener('keyup',e=>{const k=KEY(e.key);if(G&&k)G.keys[k]=false});
@@ -450,6 +455,12 @@ function draw(){
   /* level name while Chintu waits at the start */
   if(!G.camp&&G.el<2.4&&!G.falls){const a=Math.min(1,G.el*4,(2.4-G.el)*3),y=H*.33;cx.globalAlpha=a;cx.textAlign='center';cx.textBaseline='middle';cx.lineJoin='round';cx.strokeStyle='rgba(24,14,58,.6)';cx.lineWidth=7;
     cx.font='800 20px Mukta,"Noto Sans Kannada",sans-serif';const t1=T(X.level)+' '+G.n;cx.strokeText(t1,OX+PW/2,y-34);cx.fillStyle='#ffe08a';cx.fillText(t1,OX+PW/2,y-34);const t2=T(LT[G.n-1][0]);let fs=40;do{cx.font=`400 ${fs}px "Rozha One","Baloo Tamma 2",serif`;fs-=2}while(cx.measureText(t2).width>PW-36&&fs>20);cx.strokeText(t2,OX+PW/2,y+4);cx.fillStyle='#fff';cx.fillText(t2,OX+PW/2,y+4);cx.globalAlpha=1}
+  /* level 1: until someone steers, Chintu keeps bouncing in the camp and this says what to do */
+  if(G.n===1&&!G.led&&(G.steer!=null&&Math.abs(G.steer-sx(210))>36*K||G.keys.left||G.keys.right))G.led=G.el;
+  if(G.n===1&&G.el>2.2&&(!G.led||G.el-G.led<.4)){const a=G.led?Math.max(0,1-(G.el-G.led)/.4):Math.min(1,(G.el-2.2)*3),y=H*.3,hx=OX+PW/2+Math.sin(G.el*2.2)*PW*.27,hy=y+66;cx.globalAlpha=a;cx.textAlign='center';cx.textBaseline='middle';cx.lineJoin='round';
+    const t=T(LT[0][1]);let fs=24;do{cx.font=`800 ${fs}px Mukta,"Noto Sans Kannada",sans-serif`;fs-=1}while(cx.measureText(t).width>PW-60&&fs>13);cx.strokeStyle='rgba(24,14,58,.8)';cx.lineWidth=6;cx.strokeText(t,OX+PW/2,y);cx.fillStyle='#fff';cx.fillText(t,OX+PW/2,y);
+    cx.strokeStyle='rgba(24,14,58,.55)';cx.lineWidth=12;cx.lineCap='round';cx.beginPath();cx.moveTo(OX+PW*.23,hy);cx.lineTo(OX+PW*.77,hy);cx.stroke();cx.strokeStyle='#ffe08a';cx.lineWidth=5;cx.beginPath();cx.moveTo(OX+PW*.23,hy);cx.lineTo(OX+PW*.77,hy);for(const d of[-1,1]){const e=OX+PW/2+d*PW*.27;cx.moveTo(e-d*12,hy-10);cx.lineTo(e,hy);cx.lineTo(e-d*12,hy+10)}cx.stroke();
+    cx.fillStyle='#fff';cx.beginPath();cx.arc(hx,hy,15,0,6.283);cx.fill();cx.strokeStyle='#ff9a2e';cx.lineWidth=4;cx.stroke();cx.globalAlpha=1}
   /* the climb line at the right edge: Chintu's height, the camps, the flag */
   const mh=H*.5,mx=OX+PW-(W<700?14:22),my=Math.max(SAFE+44,H*.2),f=Math.min(1,Math.max(0,(G.p.h-20)/(G.top-20)));
   cx.fillStyle='rgba(16,11,42,.5)';rr(mx-4,my,8,mh,4);cx.fill();const g=cx.createLinearGradient(0,my+mh,0,my);g.addColorStop(0,'#ff9a2e');g.addColorStop(1,'#ffe48f');cx.fillStyle=g;rr(mx-4,my+mh*(1-f),8,mh*f,4);cx.fill();
