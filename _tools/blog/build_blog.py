@@ -210,6 +210,8 @@ WA_BLOCK = (f'<div class="wa"><h2>Join our WhatsApp Channel for daily updates</h
             f'<a class="btn" href="{WA_URL}" target="_blank" rel="noopener">Join the World of Wonders WhatsApp Channel</a></div>')
 
 ORG = {"@id": BASE + "#org"}
+STORIES_CARD = ('<a class="card" href="/blog/kathegalu/" lang="kn"><img src="/img/kathe/ayyappa-01/cover.jpg" alt="" loading="lazy">'
+                '<div><b>ಕನ್ನಡ ಕಥೆಗಳು</b><span>ಚಿತ್ರಗಳಿರುವ ಕಥೆಗಳನ್ನ ಓದಿ.</span></div></a>')
 
 
 def post_page(p, others):
@@ -260,7 +262,8 @@ def main():
                     for p in posts)
     idx = (f'<h1>World of Wonders <span style="color:var(--flame)">Blog</span></h1>'
            f'<p class="meta">The stories behind our videos and games: festivals, the Gita, saints, songs and Vedic Maths, '
-           f'with one small thing to try at home. Fresh posts regularly.</p><div class="cards">{cards}</div>')
+           f'with one small thing to try at home. Fresh posts regularly.</p><div class="cards">'
+           f'{STORIES_CARD if (root / "blog" / "kathegalu" / "index.html").exists() else ""}{cards}</div>')
     ld = {"@context": "https://schema.org", "@type": "Blog", "name": "World of Wonders Blog", "url": BASE + "blog/",
           "publisher": ORG, "inLanguage": "en-IN",
           "blogPost": [{"@type": "BlogPosting", "headline": p["title"], "url": p["url"], "datePublished": p["date"].isoformat()} for p in posts]}
