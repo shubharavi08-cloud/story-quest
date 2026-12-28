@@ -1,13 +1,15 @@
 {
- "when": "2026-12-27 13:33 UTC",
- "added": 1,
+ "when": "2026-12-28 01:18 UTC",
+ "added": 2,
  "removed": [],
  "games_changed": false,
- "full_list": true,
+ "full_list": false,
  "listed_per_channel": {
-  "UCWoU0lHv5QaCD1BiidyE2ng": 480,
+  "UCWoU0lHv5QaCD1BiidyE2ng": 15,
   "UCQHpj5OWL4VXSR9UmMofMQw": 125
  },
  "held_course_videos": [],
- "notes": []
+ "notes": [
+  "UCWoU0lHv5QaCD1BiidyE2ng: full list failed (RuntimeError: channel page had no data)"
+ ]
 }
