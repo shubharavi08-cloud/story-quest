@@ -208,6 +208,16 @@ input[type=color]{padding:4px;width:52px;min-height:44px}
 .ticket button.mk{background:var(--burgundy);color:#fff;box-shadow:inset 0 0 0 3px rgba(255,255,255,.4)}
 .ticket button.hit{background:var(--emerald);color:#fff}
 .ticket.mini button{font-size:clamp(13px,3.4vw,17px)}
+.hzcall{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.hzcall .ball{flex:none;width:84px;font-size:42px}
+.hzcall b{font-size:18px;color:var(--wine)}
+.hzcall .hist{margin-top:6px}
+.fs-card{width:100%;display:grid;justify-items:center;gap:2cqh}
+.fs .hzcall{margin:0}
+.fs .hzcall b{color:#fff}
+.fs .hzcall .ball{width:24cqh;font-size:13cqh}
+.fs .fs-card .ticket{width:min(96cqw,calc(68cqh * 2.7))}
+.fs .fs-card .ticket button{font-size:min(5.4cqw,10cqh)}
 .tapme{cursor:zoom-in}
 .prize{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:8px;align-items:center;margin:6px 0}
 .ok{color:var(--emerald);font-weight:700}.no{color:var(--muted)}

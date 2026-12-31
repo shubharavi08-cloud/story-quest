@@ -39,6 +39,36 @@ const prizeCheck = (T, has) => { const r = T.map(row => row.filter(Boolean)); co
 const phraseKn = n => { const KU = ['ಸೊನ್ನೆ', 'ಒಂದು', 'ಎರಡು', 'ಮೂರು', 'ನಾಲ್ಕು', 'ಐದು', 'ಆರು', 'ಏಳು', 'ಎಂಟು', 'ಒಂಬತ್ತು']; const s = n < 10 ? C.knNum(n) : String(n).split('').map(d => KU[+d]).join(' ') + ', ' + C.knNum(n); return (C.CALLS_KN[n] ? C.CALLS_KN[n] + ' — ' : '') + s };
 const phraseEn = n => { const s = n < 10 ? 'Single number ' + n : String(n).split('').join(' and ') + ', ' + n; return (C.CALLS_EN[n] ? C.CALLS_EN[n] + ' — ' : '') + s };
 const phraseOf = n => KP.L === 'kn' ? phraseKn(n) : phraseEn(n);
+/* ---------- the caller's numbers go live to every lady's card ---------- */
+const liveKey = x => `housie:${x.code}:${x.game}`;
+const LIVE = { chans: {}, key: '', got: { key: '', called: [], at: 0 }, paint: null, wait: null };
+/* this phone's own calling list, if it was used in the last 6 hours for this code and game */
+const ownCalls = key => { const h = store.get('host2', null); return h && h.at && Date.now() - h.at < 216e5 && liveKey(h) === key ? { called: h.called, at: h.at } : null };
+const liveSend = (key, event, payload) => { const c = LIVE.chans[key]; if (c && c.ready) try { c.ch.send({ type: 'broadcast', event, payload: payload || {} }) } catch (e) {} };
+const liveAnswer = key => { const own = ownCalls(key); if (own) liveSend(key, 'called', own) };
+const liveSync = key => { liveSend(key, 'ask'); liveAnswer(key) };
+function liveJoin(key, tries = 0) {
+  clearTimeout(LIVE.wait);
+  const sb = KP.cloud && KP.cloud.sb;
+  if (!sb) { if (tries < 15) LIVE.wait = setTimeout(() => liveJoin(key, tries + 1), 800); return }
+  LIVE.key = key;
+  if (LIVE.chans[key]) { liveSync(key); return }
+  const c = LIVE.chans[key] = { ch: sb.channel(key), ready: false };
+  c.ch.on('broadcast', { event: 'ask' }, () => liveAnswer(key))
+    .on('broadcast', { event: 'called' }, ({ payload: p }) => {
+      if (LIVE.key !== key || !p || !Array.isArray(p.called) || (LIVE.got.key === key && !(p.at > LIVE.got.at))) return;
+      LIVE.got = { key, called: p.called.filter(n => Number.isInteger(n) && n > 0 && n <= 90), at: p.at };
+      if (LIVE.paint) LIVE.paint(true);
+    })
+    .subscribe(s => { c.ready = s === 'SUBSCRIBED'; if (c.ready && LIVE.key === key) liveSync(key) });
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden && LIVE.key) liveSync(LIVE.key) });
+const calledHTML = key => {
+  const c = LIVE.got.key === key ? LIVE.got.called : [], last = c[c.length - 1];
+  return `<div class="ball">${last || '–'}</div><div><b>${esc(t(last ? 'hzJust' : 'hzWait'))}</b>${c.length > 1 ? `<div class="hist">${c.slice(-5, -1).reverse().map(n => `<span>${n}</span>`).join('')}</div>` : ''}</div>`;
+};
+const calledBox = key => `<div class="hzcall" aria-live="polite">${calledHTML(key)}</div>`;
+
 let fsKind = null;
 function Housie(el) {
   const defCode = () => { const c = D.cal()[KP.currentTurnIdx()]; return (((c && c.host) || 'KITTY').replace(/[^a-z]/gi, '').slice(0, 5).toUpperCase() || 'KITTY') + (c ? c.m + 1 : '') };
@@ -49,7 +79,11 @@ function Housie(el) {
   const mkKey = () => 'marks_' + P.code + '|' + norm(P.name) + '|' + P.game;
   el.innerHTML = `<div class="seg" style="margin-bottom:14px"><button type="button" data-mode="host">${esc(t('modeHost'))}</button><button type="button" data-mode="play">${esc(t('modePlay'))}</button></div><div id="hz"></div>`;
   const hz = $('#hz', el);
-  const drawMode = () => { $$('[data-mode]', el).forEach(b => b.classList.toggle('on', b.dataset.mode === mode)); store.set('mode', mode); mode === 'host' ? drawHost() : drawPlayer() };
+  /* caller: send the list after every change. player: listen for this card's code and game */
+  const tell = () => { H.at = Date.now(); saveH(); const key = liveKey(H); if (LIVE.key === key && LIVE.chans[key]) liveAnswer(key); else liveJoin(key) };
+  const listen = () => { const key = liveKey(P), own = ownCalls(key); if (own && (LIVE.got.key !== key || own.at > LIVE.got.at)) LIVE.got = { key, ...own }; liveJoin(key); LIVE.paint(false) };
+  LIVE.paint = pop => { if (!P) return; const html = calledHTML(liveKey(P)); $$('.hzcall').forEach(x => { x.innerHTML = html; if (pop) x.querySelector('.ball').classList.add('pop') }) };
+  const drawMode = () => { $$('[data-mode]', el).forEach(b => b.classList.toggle('on', b.dataset.mode === mode)); store.set('mode', mode); if (mode === 'host') { drawHost(); liveJoin(liveKey(H)) } else { drawPlayer(); if (P) listen() } };
   function drawHost() {
     const set = new Set(H.called), last = H.called[H.called.length - 1];
     hz.innerHTML = `<div class="cols"><div class="stack">
@@ -71,16 +105,17 @@ function Housie(el) {
     }
     const T = makeTicket(P.code, P.name, P.game), mk = new Set(P.marks || []);
     hz.innerHTML = `<div style="max-width:640px"><div class="row between" style="margin-bottom:10px"><div><b style="color:var(--wine)">${esc(P.name)}</b> <span class="muted small">${esc(t('meta', P.code, P.game))}</span></div><div class="row"><button class="btn ghost sm" id="clearMarks" type="button">${esc(t('clearMarks'))}</button><button class="btn ghost sm" id="changeCard" type="button">${esc(t('change'))}</button></div></div>
+      ${calledBox(liveKey(P))}
       <div class="ticket tapme" id="myTicket" role="button" tabindex="0" aria-label="${esc(t('openBig'))}">${ticketHTML(T, n => mk.has(n) ? 'mk' : '')}</div>
       <div class="row" style="margin-top:12px"><button class="btn gold" id="openBig" type="button">${esc(t('openBig'))}</button></div><p class="small muted" style="margin-top:10px">${esc(t('playHint'))}</p></div>`;
   }
-  const call = n => { if (H.called.includes(n)) return; H.called.push(n); saveH(); drawHost(); if (fsKind === 'host') drawFS(); KP.$$('.ball').forEach(b => { b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop') }); if (H.voice) speak(phraseKn(n), phraseEn(n)) };
+  const call = n => { if (H.called.includes(n)) return; H.called.push(n); tell(); drawHost(); if (fsKind === 'host') drawFS(); KP.$$('.ball').forEach(b => { b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop') }); if (H.voice) speak(phraseKn(n), phraseEn(n)) };
   const callNext = () => { const left = []; for (let i = 1; i <= 90; i++) if (!H.called.includes(i)) left.push(i); if (left.length) call(pick(left)) };
-  const undo = () => { H.called.pop(); saveH(); drawHost(); if (fsKind === 'host') drawFS() };
+  const undo = () => { H.called.pop(); tell(); drawHost(); if (fsKind === 'host') drawFS() };
   const toggleMark = n => { const m = new Set(P.marks); m.has(n) ? m.delete(n) : m.add(n); P.marks = [...m]; store.set('player', P); store.set(mkKey(), P.marks); drawPlayer(); if (fsKind === 'ticket') drawFS(); try { navigator.vibrate && navigator.vibrate(15) } catch (e) {} };
   function drawFS() {
     const b = $('#fsBody');
-    if (fsKind === 'ticket' && P) { const T = makeTicket(P.code, P.name, P.game), mk = new Set(P.marks || []); $('#fsTitle').textContent = P.name + ' · ' + t('meta', P.code, P.game); b.innerHTML = `<div class="ticket">${ticketHTML(T, n => mk.has(n) ? 'mk' : '')}</div>` }
+    if (fsKind === 'ticket' && P) { const T = makeTicket(P.code, P.name, P.game), mk = new Set(P.marks || []); $('#fsTitle').textContent = P.name + ' · ' + t('meta', P.code, P.game); b.innerHTML = `<div class="fs-card">${calledBox(liveKey(P))}<div class="ticket">${ticketHTML(T, n => mk.has(n) ? 'mk' : '')}</div></div>` }
     if (fsKind === 'host') { const set = new Set(H.called), last = H.called[H.called.length - 1]; $('#fsTitle').textContent = t('code') + ' ' + H.code + ' · ' + t('count', H.called.length); b.innerHTML = `<div class="fs-host"><div class="side"><div class="ball">${last || '–'}</div><div class="phrase">${esc(last ? phraseOf(last) : t('begin'))}</div><button class="btn gold" data-a="next" type="button" ${H.called.length >= 90 ? 'disabled' : ''}>${esc(t('callNext'))}</button><button class="btn ghost" style="color:#fff" data-a="undo" type="button" ${H.called.length ? '' : 'disabled'}>${esc(t('undo'))}</button></div><div class="fsboard">${Array.from({ length: 90 }, (_, i) => `<span class="${set.has(i + 1) ? 'c' : ''} ${i + 1 === last ? 'last' : ''}">${i + 1}</span>`).join('')}</div></div>` }
   }
   function openFS(kind) {
@@ -96,21 +131,21 @@ function Housie(el) {
     if (!b) return;
     if (b.dataset.mode) { mode = b.dataset.mode; drawMode(); return }
     if (b.id === 'callNext') { callNext(); return }
-    if (b.dataset.n && b.closest('#board')) { const n = +b.dataset.n; if (H.called.includes(n)) ask(t('removeQ', n), t('removeB'), () => { H.called = H.called.filter(x => x !== n); saveH(); drawHost() }); else call(n); return }
+    if (b.dataset.n && b.closest('#board')) { const n = +b.dataset.n; if (H.called.includes(n)) ask(t('removeQ', n), t('removeB'), () => { H.called = H.called.filter(x => x !== n); tell(); drawHost() }); else call(n); return }
     if (b.id === 'undo') { undo(); return }
     if (b.id === 'voice') { H.voice = !H.voice; saveH(); drawHost(); return }
     if (b.id === 'big') { openFS('host'); return }
-    if (b.id === 'resetGame') { ask(t('clearQ'), t('clearB'), () => { H.called = []; H.prizes = {}; saveH(); drawHost() }); return }
+    if (b.id === 'resetGame') { ask(t('clearQ'), t('clearB'), () => { H.called = []; H.prizes = {}; tell(); drawHost() }); return }
     if (b.id === 'chkBtn') { const n = $('#chkName').value.trim(); if (!n) { toast(t('typeName')); return } const T = makeTicket(H.code, n, H.game), set = new Set(H.called), has = x => set.has(x), res = prizeCheck(T, has); $('#chkOut').innerHTML = `<div class="ticket mini">${ticketHTML(T, x => has(x) ? 'hit' : '')}</div><div style="margin-top:10px">${t('prizes').map((p, i) => `<div>${res[i] ? '<span class="ok">✓ ' + esc(p) + '</span>' : '<span class="no">· ' + esc(p) + '</span>'}</div>`).join('')}</div><p class="small muted" style="margin-top:6px">${esc(t('greenCalled'))}</p>`; return }
-    if (b.id === 'joinBtn') { const code = $('#pCode').value.trim().toUpperCase().replace(/\s/g, ''), name = $('#pName').value.trim(); if (!code || !name) { const er = $('#pErr'); er.textContent = t('needBoth'); er.hidden = false; return } P = { code, name, game: $('#pGame').value, marks: [] }; P.marks = store.get(mkKey(), []); store.set('player', P); drawPlayer(); openFS('ticket'); return }
+    if (b.id === 'joinBtn') { const code = $('#pCode').value.trim().toUpperCase().replace(/\s/g, ''), name = $('#pName').value.trim(); if (!code || !name) { const er = $('#pErr'); er.textContent = t('needBoth'); er.hidden = false; return } P = { code, name, game: $('#pGame').value, marks: [] }; P.marks = store.get(mkKey(), []); store.set('player', P); drawPlayer(); listen(); openFS('ticket'); return }
     if (b.id === 'openBig') { openFS('ticket'); return }
     if (b.id === 'clearMarks') { ask(t('clearMQ'), t('clearMB'), () => { P.marks = []; store.set('player', P); store.set(mkKey(), []); drawPlayer() }); return }
     if (b.id === 'changeCard') { const old = P; P = null; store.set('player', null); drawPlayer(); $('#pCode').value = old.code; $('#pName').value = old.name; $('#pGame').value = old.game; return }
   };
   el.onkeydown = e => { if (e.target.id === 'myTicket' && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openFS('ticket') } };
   el.onchange = e => {
-    if (e.target.id === 'hCode') { const v = e.target.value.trim().toUpperCase().replace(/\s/g, ''); if (v) { H.code = v; saveH(); drawHost() } }
-    if (e.target.id === 'hGame') { const g = e.target.value; if (g === H.game) return; ask(t('gameQ', g), t('gameB', g), () => { H.game = g; H.called = []; H.prizes = {}; saveH(); drawHost() }); drawHost() }
+    if (e.target.id === 'hCode') { const v = e.target.value.trim().toUpperCase().replace(/\s/g, ''); if (v) { H.code = v; saveH(); liveJoin(liveKey(H)); drawHost() } }
+    if (e.target.id === 'hGame') { const g = e.target.value; if (g === H.game) return; ask(t('gameQ', g), t('gameB', g), () => { H.game = g; H.called = []; H.prizes = {}; tell(); drawHost() }); drawHost() }
   };
   el.oninput = e => { const i = e.target.dataset.p; if (i) { H.prizes[i] = e.target.value; saveH() } };
   drawMode();
