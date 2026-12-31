@@ -75,9 +75,25 @@ KP.renderChat = el => {
   };
 };
 
+/* ---------- admin: the join link and code ---------- */
+async function drawLock() {
+  const box = $('#lockBox'); if (!box) return;
+  let code = '';
+  try { const { data, error } = await C.sb.from('circle_lock').select('code').single(); if (error) throw error; code = data.code } catch (e) { return }
+  const link = KP.APP_URL + '?c=' + code;
+  box.hidden = false;
+  box.innerHTML = `<div class="card-title"><span class="ic">${ic('lock')}</span><h3>${esc(t('lockTitle'))}</h3></div><p class="small muted">${esc(t('lockSub'))}</p><p><b>${esc(t('joinCode'))}: ${esc(code)}</b></p>
+    <div class="row" style="gap:8px"><a class="btn sm" target="_blank" rel="noopener" href="${esc(waLink(t('lockMsg') + '\n' + link + '\n' + t('joinCode') + ': ' + code))}">${ic('wa')}${esc(t('lockShare'))}</a><button class="btn ghost sm" id="lockNew" type="button">${esc(t('lockNew'))}</button></div>`;
+  $('#lockNew', box).onclick = () => ask(t('lockNewQ'), t('lockNewB'), async () => {
+    const abc = 'abcdefghjkmnpqrstuvwxyz23456789', n = crypto.getRandomValues(new Uint32Array(8)); const fresh = [...n].map(x => abc[x % abc.length]).join('');
+    try { const { data, error } = await C.sb.from('circle_lock').update({ code: fresh }).eq('id', true).select('code'); if (error || !data.length) throw error || 0; drawLock() } catch (x) { toast(t('peopleFail')) }
+  }, t('lockNew'));
+}
+
 /* ---------- admin: who has joined ---------- */
 KP.renderPeople = async el => {
-  el.innerHTML = KP.ptitle(t('peopleTitle'), t('peopleSub')) + `<div class="card" id="pplBox"><p class="muted">${esc(t('wait'))}</p></div>`;
+  el.innerHTML = KP.ptitle(t('peopleTitle'), t('peopleSub')) + `<div class="card" id="lockBox" hidden></div><div class="card" id="pplBox"><p class="muted">${esc(t('wait'))}</p></div>`;
+  drawLock();
   let rows = [];
   try { const { data, error } = await C.sb.from('people').select('uid,name,phone,joined_at,last_seen,device').order('joined_at', { ascending: false }); if (error) throw error; rows = data } catch (e) { $('#pplBox').innerHTML = empty('users', t('peopleFail')); return }
   /* one line per phone number (the same lady may join from two phones or from the app and the browser) */

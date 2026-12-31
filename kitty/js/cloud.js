@@ -13,6 +13,8 @@ const isSyncKey = k => SHARED.includes(k) || PRIV.includes(k);
 /* remember what kind of email link opened the app, before the login library clears it */
 const linkType = (location.hash.match(/[#&]type=(\w+)/) || [])[1] || '';
 const linkErr = /error_code=/.test(location.hash);
+/* the join link shared in the group carries the circle's code (…/kitty/?c=code) */
+const linkCode = (new URLSearchParams(location.search).get('c') || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 20);
 
 const raw = { get: store.get.bind(store), set: store.set.bind(store), del: store.del.bind(store) };
 const C = KP.cloud = { sb: null, user: null, admin: !!raw.get('isAdmin', false), msgs: [], started: false };
@@ -134,8 +136,14 @@ async function ensurePerson() {
   const phone = raw.get('myPhone', '') || '0000000000';
   try { await C.sb.from('people').upsert({ uid: C.user.id, name: name.slice(0, 50), phone, device: device(), last_seen: new Date().toISOString() }, { onConflict: 'uid' }) } catch (e) {}
 }
+/* false only when the server clearly says this phone is not in the circle */
+async function isMember() {
+  if (C.admin) return true;
+  try { const { data, error } = await C.sb.rpc('is_member'); return error ? true : data !== false } catch (e) { return true }
+}
 async function afterLogin() {
   await checkAdmin();
+  if (!(await isMember())) { joinScreen(false); return }
   if (C.admin) ensurePerson(); else seen();
   await pull();
   subscribe();
@@ -161,6 +169,7 @@ function joinScreen(offline) {
   w.innerHTML = `<div class="join-card"><img src="logo.png" alt="" class="join-logo"><h1>${esc(t('joinTitle'))}</h1><p class="muted">${esc(t('joinSub'))}</p>
     <label class="lab" for="jName">${esc(t('joinName'))}</label><input id="jName" maxlength="40" autocomplete="name" value="${esc(raw.get('myName', ''))}">
     <label class="lab" for="jPhone">${esc(t('joinPhone'))}</label><input id="jPhone" inputmode="numeric" autocomplete="tel" maxlength="18" placeholder="98xxxxxxxx" value="${esc(raw.get('myPhone', ''))}">
+    <div id="jCodeBox" ${linkCode ? 'hidden' : ''}><label class="lab" for="jCode">${esc(t('joinCode'))}</label><input id="jCode" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="20" value="${esc(linkCode || raw.get('circleCode', ''))}"></div>
     <p class="small" id="jErr" style="color:var(--danger)" ${offline ? '' : 'hidden'}>${offline ? esc(t('joinOffline')) : ''}</p>
     <button class="btn big" id="jGo" type="button" style="width:100%;margin-top:14px">${ic('check')}${esc(t('joinBtn'))}</button>
     <button class="btn ghost sm" id="jLater" type="button" style="margin-top:10px" ${offline ? '' : 'hidden'}>${esc(t('joinLater'))}</button>
@@ -175,17 +184,19 @@ function joinScreen(offline) {
     let ph = $('#jPhone').value.replace(/\D/g, ''); if (ph.length === 12 && ph.startsWith('91')) ph = ph.slice(2); if (ph.length === 11 && ph[0] === '0') ph = ph.slice(1);
     if (!name) { err(t('joinNeedName')); $('#jName').focus(); return }
     if (!/^[6-9]\d{9}$/.test(ph)) { err(t('joinBadPhone')); $('#jPhone').focus(); return }
+    const code = $('#jCode').value.toLowerCase().replace(/[^a-z0-9]/g, '');
+    if (!code) { err(t('joinNeedCode')); $('#jCode').focus(); return }
     const b = $('#jGo'); b.disabled = true; b.textContent = t('wait');
     try {
       let user = C.user;
       if (!user) { const { data, error } = await C.sb.auth.signInAnonymously(); if (error) throw error; user = data.user }
       C.user = user;
-      const { error: e2 } = await C.sb.from('people').upsert({ uid: user.id, name, phone: ph, device: device() }, { onConflict: 'uid' });
+      const { error: e2 } = await C.sb.rpc('join_circle', { p_code: code, p_name: name, p_phone: ph, p_device: device() });
       if (e2) throw e2;
-      raw.set('myName', name); raw.set('myPhone', ph);
+      raw.set('circleCode', code); raw.set('myName', name); raw.set('myPhone', ph);
       w.hidden = true; document.body.classList.remove('joining');
       await afterLogin();
-    } catch (e) { err(t('joinFail')); $('#jLater').hidden = false; b.disabled = false; b.innerHTML = ic('check') + esc(t('joinBtn')) }
+    } catch (e) { const bad = /wrong_code/.test((e && e.message) || ''); err(t(bad ? 'joinBadCode' : 'joinFail')); if (bad) $('#jCodeBox').hidden = false; $('#jLater').hidden = false; b.disabled = false; b.innerHTML = ic('check') + esc(t('joinBtn')) }
   };
 }
 KP.joinScreen = joinScreen;
@@ -225,10 +236,12 @@ function setPwDialog() {
   };
 }
 async function logoutAdmin() {
+  let code = raw.get('circleCode', '');
+  try { const { data } = await C.sb.from('circle_lock').select('code').single(); if (data) code = data.code } catch (e) {}
   try { await C.sb.auth.signOut({ scope: 'local' }) } catch (e) {}
   C.user = null; C.admin = false; raw.set('isAdmin', false); markBody();
   const name = raw.get('myName', ''), ph = raw.get('myPhone', '');
-  if (name && /^\d{10}$/.test(ph)) { try { const { data } = await C.sb.auth.signInAnonymously(); C.user = data.user; await C.sb.from('people').upsert({ uid: C.user.id, name, phone: ph, device: device() }, { onConflict: 'uid' }); await afterLogin() } catch (e) {} }
+  if (name && /^\d{10}$/.test(ph)) { try { const { data } = await C.sb.auth.signInAnonymously(); C.user = data.user; await C.sb.rpc('join_circle', { p_code: code, p_name: name, p_phone: ph, p_device: device() }); await afterLogin() } catch (e) {} }
   if (!C.user) joinScreen(false);
   KP.drawAll();
 }
