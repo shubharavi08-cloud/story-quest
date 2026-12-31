@@ -212,12 +212,14 @@ input[type=color]{padding:4px;width:52px;min-height:44px}
 .hzcall .ball{flex:none;width:84px;font-size:42px}
 .hzcall b{font-size:18px;color:var(--wine)}
 .hzcall .hist{margin-top:6px}
-.fs-card{width:100%;display:grid;justify-items:center;gap:2cqh}
-.fs .hzcall{margin:0}
-.fs .hzcall b{color:#fff}
-.fs .hzcall .ball{width:24cqh;font-size:13cqh}
-.fs .fs-card .ticket{width:min(96cqw,calc(68cqh * 2.7))}
-.fs .fs-card .ticket button{font-size:min(5.4cqw,10cqh)}
+.fs-card{width:100%;height:100%;display:grid;grid-template-columns:15cqw minmax(0,1fr);gap:1.6cqw;align-items:center}
+.fs .hzcall{margin:0;flex-direction:column;gap:2cqh;text-align:center}
+.fs .hzcall b{color:#fff;font-size:min(2.4cqw,6cqh);line-height:1.3;display:block}
+.fs .hzcall .ball{width:min(14cqw,32cqh);font-size:min(7.4cqw,17cqh)}
+.fs .hzcall .hist{display:grid;grid-template-columns:repeat(2,auto);justify-content:center;margin-top:8px}
+.fs .fs-card .ticket{width:100%;height:min(94cqh,40cqw);grid-template-rows:repeat(3,minmax(0,1fr))}
+.fs .fs-card .ticket div,.fs .fs-card .ticket button{aspect-ratio:auto}
+.fs .fs-card .ticket button{font-size:min(5.8cqw,19cqh)}
 .tapme{cursor:zoom-in}
 .prize{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:8px;align-items:center;margin:6px 0}
 .ok{color:var(--emerald);font-weight:700}.no{color:var(--muted)}
