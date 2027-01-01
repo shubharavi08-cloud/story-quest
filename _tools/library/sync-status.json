@@ -1,13 +1,16 @@
 {
- "when": "2026-12-31 17:19 UTC",
- "added": 3,
+ "when": "2027-01-01 07:10 UTC",
+ "added": 2,
  "removed": [],
  "games_changed": false,
- "full_list": true,
+ "full_list": false,
  "listed_per_channel": {
-  "UCWoU0lHv5QaCD1BiidyE2ng": 496,
-  "UCQHpj5OWL4VXSR9UmMofMQw": 128
+  "UCWoU0lHv5QaCD1BiidyE2ng": 498,
+  "UCQHpj5OWL4VXSR9UmMofMQw": 0
  },
  "held_course_videos": [],
- "notes": []
+ "notes": [
+  "UCQHpj5OWL4VXSR9UmMofMQw: full list failed (RuntimeError: channel page had no data)",
+  "UCQHpj5OWL4VXSR9UmMofMQw: feed failed too (HTTPError: HTTP Error 503: Service Unavailable)"
+ ]
 }
