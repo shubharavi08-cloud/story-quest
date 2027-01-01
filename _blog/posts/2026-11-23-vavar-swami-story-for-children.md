@@ -1,5 +1,5 @@
 ---
-title: "Vavar: Who Is Vavar Swami (Swamy), Ayyappa's Friend? Story for Kids"
+title: "Vavar Swami (Swamy): Who Was Vavar, Ayyappa's Friend? Story for Kids"
 slug: vavar-swami-story-for-children
 date: 2026-11-23
 description: Who is Vavar? Vavar Swami (Vavar Swamy) was a warrior who fought Manikanta and became his best friend. See the Vavar mosque at Erumeli, Vavar Nada at Sabarimala. Story for kids.
