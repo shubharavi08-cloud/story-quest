@@ -318,6 +318,7 @@ button:focus-visible{outline:3px solid var(--flame);outline-offset:2px}
 /* ---- launch copies: large type, wide and short windows ---- */
 .fresh span,.wn em{font-size:11px!important}
 .wtop .warr:disabled{opacity:.35}
+@media (max-width:600px){.wtop{flex-wrap:wrap;justify-content:space-between;row-gap:2px}.wtop .wban{order:9;flex:0 0 100%}html #wmap .wnext,html #wmap .wloc{top:calc(104px + env(safe-area-inset-top))!important}}
 #tray{max-width:620px;margin:0 auto}.boosts{max-width:620px;margin-left:auto;margin-right:auto;width:100%}
 .wb{position:sticky;bottom:-18px;z-index:4;background:#231a56;margin:6px -18px -18px;padding:2px 10px 14px;border-radius:0 0 22px 22px}
 #stage::before{content:'';position:absolute;inset:0;border-radius:20px;background:radial-gradient(closest-side,transparent 30%,#1c1442 105%),var(--bg,none) center/cover;opacity:.42;transition:opacity .6s}
