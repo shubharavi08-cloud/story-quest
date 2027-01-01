@@ -1,0 +1,35 @@
+# Match Journey build log (daily run)
+
+Game: match-journey/index.html (+ img/, sw.js). Live: worldofwondersstudio.com/match-journey/
+Order still to build: hr dl ch pb jk la hp uk up jh wb sk as ar nl mn mz tr ml cg mp tg an
+Playable: ka ga mh dd gj rj. Art ready but hidden: br od ap py tn kl ld (they stay hidden until every state before them on ROUTE is built).
+
+## Status by state
+| State | Text (facts, stops, 3 languages) | Art | Map (MAPL/GEO/map webp) | Wired into index.html | Tested | Live |
+|---|---|---|---|---|---|---|
+| hr Haryana | DONE 1 Jan 2027 (wip/hr/content.py, 22 sources) | NOT STARTED (needs Gemini in her Chrome) | NOT STARTED | script ready, tested on a copy only | - | no |
+
+## Run log
+- 1 Jan 2027 (run 1): old build tools not on any branch (checked all 12 branches). Mapped the game's data (below).
+  Wrote Haryana text: craft = Sanjhi wall art; 12 tiles + 12 look-alikes + 20 more with hi/kn names and 44 facts;
+  3 story scenes; 12 map stops with real places; 6 heritage stickers; 11 train-ride beats; colours.
+  Wrote integrate_text.py (inserts a state's text into index.html); tested on a copy: JS parses, page loads, live build unchanged.
+  BLOCKED on art: this scheduled task runs in the cloud with no access to her Mac/Chrome, so Gemini can't be used.
+  Fix: open the task in the Claude desktop app on her Mac and turn on "Require this computer". Added to PA needs.
+
+## Next run
+1. If Chrome is available: make Haryana art in Gemini with `art_style_prompt` (wip/hr/content.py): 36 tiles (names+look+first 12 of more, 512px PNG, transparent or plain bg like rj), painting.jpg, story_1..3.jpg, colour.png (line art), save under _tools/match/wip/hr/ until complete.
+2. If not: write Delhi (dl) text the same way (copy hr/content.py layout).
+3. Reverse-engineer the map data (MAPL = path pts, 12 stops, legs string of vehicles t/j/b/c/a/f/p, slots+items, lq = low-res webp data URI; GEO = size; map/<key>_c0-3, _l0-1, _r0-1 webp) and write _tools/match/make_map.py.
+
+## Where each part lives in index.html (per state key)
+- CH[] entry: name, art, paint, paintFallback, video (alive.mp4), avail:44, tiles (12 emoji), names{en,hi,kn}, look[12], more[20], story[3] {img, at, en, hi, kn}
+- PLACES[key]: 12 stops [icon, en, hi, kn, fact_en, fact_hi, fact_kn]; PLOC[key]: 12 [lat,lon]; SPEC[key]: [tile#, lat, lon] x12
+- XTRA[key]: 6 heritage stickers {ty:100-105, la, lo, n[3], f[3]}
+- SB.visit[key] (tourism site), SB.lm[key] {hi,kn} names for look+more (32), SB.fact[key] 44 x [en,hi,kn]
+- RIDE[key]: 11 legs x [[en1,en2],[hi1,hi2],[kn1,kn2]]
+- PEEK[key] (teaser), MAPCOL, LANDC, RLAND (last item = scenery drawer: palm/hut/acacia/cactus), COLPAL (12 colours for the colouring page), JLB (optional)
+- MAPL[key] (generated map path), GEO[key] {w,h}
+- Images: img/match/<key>/tile_01..36.png, painting.jpg, story_1..3.jpg, colour.png, alive.mp4 (moving painting); img/map/<key>_c0..c3, _l0, _l1, _r0, _r1 .webp
+- Unlocking: line `let NEXT_UP=null;CH.length=6;` and OPENS dates. Remove the cap/dates only when the next state is fully built.
+- Publishing: bump `const V='mj-...'` in sw.js.
