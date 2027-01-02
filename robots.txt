@@ -39,3 +39,4 @@ User-agent: Googlebot
 Allow: /
 
 Sitemap: https://worldofwondersstudio.com/sitemap.xml
+Sitemap: https://worldofwondersstudio.com/video-sitemap.xml
