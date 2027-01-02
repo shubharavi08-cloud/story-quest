@@ -1,0 +1,953 @@
+{
+ "key": "up",
+ "name": {
+  "en": "Uttar Pradesh",
+  "hi": "उत्तर प्रदेश",
+  "kn": "ಉತ್ತರ ಪ್ರದೇಶ"
+ },
+ "art": {
+  "en": "Chikankari embroidery",
+  "hi": "चिकनकारी",
+  "kn": "ಚಿಕನ್‌ಕಾರಿ ಕಸೂತಿ"
+ },
+ "art_style_prompt": "Lucknow Chikankari: white cotton thread embroidery on fine pastel muslin, peach, mint, sky blue and lavender, soft shadow work, raised little knots, net-like openwork, flower vines, mango shapes, fish and birds, gentle folds and daylight shining through the cloth; real, bright and detailed; no text",
+ "legs": "btbjbtbtabt",
+ "tiles": [
+  "🕌",
+  "🏛️",
+  "🦩",
+  "🦌",
+  "🍬",
+  "🥻",
+  "🏺",
+  "🛶",
+  "🪴",
+  "🐘",
+  "👗",
+  "🐎"
+ ],
+ "names": {
+  "en": [
+   "Taj Mahal",
+   "Rumi Darwaza",
+   "Sarus crane",
+   "Barasingha deer",
+   "Agra petha",
+   "Banarasi silk saree",
+   "Moradabad brass jug",
+   "Varanasi boat",
+   "Khurja vase",
+   "Wooden toy elephant",
+   "Chikankari kurta",
+   "Lucknow tonga"
+  ],
+  "hi": [
+   "ताज महल",
+   "रूमी दरवाज़ा",
+   "सारस",
+   "बारहसिंगा",
+   "आगरे का पेठा",
+   "बनारसी रेशमी साड़ी",
+   "पीतल की सुराही",
+   "वाराणसी की नाव",
+   "खुर्जा का फूलदान",
+   "लकड़ी का खिलौना हाथी",
+   "चिकनकारी कुर्ता",
+   "लखनऊ का ताँगा"
+  ],
+  "kn": [
+   "ತಾಜ್ ಮಹಲ್",
+   "ರೂಮಿ ದರ್ವಾಜಾ",
+   "ಸಾರಸ್ ಕೊಕ್ಕರೆ",
+   "ಬಾರಾಸಿಂಗಾ ಜಿಂಕೆ",
+   "ಆಗ್ರಾ ಪೇಠಾ",
+   "ಬನಾರಸಿ ರೇಷ್ಮೆ ಸೀರೆ",
+   "ಹಿತ್ತಾಳೆಯ ಹೂಜಿ",
+   "ವಾರಾಣಸಿ ದೋಣಿ",
+   "ಖುರ್ಜಾ ಹೂದಾನಿ",
+   "ಮರದ ಆಟಿಕೆ ಆನೆ",
+   "ಚಿಕನ್‌ಕಾರಿ ಕುರ್ತಾ",
+   "ಲಕ್ನೋ ಟಾಂಗಾ"
+  ]
+ },
+ "look": [
+  "Itimad-ud-Daulah",
+  "Buland Darwaza",
+  "Painted stork",
+  "Blackbuck",
+  "Mathura peda",
+  "Mubarakpur saree",
+  "Peacock lamp",
+  "Bajra riverboat",
+  "Black pottery",
+  "Spinning top",
+  "Zardozi waistcoat",
+  "Cycle rickshaw"
+ ],
+ "look_hi": [
+  "एत्मादुद्दौला",
+  "बुलंद दरवाज़ा",
+  "जांघिल",
+  "काला हिरण",
+  "मथुरा का पेड़ा",
+  "मुबारकपुर की साड़ी",
+  "मोर वाला दीपदान",
+  "बजरा",
+  "काली मिट्टी का बर्तन",
+  "लट्टू",
+  "ज़रदोज़ी की सदरी",
+  "साइकिल रिक्शा"
+ ],
+ "look_kn": [
+  "ಇತಿಮದ್ ಉದ್ ದೌಲಾ",
+  "ಬುಲಂದ್ ದರ್ವಾಜಾ",
+  "ಬಣ್ಣದ ಕೊಕ್ಕರೆ",
+  "ಕೃಷ್ಣಮೃಗ",
+  "ಮಥುರಾ ಪೇಡ",
+  "ಮುಬಾರಕ್‌ಪುರ್ ಸೀರೆ",
+  "ನವಿಲು ದೀಪ",
+  "ಬಜ್ರಾ ದೋಣಿಮನೆ",
+  "ಕಪ್ಪು ಮಡಕೆ",
+  "ಬುಗುರಿ",
+  "ಜರ್ದೋಜಿ ನಡುವಂಗಿ",
+  "ಸೈಕಲ್ ರಿಕ್ಷಾ"
+ ],
+ "more": [
+  "Tokri chaat",
+  "Bedmi puri",
+  "Makkhan malai",
+  "Jaunpur imarti",
+  "Lucknow rewri",
+  "Dussehri mango",
+  "Surkha guava",
+  "Sweet paan",
+  "Firozabad bangles",
+  "Bhitargaon temple",
+  "Aligarh lock",
+  "Cricket bat",
+  "Shehnai",
+  "Kathak bells",
+  "Gharial",
+  "Jamunapari goat",
+  "Marigold garland",
+  "Dhamek Stupa",
+  "All Saints Cathedral",
+  "Marble inlay plate"
+ ],
+ "more_hi": [
+  "टोकरी चाट",
+  "बेड़मी पूरी",
+  "मक्खन मलाई",
+  "जौनपुर की इमरती",
+  "लखनऊ की रेवड़ी",
+  "दशहरी आम",
+  "सुर्ख़ा अमरूद",
+  "मीठा पान",
+  "फ़िरोज़ाबाद की चूड़ियाँ",
+  "भीतरगाँव का मंदिर",
+  "अलीगढ़ का ताला",
+  "क्रिकेट का बल्ला",
+  "शहनाई",
+  "कथक के घुँघरू",
+  "घड़ियाल",
+  "जमुनापारी बकरी",
+  "गेंदे की माला",
+  "धमेख स्तूप",
+  "ऑल सेंट्स कैथेड्रल",
+  "पच्चीकारी वाली तश्तरी"
+ ],
+ "more_kn": [
+  "ಬುಟ್ಟಿ ಚಾಟ್",
+  "ಬೇಡ್ಮಿ ಪೂರಿ",
+  "ಮಖ್ಖನ್ ಮಲಾಯಿ",
+  "ಜೌನ್‌ಪುರ್ ಇಮರ್ತಿ",
+  "ಎಳ್ಳಿನ ರೇವ್ಡಿ",
+  "ದಶಹರಿ ಮಾವು",
+  "ಕೆಂಪು ಸೀಬೆಹಣ್ಣು",
+  "ಸಿಹಿ ಬೀಡಾ",
+  "ಫಿರೋಜಾಬಾದ್ ಬಳೆಗಳು",
+  "ಭೀತರ್‌ಗಾಂವ್ ದೇವಾಲಯ",
+  "ಅಲಿಗಢ ಬೀಗ",
+  "ಕ್ರಿಕೆಟ್ ಬ್ಯಾಟು",
+  "ಶಹನಾಯಿ",
+  "ಕಥಕ್ ಗೆಜ್ಜೆ",
+  "ಘರಿಯಾಲ್ ಮೊಸಳೆ",
+  "ಜಮುನಾಪಾರಿ ಮೇಕೆ",
+  "ಚೆಂಡು ಹೂವಿನ ಹಾರ",
+  "ಧಮೇಕ್ ಸ್ತೂಪ",
+  "ಆಲ್ ಸೇಂಟ್ಸ್ ಚರ್ಚು",
+  "ಅಮೃತಶಿಲೆಯ ತಟ್ಟೆ"
+ ],
+ "story": [
+  {
+   "img": "img/match/up/story_1.jpg",
+   "en": "The hills are gone. Ajji's map glows over flat green fields that go on for ever, with great slow rivers running through them. In Moradabad every lane rings, tink, tink, tink. An old brass worker is tapping tiny flowers on a golden pitcher. \"Flowers grow on everything in our land,\" Diya hears. \"Go and see.\"",
+   "hi": "पहाड़ पीछे छूट गए। अज्जी का नक्शा दूर तक फैले हरे, समतल खेतों पर चमका, जिनके बीच बड़ी-बड़ी शांत नदियाँ बहती हैं। मुरादाबाद की हर गली बजती है, टिन, टिन, टिन। एक बुज़ुर्ग कारीगर सुनहरी सुराही पर नन्हे फूल उकेर रहे हैं। \"हमारे यहाँ फूल हर चीज़ पर खिलते हैं,\" वे दीया से कहते हैं। \"जाओ, देखो।\"",
+   "kn": "ಬೆಟ್ಟಗಳು ಹಿಂದೆ ಉಳಿದವು. ಕೊನೆಯೇ ಕಾಣದ ಹಸಿರು ಹೊಲಗಳ ಮೇಲೆ ಅಜ್ಜಿಯ ನಕ್ಷೆ ಹೊಳೆಯಿತು; ನಡುವೆ ದೊಡ್ಡ ನದಿಗಳು ನಿಧಾನವಾಗಿ ಹರಿಯುತ್ತಿವೆ. ಮೊರಾದಾಬಾದಿನ ಪ್ರತಿ ಗಲ್ಲಿಯಲ್ಲೂ ಟಿಣ್, ಟಿಣ್, ಟಿಣ್ ಸದ್ದು. ವಯಸ್ಸಾದ ಕೆಲಸಗಾರರೊಬ್ಬರು ಹಿತ್ತಾಳೆಯ ಹೂಜಿಯ ಮೇಲೆ ಪುಟ್ಟ ಹೂಗಳನ್ನು ಕೆತ್ತುತ್ತಿದ್ದಾರೆ. \"ನಮ್ಮೂರಿನಲ್ಲಿ ಎಲ್ಲದರ ಮೇಲೂ ಹೂವು ಅರಳುತ್ತದೆ, ಹೋಗಿ ನೋಡು\" ಎನ್ನುತ್ತಾರೆ."
+  },
+  {
+   "img": "img/match/up/story_2.jpg",
+   "at": 6,
+   "en": "Evening in Chitrakoot. The Mandakini river is so still that every lamp on the steps has a twin in the water. Diya's little painted boat has a surprise passenger, a white rabbit with a very busy nose. Bells ring, a hundred lamps float by, and the boatman hums an old song about Rama's forest days.",
+   "hi": "चित्रकूट में शाम हुई। मंदाकिनी नदी इतनी शांत है कि घाट के हर दीये का एक जुड़वाँ पानी में दिखता है। दीया की छोटी रंगीन नाव में एक अनोखा यात्री है, सफ़ेद ख़रगोश, जिसकी नाक हिलती ही रहती है। घंटियाँ बजती हैं, सैकड़ों दीये बहते हैं, और नाविक राम के वनवास का पुराना गीत गुनगुनाते हैं।",
+   "kn": "ಚಿತ್ರಕೂಟದಲ್ಲಿ ಸಂಜೆಯಾಯಿತು. ಮಂದಾಕಿನಿ ನದಿ ಎಷ್ಟು ಶಾಂತವೆಂದರೆ ಮೆಟ್ಟಿಲ ಮೇಲಿನ ಪ್ರತಿ ದೀಪಕ್ಕೂ ನೀರಿನಲ್ಲಿ ಒಂದು ಜೋಡಿ ಕಾಣುತ್ತದೆ. ದಿಯಾಳ ಪುಟ್ಟ ಬಣ್ಣದ ದೋಣಿಯಲ್ಲಿ ಒಬ್ಬ ಅಚ್ಚರಿಯ ಪ್ರಯಾಣಿಕ: ಸದಾ ಮೂಗು ಕುಣಿಸುವ ಬಿಳಿ ಮೊಲ. ಗಂಟೆಗಳು ಮೊಳಗುತ್ತವೆ, ನೂರಾರು ದೀಪಗಳು ತೇಲುತ್ತವೆ. ಅಂಬಿಗರು ರಾಮನ ವನವಾಸದ ಹಳೆಯ ಹಾಡೊಂದನ್ನು ಗುನುಗುತ್ತಾರೆ."
+  },
+  {
+   "img": "img/match/up/story_3.jpg",
+   "at": 12,
+   "en": "In an old Lucknow courtyard, the embroiderer holds Diya's hand steady. Up, down, a knot, a leaf, and one white flower opens on the pink cloth. \"Slowly, slowly. A flower never hurries.\" The last stitch is done! Ajji's map lights up again, to the east, over the painted mud walls of Mithila: Bihar.",
+   "hi": "लखनऊ के एक पुराने आँगन में चिकनकारी करने वाली बीबी जी दीया का हाथ थामती हैं। सुई ऊपर, नीचे, एक गाँठ, एक पत्ती, और गुलाबी कपड़े पर एक सफ़ेद फूल खिल उठता है। \"धीरे-धीरे,\" वे मुस्कुराती हैं। \"फूल कभी जल्दी नहीं करता।\" आख़िरी टाँका पूरा हुआ! अज्जी का नक्शा फिर जगमगाया, पूरब में, मिथिला की चित्रों वाली मिट्टी की दीवारों पर: बिहार।",
+   "kn": "ಲಕ್ನೋದ ಹಳೆಯ ಅಂಗಳವೊಂದರಲ್ಲಿ ಕಸೂತಿ ಕಲಾವಿದೆ ದಿಯಾಳ ಕೈ ಹಿಡಿದು ಕಲಿಸುತ್ತಾರೆ. ಸೂಜಿ ಮೇಲೆ, ಕೆಳಗೆ, ಒಂದು ಗಂಟು, ಒಂದು ಎಲೆ; ತಿಳಿಗುಲಾಬಿ ಬಟ್ಟೆಯ ಮೇಲೆ ಒಂದು ಬಿಳಿ ಹೂವು ಅರಳುತ್ತದೆ. \"ನಿಧಾನ, ಹೂವಿಗೆ ಯಾವತ್ತೂ ಅವಸರವಿಲ್ಲ\" ಎಂದು ಅವರು ನಗುತ್ತಾರೆ. ಕೊನೆಯ ಹೊಲಿಗೆ ಮುಗಿಯಿತು! ಅಜ್ಜಿಯ ನಕ್ಷೆ ಮತ್ತೆ ಬೆಳಗಿತು, ಪೂರ್ವಕ್ಕೆ, ಮಿಥಿಲೆಯ ಚಿತ್ತಾರದ ಮಣ್ಣಿನ ಗೋಡೆಗಳ ಮೇಲೆ: ಬಿಹಾರ."
+  }
+ ],
+ "places": [
+  [
+   "🏺",
+   "Moradabad",
+   "मुरादाबाद",
+   "ಮೊರಾದಾಬಾದ್",
+   "Moradabad is called Pital Nagri, the Brass City. Lamps, plates and pitchers made in its small workshops travel to homes all over the world.",
+   "मुरादाबाद को पीतल नगरी कहते हैं। यहाँ के छोटे कारख़ानों में बने दीये, थालियाँ और सुराहियाँ दुनिया भर के घरों तक पहुँचती हैं।",
+   "ಮೊರಾದಾಬಾದನ್ನು ಹಿತ್ತಾಳೆಯ ನಗರ ಎನ್ನುತ್ತಾರೆ. ಇಲ್ಲಿನ ಪುಟ್ಟ ಕಾರ್ಖಾನೆಗಳಲ್ಲಿ ಮಾಡಿದ ದೀಪ, ತಟ್ಟೆ, ಹೂಜಿಗಳು ಜಗತ್ತಿನ ಎಲ್ಲ ಕಡೆಯ ಮನೆಗಳಿಗೂ ಹೋಗುತ್ತವೆ."
+  ],
+  [
+   "🪈",
+   "Mathura",
+   "मथुरा",
+   "ಮಥುರಾ",
+   "Mathura stands on the Yamuna river. People believe that Krishna was born here, and Holi in Mathura and Vrindavan goes on for many days.",
+   "मथुरा यमुना नदी के किनारे बसी है। लोग मानते हैं कि कृष्ण का जन्म यहीं हुआ, और मथुरा-वृंदावन की होली कई दिन चलती है।",
+   "ಮಥುರಾ ಯಮುನಾ ನದಿಯ ದಂಡೆಯಲ್ಲಿದೆ. ಕೃಷ್ಣ ಹುಟ್ಟಿದ್ದು ಇಲ್ಲೇ ಎಂದು ಜನ ನಂಬುತ್ತಾರೆ; ಮಥುರಾ, ವೃಂದಾವನದಲ್ಲಿ ಹೋಳಿ ಹಬ್ಬ ಎಷ್ಟೋ ದಿನ ನಡೆಯುತ್ತದೆ."
+  ],
+  [
+   "🕌",
+   "Taj Mahal, Agra",
+   "ताज महल, आगरा",
+   "ತಾಜ್ ಮಹಲ್, ಆಗ್ರಾ",
+   "Emperor Shah Jahan began the Taj Mahal in 1632 in memory of his queen, Mumtaz Mahal. About 20,000 people worked on it. It became a World Heritage Site in 1983.",
+   "बादशाह शाहजहाँ ने अपनी रानी मुमताज़ महल की याद में 1632 में ताज महल शुरू करवाया। लगभग 20,000 लोगों ने काम किया। 1983 में यह विश्व धरोहर बना।",
+   "ಚಕ್ರವರ್ತಿ ಶಹಜಹಾನ್ ತಮ್ಮ ರಾಣಿ ಮುಮ್ತಾಜ್ ಮಹಲ್ ನೆನಪಿಗೆ 1632ರಲ್ಲಿ ತಾಜ್ ಮಹಲ್ ಕಟ್ಟಲು ಶುರು ಮಾಡಿಸಿದರು. ಸುಮಾರು 20,000 ಜನ ದುಡಿದರು. 1983ರಲ್ಲಿ ಇದು ವಿಶ್ವ ಪರಂಪರೆಯ ತಾಣವಾಯಿತು."
+  ],
+  [
+   "🏰",
+   "Fatehpur Sikri",
+   "फ़तेहपुर सीकरी",
+   "ಫತೇಪುರ್ ಸಿಕ್ರಿ",
+   "Emperor Akbar built this red sandstone city in 1571, and it was his capital for about 14 years. Its Panch Mahal is a breezy five-storey palace with 176 pillars.",
+   "बादशाह अकबर ने 1571 में लाल पत्थर का यह शहर बनवाया, और लगभग 14 साल यह उनकी राजधानी रहा। यहाँ का पंच महल 176 खंभों वाला पाँच मंज़िला हवादार महल है।",
+   "ಚಕ್ರವರ್ತಿ ಅಕ್ಬರ್ 1571ರಲ್ಲಿ ಈ ಕೆಂಪು ಕಲ್ಲಿನ ನಗರ ಕಟ್ಟಿಸಿದರು; ಸುಮಾರು 14 ವರ್ಷ ಇದೇ ಅವರ ರಾಜಧಾನಿ. ಇಲ್ಲಿನ ಪಂಚ್ ಮಹಲ್ 176 ಕಂಬಗಳ, ಗಾಳಿಯಾಡುವ ಐದು ಅಂತಸ್ತಿನ ಅರಮನೆ."
+  ],
+  [
+   "🐊",
+   "Chambal River",
+   "चंबल नदी",
+   "ಚಂಬಲ್ ನದಿ",
+   "The clean Chambal river is a safe home for gharials, river dolphins and rare turtles. Three states look after this sanctuary together.",
+   "साफ़-सुथरी चंबल नदी घड़ियालों, नदी की डॉल्फ़िन और दुर्लभ कछुओं का सुरक्षित घर है। तीन राज्य मिलकर इस अभयारण्य की देखभाल करते हैं।",
+   "ಶುದ್ಧ ನೀರಿನ ಚಂಬಲ್ ನದಿ ಘರಿಯಾಲ್ ಮೊಸಳೆ, ನದಿಯ ಡಾಲ್ಫಿನ್, ಅಪರೂಪದ ಆಮೆಗಳಿಗೆ ಸುರಕ್ಷಿತ ಮನೆ. ಮೂರು ರಾಜ್ಯಗಳು ಸೇರಿ ಈ ಧಾಮವನ್ನು ನೋಡಿಕೊಳ್ಳುತ್ತವೆ."
+  ],
+  [
+   "🏯",
+   "Jhansi Fort",
+   "झाँसी का क़िला",
+   "ಝಾನ್ಸಿ ಕೋಟೆ",
+   "This old fort stands on a rocky hill called Bangira and has ten gates. It was the home of the brave Rani Lakshmibai, whose story every child in India knows.",
+   "यह पुराना क़िला बंगिरा नाम की पथरीली पहाड़ी पर है और इसके दस दरवाज़े हैं। यह वीर रानी लक्ष्मीबाई का घर था, जिनकी कहानी भारत का हर बच्चा जानता है।",
+   "ಈ ಹಳೆಯ ಕೋಟೆ ಬಂಗಿರಾ ಎಂಬ ಕಲ್ಲು ಗುಡ್ಡದ ಮೇಲಿದೆ; ಇದಕ್ಕೆ ಹತ್ತು ಬಾಗಿಲು. ಇದು ವೀರ ರಾಣಿ ಲಕ್ಷ್ಮೀಬಾಯಿ ಅವರ ಮನೆಯಾಗಿತ್ತು; ಅವರ ಕಥೆ ಭಾರತದ ಪ್ರತಿ ಮಗುವಿಗೂ ಗೊತ್ತು."
+  ],
+  [
+   "🪔",
+   "Chitrakoot",
+   "चित्रकूट",
+   "ಚಿತ್ರಕೂಟ",
+   "In the Ramayana, Rama, Sita and Lakshmana lived in the forest of Chitrakoot. Today boats and lamps float on the quiet Mandakini river at Ram Ghat.",
+   "रामायण में राम, सीता और लक्ष्मण चित्रकूट के वन में रहे थे। आज रामघाट पर शांत मंदाकिनी नदी में नावें और दीये तैरते हैं।",
+   "ರಾಮಾಯಣದಲ್ಲಿ ರಾಮ, ಸೀತೆ, ಲಕ್ಷ್ಮಣ ಚಿತ್ರಕೂಟದ ಕಾಡಿನಲ್ಲಿದ್ದರು. ಇಂದು ರಾಮ್ ಘಾಟ್‌ನಲ್ಲಿ ಶಾಂತವಾದ ಮಂದಾಕಿನಿ ನದಿಯ ಮೇಲೆ ದೋಣಿಗಳು, ದೀಪಗಳು ತೇಲುತ್ತವೆ."
+  ],
+  [
+   "🌊",
+   "Prayagraj Sangam",
+   "प्रयागराज संगम",
+   "ಪ್ರಯಾಗ್‌ರಾಜ್ ಸಂಗಮ",
+   "Here the pale Ganga meets the greener Yamuna, and you can see the two colours side by side. The great Kumbh Mela comes here every 12 years.",
+   "यहाँ हल्के रंग की गंगा हरी-सी यमुना से मिलती है, और दोनों रंग साथ-साथ दिखते हैं। हर 12 साल में यहाँ विशाल कुंभ मेला लगता है।",
+   "ಇಲ್ಲಿ ತಿಳಿಬಣ್ಣದ ಗಂಗೆಗೆ ಹಸಿರು ಛಾಯೆಯ ಯಮುನೆ ಸೇರುತ್ತಾಳೆ; ಎರಡೂ ಬಣ್ಣ ಅಕ್ಕಪಕ್ಕದಲ್ಲೇ ಕಾಣುತ್ತದೆ. 12 ವರ್ಷಕ್ಕೊಮ್ಮೆ ಇಲ್ಲಿ ದೊಡ್ಡ ಕುಂಭಮೇಳ ನಡೆಯುತ್ತದೆ."
+  ],
+  [
+   "🛶",
+   "Varanasi",
+   "वाराणसी",
+   "ವಾರಾಣಸಿ",
+   "Varanasi is one of the oldest living cities in the world. It has 84 ghats, long stone steps going down to the Ganga, and lamps are waved to the river every evening.",
+   "वाराणसी दुनिया के सबसे पुराने बसे हुए शहरों में से एक है। यहाँ 84 घाट हैं, यानी गंगा तक उतरती पत्थर की सीढ़ियाँ, और हर शाम नदी की आरती होती है।",
+   "ವಾರಾಣಸಿ ಜಗತ್ತಿನ ಅತಿ ಹಳೆಯ ಊರುಗಳಲ್ಲಿ ಒಂದು; ಇಂದಿಗೂ ಜನ ವಾಸವಿದ್ದಾರೆ. ಗಂಗೆಗೆ ಇಳಿಯುವ ಕಲ್ಲಿನ ಮೆಟ್ಟಿಲುಗಳಿರುವ 84 ಘಾಟ್‌ಗಳಿವೆ; ಪ್ರತಿ ಸಂಜೆ ನದಿಗೆ ಆರತಿ ಬೆಳಗುತ್ತಾರೆ."
+  ],
+  [
+   "☸️",
+   "Sarnath",
+   "सारनाथ",
+   "ಸಾರನಾಥ",
+   "In the Deer Park at Sarnath, the Buddha gave his first teaching to five friends. Visitors from many countries walk quietly around the old stupa.",
+   "सारनाथ के मृगदाव में बुद्ध ने अपने पाँच साथियों को पहला उपदेश दिया। कई देशों के लोग पुराने स्तूप के चारों ओर चुपचाप घूमते हैं।",
+   "ಸಾರನಾಥದ ಜಿಂಕೆವನದಲ್ಲಿ ಬುದ್ಧ ತಮ್ಮ ಐವರು ಗೆಳೆಯರಿಗೆ ಮೊದಲ ಉಪದೇಶ ಕೊಟ್ಟರು. ಹಲವು ದೇಶಗಳ ಜನ ಹಳೆಯ ಸ್ತೂಪದ ಸುತ್ತ ಸದ್ದಿಲ್ಲದೆ ನಡೆಯುತ್ತಾರೆ."
+  ],
+  [
+   "✨",
+   "Ayodhya",
+   "अयोध्या",
+   "ಅಯೋಧ್ಯೆ",
+   "Ayodhya, the city of Rama, lies beside the Sarayu river. At Deepavali its river steps glow with lamps. In 2023 there were more than 22 lakh of them!",
+   "राम की नगरी अयोध्या सरयू नदी के किनारे है। दीपावली पर इसके घाट दीयों से जगमगाते हैं। 2023 में 22 लाख से ज़्यादा दीये जले थे!",
+   "ರಾಮನ ಊರು ಅಯೋಧ್ಯೆ ಸರಯೂ ನದಿಯ ದಂಡೆಯಲ್ಲಿದೆ. ದೀಪಾವಳಿಗೆ ಇದರ ಘಾಟ್‌ಗಳು ದೀಪಗಳಿಂದ ಬೆಳಗುತ್ತವೆ. 2023ರಲ್ಲಿ 22 ಲಕ್ಷಕ್ಕೂ ಹೆಚ್ಚು ದೀಪ ಹಚ್ಚಿದ್ದರು!"
+  ],
+  [
+   "🧵",
+   "Lucknow · Chikankari",
+   "लखनऊ · चिकनकारी",
+   "ಲಕ್ನೋ · ಚಿಕನ್‌ಕಾರಿ",
+   "Lucknow is famous for gentle manners and for chikankari, white flowers stitched on light cloth. The craft has 32 stitches and got its GI tag in 2008.",
+   "लखनऊ अपनी तहज़ीब और चिकनकारी के लिए मशहूर है, यानी हल्के कपड़े पर सफ़ेद धागे के फूल। इस कला में 32 टाँके हैं और 2008 में इसे जीआई टैग मिला।",
+   "ಲಕ್ನೋ ಸೌಮ್ಯವಾದ ಮಾತು ಮತ್ತು ಚಿಕನ್‌ಕಾರಿಗೆ ಹೆಸರುವಾಸಿ: ತೆಳು ಬಟ್ಟೆಯ ಮೇಲೆ ಬಿಳಿ ದಾರದ ಹೂಗಳು. ಈ ಕಸೂತಿಯಲ್ಲಿ 32 ಬಗೆಯ ಹೊಲಿಗೆಗಳಿವೆ; 2008ರಲ್ಲಿ ಜಿಐ ಗುರುತು ಸಿಕ್ಕಿತು."
+  ]
+ ],
+ "ploc": [
+  [
+   28.832,
+   78.7764
+  ],
+  [
+   27.4925,
+   77.6736
+  ],
+  [
+   27.1751,
+   78.0421
+  ],
+  [
+   27.0945,
+   77.6679
+  ],
+  [
+   26.7683,
+   78.6444
+  ],
+  [
+   25.4581,
+   78.5754
+  ],
+  [
+   25.176,
+   80.865
+  ],
+  [
+   25.423,
+   81.886
+  ],
+  [
+   25.307,
+   83.0103
+  ],
+  [
+   25.3808,
+   83.0244
+  ],
+  [
+   26.799,
+   82.204
+  ],
+  [
+   26.869,
+   80.9128
+  ]
+ ],
+ "xtra": [
+  {
+   "ty": 100,
+   "la": 28.5083,
+   "lo": 80.68,
+   "n": [
+    "Dudhwa National Park",
+    "दुधवा राष्ट्रीय उद्यान",
+    "ದುಧ್ವಾ ರಾಷ್ಟ್ರೀಯ ಉದ್ಯಾನ"
+   ],
+   "f": [
+    "Dudhwa's tall grass and sal forests hide tigers, swamp deer and rhinos. The rhinos were brought back here in 1984 and now have many calves.",
+    "दुधवा की ऊँची घास और साल के जंगलों में बाघ, बारहसिंगे और गैंडे रहते हैं। गैंडों को 1984 में फिर यहाँ बसाया गया, और अब उनके बहुत से बच्चे हैं।",
+    "ದುಧ್ವಾದ ಎತ್ತರದ ಹುಲ್ಲು, ಸಾಲ್ ಕಾಡುಗಳಲ್ಲಿ ಹುಲಿ, ಬಾರಾಸಿಂಗಾ, ಘೇಂಡಾಮೃಗಗಳಿವೆ. 1984ರಲ್ಲಿ ಘೇಂಡಾಮೃಗಗಳನ್ನು ಮತ್ತೆ ಇಲ್ಲಿಗೆ ತಂದರು; ಈಗ ಅವಕ್ಕೆ ಎಷ್ಟೋ ಮರಿಗಳಿವೆ."
+   ]
+  },
+  {
+   "ty": 101,
+   "la": 26.741,
+   "lo": 83.888,
+   "n": [
+    "Kushinagar",
+    "कुशीनगर",
+    "ಕುಶಿನಗರ"
+   ],
+   "f": [
+    "The Buddha spent his last days in Kushinagar. In a quiet white temple lies a 6 metre long statue of him resting, carved from one red stone.",
+    "बुद्ध ने अपने अंतिम दिन कुशीनगर में बिताए। एक शांत सफ़ेद मंदिर में विश्राम करते बुद्ध की 6 मीटर लंबी मूर्ति है, एक ही लाल पत्थर से तराशी हुई।",
+    "ಬುದ್ಧ ತಮ್ಮ ಕೊನೆಯ ದಿನಗಳನ್ನು ಕುಶಿನಗರದಲ್ಲಿ ಕಳೆದರು. ಶಾಂತವಾದ ಬಿಳಿ ದೇವಾಲಯದಲ್ಲಿ ಒಂದೇ ಕೆಂಪು ಕಲ್ಲಿನಲ್ಲಿ ಕೆತ್ತಿದ, ಮಲಗಿದ ಬುದ್ಧರ 6 ಮೀಟರ್ ಉದ್ದದ ವಿಗ್ರಹವಿದೆ."
+   ]
+  },
+  {
+   "ty": 102,
+   "la": 27.055,
+   "lo": 79.92,
+   "n": [
+    "Kannauj",
+    "कन्नौज",
+    "ಕನ್ನೌಜ್"
+   ],
+   "f": [
+    "Kannauj is India's perfume town. Rose and jasmine petals are heated in copper pots, and their smell is caught as attar. You can sniff the town before you see it!",
+    "कन्नौज भारत का इत्र नगर है। गुलाब और चमेली को ताँबे के देग में गर्म करके उनकी ख़ुशबू इत्र में उतारी जाती है। शहर दिखने से पहले उसकी महक आ जाती है!",
+    "ಕನ್ನೌಜ್ ಭಾರತದ ಅತ್ತರಿನ ಊರು. ಗುಲಾಬಿ, ಮಲ್ಲಿಗೆ ಹೂಗಳನ್ನು ತಾಮ್ರದ ಹಂಡೆಯಲ್ಲಿ ಕಾಯಿಸಿ ಪರಿಮಳವನ್ನು ಅತ್ತರಿಗೆ ಇಳಿಸುತ್ತಾರೆ. ಊರು ಕಾಣುವ ಮೊದಲೇ ಅದರ ಘಮ ಬರುತ್ತದೆ!"
+   ]
+  },
+  {
+   "ty": 103,
+   "la": 27.15,
+   "lo": 78.395,
+   "n": [
+    "Firozabad",
+    "फ़िरोज़ाबाद",
+    "ಫಿರೋಜಾಬಾದ್"
+   ],
+   "f": [
+    "In Firozabad, the City of Glass, hot glass glows like honey. Workers pull it into thin threads and wind it round and round to make bangles.",
+    "काँच नगरी फ़िरोज़ाबाद में गर्म काँच शहद जैसा चमकता है। कारीगर उसके पतले धागे खींचकर गोल-गोल लपेटते हैं और चूड़ियाँ बनाते हैं।",
+    "ಗಾಜಿನ ನಗರ ಫಿರೋಜಾಬಾದಿನಲ್ಲಿ ಬಿಸಿ ಗಾಜು ಜೇನಿನಂತೆ ಹೊಳೆಯುತ್ತದೆ. ಕೆಲಸಗಾರರು ಅದನ್ನು ತೆಳು ದಾರದಂತೆ ಎಳೆದು, ಸುತ್ತಿ ಸುತ್ತಿ ಬಳೆ ಮಾಡುತ್ತಾರೆ."
+   ]
+  },
+  {
+   "ty": 104,
+   "la": 26.922,
+   "lo": 80.711,
+   "n": [
+    "Malihabad",
+    "मलिहाबाद",
+    "ಮಲಿಹಾಬಾದ್"
+   ],
+   "f": [
+    "Near Lucknow, the road to Malihabad runs through mango orchards on both sides. Its Dussehri mango has had a GI tag since 2009.",
+    "लखनऊ के पास मलिहाबाद की सड़क के दोनों ओर आम के बाग़ हैं। यहाँ के दशहरी आम को 2009 से जीआई टैग मिला हुआ है।",
+    "ಲಕ್ನೋ ಬಳಿಯ ಮಲಿಹಾಬಾದಿಗೆ ಹೋಗುವ ರಸ್ತೆಯ ಎರಡೂ ಬದಿ ಮಾವಿನ ತೋಟಗಳು. ಇಲ್ಲಿನ ದಶಹರಿ ಮಾವಿಗೆ 2009ರಿಂದ ಜಿಐ ಗುರುತು ಇದೆ."
+   ]
+  },
+  {
+   "ty": 105,
+   "la": 25.7487,
+   "lo": 82.6847,
+   "n": [
+    "Shahi Bridge, Jaunpur",
+    "शाही पुल, जौनपुर",
+    "ಶಾಹಿ ಸೇತುವೆ, ಜೌನ್‌ಪುರ್"
+   ],
+   "f": [
+    "This stone bridge over the Gomti was finished around 1568, in Akbar's time. It has little domed kiosks where people can stop and watch the river.",
+    "गोमती पर पत्थर का यह पुल अकबर के समय में, 1568 के आसपास पूरा हुआ। इस पर छोटी गुंबद वाली छतरियाँ हैं, जहाँ रुककर नदी देख सकते हैं।",
+    "ಗೋಮತಿ ನದಿಯ ಮೇಲಿನ ಈ ಕಲ್ಲಿನ ಸೇತುವೆ ಅಕ್ಬರ್ ಕಾಲದಲ್ಲಿ, 1568ರ ಸುಮಾರಿಗೆ ಮುಗಿಯಿತು. ನಿಂತು ನದಿ ನೋಡಲು ಪುಟ್ಟ ಗುಮ್ಮಟದ ಮಂಟಪಗಳಿವೆ."
+   ]
+  }
+ ],
+ "visit": "https://uptourism.gov.in",
+ "spec": [
+  [
+   0,
+   27.1751,
+   78.0421
+  ],
+  [
+   1,
+   26.8745,
+   80.9087
+  ],
+  [
+   2,
+   26.95,
+   79.02
+  ],
+  [
+   3,
+   28.5083,
+   80.68
+  ],
+  [
+   4,
+   27.185,
+   78.01
+  ],
+  [
+   5,
+   25.32,
+   82.99
+  ],
+  [
+   6,
+   28.8386,
+   78.7733
+  ],
+  [
+   7,
+   25.307,
+   83.0103
+  ],
+  [
+   8,
+   28.254,
+   77.855
+  ],
+  [
+   9,
+   25.29,
+   82.97
+  ],
+  [
+   10,
+   26.86,
+   80.9
+  ],
+  [
+   11,
+   26.869,
+   80.9128
+  ]
+ ],
+ "peek": {
+  "en": "A marble palace like a pearl, 84 river steps at sunrise, and a white flower that grows from a needle",
+  "hi": "मोती जैसा संगमरमर का ताज, सूर्योदय में 84 घाट, और सुई से खिलता एक सफ़ेद फूल",
+  "kn": "ಮುತ್ತಿನಂಥ ಅಮೃತಶಿಲೆಯ ತಾಜ್, ಸೂರ್ಯೋದಯದ 84 ಘಾಟ್‌ಗಳು, ಸೂಜಿಯಿಂದ ಅರಳುವ ಬಿಳಿ ಹೂವು"
+ },
+ "mapcol": "#5b3a8c",
+ "landc": [
+  "#f3efd9",
+  "#cfdca4"
+ ],
+ "rland": [
+  "#a9d8ef",
+  "#fff4e0",
+  "#a8c46a",
+  "#7a9a45",
+  "broad"
+ ],
+ "colpal": [
+  "#ffffff",
+  "#f6c9c0",
+  "#bfe3d6",
+  "#a9cfe8",
+  "#cbb7e0",
+  "#c0392b",
+  "#d4a42a",
+  "#2f5fa8",
+  "#b5562f",
+  "#5b8f3c",
+  "#222",
+  "#8a5a36"
+ ],
+ "ground": {
+  "g": [
+   "#4f7f3a",
+   "#8db356",
+   "#cfdd96"
+  ],
+  "soil": "#cdb083",
+  "f": [
+   "#a6c857",
+   "#f0d04a",
+   "#dcc476",
+   "#7fae4e"
+  ],
+  "trees": "broad broad khejri",
+  "hill": "#b8a878",
+  "wall": [
+   "#f6e7cf",
+   "#e9c9a6",
+   "#dfe6e0"
+  ],
+  "roof": [
+   "#b5623f",
+   "#d8c7a8"
+  ],
+  "kind": "plain"
+ },
+ "fact": [
+  [
+   "The Taj Mahal changes with the light: soft pink at dawn, white at noon and silver under the moon.",
+   "ताज महल रोशनी के साथ बदलता है: भोर में हल्का गुलाबी, दोपहर में सफ़ेद और चाँदनी में चाँदी जैसा।",
+   "ಬೆಳಕಿನ ಜೊತೆ ತಾಜ್ ಮಹಲ್ ಬಣ್ಣ ಬದಲಿಸುತ್ತದೆ: ಮುಂಜಾನೆ ತಿಳಿಗುಲಾಬಿ, ಮಧ್ಯಾಹ್ನ ಬಿಳಿ, ಬೆಳದಿಂಗಳಲ್ಲಿ ಬೆಳ್ಳಿ."
+  ],
+  [
+   "Rumi Darwaza, 18 metres tall, is the grand gateway of Lucknow. It was built in 1784, beside the Bara Imambara.",
+   "18 मीटर ऊँचा रूमी दरवाज़ा लखनऊ का शानदार द्वार है। यह 1784 में बड़े इमामबाड़े के पास बना।",
+   "18 ಮೀಟರ್ ಎತ್ತರದ ರೂಮಿ ದರ್ವಾಜಾ ಲಕ್ನೋದ ಭವ್ಯ ಹೆಬ್ಬಾಗಿಲು. 1784ರಲ್ಲಿ ಬಡಾ ಇಮಾಂಬಾಡಾದ ಪಕ್ಕ ಕಟ್ಟಿದರು."
+  ],
+  [
+   "The sarus is the world's tallest flying bird, as tall as a grown-up. Pairs stay together and dance with their wings open. It is the state bird.",
+   "सारस उड़ने वाले पक्षियों में दुनिया का सबसे ऊँचा पक्षी है, एक बड़े आदमी जितना। जोड़े साथ रहते हैं और पंख खोलकर नाचते हैं। यह राज्य पक्षी है।",
+   "ಹಾರುವ ಹಕ್ಕಿಗಳಲ್ಲಿ ಜಗತ್ತಿನಲ್ಲೇ ಎತ್ತರದ್ದು ಸಾರಸ್; ದೊಡ್ಡವರಷ್ಟು ಎತ್ತರ. ಜೋಡಿಗಳು ಸದಾ ಜೊತೆಗಿದ್ದು, ರೆಕ್ಕೆ ಬಿಚ್ಚಿ ಕುಣಿಯುತ್ತವೆ. ಇದು ರಾಜ್ಯ ಪಕ್ಷಿ."
+  ],
+  [
+   "Barasingha means twelve horns, because its antlers have so many points. It loves wet grassland and lives in Dudhwa.",
+   "बारहसिंगा यानी बारह सींग वाला, क्योंकि इसके सींगों की बहुत सी शाखाएँ होती हैं। इसे दलदली घास पसंद है और यह दुधवा में रहता है।",
+   "ಬಾರಾಸಿಂಗಾ ಅಂದರೆ ಹನ್ನೆರಡು ಕೊಂಬಿನದು; ಇದರ ಕೊಂಬಿಗೆ ಅಷ್ಟೊಂದು ಕವಲು. ಜೌಗು ಹುಲ್ಲುಗಾವಲು ಇದಕ್ಕೆ ಇಷ್ಟ; ದುಧ್ವಾದಲ್ಲಿದೆ."
+  ],
+  [
+   "Petha is made from ash gourd, a big pale vegetable! Cooked in sugar, it turns into a cool, juicy sweet.",
+   "पेठा सफ़ेद कुम्हड़े से बनता है, जो एक बड़ी सब्ज़ी है! चीनी में पककर वह ठंडी, रसीली मिठाई बन जाती है।",
+   "ಪೇಠಾ ಮಾಡುವುದು ಬೂದುಗುಂಬಳಕಾಯಿಯಿಂದ! ಸಕ್ಕರೆ ಪಾಕದಲ್ಲಿ ಬೆಂದು ಅದು ತಂಪಾದ, ರಸಭರಿತ ಸಿಹಿಯಾಗುತ್ತದೆ."
+  ],
+  [
+   "Banarasi sarees are woven with silk and golden thread called zari. One rich saree can take a weaver many weeks.",
+   "बनारसी साड़ी रेशम और ज़री, यानी सुनहरे धागे से बुनी जाती है। एक भारी साड़ी में बुनकर को कई हफ़्ते लग सकते हैं।",
+   "ಬನಾರಸಿ ಸೀರೆಯನ್ನು ರೇಷ್ಮೆ, ಚಿನ್ನದ ಬಣ್ಣದ ಜರಿಯಿಂದ ನೇಯುತ್ತಾರೆ. ಒಂದು ಭಾರಿ ಸೀರೆಗೆ ನೇಕಾರರಿಗೆ ಎಷ್ಟೋ ವಾರ ಬೇಕು."
+  ],
+  [
+   "First the brass is poured, then polished, then covered in tiny flowers with a hammer and a sharp little chisel.",
+   "पहले पीतल ढाला जाता है, फिर चमकाया जाता है, फिर हथौड़ी और नुकीली छेनी से नन्हे फूल उकेरे जाते हैं।",
+   "ಮೊದಲು ಹಿತ್ತಾಳೆ ಎರಕ, ಆಮೇಲೆ ಹೊಳಪು, ಕೊನೆಗೆ ಸುತ್ತಿಗೆ ಮತ್ತು ಚೂಪಾದ ಉಳಿಯಿಂದ ಪುಟ್ಟ ಪುಟ್ಟ ಹೂಗಳ ಕೆತ್ತನೆ."
+  ],
+  [
+   "At sunrise, wooden boats slip along the ghats of Varanasi. Seagulls from far away follow them in winter.",
+   "सूर्योदय के समय लकड़ी की नावें वाराणसी के घाटों के साथ-साथ चलती हैं। सर्दियों में दूर देश के गंगाचील पक्षी उनके पीछे उड़ते हैं।",
+   "ಸೂರ್ಯೋದಯದಲ್ಲಿ ಮರದ ದೋಣಿಗಳು ವಾರಾಣಸಿಯ ಘಾಟ್‌ಗಳ ಉದ್ದಕ್ಕೂ ಸಾಗುತ್ತವೆ. ಚಳಿಗಾಲದಲ್ಲಿ ದೂರದೂರಿನ ಕಡಲಕ್ಕಿಗಳು ಅವುಗಳ ಹಿಂದೆ ಹಾರುತ್ತವೆ."
+  ],
+  [
+   "Khurja is a town of potters. Its cups and vases are painted by hand and glazed until they shine.",
+   "खुर्जा कुम्हारों का शहर है। यहाँ के प्याले और फूलदान हाथ से रँगे जाते हैं और उन पर चमकदार परत चढ़ाई जाती है।",
+   "ಖುರ್ಜಾ ಕುಂಬಾರರ ಊರು. ಇಲ್ಲಿನ ಬಟ್ಟಲು, ಹೂದಾನಿಗಳಿಗೆ ಕೈಯಿಂದಲೇ ಬಣ್ಣ ಬಳಿದು, ಹೊಳೆಯುವ ಮೆರುಗು ಕೊಡುತ್ತಾರೆ."
+  ],
+  [
+   "Varanasi's wooden toys are bright with lac colours and very smooth. They have a GI tag.",
+   "वाराणसी के लकड़ी के खिलौने लाख के चटक रंगों से चमकते हैं और बहुत चिकने होते हैं। इन्हें जीआई टैग मिला है।",
+   "ವಾರಾಣಸಿಯ ಮರದ ಆಟಿಕೆಗಳು ಅರಗಿನ ಗಾಢ ಬಣ್ಣಗಳಿಂದ ಹೊಳೆಯುತ್ತವೆ, ತುಂಬಾ ನುಣುಪು, ನಮ್ಮ ಚನ್ನಪಟ್ಟಣದ ಬೊಂಬೆಗಳಂತೆ. ಇವಕ್ಕೆ ಜಿಐ ಗುರುತು ಇದೆ."
+  ],
+  [
+   "The pattern on a chikan kurta is first stamped in blue that washes away. Only the white stitches stay.",
+   "चिकन के कुर्ते पर नमूना पहले ऐसे नीले रंग से छापते हैं जो धुल जाता है। बस सफ़ेद टाँके रह जाते हैं।",
+   "ಚಿಕನ್‌ಕಾರಿ ಕುರ್ತಾದ ಮೇಲೆ ಮೊದಲು ತೊಳೆದರೆ ಹೋಗುವ ನೀಲಿ ಅಚ್ಚು ಹಾಕುತ್ತಾರೆ. ಕೊನೆಗೆ ಉಳಿಯುವುದು ಬಿಳಿ ಹೊಲಿಗೆ ಮಾತ್ರ."
+  ],
+  [
+   "Clip clop, clip clop! A horse-drawn tonga is a slow and merry way to see old Lucknow.",
+   "टप-टप, टप-टप! घोड़े वाला ताँगा पुराना लखनऊ देखने का धीमा और मज़ेदार तरीक़ा है।",
+   "ಟಪ್ ಟಪ್, ಟಪ್ ಟಪ್! ಕುದುರೆಯ ಟಾಂಗಾದಲ್ಲಿ ಹಳೆಯ ಲಕ್ನೋವನ್ನು ನಿಧಾನವಾಗಿ, ಖುಷಿಯಾಗಿ ನೋಡಬಹುದು."
+  ],
+  [
+   "People call it the Baby Taj. Queen Nur Jahan built it for her parents before the Taj Mahal was begun.",
+   "लोग इसे बेबी ताज कहते हैं। मलिका नूरजहाँ ने इसे ताज महल से पहले अपने माता-पिता के लिए बनवाया।",
+   "ಜನ ಇದನ್ನು ಪುಟ್ಟ ತಾಜ್ ಎನ್ನುತ್ತಾರೆ. ತಾಜ್ ಮಹಲಿಗಿಂತ ಮೊದಲೇ ರಾಣಿ ನೂರ್ ಜಹಾನ್ ತಮ್ಮ ತಂದೆ ತಾಯಿಗಾಗಿ ಕಟ್ಟಿಸಿದರು."
+  ],
+  [
+   "Buland Darwaza means the lofty gate. You climb 42 steps to reach it, and it still towers above you.",
+   "बुलंद दरवाज़ा यानी ऊँचा दरवाज़ा। वहाँ तक 42 सीढ़ियाँ चढ़नी पड़ती हैं, और तब भी वह बहुत ऊपर दिखता है।",
+   "ಬುಲಂದ್ ದರ್ವಾಜಾ ಅಂದರೆ ಎತ್ತರದ ಬಾಗಿಲು. 42 ಮೆಟ್ಟಿಲು ಹತ್ತಿ ಹೋದರೂ ಅದು ಇನ್ನೂ ಎಷ್ಟೋ ಮೇಲೆ ಕಾಣುತ್ತದೆ."
+  ],
+  [
+   "The painted stork sweeps its open beak through shallow water. Snap! The pink feathers look brushed on with paint.",
+   "जांघिल अपनी खुली चोंच उथले पानी में घुमाता है। झप! इसके गुलाबी पंख जैसे किसी ने रंग से बनाए हों।",
+   "ಈ ಕೊಕ್ಕರೆ ತೆರೆದ ಕೊಕ್ಕನ್ನು ತಿಳಿ ನೀರಿನಲ್ಲಿ ಆಡಿಸುತ್ತದೆ. ಗಬಕ್! ಗುಲಾಬಿ ಗರಿಗಳು ಕುಂಚದಿಂದ ಬಣ್ಣ ಬಳಿದಂತಿವೆ."
+  ],
+  [
+   "Only grown-up males are black, with long twisted horns. Blackbucks are among the fastest runners in India.",
+   "सिर्फ़ बड़े नर काले होते हैं, लंबे घुमावदार सींगों वाले। काले हिरण भारत के सबसे तेज़ दौड़ने वालों में हैं।",
+   "ದೊಡ್ಡ ಗಂಡುಗಳು ಮಾತ್ರ ಕಪ್ಪು; ಉದ್ದದ ತಿರುಚಿದ ಕೊಂಬುಗಳು. ಭಾರತದಲ್ಲಿ ಅತಿ ವೇಗವಾಗಿ ಓಡುವ ಪ್ರಾಣಿಗಳಲ್ಲಿ ಇದೂ ಒಂದು."
+  ],
+  [
+   "Milk is cooked and cooked until it turns brown, then mixed with sugar and cardamom. That is Mathura's peda.",
+   "दूध को भूरा होने तक पकाते-पकाते उसमें चीनी और इलायची मिलाते हैं। यही है मथुरा का पेड़ा।",
+   "ಹಾಲನ್ನು ಕಂದು ಬಣ್ಣ ಬರುವವರೆಗೆ ಕಾಯಿಸಿ ಕಾಯಿಸಿ, ಸಕ್ಕರೆ, ಏಲಕ್ಕಿ ಬೆರೆಸುತ್ತಾರೆ. ಅದೇ ಮಥುರಾ ಪೇಡ, ನಮ್ಮ ಧಾರವಾಡ ಪೇಡದ ನೆಂಟ."
+  ],
+  [
+   "In the weaving town of Mubarakpur, looms click from morning to night, making light and shiny silk sarees.",
+   "बुनकरों के क़स्बे मुबारकपुर में सुबह से रात तक करघे खट-खट चलते हैं और हल्की, चमकीली रेशमी साड़ियाँ बनती हैं।",
+   "ನೇಕಾರರ ಊರು ಮುಬಾರಕ್‌ಪುರ್‌ನಲ್ಲಿ ಬೆಳಿಗ್ಗೆಯಿಂದ ರಾತ್ರಿವರೆಗೆ ಮಗ್ಗಗಳ ಲಟಪಟ ಸದ್ದು; ಹಗುರವಾದ, ಹೊಳೆಯುವ ರೇಷ್ಮೆ ಸೀರೆಗಳು ಹುಟ್ಟುತ್ತವೆ."
+  ],
+  [
+   "Five wicks, five little flames, and a proud brass peacock above them. Lamps like this light up festival days.",
+   "पाँच बत्तियाँ, पाँच नन्ही लौ, और ऊपर शान से खड़ा पीतल का मोर। ऐसे दीपदान त्योहारों को रोशन करते हैं।",
+   "ಐದು ಬತ್ತಿ, ಐದು ಪುಟ್ಟ ಜ್ವಾಲೆ, ಮೇಲೆ ಗತ್ತಿನಿಂದ ನಿಂತ ಹಿತ್ತಾಳೆಯ ನವಿಲು. ಇಂಥ ದೀಪಗಳು ಹಬ್ಬದ ದಿನವನ್ನು ಬೆಳಗುತ್ತವೆ."
+  ],
+  [
+   "A bajra is a roomy riverboat with a deck on top. From up there you see all the ghats in a row.",
+   "बजरा एक बड़ी नाव है जिसकी छत पर बैठ सकते हैं। वहाँ से सारे घाट एक क़तार में दिखते हैं।",
+   "ಬಜ್ರಾ ಅಂದರೆ ಮೇಲ್ಛಾವಣಿಯಲ್ಲೂ ಕೂರಬಹುದಾದ ದೊಡ್ಡ ದೋಣಿ. ಅಲ್ಲಿಂದ ಎಲ್ಲ ಘಾಟ್‌ಗಳೂ ಸಾಲಾಗಿ ಕಾಣುತ್ತವೆ."
+  ],
+  [
+   "The potters of Nizamabad bake clay in smoke until it is shiny black, then fill the carved lines with silver powder.",
+   "निज़ामाबाद के कुम्हार मिट्टी को धुएँ में पकाकर चमकीला काला करते हैं, फिर खुदी रेखाओं में चाँदी जैसा चूर्ण भरते हैं।",
+   "ನಿಜಾಮಾಬಾದಿನ ಕುಂಬಾರರು ಮಣ್ಣನ್ನು ಹೊಗೆಯಲ್ಲಿ ಬೇಯಿಸಿ ಹೊಳೆಯುವ ಕಪ್ಪು ಮಾಡಿ, ಕೆತ್ತಿದ ಗೆರೆಗಳಿಗೆ ಬೆಳ್ಳಿಯಂಥ ಪುಡಿ ತುಂಬುತ್ತಾರೆ."
+  ],
+  [
+   "Wind the string, throw and pull! A good top spins so fast that all its stripes melt into one colour.",
+   "डोरी लपेटो, फेंको और खींचो! अच्छा लट्टू इतना तेज़ घूमता है कि उसकी सारी धारियाँ एक रंग हो जाती हैं।",
+   "ದಾರ ಸುತ್ತಿ, ಎಸೆದು, ಎಳೆಯಿರಿ! ಒಳ್ಳೆಯ ಬುಗುರಿ ಎಷ್ಟು ಜೋರಾಗಿ ತಿರುಗುತ್ತದೆಂದರೆ ಎಲ್ಲ ಪಟ್ಟೆಗಳೂ ಒಂದೇ ಬಣ್ಣವಾಗುತ್ತವೆ."
+  ],
+  [
+   "Zardozi is embroidery with gold-coloured wire, beads and sequins. Once only kings and queens wore it.",
+   "ज़रदोज़ी सुनहरे तार, मोती और सितारों की कढ़ाई है। कभी इसे सिर्फ़ राजा-रानी पहनते थे।",
+   "ಜರ್ದೋಜಿ ಅಂದರೆ ಚಿನ್ನದ ಬಣ್ಣದ ತಂತಿ, ಮಣಿ, ಮಿಣುಕು ಬಿಲ್ಲೆಗಳ ಕಸೂತಿ. ಹಿಂದೆ ಇದನ್ನು ರಾಜ ರಾಣಿಯರು ಮಾತ್ರ ತೊಡುತ್ತಿದ್ದರು."
+  ],
+  [
+   "A cycle rickshaw needs no petrol, just strong legs. It squeezes through lanes where no car can go.",
+   "साइकिल रिक्शे को पेट्रोल नहीं, बस मज़बूत पैर चाहिए। यह उन गलियों से निकल जाता है जहाँ कार नहीं जा सकती।",
+   "ಸೈಕಲ್ ರಿಕ್ಷಾಕ್ಕೆ ಪೆಟ್ರೋಲ್ ಬೇಡ, ಗಟ್ಟಿ ಕಾಲುಗಳು ಸಾಕು. ಕಾರು ಹೋಗದ ಗಲ್ಲಿಗಳಲ್ಲೂ ಅದು ನುಸುಳುತ್ತದೆ."
+  ],
+  [
+   "Lucknow's tokri chaat comes in a basket you can eat! The basket is made of crisp fried potato.",
+   "लखनऊ की टोकरी चाट ऐसी टोकरी में आती है जिसे खा भी सकते हैं! टोकरी कुरकुरे तले आलू की होती है।",
+   "ಲಕ್ನೋದ ಈ ಚಾಟ್ ಬರುವುದು ತಿನ್ನಬಹುದಾದ ಬುಟ್ಟಿಯಲ್ಲಿ! ಬುಟ್ಟಿ ಮಾಡಿದ್ದು ಗರಿಗರಿಯಾಗಿ ಕರಿದ ಆಲೂಗಡ್ಡೆಯಿಂದ."
+  ],
+  [
+   "Bedmi puri has spicy lentils in the dough. In Agra and Mathura people eat it hot for breakfast with potato curry.",
+   "बेड़मी पूरी के आटे में मसालेदार दाल होती है। आगरा और मथुरा में लोग सुबह इसे आलू की सब्ज़ी के साथ गरम-गरम खाते हैं।",
+   "ಬೇಡ್ಮಿ ಪೂರಿಯ ಹಿಟ್ಟಿನಲ್ಲಿ ಮಸಾಲೆಯ ಬೇಳೆ ಇರುತ್ತದೆ. ಆಗ್ರಾ, ಮಥುರಾದಲ್ಲಿ ಬೆಳಗಿನ ತಿಂಡಿಗೆ ಆಲೂಗಡ್ಡೆ ಸಾಗು ಜೊತೆ ಬಿಸಿಬಿಸಿ ತಿನ್ನುತ್ತಾರೆ."
+  ],
+  [
+   "Makkhan malai is sweet milk foam, as light as a cloud. It is made only on cold winter mornings.",
+   "मक्खन मलाई दूध का मीठा झाग है, बादल जैसा हल्का। यह बस सर्दियों की ठंडी सुबह में बनती है।",
+   "ಮಖ್ಖನ್ ಮಲಾಯಿ ಅಂದರೆ ಹಾಲಿನ ಸಿಹಿ ನೊರೆ, ಮೋಡದಷ್ಟು ಹಗುರ. ಚಳಿಗಾಲದ ತಣ್ಣನೆಯ ಬೆಳಿಗ್ಗೆ ಮಾತ್ರ ಮಾಡುತ್ತಾರೆ."
+  ],
+  [
+   "An imarti is piped like a flower from urad dal batter, fried, and dipped in syrup. Jaunpur's are very soft.",
+   "इमरती उड़द दाल के घोल से फूल की तरह बनाई जाती है, फिर तलकर चाशनी में डुबोते हैं। जौनपुर की इमरती बहुत नरम होती है।",
+   "ಉದ್ದಿನ ಹಿಟ್ಟನ್ನು ಹೂವಿನಂತೆ ಹಿಂಡಿ, ಕರಿದು, ಸಕ್ಕರೆ ಪಾಕದಲ್ಲಿ ಅದ್ದುತ್ತಾರೆ. ಜೌನ್‌ಪುರದ ಇಮರ್ತಿ ತುಂಬಾ ಮೆತ್ತಗೆ."
+  ],
+  [
+   "Rewri are crunchy little sweets of sugar or jaggery rolled in sesame. People share them on winter evenings.",
+   "रेवड़ी चीनी या गुड़ की छोटी कुरकुरी मिठाई है, जिस पर तिल चिपके होते हैं। सर्दी की शाम लोग इसे बाँटकर खाते हैं।",
+   "ರೇವ್ಡಿ ಅಂದರೆ ಸಕ್ಕರೆ ಅಥವಾ ಬೆಲ್ಲದ ಪುಟ್ಟ ಗರಿಗರಿ ಮಿಠಾಯಿ, ಸುತ್ತ ಎಳ್ಳು. ಚಳಿಗಾಲದ ಸಂಜೆ ಹಂಚಿಕೊಂಡು ತಿನ್ನುತ್ತಾರೆ."
+  ],
+  [
+   "All Dussehri mangoes began with one tree in Dashehri village near Lucknow. That old tree still gives fruit.",
+   "सारे दशहरी आम लखनऊ के पास दशहरी गाँव के एक पेड़ से शुरू हुए। वह बूढ़ा पेड़ आज भी फल देता है।",
+   "ದಶಹರಿ ಮಾವೆಲ್ಲ ಶುರುವಾದದ್ದು ಲಕ್ನೋ ಬಳಿಯ ದಶಹರಿ ಹಳ್ಳಿಯ ಒಂದೇ ಮರದಿಂದ. ಆ ಹಳೆಯ ಮರ ಇಂದಿಗೂ ಹಣ್ಣು ಬಿಡುತ್ತದೆ."
+  ],
+  [
+   "This guava from Prayagraj wears a red coat like an apple. Inside it is pink and very sweet.",
+   "प्रयागराज का यह अमरूद सेब जैसा लाल कोट पहनता है। अंदर से गुलाबी और बहुत मीठा होता है।",
+   "ಪ್ರಯಾಗ್‌ರಾಜಿನ ಈ ಸೀಬೆಹಣ್ಣಿಗೆ ಸೇಬಿನಂಥ ಕೆಂಪು ಸಿಪ್ಪೆ. ಒಳಗೆ ಗುಲಾಬಿ ಬಣ್ಣ, ತುಂಬಾ ಸಿಹಿ."
+  ],
+  [
+   "A sweet paan is a betel leaf folded around rose petal jam, coconut and fennel. In Banaras, folding it is an art.",
+   "मीठा पान यानी गुलकंद, नारियल और सौंफ़ को लपेटे पान का पत्ता। बनारस में इसे मोड़ना भी एक कला है।",
+   "ಸಿಹಿ ಬೀಡಾ ಅಂದರೆ ಗುಲ್ಕಂದು, ಕೊಬ್ಬರಿ, ಸೋಂಪು ತುಂಬಿ ಮಡಿಸಿದ ವೀಳ್ಯದೆಲೆ. ಬನಾರಸಿನಲ್ಲಿ ಅದನ್ನು ಮಡಿಸುವುದೂ ಒಂದು ಕಲೆ."
+  ],
+  [
+   "Bangles in every colour come out of Firozabad's glass workshops. Chhan chhan, they sing on your wrist!",
+   "फ़िरोज़ाबाद के काँच के कारख़ानों से हर रंग की चूड़ियाँ निकलती हैं। कलाई पर वे गाती हैं, छन-छन!",
+   "ಫಿರೋಜಾಬಾದಿನ ಗಾಜಿನ ಕಾರ್ಖಾನೆಗಳಿಂದ ಎಲ್ಲ ಬಣ್ಣದ ಬಳೆಗಳು ಬರುತ್ತವೆ. ಕೈಯಲ್ಲಿ ಅವು ಹಾಡುತ್ತವೆ, ಘಲ್ ಘಲ್!"
+  ],
+  [
+   "This brick temple near Kanpur is about 1,500 years old. It is one of India's oldest brick temples still standing.",
+   "कानपुर के पास ईंटों का यह मंदिर लगभग 1,500 साल पुराना है। यह भारत के आज भी खड़े सबसे पुराने ईंट के मंदिरों में से एक है।",
+   "ಕಾನ್ಪುರದ ಬಳಿಯ ಈ ಇಟ್ಟಿಗೆಯ ದೇವಾಲಯಕ್ಕೆ ಸುಮಾರು 1,500 ವರ್ಷ. ಇಂದಿಗೂ ನಿಂತಿರುವ ಭಾರತದ ಅತಿ ಹಳೆಯ ಇಟ್ಟಿಗೆ ದೇವಾಲಯಗಳಲ್ಲಿ ಒಂದು."
+  ],
+  [
+   "Aligarh is the town of locks. Big locks for gates, tiny locks for diaries, all click shut with a key.",
+   "अलीगढ़ तालों का शहर है। फाटक के लिए बड़े ताले, डायरी के लिए नन्हे ताले, सब चाबी से खट से बंद!",
+   "ಅಲಿಗಢ ಬೀಗಗಳ ಊರು. ದೊಡ್ಡ ಬಾಗಿಲಿಗೆ ದೊಡ್ಡ ಬೀಗ, ದಿನಚರಿ ಪುಸ್ತಕಕ್ಕೆ ಪುಟ್ಟ ಬೀಗ; ಎಲ್ಲವೂ ಕೀಲಿಯಿಂದ ಟಕ್!"
+  ],
+  [
+   "Meerut makes bats and balls for cricket lovers everywhere. Good bats are made of light, strong willow wood.",
+   "मेरठ हर जगह के क्रिकेट प्रेमियों के लिए बल्ले और गेंद बनाता है। अच्छे बल्ले हल्की, मज़बूत विलो लकड़ी के होते हैं।",
+   "ಮೀರತ್ ಊರು ಕ್ರಿಕೆಟ್ ಪ್ರಿಯರಿಗೆಲ್ಲ ಬ್ಯಾಟು, ಚೆಂಡು ಮಾಡುತ್ತದೆ. ಒಳ್ಳೆಯ ಬ್ಯಾಟನ್ನು ಹಗುರವಾದ, ಗಟ್ಟಿಯಾದ ವಿಲೋ ಮರದಿಂದ ಮಾಡುತ್ತಾರೆ."
+  ],
+  [
+   "The shehnai brings luck to weddings. Ustad Bismillah Khan of Varanasi loved to play it beside the Ganga.",
+   "शहनाई शादियों में मंगल धुन बजाती है। वाराणसी के उस्ताद बिस्मिल्लाह ख़ान को गंगा किनारे इसे बजाना बहुत पसंद था।",
+   "ಮದುವೆಗಳಲ್ಲಿ ಶಹನಾಯಿ ಮಂಗಳಧ್ವನಿ. ವಾರಾಣಸಿಯ ಉಸ್ತಾದ್ ಬಿಸ್ಮಿಲ್ಲಾ ಖಾನ್ ಅವರಿಗೆ ಗಂಗೆಯ ದಂಡೆಯಲ್ಲಿ ಇದನ್ನು ನುಡಿಸುವುದೆಂದರೆ ತುಂಬಾ ಇಷ್ಟವಾಗಿತ್ತು."
+  ],
+  [
+   "Kathak dancers tie a hundred or more little bells on each ankle. Lucknow has its own graceful style of this dance.",
+   "कथक नर्तक हर पाँव में सौ या उससे भी ज़्यादा घुँघरू बाँधते हैं। लखनऊ की इस नृत्य की अपनी नज़ाकत भरी शैली है।",
+   "ಕಥಕ್ ಕಲಾವಿದರು ಒಂದೊಂದು ಕಾಲಿಗೂ ನೂರು, ಅದಕ್ಕೂ ಹೆಚ್ಚು ಗೆಜ್ಜೆ ಕಟ್ಟುತ್ತಾರೆ. ಈ ನೃತ್ಯದಲ್ಲಿ ಲಕ್ನೋಗೆ ತನ್ನದೇ ನಾಜೂಕಾದ ಶೈಲಿಯಿದೆ."
+  ],
+  [
+   "The gharial has a long thin snout made for catching fish. The knob on the male's nose looks like a ghara, a clay pot.",
+   "घड़ियाल का लंबा पतला थूथन मछली पकड़ने के लिए बना है। नर की नाक पर उभार घड़े जैसा दिखता है, इसी से नाम पड़ा।",
+   "ಘರಿಯಾಲಿನ ಉದ್ದದ ತೆಳು ಮೂತಿ ಮೀನು ಹಿಡಿಯಲೆಂದೇ ಇದೆ. ಗಂಡಿನ ಮೂಗಿನ ತುದಿಯಲ್ಲಿ ಘಡಾ, ಅಂದರೆ ಮಡಕೆಯಂಥ ಉಬ್ಬು."
+  ],
+  [
+   "This tall goat from Etawah has a parrot-like nose and ears about 25 cm long. Its name comes from the Yamuna river.",
+   "इटावा की इस ऊँची बकरी की नाक तोते जैसी और कान लगभग 25 सेंटीमीटर लंबे होते हैं। इसका नाम यमुना नदी से आया।",
+   "ಇಟಾವಾದ ಈ ಎತ್ತರದ ಮೇಕೆಗೆ ಗಿಳಿಯಂಥ ಮೂಗು, ಸುಮಾರು 25 ಸೆಂಟಿಮೀಟರ್ ಉದ್ದದ ಕಿವಿಗಳು. ಹೆಸರು ಬಂದದ್ದು ಯಮುನಾ ನದಿಯಿಂದ."
+  ],
+  [
+   "Baskets of marigolds fill the flower markets of Varanasi. Garlands go to temples, weddings and even boats.",
+   "वाराणसी की फूल मंडियाँ गेंदे की टोकरियों से भर जाती हैं। मालाएँ मंदिरों, शादियों और नावों तक पर सजती हैं।",
+   "ವಾರಾಣಸಿಯ ಹೂವಿನ ಮಾರುಕಟ್ಟೆಗಳು ಚೆಂಡು ಹೂವಿನ ಬುಟ್ಟಿಗಳಿಂದ ತುಂಬಿರುತ್ತವೆ. ಹಾರಗಳು ದೇವಾಲಯ, ಮದುವೆ, ದೋಣಿಗಳಿಗೂ ಹೋಗುತ್ತವೆ."
+  ],
+  [
+   "Dhamek Stupa at Sarnath is a solid round tower about 43 metres high. Look for the flowers carved in its stone.",
+   "सारनाथ का धमेख स्तूप लगभग 43 मीटर ऊँची ठोस गोल मीनार है। इसके पत्थर में तराशे फूल ढूँढ़ो।",
+   "ಸಾರನಾಥದ ಧಮೇಕ್ ಸ್ತೂಪ ಸುಮಾರು 43 ಮೀಟರ್ ಎತ್ತರದ ಗಟ್ಟಿಯಾದ ದುಂಡು ಗೋಪುರ. ಕಲ್ಲಿನಲ್ಲಿ ಕೆತ್ತಿದ ಹೂಗಳನ್ನು ಹುಡುಕಿ ನೋಡಿ."
+  ],
+  [
+   "In Prayagraj people call this cathedral Patthar Girja, the Church of Stones. Its architect also designed Kolkata's Victoria Memorial.",
+   "प्रयागराज में लोग इसे पत्थर गिरजा कहते हैं। इसे रचने वाले वास्तुकार ने ही कोलकाता का विक्टोरिया मेमोरियल भी रचा।",
+   "ಪ್ರಯಾಗ್‌ರಾಜಿನ ಜನ ಇದನ್ನು ಪತ್ಥರ್ ಗಿರ್ಜಾ, ಅಂದರೆ ಕಲ್ಲಿನ ಚರ್ಚು ಎನ್ನುತ್ತಾರೆ. ಕೋಲ್ಕತ್ತದ ವಿಕ್ಟೋರಿಯಾ ಸ್ಮಾರಕವೂ ಇದೇ ವಾಸ್ತುಶಿಲ್ಪಿಯದು."
+  ],
+  [
+   "Agra's inlay artists cut coloured stones as thin as petals and fit them into marble, just as on the Taj Mahal.",
+   "आगरा के कारीगर रंगीन पत्थरों को पंखुड़ी जितना पतला काटकर संगमरमर में जड़ते हैं, बिल्कुल ताज महल की तरह।",
+   "ಆಗ್ರಾದ ಕುಶಲಕರ್ಮಿಗಳು ಬಣ್ಣದ ಕಲ್ಲನ್ನು ಹೂವಿನ ದಳದಷ್ಟು ತೆಳುವಾಗಿ ಕತ್ತರಿಸಿ ಅಮೃತಶಿಲೆಯಲ್ಲಿ ಕೂರಿಸುತ್ತಾರೆ, ತಾಜ್ ಮಹಲಿನಲ್ಲಿರುವಂತೆಯೇ."
+  ]
+ ],
+ "ride": [
+  [
+   [
+    "The bus rolls past sugarcane taller than a house. A tractor full of cousins waves.",
+    "In Diya's palm shines the brass worker's gift, a tiny cup. \"Is it for an ant to drink from?\" No, it is a thimble!"
+   ],
+   [
+    "बस घर से भी ऊँचे गन्ने के खेतों के पास से गुज़रती है। भाई-बहनों से भरा एक ट्रैक्टर हाथ हिलाता है।",
+    "दीया की हथेली में कारीगर दादा का तोहफ़ा चमकता है, एक नन्ही कटोरी। \"क्या इसमें चींटी पानी पिएगी?\" नहीं, यह तो अंगुश्ताना है, सिलते समय उँगली की टोपी!"
+   ],
+   [
+    "ಮನೆಗಿಂತ ಎತ್ತರದ ಕಬ್ಬಿನ ಹೊಲಗಳ ಪಕ್ಕ ಬಸ್ಸು ಓಡುತ್ತದೆ. ಟ್ರ್ಯಾಕ್ಟರ್ ತುಂಬ ಕೂತ ಮಕ್ಕಳು ಕೈ ಬೀಸುತ್ತಾರೆ.",
+    "ದಿಯಾಳ ಅಂಗೈಯಲ್ಲಿ ಹಿತ್ತಾಳೆ ಕೆಲಸಗಾರರು ಕೊಟ್ಟ ಪುಟ್ಟ ಬಟ್ಟಲು ಹೊಳೆಯುತ್ತಿದೆ. \"ಇದರಲ್ಲಿ ಇರುವೆ ನೀರು ಕುಡಿಯುತ್ತದಾ?\" ಅಲ್ಲ, ಅದು ಹೊಲಿಯುವಾಗ ಬೆರಳಿಗೆ ಹಾಕುವ ಟೋಪಿ!"
+   ]
+  ],
+  [
+   [
+    "A spool of white thread rolls down the whole train. Diya chases it past forty feet and one sleepy uncle.",
+    "\"You caught it, you keep it,\" laughs the grandmother who dropped it."
+   ],
+   [
+    "सफ़ेद धागे की एक रील पूरे डिब्बे में लुढ़कती जाती है। दीया उसके पीछे चालीस पैरों और एक ऊँघते चाचा के पास से भागती है।",
+    "\"तुमने पकड़ी, तो तुम्हारी,\" जिन दादी से वह गिरी थी, वे हँसती हैं।"
+   ],
+   [
+    "ಬಿಳಿ ದಾರದ ಉಂಡೆಯೊಂದು ಇಡೀ ಬೋಗಿಯ ಉದ್ದಕ್ಕೂ ಉರುಳುತ್ತದೆ. ನಲವತ್ತು ಕಾಲುಗಳು, ಒಬ್ಬ ತೂಕಡಿಸುವ ಮಾಮನನ್ನು ದಾಟಿ ದಿಯಾ ಅದನ್ನು ಹಿಡಿಯುತ್ತಾಳೆ.",
+    "\"ಹಿಡಿದವಳು ನೀನು, ಇಟ್ಟುಕೋ\" ಎಂದು ದಾರ ಬೀಳಿಸಿದ ಅಜ್ಜಿ ನಗುತ್ತಾರೆ."
+   ]
+  ],
+  [
+   [
+    "Diya's notebook is open on her knees. She is drawing a stone flower she saw on the Taj.",
+    "Bump! The bus gives it an extra petal. She likes it better that way."
+   ],
+   [
+    "दीया के घुटनों पर कॉपी खुली है। वह ताज पर देखा पत्थर का फूल बना रही है।",
+    "धचका! बस ने उसमें एक पंखुड़ी और जोड़ दी। दीया को वह ऐसे ही ज़्यादा अच्छा लगता है।"
+   ],
+   [
+    "ದಿಯಾಳ ಮಡಿಲಲ್ಲಿ ಪುಸ್ತಕ ತೆರೆದಿದೆ. ತಾಜ್ ಮಹಲಿನಲ್ಲಿ ನೋಡಿದ ಕಲ್ಲಿನ ಹೂವನ್ನು ಬಿಡಿಸುತ್ತಿದ್ದಾಳೆ.",
+    "ಧಡಕ್! ಬಸ್ಸು ಅದಕ್ಕೆ ಇನ್ನೊಂದು ದಳ ಸೇರಿಸಿತು. ಹಾಗೇ ಚೆನ್ನಾಗಿದೆ ಅನ್ನಿಸುತ್ತದೆ ಅವಳಿಗೆ."
+   ]
+  ],
+  [
+   [
+    "The jeep dips and climbs through a maze of sandy ravines. Peacocks run ahead like racing drivers.",
+    "Diya thinks of the stone windows of Sikri. \"Can cloth have tiny windows too?\" she asks. It can!"
+   ],
+   [
+    "जीप रेतीले बीहड़ों की भूलभुलैया में उतरती-चढ़ती है। मोर आगे-आगे ऐसे दौड़ते हैं जैसे रेस हो।",
+    "दीया को सीकरी की पत्थर की जालियाँ याद आती हैं। \"क्या कपड़े में भी नन्ही जाली हो सकती है?\" हाँ, हो सकती है!"
+   ],
+   [
+    "ಮರಳು ಕಣಿವೆಗಳ ಜಟಿಲ ಹಾದಿಯಲ್ಲಿ ಜೀಪು ಇಳಿದು ಏರುತ್ತದೆ. ಪಂದ್ಯ ಕಟ್ಟಿದಂತೆ ನವಿಲುಗಳು ಮುಂದೆ ಓಡುತ್ತವೆ.",
+    "ದಿಯಾಗೆ ಸಿಕ್ರಿಯ ಕಲ್ಲಿನ ಜಾಲಂಧ್ರ ನೆನಪಾಗುತ್ತದೆ. \"ಬಟ್ಟೆಯಲ್ಲೂ ಪುಟ್ಟ ಕಿಟಕಿಗಳು ಇರುತ್ತವಾ?\" ಹೌದು, ಇರುತ್ತವೆ!"
+   ]
+  ],
+  [
+   [
+    "\"What is long and thin and has a shiny tip?\" asks a tailor on the bus. \"A gharial's nose!\" says Diya.",
+    "There is so much laughing that it turns into hiccups, and Diya gets the finest needle in the box."
+   ],
+   [
+    "\"लंबी, पतली और नोक चमकीली, बताओ क्या?\" बस में एक दर्ज़ी पूछते हैं। \"घड़ियाल की नाक!\" दीया कहती है।",
+    "वे हँसते-हँसते हिचकियाँ लेने लगते हैं, और उसे अपनी सबसे महीन सुई दे देते हैं।"
+   ],
+   [
+    "\"ಉದ್ದ, ತೆಳು, ತುದಿ ಹೊಳೆಯುತ್ತದೆ, ಏನದು?\" ಎಂದು ಬಸ್ಸಿನಲ್ಲಿ ದರ್ಜಿಯೊಬ್ಬರು ಕೇಳುತ್ತಾರೆ. \"ಘರಿಯಾಲಿನ ಮೂಗು!\" ಎನ್ನುತ್ತಾಳೆ ದಿಯಾ.",
+    "ಬಿಕ್ಕಳಿಕೆ ಬರುವಷ್ಟು ನಕ್ಕು, ಅವರು ತಮ್ಮ ಅತಿ ಸಣ್ಣ ಸೂಜಿಯನ್ನು ಅವಳಿಗೆ ಕೊಡುತ್ತಾರೆ."
+   ]
+  ],
+  [
+   [
+    "The night train rocks like a cradle. A cloth seller folds and folds the soft bundles.",
+    "One small piece is left over, pink as the first light. \"For your needle,\" comes a whisper."
+   ],
+   [
+    "रात की रेलगाड़ी पालने जैसी झूलती है। एक कपड़े वाले अपनी नरम गठरियाँ तह करते जाते हैं।",
+    "एक छोटा टुकड़ा बच जाता है, भोर जैसा गुलाबी। \"तुम्हारी सुई के लिए,\" वे धीरे से कहते हैं।"
+   ],
+   [
+    "ರಾತ್ರಿಯ ರೈಲು ತೊಟ್ಟಿಲಿನಂತೆ ತೂಗುತ್ತದೆ. ಬಟ್ಟೆ ಮಾರುವವರೊಬ್ಬರು ಮೆತ್ತನೆಯ ಬಟ್ಟೆಗಳನ್ನು ಮಡಿಸುತ್ತಲೇ ಇದ್ದಾರೆ.",
+    "ಒಂದು ಪುಟ್ಟ ತುಂಡು ಉಳಿಯುತ್ತದೆ, ಮುಂಜಾನೆಯ ಗುಲಾಬಿ ಬಣ್ಣ. \"ನಿನ್ನ ಸೂಜಿಗೆ\" ಎಂದು ಮೆಲ್ಲಗೆ ಹೇಳುತ್ತಾರೆ."
+   ]
+  ],
+  [
+   [
+    "A block carver sits by the bus window, blowing wood dust off a stamp. It is a tiny mango with a curly tail.",
+    "It leaves a mark on Diya's palm. \"Take it. This one likes to travel.\""
+   ],
+   [
+    "बस की खिड़की के पास एक ठप्पा बनाने वाले बैठे हैं और ठप्पे से लकड़ी का बुरादा उड़ा रहे हैं। नन्हा आम, मुड़ी हुई पूँछ वाला।",
+    "वे उसे दीया की हथेली पर दबाते हैं। \"रख लो। इसे घूमना पसंद है।\""
+   ],
+   [
+    "ಬಸ್ಸಿನ ಕಿಟಕಿಯ ಬಳಿ ಅಚ್ಚು ಕೆತ್ತುವವರೊಬ್ಬರು ಮರದ ಪುಡಿ ಊದುತ್ತಿದ್ದಾರೆ. ಅಚ್ಚಿನಲ್ಲಿ ಸುರುಳಿ ಬಾಲದ ಪುಟ್ಟ ಮಾವು.",
+    "ಅದನ್ನು ದಿಯಾಳ ಅಂಗೈಗೆ ಒತ್ತುತ್ತಾರೆ. \"ತಗೋ. ಇದಕ್ಕೆ ಊರು ಸುತ್ತುವುದು ಇಷ್ಟ.\""
+   ]
+  ],
+  [
+   [
+    "A baby in the next seat has found the thread. Now the thread is on the seat, the fan and two uncles!",
+    "Everybody untangles and giggles. By Varanasi the spool is neat again."
+   ],
+   [
+    "अगली सीट पर बैठे बच्चे को धागा मिल गया। अब धागा सीट पर, पंखे पर और दो चाचाओं पर है!",
+    "सब सुलझाते हैं और खिलखिलाते हैं। वाराणसी आते-आते रील फिर ठीक हो जाती है।"
+   ],
+   [
+    "ಪಕ್ಕದ ಸೀಟಿನ ಮಗುವಿನ ಕೈಗೆ ದಾರ ಸಿಕ್ಕಿದೆ. ಈಗ ದಾರ ಸೀಟು, ಫ್ಯಾನು, ಇಬ್ಬರು ಮಾಮಂದಿರ ಮೇಲೆಲ್ಲ!",
+    "ಎಲ್ಲರೂ ಗಂಟು ಬಿಡಿಸುತ್ತಾ ಕಿಲಕಿಲ ನಗುತ್ತಾರೆ. ವಾರಾಣಸಿ ಬರುವಷ್ಟರಲ್ಲಿ ಉಂಡೆ ಮತ್ತೆ ಸರಿಯಾಗಿದೆ."
+   ]
+  ],
+  [
+   [
+    "The auto hums through lanes that smell of jasmine and hot milk. A cow has right of way, always.",
+    "On Diya's lap is a round wooden frame from the toy maker. She looks at the sky through it."
+   ],
+   [
+    "ऑटो चमेली और गरम दूध की महक वाली गलियों से निकलता है। पहले गाय जाएगी, हमेशा!",
+    "दीया की गोद में खिलौने वाले का बनाया लकड़ी का गोल फ़्रेम है। वह उसमें से आसमान देखती है।"
+   ],
+   [
+    "ಮಲ್ಲಿಗೆ, ಬಿಸಿ ಹಾಲಿನ ಪರಿಮಳದ ಗಲ್ಲಿಗಳಲ್ಲಿ ರಿಕ್ಷಾ ಸಾಗುತ್ತದೆ. ಇಲ್ಲಿ ಯಾವಾಗಲೂ ಹಸುವಿಗೇ ಮೊದಲ ದಾರಿ!",
+    "ದಿಯಾಳ ಮಡಿಲಲ್ಲಿ ಆಟಿಕೆ ಮಾಡುವವರು ಕೊಟ್ಟ ದುಂಡನೆಯ ಮರದ ಚೌಕಟ್ಟು. ಅದರೊಳಗಿಂದ ಅವಳು ಆಕಾಶ ನೋಡುತ್ತಾಳೆ."
+   ]
+  ],
+  [
+   [
+    "Time to practise. Needle in, needle out. Ouch! So that is what the little brass cup is for.",
+    "Diya's first stitch walks sideways, like a sleepy ant."
+   ],
+   [
+    "अब अभ्यास का समय। सुई अंदर, सुई बाहर। उई! तो पीतल की नन्ही टोपी इसीलिए है।",
+    "दीया का पहला टाँका टेढ़ा चलता है, जैसे कोई ऊँघती चींटी।"
+   ],
+   [
+    "ಈಗ ಅಭ್ಯಾಸದ ಸಮಯ. ಸೂಜಿ ಒಳಗೆ, ಸೂಜಿ ಹೊರಗೆ. ಅಯ್ಯೋ! ಹಿತ್ತಾಳೆಯ ಪುಟ್ಟ ಟೋಪಿ ಇರುವುದು ಇದಕ್ಕೇ.",
+    "ದಿಯಾಳ ಮೊದಲ ಹೊಲಿಗೆ ನಿದ್ದೆಗಣ್ಣಿನ ಇರುವೆಯಂತೆ ಓರೆಯಾಗಿ ನಡೆಯುತ್ತದೆ."
+   ]
+  ],
+  [
+   [
+    "The last train runs beside mango orchards. Diya lays everything on her lap and counts.",
+    "Thimble, thread, needle, pink cloth, mango stamp, round frame and a page of flowers. Lucknow, here we come!"
+   ],
+   [
+    "आख़िरी रेलगाड़ी आम के बाग़ों के साथ-साथ दौड़ती है। दीया सब कुछ गोद में रखकर गिनती है।",
+    "अंगुश्ताना, धागा, सुई, गुलाबी कपड़ा, आम का ठप्पा, गोल फ़्रेम और फूलों का एक पन्ना। लखनऊ, हम आ गए!"
+   ],
+   [
+    "ಕೊನೆಯ ರೈಲು ಮಾವಿನ ತೋಟಗಳ ಪಕ್ಕ ಓಡುತ್ತದೆ. ದಿಯಾ ಎಲ್ಲವನ್ನೂ ಮಡಿಲಲ್ಲಿಟ್ಟು ಎಣಿಸುತ್ತಾಳೆ.",
+    "ಬೆರಳ ಟೋಪಿ, ದಾರ, ಸೂಜಿ, ಗುಲಾಬಿ ಬಟ್ಟೆ, ಮಾವಿನ ಅಚ್ಚು, ದುಂಡು ಚೌಕಟ್ಟು, ಹೂಗಳ ಒಂದು ಹಾಳೆ. ಲಕ್ನೋ, ಇಗೋ ಬಂದೆವು!"
+   ]
+  ]
+ ]
+}

@@ -1,0 +1,953 @@
+{
+ "key": "wb",
+ "name": {
+  "en": "West Bengal",
+  "hi": "पश्चिम बंगाल",
+  "kn": "ಪಶ್ಚಿಮ ಬಂಗಾಳ"
+ },
+ "art": {
+  "en": "Kantha embroidery",
+  "hi": "कांथा कढ़ाई",
+  "kn": "ಕಾಂತಾ ಕಸೂತಿ"
+ },
+ "art_style_prompt": "Bengal Nakshi Kantha: rows of tiny running stitches in red, blue, yellow, green and black thread on soft old cream cotton, gently rippled quilted ground, lotus in the middle, paisleys at the corners, fish, birds, boats, trees and village people, warm daylight on real thread; real, bright and detailed; no text",
+ "legs": "tbbjaftbtjt",
+ "tiles": [
+  "🌉",
+  "🐅",
+  "🍡",
+  "🐴",
+  "🏛️",
+  "🚂",
+  "🫖",
+  "🛕",
+  "🧵",
+  "🎭",
+  "🥁",
+  "🐦"
+ ],
+ "names": {
+  "en": [
+   "Howrah Bridge",
+   "Royal Bengal tiger",
+   "Rosogolla",
+   "Bankura horse",
+   "Victoria Memorial",
+   "Darjeeling toy train",
+   "Darjeeling tea",
+   "Dakshineswar temple",
+   "Kantha quilt",
+   "Purulia Chhau mask",
+   "Dhak drum",
+   "Kingfisher"
+  ],
+  "hi": [
+   "हावड़ा ब्रिज",
+   "रॉयल बंगाल बाघ",
+   "रसगुल्ला",
+   "बाँकुड़ा का घोड़ा",
+   "विक्टोरिया मेमोरियल",
+   "दार्जिलिंग की खिलौना रेल",
+   "दार्जिलिंग चाय",
+   "दक्षिणेश्वर मंदिर",
+   "कांथा की रज़ाई",
+   "पुरुलिया छऊ मुखौटा",
+   "ढाक",
+   "किलकिला"
+  ],
+  "kn": [
+   "ಹೌರಾ ಸೇತುವೆ",
+   "ಬಂಗಾಳದ ಹುಲಿ",
+   "ರಸಗುಲ್ಲ",
+   "ಬಾಂಕುರಾ ಕುದುರೆ",
+   "ವಿಕ್ಟೋರಿಯಾ ಸ್ಮಾರಕ",
+   "ಡಾರ್ಜಿಲಿಂಗ್ ಪುಟ್ಟ ರೈಲು",
+   "ಡಾರ್ಜಿಲಿಂಗ್ ಚಹಾ",
+   "ದಕ್ಷಿಣೇಶ್ವರ ದೇವಾಲಯ",
+   "ಕಾಂತಾ ಕೌದಿ",
+   "ಪುರುಲಿಯಾ ಮುಖವಾಡ",
+   "ಢಾಕ್ ಡೋಲು",
+   "ಮಿಂಚುಳ್ಳಿ"
+  ]
+ },
+ "look": [
+  "Vidyasagar Setu",
+  "Fishing cat",
+  "Pantua",
+  "Terracotta elephant",
+  "Hazarduari Palace",
+  "Kolkata tram",
+  "Clay cup chai",
+  "Jor Bangla temple",
+  "Madur mat",
+  "Kushmandi mask",
+  "Khol drum",
+  "Pied kingfisher"
+ ],
+ "look_hi": [
+  "विद्यासागर सेतु",
+  "मछुआरी बिल्ली",
+  "पांतुआ",
+  "टेराकोटा हाथी",
+  "हज़ारदुआरी महल",
+  "कोलकाता की ट्राम",
+  "कुल्हड़ वाली चाय",
+  "जोड़ बांग्ला मंदिर",
+  "मादुर चटाई",
+  "कुशमंडी मुखौटा",
+  "खोल",
+  "चितकबरा किलकिला"
+ ],
+ "look_kn": [
+  "ವಿದ್ಯಾಸಾಗರ ಸೇತುವೆ",
+  "ಮೀನು ಹಿಡಿಯುವ ಬೆಕ್ಕು",
+  "ಪಾಂತುವಾ",
+  "ಸುಟ್ಟ ಮಣ್ಣಿನ ಆನೆ",
+  "ಹಜಾರ್‌ದುವಾರಿ ಅರಮನೆ",
+  "ಕೋಲ್ಕತ್ತದ ಟ್ರಾಮ್",
+  "ಕುಡಿಕೆ ಚಹಾ",
+  "ಜೋಡು ಗುಡಿಸಲ ದೇಗುಲ",
+  "ಮಾದುರ್ ಚಾಪೆ",
+  "ಕುಶ್‌ಮಂಡಿ ಮುಖವಾಡ",
+  "ಖೋಲ್ ವಾದ್ಯ",
+  "ಕಪ್ಪು ಬಿಳಿ ಮಿಂಚುಳ್ಳಿ"
+ ],
+ "more": [
+  "Mishti doi",
+  "Sandesh",
+  "Jhalmuri",
+  "Phuchka",
+  "Luchi alur dom",
+  "Patali jaggery",
+  "Joynagar moa",
+  "Baluchari saree",
+  "Ektara",
+  "Topor wedding crown",
+  "Krishnanagar doll",
+  "Yellow taxi",
+  "Patachitra scroll",
+  "One-horned rhino",
+  "Shiuli flowers",
+  "Saltwater crocodile",
+  "Country boat",
+  "St Paul's Cathedral",
+  "Nakhoda Mosque",
+  "Conch bangles"
+ ],
+ "more_hi": [
+  "मिष्टी दोई",
+  "संदेश",
+  "झालमुड़ी",
+  "फुचका",
+  "लुची आलूर दम",
+  "पाटाली गुड़",
+  "जयनगर का मोआ",
+  "बालूचरी साड़ी",
+  "एकतारा",
+  "टोपोर",
+  "कृष्णनगर की गुड़िया",
+  "पीली टैक्सी",
+  "पटचित्र",
+  "एक सींग वाला गैंडा",
+  "शिउली के फूल",
+  "खारे पानी का मगर",
+  "देसी नाव",
+  "सेंट पॉल कैथेड्रल",
+  "नाख़ुदा मस्जिद",
+  "शंख की चूड़ियाँ"
+ ],
+ "more_kn": [
+  "ಮಿಷ್ಟಿ ದೋಯಿ",
+  "ಸಂದೇಶ್",
+  "ಝಾಲ್‌ಮುಡಿ",
+  "ಫುಚ್ಕಾ",
+  "ಲುಚಿ ಆಲೂ ದಮ್",
+  "ಈಚಲ ಬೆಲ್ಲ",
+  "ಜಯನಗರದ ಮೋವಾ",
+  "ಬಾಲೂಚರಿ ಸೀರೆ",
+  "ಏಕತಾರಿ",
+  "ಮದುಮಗನ ಟೊಪೋರ್",
+  "ಕೃಷ್ಣನಗರದ ಬೊಂಬೆ",
+  "ಹಳದಿ ಟ್ಯಾಕ್ಸಿ",
+  "ಪಟಚಿತ್ರ ಸುರುಳಿ",
+  "ಒಂದು ಕೊಂಬಿನ ಘೇಂಡಾ",
+  "ಪಾರಿಜಾತ",
+  "ಉಪ್ಪುನೀರಿನ ಮೊಸಳೆ",
+  "ಹಳ್ಳಿಯ ದೋಣಿ",
+  "ಸೇಂಟ್ ಪಾಲ್ಸ್ ಚರ್ಚು",
+  "ನಾಖುದಾ ಮಸೀದಿ",
+  "ಶಂಖದ ಬಳೆಗಳು"
+ ],
+ "story": [
+  {
+   "img": "img/match/wb/story_1.jpg",
+   "en": "Ajji's map glows over red hills where the palash trees are on fire with flowers. The little train from Jharkhand sets Diya down in Purulia. A mask maker looks at her through two painted eyes. \"Boo!\" Then up goes the mask, and there is a laughing face. \"In Bengal, everything has a story. Collect some.\"",
+   "hi": "अज्जी का नक्शा लाल पहाड़ियों पर चमका, जहाँ पलाश के पेड़ फूलों से दहक रहे हैं। झारखंड से आई छोटी रेलगाड़ी दीया को पुरुलिया में उतारती है। एक मुखौटा बनाने वाले दो रँगी हुई आँखों से उसे देखते हैं। \"हू!\" वे डराते हैं, फिर मुखौटा उठाकर हँसते हैं। \"बंगाल में हर चीज़ की एक कहानी है। कुछ बटोर लो।\"",
+   "kn": "ಮುತ್ತುಗದ ಮರಗಳು ಹೂವಿನಿಂದ ಉರಿಯುತ್ತಿರುವ ಕೆಂಪು ಬೆಟ್ಟಗಳ ಮೇಲೆ ಅಜ್ಜಿಯ ನಕ್ಷೆ ಹೊಳೆಯಿತು. ಜಾರ್ಖಂಡಿನಿಂದ ಬಂದ ಪುಟ್ಟ ರೈಲು ದಿಯಾಳನ್ನು ಪುರುಲಿಯಾದಲ್ಲಿ ಇಳಿಸುತ್ತದೆ. ಮುಖವಾಡ ಮಾಡುವವರೊಬ್ಬರು ಬಣ್ಣ ಬಳಿದ ಎರಡು ಕಣ್ಣುಗಳಿಂದ ಅವಳನ್ನು ನೋಡುತ್ತಾರೆ. \"ಬೌ!\" ಎಂದು ಹೆದರಿಸಿ, ಮುಖವಾಡ ತೆಗೆದು ನಗುತ್ತಾರೆ. \"ಬಂಗಾಳದಲ್ಲಿ ಎಲ್ಲದಕ್ಕೂ ಒಂದು ಕಥೆಯಿದೆ. ಒಂದಿಷ್ಟು ಕೂಡಿಸಿಕೋ.\""
+  },
+  {
+   "img": "img/match/wb/story_2.jpg",
+   "at": 5,
+   "en": "Kolkata hums like a harmonium, but in this garden it turns soft. The white Victoria Memorial floats upside down in the pond. Diya shares her jhalmuri with one crow, then with eleven. \"Now you have friends in the city,\" grins the snack seller. Far away a tram bell goes ting, ting, and the dome turns gold.",
+   "hi": "कोलकाता हारमोनियम जैसा गूँजता है, पर इस बाग़ में आकर धीमा हो जाता है। सफ़ेद विक्टोरिया मेमोरियल तालाब में उलटा तैरता है। दीया अपनी झालमुड़ी एक कौए को खिलाती है, फिर ग्यारह को। \"अब शहर में तुम्हारे दोस्त हैं,\" झालमुड़ी वाले मुस्कुराते हैं। दूर ट्राम की घंटी बजती है, टिंग टिंग, और गुंबद सुनहरा हो जाता है।",
+   "kn": "ಕೋಲ್ಕತ್ತ ಹಾರ್ಮೋನಿಯಂನಂತೆ ಗುಂಯ್‌ಗುಡುತ್ತದೆ; ಆದರೆ ಈ ತೋಟದಲ್ಲಿ ಅದರ ದನಿ ಮೆಲ್ಲಗಾಗುತ್ತದೆ. ಬಿಳಿ ವಿಕ್ಟೋರಿಯಾ ಸ್ಮಾರಕ ಕೊಳದಲ್ಲಿ ತಲೆಕೆಳಗಾಗಿ ತೇಲುತ್ತಿದೆ. ದಿಯಾ ತನ್ನ ಮಂಡಕ್ಕಿಯನ್ನು ಒಂದು ಕಾಗೆಗೆ ಕೊಡುತ್ತಾಳೆ, ಆಮೇಲೆ ಹನ್ನೊಂದಕ್ಕೆ. \"ಈಗ ಊರಿನಲ್ಲಿ ನಿನಗೆ ಸ್ನೇಹಿತರಾದರು\" ಎಂದು ಮಂಡಕ್ಕಿ ಮಾರುವವರು ನಗುತ್ತಾರೆ. ದೂರದಲ್ಲಿ ಟ್ರಾಮ್ ಗಂಟೆ ಟಿಣ್ ಟಿಣ್; ಗುಮ್ಮಟ ಚಿನ್ನದ ಬಣ್ಣವಾಗುತ್ತದೆ."
+  },
+  {
+   "img": "img/match/wb/story_3.jpg",
+   "at": 12,
+   "en": "Under a big tree in Santiniketan, all of Diya's old cloths become one. The kantha artist draws the needle, in and out, like small footsteps. A tiger, a train, a crow. The last stitch is a little bird! Ajji's map lights up again, to the north, over a small state of snowy mountains: Sikkim.",
+   "hi": "शांतिनिकेतन में एक बड़े पेड़ के नीचे दीया के सारे पुराने कपड़े एक हो जाते हैं। कांथा कलाकार सुई चलाती हैं, अंदर-बाहर, जैसे छोटे-छोटे क़दम। एक बाघ, एक रेल, एक कौआ। आख़िरी टाँके में एक नन्ही चिड़िया! अज्जी का नक्शा फिर जगमगाया, उत्तर में, बर्फ़ीले पहाड़ों वाले एक छोटे से राज्य पर: सिक्किम।",
+   "kn": "ಶಾಂತಿನಿಕೇತನದ ದೊಡ್ಡ ಮರದ ಕೆಳಗೆ ದಿಯಾಳ ಹಳೆಯ ಬಟ್ಟೆಗಳೆಲ್ಲ ಒಂದಾಗುತ್ತವೆ. ಕಾಂತಾ ಕಲಾವಿದೆಯ ಸೂಜಿ ಪುಟ್ಟ ಹೆಜ್ಜೆ ಇಟ್ಟಂತೆ ಒಳಗೆ, ಹೊರಗೆ ಓಡುತ್ತದೆ. ಒಂದು ಹುಲಿ, ಒಂದು ರೈಲು, ಒಂದು ಕಾಗೆ. ಕೊನೆಯ ಹೊಲಿಗೆಗೆ ಪುಟ್ಟ ಹಕ್ಕಿ ಮೂಡಿತು! ಅಜ್ಜಿಯ ನಕ್ಷೆ ಮತ್ತೆ ಬೆಳಗಿತು, ಉತ್ತರಕ್ಕೆ, ಹಿಮದ ಬೆಟ್ಟಗಳ ಪುಟ್ಟ ರಾಜ್ಯದ ಮೇಲೆ: ಸಿಕ್ಕಿಂ."
+  }
+ ],
+ "places": [
+  [
+   "🎭",
+   "Purulia Hills",
+   "पुरुलिया की पहाड़ियाँ",
+   "ಪುರುಲಿಯಾ ಬೆಟ್ಟಗಳು",
+   "The Ajodhya Hills of Purulia are full of forests and waterfalls. In Charida village nearby, many families make the big masks for Chhau dance.",
+   "पुरुलिया की अजोध्या पहाड़ियाँ जंगलों और झरनों से भरी हैं। पास के चरिदा गाँव में बहुत से परिवार छऊ नाच के बड़े मुखौटे बनाते हैं।",
+   "ಪುರುಲಿಯಾದ ಅಜೋಧ್ಯಾ ಬೆಟ್ಟಗಳ ತುಂಬ ಕಾಡು, ಜಲಪಾತಗಳು. ಹತ್ತಿರದ ಚರಿದಾ ಹಳ್ಳಿಯಲ್ಲಿ ಎಷ್ಟೋ ಕುಟುಂಬಗಳು ಛೌ ಕುಣಿತದ ದೊಡ್ಡ ಮುಖವಾಡ ಮಾಡುತ್ತವೆ."
+  ],
+  [
+   "🧱",
+   "Bishnupur",
+   "बिष्णुपुर",
+   "ಬಿಷ್ಣುಪುರ",
+   "There is little stone here, so the Malla kings built temples of brick in the 1600s. Every wall is a picture book of baked clay tiles.",
+   "यहाँ पत्थर कम है, इसलिए मल्ल राजाओं ने 17वीं सदी में ईंट के मंदिर बनवाए। हर दीवार पकी मिट्टी की टाइलों की चित्रकथा है।",
+   "ಇಲ್ಲಿ ಕಲ್ಲು ಕಡಿಮೆ. ಹಾಗಾಗಿ ಮಲ್ಲ ರಾಜರು 17ನೇ ಶತಮಾನದಲ್ಲಿ ಇಟ್ಟಿಗೆಯ ದೇವಾಲಯ ಕಟ್ಟಿಸಿದರು. ಪ್ರತಿ ಗೋಡೆಯೂ ಸುಟ್ಟ ಮಣ್ಣಿನ ಬಿಲ್ಲೆಗಳ ಚಿತ್ರಕಥೆ ಪುಸ್ತಕ."
+  ],
+  [
+   "🏖️",
+   "Digha",
+   "दीघा",
+   "ದೀಘಾ",
+   "Digha is Bengal's favourite beach, seven kilometres of flat sand on the Bay of Bengal. Rows of casuarina trees whisper in the sea wind.",
+   "दीघा बंगाल का सबसे प्यारा समुद्र तट है, बंगाल की खाड़ी पर सात किलोमीटर सपाट रेत। झाऊ के पेड़ों की क़तारें समुद्री हवा में सरसराती हैं।",
+   "ದೀಘಾ ಬಂಗಾಳದವರ ಅಚ್ಚುಮೆಚ್ಚಿನ ಕಡಲತೀರ; ಬಂಗಾಳ ಕೊಲ್ಲಿಯ ದಂಡೆಯಲ್ಲಿ ಏಳು ಕಿಲೋಮೀಟರ್ ಸಮತಟ್ಟಾದ ಮರಳು. ಸಾಲು ಗಾಳಿಮರಗಳು ಕಡಲ ಗಾಳಿಗೆ ಪಿಸುಗುಡುತ್ತವೆ."
+  ],
+  [
+   "🐅",
+   "Sundarbans",
+   "सुंदरबन",
+   "ಸುಂದರಬನ",
+   "Here the land and the sea play hide and seek twice a day. Tigers swim between islands of mangrove trees. It became a World Heritage Site in 1987.",
+   "यहाँ ज़मीन और समुद्र दिन में दो बार लुका-छिपी खेलते हैं। बाघ मैंग्रोव के टापुओं के बीच तैरते हैं। 1987 में यह विश्व धरोहर बना।",
+   "ಇಲ್ಲಿ ನೆಲ, ಕಡಲು ದಿನಕ್ಕೆ ಎರಡು ಸಲ ಕಣ್ಣಾಮುಚ್ಚಾಲೆ ಆಡುತ್ತವೆ. ಮ್ಯಾಂಗ್ರೋವ್ ಮರಗಳ ದ್ವೀಪಗಳ ನಡುವೆ ಹುಲಿಗಳು ಈಜುತ್ತವೆ. 1987ರಲ್ಲಿ ಇದು ವಿಶ್ವ ಪರಂಪರೆಯ ತಾಣವಾಯಿತು."
+  ],
+  [
+   "🌉",
+   "Howrah Bridge",
+   "हावड़ा ब्रिज",
+   "ಹೌರಾ ಸೇತುವೆ",
+   "This giant steel bridge opened in 1943 and has no nuts or bolts, only rivets. Lakhs of people cross it every day on wheels and on foot.",
+   "स्टील का यह विशाल पुल 1943 में खुला, और इसमें नट-बोल्ट नहीं, बस रिवेट हैं। रोज़ लाखों लोग गाड़ियों में और पैदल इसे पार करते हैं।",
+   "ಈ ದೈತ್ಯ ಉಕ್ಕಿನ ಸೇತುವೆ 1943ರಲ್ಲಿ ತೆರೆಯಿತು. ಇದರಲ್ಲಿ ನಟ್ಟು ಬೋಲ್ಟು ಇಲ್ಲ, ಬರೀ ರಿವೆಟ್‌ಗಳು. ಪ್ರತಿದಿನ ಲಕ್ಷಾಂತರ ಜನ ವಾಹನಗಳಲ್ಲಿ, ನಡೆದು ಇದನ್ನು ದಾಟುತ್ತಾರೆ."
+  ],
+  [
+   "🏛️",
+   "Victoria Memorial",
+   "विक्टोरिया मेमोरियल",
+   "ವಿಕ್ಟೋರಿಯಾ ಸ್ಮಾರಕ",
+   "This palace of white Makrana marble took from 1906 to 1921 to build. It is a museum now, and an angel nearly 5 metres tall stands on top of its dome.",
+   "सफ़ेद मकराना संगमरमर का यह महल 1906 से 1921 के बीच बना। अब यह संग्रहालय है, और इसके गुंबद पर लगभग 5 मीटर ऊँची परी खड़ी है।",
+   "ಬಿಳಿ ಮಕ್ರಾನಾ ಅಮೃತಶಿಲೆಯ ಈ ಅರಮನೆ ಕಟ್ಟಿದ್ದು 1906ರಿಂದ 1921ರವರೆಗೆ. ಈಗ ಇದು ವಸ್ತುಸಂಗ್ರಹಾಲಯ; ಗುಮ್ಮಟದ ಮೇಲೆ ಸುಮಾರು 5 ಮೀಟರ್ ಎತ್ತರದ ದೇವದೂತೆ ನಿಂತಿದ್ದಾಳೆ."
+  ],
+  [
+   "🛕",
+   "Dakshineswar",
+   "दक्षिणेश्वर",
+   "ದಕ್ಷಿಣೇಶ್ವರ",
+   "Rani Rashmoni built this temple with nine spires beside the Hooghly river. It was finished in 1855. Twelve small Shiva temples stand in a row by the water.",
+   "रानी रासमणि ने हुगली नदी के किनारे नौ शिखरों वाला यह मंदिर बनवाया। यह 1855 में पूरा हुआ। पानी के पास बारह छोटे शिव मंदिर एक क़तार में हैं।",
+   "ರಾಣಿ ರಾಸಮಣಿ ಹೂಗ್ಲಿ ನದಿಯ ದಂಡೆಯಲ್ಲಿ ಒಂಬತ್ತು ಶಿಖರಗಳ ಈ ದೇವಾಲಯ ಕಟ್ಟಿಸಿದರು. 1855ರಲ್ಲಿ ಮುಗಿಯಿತು. ನೀರಿನ ಪಕ್ಕ ಹನ್ನೆರಡು ಪುಟ್ಟ ಶಿವ ದೇವಾಲಯಗಳು ಸಾಲಾಗಿವೆ."
+  ],
+  [
+   "🪆",
+   "Krishnanagar",
+   "कृष्णनगर",
+   "ಕೃಷ್ಣನಗರ",
+   "In the Ghurni lane of Krishnanagar, artists make clay people so real that you wait for them to speak. The town lies on the Jalangi river.",
+   "कृष्णनगर के घूर्णी मोहल्ले में कलाकार मिट्टी के ऐसे सजीव लोग बनाते हैं कि लगता है अभी बोल पड़ेंगे। शहर जलंगी नदी पर बसा है।",
+   "ಕೃಷ್ಣನಗರದ ಘೂರ್ಣಿ ಬೀದಿಯ ಕಲಾವಿದರು ಮಾಡುವ ಮಣ್ಣಿನ ಬೊಂಬೆಗಳು ಎಷ್ಟು ಜೀವಂತವೆಂದರೆ ಈಗಲೇ ಮಾತನಾಡುತ್ತವೇನೋ ಅನ್ನಿಸುತ್ತದೆ. ಈ ಊರು ಜಲಂಗಿ ನದಿಯ ದಂಡೆಯಲ್ಲಿದೆ."
+  ],
+  [
+   "🏰",
+   "Murshidabad",
+   "मुर्शिदाबाद",
+   "ಮುರ್ಷಿದಾಬಾದ್",
+   "Murshidabad was once the capital of Bengal. Its Hazarduari Palace, finished in 1837, means a thousand doors. Some of the doors are only pretending!",
+   "मुर्शिदाबाद कभी बंगाल की राजधानी था। 1837 में पूरे हुए हज़ारदुआरी महल का मतलब है हज़ार दरवाज़े। उनमें से कुछ तो बस दिखावटी हैं!",
+   "ಮುರ್ಷಿದಾಬಾದ್ ಒಂದು ಕಾಲದಲ್ಲಿ ಬಂಗಾಳದ ರಾಜಧಾನಿ. 1837ರಲ್ಲಿ ಮುಗಿದ ಹಜಾರ್‌ದುವಾರಿ ಅರಮನೆ ಅಂದರೆ ಸಾವಿರ ಬಾಗಿಲು. ಅವುಗಳಲ್ಲಿ ಕೆಲವು ಬರೀ ಸುಳ್ಳು ಬಾಗಿಲು!"
+  ],
+  [
+   "🚂",
+   "Darjeeling",
+   "दार्जिलिंग",
+   "ಡಾರ್ಜಿಲಿಂಗ್",
+   "The little train to Darjeeling has climbed the hills since 1881. Ghum, on the way, is India's highest railway station, at 2,258 metres. Look out for Kangchenjunga!",
+   "दार्जिलिंग की छोटी रेल 1881 से पहाड़ चढ़ रही है। रास्ते का घूम स्टेशन 2,258 मीटर पर भारत का सबसे ऊँचा रेलवे स्टेशन है। कंचनजंगा को ढूँढ़ना!",
+   "ಡಾರ್ಜಿಲಿಂಗಿನ ಪುಟ್ಟ ರೈಲು 1881ರಿಂದ ಬೆಟ್ಟ ಹತ್ತುತ್ತಿದೆ. ದಾರಿಯ ಘೂಮ್ 2,258 ಮೀಟರ್ ಎತ್ತರದ, ಭಾರತದ ಅತಿ ಎತ್ತರದ ರೈಲು ನಿಲ್ದಾಣ. ಕಾಂಚನಜುಂಗಾ ಕಾಣುತ್ತದಾ ನೋಡಿ!"
+  ],
+  [
+   "🦏",
+   "Jaldapara",
+   "जलदापाड़ा",
+   "ಜಲದಾಪಾರಾ",
+   "In the tall grass by the Torsa river live one-horned rhinos, more than anywhere else in India except Kaziranga. Jaldapara is now a national park.",
+   "तोरसा नदी के पास ऊँची घास में एक सींग वाले गैंडे रहते हैं, भारत में काज़ीरंगा के बाद सबसे ज़्यादा यहीं। जलदापाड़ा अब राष्ट्रीय उद्यान है।",
+   "ತೋರ್ಸಾ ನದಿಯ ಬಳಿಯ ಎತ್ತರದ ಹುಲ್ಲಿನಲ್ಲಿ ಒಂದು ಕೊಂಬಿನ ಘೇಂಡಾಮೃಗಗಳಿವೆ; ಭಾರತದಲ್ಲಿ ಕಾಜಿರಂಗಾ ಬಿಟ್ಟರೆ ಇಲ್ಲೇ ಹೆಚ್ಚು. ಜಲದಾಪಾರಾ ಈಗ ರಾಷ್ಟ್ರೀಯ ಉದ್ಯಾನ."
+  ],
+  [
+   "🧵",
+   "Bolpur · Kantha",
+   "बोलपुर · कांथा",
+   "ಬೋಲ್‌ಪುರ್ · ಕಾಂತಾ",
+   "Santiniketan in Bolpur is where Rabindranath Tagore began his school in 1901. It is a World Heritage Site. In the villages around it, women stitch kantha.",
+   "बोलपुर का शांतिनिकेतन वह जगह है जहाँ रवींद्रनाथ ठाकुर ने 1901 में अपना विद्यालय शुरू किया। यह विश्व धरोहर है। आसपास के गाँवों में महिलाएँ कांथा काढ़ती हैं।",
+   "ಬೋಲ್‌ಪುರದ ಶಾಂತಿನಿಕೇತನದಲ್ಲಿ ರವೀಂದ್ರನಾಥ ಠಾಗೋರ್ 1901ರಲ್ಲಿ ತಮ್ಮ ಶಾಲೆ ಶುರು ಮಾಡಿದರು. ಇದು ವಿಶ್ವ ಪರಂಪರೆಯ ತಾಣ. ಸುತ್ತಲಿನ ಹಳ್ಳಿಗಳಲ್ಲಿ ಹೆಂಗಸರು ಕಾಂತಾ ಹೊಲಿಯುತ್ತಾರೆ."
+  ]
+ ],
+ "ploc": [
+  [
+   23.2867,
+   86.1156
+  ],
+  [
+   23.0708,
+   87.3191
+  ],
+  [
+   21.63,
+   87.51
+  ],
+  [
+   21.838,
+   88.8852
+  ],
+  [
+   22.585,
+   88.347
+  ],
+  [
+   22.5448,
+   88.3426
+  ],
+  [
+   22.655,
+   88.3578
+  ],
+  [
+   23.4,
+   88.5
+  ],
+  [
+   24.1864,
+   88.2687
+  ],
+  [
+   27.041,
+   88.263
+  ],
+  [
+   26.6909,
+   89.2763
+  ],
+  [
+   23.68,
+   87.68
+  ]
+ ],
+ "xtra": [
+  {
+   "ty": 100,
+   "la": 22.5608,
+   "lo": 88.2868,
+   "n": [
+    "The Great Banyan",
+    "विशाल बरगद",
+    "ಮಹಾ ಆಲದ ಮರ"
+   ],
+   "f": [
+    "It looks like a forest, but it is one tree! This banyan near Howrah is at least 250 years old and stands on more than 3,700 hanging roots.",
+    "यह जंगल जैसा दिखता है, पर है एक ही पेड़! हावड़ा के पास का यह बरगद कम से कम 250 साल पुराना है और 3,700 से ज़्यादा लटकती जड़ों पर खड़ा है।",
+    "ನೋಡಿದರೆ ಕಾಡಿನಂತಿದೆ, ಆದರೆ ಇದು ಒಂದೇ ಮರ! ಹೌರಾ ಬಳಿಯ ಈ ಆಲಕ್ಕೆ ಕನಿಷ್ಠ 250 ವರ್ಷ; 3,700ಕ್ಕೂ ಹೆಚ್ಚು ಬಿಳಲುಗಳ ಮೇಲೆ ನಿಂತಿದೆ."
+   ]
+  },
+  {
+   "ty": 101,
+   "la": 22.6325,
+   "lo": 88.3564,
+   "n": [
+    "Belur Math",
+    "बेलूर मठ",
+    "ಬೇಲೂರು ಮಠ"
+   ],
+   "f": [
+    "Swami Vivekananda started this peaceful place by the Hooghly. Look at its temple from different sides: it can seem like a temple, a mosque or a church.",
+    "स्वामी विवेकानंद ने हुगली के किनारे यह शांत जगह शुरू की। इसके मंदिर को अलग-अलग ओर से देखो: कभी मंदिर, कभी मस्जिद, कभी गिरजाघर जैसा लगता है।",
+    "ಹೂಗ್ಲಿಯ ದಂಡೆಯ ಈ ಶಾಂತ ಜಾಗವನ್ನು ಶುರು ಮಾಡಿದವರು ಸ್ವಾಮಿ ವಿವೇಕಾನಂದರು. ಬೇರೆ ಬೇರೆ ಕಡೆಯಿಂದ ನೋಡಿದರೆ ಇದು ದೇವಾಲಯ, ಮಸೀದಿ, ಚರ್ಚಿನಂತೆ ಕಾಣುತ್ತದೆ."
+   ]
+  },
+  {
+   "ty": 102,
+   "la": 26.3269,
+   "lo": 89.4386,
+   "n": [
+    "Cooch Behar Palace",
+    "कूचबिहार राजमहल",
+    "ಕೂಚ್ ಬಿಹಾರ್ ಅರಮನೆ"
+   ],
+   "f": [
+    "Maharaja Nripendra Narayan built this long red brick palace in 1887, in the style of old Italy. Its halls are now a museum.",
+    "महाराजा नृपेंद्र नारायण ने 1887 में पुराने इटली की शैली में लाल ईंटों का यह लंबा महल बनवाया। इसके कक्ष अब संग्रहालय हैं।",
+    "ಮಹಾರಾಜ ನೃಪೇಂದ್ರ ನಾರಾಯಣ್ 1887ರಲ್ಲಿ ಹಳೆಯ ಇಟಲಿಯ ಶೈಲಿಯಲ್ಲಿ ಈ ಉದ್ದದ ಕೆಂಪು ಇಟ್ಟಿಗೆಯ ಅರಮನೆ ಕಟ್ಟಿಸಿದರು. ಈಗ ಇದು ವಸ್ತುಸಂಗ್ರಹಾಲಯ."
+   ]
+  },
+  {
+   "ty": 103,
+   "la": 24.8803,
+   "lo": 88.125,
+   "n": [
+    "Gour",
+    "गौड़",
+    "ಗೌಡ್"
+   ],
+   "f": [
+    "About 600 years ago Gour was a great capital city. You can still walk through its huge brick gateway, Dakhil Darwaza.",
+    "लगभग 600 साल पहले गौड़ एक बड़ी राजधानी था। ईंटों के विशाल द्वार दाख़िल दरवाज़े से आज भी गुज़र सकते हैं।",
+    "ಸುಮಾರು 600 ವರ್ಷಗಳ ಹಿಂದೆ ಗೌಡ್ ದೊಡ್ಡ ರಾಜಧಾನಿಯಾಗಿತ್ತು. ದಾಖಿಲ್ ದರ್ವಾಜಾ ಎಂಬ ಇಟ್ಟಿಗೆಯ ದೈತ್ಯ ಹೆಬ್ಬಾಗಿಲಿನ ಒಳಗೆ ಇಂದಿಗೂ ನಡೆದು ಹೋಗಬಹುದು."
+   ]
+  },
+  {
+   "ty": 104,
+   "la": 22.9189,
+   "lo": 88.3989,
+   "n": [
+    "Bandel Church",
+    "बंडेल चर्च",
+    "ಬಂಡೆಲ್ ಚರ್ಚು"
+   ],
+   "f": [
+    "Bandel Church was founded in 1599 and is one of the oldest in Bengal. A ship's mast stands in front of it, a thank-you gift from a captain saved from a storm.",
+    "बंडेल चर्च 1599 में बना और बंगाल के सबसे पुराने गिरजाघरों में है। सामने जहाज़ का एक मस्तूल खड़ा है, तूफ़ान से बचे एक कप्तान का धन्यवाद।",
+    "1599ರಲ್ಲಿ ಶುರುವಾದ ಈ ಚರ್ಚು ಬಂಗಾಳದ ಅತಿ ಹಳೆಯ ಚರ್ಚುಗಳಲ್ಲಿ ಒಂದು. ಎದುರಿಗೆ ಹಡಗಿನ ಒಂದು ಹಾಯಿಕಂಬವಿದೆ; ಬಿರುಗಾಳಿಯಿಂದ ಪಾರಾದ ಕಪ್ತಾನರ ಕೃತಜ್ಞತೆಯ ಕಾಣಿಕೆ."
+   ]
+  },
+  {
+   "ty": 105,
+   "la": 27.1058,
+   "lo": 88.0017,
+   "n": [
+    "Sandakphu",
+    "संदकफू",
+    "ಸಂದಕ್‌ಫು"
+   ],
+   "f": [
+    "Sandakphu, 3,636 metres high, is the top of West Bengal. On a clear morning you can see both Everest and Kangchenjunga from here.",
+    "3,636 मीटर ऊँचा संदकफू पश्चिम बंगाल की सबसे ऊँची जगह है। साफ़ सुबह यहाँ से एवरेस्ट और कंचनजंगा दोनों दिखते हैं।",
+    "3,636 ಮೀಟರ್ ಎತ್ತರದ ಸಂದಕ್‌ಫು ಪಶ್ಚಿಮ ಬಂಗಾಳದ ಅತಿ ಎತ್ತರದ ಜಾಗ. ಮೋಡವಿಲ್ಲದ ಬೆಳಿಗ್ಗೆ ಇಲ್ಲಿಂದ ಎವರೆಸ್ಟ್, ಕಾಂಚನಜುಂಗಾ ಎರಡೂ ಕಾಣುತ್ತವೆ."
+   ]
+  }
+ ],
+ "visit": "https://wbtourism.gov.in",
+ "spec": [
+  [
+   0,
+   22.585,
+   88.347
+  ],
+  [
+   1,
+   21.838,
+   88.8852
+  ],
+  [
+   2,
+   22.603,
+   88.365
+  ],
+  [
+   3,
+   22.964,
+   87.17
+  ],
+  [
+   4,
+   22.5448,
+   88.3426
+  ],
+  [
+   5,
+   26.88,
+   88.28
+  ],
+  [
+   6,
+   27.041,
+   88.263
+  ],
+  [
+   7,
+   22.655,
+   88.3578
+  ],
+  [
+   8,
+   23.68,
+   87.68
+  ],
+  [
+   9,
+   23.2046,
+   86.0314
+  ],
+  [
+   10,
+   23.23,
+   87.07
+  ],
+  [
+   11,
+   24.6,
+   88.0
+  ]
+ ],
+ "peek": {
+  "en": "A tiger that swims, a train small enough to hug, and a quilt made of old sarees and new stories",
+  "hi": "तैरने वाला बाघ, गले लगाने जितनी छोटी रेल, और पुरानी साड़ियों और नई कहानियों की रज़ाई",
+  "kn": "ಈಜುವ ಹುಲಿ, ಅಪ್ಪಿಕೊಳ್ಳುವಷ್ಟು ಪುಟ್ಟ ರೈಲು, ಹಳೆಯ ಸೀರೆ ಮತ್ತು ಹೊಸ ಕಥೆಗಳ ಕೌದಿ"
+ },
+ "mapcol": "#a01c2e",
+ "landc": [
+  "#e0f0d6",
+  "#9fcf9a"
+ ],
+ "rland": [
+  "#8fd0ec",
+  "#fdf3e1",
+  "#6fb35c",
+  "#3f8a3f",
+  "palm"
+ ],
+ "colpal": [
+  "#c0202f",
+  "#fff8ea",
+  "#1f5fa8",
+  "#f2c53d",
+  "#2e8b57",
+  "#e5762d",
+  "#222",
+  "#8a4a2b",
+  "#59b6c4",
+  "#c9a66b",
+  "#7c5ba6",
+  "#f0a3b0"
+ ],
+ "ground": {
+  "g": [
+   "#256b38",
+   "#55a04c",
+   "#a6d582"
+  ],
+  "soil": "#c08a5c",
+  "f": [
+   "#7cc04e",
+   "#b9d95f",
+   "#e5cf5a",
+   "#58a65a"
+  ],
+  "trees": "palm broad bamboo",
+  "hill": "#6f9a7a",
+  "wall": [
+   "#f7ecd4",
+   "#e6b58a",
+   "#f2d16b"
+  ],
+  "roof": [
+   "#a9854f",
+   "#b24a34"
+  ],
+  "kind": "river"
+ },
+ "fact": [
+  [
+   "Howrah Bridge is also called Rabindra Setu, after the poet Tagore. It is 705 metres long and has no pillar in the river.",
+   "हावड़ा ब्रिज को कवि ठाकुर के नाम पर रवींद्र सेतु भी कहते हैं। यह 705 मीटर लंबा है और नदी में इसका एक भी खंभा नहीं।",
+   "ಕವಿ ಠಾಗೋರ್ ಹೆಸರಿನಲ್ಲಿ ಹೌರಾ ಸೇತುವೆಗೆ ರವೀಂದ್ರ ಸೇತು ಎಂದೂ ಹೆಸರು. 705 ಮೀಟರ್ ಉದ್ದ; ಆದರೂ ನದಿಯೊಳಗೆ ಒಂದು ಕಂಬವೂ ಇಲ್ಲ."
+  ],
+  [
+   "The tigers of the Sundarbans are strong swimmers. They cross wide salty rivers from one island to the next.",
+   "सुंदरबन के बाघ बढ़िया तैराक हैं। वे एक टापू से दूसरे तक चौड़ी, खारी नदियाँ तैरकर पार कर लेते हैं।",
+   "ಸುಂದರಬನದ ಹುಲಿಗಳು ಒಳ್ಳೆಯ ಈಜುಗಾರರು. ಅಗಲವಾದ ಉಪ್ಪುನೀರಿನ ನದಿ ದಾಟಿ ಒಂದು ದ್ವೀಪದಿಂದ ಇನ್ನೊಂದಕ್ಕೆ ಹೋಗುತ್ತವೆ."
+  ],
+  [
+   "A rosogolla is a soft ball of fresh chhena boiled in sugar syrup. Take a small bite, or the syrup runs down your chin!",
+   "रसगुल्ला ताज़े छेने की नरम गोली है, जो चाशनी में पकती है। छोटा कौर लो, नहीं तो रस ठुड्डी तक बहेगा!",
+   "ರಸಗುಲ್ಲ ಅಂದರೆ ಹಾಲು ಒಡೆದು ಮಾಡಿದ ಛೇನಾದ ಮೆತ್ತನೆಯ ಉಂಡೆ, ಸಕ್ಕರೆ ಪಾಕದಲ್ಲಿ ಬೆಂದದ್ದು. ಸ್ವಲ್ಪ ಸ್ವಲ್ಪ ಕಚ್ಚಿ, ಇಲ್ಲದಿದ್ದರೆ ರಸ ಗಲ್ಲಕ್ಕೆ ಇಳಿಯುತ್ತದೆ!"
+  ],
+  [
+   "Potters of Panchmura village in Bankura make these long-necked clay horses. They have become a symbol of Indian handicrafts.",
+   "बाँकुड़ा के पाँचमुड़ा गाँव के कुम्हार लंबी गर्दन वाले ये मिट्टी के घोड़े बनाते हैं। ये भारतीय हस्तशिल्प की पहचान बन गए हैं।",
+   "ಬಾಂಕುರಾದ ಪಾಂಚ್‌ಮುಡಾ ಹಳ್ಳಿಯ ಕುಂಬಾರರು ಈ ಉದ್ದ ಕುತ್ತಿಗೆಯ ಮಣ್ಣಿನ ಕುದುರೆ ಮಾಡುತ್ತಾರೆ. ಇದು ಭಾರತದ ಕರಕುಶಲ ಕಲೆಯ ಗುರುತಾಗಿದೆ."
+  ],
+  [
+   "The marble of the Victoria Memorial came from Makrana in Rajasthan, the same place that gave marble for the Taj Mahal.",
+   "विक्टोरिया मेमोरियल का संगमरमर राजस्थान के मकराना से आया, वहीं से जहाँ से ताज महल का आया था।",
+   "ವಿಕ್ಟೋರಿಯಾ ಸ್ಮಾರಕದ ಅಮೃತಶಿಲೆ ಬಂದದ್ದು ರಾಜಸ್ಥಾನದ ಮಕ್ರಾನಾದಿಂದ. ತಾಜ್ ಮಹಲಿನ ಅಮೃತಶಿಲೆಯೂ ಅಲ್ಲಿಂದಲೇ ಬಂತು."
+  ],
+  [
+   "The rails of the toy train are only 2 feet apart. It loops, zigzags and puffs past shops so close you could buy a banana.",
+   "खिलौना रेल की पटरियों के बीच बस 2 फ़ुट की दूरी है। यह घूमती, मुड़ती, दुकानों के इतने पास से गुज़रती है कि केला ख़रीद लो।",
+   "ಈ ಪುಟ್ಟ ರೈಲಿನ ಹಳಿಗಳ ನಡುವೆ ಎರಡೇ ಅಡಿ ಅಂತರ. ಸುತ್ತಿ, ಬಳುಕಿ, ಬಾಳೆಹಣ್ಣು ಕೊಳ್ಳುವಷ್ಟು ಹತ್ತಿರದಲ್ಲಿ ಅಂಗಡಿಗಳನ್ನು ದಾಟುತ್ತದೆ."
+  ],
+  [
+   "Darjeeling tea was the first product in India to get a GI tag. Good tasters say it smells of grapes and flowers.",
+   "दार्जिलिंग चाय भारत की पहली चीज़ थी जिसे जीआई टैग मिला। चाय परखने वाले कहते हैं कि इसमें अंगूर और फूलों की महक है।",
+   "ಭಾರತದಲ್ಲಿ ಮೊದಲು ಜಿಐ ಗುರುತು ಸಿಕ್ಕಿದ್ದು ಡಾರ್ಜಿಲಿಂಗ್ ಚಹಾಕ್ಕೆ. ಇದಕ್ಕೆ ದ್ರಾಕ್ಷಿ, ಹೂವಿನ ಪರಿಮಳವಿದೆ ಎಂದು ರುಚಿ ಬಲ್ಲವರು ಹೇಳುತ್ತಾರೆ."
+  ],
+  [
+   "Count the spires of Dakshineswar temple: there are nine. Boats bring visitors right to its river steps.",
+   "दक्षिणेश्वर मंदिर के शिखर गिनो: पूरे नौ हैं। नावें लोगों को सीधे इसके घाट तक ले आती हैं।",
+   "ದಕ್ಷಿಣೇಶ್ವರ ದೇವಾಲಯದ ಶಿಖರಗಳನ್ನು ಎಣಿಸಿ: ಒಂಬತ್ತು. ದೋಣಿಗಳು ಜನರನ್ನು ನೇರವಾಗಿ ಇದರ ನದಿ ಮೆಟ್ಟಿಲಿಗೇ ತರುತ್ತವೆ."
+  ],
+  [
+   "Grandmothers laid old sarees one on top of another and stitched them together. That is kantha: soft, warm and full of pictures.",
+   "दादी-नानी पुरानी साड़ियों को एक के ऊपर एक रखकर सिल देती थीं। वही है कांथा: नरम, गर्म और चित्रों से भरा।",
+   "ಅಜ್ಜಿಯರು ಹಳೆಯ ಸೀರೆಗಳನ್ನು ಒಂದರ ಮೇಲೊಂದು ಇಟ್ಟು ಹೊಲಿಯುತ್ತಿದ್ದರು, ನಮ್ಮ ಕೌದಿಯಂತೆ. ಅದೇ ಕಾಂತಾ: ಮೆತ್ತಗೆ, ಬೆಚ್ಚಗೆ, ತುಂಬ ಚಿತ್ರಗಳು."
+  ],
+  [
+   "Purulia's Chhau masks wear huge crowns of beads and foil. The dancers leap and spin in the air with them on!",
+   "पुरुलिया के छऊ मुखौटों पर मोती और पन्नी के विशाल मुकुट होते हैं। नर्तक इन्हें पहनकर हवा में उछलते और घूमते हैं!",
+   "ಪುರುಲಿಯಾದ ಛೌ ಮುಖವಾಡಕ್ಕೆ ಮಣಿ, ಮಿಂಚು ಹಾಳೆಯ ದೊಡ್ಡ ಕಿರೀಟ. ಕುಣಿಯುವವರು ಅದನ್ನು ತೊಟ್ಟೇ ಗಾಳಿಯಲ್ಲಿ ನೆಗೆದು ಸುತ್ತುತ್ತಾರೆ!"
+  ],
+  [
+   "When the dhak begins, Durga Puja has come. The drummers, called dhakis, decorate their drums with feathers.",
+   "ढाक बजा यानी दुर्गा पूजा आ गई। ढाक बजाने वाले ढाकी अपने ढाक को पंखों से सजाते हैं।",
+   "ಢಾಕ್ ಸದ್ದು ಕೇಳಿತು ಅಂದರೆ ದುರ್ಗಾಪೂಜೆ ಬಂತು. ಇದನ್ನು ಬಾರಿಸುವ ಢಾಕಿಗಳು ಡೋಲಿಗೆ ಗರಿಗಳ ಅಲಂಕಾರ ಮಾಡುತ್ತಾರೆ."
+  ],
+  [
+   "The white-throated kingfisher is the state bird. It sits very still, then flashes down like a blue spark.",
+   "सफ़ेद गले वाला किलकिला राज्य पक्षी है। यह चुपचाप बैठा रहता है, फिर नीली चिंगारी जैसा झपटता है।",
+   "ಬಿಳಿ ಕತ್ತಿನ ಮಿಂಚುಳ್ಳಿ ಇಲ್ಲಿನ ರಾಜ್ಯ ಪಕ್ಷಿ. ಅಲುಗಾಡದೆ ಕೂತಿದ್ದು, ನೀಲಿ ಮಿಂಚಿನಂತೆ ಥಟ್ಟನೆ ಎರಗುತ್ತದೆ."
+  ],
+  [
+   "Vidyasagar Setu opened in 1992. It hangs from 121 steel cables, spread out like the strings of a giant harp.",
+   "विद्यासागर सेतु 1992 में खुला। यह स्टील के 121 तारों से टँगा है, जो विशाल वीणा के तारों जैसे फैले हैं।",
+   "ವಿದ್ಯಾಸಾಗರ ಸೇತುವೆ 1992ರಲ್ಲಿ ತೆರೆಯಿತು. ದೈತ್ಯ ವೀಣೆಯ ತಂತಿಗಳಂತೆ ಹರಡಿದ 121 ಉಕ್ಕಿನ ಹಗ್ಗಗಳಿಂದ ಇದು ತೂಗುತ್ತಿದೆ."
+  ],
+  [
+   "The fishing cat is the state animal. Most cats hate water, but this one dives in for its dinner.",
+   "मछुआरी बिल्ली राज्य पशु है। ज़्यादातर बिल्लियाँ पानी से भागती हैं, पर यह अपने खाने के लिए डुबकी लगाती है।",
+   "ಮೀನು ಹಿಡಿಯುವ ಈ ಕಾಡುಬೆಕ್ಕು ರಾಜ್ಯ ಪ್ರಾಣಿ. ಬೆಕ್ಕುಗಳಿಗೆ ನೀರೆಂದರೆ ಆಗದು; ಆದರೆ ಇದು ಊಟಕ್ಕಾಗಿ ನೀರಿಗೇ ಧುಮುಕುತ್ತದೆ."
+  ],
+  [
+   "Pantua is fried until it is deep brown, then soaked in syrup. It is like a gulab jamun that grew up in Bengal.",
+   "पांतुआ गहरा भूरा होने तक तला जाता है, फिर चाशनी में डूबता है। समझो बंगाल में पला गुलाब जामुन।",
+   "ಪಾಂತುವಾವನ್ನು ಗಾಢ ಕಂದು ಬಣ್ಣಕ್ಕೆ ಕರಿದು ಪಾಕದಲ್ಲಿ ನೆನೆಸುತ್ತಾರೆ. ಬಂಗಾಳದಲ್ಲಿ ಬೆಳೆದ ಗುಲಾಬ್ ಜಾಮೂನು ಅನ್ನಬಹುದು."
+  ],
+  [
+   "The same potters who make the Bankura horse also make elephants. Each part is turned on the wheel, then joined.",
+   "बाँकुड़ा का घोड़ा बनाने वाले कुम्हार ही हाथी भी बनाते हैं। हर हिस्सा चाक पर बनता है, फिर जोड़ा जाता है।",
+   "ಬಾಂಕುರಾ ಕುದುರೆ ಮಾಡುವ ಕುಂಬಾರರೇ ಈ ಆನೆಯನ್ನೂ ಮಾಡುತ್ತಾರೆ. ಒಂದೊಂದು ಭಾಗವನ್ನೂ ತಿಗರಿಯ ಮೇಲೆ ಮಾಡಿ, ಆಮೇಲೆ ಜೋಡಿಸುತ್ತಾರೆ."
+  ],
+  [
+   "From outside, you cannot tell which doors of Hazarduari are real. The Nawab's palace is now a museum with a grand chandelier.",
+   "बाहर से पता ही नहीं चलता कि हज़ारदुआरी का कौन सा दरवाज़ा असली है। नवाब का यह महल अब संग्रहालय है, जिसमें शानदार झाड़फ़ानूस है।",
+   "ಹಜಾರ್‌ದುವಾರಿಯ ಯಾವ ಬಾಗಿಲು ನಿಜ, ಯಾವುದು ಸುಳ್ಳು ಎಂದು ಹೊರಗಿನಿಂದ ತಿಳಿಯುವುದೇ ಇಲ್ಲ. ನವಾಬರ ಈ ಅರಮನೆ ಈಗ ವಸ್ತುಸಂಗ್ರಹಾಲಯ; ಒಳಗೆ ಭವ್ಯವಾದ ತೂಗುದೀಪವಿದೆ."
+  ],
+  [
+   "Kolkata's first trams were pulled by horses in 1873. Electric ones came in 1902. Ting ting, step aside!",
+   "कोलकाता की पहली ट्रामें 1873 में घोड़े खींचते थे। बिजली वाली 1902 में आईं। टिंग टिंग, रास्ता दो!",
+   "ಕೋಲ್ಕತ್ತದ ಮೊದಲ ಟ್ರಾಮ್‌ಗಳನ್ನು 1873ರಲ್ಲಿ ಕುದುರೆಗಳು ಎಳೆಯುತ್ತಿದ್ದವು. ವಿದ್ಯುತ್ ಟ್ರಾಮ್ ಬಂದದ್ದು 1902ರಲ್ಲಿ. ಟಿಣ್ ಟಿಣ್, ದಾರಿ ಬಿಡಿ!"
+  ],
+  [
+   "Tea in a little clay bhar tastes of rain on dry earth. When you are done, the cup goes back to being soil.",
+   "मिट्टी के छोटे भाँड़ की चाय में सूखी मिट्टी पर पड़ी बारिश की महक होती है। पीने के बाद प्याला फिर मिट्टी बन जाता है।",
+   "ಪುಟ್ಟ ಮಣ್ಣಿನ ಕುಡಿಕೆಯ ಚಹಾಕ್ಕೆ ಮೊದಲ ಮಳೆಯ ಮಣ್ಣಿನ ಘಮ. ಕುಡಿದ ಮೇಲೆ ಕುಡಿಕೆ ಮತ್ತೆ ಮಣ್ಣಾಗುತ್ತದೆ."
+  ],
+  [
+   "This Bishnupur temple from about 1655 looks like two village huts holding hands, all made of brick.",
+   "बिष्णुपुर का यह मंदिर लगभग 1655 का है। ऐसा लगता है जैसे गाँव की दो झोपड़ियाँ हाथ थामे खड़ी हों, पर सब ईंट का है।",
+   "ಸುಮಾರು 1655ರ ಈ ಬಿಷ್ಣುಪುರದ ದೇವಾಲಯ ಕೈ ಹಿಡಿದು ನಿಂತ ಎರಡು ಹಳ್ಳಿ ಗುಡಿಸಲಿನಂತಿದೆ. ಆದರೆ ಪೂರ್ತಿ ಇಟ್ಟಿಗೆಯದು."
+  ],
+  [
+   "Madur mats are woven from a soft reed that grows in wet fields. They stay cool, so they are perfect for a summer nap.",
+   "मादुर चटाई गीले खेतों में उगने वाली नरम घास से बुनी जाती है। यह ठंडी रहती है, इसलिए गर्मी की झपकी के लिए बढ़िया है।",
+   "ಮಾದುರ್ ಚಾಪೆ ನೇಯುವುದು ಜೌಗು ಹೊಲದಲ್ಲಿ ಬೆಳೆಯುವ ಮೆತ್ತನೆಯ ಹುಲ್ಲಿನಿಂದ. ತಂಪಾಗಿರುವುದರಿಂದ ಬೇಸಿಗೆಯ ನಿದ್ದೆಗೆ ಹೇಳಿ ಮಾಡಿಸಿದ್ದು."
+  ],
+  [
+   "In Kushmandi, mask makers carve funny old faces, tigers and birds from one block of wood for village dances.",
+   "कुशमंडी में कलाकार गाँव के नाच के लिए लकड़ी के एक ही टुकड़े से हँसते बूढ़े चेहरे, बाघ और पक्षी तराशते हैं।",
+   "ಕುಶ್‌ಮಂಡಿಯಲ್ಲಿ ಹಳ್ಳಿಯ ಕುಣಿತಕ್ಕಾಗಿ ಒಂದೇ ಮರದ ತುಂಡಿನಲ್ಲಿ ತಮಾಷೆಯ ಮುದಿ ಮುಖ, ಹುಲಿ, ಹಕ್ಕಿಗಳನ್ನು ಕೆತ್ತುತ್ತಾರೆ."
+  ],
+  [
+   "The khol has a clay body, big on one side and small on the other. It keeps the beat for kirtan singing.",
+   "खोल का शरीर मिट्टी का होता है, एक सिरा बड़ा, दूसरा छोटा। यह कीर्तन में ताल देता है।",
+   "ಖೋಲ್ ವಾದ್ಯಕ್ಕೆ ಮಣ್ಣಿನ ಮೈ; ಒಂದು ಬದಿ ದೊಡ್ಡದು, ಇನ್ನೊಂದು ಚಿಕ್ಕದು. ಕೀರ್ತನೆ ಹಾಡುವಾಗ ತಾಳ ಕೊಡುವುದು ಇದೇ."
+  ],
+  [
+   "The pied kingfisher can hang in the air like a tiny helicopter, staring at the water, and then, plop!",
+   "चितकबरा किलकिला नन्हे हेलिकॉप्टर जैसा हवा में ठहरकर पानी को घूरता है, और फिर, छपाक!",
+   "ಈ ಮಿಂಚುಳ್ಳಿ ಪುಟ್ಟ ಹೆಲಿಕಾಪ್ಟರಿನಂತೆ ಗಾಳಿಯಲ್ಲೇ ನಿಂತು ನೀರನ್ನು ದಿಟ್ಟಿಸುತ್ತದೆ, ಆಮೇಲೆ ಬುಳುಕ್!"
+  ],
+  [
+   "Mishti doi is sweet curd set in a clay pot. The pot drinks up the water, so the curd turns thick.",
+   "मिष्टी दोई मिट्टी की हाँड़ी में जमाया मीठा दही है। हाँड़ी पानी सोख लेती है, इसलिए दही गाढ़ा होता है।",
+   "ಮಿಷ್ಟಿ ದೋಯಿ ಅಂದರೆ ಮಣ್ಣಿನ ಕುಡಿಕೆಯಲ್ಲಿ ಹೆಪ್ಪು ಹಾಕಿದ ಸಿಹಿ ಮೊಸರು. ಕುಡಿಕೆ ನೀರು ಹೀರುವುದರಿಂದ ಮೊಸರು ಗಟ್ಟಿಯಾಗುತ್ತದೆ."
+  ],
+  [
+   "Sandesh also means a message. Once, people sent this sweet along with their news.",
+   "संदेश का मतलब ख़बर भी है। कभी लोग अपनी ख़बर के साथ यह मिठाई भेजा करते थे।",
+   "ಸಂದೇಶ್ ಅಂದರೆ ಸುದ್ದಿ ಎಂದೂ ಅರ್ಥ. ಹಿಂದೆ ಜನ ಸುದ್ದಿಯ ಜೊತೆ ಈ ಸಿಹಿಯನ್ನೂ ಕಳಿಸುತ್ತಿದ್ದರು."
+  ],
+  [
+   "Shake, shake, shake! Puffed rice, onion, peanuts, chilli and mustard oil jump in a tin and land in a paper cone.",
+   "हिलाओ, हिलाओ! मुरमुरे, प्याज़, मूँगफली, मिर्च और सरसों का तेल डिब्बे में उछलते हैं और काग़ज़ के ठोंगे में आ जाते हैं।",
+   "ಕುಲುಕು, ಕುಲುಕು! ಮಂಡಕ್ಕಿ, ಈರುಳ್ಳಿ, ಕಡಲೆಕಾಯಿ, ಮೆಣಸಿನಕಾಯಿ, ಸಾಸಿವೆ ಎಣ್ಣೆ ಡಬ್ಬಿಯಲ್ಲಿ ಕುಣಿದು ಕಾಗದದ ಪೊಟ್ಟಣ ಸೇರುತ್ತವೆ."
+  ],
+  [
+   "Phuchka is Kolkata's pani puri, filled with spicy potato and sour tamarind water. Open wide, one bite!",
+   "फुचका कोलकाता की पानी पूरी है, तीखे आलू और खट्टे इमली के पानी से भरी। मुँह पूरा खोलो, एक ही बार में!",
+   "ಫುಚ್ಕಾ ಅಂದರೆ ಕೋಲ್ಕತ್ತದ ಪಾನಿಪೂರಿ. ಒಳಗೆ ಖಾರದ ಆಲೂಗಡ್ಡೆ, ಹುಳಿ ಹುಣಸೆ ನೀರು. ಬಾಯಿ ದೊಡ್ಡದಾಗಿ ತೆರೆಯಿರಿ, ಒಂದೇ ತುತ್ತು!"
+  ],
+  [
+   "Luchi is a puri made of white flour, soft and pale as the moon. On Sunday mornings it meets spicy potatoes.",
+   "लुची मैदे की पूरी है, चाँद जैसी नरम और उजली। रविवार की सुबह यह मसालेदार आलू के साथ मिलती है।",
+   "ಲುಚಿ ಅಂದರೆ ಮೈದಾ ಪೂರಿ; ಚಂದ್ರನಂತೆ ಬಿಳುಪು, ಮೆತ್ತಗೆ. ಭಾನುವಾರ ಬೆಳಿಗ್ಗೆ ಖಾರದ ಆಲೂಗಡ್ಡೆಯ ಜೊತೆ ಬೇಕೇ ಬೇಕು."
+  ],
+  [
+   "In winter, sap drips from date palms into clay pots all night. By morning it is boiled into smoky golden jaggery.",
+   "सर्दियों में खजूर के पेड़ों से रात भर रस मटकों में टपकता है। सुबह उसे उबालकर सोंधा सुनहरा गुड़ बनता है।",
+   "ಚಳಿಗಾಲದಲ್ಲಿ ಈಚಲು ಮರದ ರಸ ರಾತ್ರಿಯಿಡೀ ಮಡಕೆಗೆ ತೊಟ್ಟಿಕ್ಕುತ್ತದೆ. ಬೆಳಿಗ್ಗೆ ಅದನ್ನು ಕಾಯಿಸಿದರೆ ಘಮಘಮ ಹೊಂಬಣ್ಣದ ಬೆಲ್ಲ."
+  ],
+  [
+   "Joynagar's moa is a winter ball of popped fragrant rice and date palm jaggery. It has a GI tag.",
+   "जयनगर का मोआ सर्दियों का लड्डू है, ख़ुशबूदार धान की खील और खजूर के गुड़ का। इसे जीआई टैग मिला है।",
+   "ಜಯನಗರದ ಮೋವಾ ಚಳಿಗಾಲದ ಉಂಡೆ; ಪರಿಮಳದ ಭತ್ತದ ಅರಳು, ಈಚಲ ಬೆಲ್ಲದಿಂದ ಮಾಡಿದ್ದು. ಇದಕ್ಕೆ ಜಿಐ ಗುರುತು ಇದೆ."
+  ],
+  [
+   "The border of a Baluchari saree is a storybook in silk. Look for kings, horses and people from old tales.",
+   "बालूचरी साड़ी का पल्लू रेशम की कहानी की किताब है। उसमें राजा, घोड़े और पुरानी कथाओं के लोग ढूँढ़ो।",
+   "ಬಾಲೂಚರಿ ಸೀರೆಯ ಸೆರಗು ರೇಷ್ಮೆಯಲ್ಲಿ ನೇಯ್ದ ಕಥೆ ಪುಸ್ತಕ. ರಾಜರು, ಕುದುರೆಗಳು, ಹಳೆಯ ಕಥೆಯ ಜನರನ್ನು ಅದರಲ್ಲಿ ಹುಡುಕಿ."
+  ],
+  [
+   "One string is enough for a Baul singer. With an ektara they walk from village to village singing about love.",
+   "बाउल गायक के लिए एक ही तार काफ़ी है। एकतारा लेकर वे गाँव-गाँव प्रेम के गीत गाते घूमते हैं।",
+   "ಬಾವುಲ್ ಹಾಡುಗಾರರಿಗೆ ಒಂದೇ ತಂತಿ ಸಾಕು. ಏಕತಾರಿ ಹಿಡಿದು ಪ್ರೀತಿಯ ಹಾಡು ಹಾಡುತ್ತಾ ಊರಿಂದ ಊರಿಗೆ ನಡೆಯುತ್ತಾರೆ."
+  ],
+  [
+   "A Bengali bridegroom wears this tall white crown. It is carved from shola, a water plant as light as foam.",
+   "बंगाली दूल्हा यह ऊँचा सफ़ेद मुकुट पहनता है। यह शोला से बनता है, पानी का एक पौधा जो झाग जैसा हल्का होता है।",
+   "ಬಂಗಾಳಿ ಮದುಮಗ ಈ ಎತ್ತರದ ಬಿಳಿ ಕಿರೀಟ ತೊಡುತ್ತಾನೆ. ನೊರೆಯಷ್ಟು ಹಗುರವಾದ ಶೋಲಾ ಎಂಬ ನೀರುಗಿಡದಿಂದ ಇದನ್ನು ಕೆತ್ತುತ್ತಾರೆ."
+  ],
+  [
+   "Ghurni's clay dolls show real people: a fruit seller, a drummer, a sleepy grandfather. Even the wrinkles are there.",
+   "घूर्णी की मिट्टी की गुड़ियाँ असली लोगों जैसी हैं: फल वाला, ढोल वाला, ऊँघते दादाजी। झुर्रियाँ तक दिखती हैं।",
+   "ಘೂರ್ಣಿಯ ಮಣ್ಣಿನ ಬೊಂಬೆಗಳು ನಿಜವಾದ ಜನರಂತೆಯೇ: ಹಣ್ಣು ಮಾರುವವರು, ಡೋಲು ಬಾರಿಸುವವರು, ತೂಕಡಿಸುವ ತಾತ. ಸುಕ್ಕುಗಳೂ ಕಾಣುತ್ತವೆ."
+  ],
+  [
+   "Round, yellow and a little old-fashioned, the Ambassador taxi is a friend that every Kolkata family remembers.",
+   "गोल, पीली और थोड़ी पुराने ज़माने की, एंबेसडर टैक्सी कोलकाता के हर परिवार की यादों में है।",
+   "ದುಂಡು, ಹಳದಿ, ಸ್ವಲ್ಪ ಹಳೆಯ ಕಾಲದ್ದು: ಅಂಬಾಸಿಡರ್ ಟ್ಯಾಕ್ಸಿ ಕೋಲ್ಕತ್ತದ ಪ್ರತಿ ಮನೆಯ ನೆನಪಿನಲ್ಲೂ ಇದೆ."
+  ],
+  [
+   "In Naya village, patua artists paint stories with colours from leaves, flowers and soot. Then they sing the scroll.",
+   "नया गाँव के पटुआ कलाकार पत्तों, फूलों और काजल के रंगों से कहानियाँ बनाते हैं। फिर उस पट को गाकर सुनाते हैं।",
+   "ನಯಾ ಹಳ್ಳಿಯ ಪಟುವಾ ಕಲಾವಿದರು ಎಲೆ, ಹೂವು, ಮಸಿಯ ಬಣ್ಣಗಳಿಂದ ಕಥೆ ಬಿಡಿಸುತ್ತಾರೆ. ಆಮೇಲೆ ಆ ಸುರುಳಿಯನ್ನು ಹಾಡಿ ಹೇಳುತ್ತಾರೆ."
+  ],
+  [
+   "A rhino's thick skin folds like armour. It eats grass, loves mud baths and can run much faster than you think.",
+   "गैंडे की मोटी खाल कवच जैसी मुड़ी होती है। यह घास खाता है, कीचड़ में नहाता है और सोच से कहीं तेज़ दौड़ता है।",
+   "ಘೇಂಡಾಮೃಗದ ದಪ್ಪ ಚರ್ಮ ಕವಚದಂತೆ ಮಡಿಕೆ ಮಡಿಕೆ. ಹುಲ್ಲು ತಿನ್ನುತ್ತದೆ, ಕೆಸರಿನ ಸ್ನಾನ ಇಷ್ಟ; ನಾವು ಅಂದುಕೊಂಡದ್ದಕ್ಕಿಂತ ಜೋರಾಗಿ ಓಡುತ್ತದೆ."
+  ],
+  [
+   "Shiuli, the state flower, opens at night and falls at dawn. A white carpet under the tree means autumn is here.",
+   "राज्य पुष्प शिउली रात में खिलता है और भोर में झर जाता है। पेड़ के नीचे सफ़ेद क़ालीन यानी शरद आ गया।",
+   "ರಾಜ್ಯ ಪುಷ್ಪ ಪಾರಿಜಾತ ರಾತ್ರಿ ಅರಳಿ ಮುಂಜಾನೆ ಉದುರುತ್ತದೆ. ಮರದ ಕೆಳಗೆ ಬಿಳಿ ಹೂವಿನ ಹಾಸು ಕಂಡರೆ ಶರತ್ಕಾಲ ಬಂತು."
+  ],
+  [
+   "The saltwater crocodile is the biggest reptile in the world. In the Sundarbans it suns itself on the mud banks.",
+   "खारे पानी का मगर दुनिया का सबसे बड़ा सरीसृप है। सुंदरबन में यह कीचड़ के किनारों पर धूप सेंकता है।",
+   "ಹಾವು, ಹಲ್ಲಿ, ಮೊಸಳೆಗಳ ಗುಂಪಿನಲ್ಲಿ ಜಗತ್ತಿನಲ್ಲೇ ದೊಡ್ಡದು ಇದು. ಸುಂದರಬನದ ಕೆಸರು ದಂಡೆಯಲ್ಲಿ ಬಿಸಿಲು ಕಾಯಿಸುತ್ತದೆ."
+  ],
+  [
+   "Bengal has so many rivers that a boat is like a family cart. The round mat roof keeps off sun and rain.",
+   "बंगाल में इतनी नदियाँ हैं कि नाव घर की गाड़ी जैसी है। चटाई की गोल छत धूप और बारिश से बचाती है।",
+   "ಬಂಗಾಳದಲ್ಲಿ ಎಷ್ಟು ನದಿಗಳೆಂದರೆ ದೋಣಿಯೇ ಮನೆಯ ಗಾಡಿ. ಚಾಪೆಯ ಬಾಗಿದ ಛಾವಣಿ ಬಿಸಿಲು, ಮಳೆ ತಡೆಯುತ್ತದೆ."
+  ],
+  [
+   "St Paul's Cathedral opened in 1847. After an earthquake in 1934, it was given the tall square tower it has today.",
+   "सेंट पॉल कैथेड्रल 1847 में खुला। 1934 के भूकंप के बाद इसे आज वाली ऊँची चौकोर मीनार मिली।",
+   "ಈ ಚರ್ಚು 1847ರಲ್ಲಿ ತೆರೆಯಿತು. 1934ರ ಭೂಕಂಪದ ನಂತರ ಇಂದಿನ ಎತ್ತರದ ಚೌಕ ಗೋಪುರ ಕಟ್ಟಿದರು."
+  ],
+  [
+   "Nakhoda means a ship's captain. This red mosque in Kolkata was built like Emperor Akbar's tomb near Agra.",
+   "नाख़ुदा यानी जहाज़ का कप्तान। कोलकाता की यह लाल मस्जिद आगरा के पास बने अकबर के मक़बरे की तरह बनाई गई।",
+   "ನಾಖುದಾ ಅಂದರೆ ಹಡಗಿನ ಕಪ್ತಾನ. ಕೋಲ್ಕತ್ತದ ಈ ಕೆಂಪು ಮಸೀದಿಯನ್ನು ಆಗ್ರಾ ಬಳಿಯ ಅಕ್ಬರ್ ಸಮಾಧಿಯ ಮಾದರಿಯಲ್ಲಿ ಕಟ್ಟಿದ್ದಾರೆ."
+  ],
+  [
+   "White shankha bangles are cut from sea shells and carved by hand. Bengali brides wear them with red ones.",
+   "सफ़ेद शाँखा चूड़ियाँ समुद्री शंख को काटकर हाथ से तराशी जाती हैं। बंगाली दुल्हनें इन्हें लाल चूड़ियों के साथ पहनती हैं।",
+   "ಕಡಲ ಶಂಖವನ್ನು ಕತ್ತರಿಸಿ, ಕೈಯಿಂದ ಕೆತ್ತಿ ಈ ಬಿಳಿ ಬಳೆ ಮಾಡುತ್ತಾರೆ. ಬಂಗಾಳಿ ಮದುಮಗಳು ಕೆಂಪು ಬಳೆಯ ಜೊತೆ ತೊಡುತ್ತಾಳೆ."
+  ]
+ ],
+ "ride": [
+  [
+   [
+    "A Baul singer climbs into the train in a coat of a hundred patches. Every patch was somebody's shirt.",
+    "After the song, Diya gets one loose red thread. \"Pull gently. A song may come out.\""
+   ],
+   [
+    "एक बाउल गायक सौ पैबंदों वाला चोग़ा पहने रेल में चढ़ते हैं। हर पैबंद कभी किसी की क़मीज़ था।",
+    "वे गाते हैं और दीया को एक ढीला लाल धागा देते हैं। \"धीरे से खींचना। शायद गीत निकल आए।\""
+   ],
+   [
+    "ನೂರು ತೇಪೆಗಳ ನಿಲುವಂಗಿ ತೊಟ್ಟ ಬಾವುಲ್ ಹಾಡುಗಾರರೊಬ್ಬರು ರೈಲು ಹತ್ತುತ್ತಾರೆ. ಪ್ರತಿ ತೇಪೆಯೂ ಒಮ್ಮೆ ಯಾರದೋ ಅಂಗಿ.",
+    "ಹಾಡುತ್ತಾ ದಿಯಾಗೆ ಒಂದು ಕೆಂಪು ದಾರ ಕೊಡುತ್ತಾರೆ. \"ಮೆಲ್ಲಗೆ ಎಳೆ. ಒಂದು ಹಾಡು ಬಂದರೂ ಬರಬಹುದು.\""
+   ]
+  ],
+  [
+   [
+    "The bus runs past ponds full of ducks. A weaver aunty is unpicking the border of her oldest saree.",
+    "\"The cloth is tired, but its colours are not.\" She winds the blue thread round Diya's finger."
+   ],
+   [
+    "बस बत्तखों से भरे तालाबों के पास से गुज़रती है। एक बुनकर चाची अपनी सबसे पुरानी साड़ी का पाड़ उधेड़ रही हैं।",
+    "\"कपड़ा थक गया है, पर रंग नहीं थके।\" वे नीला धागा दीया की उँगली पर लपेट देती हैं।"
+   ],
+   [
+    "ಬಾತುಕೋಳಿ ತುಂಬಿದ ಕೊಳಗಳ ಪಕ್ಕ ಬಸ್ಸು ಸಾಗುತ್ತದೆ. ನೇಯ್ಗೆಯ ಚಿಕ್ಕಮ್ಮ ತಮ್ಮ ಹಳೆಯ ಸೀರೆಯ ಅಂಚು ಬಿಚ್ಚುತ್ತಿದ್ದಾರೆ.",
+    "\"ಬಟ್ಟೆಗೆ ಸುಸ್ತಾಗಿದೆ, ಬಣ್ಣಕ್ಕಲ್ಲ.\" ನೀಲಿ ದಾರವನ್ನು ದಿಯಾಳ ಬೆರಳಿಗೆ ಸುತ್ತುತ್ತಾರೆ."
+   ]
+  ],
+  [
+   [
+    "Sand is everywhere: in shoes, in pockets, in the sandwich!",
+    "A fisherman wipes Diya's face with a soft old towel, then looks at it. \"Full of holes. You keep it. It knows the sea.\""
+   ],
+   [
+    "हर जगह रेत है: जूतों में, जेब में, सैंडविच में भी!",
+    "एक मछुआरे चाचा अपने नरम पुराने गमछे से दीया का मुँह पोंछते हैं, फिर उसे देखते हैं। \"छेद ही छेद। तुम रख लो। यह समुद्र को जानता है।\""
+   ],
+   [
+    "ಎಲ್ಲೆಲ್ಲೂ ಮರಳು: ಚಪ್ಪಲಿಯಲ್ಲಿ, ಜೇಬಿನಲ್ಲಿ, ತಿಂಡಿಯಲ್ಲೂ!",
+    "ಮೀನುಗಾರರೊಬ್ಬರು ತಮ್ಮ ಮೆತ್ತನೆಯ ಹಳೆಯ ವಸ್ತ್ರದಿಂದ ದಿಯಾಳ ಮುಖ ಒರೆಸಿ ಅದನ್ನೇ ನೋಡುತ್ತಾರೆ. \"ತುಂಬ ತೂತು. ನೀನೇ ಇಟ್ಟುಕೋ. ಇದಕ್ಕೆ ಕಡಲು ಗೊತ್ತು.\""
+   ]
+  ],
+  [
+   [
+    "\"Did you see the tiger?\" asks the jeep driver. \"No,\" says Diya, \"but I saw its footprints, and they were looking at me.\"",
+    "A honey gatherer laughs and finds her a thread, yellow as honey."
+   ],
+   [
+    "\"बाघ दिखा?\" जीप वाले पूछते हैं। \"नहीं,\" दीया कहती है, \"पर उसके पैरों के निशान दिखे, और वे मुझे देख रहे थे।\"",
+    "शहद बटोरने वाले एक चाचा हँसते हैं और उसे शहद जैसा पीला धागा देते हैं।"
+   ],
+   [
+    "\"ಹುಲಿ ಕಂಡಿತಾ?\" ಎಂದು ಜೀಪಿನವರು ಕೇಳುತ್ತಾರೆ. \"ಇಲ್ಲ, ಹೆಜ್ಜೆ ಗುರುತು ಕಂಡಿತು. ಅದೇ ನನ್ನನ್ನು ನೋಡುತ್ತಿತ್ತು\" ಎನ್ನುತ್ತಾಳೆ ದಿಯಾ.",
+    "ಜೇನು ಕೀಳುವವರೊಬ್ಬರು ನಕ್ಕು, ಜೇನಿನಷ್ಟೇ ಹಳದಿಯ ದಾರವೊಂದನ್ನು ಅವಳಿಗೆ ಕೊಡುತ್ತಾರೆ."
+   ]
+  ],
+  [
+   [
+    "Horns, bells, baskets, umbrellas! The auto crosses the great bridge as slowly as an ant.",
+    "Diya does not mind. She is drawing the bridge in her notebook, one criss-cross at a time."
+   ],
+   [
+    "हॉर्न, घंटियाँ, टोकरियाँ, छाते! ऑटो चींटी की चाल से बड़ा पुल पार करता है।",
+    "दीया को कोई जल्दी नहीं। वह कॉपी में पुल बना रही है, एक-एक आड़ी-तिरछी रेखा।"
+   ],
+   [
+    "ಹಾರ್ನು, ಗಂಟೆ, ಬುಟ್ಟಿ, ಕೊಡೆ! ರಿಕ್ಷಾ ಇರುವೆಯಷ್ಟು ನಿಧಾನವಾಗಿ ದೊಡ್ಡ ಸೇತುವೆ ದಾಟುತ್ತದೆ.",
+    "ದಿಯಾಗೆ ಬೇಸರವೇ ಇಲ್ಲ. ಪುಸ್ತಕದಲ್ಲಿ ಸೇತುವೆ ಬಿಡಿಸುತ್ತಿದ್ದಾಳೆ, ಒಂದೊಂದೇ ಅಡ್ಡ ಗೆರೆ."
+   ]
+  ],
+  [
+   [
+    "On the ferry the wind steals a white saree drying on the rail. Diya jumps and catches it!",
+    "\"It was my mother's,\" says an old lady, and tears off a piece, soft as milk. \"Now it can travel too.\""
+   ],
+   [
+    "नाव की रेलिंग पर सूखती सफ़ेद साड़ी हवा उड़ा ले जाती है। दीया उछलकर पकड़ लेती है!",
+    "\"यह मेरी माँ की थी,\" एक बुज़ुर्ग महिला कहती हैं और दूध जैसा नरम एक टुकड़ा फाड़कर देती हैं। \"अब यह भी घूमेगी।\""
+   ],
+   [
+    "ದೋಣಿಯ ಕಟಕಟೆಯಲ್ಲಿ ಒಣಗುತ್ತಿದ್ದ ಬಿಳಿ ಸೀರೆಯನ್ನು ಗಾಳಿ ಹಾರಿಸುತ್ತದೆ. ದಿಯಾ ನೆಗೆದು ಹಿಡಿಯುತ್ತಾಳೆ!",
+    "\"ಇದು ನಮ್ಮ ಅಮ್ಮನದು\" ಎಂದು ವಯಸ್ಸಾದ ಮಹಿಳೆಯೊಬ್ಬರು ಹಾಲಿನಷ್ಟು ಮೆತ್ತನೆಯ ತುಂಡೊಂದನ್ನು ಹರಿದು ಕೊಡುತ್ತಾರೆ. \"ಇನ್ನು ಇದೂ ಊರು ಸುತ್ತಲಿ.\""
+   ]
+  ],
+  [
+   [
+    "\"Needles, combs, jokes!\" sings the seller in the train. \"How much is a joke?\" \"One smile.\"",
+    "Diya pays with a very big one. A needle comes along for free."
+   ],
+   [
+    "\"सुई, कंघी, चुटकुले!\" रेल में फेरीवाले गाते हैं। \"चुटकुला कितने का?\" \"एक मुस्कान का।\"",
+    "दीया बहुत बड़ी मुस्कान देती है। वे साथ में एक सुई मुफ़्त दे देते हैं।"
+   ],
+   [
+    "\"ಸೂಜಿ, ಬಾಚಣಿಗೆ, ತಮಾಷೆ!\" ಎಂದು ರೈಲಿನಲ್ಲಿ ಮಾರುವವರು ಹಾಡುತ್ತಾರೆ. \"ತಮಾಷೆಗೆ ಎಷ್ಟು?\" \"ಒಂದು ನಗು.\"",
+    "ದಿಯಾ ದೊಡ್ಡ ನಗುವನ್ನೇ ಕೊಡುತ್ತಾಳೆ. ಅವರು ಜೊತೆಗೆ ಒಂದು ಸೂಜಿ ಉಚಿತ ಕೊಡುತ್ತಾರೆ."
+   ]
+  ],
+  [
+   [
+    "A clay grandfather sits beside Diya in the bus, packed in straw. People offer him their seat!",
+    "The doll maker wraps the last arm and hands Diya the spare rag. \"Fifty brushes were wiped on it.\""
+   ],
+   [
+    "बस में दीया के पास पुआल में लिपटे मिट्टी के दादाजी बैठे हैं। लोग उन्हें अपनी सीट देने लगते हैं!",
+    "गुड़िया बनाने वाली मौसी आख़िरी हाथ लपेटकर बचा कपड़ा दीया को देती हैं। \"इस पर पचास कूचियाँ पोंछी हैं।\""
+   ],
+   [
+    "ಬಸ್ಸಿನಲ್ಲಿ ದಿಯಾಳ ಪಕ್ಕ ಹುಲ್ಲಿನಲ್ಲಿ ಸುತ್ತಿದ ಮಣ್ಣಿನ ತಾತ ಕೂತಿದ್ದಾರೆ. ಜನ ಅವರಿಗೆ ಸೀಟು ಬಿಟ್ಟುಕೊಡುತ್ತಾರೆ!",
+    "ಬೊಂಬೆ ಮಾಡುವ ಚಿಕ್ಕಮ್ಮ ಉಳಿದ ಬಟ್ಟೆಯನ್ನು ದಿಯಾಗೆ ಕೊಡುತ್ತಾರೆ. \"ಇದರಲ್ಲಿ ಐವತ್ತು ಕುಂಚ ಒರೆಸಿದ್ದೇನೆ.\""
+   ]
+  ],
+  [
+   [
+    "A big train, then a very small one. Into a tunnel of trees, out, round a loop, in again.",
+    "\"In and out, in and out,\" says Diya. \"The train is doing a running stitch on the mountain!\""
+   ],
+   [
+    "पहले बड़ी रेल, फिर बहुत छोटी। पेड़ों की सुरंग के अंदर, बाहर, एक घेरा, फिर अंदर।",
+    "\"अंदर-बाहर, अंदर-बाहर,\" दीया कहती है। \"रेल तो पहाड़ पर टाँके लगा रही है!\""
+   ],
+   [
+    "ಮೊದಲು ದೊಡ್ಡ ರೈಲು, ಆಮೇಲೆ ತುಂಬಾ ಪುಟ್ಟದು. ಮರಗಳ ಸುರಂಗದ ಒಳಗೆ, ಹೊರಗೆ, ಒಂದು ಸುತ್ತು, ಮತ್ತೆ ಒಳಗೆ.",
+    "\"ಒಳಗೆ, ಹೊರಗೆ, ಒಳಗೆ, ಹೊರಗೆ\" ಎನ್ನುತ್ತಾಳೆ ದಿಯಾ. \"ರೈಲು ಬೆಟ್ಟಕ್ಕೇ ಹೊಲಿಗೆ ಹಾಕುತ್ತಿದೆ!\""
+   ]
+  ],
+  [
+   [
+    "The jeep winds down through tea gardens, green on green on green. Mist sits in the back seat.",
+    "A tea picker pulls a green thread from an old shawl. \"So you remember the smell.\""
+   ],
+   [
+    "जीप चाय बाग़ानों के बीच उतरती है, हरे पर हरा, फिर और हरा। पिछली सीट पर कोहरा बैठा है।",
+    "चाय चुनने वाली एक दीदी अपनी शॉल से हरा धागा खींचकर देती हैं। \"ताकि यह महक याद रहे।\""
+   ],
+   [
+    "ಜೀಪು ಚಹಾ ತೋಟಗಳ ನಡುವೆ ಇಳಿಯುತ್ತದೆ; ಹಸಿರಿನ ಮೇಲೆ ಹಸಿರು, ಮತ್ತೂ ಹಸಿರು. ಹಿಂದಿನ ಸೀಟಿನಲ್ಲಿ ಮಂಜು ಕೂತಿದೆ.",
+    "ಚಹಾ ಎಲೆ ಕೀಳುವ ಅಕ್ಕ ತಮ್ಮ ಶಾಲಿನಿಂದ ಹಸಿರು ದಾರ ಎಳೆದು ಕೊಡುತ್ತಾರೆ. \"ಈ ಪರಿಮಳ ನೆನಪಿರಲಿ ಅಂತ.\""
+   ]
+  ],
+  [
+   [
+    "All night the train hums. Diya lays the cloths one on another: towel, saree, painter's rag.",
+    "Red, blue, yellow and green threads sleep beside her needle. In the morning there will be stories to sew."
+   ],
+   [
+    "रात भर रेल गुनगुनाती है। दीया कपड़े एक के ऊपर एक रखती है: गमछा, साड़ी, रंगों वाला कपड़ा।",
+    "लाल, नीला, पीला और हरा धागा सुई के पास सो रहे हैं। सुबह कहानियाँ सिलनी हैं।"
+   ],
+   [
+    "ರಾತ್ರಿಯಿಡೀ ರೈಲು ಗುನುಗುತ್ತದೆ. ದಿಯಾ ಬಟ್ಟೆಗಳನ್ನು ಒಂದರ ಮೇಲೊಂದು ಇಡುತ್ತಾಳೆ: ಮೀನುಗಾರರ ವಸ್ತ್ರ, ಸೀರೆಯ ತುಂಡು, ಕುಂಚ ಒರೆಸಿದ ಬಟ್ಟೆ.",
+    "ಕೆಂಪು, ನೀಲಿ, ಹಳದಿ, ಹಸಿರು ದಾರಗಳು ಸೂಜಿಯ ಪಕ್ಕ ಮಲಗಿವೆ. ಬೆಳಗಾದರೆ ಕಥೆ ಹೊಲಿಯುವ ಕೆಲಸ."
+   ]
+  ]
+ ]
+}

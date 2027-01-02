@@ -1,9 +1,9 @@
 # Match Journey build log (daily run)
 
 Game: match-journey/index.html (+ img/, sw.js). Live: worldofwondersstudio.com/match-journey/
-Order still to build: la hp uk up br jh wb sk as ar nl mn mz tr ml od cg mp tg ap py tn kl ld an
+Order still to build: as ar nl mn mz tr ml od cg mp tg ap py tn kl ld an
 **2 Jan 2027, evening: the texts of ALL these states are written and read twice, their maps and pictures are being made by the task "Upgrade the World of Wonders web games", which puts them live in batches. The daily run has nothing to write or draw: leave these states alone and only check that the live game opens.**
-Playable: ka ga mh dd gj rj hr dl ch pb jk. Art ready but hidden: br od ap py tn kl ld (they stay hidden until every state before them on ROUTE is built).
+Playable: ka ga mh dd gj rj hr dl ch pb jk la hp uk up br jh wb sk. Art ready but hidden: br od ap py tn kl ld (they stay hidden until every state before them on ROUTE is built).
 
 ## Status by state
 | State | Text (facts, stops, 3 languages) | Art | Map (MAPL/GEO/map webp) | Wired into index.html | Tested | Live |
@@ -13,6 +13,14 @@ Playable: ka ga mh dd gj rj hr dl ch pb jk. Art ready but hidden: br od ap py tn
 | ch Chandigarh | DONE 2 Jan 2027 (wip/ch/content.py) | DONE 2 Jan 2027 | DONE 2 Jan 2027 | DONE 2 Jan 2027 | DONE 2 Jan 2027 | 2 Jan 2027 |
 | pb Punjab | DONE 2 Jan 2027 (wip/pb/content.json) | DONE | DONE | DONE | DONE | 2 Jan 2027 |
 | jk Jammu and Kashmir | DONE 2 Jan 2027 (wip/jk/content.json) | DONE | DONE | DONE | DONE | 2 Jan 2027 |
+| la Ladakh | DONE (wip/la/content.json) | DONE | DONE | DONE | DONE | 3 Jan 2027 |
+| hp Himachal Pradesh | DONE (wip/hp/content.json) | DONE | DONE | DONE | DONE | 3 Jan 2027 |
+| uk Uttarakhand | DONE (wip/uk/content.json) | DONE | DONE | DONE | DONE | 3 Jan 2027 |
+| up Uttar Pradesh | DONE (wip/up/content.json) | DONE | DONE | DONE | DONE | 3 Jan 2027 |
+| br Bihar | DONE (wip/br/content.json) | DONE | DONE | DONE | DONE | 3 Jan 2027 |
+| jh Jharkhand | DONE (wip/jh/content.json) | DONE | DONE | DONE | DONE | 3 Jan 2027 |
+| wb West Bengal | DONE (wip/wb/content.json) | DONE | DONE | DONE | DONE | 3 Jan 2027 |
+| sk Sikkim | DONE (wip/sk/content.json) | DONE | DONE | DONE | DONE | 3 Jan 2027 |
 
 ## Run log
 - 1 Jan 2027 (run 1): old build tools not on any branch (checked all 12 branches). Mapped the game's data (below).

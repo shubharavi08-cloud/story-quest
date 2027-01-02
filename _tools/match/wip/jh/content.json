@@ -1,0 +1,953 @@
+{
+ "key": "jh",
+ "name": {
+  "en": "Jharkhand",
+  "hi": "झारखंड",
+  "kn": "ಜಾರ್ಖಂಡ್"
+ },
+ "art": {
+  "en": "Sohrai wall painting",
+  "hi": "सोहराय चित्रकला",
+  "kn": "ಸೋಹ್ರಾಯ್ ಗೋಡೆ ಚಿತ್ರ"
+ },
+ "art_style_prompt": "Hazaribagh Sohrai mural: big animals, elephants, bulls, deer and peacocks with bold red and black outlines on a cream mud wall, filled with white dots, lines and combed patterns, leafy trees and birds, natural red ochre, black, white and yellow earth, rough clay texture; real, bright and detailed; no text",
+ "legs": "btbtbjbabjt",
+ "tiles": [
+  "🎨",
+  "🐘",
+  "🐦‍⬛",
+  "🌺",
+  "🫓",
+  "🎭",
+  "🥁",
+  "🚛",
+  "🛕",
+  "📿",
+  "🎻",
+  "🏛️"
+ ],
+ "names": {
+  "en": [
+   "Sohrai painting",
+   "Asian elephant",
+   "Koel",
+   "Palash flower",
+   "Dhuska",
+   "Seraikela Chhau mask",
+   "Mandar drum",
+   "Coal dumper",
+   "Baidyanath temple",
+   "Lac bangles",
+   "Dhodro banam",
+   "Shikharji temple"
+  ],
+  "hi": [
+   "सोहराय चित्र",
+   "हाथी",
+   "कोयल",
+   "पलाश का फूल",
+   "धुस्का",
+   "सरायकेला छऊ मुखौटा",
+   "मांदर",
+   "कोयले का डंपर",
+   "बैद्यनाथ मंदिर",
+   "लाख की चूड़ियाँ",
+   "ढोड्रो बनम",
+   "शिखरजी मंदिर"
+  ],
+  "kn": [
+   "ಸೋಹ್ರಾಯ್ ಚಿತ್ರ",
+   "ಆನೆ",
+   "ಕೋಗಿಲೆ",
+   "ಮುತ್ತುಗದ ಹೂವು",
+   "ಧುಸ್ಕಾ",
+   "ಸರಾಯ್‌ಕೆಲಾ ಮುಖವಾಡ",
+   "ಮಾಂದರ್ ಡೋಲು",
+   "ಕಲ್ಲಿದ್ದಲು ಲಾರಿ",
+   "ಬೈದ್ಯನಾಥ ದೇವಾಲಯ",
+   "ಅರಗಿನ ಬಳೆಗಳು",
+   "ಬನಮ್ ತಂತಿವಾದ್ಯ",
+   "ಶಿಖರ್‌ಜಿ ಮಂದಿರ"
+  ]
+ },
+ "look": [
+  "Khovar painting",
+  "Gaur",
+  "Racket-tailed drongo",
+  "Semal flower",
+  "Chilka roti",
+  "Peacock Chhau mask",
+  "Nagara drum",
+  "Coal wagon",
+  "Maluti temple",
+  "Silver hansuli",
+  "Tirio flute",
+  "Bundu Sun Temple"
+ ],
+ "look_hi": [
+  "खोवर चित्र",
+  "गौर",
+  "भृंगराज",
+  "सेमल का फूल",
+  "छिलका रोटी",
+  "मोर वाला छऊ मुखौटा",
+  "नगाड़ा",
+  "कोयले की मालगाड़ी",
+  "मलूटी का मंदिर",
+  "चाँदी की हँसुली",
+  "तिरियो बाँसुरी",
+  "बुंडू का सूर्य मंदिर"
+ ],
+ "look_kn": [
+  "ಖೋವರ್ ಚಿತ್ರ",
+  "ಕಾಡೆಮ್ಮೆ",
+  "ಭೀಮರಾಜ ಹಕ್ಕಿ",
+  "ಬೂರುಗದ ಹೂವು",
+  "ಛಿಲ್ಕಾ ರೊಟ್ಟಿ",
+  "ನವಿಲು ಮುಖವಾಡ",
+  "ನಗಾರಿ",
+  "ಕಲ್ಲಿದ್ದಲು ಬೋಗಿ",
+  "ಮಲೂಟಿ ದೇವಾಲಯ",
+  "ಬೆಳ್ಳಿಯ ಹಂಸುಲಿ",
+  "ತಿರಿಯೋ ಕೊಳಲು",
+  "ಬುಂಡು ಸೂರ್ಯ ದೇವಾಲಯ"
+ ],
+ "more": [
+  "Rugra mushrooms",
+  "Dal pitha",
+  "Gulgula",
+  "Bamboo shoots",
+  "Jackfruit",
+  "Custard apple",
+  "Mahua flowers",
+  "Kendu fruit",
+  "Tasar cocoons",
+  "Sal leaf plate",
+  "Winnowing tray",
+  "Paitkar scroll",
+  "Red-bordered saree",
+  "Sloth bear",
+  "Pangolin",
+  "Indian wolf",
+  "Fossil leaf",
+  "Christ Church Ranchi",
+  "Palamu Fort gate",
+  "Hockey stick"
+ ],
+ "more_hi": [
+  "रुगड़ा",
+  "दाल पीठा",
+  "गुलगुला",
+  "बाँस की कोंपल",
+  "कटहल",
+  "शरीफ़ा",
+  "महुआ के फूल",
+  "केंदु फल",
+  "तसर के कोये",
+  "साल के पत्ते की पत्तल",
+  "सूप",
+  "पाइतकर चित्रपट",
+  "लाल पाड़ की साड़ी",
+  "भालू",
+  "पैंगोलिन",
+  "भेड़िया",
+  "पत्ते का जीवाश्म",
+  "क्राइस्ट चर्च, राँची",
+  "पलामू क़िले का द्वार",
+  "हॉकी स्टिक"
+ ],
+ "more_kn": [
+  "ರುಗ್ಡಾ ಅಣಬೆ",
+  "ಬೇಳೆ ತುಂಬಿದ ಕಡುಬು",
+  "ಗುಲ್ಗುಲಾ",
+  "ಕಳಲೆ",
+  "ಹಲಸಿನ ಹಣ್ಣು",
+  "ಸೀತಾಫಲ",
+  "ಹಿಪ್ಪೆ ಹೂವು",
+  "ತೂಬರೆ ಹಣ್ಣು",
+  "ಟಸರ್ ರೇಷ್ಮೆಗೂಡು",
+  "ಸಾಲ್ ಎಲೆಯ ತಟ್ಟೆ",
+  "ಬಿದಿರಿನ ಮೊರ",
+  "ಪೈತ್ಕರ್ ಚಿತ್ರಸುರುಳಿ",
+  "ಕೆಂಪು ಅಂಚಿನ ಸೀರೆ",
+  "ಕರಡಿ",
+  "ಚಿಪ್ಪುಹಂದಿ",
+  "ತೋಳ",
+  "ಕಲ್ಲಾದ ಎಲೆ",
+  "ರಾಂಚಿಯ ಕ್ರೈಸ್ಟ್ ಚರ್ಚ್",
+  "ಪಲಾಮು ಕೋಟೆ ಬಾಗಿಲು",
+  "ಹಾಕಿ ಕೋಲು"
+ ],
+ "story": [
+  {
+   "img": "img/match/jh/story_1.jpg",
+   "en": "Ajji's map glows over red earth and low green hills. The train from Bihar stops at Deoghar, and the air smells of milk sweets and wet sal leaves. \"Jharkhand means the land of forests,\" says the sweet seller, and gives Diya a bowl. The bowl is a leaf! Somewhere far away, a drum begins to talk.",
+   "hi": "अज्जी का नक्शा लाल मिट्टी और नीची हरी पहाड़ियों पर चमका। बिहार से आई रेलगाड़ी देवघर में रुकती है, और हवा में पेड़े और भीगे साल के पत्तों की महक है। \"झारखंड यानी जंगलों की धरती,\" मिठाई वाले कहते हैं और दीया को एक दोना देते हैं। दोना तो पत्ते का है! कहीं दूर एक मांदर बोलने लगता है।",
+   "kn": "ಕೆಂಪು ಮಣ್ಣು, ತಗ್ಗಾದ ಹಸಿರು ಬೆಟ್ಟಗಳ ಮೇಲೆ ಅಜ್ಜಿಯ ನಕ್ಷೆ ಹೊಳೆಯಿತು. ಬಿಹಾರದಿಂದ ಬಂದ ರೈಲು ದೇವಘರ್‌ನಲ್ಲಿ ನಿಲ್ಲುತ್ತದೆ; ಗಾಳಿಯಲ್ಲಿ ಹಾಲಿನ ಸಿಹಿ, ಒದ್ದೆ ಎಲೆಗಳ ಪರಿಮಳ. \"ಜಾರ್ಖಂಡ್ ಅಂದರೆ ಕಾಡುಗಳ ನಾಡು\" ಎನ್ನುತ್ತಾ ಮಿಠಾಯಿ ಮಾರುವವರು ದಿಯಾಗೆ ಒಂದು ಬಟ್ಟಲು ಕೊಡುತ್ತಾರೆ. ಅರೆ, ಅದು ಎಲೆಯ ದೊನ್ನೆ! ದೂರದಲ್ಲೆಲ್ಲೋ ಡೋಲೊಂದು ಮಾತನಾಡಲು ಶುರು ಮಾಡುತ್ತದೆ."
+  },
+  {
+   "img": "img/match/jh/story_2.jpg",
+   "at": 6,
+   "en": "Shhh! From the watchtower in Dalma forest, Diya hears a twig snap. First one grey ear comes out of the trees, then a whole family of elephants. The smallest one trips over its own trunk and sits down in the water. Diya laughs without making a sound. The forest guard does too.",
+   "hi": "श्श्श! दलमा जंगल की मचान से दीया को टहनी टूटने की आवाज़ आती है। पहले पेड़ों से एक सलेटी कान निकलता है, फिर हाथियों का पूरा परिवार। सबसे छोटा अपनी ही सूँड़ में उलझकर पानी में बैठ जाता है। दीया बिना आवाज़ किए हँसती है। वनरक्षक भी।",
+   "kn": "ಶ್! ದಲ್ಮಾ ಕಾಡಿನ ಅಟ್ಟಣೆಯ ಮೇಲಿಂದ ದಿಯಾಗೆ ಕಡ್ಡಿ ಮುರಿದ ಸದ್ದು ಕೇಳಿಸುತ್ತದೆ. ಮೊದಲು ಮರಗಳ ನಡುವೆ ಒಂದು ಬೂದು ಕಿವಿ, ಆಮೇಲೆ ಆನೆಗಳ ಇಡೀ ಕುಟುಂಬ. ಎಲ್ಲಕ್ಕಿಂತ ಪುಟ್ಟದು ತನ್ನದೇ ಸೊಂಡಿಲಿಗೆ ಎಡವಿ ನೀರಿನಲ್ಲಿ ಕೂತುಬಿಡುತ್ತದೆ. ದಿಯಾ ಸದ್ದು ಬರದಂತೆ ನಗುತ್ತಾಳೆ. ಅರಣ್ಯ ಕಾವಲುಗಾರರೂ ನಗುತ್ತಾರೆ."
+  },
+  {
+   "img": "img/match/jh/story_3.jpg",
+   "at": 12,
+   "en": "In a village near Hazaribagh, a fresh mud wall is waiting. The Sohrai artist draws one long red line, and it becomes an elephant's back. Diya adds the ear, the tail and a hundred white dots. Now the wall can walk! Ajji's map lights up again, to the east, over a wide river and a silver bridge: West Bengal.",
+   "hi": "हज़ारीबाग़ के पास एक गाँव में मिट्टी की ताज़ी दीवार इंतज़ार कर रही है। सोहराय कलाकार एक लंबी लाल रेखा खींचती हैं, और वह हाथी की पीठ बन जाती है। दीया कान, पूँछ और सौ सफ़ेद बिंदियाँ जोड़ती है। अब तो दीवार चल पड़ेगी! अज्जी का नक्शा फिर जगमगाया, पूरब में, चौड़ी नदी और चाँदी जैसे पुल पर: पश्चिम बंगाल।",
+   "kn": "ಹಜಾರಿಬಾಗ್ ಬಳಿಯ ಹಳ್ಳಿಯಲ್ಲಿ ಹೊಸದಾಗಿ ಸಾರಿಸಿದ ಮಣ್ಣಿನ ಗೋಡೆ ಕಾದಿದೆ. ಸೋಹ್ರಾಯ್ ಕಲಾವಿದೆ ಉದ್ದನೆಯ ಒಂದು ಕೆಂಪು ಗೆರೆ ಎಳೆಯುತ್ತಾರೆ; ಅದು ಆನೆಯ ಬೆನ್ನಾಗುತ್ತದೆ. ದಿಯಾ ಕಿವಿ, ಬಾಲ, ನೂರು ಬಿಳಿ ಚುಕ್ಕಿ ಸೇರಿಸುತ್ತಾಳೆ. ಈಗ ಗೋಡೆಯೇ ನಡೆಯಬಹುದು! ಅಜ್ಜಿಯ ನಕ್ಷೆ ಮತ್ತೆ ಬೆಳಗಿತು, ಪೂರ್ವಕ್ಕೆ, ಅಗಲವಾದ ನದಿ, ಬೆಳ್ಳಿಯಂಥ ಸೇತುವೆಯ ಮೇಲೆ: ಪಶ್ಚಿಮ ಬಂಗಾಳ."
+  }
+ ],
+ "places": [
+  [
+   "🛕",
+   "Deoghar",
+   "देवघर",
+   "ದೇವಘರ್",
+   "Twenty-two temples stand in one big courtyard around Baba Baidyanath's. In the month of Shravan, lakhs of pilgrims walk here barefoot carrying Ganga water.",
+   "बाबा बैद्यनाथ के बड़े आँगन में 22 मंदिर हैं। सावन के महीने में लाखों यात्री गंगाजल लेकर नंगे पाँव यहाँ पैदल आते हैं।",
+   "ಬಾಬಾ ಬೈದ್ಯನಾಥರ ದೊಡ್ಡ ಅಂಗಳದಲ್ಲಿ 22 ದೇವಾಲಯಗಳಿವೆ. ಶ್ರಾವಣ ಮಾಸದಲ್ಲಿ ಲಕ್ಷಾಂತರ ಯಾತ್ರಿಕರು ಗಂಗಾಜಲ ಹೊತ್ತು ಬರಿಗಾಲಲ್ಲಿ ನಡೆದು ಬರುತ್ತಾರೆ."
+  ],
+  [
+   "🍃",
+   "Rajmahal Hills",
+   "राजमहल पहाड़ियाँ",
+   "ರಾಜಮಹಲ್ ಬೆಟ್ಟಗಳು",
+   "These hills were made by lava in the age of the dinosaurs. Between the layers of rock, leaves of very old plants turned to stone, and you can still see them.",
+   "ये पहाड़ियाँ डायनासोर के ज़माने में लावे से बनीं। चट्टान की परतों के बीच बहुत पुराने पौधों के पत्ते पत्थर बन गए, जो आज भी दिखते हैं।",
+   "ಡೈನೋಸಾರ್ ಕಾಲದಲ್ಲಿ ಲಾವಾದಿಂದ ಆದ ಬೆಟ್ಟಗಳಿವು. ಬಂಡೆಯ ಪದರಗಳ ನಡುವೆ ಬಹಳ ಹಳೆಯ ಗಿಡಗಳ ಎಲೆಗಳು ಕಲ್ಲಾಗಿವೆ; ಅವನ್ನು ಇಂದಿಗೂ ನೋಡಬಹುದು."
+  ],
+  [
+   "🧱",
+   "Maluti",
+   "मलूटी",
+   "ಮಲೂಟಿ",
+   "Little Maluti village once had 108 temples. 72 still stand, and their walls are covered with clay pictures of stories and of village life.",
+   "छोटे से मलूटी गाँव में कभी 108 मंदिर थे। 72 आज भी खड़े हैं, और उनकी दीवारों पर मिट्टी में कहानियाँ और गाँव का जीवन उकेरा है।",
+   "ಪುಟ್ಟ ಮಲೂಟಿ ಹಳ್ಳಿಯಲ್ಲಿ ಹಿಂದೆ 108 ದೇವಾಲಯಗಳಿದ್ದವು. 72 ಇಂದಿಗೂ ನಿಂತಿವೆ; ಗೋಡೆಗಳ ತುಂಬ ಕಥೆಗಳು, ಹಳ್ಳಿ ಬದುಕಿನ ಸುಟ್ಟ ಮಣ್ಣಿನ ಚಿತ್ರಗಳು."
+  ],
+  [
+   "🌊",
+   "Maithon Dam",
+   "मैथन बाँध",
+   "ಮೈಥನ್ ಅಣೆಕಟ್ಟು",
+   "Maithon Dam on the Barakar river opened in 1957. Its power station is hidden under the ground! Boats go out to small green islands in the lake.",
+   "बराकर नदी पर मैथन बाँध 1957 में खुला। इसका बिजलीघर ज़मीन के नीचे छिपा है! झील में नावें छोटे हरे टापुओं तक जाती हैं।",
+   "ಬರಾಕರ್ ನದಿಯ ಮೈಥನ್ ಅಣೆಕಟ್ಟು 1957ರಲ್ಲಿ ತೆರೆಯಿತು. ಇದರ ವಿದ್ಯುತ್ ಕೇಂದ್ರ ನೆಲದಡಿ ಅಡಗಿದೆ! ದೋಣಿಗಳು ಸರೋವರದ ಪುಟ್ಟ ಹಸಿರು ದ್ವೀಪಗಳಿಗೆ ಹೋಗುತ್ತವೆ."
+  ],
+  [
+   "⛰️",
+   "Parasnath Hill",
+   "पारसनाथ पहाड़ी",
+   "ಪಾರಸನಾಥ ಬೆಟ್ಟ",
+   "Parasnath, 1,365 metres high, is the tallest hill in Jharkhand. To Jains it is holy Shikharji. Pilgrims walk about 27 kilometres, up, around and down.",
+   "1,365 मीटर ऊँची पारसनाथ झारखंड की सबसे ऊँची पहाड़ी है। जैन इसे पवित्र शिखरजी कहते हैं। यात्री चढ़ने, घूमने और उतरने में लगभग 27 किलोमीटर चलते हैं।",
+   "1,365 ಮೀಟರ್ ಎತ್ತರದ ಪಾರಸನಾಥ ಜಾರ್ಖಂಡಿನ ಅತಿ ಎತ್ತರದ ಬೆಟ್ಟ. ಜೈನರಿಗೆ ಇದು ಪವಿತ್ರ ಶಿಖರ್‌ಜಿ. ಯಾತ್ರಿಕರು ಹತ್ತಿ, ಸುತ್ತಿ, ಇಳಿಯಲು ಸುಮಾರು 27 ಕಿಲೋಮೀಟರ್ ನಡೆಯುತ್ತಾರೆ."
+  ],
+  [
+   "🏭",
+   "Jamshedpur",
+   "जमशेदपुर",
+   "ಜಮ್‌ಶೆಡ್‌ಪುರ್",
+   "India's first big steel works grew up here, and steel was made in 1912. The city's huge Jubilee Park was inspired by Brindavan Gardens near Mysuru.",
+   "भारत का पहला बड़ा इस्पात कारख़ाना यहीं बना, और 1912 में इस्पात निकला। शहर के विशाल जुबिली पार्क की प्रेरणा मैसूरु के पास के वृंदावन गार्डन से मिली।",
+   "ಭಾರತದ ಮೊದಲ ದೊಡ್ಡ ಉಕ್ಕಿನ ಕಾರ್ಖಾನೆ ಬೆಳೆದದ್ದು ಇಲ್ಲಿ; 1912ರಲ್ಲಿ ಉಕ್ಕು ತಯಾರಾಯಿತು. ಇಲ್ಲಿನ ದೊಡ್ಡ ಜುಬಿಲಿ ಉದ್ಯಾನಕ್ಕೆ ನಮ್ಮ ಮೈಸೂರಿನ ಬೃಂದಾವನವೇ ಸ್ಫೂರ್ತಿ."
+  ],
+  [
+   "🐘",
+   "Dalma Sanctuary",
+   "दलमा अभयारण्य",
+   "ದಲ್ಮಾ ಅಭಯಾರಣ್ಯ",
+   "Dalma became a sanctuary in 1975 and is famous for its wild elephants. On hot days whole families come down to the forest pools to drink and splash.",
+   "दलमा 1975 में अभयारण्य बना और अपने जंगली हाथियों के लिए मशहूर है। गर्म दिनों में पूरे परिवार जंगल के तालाबों पर पानी पीने और नहाने आते हैं।",
+   "1975ರಲ್ಲಿ ಅಭಯಾರಣ್ಯವಾದ ದಲ್ಮಾ ಕಾಡಾನೆಗಳಿಗೆ ಹೆಸರುವಾಸಿ. ಬಿಸಿಲಿನ ದಿನ ಆನೆಗಳ ಇಡೀ ಕುಟುಂಬ ಕಾಡಿನ ಕೊಳಕ್ಕೆ ಇಳಿದು ನೀರು ಕುಡಿದು, ಎರಚಾಡುತ್ತದೆ."
+  ],
+  [
+   "🏙️",
+   "Ranchi",
+   "राँची",
+   "ರಾಂಚಿ",
+   "Ranchi is the capital. Jharkhand became a state on 15 November 2000, the birthday of Birsa Munda, the young hero of the forest people.",
+   "राँची राजधानी है। झारखंड 15 नवंबर 2000 को राज्य बना, जंगल के लोगों के युवा नायक बिरसा मुंडा के जन्मदिन पर।",
+   "ರಾಂಚಿ ಇಲ್ಲಿನ ರಾಜಧಾನಿ. ಜಾರ್ಖಂಡ್ ರಾಜ್ಯವಾದದ್ದು 15 ನವೆಂಬರ್ 2000ರಂದು; ಅದು ಕಾಡಿನ ಜನರ ಯುವ ನಾಯಕ ಬಿರ್ಸಾ ಮುಂಡಾ ಅವರ ಹುಟ್ಟುಹಬ್ಬ."
+  ],
+  [
+   "💦",
+   "Hundru Falls",
+   "हुंडरू झरना",
+   "ಹುಂಡ್ರು ಜಲಪಾತ",
+   "The Subarnarekha, the river of the golden line, jumps 98 metres down the rocks here. Hundreds of steps lead to the pool at the bottom.",
+   "सुवर्णरेखा, यानी सोने की रेखा वाली नदी, यहाँ 98 मीटर नीचे छलाँग लगाती है। सैकड़ों सीढ़ियाँ नीचे के कुंड तक ले जाती हैं।",
+   "ಸುವರ್ಣರೇಖಾ, ಅಂದರೆ ಚಿನ್ನದ ಗೆರೆ ಎಂಬ ನದಿ ಇಲ್ಲಿ 98 ಮೀಟರ್ ಕೆಳಗೆ ಧುಮುಕುತ್ತದೆ. ನೂರಾರು ಮೆಟ್ಟಿಲು ಇಳಿದರೆ ತಳದ ಕೊಳ."
+  ],
+  [
+   "🌅",
+   "Netarhat",
+   "नेतरहाट",
+   "ನೇತರ್‌ಹಾಟ್",
+   "Netarhat, the Queen of Chotanagpur, is a cool pine-covered hill town 1,128 metres high. People come to watch the sun rise and set over the valleys.",
+   "छोटानागपुर की रानी नेतरहाट 1,128 मीटर ऊँचा, चीड़ के पेड़ों वाला ठंडा पहाड़ी क़स्बा है। लोग यहाँ घाटियों पर सूरज का उगना और डूबना देखने आते हैं।",
+   "ಛೋಟಾನಾಗಪುರದ ರಾಣಿ ನೇತರ್‌ಹಾಟ್ 1,128 ಮೀಟರ್ ಎತ್ತರದ, ಪೈನ್ ಮರಗಳ ತಂಪಾದ ಊರು. ಕಣಿವೆಗಳ ಮೇಲೆ ಸೂರ್ಯ ಹುಟ್ಟುವುದು, ಮುಳುಗುವುದು ನೋಡಲು ಜನ ಬರುತ್ತಾರೆ."
+  ],
+  [
+   "🐃",
+   "Betla Park",
+   "बेतला पार्क",
+   "ಬೆತ್ಲಾ ಉದ್ಯಾನ",
+   "The name Betla is a riddle! It is made from the first letters of bison, elephant, tiger, leopard and axis, the spotted deer. All of them belong to this forest.",
+   "बेतला नाम एक पहेली है! यह बाइसन, एलिफ़ेंट, टाइगर, लेपर्ड और एक्सिस, यानी चीतल, के पहले अक्षरों से बना है। ये सब इसी जंगल के हैं।",
+   "ಬೆತ್ಲಾ ಎಂಬ ಹೆಸರೇ ಒಂದು ಒಗಟು! ಕಾಡೆಮ್ಮೆ, ಆನೆ, ಹುಲಿ, ಚಿರತೆ, ಚುಕ್ಕೆ ಜಿಂಕೆಗಳ ಇಂಗ್ಲಿಷ್ ಹೆಸರುಗಳ ಮೊದಲ ಅಕ್ಷರ ಸೇರಿಸಿ ಮಾಡಿದ್ದು. ಇವೆಲ್ಲ ಈ ಕಾಡಿನವು."
+  ],
+  [
+   "🎨",
+   "Hazaribagh · Sohrai",
+   "हज़ारीबाग़ · सोहराय",
+   "ಹಜಾರಿಬಾಗ್ · ಸೋಹ್ರಾಯ್",
+   "After Deepavali, in harvest time, village women here paint their mud walls with animals in red, black, white and yellow earth. Sohrai got its GI tag in 2020.",
+   "दीपावली के बाद फ़सल के समय यहाँ गाँव की महिलाएँ मिट्टी की दीवारों पर लाल, काली, सफ़ेद और पीली मिट्टी से जानवर बनाती हैं। 2020 में सोहराय को जीआई टैग मिला।",
+   "ದೀಪಾವಳಿಯ ನಂತರ, ಸುಗ್ಗಿಯ ಸಮಯದಲ್ಲಿ, ಇಲ್ಲಿನ ಹಳ್ಳಿಯ ಹೆಂಗಸರು ಕೆಂಪು, ಕಪ್ಪು, ಬಿಳಿ, ಹಳದಿ ಮಣ್ಣಿನಿಂದ ಗೋಡೆಗಳ ಮೇಲೆ ಪ್ರಾಣಿಗಳನ್ನು ಬಿಡಿಸುತ್ತಾರೆ. 2020ರಲ್ಲಿ ಜಿಐ ಗುರುತು ಸಿಕ್ಕಿತು."
+  ]
+ ],
+ "ploc": [
+  [
+   24.4925,
+   86.7
+  ],
+  [
+   25.132,
+   87.617
+  ],
+  [
+   24.16,
+   87.675
+  ],
+  [
+   23.785,
+   86.81
+  ],
+  [
+   23.961,
+   86.137
+  ],
+  [
+   22.8046,
+   86.2029
+  ],
+  [
+   22.9042,
+   86.2164
+  ],
+  [
+   23.3441,
+   85.3096
+  ],
+  [
+   23.4508,
+   85.666
+  ],
+  [
+   23.4753,
+   84.2672
+  ],
+  [
+   23.887,
+   84.19
+  ],
+  [
+   23.9925,
+   85.3637
+  ]
+ ],
+ "xtra": [
+  {
+   "ty": 100,
+   "la": 23.6,
+   "lo": 85.3,
+   "n": [
+    "Patratu Valley",
+    "पतरातू घाटी",
+    "ಪತ್ರಾತು ಕಣಿವೆ"
+   ],
+   "f": [
+    "The road to Patratu twists down the green hills like a dropped ribbon. At the bottom lies a wide blue lake, held by Patratu Dam.",
+    "पतरातू की सड़क हरी पहाड़ियों से गिरे हुए फीते की तरह बल खाती उतरती है। नीचे पतरातू बाँध की चौड़ी नीली झील है।",
+    "ಪತ್ರಾತುವಿಗೆ ಹೋಗುವ ರಸ್ತೆ ಬಿದ್ದ ರಿಬ್ಬನ್ನಿನಂತೆ ಸುತ್ತಿ ಸುತ್ತಿ ಹಸಿರು ಬೆಟ್ಟ ಇಳಿಯುತ್ತದೆ. ಕೆಳಗೆ ಪತ್ರಾತು ಅಣೆಕಟ್ಟಿನ ವಿಶಾಲ ನೀಲಿ ಸರೋವರ."
+   ]
+  },
+  {
+   "ty": 101,
+   "la": 23.4806,
+   "lo": 84.0194,
+   "n": [
+    "Lodh Falls",
+    "लोध झरना",
+    "ಲೋಧ್ ಜಲಪಾತ"
+   ],
+   "f": [
+    "Lodh, 143 metres high, is the tallest waterfall in Jharkhand. Deep in the forest, you hear its roar long before you see it.",
+    "143 मीटर ऊँचा लोध झारखंड का सबसे ऊँचा झरना है। घने जंगल में इसकी गरज दिखने से बहुत पहले सुनाई देती है।",
+    "143 ಮೀಟರ್ ಎತ್ತರದ ಲೋಧ್ ಜಾರ್ಖಂಡಿನ ಅತಿ ಎತ್ತರದ ಜಲಪಾತ. ದಟ್ಟ ಕಾಡಿನಲ್ಲಿ, ಕಾಣುವ ಎಷ್ಟೋ ಮೊದಲೇ ಅದರ ಭೋರ್ಗರೆತ ಕೇಳಿಸುತ್ತದೆ."
+   ]
+  },
+  {
+   "ty": 102,
+   "la": 23.8069,
+   "lo": 85.3282,
+   "n": [
+    "Isko Rock Art",
+    "इस्को शैलचित्र",
+    "ಇಸ್ಕೋ ಬಂಡೆಚಿತ್ರ"
+   ],
+   "f": [
+    "On a big rock at Isko, people painted deer, frogs, the sun and secret patterns thousands of years ago. They used red, white and black, just like Sohrai today.",
+    "इस्को की एक बड़ी चट्टान पर हज़ारों साल पहले लोगों ने हिरण, मेंढक, सूरज और रहस्यमय नमूने बनाए। लाल, सफ़ेद और काले रंग, जैसे आज का सोहराय।",
+    "ಇಸ್ಕೋದ ದೊಡ್ಡ ಬಂಡೆಯ ಮೇಲೆ ಸಾವಿರಾರು ವರ್ಷಗಳ ಹಿಂದೆ ಜನ ಜಿಂಕೆ, ಕಪ್ಪೆ, ಸೂರ್ಯ, ಗುಟ್ಟಿನ ಚಿತ್ತಾರಗಳನ್ನು ಬಿಡಿಸಿದರು. ಇಂದಿನ ಸೋಹ್ರಾಯ್ ಹಾಗೆಯೇ ಕೆಂಪು, ಬಿಳಿ, ಕಪ್ಪು ಬಣ್ಣ."
+   ]
+  },
+  {
+   "ty": 103,
+   "la": 23.64,
+   "lo": 84.94,
+   "n": [
+    "McCluskieganj",
+    "मैकलुस्कीगंज",
+    "ಮೆಕ್ಲಸ್ಕಿಗಂಜ್"
+   ],
+   "f": [
+    "This quiet village was started in 1933 as a home for Anglo-Indian families. Their old bungalows still stand among mango trees.",
+    "यह शांत गाँव 1933 में एंग्लो-इंडियन परिवारों के घर के रूप में बसा। आम के पेड़ों के बीच उनके पुराने बंगले आज भी हैं।",
+    "ಈ ಶಾಂತ ಹಳ್ಳಿ 1933ರಲ್ಲಿ ಆಂಗ್ಲೋ ಇಂಡಿಯನ್ ಕುಟುಂಬಗಳಿಗಾಗಿ ಶುರುವಾಯಿತು. ಮಾವಿನ ಮರಗಳ ನಡುವೆ ಅವರ ಹಳೆಯ ಬಂಗಲೆಗಳು ಇಂದಿಗೂ ಇವೆ."
+   ]
+  },
+  {
+   "ty": 104,
+   "la": 23.317,
+   "lo": 85.2817,
+   "n": [
+    "Jagannath Temple, Ranchi",
+    "जगन्नाथ मंदिर, राँची",
+    "ಜಗನ್ನಾಥ ದೇವಾಲಯ, ರಾಂಚಿ"
+   ],
+   "f": [
+    "First built on a small hill in 1691, this temple was made to look like the great one at Puri. Every summer it has its own chariot festival.",
+    "1691 में एक छोटी पहाड़ी पर पहली बार बना यह मंदिर पुरी के बड़े मंदिर जैसा बनाया गया। हर साल आषाढ़ में यहाँ भी रथयात्रा निकलती है।",
+    "ಮೊದಲು 1691ರಲ್ಲಿ ಪುಟ್ಟ ಗುಡ್ಡದ ಮೇಲೆ ಕಟ್ಟಿದ ಈ ದೇವಾಲಯ ಪುರಿಯ ದೊಡ್ಡ ದೇವಾಲಯದಂತೆಯೇ ಇದೆ. ಪ್ರತಿ ವರ್ಷ ಇಲ್ಲೂ ರಥೋತ್ಸವ ನಡೆಯುತ್ತದೆ."
+   ]
+  },
+  {
+   "ty": 105,
+   "la": 23.1099,
+   "lo": 84.7837,
+   "n": [
+    "Navratangarh",
+    "नवरत्नगढ़",
+    "ನವರತನ್‌ಗಢ"
+   ],
+   "f": [
+    "The Nagvanshi kings built this five-storey palace nearly 400 years ago. Today its quiet arches and steps stand open to the sky.",
+    "नागवंशी राजाओं ने यह पाँच मंज़िला महल लगभग 400 साल पहले बनवाया। आज इसकी शांत मेहराबें और सीढ़ियाँ खुले आसमान के नीचे हैं।",
+    "ನಾಗವಂಶಿ ರಾಜರು ಸುಮಾರು 400 ವರ್ಷಗಳ ಹಿಂದೆ ಈ ಐದು ಅಂತಸ್ತಿನ ಅರಮನೆ ಕಟ್ಟಿಸಿದರು. ಇಂದು ಅದರ ಕಮಾನು, ಮೆಟ್ಟಿಲುಗಳು ಬಯಲು ಆಕಾಶದಡಿ ಸದ್ದಿಲ್ಲದೆ ನಿಂತಿವೆ."
+   ]
+  }
+ ],
+ "visit": "https://tourism.jharkhand.gov.in",
+ "spec": [
+  [
+   0,
+   23.9925,
+   85.3637
+  ],
+  [
+   1,
+   22.9042,
+   86.2164
+  ],
+  [
+   2,
+   23.37,
+   85.33
+  ],
+  [
+   3,
+   24.04,
+   85.39
+  ],
+  [
+   4,
+   23.3441,
+   85.3096
+  ],
+  [
+   5,
+   22.699,
+   85.93
+  ],
+  [
+   6,
+   23.07,
+   85.28
+  ],
+  [
+   7,
+   23.7957,
+   86.4304
+  ],
+  [
+   8,
+   24.4925,
+   86.7
+  ],
+  [
+   9,
+   23.072,
+   85.279
+  ],
+  [
+   10,
+   24.27,
+   87.25
+  ],
+  [
+   11,
+   23.961,
+   86.137
+  ]
+ ],
+ "peek": {
+  "en": "Elephants at a forest pool, a leaf that turned to stone, and houses where animals walk on the walls",
+  "hi": "जंगल के तालाब पर हाथी, पत्थर बन गया एक पत्ता, और घर जिनकी दीवारों पर जानवर चलते हैं",
+  "kn": "ಕಾಡಿನ ಕೊಳದಲ್ಲಿ ಆನೆಗಳು, ಕಲ್ಲಾದ ಒಂದು ಎಲೆ, ಗೋಡೆಗಳ ಮೇಲೆ ಪ್ರಾಣಿಗಳು ನಡೆಯುವ ಮನೆಗಳು"
+ },
+ "mapcol": "#7a3413",
+ "landc": [
+  "#eedfc4",
+  "#c3cf97"
+ ],
+ "rland": [
+  "#9fd4ea",
+  "#fff1dc",
+  "#7fa95a",
+  "#a8603a",
+  "broad"
+ ],
+ "colpal": [
+  "#b5401f",
+  "#222",
+  "#fff6e3",
+  "#e0a030",
+  "#3f7d3a",
+  "#8a4a25",
+  "#6fa8c9",
+  "#d8622b",
+  "#7c7f86",
+  "#f2cf5b",
+  "#5c2f6b",
+  "#a9c77a"
+ ],
+ "ground": {
+  "g": [
+   "#2f6a2f",
+   "#6b9b45",
+   "#b3cc7c"
+  ],
+  "soil": "#b5623a",
+  "f": [
+   "#9cbf55",
+   "#dcb84f",
+   "#c9854a",
+   "#7fa84c"
+  ],
+  "trees": "broad broad bamboo",
+  "hill": "#7d8f5a",
+  "wall": [
+   "#d99a6c",
+   "#f0dfc0",
+   "#b5734a"
+  ],
+  "roof": [
+   "#a4492a",
+   "#8a5a3a"
+  ],
+  "kind": "forest"
+ },
+ "fact": [
+  [
+   "Sohrai colours come from the ground itself: red, black, white and yellow earth. The white dots are added last.",
+   "सोहराय के रंग ज़मीन से ही मिलते हैं: लाल, काली, सफ़ेद और पीली मिट्टी। सफ़ेद बिंदियाँ सबसे आख़िर में लगती हैं।",
+   "ಸೋಹ್ರಾಯ್ ಬಣ್ಣಗಳು ಸಿಗುವುದು ನೆಲದಿಂದಲೇ: ಕೆಂಪು, ಕಪ್ಪು, ಬಿಳಿ, ಹಳದಿ ಮಣ್ಣು. ಬಿಳಿ ಚುಕ್ಕಿ ಇಡುವುದು ಎಲ್ಲಕ್ಕಿಂತ ಕೊನೆಗೆ."
+  ],
+  [
+   "The elephant is Jharkhand's state animal. A herd is led by a wise grandmother who remembers every water hole.",
+   "हाथी झारखंड का राज्य पशु है। झुंड की अगुवाई एक समझदार दादी हथिनी करती है, जिसे हर तालाब याद रहता है।",
+   "ಆನೆ ಜಾರ್ಖಂಡಿನ ರಾಜ್ಯ ಪ್ರಾಣಿ. ಹಿಂಡನ್ನು ನಡೆಸುವುದು ಒಂದು ಜಾಣ ಅಜ್ಜಿ ಆನೆ; ಅದಕ್ಕೆ ಪ್ರತಿ ನೀರಿನ ಹೊಂಡವೂ ನೆನಪಿರುತ್ತದೆ."
+  ],
+  [
+   "The koel is the state bird. The male is shiny black with red eyes, and its song, koo-oo, means summer is near.",
+   "कोयल राज्य पक्षी है। नर चमकीला काला होता है और आँखें लाल। उसकी कुहू-कुहू यानी गर्मियाँ पास हैं।",
+   "ಕೋಗಿಲೆ ರಾಜ್ಯ ಪಕ್ಷಿ. ಗಂಡು ಮಿರಿಮಿರಿ ಕಪ್ಪು, ಕಣ್ಣು ಕೆಂಪು. ಅದರ ಕುಹೂ ಕುಹೂ ಕೇಳಿದರೆ ಬೇಸಿಗೆ ಹತ್ತಿರ ಬಂತು."
+  ],
+  [
+   "Palash is the state flower. Children soak the orange petals in water to make safe, natural Holi colour.",
+   "पलाश राज्य पुष्प है। इसके नारंगी फूल पानी में भिगोकर होली का सुरक्षित, प्राकृतिक रंग बनता है।",
+   "ಮುತ್ತುಗ ಇಲ್ಲಿನ ರಾಜ್ಯ ಪುಷ್ಪ. ಇದರ ಕಿತ್ತಳೆ ಹೂಗಳನ್ನು ನೀರಿನಲ್ಲಿ ನೆನೆಸಿ ಹೋಳಿಗೆ ಹಾನಿಯಿಲ್ಲದ ಬಣ್ಣ ಮಾಡುತ್ತಾರೆ."
+  ],
+  [
+   "Dhuska is made from ground rice and lentils, fried until it puffs up golden. Eat it with hot potato curry.",
+   "धुस्का पिसे चावल और दाल से बनता है और सुनहरा फूलने तक तला जाता है। इसे गरम आलू की तरी के साथ खाते हैं।",
+   "ಧುಸ್ಕಾ ಮಾಡುವುದು ರುಬ್ಬಿದ ಅಕ್ಕಿ, ಬೇಳೆಯಿಂದ; ಹೊಂಬಣ್ಣಕ್ಕೆ ಉಬ್ಬುವವರೆಗೆ ಕರಿಯುತ್ತಾರೆ. ಬಿಸಿ ಆಲೂಗಡ್ಡೆ ಸಾರಿನ ಜೊತೆ ಸೊಗಸು."
+  ],
+  [
+   "In Seraikela the Chhau mask covers the whole face, so the dancer must tell the story with the body alone.",
+   "सरायकेला में छऊ का मुखौटा पूरा चेहरा ढक लेता है, इसलिए नर्तक को कहानी सिर्फ़ शरीर से कहनी होती है।",
+   "ಸರಾಯ್‌ಕೆಲಾದ ಛೌ ಮುಖವಾಡ ಇಡೀ ಮುಖ ಮುಚ್ಚುತ್ತದೆ. ಹಾಗಾಗಿ ಕುಣಿಯುವವರು ಮೈಯ ಚಲನೆಯಿಂದಲೇ ಕಥೆ ಹೇಳಬೇಕು."
+  ],
+  [
+   "The mandar has a clay body and two voices, one deep and one sharp. When it starts, the whole village wants to dance.",
+   "मांदर का शरीर मिट्टी का होता है और आवाज़ें दो, एक गहरी, एक तीखी। यह बजा तो पूरा गाँव नाचना चाहता है।",
+   "ಮಾಂದರಿಗೆ ಮಣ್ಣಿನ ಮೈ, ಎರಡು ದನಿ: ಒಂದು ಗಂಭೀರ, ಒಂದು ಚೂಪು. ಅದು ಶುರುವಾದರೆ ಇಡೀ ಊರಿಗೆ ಕುಣಿಯುವ ಆಸೆ."
+  ],
+  [
+   "Dumpers in the coal mines are as big as houses. The driver climbs a ladder to reach the seat!",
+   "कोयला खदानों के डंपर घर जितने बड़े होते हैं। चालक को सीट तक सीढ़ी चढ़कर जाना पड़ता है!",
+   "ಕಲ್ಲಿದ್ದಲು ಗಣಿಯ ಈ ಲಾರಿಗಳು ಮನೆಯಷ್ಟು ದೊಡ್ಡವು. ಚಾಲಕರು ಸೀಟಿಗೆ ಏಣಿ ಹತ್ತಿ ಹೋಗಬೇಕು!"
+  ],
+  [
+   "Baidyanath temple in Deoghar is a tall, plain stone tower, 22 metres high, with a shining golden top.",
+   "देवघर का बैद्यनाथ मंदिर 22 मीटर ऊँचा, सादा पत्थर का शिखर है, जिसकी चोटी सोने जैसी चमकती है।",
+   "ದೇವಘರ್‌ನ ಬೈದ್ಯನಾಥ ದೇವಾಲಯ 22 ಮೀಟರ್ ಎತ್ತರದ ಸರಳ ಕಲ್ಲಿನ ಗೋಪುರ; ತುದಿಯಲ್ಲಿ ಹೊಳೆಯುವ ಚಿನ್ನದ ಕಳಶ."
+  ],
+  [
+   "Lac comes from tiny insects that live on forest trees. Warm and soft, it is rolled into bright bangles.",
+   "लाख जंगल के पेड़ों पर रहने वाले नन्हे कीड़ों से मिलती है। गर्म और नरम करके इससे चटक चूड़ियाँ बनती हैं।",
+   "ಅರಗು ಸಿಗುವುದು ಕಾಡಿನ ಮರಗಳ ಮೇಲಿರುವ ಪುಟ್ಟ ಹುಳುಗಳಿಂದ. ಬಿಸಿ ಮಾಡಿ ಮೆತ್ತಗಾದಾಗ ಉರುಳಿಸಿ ಬಣ್ಣದ ಬಳೆ ಮಾಡುತ್ತಾರೆ."
+  ],
+  [
+   "The dhodro banam is a fiddle of the Santhal people, carved from one piece of wood. It sings almost like a human voice.",
+   "ढोड्रो बनम संथाल लोगों का वाद्य है, लकड़ी के एक ही टुकड़े से तराशा हुआ। इसकी आवाज़ इंसान के गाने जैसी लगती है।",
+   "ಇದು ಸಂತಾಲ್ ಜನರ ತಂತಿವಾದ್ಯ; ಒಂದೇ ಮರದ ತುಂಡಿನಲ್ಲಿ ಕೆತ್ತಿದ್ದು. ಇದರ ದನಿ ಮನುಷ್ಯರು ಹಾಡಿದಂತೆಯೇ ಕೇಳಿಸುತ್ತದೆ."
+  ],
+  [
+   "White marble temples shine on top of Parasnath Hill. Jains believe that 20 of their 24 great teachers found peace here.",
+   "पारसनाथ पहाड़ी की चोटी पर सफ़ेद संगमरमर के मंदिर चमकते हैं। जैन मानते हैं कि उनके 24 में से 20 महान गुरुओं को यहीं मोक्ष मिला।",
+   "ಪಾರಸನಾಥ ಬೆಟ್ಟದ ತುದಿಯಲ್ಲಿ ಬಿಳಿ ಅಮೃತಶಿಲೆಯ ಮಂದಿರಗಳು ಹೊಳೆಯುತ್ತವೆ. 24 ತೀರ್ಥಂಕರರಲ್ಲಿ 20 ಮಂದಿಗೆ ಮೋಕ್ಷ ಸಿಕ್ಕಿದ್ದು ಇಲ್ಲೇ ಎಂದು ಜೈನರು ನಂಬುತ್ತಾರೆ."
+  ],
+  [
+   "Khovar is painted for weddings. White clay goes over black, and a comb scratches the picture out. Scritch, scratch!",
+   "खोवर शादी के लिए बनता है। काली मिट्टी पर सफ़ेद मिट्टी चढ़ाकर कंघी से चित्र खुरचा जाता है। खर्र-खर्र!",
+   "ಖೋವರ್ ಬಿಡಿಸುವುದು ಮದುವೆಗೆ. ಕಪ್ಪು ಮಣ್ಣಿನ ಮೇಲೆ ಬಿಳಿ ಮಣ್ಣು ಬಳಿದು, ಬಾಚಣಿಗೆಯಿಂದ ಕೆರೆದು ಚಿತ್ರ ತೆಗೆಯುತ್ತಾರೆ. ಕರಕರ!"
+  ],
+  [
+   "The gaur is the biggest wild ox in the world. Its white legs look as if it is wearing socks.",
+   "गौर दुनिया का सबसे बड़ा जंगली बैल है। इसके सफ़ेद पैर देखकर लगता है जैसे मोज़े पहने हों।",
+   "ಜಗತ್ತಿನ ಅತಿ ದೊಡ್ಡ ಕಾಡುದನ ಇದು. ಬಿಳಿ ಕಾಲುಗಳನ್ನು ನೋಡಿದರೆ ಕಾಲುಚೀಲ ಹಾಕಿಕೊಂಡಂತಿದೆ."
+  ],
+  [
+   "This drongo trails two long feathers with little paddles at the end. It can copy the calls of many other birds.",
+   "भृंगराज की पूँछ से दो लंबे पंख लटकते हैं, जिनके सिरे चप्पू जैसे होते हैं। यह कई दूसरे पक्षियों की बोली की नक़ल कर लेता है।",
+   "ಭೀಮರಾಜನ ಬಾಲದಲ್ಲಿ ತುದಿಗೆ ಪುಟ್ಟ ಹುಟ್ಟಿನಂತಿರುವ ಎರಡು ಉದ್ದದ ಗರಿಗಳು. ಬೇರೆ ಎಷ್ಟೋ ಹಕ್ಕಿಗಳ ದನಿಯನ್ನು ಇದು ಅನುಕರಿಸುತ್ತದೆ."
+  ],
+  [
+   "Birds crowd around the semal tree in spring to sip from its big red cups. Later its pods burst into soft white cotton.",
+   "वसंत में पक्षी सेमल के बड़े लाल प्यालों से रस पीने उमड़ पड़ते हैं। बाद में इसकी फलियाँ फटकर नरम सफ़ेद रूई देती हैं।",
+   "ವಸಂತದಲ್ಲಿ ಬೂರುಗದ ದೊಡ್ಡ ಕೆಂಪು ಹೂಗಳ ಮಕರಂದ ಕುಡಿಯಲು ಹಕ್ಕಿಗಳು ಮುಗಿಬೀಳುತ್ತವೆ. ಆಮೇಲೆ ಕಾಯಿ ಒಡೆದು ಮೆತ್ತನೆಯ ಬಿಳಿ ಹತ್ತಿ ಹೊರಬರುತ್ತದೆ."
+  ],
+  [
+   "Chilka roti is a soft pancake of rice and lentils. Diya says it is the cousin of her dosa.",
+   "छिलका रोटी चावल और दाल की नरम रोटी है। दीया कहती है, यह तो हमारे डोसे की बहन है।",
+   "ಛಿಲ್ಕಾ ರೊಟ್ಟಿ ಮಾಡುವುದು ಅಕ್ಕಿ, ಬೇಳೆ ಹಿಟ್ಟಿನಿಂದ, ಮೆತ್ತಗೆ. \"ಇದು ನಮ್ಮ ದೋಸೆಯ ತಂಗಿ\" ಎನ್ನುತ್ತಾಳೆ ದಿಯಾ."
+  ],
+  [
+   "In the peacock dance of Seraikela, one dancer with a mask becomes a whole rainy morning in the forest.",
+   "सरायकेला के मयूर नृत्य में मुखौटा पहने एक नर्तक जंगल की पूरी बरसाती सुबह बन जाता है।",
+   "ಸರಾಯ್‌ಕೆಲಾದ ನವಿಲು ಕುಣಿತದಲ್ಲಿ ಮುಖವಾಡ ತೊಟ್ಟ ಒಬ್ಬ ಕಲಾವಿದರೇ ಕಾಡಿನ ಇಡೀ ಮಳೆಗಾಲದ ಮುಂಜಾನೆಯಾಗಿಬಿಡುತ್ತಾರೆ."
+  ],
+  [
+   "The big nagara booms like thunder. In the old days its beat carried news from village to village.",
+   "बड़ा नगाड़ा बादल जैसा गरजता है। पुराने समय में इसकी थाप गाँव-गाँव ख़बर पहुँचाती थी।",
+   "ದೊಡ್ಡ ನಗಾರಿ ಗುಡುಗಿನಂತೆ ಮೊಳಗುತ್ತದೆ. ಹಿಂದೆ ಇದರ ಸದ್ದು ಊರಿಂದ ಊರಿಗೆ ಸುದ್ದಿ ಮುಟ್ಟಿಸುತ್ತಿತ್ತು."
+  ],
+  [
+   "Long trains of coal wagons leave Dhanbad day and night. Count them as they pass, you may reach fifty!",
+   "धनबाद से दिन-रात कोयले के डिब्बों की लंबी गाड़ियाँ निकलती हैं। गिनते जाओ, पचास तक पहुँच सकते हो!",
+   "ಧನ್‌ಬಾದಿನಿಂದ ಹಗಲೂ ರಾತ್ರಿ ಕಲ್ಲಿದ್ದಲು ಬೋಗಿಗಳ ಉದ್ದದ ರೈಲುಗಳು ಹೊರಡುತ್ತವೆ. ಎಣಿಸುತ್ತಾ ಹೋದರೆ ಐವತ್ತು ದಾಟಬಹುದು!"
+  ],
+  [
+   "Maluti's brick temples have roofs shaped like village huts. Potters pressed tiny soldiers, boats and birds into the clay.",
+   "मलूटी के ईंटों के मंदिरों की छतें गाँव की झोपड़ी जैसी हैं। कुम्हारों ने मिट्टी में नन्हे सैनिक, नावें और चिड़ियाँ गढ़ीं।",
+   "ಮಲೂಟಿಯ ಇಟ್ಟಿಗೆ ದೇವಾಲಯಗಳ ಛಾವಣಿ ಹಳ್ಳಿಯ ಗುಡಿಸಲಿನಂತಿದೆ. ಕುಂಬಾರರು ಮಣ್ಣಿನಲ್ಲಿ ಪುಟ್ಟ ಸೈನಿಕರು, ದೋಣಿ, ಹಕ್ಕಿಗಳನ್ನು ಮೂಡಿಸಿದ್ದಾರೆ."
+  ],
+  [
+   "The hansuli is a solid silver ring worn round the neck. It is curved like a sickle moon.",
+   "हँसुली गले में पहना जाने वाला चाँदी का ठोस कड़ा है, हँसिये जैसे चाँद के आकार का।",
+   "ಹಂಸುಲಿ ಅಂದರೆ ಕುತ್ತಿಗೆಗೆ ತೊಡುವ ಗಟ್ಟಿ ಬೆಳ್ಳಿಯ ಬಳೆ; ಬಿದಿಗೆ ಚಂದ್ರನಂತೆ ಬಾಗಿದ ಆಕಾರ."
+  ],
+  [
+   "Santhal boys and girls grow up with the sound of the tirio, a long bamboo flute with a soft, sad, sweet voice.",
+   "संथाल बच्चे तिरियो की धुन सुनते बड़े होते हैं, बाँस की लंबी बाँसुरी, जिसकी आवाज़ नरम, उदास और मीठी है।",
+   "ಸಂತಾಲ್ ಮಕ್ಕಳು ತಿರಿಯೋ ಕೇಳುತ್ತಲೇ ಬೆಳೆಯುತ್ತಾರೆ. ಉದ್ದದ ಈ ಬಿದಿರ ಕೊಳಲಿನ ದನಿ ಮೆದು, ಇಂಪು, ಸ್ವಲ್ಪ ದುಃಖದ್ದು."
+  ],
+  [
+   "The Sun Temple near Bundu is a giant chariot! It has 18 big wheels and seven horses ready to gallop.",
+   "बुंडू के पास का सूर्य मंदिर एक विशाल रथ जैसा है! इसके 18 बड़े पहिये हैं और सात घोड़े दौड़ने को तैयार।",
+   "ಬುಂಡು ಬಳಿಯ ಸೂರ್ಯ ದೇವಾಲಯ ದೈತ್ಯ ರಥದಂತಿದೆ! 18 ದೊಡ್ಡ ಚಕ್ರಗಳು, ಓಡಲು ಸಿದ್ಧವಾದ ಏಳು ಕುದುರೆಗಳು."
+  ],
+  [
+   "After the first thunder of the monsoon, rugra pop up under the sal trees. Villagers find them by little cracks in the soil.",
+   "बरसात की पहली गरज के बाद साल के पेड़ों के नीचे रुगड़ा निकलता है। गाँव वाले मिट्टी की छोटी दरारों से इसे ढूँढ़ते हैं।",
+   "ಮಳೆಗಾಲದ ಮೊದಲ ಗುಡುಗಿನ ನಂತರ ಸಾಲ್ ಮರಗಳ ಕೆಳಗೆ ಈ ಅಣಬೆ ಏಳುತ್ತದೆ. ಮಣ್ಣಿನ ಪುಟ್ಟ ಬಿರುಕು ನೋಡಿ ಹಳ್ಳಿಗರು ಹುಡುಕುತ್ತಾರೆ."
+  ],
+  [
+   "Pitha are rice flour dumplings with spicy lentils inside, steamed until soft. They taste best in winter.",
+   "पीठा चावल के आटे का होता है, अंदर मसालेदार दाल, भाप में नरम पका हुआ। सर्दियों में सबसे अच्छा लगता है।",
+   "ಅಕ್ಕಿ ಹಿಟ್ಟಿನೊಳಗೆ ಖಾರದ ಬೇಳೆ ತುಂಬಿ ಹಬೆಯಲ್ಲಿ ಬೇಯಿಸಿದ ಕಡುಬು ಇದು. ಚಳಿಗಾಲದಲ್ಲಿ ತಿಂದರೆ ಇನ್ನೂ ರುಚಿ."
+  ],
+  [
+   "Gulgula are round sweet fritters of wheat and jaggery. One is never enough!",
+   "गुलगुले गेहूँ के आटे और गुड़ के गोल मीठे पकौड़े हैं। एक से किसका मन भरता है!",
+   "ಗುಲ್ಗುಲಾ ಅಂದರೆ ಗೋಧಿ ಹಿಟ್ಟು, ಬೆಲ್ಲದ ದುಂಡನೆಯ ಸಿಹಿ ಬೋಂಡ. ಒಂದು ತಿಂದರೆ ಸಾಲುವುದೇ ಇಲ್ಲ!"
+  ],
+  [
+   "The soft young tips of bamboo are cut in the rains and cooked as a vegetable or kept as pickle.",
+   "बाँस की नरम नई कोंपलें बरसात में काटी जाती हैं। इनकी सब्ज़ी बनती है या अचार डाला जाता है।",
+   "ಮಳೆಗಾಲದಲ್ಲಿ ಬಿದಿರಿನ ಎಳೆಯ ಮೊಳಕೆ ಕತ್ತರಿಸಿ ಪಲ್ಯ ಮಾಡುತ್ತಾರೆ, ಉಪ್ಪಿನಕಾಯಿಯೂ ಹಾಕುತ್ತಾರೆ. ನಮ್ಮ ಮಲೆನಾಡಿನ ಕಳಲೆಯಂತೆಯೇ."
+  ],
+  [
+   "Jackfruit is the biggest fruit that grows on a tree. Here people cook the green one like a hearty curry.",
+   "कटहल पेड़ पर लगने वाला सबसे बड़ा फल है। यहाँ कच्चे कटहल की मसालेदार सब्ज़ी बनती है।",
+   "ಮರದಲ್ಲಿ ಬಿಡುವ ಹಣ್ಣುಗಳಲ್ಲಿ ಹಲಸೇ ದೊಡ್ಡದು. ಇಲ್ಲಿ ಹಲಸಿನಕಾಯಿಯ ಖಾರದ ಪಲ್ಯ ಮಾಡುತ್ತಾರೆ."
+  ],
+  [
+   "Custard apples grow wild on the rocky hills. Open the bumpy green shell and spoon up the sweet white cream.",
+   "शरीफ़ा पथरीली पहाड़ियों पर जंगली उगता है। ऊबड़-खाबड़ हरा छिलका खोलो और मीठी सफ़ेद मलाई खाओ।",
+   "ಸೀತಾಫಲ ಕಲ್ಲು ಗುಡ್ಡಗಳ ಮೇಲೆ ತಾನಾಗಿಯೇ ಬೆಳೆಯುತ್ತದೆ. ಉಬ್ಬು ತಗ್ಗಿನ ಹಸಿರು ಸಿಪ್ಪೆ ಬಿಡಿಸಿದರೆ ಒಳಗೆ ಸಿಹಿ ಬಿಳಿ ಕೆನೆ."
+  ],
+  [
+   "Mahua flowers fall at dawn like small, juicy beads. Families gather them in baskets and dry them for sweets.",
+   "महुआ के फूल भोर में रसीले मोतियों जैसे झरते हैं। परिवार इन्हें टोकरियों में चुनकर मिठाई के लिए सुखाते हैं।",
+   "ಹಿಪ್ಪೆ ಹೂಗಳು ಮುಂಜಾನೆ ರಸಭರಿತ ಮಣಿಗಳಂತೆ ಉದುರುತ್ತವೆ. ಮನೆಮಂದಿ ಬುಟ್ಟಿಯಲ್ಲಿ ಆರಿಸಿ, ಸಿಹಿ ಮಾಡಲು ಒಣಗಿಸುತ್ತಾರೆ."
+  ],
+  [
+   "Kendu is a forest fruit as sweet as a chikoo. Children know which trees have the best ones.",
+   "केंदु जंगल का फल है, चीकू जैसा मीठा। बच्चों को पता होता है कि सबसे अच्छे फल किस पेड़ पर हैं।",
+   "ತೂಬರೆ ಸಪೋಟದಷ್ಟು ಸಿಹಿಯಾದ ಕಾಡುಹಣ್ಣು. ಯಾವ ಮರದ ಹಣ್ಣು ಚೆನ್ನಾಗಿದೆ ಎಂಬುದು ಮಕ್ಕಳಿಗೆ ಗೊತ್ತು."
+  ],
+  [
+   "Tasar silkworms eat arjun and asan leaves in the open forest. Jharkhand is one of India's biggest makers of this golden silk.",
+   "तसर के कीड़े खुले जंगल में अर्जुन और आसन के पत्ते खाते हैं। झारखंड इस सुनहरे रेशम के सबसे बड़े उत्पादकों में है।",
+   "ಟಸರ್ ಹುಳುಗಳು ಬಯಲು ಕಾಡಿನಲ್ಲಿ ಮತ್ತಿ ಜಾತಿಯ ಮರಗಳ ಎಲೆ ತಿನ್ನುತ್ತವೆ. ಈ ಹೊಂಬಣ್ಣದ ರೇಷ್ಮೆ ಹೆಚ್ಚು ಮಾಡುವ ರಾಜ್ಯಗಳಲ್ಲಿ ಜಾರ್ಖಂಡ್ ಒಂದು."
+  ],
+  [
+   "Sal leaves are pinned together with tiny sticks to make plates. After dinner, the plate goes back to the soil.",
+   "साल के पत्तों को नन्ही सींकों से जोड़कर पत्तल बनती है। खाने के बाद पत्तल फिर मिट्टी में मिल जाती है।",
+   "ಎಲೆಗಳನ್ನು ಪುಟ್ಟ ಕಡ್ಡಿಗಳಿಂದ ಚುಚ್ಚಿ ತಟ್ಟೆ ಮಾಡುತ್ತಾರೆ. ಊಟವಾದ ಮೇಲೆ ತಟ್ಟೆ ಮತ್ತೆ ಮಣ್ಣು ಸೇರುತ್ತದೆ."
+  ],
+  [
+   "Toss the grain up, and the wind carries away the husk. This bamboo tray cleans rice without any machine.",
+   "अनाज ऊपर उछालो, और हवा भूसी उड़ा ले जाती है। यह सूप बिना मशीन के चावल साफ़ कर देता है।",
+   "ಧಾನ್ಯ ಮೇಲಕ್ಕೆ ಹಾರಿಸಿದರೆ ಹೊಟ್ಟು ಗಾಳಿಗೆ ಹಾರಿಹೋಗುತ್ತದೆ. ಯಂತ್ರವಿಲ್ಲದೆ ಅಕ್ಕಿ ಹಸನು ಮಾಡುವುದು ಈ ಮೊರ."
+  ],
+  [
+   "Paitkar artists of Amadubi village paint stories on long scrolls. They unroll the picture slowly and sing it.",
+   "आमाडूबी गाँव के पाइतकर कलाकार लंबे पट पर कहानियाँ बनाते हैं। वे चित्र धीरे-धीरे खोलते हैं और उसे गाकर सुनाते हैं।",
+   "ಆಮಾಡುಬಿ ಹಳ್ಳಿಯ ಪೈತ್ಕರ್ ಕಲಾವಿದರು ಉದ್ದದ ಸುರುಳಿಯ ಮೇಲೆ ಕಥೆ ಬಿಡಿಸುತ್ತಾರೆ. ಚಿತ್ರವನ್ನು ನಿಧಾನವಾಗಿ ಬಿಚ್ಚುತ್ತಾ ಹಾಡಿ ಹೇಳುತ್ತಾರೆ."
+  ],
+  [
+   "White cotton with a broad red border is the dancing saree of many villages here. Rows of them sway like one long wave.",
+   "चौड़े लाल पाड़ वाली सफ़ेद सूती साड़ी यहाँ के कई गाँवों में नाच की पोशाक है। क़तार में सब एक लंबी लहर जैसी झूमती हैं।",
+   "ಅಗಲದ ಕೆಂಪು ಅಂಚಿನ ಬಿಳಿ ಹತ್ತಿ ಸೀರೆ ಇಲ್ಲಿನ ಎಷ್ಟೋ ಹಳ್ಳಿಗಳ ಕುಣಿತದ ಉಡುಗೆ. ಸಾಲಾಗಿ ಕುಣಿದರೆ ಒಂದೇ ಉದ್ದದ ಅಲೆಯಂತೆ."
+  ],
+  [
+   "The sloth bear loves termites, honey and mahua flowers. Baby bears ride on their mother's shaggy back.",
+   "भालू को दीमक, शहद और महुआ के फूल बहुत पसंद हैं। बच्चे माँ की झबरी पीठ पर सवारी करते हैं।",
+   "ಕರಡಿಗೆ ಗೆದ್ದಲು, ಜೇನು, ಹಿಪ್ಪೆ ಹೂವು ಅಂದರೆ ಪ್ರಾಣ. ಮರಿಗಳು ತಾಯಿಯ ಜೂಲು ಬೆನ್ನಿನ ಮೇಲೆ ಸವಾರಿ ಮಾಡುತ್ತವೆ."
+  ],
+  [
+   "The pangolin wears armour made of scales. When it is scared it rolls into a ball, and nobody can open it.",
+   "पैंगोलिन शल्कों का कवच पहनता है। डरने पर यह गेंद बन जाता है, जिसे कोई खोल नहीं पाता।",
+   "ಚಿಪ್ಪುಹಂದಿಗೆ ಚಿಪ್ಪುಗಳೇ ರಕ್ಷಾಕವಚ. ಹೆದರಿದರೆ ಚೆಂಡಿನಂತೆ ಸುತ್ತಿಕೊಳ್ಳುತ್ತದೆ; ಯಾರಿಗೂ ಬಿಡಿಸಲು ಆಗುವುದಿಲ್ಲ."
+  ],
+  [
+   "Mahuadanr in Jharkhand, set up in 1976, was India's first sanctuary made just for wolves.",
+   "झारखंड का महुआडाँड़, जो 1976 में बना, सिर्फ़ भेड़ियों के लिए बना भारत का पहला अभयारण्य है।",
+   "ತೋಳಗಳಿಗಾಗಿಯೇ ಮಾಡಿದ ಭಾರತದ ಮೊದಲ ಅಭಯಾರಣ್ಯ ಜಾರ್ಖಂಡಿನ ಮಹುವಾಡಾಂಡ್; 1976ರಲ್ಲಿ ಶುರುವಾಯಿತು."
+  ],
+  [
+   "This leaf fell when dinosaurs were alive. Mud and lava covered it, and very slowly it turned into stone.",
+   "यह पत्ता तब गिरा था जब डायनासोर जीवित थे। मिट्टी और लावे ने इसे ढक लिया, और धीरे-धीरे यह पत्थर बन गया।",
+   "ಈ ಎಲೆ ಉದುರಿದ್ದು ಡೈನೋಸಾರ್‌ಗಳು ಬದುಕಿದ್ದಾಗ. ಮಣ್ಣು, ಲಾವಾ ಮುಚ್ಚಿ ಮುಚ್ಚಿ, ಬಹಳ ನಿಧಾನವಾಗಿ ಅದು ಕಲ್ಲಾಯಿತು."
+  ],
+  [
+   "This church with pointed arches was built in 1855. It is one of the oldest churches in Ranchi.",
+   "नुकीली मेहराबों वाला यह गिरजाघर 1855 में बना। यह राँची के सबसे पुराने गिरजाघरों में से एक है।",
+   "ಚೂಪು ಕಮಾನುಗಳ ಈ ಚರ್ಚನ್ನು 1855ರಲ್ಲಿ ಕಟ್ಟಿದರು. ರಾಂಚಿಯ ಅತಿ ಹಳೆಯ ಚರ್ಚುಗಳಲ್ಲಿ ಇದೂ ಒಂದು."
+  ],
+  [
+   "Near Betla stand the two Palamu forts of the Chero kings. The Nagpuri gate of the new fort has very fine carving.",
+   "बेतला के पास चेरो राजाओं के दो पलामू क़िले हैं। नए क़िले के नागपुरी द्वार पर बहुत महीन नक्काशी है।",
+   "ಬೆತ್ಲಾದ ಬಳಿ ಚೇರೋ ರಾಜರ ಎರಡು ಪಲಾಮು ಕೋಟೆಗಳಿವೆ. ಹೊಸ ಕೋಟೆಯ ನಾಗಪುರಿ ಬಾಗಿಲಿನಲ್ಲಿ ತುಂಬಾ ನಾಜೂಕಾದ ಕೆತ್ತನೆಯಿದೆ."
+  ],
+  [
+   "Jharkhand loves hockey. Jaipal Singh Munda from this land was captain of the Indian team that won Olympic gold in 1928.",
+   "झारखंड को हॉकी से प्यार है। यहीं के जयपाल सिंह मुंडा 1928 में ओलंपिक स्वर्ण जीतने वाली भारतीय टीम के कप्तान थे।",
+   "ಜಾರ್ಖಂಡಿಗೆ ಹಾಕಿ ಅಂದರೆ ಪ್ರೀತಿ. 1928ರಲ್ಲಿ ಒಲಿಂಪಿಕ್ ಚಿನ್ನ ಗೆದ್ದ ಭಾರತ ತಂಡದ ನಾಯಕರು ಇಲ್ಲಿಯ ಜೈಪಾಲ್ ಸಿಂಗ್ ಮುಂಡಾ."
+  ]
+ ],
+ "ride": [
+  [
+   [
+    "The bus bounces along a red road. Red dust paints everyone's nose the same colour!",
+    "Diya folds her empty leaf bowl flat. \"This will be my paint box.\""
+   ],
+   [
+    "बस लाल सड़क पर उछलती चलती है। लाल धूल सबकी नाक एक ही रंग में रँग देती है!",
+    "दीया अपना ख़ाली दोना तह कर लेती है। \"यह मेरा रंगों का डिब्बा बनेगा।\""
+   ],
+   [
+    "ಬಸ್ಸು ಕೆಂಪು ರಸ್ತೆಯಲ್ಲಿ ಕುಪ್ಪಳಿಸುತ್ತಾ ಸಾಗುತ್ತದೆ. ಎಲ್ಲರ ಮೂಗಿಗೂ ಕೆಂಪು ಧೂಳಿನ ಒಂದೇ ಬಣ್ಣ!",
+    "ಖಾಲಿ ದೊನ್ನೆಯನ್ನು ದಿಯಾ ಜೋಪಾನವಾಗಿ ಎತ್ತಿಡುತ್ತಾಳೆ. \"ಇದೇ ನನ್ನ ಬಣ್ಣದ ಪೆಟ್ಟಿಗೆ.\""
+   ]
+  ],
+  [
+   [
+    "The train runs round the foot of the old hills. A farmer shakes a lump of red earth out of a shoe.",
+    "\"Is that rubbish?\" \"No,\" says Diya, \"that is elephant colour!\" Into the leaf bowl it goes."
+   ],
+   [
+    "रेलगाड़ी पुरानी पहाड़ियों की तलहटी में घूमती है। एक किसान अपने जूते से लाल मिट्टी का डला झाड़ते हैं।",
+    "\"यह कचरा है?\" \"नहीं,\" दीया कहती है, \"यह तो हाथी का रंग है!\" और डला दोने में।"
+   ],
+   [
+    "ರೈಲು ಹಳೆಯ ಬೆಟ್ಟಗಳ ಬುಡ ಸುತ್ತಿ ಓಡುತ್ತದೆ. ರೈತರೊಬ್ಬರು ಚಪ್ಪಲಿಯಿಂದ ಕೆಂಪು ಮಣ್ಣಿನ ಹೆಂಟೆ ಕೊಡವುತ್ತಾರೆ.",
+    "\"ಇದು ಕಸವಲ್ಲವೇ?\" \"ಅಲ್ಲ, ಇದು ಆನೆಯ ಬಣ್ಣ!\" ಎನ್ನುತ್ತಾಳೆ ದಿಯಾ. ಹೆಂಟೆ ದೊನ್ನೆ ಸೇರುತ್ತದೆ."
+   ]
+  ],
+  [
+   [
+    "At the bus stop a potter is packing cups in straw. Four of them came out crooked.",
+    "\"Nobody buys the funny ones.\" \"I like funny ones,\" says Diya. Four cups for four colours!"
+   ],
+   [
+    "बस अड्डे पर एक कुम्हार पुआल में कुल्हड़ रख रहे हैं। चार टेढ़े बन गए।",
+    "\"टेढ़े वाले कोई नहीं ख़रीदता।\" \"मुझे तो टेढ़े ही पसंद हैं,\" दीया कहती है। चार रंगों के लिए चार कुल्हड़!"
+   ],
+   [
+    "ಬಸ್ ನಿಲ್ದಾಣದಲ್ಲಿ ಕುಂಬಾರರೊಬ್ಬರು ಹುಲ್ಲಿನಲ್ಲಿ ಕುಡಿಕೆ ಜೋಡಿಸುತ್ತಿದ್ದಾರೆ. ನಾಲ್ಕು ಮಾತ್ರ ಸೊಟ್ಟ.",
+    "\"ಸೊಟ್ಟ ಕುಡಿಕೆ ಯಾರೂ ಕೊಳ್ಳುವುದಿಲ್ಲ.\" \"ನನಗೆ ಅವೇ ಇಷ್ಟ\" ಎನ್ನುತ್ತಾಳೆ ದಿಯಾ. ನಾಲ್ಕು ಬಣ್ಣಕ್ಕೆ ನಾಲ್ಕು ಕುಡಿಕೆ!"
+   ]
+  ],
+  [
+   [
+    "Clack, clack, clack. A coal train passes, wagon after wagon after wagon. Diya counts up to fifty-two.",
+    "A railway worker rubs black earth between two fingers. \"Good for eyes,\" says the worker, and fills cup one."
+   ],
+   [
+    "खट, खट, खट। एक कोयला गाड़ी गुज़रती है, डिब्बे पर डिब्बा। दीया बावन तक गिनती है।",
+    "एक रेल कर्मचारी दो उँगलियों में काली मिट्टी मलते हैं। \"आँखें बनाने के लिए बढ़िया है,\" वे कहते हैं और पहला कुल्हड़ भर देते हैं।"
+   ],
+   [
+    "ಖಟ್, ಖಟ್, ಖಟ್. ಕಲ್ಲಿದ್ದಲು ರೈಲು ಹೋಗುತ್ತಿದೆ, ಬೋಗಿಯ ಮೇಲೆ ಬೋಗಿ. ದಿಯಾ ಐವತ್ತೆರಡರವರೆಗೆ ಎಣಿಸುತ್ತಾಳೆ.",
+    "ರೈಲ್ವೆ ಕೆಲಸಗಾರರೊಬ್ಬರು ಕಪ್ಪು ಮಣ್ಣನ್ನು ಬೆರಳಿನಲ್ಲಿ ಉಜ್ಜುತ್ತಾರೆ. \"ಕಣ್ಣು ಬಿಡಿಸಲು ಚೆನ್ನಾಗಿದೆ\" ಎಂದು ಮೊದಲ ಕುಡಿಕೆ ತುಂಬಿಸುತ್ತಾರೆ."
+   ]
+  ],
+  [
+   [
+    "Everyone on the bus is tired from climbing the holy hill. Shoes off, toes wiggle.",
+    "A grandmother pours white clay into cup two. \"For the dots, child. Always last. Like stars.\""
+   ],
+   [
+    "बस में सब पवित्र पहाड़ी चढ़कर थके हैं। जूते उतरे, पैरों की उँगलियाँ हिलीं।",
+    "एक दादी दूसरे कुल्हड़ में सफ़ेद मिट्टी डालती हैं। \"बिंदियों के लिए, बिटिया। हमेशा आख़िर में। तारों की तरह।\""
+   ],
+   [
+    "ಪವಿತ್ರ ಬೆಟ್ಟ ಹತ್ತಿ ಬಸ್ಸಿನಲ್ಲಿರುವ ಎಲ್ಲರಿಗೂ ಸುಸ್ತು. ಚಪ್ಪಲಿ ಬಿಚ್ಚಿ ಕಾಲ್ಬೆರಳು ಆಡಿಸುತ್ತಾರೆ.",
+    "ಅಜ್ಜಿಯೊಬ್ಬರು ಎರಡನೆಯ ಕುಡಿಕೆಗೆ ಬಿಳಿ ಮಣ್ಣು ಹಾಕುತ್ತಾರೆ. \"ಚುಕ್ಕಿಗೆ ಮಗು. ಯಾವಾಗಲೂ ಕೊನೆಗೆ. ನಕ್ಷತ್ರಗಳ ಹಾಗೆ.\""
+   ]
+  ],
+  [
+   [
+    "The jeep climbs into the forest. \"Elephants ahead?\" whispers Diya. Only a cow, looking very important.",
+    "The guard finds half a comb in the glove box. \"Broken.\" \"Perfect for stripes!\" says Diya."
+   ],
+   [
+    "जीप जंगल में चढ़ती है। \"आगे हाथी है?\" दीया फुसफुसाती है। बस एक गाय है, बड़ी शान से खड़ी।",
+    "वनरक्षक को जीप में आधी कंघी मिलती है। \"टूटी हुई है।\" \"धारियों के लिए एकदम सही!\" दीया कहती है।"
+   ],
+   [
+    "ಜೀಪು ಕಾಡಿನೊಳಗೆ ಹತ್ತುತ್ತದೆ. \"ಮುಂದೆ ಆನೆ ಇದೆಯಾ?\" ಎಂದು ದಿಯಾ ಪಿಸುಗುಟ್ಟುತ್ತಾಳೆ. ಅಲ್ಲಿದ್ದದ್ದು ಒಂದು ಹಸು, ಬಹಳ ಗತ್ತಿನಲ್ಲಿ.",
+    "ಕಾವಲುಗಾರರಿಗೆ ಜೀಪಿನಲ್ಲಿ ಅರ್ಧ ಬಾಚಣಿಗೆ ಸಿಗುತ್ತದೆ. \"ಮುರಿದಿದೆ.\" \"ಪಟ್ಟೆ ಎಳೆಯಲು ಸರಿಯಾಗಿದೆ!\" ಎನ್ನುತ್ತಾಳೆ ದಿಯಾ."
+   ]
+  ],
+  [
+   [
+    "On the back of her bus ticket Diya draws the baby elephant, again and again.",
+    "By Ranchi it is only three curves, and everybody on the bus can still tell who it is."
+   ],
+   [
+    "बस के टिकट के पीछे दीया हाथी के बच्चे को बार-बार बनाती है।",
+    "राँची आते-आते बस तीन घुमाव रह जाते हैं, फिर भी बस में सब पहचान लेते हैं कि यह कौन है।"
+   ],
+   [
+    "ಬಸ್ ಟಿಕೆಟಿನ ಹಿಂದೆ ದಿಯಾ ಆನೆಮರಿಯನ್ನು ಮತ್ತೆ ಮತ್ತೆ ಬಿಡಿಸುತ್ತಾಳೆ.",
+    "ರಾಂಚಿ ಬರುವ ಹೊತ್ತಿಗೆ ಮೂರೇ ಮೂರು ಬಾಗಿದ ಗೆರೆ. ಆದರೂ ಅದು ಯಾರು ಎಂದು ಬಸ್ಸಿನವರಿಗೆಲ್ಲ ಗೊತ್ತಾಗುತ್ತದೆ."
+   ]
+  ],
+  [
+   [
+    "The auto driver chews a green twig, the village toothbrush, until its end looks like a tiny broom.",
+    "\"A paintbrush!\" cries Diya, and she gets a new one. She promises not to clean her teeth with paint."
+   ],
+   [
+    "ऑटो वाले भैया दातुन कर रहे हैं। चबा-चबाकर उसका सिरा नन्ही झाड़ू जैसा हो गया है।",
+    "\"अरे, कूची!\" दीया चिल्लाती है। वे एक नई दातुन देते हैं। दीया वादा करती है कि रंग से दाँत साफ़ नहीं करेगी।"
+   ],
+   [
+    "ರಿಕ್ಷಾ ಚಾಲಕರು ಹಸಿರು ಕಡ್ಡಿಯಿಂದ ಹಲ್ಲುಜ್ಜುತ್ತಿದ್ದಾರೆ. ಜಗಿದು ಜಗಿದು ತುದಿ ಪುಟ್ಟ ಪೊರಕೆಯಂತಾಗಿದೆ.",
+    "\"ಅರೆ, ಕುಂಚ!\" ಎನ್ನುತ್ತಾಳೆ ದಿಯಾ. ಅವರು ಹೊಸ ಕಡ್ಡಿ ಕೊಡುತ್ತಾರೆ. ಬಣ್ಣದಿಂದ ಹಲ್ಲುಜ್ಜುವುದಿಲ್ಲ ಎಂದು ಅವಳು ಮಾತು ಕೊಡುತ್ತಾಳೆ."
+   ]
+  ],
+  [
+   [
+    "A long, long bus ride. The waterfall is still singing in Diya's ears.",
+    "By a cut in the hillside the earth is yellow as turmeric. Cup three is full!"
+   ],
+   [
+    "बहुत लंबा बस का सफ़र। झरना अब भी दीया के कानों में गा रहा है।",
+    "पहाड़ी के एक कटाव में मिट्टी हल्दी जैसी पीली है। तीसरा कुल्हड़ भर गया!"
+   ],
+   [
+    "ತುಂಬಾ ಉದ್ದದ ಬಸ್ ಪ್ರಯಾಣ. ದಿಯಾಳ ಕಿವಿಯಲ್ಲಿ ಜಲಪಾತ ಇನ್ನೂ ಹಾಡುತ್ತಿದೆ.",
+    "ಗುಡ್ಡ ಕತ್ತರಿಸಿದ ಕಡೆ ಮಣ್ಣು ಅರಿಶಿನದಷ್ಟು ಹಳದಿ. ಮೂರನೆಯ ಕುಡಿಕೆ ತುಂಬಿತು!"
+   ]
+  ],
+  [
+   [
+    "Spotted deer stand beside the jeep track, still as a picture. Sun falls on them in white dots.",
+    "\"So that is why the dots come last,\" thinks Diya. \"That is when the animals wake up.\""
+   ],
+   [
+    "जीप के रास्ते के पास चीतल तस्वीर जैसे चुप खड़े हैं। धूप उन पर सफ़ेद बिंदियों में गिरती है।",
+    "\"तो इसीलिए बिंदियाँ आख़िर में लगती हैं,\" दीया सोचती है। \"तभी तो जानवर जाग उठते हैं।\""
+   ],
+   [
+    "ಜೀಪಿನ ದಾರಿಯ ಪಕ್ಕ ಚುಕ್ಕೆ ಜಿಂಕೆಗಳು ಚಿತ್ರದಂತೆ ಅಲುಗಾಡದೆ ನಿಂತಿವೆ. ಬಿಸಿಲು ಅವುಗಳ ಮೇಲೆ ಬಿಳಿ ಚುಕ್ಕಿಗಳಾಗಿ ಬೀಳುತ್ತದೆ.",
+    "\"ಅದಕ್ಕೇ ಚುಕ್ಕಿ ಇಡುವುದು ಕೊನೆಗೆ\" ಎಂದುಕೊಳ್ಳುತ್ತಾಳೆ ದಿಯಾ. \"ಆಗಲೇ ಪ್ರಾಣಿಗಳು ಎಚ್ಚರಗೊಳ್ಳುವುದು.\""
+   ]
+  ],
+  [
+   [
+    "The last train! Diya crumbles the red lump into cup four and sets them all in a row on the seat.",
+    "Red, black, white, yellow, half a comb, one twig and three curves. Now all she needs is a wall."
+   ],
+   [
+    "आख़िरी रेलगाड़ी! दीया लाल डला चौथे कुल्हड़ में मसलती है और सबको सीट पर क़तार में रखती है।",
+    "लाल, काला, सफ़ेद, पीला, आधी कंघी, एक दातुन और तीन घुमाव। अब बस एक दीवार चाहिए।"
+   ],
+   [
+    "ಕೊನೆಯ ರೈಲು! ದಿಯಾ ಕೆಂಪು ಹೆಂಟೆಯನ್ನು ನಾಲ್ಕನೆಯ ಕುಡಿಕೆಗೆ ಪುಡಿ ಮಾಡಿ, ಎಲ್ಲವನ್ನೂ ಸೀಟಿನ ಮೇಲೆ ಸಾಲಾಗಿ ಇಡುತ್ತಾಳೆ.",
+    "ಕೆಂಪು, ಕಪ್ಪು, ಬಿಳಿ, ಹಳದಿ, ಅರ್ಧ ಬಾಚಣಿಗೆ, ಒಂದು ಕಡ್ಡಿ, ಮೂರು ಬಾಗಿದ ಗೆರೆ. ಇನ್ನು ಬೇಕಿರುವುದು ಒಂದು ಗೋಡೆ ಮಾತ್ರ."
+   ]
+  ]
+ ]
+}

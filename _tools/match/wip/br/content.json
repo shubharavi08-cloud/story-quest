@@ -1,0 +1,953 @@
+{
+ "key": "br",
+ "name": {
+  "en": "Bihar",
+  "hi": "बिहार",
+  "kn": "ಬಿಹಾರ"
+ },
+ "art": {
+  "en": "Madhubani painting",
+  "hi": "मधुबनी चित्रकला",
+  "kn": "ಮಧುಬನಿ ಚಿತ್ರಕಲೆ"
+ },
+ "art_style_prompt": "Madhubani (Mithila) painting from Bihar: flat bright natural colours, double black outlines filled with fine hatching, vermilion red, turmeric yellow, leaf green, indigo blue and lamp black on cream handmade paper, pairs of fish, lotus, parrots, turtles, bamboo, sun and moon, every gap filled with small flowers, patterned border; real, bright and detailed; no text",
+ "legs": "btbfbjattbt",
+ "tiles": [
+  "🐟",
+  "🍒",
+  "🥣",
+  "🍘",
+  "🧺",
+  "🌾",
+  "🍃",
+  "🛕",
+  "🐢",
+  "🦜",
+  "☀️",
+  "🎋"
+ ],
+ "names": {
+  "en": [
+   "Pair of fish",
+   "Litchis",
+   "Makhana bowl",
+   "Litti chokha",
+   "Sikki basket",
+   "Chhath soop",
+   "Bodhi leaf",
+   "Mahabodhi Temple",
+   "Roofed turtle",
+   "Parrot",
+   "Painted sun",
+   "Sugarcane"
+  ],
+  "hi": [
+   "मछली का जोड़ा",
+   "लीची",
+   "मखाने का कटोरा",
+   "लिट्टी चोखा",
+   "सिक्की की टोकरी",
+   "छठ का सूप",
+   "बोधि पत्ता",
+   "महाबोधि मंदिर",
+   "गंगा का कछुआ",
+   "तोता",
+   "चित्रित सूरज",
+   "गन्ना"
+  ],
+  "kn": [
+   "ಮೀನಿನ ಜೋಡಿ",
+   "ಲಿಚಿ ಹಣ್ಣು",
+   "ಮಖಾನದ ಬಟ್ಟಲು",
+   "ಲಿಟ್ಟಿ ಚೋಖಾ",
+   "ಸಿಕ್ಕಿ ಬುಟ್ಟಿ",
+   "ಛಠ್ ಹಬ್ಬದ ಮೊರ",
+   "ಬೋಧಿ ಎಲೆ",
+   "ಮಹಾಬೋಧಿ ದೇವಾಲಯ",
+   "ಗಂಗೆಯ ಆಮೆ",
+   "ಗಿಳಿ",
+   "ಬಣ್ಣದ ಸೂರ್ಯ",
+   "ಕಬ್ಬು"
+  ]
+ },
+ "look": [
+  "Magur catfish",
+  "Peeled litchi",
+  "Makhana seeds",
+  "Sattu paratha",
+  "Sikki box",
+  "Bamboo daura",
+  "Dried bodhi leaf",
+  "Vishnupad Temple",
+  "Flapshell turtle",
+  "Sikki parrot",
+  "Painted moon",
+  "Cut sugarcane"
+ ],
+ "look_hi": [
+  "मांगुर मछली",
+  "छिली लीची",
+  "मखाने के बीज",
+  "सत्तू का पराठा",
+  "सिक्की का डिब्बा",
+  "बाँस का दउरा",
+  "सूखा बोधि पत्ता",
+  "विष्णुपद मंदिर",
+  "चिकना कछुआ",
+  "सिक्की का तोता",
+  "चित्रित चाँद",
+  "कटा गन्ना"
+ ],
+ "look_kn": [
+  "ಮಾಗೂರ್ ಮೀನು",
+  "ಸುಲಿದ ಲಿಚಿ",
+  "ಮಖಾನದ ಬೀಜಗಳು",
+  "ಸತ್ತು ಪರಾಠ",
+  "ಸಿಕ್ಕಿ ಡಬ್ಬಿ",
+  "ಬಿದಿರಿನ ಕುಕ್ಕೆ",
+  "ಒಣಗಿದ ಬೋಧಿ ಎಲೆ",
+  "ವಿಷ್ಣುಪಾದ ದೇವಾಲಯ",
+  "ನುಣುಪು ಚಿಪ್ಪಿನ ಆಮೆ",
+  "ಸಿಕ್ಕಿ ಗಿಳಿ",
+  "ಬಣ್ಣದ ಚಂದ್ರ",
+  "ಕಬ್ಬಿನ ತುಂಡುಗಳು"
+ ],
+ "more": [
+  "Thekua",
+  "Sattu drink",
+  "Silao khaja",
+  "Gaya tilkut",
+  "Parwal sweet",
+  "Jardalu mango",
+  "Lion pillar",
+  "Sujini quilt",
+  "Manjusha box",
+  "Tussar silk saree",
+  "Mithila paag",
+  "Tikuli plates",
+  "Jhijhiya pot",
+  "House sparrow",
+  "Nilgai",
+  "Pink lotus",
+  "Golghar",
+  "Nalanda stupa",
+  "Patna Sahib",
+  "Sher Shah's tomb"
+ ],
+ "more_hi": [
+  "ठेकुआ",
+  "सत्तू का शरबत",
+  "सिलाव का खाजा",
+  "गया का तिलकुट",
+  "परवल की मिठाई",
+  "जर्दालु आम",
+  "सिंह स्तंभ",
+  "सुजनी रज़ाई",
+  "मंजूषा",
+  "टसर रेशम की साड़ी",
+  "मिथिला पाग",
+  "टिकुली की तश्तरियाँ",
+  "झिझिया का घड़ा",
+  "गौरैया",
+  "नीलगाय",
+  "गुलाबी कमल",
+  "गोलघर",
+  "नालंदा का स्तूप",
+  "पटना साहिब",
+  "शेरशाह का मक़बरा"
+ ],
+ "more_kn": [
+  "ಠೇಕುವಾ",
+  "ಸತ್ತು ಪಾನಕ",
+  "ಸಿಲಾವ್ ಖಾಜಾ",
+  "ಗಯಾ ತಿಲಕುಟ್",
+  "ಪರ್ವಲ್ ಸಿಹಿ",
+  "ಜರ್ದಾಲು ಮಾವು",
+  "ಸಿಂಹದ ಕಂಬ",
+  "ಸುಜನಿ ಕೌದಿ",
+  "ಮಂಜೂಷಾ ಪೆಟ್ಟಿಗೆ",
+  "ಟಸರ್ ರೇಷ್ಮೆ ಸೀರೆ",
+  "ಮಿಥಿಲಾ ಪೇಟ",
+  "ಟಿಕುಲಿ ತಟ್ಟೆಗಳು",
+  "ಝಿಝಿಯಾ ಮಡಕೆ",
+  "ಗುಬ್ಬಚ್ಚಿ",
+  "ನೀಲಗಾಯ್",
+  "ಗುಲಾಬಿ ತಾವರೆ",
+  "ಗೋಲ್‌ಘರ್ ಕಣಜ",
+  "ನಳಂದದ ಸ್ತೂಪ",
+  "ಪಟ್ನಾ ಸಾಹಿಬ್",
+  "ಶೇರ್ ಶಾ ಸಮಾಧಿ"
+ ],
+ "story": [
+  {
+   "img": "img/match/br/story_1.jpg",
+   "en": "Ajji's map glows over Mithila, in the north of Bihar. In a village of mud houses, Diya meets an old painter with a bamboo brush. Two fish, a lotus and curling leaves are growing on the wall. \"Fish bring good luck,\" says the painter. \"Go and see Bihar, and find your own colours. Then we will paint together.\"",
+   "hi": "अज्जी का नक्शा बिहार के उत्तर में मिथिला पर चमका। मिट्टी के घरों वाले एक गाँव में दीया एक बुज़ुर्ग चित्रकार से मिलती है, जिनके हाथ में बाँस की कूची है। दीवार पर दो मछलियाँ, एक कमल और घुमावदार पत्तियाँ उभर रही हैं। \"मछली शुभ होती है,\" वे कहती हैं। \"जाओ, बिहार घूमो और अपने रंग ख़ुद ढूँढो। फिर हम साथ मिलकर चित्र बनाएँगे।\"",
+   "kn": "ಅಜ್ಜಿಯ ನಕ್ಷೆ ಬಿಹಾರದ ಉತ್ತರದಲ್ಲಿರುವ ಮಿಥಿಲೆಯ ಮೇಲೆ ಹೊಳೆಯಿತು. ಮಣ್ಣಿನ ಮನೆಗಳ ಹಳ್ಳಿಯಲ್ಲಿ ದಿಯಾ ಬಿದಿರಿನ ಕುಂಚ ಹಿಡಿದ ಹಿರಿಯ ಚಿತ್ರಗಾರ್ತಿಯನ್ನು ಕಾಣುತ್ತಾಳೆ. ಗೋಡೆಯ ಮೇಲೆ ಎರಡು ಮೀನು, ಒಂದು ತಾವರೆ, ಬಳ್ಳಿಯ ಎಲೆಗಳು ಮೂಡುತ್ತಿವೆ. \"ಮೀನು ಶುಭದ ಗುರುತು,\" ಅನ್ನುತ್ತಾರೆ ಅವರು. \"ಹೋಗಿ ಬಿಹಾರ ನೋಡು, ನಿನ್ನ ಬಣ್ಣಗಳನ್ನು ನೀನೇ ಹುಡುಕು. ಆಮೇಲೆ ಇಬ್ಬರೂ ಸೇರಿ ಚಿತ್ರ ಬಿಡಿಸೋಣ.\""
+  },
+  {
+   "img": "img/match/br/story_2.jpg",
+   "at": 6,
+   "en": "Halfway through the journey, Diya runs back to the painter's courtyard to show what she has found. They sit on the mat and grind it all: turmeric for yellow, flowers for red, leaves for green, lamp soot for black. Diya's fingers turn as bright as a rainbow. \"Nature keeps every colour,\" smiles the painter. \"We only have to ask.\"",
+   "hi": "आधे सफ़र में दीया दौड़कर चित्रकार के आँगन में लौटती है, अपनी जमा की हुई चीज़ें दिखाने। दोनों चटाई पर बैठकर सब पीसती हैं: पीले के लिए हल्दी, लाल के लिए फूल, हरे के लिए पत्ते, काले के लिए दीये की कालिख। दीया की उँगलियाँ इंद्रधनुष जैसी हो जाती हैं। \"हर रंग प्रकृति के पास है,\" चित्रकार मुस्कुराती हैं। \"बस माँगना आना चाहिए।\"",
+   "kn": "ಅರ್ಧ ಪಯಣ ಮುಗಿದಾಗ ದಿಯಾ ತಾನು ಕೂಡಿಟ್ಟಿದ್ದನ್ನು ತೋರಿಸಲು ಚಿತ್ರಗಾರ್ತಿಯ ಅಂಗಳಕ್ಕೆ ಓಡಿ ಬರುತ್ತಾಳೆ. ಇಬ್ಬರೂ ಚಾಪೆಯ ಮೇಲೆ ಕೂತು ಎಲ್ಲವನ್ನೂ ಅರೆಯುತ್ತಾರೆ: ಹಳದಿಗೆ ಅರಿಶಿನ, ಕೆಂಪಿಗೆ ಹೂವು, ಹಸಿರಿಗೆ ಎಲೆ, ಕಪ್ಪಿಗೆ ದೀಪದ ಮಸಿ. ದಿಯಾಳ ಬೆರಳುಗಳು ಕಾಮನಬಿಲ್ಲಿನಂತಾಗುತ್ತವೆ. \"ಎಲ್ಲ ಬಣ್ಣವೂ ಪ್ರಕೃತಿಯಲ್ಲೇ ಇದೆ,\" ಎಂದು ಚಿತ್ರಗಾರ್ತಿ ನಗುತ್ತಾರೆ. \"ನಾವು ಕೇಳಿ ಪಡೆಯಬೇಕು, ಅಷ್ಟೇ.\""
+  },
+  {
+   "img": "img/match/br/story_3.jpg",
+   "at": 12,
+   "en": "The last thin line is drawn. In the golden evening light Diya lifts up her own painting: two fish, a lotus, a parrot and a smiling sun, with no empty corner anywhere! The old painter claps softly. The Madhubani picture is complete. Ajji's map lights up again, to the south, over green sal forests: Jharkhand.",
+   "hi": "आख़िरी महीन रेखा खिंच गई। शाम की सुनहरी रोशनी में दीया अपना बनाया चित्र उठाती है: दो मछलियाँ, एक कमल, एक तोता और मुस्कुराता सूरज, कहीं कोई कोना ख़ाली नहीं! बुज़ुर्ग चित्रकार धीरे से ताली बजाती हैं। मधुबनी चित्र पूरा हुआ। अज्जी का नक्शा फिर जगमगाया, दक्षिण में, साल के हरे जंगलों पर: झारखंड।",
+   "kn": "ಕೊನೆಯ ಸಣ್ಣ ಗೆರೆಯೂ ಮುಗಿಯಿತು. ಸಂಜೆಯ ಹೊಂಬಿಸಿಲಿನಲ್ಲಿ ದಿಯಾ ತಾನೇ ಬಿಡಿಸಿದ ಚಿತ್ರವನ್ನು ಎತ್ತಿ ಹಿಡಿಯುತ್ತಾಳೆ: ಎರಡು ಮೀನು, ಒಂದು ತಾವರೆ, ಒಂದು ಗಿಳಿ, ನಗುವ ಸೂರ್ಯ; ಒಂದು ಮೂಲೆಯೂ ಖಾಲಿಯಿಲ್ಲ! ಹಿರಿಯ ಚಿತ್ರಗಾರ್ತಿ ಮೆಲ್ಲಗೆ ಚಪ್ಪಾಳೆ ತಟ್ಟುತ್ತಾರೆ. ಮಧುಬನಿ ಚಿತ್ರ ಪೂರ್ಣವಾಯಿತು. ಅಜ್ಜಿಯ ನಕ್ಷೆ ಮತ್ತೆ ಬೆಳಗಿತು, ದಕ್ಷಿಣಕ್ಕೆ, ಸಾಲ್ ಮರಗಳ ಹಸಿರು ಕಾಡುಗಳ ಮೇಲೆ: ಜಾರ್ಖಂಡ್."
+  }
+ ],
+ "places": [
+  [
+   "🎨",
+   "Madhubani",
+   "मधुबनी",
+   "ಮಧುಬನಿ",
+   "For generations, the women of Mithila have painted fish, lotus and sun on the walls of their homes. Villages near Madhubani, like Jitwarpur, are full of painters.",
+   "पीढ़ियों से मिथिला की औरतें अपने घरों की दीवारों पर मछली, कमल और सूरज बनाती आई हैं। मधुबनी के पास जितवारपुर जैसे गाँव चित्रकारों से भरे हैं।",
+   "ತಲೆಮಾರುಗಳಿಂದ ಮಿಥಿಲೆಯ ಹೆಂಗಸರು ತಮ್ಮ ಮನೆಯ ಗೋಡೆಗಳ ಮೇಲೆ ಮೀನು, ತಾವರೆ, ಸೂರ್ಯನನ್ನು ಬಿಡಿಸುತ್ತಾ ಬಂದಿದ್ದಾರೆ. ಮಧುಬನಿಯ ಬಳಿಯ ಜಿತ್ವಾರ್‌ಪುರದಂಥ ಹಳ್ಳಿಗಳ ತುಂಬ ಚಿತ್ರಗಾರರಿದ್ದಾರೆ."
+  ],
+  [
+   "🥣",
+   "Darbhanga",
+   "दरभंगा",
+   "ದರ್ಭಂಗಾ",
+   "Ponds sparkle all around Darbhanga. Under big prickly leaves, makhana grows in them, the seed that puffs up like popcorn.",
+   "दरभंगा के चारों तरफ़ तालाब चमकते हैं। इनमें बड़े काँटेदार पत्तों के नीचे मखाना उगता है, वह बीज जो पॉपकॉर्न की तरह फूल जाता है।",
+   "ದರ್ಭಂಗಾದ ಸುತ್ತಮುತ್ತ ಎಲ್ಲೆಲ್ಲೂ ಕೊಳಗಳು. ಅವುಗಳಲ್ಲಿ ಮುಳ್ಳಿರುವ ದೊಡ್ಡ ಎಲೆಗಳ ಕೆಳಗೆ ಮಖಾನ ಬೆಳೆಯುತ್ತದೆ; ಹುರಿದರೆ ಅರಳಿನಂತೆ ಅರಳುವ ಬೀಜ ಅದು."
+  ],
+  [
+   "🍒",
+   "Muzaffarpur",
+   "मुज़फ़्फ़रपुर",
+   "ಮುಜಫ್ಫರ್‌ಪುರ",
+   "This is India's litchi town. In May and June, the orchards hang heavy with the sweet, rosy Shahi litchi.",
+   "यह भारत का लीची नगर है। मई-जून में यहाँ के बाग़ मीठी, गुलाबी शाही लीची से लद जाते हैं।",
+   "ಇದು ಭಾರತದ ಲಿಚಿ ನಗರ. ಮೇ, ಜೂನ್ ತಿಂಗಳಲ್ಲಿ ಇಲ್ಲಿನ ತೋಟಗಳು ಸಿಹಿಯಾದ ಶಾಹಿ ಲಿಚಿ ಗೊಂಚಲುಗಳಿಂದ ತೂಗುತ್ತವೆ."
+  ],
+  [
+   "🗿",
+   "Vaishali",
+   "वैशाली",
+   "ವೈಶಾಲಿ",
+   "About 2,500 years ago, people here met and decided things together. Vaishali was the capital of one of the world's first republics.",
+   "लगभग 2,500 साल पहले यहाँ लोग मिल-बैठकर फ़ैसले करते थे। वैशाली दुनिया के सबसे पहले गणराज्यों में से एक की राजधानी थी।",
+   "ಸುಮಾರು 2,500 ವರ್ಷಗಳ ಹಿಂದೆ ಇಲ್ಲಿ ಜನ ಒಟ್ಟಿಗೆ ಕೂತು ತೀರ್ಮಾನ ಮಾಡುತ್ತಿದ್ದರು. ವೈಶಾಲಿಯು ಜಗತ್ತಿನ ಮೊಟ್ಟಮೊದಲ ಗಣರಾಜ್ಯಗಳಲ್ಲಿ ಒಂದರ ರಾಜಧಾನಿ."
+  ],
+  [
+   "🌾",
+   "Patna · Golghar",
+   "पटना · गोलघर",
+   "ಪಟ್ನಾ · ಗೋಲ್‌ಘರ್",
+   "Patna's Golghar is a giant round store for grain, finished in 1786. Climb its 145 winding steps and you can see the wide Ganga.",
+   "पटना का गोलघर अनाज का विशाल गोल भंडार है, जो 1786 में पूरा हुआ। इसकी 145 घुमावदार सीढ़ियाँ चढ़ो तो चौड़ी गंगा दिखती है।",
+   "ಪಟ್ನಾದ ಗೋಲ್‌ಘರ್ 1786ರಲ್ಲಿ ಕಟ್ಟಿ ಮುಗಿಸಿದ ದೊಡ್ಡ ದುಂಡನೆಯ ಧಾನ್ಯದ ಕಣಜ. ಸುತ್ತಿ ಏರುವ 145 ಮೆಟ್ಟಿಲು ಹತ್ತಿದರೆ ಅಗಲವಾದ ಗಂಗೆ ಕಾಣುತ್ತದೆ."
+  ],
+  [
+   "🐎",
+   "Sonepur",
+   "सोनपुर",
+   "ಸೋನ್‌ಪುರ",
+   "The Gandak meets the Ganga at Sonepur. One of Asia's biggest animal fairs begins here on the full moon of Kartik, around November.",
+   "सोनपुर में गंडक गंगा से मिलती है। एशिया के सबसे बड़े पशु मेलों में से एक यहाँ कार्तिक पूर्णिमा पर, नवंबर के आसपास शुरू होता है।",
+   "ಸೋನ್‌ಪುರದಲ್ಲಿ ಗಂಡಕಿ ನದಿ ಗಂಗೆಯನ್ನು ಸೇರುತ್ತದೆ. ಏಷ್ಯಾದ ಅತಿ ದೊಡ್ಡ ಪ್ರಾಣಿ ಜಾತ್ರೆಗಳಲ್ಲಿ ಒಂದು ಕಾರ್ತಿಕ ಹುಣ್ಣಿಮೆಯಂದು, ನವೆಂಬರ್ ಹೊತ್ತಿಗೆ ಇಲ್ಲಿ ಶುರುವಾಗುತ್ತದೆ."
+  ],
+  [
+   "📜",
+   "Nalanda",
+   "नालंदा",
+   "ನಳಂದ",
+   "Students came to Nalanda from far lands like China and Korea more than 1,300 years ago. Its red brick ruins became a World Heritage Site in 2016.",
+   "1,300 साल से भी पहले चीन और कोरिया जैसे दूर देशों से छात्र नालंदा आते थे। इसके लाल ईंटों के खंडहर 2016 में विश्व धरोहर बने।",
+   "1,300 ವರ್ಷಗಳಿಗೂ ಹಿಂದೆ ಚೀನಾ, ಕೊರಿಯಾದಂಥ ದೂರದ ದೇಶಗಳಿಂದ ವಿದ್ಯಾರ್ಥಿಗಳು ನಳಂದಕ್ಕೆ ಬರುತ್ತಿದ್ದರು. ಇಲ್ಲಿನ ಕೆಂಪು ಇಟ್ಟಿಗೆಯ ಅವಶೇಷಗಳು 2016ರಲ್ಲಿ ವಿಶ್ವ ಪರಂಪರೆಯ ತಾಣವಾದವು."
+  ],
+  [
+   "🪷",
+   "Pawapuri",
+   "पावापुरी",
+   "ಪಾವಾಪುರಿ",
+   "The white marble Jal Mandir, a holy place for Jains, stands in the middle of a lotus pond. A long stone bridge leads to it.",
+   "जैनों का पवित्र स्थान, सफ़ेद संगमरमर का जल मंदिर, कमल के तालाब के बीच खड़ा है। एक लंबा पत्थर का पुल वहाँ तक जाता है।",
+   "ಜೈನರ ಪವಿತ್ರ ಸ್ಥಳವಾದ ಬಿಳಿ ಅಮೃತಶಿಲೆಯ ಜಲಮಂದಿರ ತಾವರೆ ಕೊಳದ ನಡುವೆ ನಿಂತಿದೆ. ಉದ್ದನೆಯ ಕಲ್ಲಿನ ಸೇತುವೆ ಅಲ್ಲಿಗೆ ಕರೆದೊಯ್ಯುತ್ತದೆ."
+  ],
+  [
+   "🧵",
+   "Bhagalpur",
+   "भागलपुर",
+   "ಭಾಗಲ್ಪುರ",
+   "Bhagalpur on the Ganga is called the Silk City. In its lanes you can hear looms clicking, weaving soft, golden tussar silk.",
+   "गंगा किनारे का भागलपुर रेशम नगरी कहलाता है। इसकी गलियों में करघों की खटखट सुनाई देती है, जिन पर मुलायम सुनहरा टसर रेशम बुना जाता है।",
+   "ಗಂಗೆಯ ದಡದ ಭಾಗಲ್ಪುರಕ್ಕೆ ರೇಷ್ಮೆ ನಗರ ಎಂದು ಹೆಸರು. ಇಲ್ಲಿನ ಓಣಿಗಳಲ್ಲಿ ಮೆತ್ತನೆಯ ಹೊಂಬಣ್ಣದ ಟಸರ್ ರೇಷ್ಮೆ ನೇಯುವ ಮಗ್ಗಗಳ ಲಟಪಟ ಸದ್ದು ಕೇಳಿಸುತ್ತದೆ."
+  ],
+  [
+   "♨️",
+   "Rajgir",
+   "राजगीर",
+   "ರಾಜಗೀರ್",
+   "Rajgir has hot springs and green hills. A ropeway swings up to the white Peace Pagoda, opened in 1969.",
+   "राजगीर में गरम पानी के कुंड और हरी पहाड़ियाँ हैं। एक रोपवे सफ़ेद शांति स्तूप तक ले जाता है, जो 1969 में खुला।",
+   "ರಾಜಗೀರ್‌ನಲ್ಲಿ ಬಿಸಿನೀರಿನ ಬುಗ್ಗೆಗಳು, ಹಸಿರು ಬೆಟ್ಟಗಳಿವೆ. 1969ರಲ್ಲಿ ತೆರೆದ ಬಿಳಿಯ ಶಾಂತಿ ಸ್ತೂಪಕ್ಕೆ ತೂಗುತ್ತಾ ಸಾಗುವ ರೋಪ್‌ವೇ ಇದೆ."
+  ],
+  [
+   "🌳",
+   "Bodh Gaya",
+   "बोधगया",
+   "ಬೋಧಗಯಾ",
+   "The Buddha found enlightenment here, under a peepal tree. People from all over the world come to sit quietly near the Bodhi tree.",
+   "यहीं एक पीपल के पेड़ के नीचे बुद्ध को ज्ञान मिला। दुनिया भर से लोग बोधि वृक्ष के पास शांति से बैठने आते हैं।",
+   "ಇಲ್ಲಿ ಒಂದು ಅರಳಿ ಮರದ ಕೆಳಗೆ ಬುದ್ಧರಿಗೆ ಜ್ಞಾನೋದಯವಾಯಿತು. ಬೋಧಿ ವೃಕ್ಷದ ಬಳಿ ಸುಮ್ಮನೆ ಕೂರಲು ಜಗತ್ತಿನ ಎಲ್ಲ ಕಡೆಯಿಂದ ಜನ ಬರುತ್ತಾರೆ."
+  ],
+  [
+   "🏞️",
+   "Sasaram",
+   "सासाराम",
+   "ಸಾಸಾರಾಮ್",
+   "Emperor Sher Shah Suri's sandstone tomb stands in the middle of a lake, and its dome shines upside down in the water.",
+   "बादशाह शेरशाह सूरी का बलुआ पत्थर का मक़बरा एक झील के बीच खड़ा है, और उसका गुंबद पानी में उलटा चमकता है।",
+   "ಚಕ್ರವರ್ತಿ ಶೇರ್ ಶಾ ಸೂರಿಯ ಮರಳುಗಲ್ಲಿನ ಸಮಾಧಿ ಒಂದು ಕೆರೆಯ ನಡುವೆ ನಿಂತಿದೆ; ಅದರ ಗುಮ್ಮಟ ನೀರಿನಲ್ಲಿ ತಲೆಕೆಳಗಾಗಿ ಹೊಳೆಯುತ್ತದೆ."
+  ]
+ ],
+ "ploc": [
+  [
+   26.35,
+   86.07
+  ],
+  [
+   26.15,
+   85.9
+  ],
+  [
+   26.12,
+   85.39
+  ],
+  [
+   26.014,
+   85.109
+  ],
+  [
+   25.62,
+   85.139
+  ],
+  [
+   25.69,
+   85.18
+  ],
+  [
+   25.137,
+   85.443
+  ],
+  [
+   25.091,
+   85.539
+  ],
+  [
+   25.24,
+   86.98
+  ],
+  [
+   25.03,
+   85.42
+  ],
+  [
+   24.696,
+   84.991
+  ],
+  [
+   24.949,
+   84.009
+  ]
+ ],
+ "xtra": [
+  {
+   "ty": 100,
+   "la": 27.3317,
+   "lo": 84.1625,
+   "n": [
+    "Valmiki Tiger Reserve",
+    "वाल्मीकि बाघ अभयारण्य",
+    "ವಾಲ್ಮೀಕಿ ಹುಲಿ ಅಭಯಾರಣ್ಯ"
+   ],
+   "f": [
+    "In the far north-west, where the Himalayan foothills begin, tigers, bears and elephants live in this forest. Gharials swim in the Gandak river beside it.",
+    "सुदूर उत्तर-पश्चिम में, जहाँ हिमालय की तलहटी शुरू होती है, इस जंगल में बाघ, भालू और हाथी रहते हैं। पास की गंडक नदी में घड़ियाल तैरते हैं।",
+    "ಹಿಮಾಲಯದ ತಪ್ಪಲು ಶುರುವಾಗುವ ವಾಯವ್ಯದ ತುದಿಯಲ್ಲಿರುವ ಈ ಕಾಡಿನಲ್ಲಿ ಹುಲಿ, ಕರಡಿ, ಆನೆಗಳಿವೆ. ಪಕ್ಕದ ಗಂಡಕಿ ನದಿಯಲ್ಲಿ ಘರಿಯಾಲ್ ಮೊಸಳೆಗಳು ಈಜುತ್ತವೆ."
+   ]
+  },
+  {
+   "ty": 101,
+   "la": 26.334,
+   "lo": 84.855,
+   "n": [
+    "Kesaria Stupa",
+    "केसरिया स्तूप",
+    "ಕೇಸರಿಯಾ ಸ್ತೂಪ"
+   ],
+   "f": [
+    "This giant round Buddhist stupa rises in terraces to 104 feet. For a long time it was hidden under earth and grass, like a little hill.",
+    "यह विशाल गोल बौद्ध स्तूप सीढ़ीदार मंज़िलों में 104 फ़ुट तक उठता है। बहुत समय तक यह मिट्टी और घास के नीचे छिपा रहा, छोटी पहाड़ी जैसा।",
+    "ಈ ದೊಡ್ಡ ದುಂಡನೆಯ ಬೌದ್ಧ ಸ್ತೂಪ ಹಂತಹಂತವಾಗಿ 104 ಅಡಿ ಎತ್ತರಕ್ಕೆ ಏರುತ್ತದೆ. ಬಹಳ ಕಾಲ ಇದು ಮಣ್ಣು, ಹುಲ್ಲಿನಡಿ ಪುಟ್ಟ ಗುಡ್ಡದಂತೆ ಅಡಗಿತ್ತು."
+   ]
+  },
+  {
+   "ty": 102,
+   "la": 25.0056,
+   "lo": 85.063,
+   "n": [
+    "Barabar Caves",
+    "बराबर गुफाएँ",
+    "ಬರಾಬರ್ ಗುಹೆಗಳು"
+   ],
+   "f": [
+    "These rooms were cut out of hard granite more than 2,200 years ago and rubbed until they shone like glass. Little stone elephants walk over one doorway.",
+    "ये कमरे 2,200 साल से भी पहले कड़े ग्रेनाइट में काटे गए और काँच जैसे चमकने तक घिसे गए। एक दरवाज़े के ऊपर पत्थर के छोटे हाथी चलते हैं।",
+    "2,200 ವರ್ಷಗಳಿಗೂ ಹಿಂದೆ ಗಟ್ಟಿ ಗ್ರಾನೈಟ್ ಬಂಡೆ ಕೊರೆದು, ಗಾಜಿನಂತೆ ಹೊಳೆಯುವವರೆಗೆ ಉಜ್ಜಿ ಮಾಡಿದ ಕೋಣೆಗಳಿವು. ಒಂದು ಬಾಗಿಲ ಮೇಲೆ ಪುಟ್ಟ ಕಲ್ಲಿನ ಆನೆಗಳ ಸಾಲಿದೆ."
+   ]
+  },
+  {
+   "ty": 103,
+   "la": 24.6997,
+   "lo": 85.6283,
+   "n": [
+    "Kakolat Falls",
+    "ककोलत झरना",
+    "ಕಕೋಲತ್ ಜಲಪಾತ"
+   ],
+   "f": [
+    "At Kakolat in Nawada, water drops about 150 feet down a rocky hill into a cool pool. Families come here to splash in summer.",
+    "नवादा के ककोलत में पानी पथरीली पहाड़ी से लगभग 150 फ़ुट नीचे ठंडे कुंड में गिरता है। गर्मियों में परिवार यहाँ नहाने आते हैं।",
+    "ನವಾದಾದ ಕಕೋಲತ್‌ನಲ್ಲಿ ನೀರು ಬಂಡೆಗಳ ಬೆಟ್ಟದಿಂದ ಸುಮಾರು 150 ಅಡಿ ಕೆಳಗಿನ ತಣ್ಣನೆಯ ಕೊಳಕ್ಕೆ ಧುಮುಕುತ್ತದೆ. ಬೇಸಿಗೆಯಲ್ಲಿ ಮನೆಮಂದಿಯೆಲ್ಲ ನೀರಾಟಕ್ಕೆ ಬರುತ್ತಾರೆ."
+   ]
+  },
+  {
+   "ty": 104,
+   "la": 25.324,
+   "lo": 87.287,
+   "n": [
+    "Vikramshila",
+    "विक्रमशिला",
+    "ವಿಕ್ರಮಶಿಲೆ"
+   ],
+   "f": [
+    "King Dharmapala built this great school for monks about 1,200 years ago. You can still walk past its 208 small rooms and a cross-shaped brick stupa.",
+    "राजा धर्मपाल ने लगभग 1,200 साल पहले भिक्षुओं के लिए यह बड़ा विद्यालय बनवाया। आज भी इसके 208 छोटे कमरे और क्रॉस के आकार का ईंटों का स्तूप देख सकते हैं।",
+    "ಸುಮಾರು 1,200 ವರ್ಷಗಳ ಹಿಂದೆ ರಾಜ ಧರ್ಮಪಾಲ ಭಿಕ್ಷುಗಳಿಗಾಗಿ ಈ ದೊಡ್ಡ ವಿದ್ಯಾಲಯ ಕಟ್ಟಿಸಿದರು. ಇಂದಿಗೂ ಇಲ್ಲಿನ 208 ಪುಟ್ಟ ಕೋಣೆಗಳು, ಇಟ್ಟಿಗೆಯ ದೊಡ್ಡ ಸ್ತೂಪವನ್ನು ನೋಡಬಹುದು."
+   ]
+  },
+  {
+   "ty": 105,
+   "la": 25.61,
+   "lo": 86.14,
+   "n": [
+    "Kabar Tal",
+    "काबर ताल",
+    "ಕಾಬರ್ ತಾಲ್ ಸರೋವರ"
+   ],
+   "f": [
+    "A river changed its path and left this lake behind, curved like a bow. More than 200 kinds of birds have been seen here. In 2020 it became Bihar's first Ramsar wetland.",
+    "एक नदी ने रास्ता बदला और धनुष जैसी मुड़ी यह झील छोड़ गई। यहाँ 200 से ज़्यादा तरह के पक्षी देखे गए हैं। 2020 में यह बिहार की पहली रामसर आर्द्रभूमि बनी।",
+    "ನದಿಯೊಂದು ದಾರಿ ಬದಲಿಸಿದಾಗ ಬಿಲ್ಲಿನಂತೆ ಬಾಗಿದ ಈ ಸರೋವರ ಉಳಿಯಿತು. ಇಲ್ಲಿ 200ಕ್ಕೂ ಹೆಚ್ಚು ಬಗೆಯ ಹಕ್ಕಿಗಳನ್ನು ಕಂಡಿದ್ದಾರೆ. 2020ರಲ್ಲಿ ಇದು ಬಿಹಾರದ ಮೊದಲ ರಾಮ್‌ಸಾರ್ ಜೌಗು ತಾಣವಾಯಿತು."
+   ]
+  }
+ ],
+ "visit": "https://tourism.bihar.gov.in",
+ "spec": [
+  [
+   0,
+   26.33,
+   86.05
+  ],
+  [
+   1,
+   26.12,
+   85.39
+  ],
+  [
+   2,
+   26.15,
+   85.9
+  ],
+  [
+   3,
+   25.56,
+   84.66
+  ],
+  [
+   4,
+   26.6,
+   85.48
+  ],
+  [
+   5,
+   25.62,
+   85.17
+  ],
+  [
+   6,
+   24.697,
+   84.991
+  ],
+  [
+   7,
+   24.69,
+   84.992
+  ],
+  [
+   8,
+   25.255,
+   87.0
+  ],
+  [
+   9,
+   25.0,
+   85.45
+  ],
+  [
+   10,
+   24.66,
+   84.43
+  ],
+  [
+   11,
+   27.1,
+   84.09
+  ]
+ ],
+ "peek": {
+  "en": "Ponds that grow popcorn seeds, a round grain house with 145 steps, and walls full of painted fish",
+  "hi": "पॉपकॉर्न जैसे बीज उगाने वाले तालाब, 145 सीढ़ियों वाला गोल अनाज-घर, और मछलियों से सजी दीवारें",
+  "kn": "ಅರಳಿನಂತೆ ಅರಳುವ ಬೀಜ ಬೆಳೆಯುವ ಕೊಳಗಳು, 145 ಮೆಟ್ಟಿಲ ದುಂಡು ಕಣಜ, ಮೀನಿನ ಚಿತ್ರ ತುಂಬಿದ ಗೋಡೆಗಳು"
+ },
+ "mapcol": "#a3243b",
+ "landc": [
+  "#f4e8a8",
+  "#dcc56c"
+ ],
+ "rland": [
+  "#9fd6ef",
+  "#fdf3d8",
+  "#a9c46a",
+  "#6f9a3a",
+  "hut"
+ ],
+ "colpal": [
+  "#d0262f",
+  "#f2b705",
+  "#1f8a3a",
+  "#1b4fa0",
+  "#ef6c1a",
+  "#8a2a8c",
+  "#f7d774",
+  "#e8467a",
+  "#25a59b",
+  "#6b3b1f",
+  "#222",
+  "#fff"
+ ],
+ "ground": {
+  "g": [
+   "#4f7f2e",
+   "#86ad45",
+   "#c3d77a"
+  ],
+  "soil": "#d9bd84",
+  "f": [
+   "#e6c84a",
+   "#a8c957",
+   "#f0dc8c",
+   "#7fae4a"
+  ],
+  "trees": "broad palm bamboo",
+  "hill": "#a79a6a",
+  "wall": [
+   "#e8cfa0",
+   "#d8a66c",
+   "#f5ead2"
+  ],
+  "roof": [
+   "#b5793d",
+   "#b5502f"
+  ],
+  "kind": "river"
+ },
+ "fact": [
+  [
+   "In Madhubani paintings, a pair of fish stands for good luck and happiness. Painters love to draw it on wedding walls.",
+   "मधुबनी चित्रों में मछली का जोड़ा सौभाग्य और ख़ुशी की निशानी है। शादी वाले घर की दीवारों पर इसे ज़रूर बनाते हैं।",
+   "ಮಧುಬನಿ ಚಿತ್ರಗಳಲ್ಲಿ ಮೀನಿನ ಜೋಡಿ ಅಂದರೆ ಅದೃಷ್ಟ, ಸಂತೋಷದ ಗುರುತು. ಮದುವೆ ಮನೆಯ ಗೋಡೆಯ ಮೇಲೆ ಇದನ್ನು ಬಿಡಿಸುತ್ತಾರೆ."
+  ],
+  [
+   "Muzaffarpur's Shahi litchi has a GI tag, a mark for things that are special to one place.",
+   "मुज़फ़्फ़रपुर की शाही लीची को जीआई टैग मिला है। यह निशान उन चीज़ों को मिलता है जो किसी एक जगह की ख़ास होती हैं।",
+   "ಮುಜಫ್ಫರ್‌ಪುರದ ಶಾಹಿ ಲಿಚಿಗೆ ಜಿಐ ಗುರುತು ಸಿಕ್ಕಿದೆ. ಒಂದು ಊರಿನದೇ ವಿಶೇಷವಾದ ವಸ್ತುಗಳಿಗೆ ಮಾತ್ರ ಈ ಗುರುತು ಕೊಡುತ್ತಾರೆ."
+  ],
+  [
+   "Most of the world's makhana comes from the ponds of Bihar. It is light, crunchy and lovely with a little ghee and salt.",
+   "दुनिया का ज़्यादातर मखाना बिहार के तालाबों से आता है। यह हल्का, कुरकुरा और थोड़े घी-नमक के साथ बहुत स्वादिष्ट होता है।",
+   "ಜಗತ್ತಿನ ಹೆಚ್ಚಿನ ಮಖಾನ ಬರುವುದು ಬಿಹಾರದ ಕೊಳಗಳಿಂದ. ಹಗುರ, ಗರಿಗರಿ; ಸ್ವಲ್ಪ ತುಪ್ಪ, ಉಪ್ಪು ಹಾಕಿ ಹುರಿದರೆ ಬಲು ರುಚಿ."
+  ],
+  [
+   "Litti are wheat balls filled with spiced sattu and roasted over a fire. Chokha is smoky mashed brinjal, potato and tomato.",
+   "लिट्टी मसालेदार सत्तू भरे आटे के गोले हैं, जो आग पर सेंके जाते हैं। चोखा भुने बैंगन, आलू और टमाटर का भरता है।",
+   "ಲಿಟ್ಟಿ ಅಂದರೆ ಮಸಾಲೆ ಹಾಕಿದ ಸತ್ತು ತುಂಬಿ ಕೆಂಡದ ಮೇಲೆ ಸುಟ್ಟ ಗೋಧಿ ಉಂಡೆ. ಚೋಖಾ ಅಂದರೆ ಸುಟ್ಟ ಬದನೆಕಾಯಿ, ಆಲೂಗಡ್ಡೆ, ಟೊಮೆಟೊ ಗೊಜ್ಜು."
+  ],
+  [
+   "Sikki is a wild grass that dries to a shiny gold. Women of Mithila coil it into baskets, boxes and toys.",
+   "सिक्की एक जंगली घास है जो सूखकर सोने जैसी चमकती है। मिथिला की औरतें इससे टोकरियाँ, डिब्बे और खिलौने बनाती हैं।",
+   "ಸಿಕ್ಕಿ ಒಂದು ಕಾಡುಹುಲ್ಲು; ಒಣಗಿದರೆ ಚಿನ್ನದಂತೆ ಹೊಳೆಯುತ್ತದೆ. ಮಿಥಿಲೆಯ ಹೆಂಗಸರು ಅದರಿಂದ ಬುಟ್ಟಿ, ಡಬ್ಬಿ, ಆಟಿಕೆ ಹೆಣೆಯುತ್ತಾರೆ."
+  ],
+  [
+   "At Chhath, families stand in the river and hold up a bamboo soop full of fruit to thank the Sun.",
+   "छठ पर परिवार नदी में खड़े होकर फलों से भरा बाँस का सूप उठाते हैं और सूर्य को धन्यवाद देते हैं।",
+   "ಛಠ್ ಹಬ್ಬದಲ್ಲಿ ಮನೆಮಂದಿ ನದಿಯಲ್ಲಿ ನಿಂತು, ಹಣ್ಣು ತುಂಬಿದ ಬಿದಿರಿನ ಮೊರ ಎತ್ತಿ ಹಿಡಿದು ಸೂರ್ಯನಿಗೆ ನಮಿಸುತ್ತಾರೆ."
+  ],
+  [
+   "The Bodhi tree is a peepal. Its heart-shaped leaves have long thin tips and flutter even in a tiny breeze.",
+   "बोधि वृक्ष पीपल का पेड़ है। इसके दिल जैसे पत्तों की नोक लंबी और पतली होती है, और वे हल्की हवा में भी फड़फड़ाते हैं।",
+   "ಬೋಧಿ ವೃಕ್ಷ ಅಂದರೆ ಅರಳಿ ಮರ. ಹೃದಯದ ಆಕಾರದ ಎಲೆಗೆ ಉದ್ದನೆಯ ಸಪೂರ ತುದಿ; ಸಣ್ಣ ಗಾಳಿಗೂ ಪಟಪಟನೆ ಅಲುಗುತ್ತದೆ."
+  ],
+  [
+   "The great tower of the Mahabodhi Temple is about 55 metres tall. It has been a World Heritage Site since 2002.",
+   "महाबोधि मंदिर का बड़ा शिखर लगभग 55 मीटर ऊँचा है। 2002 से यह विश्व धरोहर है।",
+   "ಮಹಾಬೋಧಿ ದೇವಾಲಯದ ದೊಡ್ಡ ಗೋಪುರ ಸುಮಾರು 55 ಮೀಟರ್ ಎತ್ತರ. 2002ರಿಂದ ಇದು ವಿಶ್ವ ಪರಂಪರೆಯ ತಾಣ."
+  ],
+  [
+   "This little turtle has a shell pointed like a roof. Bhagalpur has a rescue centre where hurt river turtles get well.",
+   "इस छोटे कछुए की पीठ छत की तरह नुकीली होती है। भागलपुर में एक बचाव केंद्र है, जहाँ घायल नदी के कछुए ठीक होते हैं।",
+   "ಈ ಪುಟ್ಟ ಆಮೆಯ ಚಿಪ್ಪು ಮನೆಯ ಮಾಡಿನಂತೆ ಚೂಪು. ಗಾಯಗೊಂಡ ನದಿ ಆಮೆಗಳನ್ನು ಗುಣಪಡಿಸುವ ಕೇಂದ್ರ ಭಾಗಲ್ಪುರದಲ್ಲಿದೆ."
+  ],
+  [
+   "In Madhubani paintings, parrots carry messages of love. Real ones carry off ripe guavas!",
+   "मधुबनी चित्रों में तोते प्रेम का संदेश ले जाते हैं। असली तोते तो पके अमरूद ले उड़ते हैं!",
+   "ಮಧುಬನಿ ಚಿತ್ರಗಳಲ್ಲಿ ಗಿಳಿಗಳು ಪ್ರೀತಿಯ ಸಂದೇಶ ಒಯ್ಯುತ್ತವೆ. ನಿಜವಾದ ಗಿಳಿಗಳು ಮಾಗಿದ ಸೀಬೆಹಣ್ಣು ಹೊತ್ತೊಯ್ಯುತ್ತವೆ!"
+  ],
+  [
+   "Madhubani painters give the sun a round, smiling face and a ring of bright flames.",
+   "मधुबनी चित्रकार सूरज को गोल, मुस्कुराता चेहरा और चमकीली लपटों का घेरा देते हैं।",
+   "ಮಧುಬನಿ ಚಿತ್ರಗಾರರು ಸೂರ್ಯನಿಗೆ ದುಂಡನೆಯ ನಗುವ ಮುಖ, ಸುತ್ತಲೂ ಹೊಳೆಯುವ ಜ್ವಾಲೆ ಬಿಡಿಸುತ್ತಾರೆ."
+  ],
+  [
+   "At Chhath, tall sugarcane stalks are tied together at the top to make a little tent over the lamps.",
+   "छठ पर ऊँचे गन्नों को ऊपर से बाँधकर दीयों के ऊपर छोटा-सा मंडप बनाया जाता है।",
+   "ಛಠ್ ಹಬ್ಬದಲ್ಲಿ ಎತ್ತರದ ಕಬ್ಬಿನ ಜಲ್ಲೆಗಳ ತುದಿ ಸೇರಿಸಿ ಕಟ್ಟಿ, ದೀಪಗಳ ಮೇಲೆ ಪುಟ್ಟ ಮಂಟಪ ಮಾಡುತ್ತಾರೆ."
+  ],
+  [
+   "The magur is a catfish with long whiskers. It can breathe air, so it can live even in muddy ponds.",
+   "मांगुर लंबी मूँछों वाली मछली है। यह हवा में भी साँस ले सकती है, इसलिए कीचड़ वाले तालाब में भी जी लेती है।",
+   "ಮಾಗೂರ್ ಉದ್ದ ಮೀಸೆಯ ಮೀನು. ಅದು ಗಾಳಿಯನ್ನೂ ಉಸಿರಾಡಬಲ್ಲದು; ಹಾಗಾಗಿ ಕೆಸರಿನ ಕೊಳದಲ್ಲೂ ಬದುಕುತ್ತದೆ."
+  ],
+  [
+   "Under the bumpy red skin, a litchi is white, sweet and full of juice. The shiny brown seed is not for eating.",
+   "खुरदरे लाल छिलके के अंदर लीची सफ़ेद, मीठी और रसीली होती है। चमकीला भूरा बीज खाया नहीं जाता।",
+   "ಉಬ್ಬುತಗ್ಗಿನ ಕೆಂಪು ಸಿಪ್ಪೆಯೊಳಗೆ ಲಿಚಿ ಬಿಳಿ, ಸಿಹಿ, ರಸಭರಿತ. ಹೊಳೆಯುವ ಕಂದು ಬೀಜವನ್ನು ಮಾತ್ರ ತಿನ್ನಬಾರದು."
+  ],
+  [
+   "Raw makhana seeds are hard and black like marbles. Roast them, hit them with a wooden bat, and pop, out jumps the white puff!",
+   "कच्चे मखाने के बीज कंचों जैसे कड़े और काले होते हैं। भूनकर लकड़ी से चोट मारो तो फट से सफ़ेद फूला मखाना निकल आता है!",
+   "ಹಸಿ ಮಖಾನದ ಬೀಜಗಳು ಗೋಲಿಯಂತೆ ಗಟ್ಟಿ, ಕಪ್ಪು. ಹುರಿದು ಮರದ ಕೊಡತಿಯಿಂದ ಹೊಡೆದರೆ ಪಟ್ ಎಂದು ಬಿಳಿ ಅರಳು ಹೊರಬರುತ್ತದೆ!"
+  ],
+  [
+   "Sattu paratha is flatbread stuffed with roasted gram flour, onion, lemon and green chilli. It keeps you full for hours.",
+   "सत्तू के पराठे में भुने चने का आटा, प्याज़, नींबू और हरी मिर्च भरी जाती है। इसे खाकर घंटों भूख नहीं लगती।",
+   "ಸತ್ತು ಪರಾಠದೊಳಗೆ ಹುರಿಗಡಲೆ ಹಿಟ್ಟು, ಈರುಳ್ಳಿ, ನಿಂಬೆ, ಹಸಿಮೆಣಸಿನ ಹೂರಣ. ಒಂದು ತಿಂದರೆ ಗಂಟೆಗಟ್ಟಲೆ ಹಸಿವೇ ಇಲ್ಲ."
+  ],
+  [
+   "Mothers once filled sikki boxes with small treasures for a daughter's wedding. Some of the grass is dyed in bright colours.",
+   "पहले माँएँ बेटी की शादी के लिए सिक्की के डिब्बों में छोटी-छोटी अनमोल चीज़ें रखती थीं। कुछ घास चटक रंगों में रँगी जाती है।",
+   "ಹಿಂದೆ ತಾಯಂದಿರು ಮಗಳ ಮದುವೆಗೆ ಸಿಕ್ಕಿ ಡಬ್ಬಿಯಲ್ಲಿ ಪುಟ್ಟ ಪುಟ್ಟ ಒಡವೆ ವಸ್ತುಗಳನ್ನು ತುಂಬಿಡುತ್ತಿದ್ದರು. ಸ್ವಲ್ಪ ಹುಲ್ಲಿಗೆ ಗಾಢ ಬಣ್ಣ ಹಾಕುತ್ತಾರೆ."
+  ],
+  [
+   "A daura is a deep bamboo basket. At Chhath, someone carries it to the river on the head, full of fruit and thekua.",
+   "दउरा बाँस की गहरी टोकरी है। छठ पर फल और ठेकुए से भरा दउरा सिर पर रखकर नदी तक ले जाते हैं।",
+   "ದೌರಾ ಅಂದರೆ ಬಿದಿರಿನ ಆಳವಾದ ಕುಕ್ಕೆ. ಛಠ್ ಹಬ್ಬದಲ್ಲಿ ಹಣ್ಣು, ಠೇಕುವಾ ತುಂಬಿದ ಕುಕ್ಕೆಯನ್ನು ತಲೆಯ ಮೇಲೆ ಹೊತ್ತು ನದಿಗೆ ಒಯ್ಯುತ್ತಾರೆ."
+  ],
+  [
+   "Visitors never pluck leaves from the Bodhi tree. They wait for one to fall, and take it home as a gift.",
+   "लोग बोधि वृक्ष से पत्ते नहीं तोड़ते। वे पत्ता गिरने की राह देखते हैं और उसे तोहफ़े की तरह घर ले जाते हैं।",
+   "ಬೋಧಿ ವೃಕ್ಷದ ಎಲೆಯನ್ನು ಯಾರೂ ಕೀಳುವುದಿಲ್ಲ. ತಾನಾಗಿ ಬೀಳುವವರೆಗೆ ಕಾದು, ಅದನ್ನು ಉಡುಗೊರೆಯಂತೆ ಮನೆಗೆ ಒಯ್ಯುತ್ತಾರೆ."
+  ],
+  [
+   "Queen Ahilyabai Holkar of Indore rebuilt this grey stone temple in Gaya in 1787. Its eight-sided tower is 30 metres tall.",
+   "इंदौर की रानी अहिल्याबाई होल्कर ने 1787 में गया का यह सलेटी पत्थर का मंदिर फिर से बनवाया। इसका आठ कोनों वाला शिखर 30 मीटर ऊँचा है।",
+   "ಗಯಾದ ಈ ಬೂದು ಕಲ್ಲಿನ ದೇವಾಲಯವನ್ನು ಇಂದೋರಿನ ರಾಣಿ ಅಹಲ್ಯಾಬಾಯಿ ಹೋಳ್ಕರ್ 1787ರಲ್ಲಿ ಮತ್ತೆ ಕಟ್ಟಿಸಿದರು. ಎಂಟು ಮೂಲೆಯ ಗೋಪುರ 30 ಮೀಟರ್ ಎತ್ತರ."
+  ],
+  [
+   "The flapshell turtle has soft flaps under its shell. It pulls in its legs and shuts the flaps like little doors.",
+   "इस कछुए के खोल के नीचे नरम पल्ले होते हैं। यह पैर अंदर खींचकर पल्ले छोटे दरवाज़ों की तरह बंद कर लेता है।",
+   "ಈ ಆಮೆಯ ಚಿಪ್ಪಿನಡಿ ಮೆತ್ತನೆಯ ಮುಚ್ಚಳಗಳಿವೆ. ಕಾಲು ಒಳಗೆಳೆದುಕೊಂಡು ಪುಟ್ಟ ಬಾಗಿಲಿನಂತೆ ಮುಚ್ಚಿಕೊಳ್ಳುತ್ತದೆ."
+  ],
+  [
+   "Craftswomen make parrots, elephants and turtles out of sikki grass, with only their fingers and a thick needle.",
+   "कारीगर औरतें सिक्की घास से तोते, हाथी और कछुए बनाती हैं, बस उँगलियों और एक मोटी सुई से।",
+   "ಕುಶಲಕರ್ಮಿ ಹೆಂಗಸರು ಬೆರಳು ಮತ್ತು ಒಂದು ದಪ್ಪ ಸೂಜಿಯಿಂದಲೇ ಸಿಕ್ಕಿ ಹುಲ್ಲಿನ ಗಿಳಿ, ಆನೆ, ಆಮೆ ಮಾಡುತ್ತಾರೆ."
+  ],
+  [
+   "Sun and moon often sit in two corners of a Madhubani painting, so day and night are both watching.",
+   "मधुबनी चित्र के दो कोनों में अक्सर सूरज और चाँद बैठे होते हैं, यानी दिन और रात दोनों देख रहे हैं।",
+   "ಮಧುಬನಿ ಚಿತ್ರದ ಎರಡು ಮೂಲೆಗಳಲ್ಲಿ ಹಲವು ಬಾರಿ ಸೂರ್ಯ, ಚಂದ್ರ ಇರುತ್ತಾರೆ; ಹಗಲು, ರಾತ್ರಿ ಎರಡೂ ನೋಡುತ್ತಿರುವಂತೆ."
+  ],
+  [
+   "Children peel sugarcane with their teeth and chew out the sweet juice. The same juice is boiled to make jaggery.",
+   "बच्चे दाँतों से गन्ना छीलकर मीठा रस चूसते हैं। इसी रस को उबालकर गुड़ बनता है।",
+   "ಮಕ್ಕಳು ಹಲ್ಲಿನಿಂದಲೇ ಕಬ್ಬು ಸುಲಿದು, ಜಗಿದು ಸಿಹಿ ರಸ ಹೀರುತ್ತಾರೆ. ಅದೇ ರಸವನ್ನು ಕುದಿಸಿದರೆ ಬೆಲ್ಲ."
+  ],
+  [
+   "Thekua is a crunchy sweet of wheat flour, jaggery and ghee. A carved wooden mould presses a leaf pattern on it.",
+   "ठेकुआ आटे, गुड़ और घी की कुरकुरी मिठाई है। नक्काशीदार लकड़ी का साँचा इस पर पत्ते की छाप बनाता है।",
+   "ಠೇಕುವಾ ಗೋಧಿ ಹಿಟ್ಟು, ಬೆಲ್ಲ, ತುಪ್ಪದ ಗರಿಗರಿ ಸಿಹಿ. ಕೆತ್ತಿದ ಮರದ ಅಚ್ಚಿನಿಂದ ಅದರ ಮೇಲೆ ಎಲೆಯ ಚಿತ್ತಾರ ಒತ್ತುತ್ತಾರೆ."
+  ],
+  [
+   "Sattu is flour of roasted gram. Mixed with water, lemon, onion and cumin, it cools you on a hot day.",
+   "सत्तू भुने चने का आटा है। पानी, नींबू, प्याज़ और जीरे के साथ घोलकर पियो तो गर्मी में ठंडक मिलती है।",
+   "ಸತ್ತು ಅಂದರೆ ಹುರಿಗಡಲೆ ಹಿಟ್ಟು. ನೀರು, ನಿಂಬೆ, ಈರುಳ್ಳಿ, ಜೀರಿಗೆ ಬೆರೆಸಿ ಕುಡಿದರೆ ಬಿಸಿಲಿಗೆ ತಂಪು."
+  ],
+  [
+   "Khaja from Silao, near Nalanda, has many paper-thin layers. It is so crisp that it crumbles at the first bite.",
+   "नालंदा के पास सिलाव के खाजा में काग़ज़ जैसी पतली बहुत-सी परतें होती हैं। इतना कुरकुरा कि पहले ही कौर में बिखर जाए।",
+   "ನಳಂದದ ಬಳಿಯ ಸಿಲಾವ್ ಊರಿನ ಖಾಜಾದಲ್ಲಿ ಕಾಗದದಷ್ಟು ತೆಳುವಾದ ಎಷ್ಟೋ ಪದರಗಳಿವೆ. ಕಚ್ಚಿದ ಕೂಡಲೇ ಪುಡಿಯಾಗುವಷ್ಟು ಗರಿಗರಿ."
+  ],
+  [
+   "In winter, Gaya's lanes go thump, thump! Sesame and sugar are pounded by hand to make tilkut for Sankranti.",
+   "सर्दियों में गया की गलियाँ धम-धम बोलती हैं! संक्रांति के लिए तिल और चीनी को हाथ से कूटकर तिलकुट बनाया जाता है।",
+   "ಚಳಿಗಾಲದಲ್ಲಿ ಗಯಾದ ಓಣಿಗಳಲ್ಲಿ ಧಬ್ ಧಬ್ ಸದ್ದು! ಸಂಕ್ರಾಂತಿಗಾಗಿ ಎಳ್ಳು, ಸಕ್ಕರೆ ಕುಟ್ಟಿ ತಿಲಕುಟ್ ಮಾಡುತ್ತಾರೆ."
+  ],
+  [
+   "A vegetable that became a sweet! Green pointed gourds are cooked in syrup and filled with creamy khoya.",
+   "एक सब्ज़ी जो मिठाई बन गई! हरे परवल चाशनी में पकाकर उनमें मलाईदार खोया भरा जाता है।",
+   "ತರಕಾರಿಯೇ ಸಿಹಿಯಾಯಿತು! ಹಸಿರು ಪರ್ವಲ್ ಕಾಯಿಯನ್ನು ಸಕ್ಕರೆ ಪಾಕದಲ್ಲಿ ಬೇಯಿಸಿ, ಒಳಗೆ ಮೆತ್ತನೆಯ ಖೋವಾ ತುಂಬುತ್ತಾರೆ."
+  ],
+  [
+   "The Jardalu mango of Bhagalpur has thin golden skin and a smell so sweet that it fills the whole room.",
+   "भागलपुर के जर्दालु आम का छिलका पतला और सुनहरा होता है, और ख़ुशबू इतनी मीठी कि पूरा कमरा महक उठे।",
+   "ಭಾಗಲ್ಪುರದ ಜರ್ದಾಲು ಮಾವಿನ ಸಿಪ್ಪೆ ತೆಳು, ಹೊಂಬಣ್ಣ; ಇಡೀ ಕೋಣೆ ತುಂಬುವಷ್ಟು ಸಿಹಿ ಪರಿಮಳ."
+  ],
+  [
+   "One stone lion sits on top of this smooth pillar in Vaishali. It has looked out over the fields for more than 2,200 years.",
+   "वैशाली के इस चिकने स्तंभ पर पत्थर का एक शेर बैठा है। वह 2,200 साल से भी ज़्यादा समय से खेतों को देख रहा है।",
+   "ವೈಶಾಲಿಯ ಈ ನುಣುಪಾದ ಕಂಬದ ಮೇಲೆ ಒಂದೇ ಒಂದು ಕಲ್ಲಿನ ಸಿಂಹ ಕೂತಿದೆ. 2,200 ವರ್ಷಗಳಿಗೂ ಹೆಚ್ಚು ಕಾಲದಿಂದ ಹೊಲಗಳನ್ನು ನೋಡುತ್ತಿದೆ."
+  ],
+  [
+   "Sujini quilts are made from layers of old sarees. Women stitch stories of their own lives on them in tiny running stitches.",
+   "सुजनी रज़ाई पुरानी साड़ियों की परतों से बनती है। औरतें छोटे-छोटे टाँकों से उस पर अपने जीवन की कहानियाँ काढ़ती हैं।",
+   "ಹಳೆಯ ಸೀರೆಗಳನ್ನು ಪದರಪದರವಾಗಿ ಜೋಡಿಸಿ ಸುಜನಿ ಕೌದಿ ಹೊಲಿಯುತ್ತಾರೆ. ಪುಟ್ಟ ಪುಟ್ಟ ಹೊಲಿಗೆಗಳಲ್ಲಿ ತಮ್ಮ ಬದುಕಿನ ಕಥೆಗಳನ್ನೇ ಬಿಡಿಸುತ್ತಾರೆ."
+  ],
+  [
+   "Manjusha means box. These little paper temples from Bhagalpur are painted with snakes and champa flowers for a monsoon festival.",
+   "मंजूषा यानी डिब्बा। भागलपुर के ये छोटे काग़ज़ के मंदिर सावन-भादों के त्योहार के लिए साँप और चंपा के फूलों से रँगे जाते हैं।",
+   "ಮಂಜೂಷಾ ಅಂದರೆ ಪೆಟ್ಟಿಗೆ. ಮಳೆಗಾಲದ ಹಬ್ಬಕ್ಕಾಗಿ ಭಾಗಲ್ಪುರದ ಈ ಪುಟ್ಟ ಕಾಗದದ ಗುಡಿಗಳ ಮೇಲೆ ಹಾವು, ಸಂಪಿಗೆ ಹೂವಿನ ಚಿತ್ರ ಬಿಡಿಸುತ್ತಾರೆ."
+  ],
+  [
+   "Tussar silk comes from wild silk moths that live on forest trees. Its soft gold colour is natural, not dyed.",
+   "टसर रेशम जंगल के पेड़ों पर रहने वाले रेशम के कीड़ों से मिलता है। इसका हल्का सुनहरा रंग क़ुदरती है, रँगा हुआ नहीं।",
+   "ಕಾಡಿನ ಮರಗಳ ಮೇಲೆ ಬದುಕುವ ರೇಷ್ಮೆ ಹುಳುಗಳಿಂದ ಟಸರ್ ರೇಷ್ಮೆ ಸಿಗುತ್ತದೆ. ಅದರ ಹೊಂಬಣ್ಣ ಸಹಜವಾದದ್ದು, ಬಣ್ಣ ಹಾಕಿದ್ದಲ್ಲ."
+  ],
+  [
+   "The paag is a pleated cap worn in Mithila with great pride. At weddings the groom wears a red one.",
+   "पाग चुन्नटों वाली टोपी है, जो मिथिला में बड़े मान से पहनी जाती है। शादी में दूल्हा लाल पाग पहनता है।",
+   "ಪಾಗ್ ಅಂದರೆ ನೆರಿಗೆಗಳಿರುವ ಪೇಟ; ಮಿಥಿಲೆಯಲ್ಲಿ ಇದನ್ನು ಹೆಮ್ಮೆಯಿಂದ ತೊಡುತ್ತಾರೆ. ಮದುವೆಯಲ್ಲಿ ವರನಿಗೆ ಕೆಂಪು ಪೇಟ."
+  ],
+  [
+   "Tikuli means bindi. Long ago Patna's artists made tiny shining bindis; now they paint the same art on glossy plates.",
+   "टिकुली यानी बिंदी। पहले पटना के कलाकार नन्ही चमकती बिंदियाँ बनाते थे; अब वही कला चमकदार तश्तरियों पर करते हैं।",
+   "ಟಿಕುಲಿ ಅಂದರೆ ಬಿಂದಿ. ಹಿಂದೆ ಪಟ್ನಾದ ಕಲಾವಿದರು ಹೊಳೆಯುವ ಪುಟ್ಟ ಬಿಂದಿ ಮಾಡುತ್ತಿದ್ದರು; ಈಗ ಅದೇ ಕಲೆಯನ್ನು ನುಣುಪಾದ ತಟ್ಟೆಗಳ ಮೇಲೆ ಮೂಡಿಸುತ್ತಾರೆ."
+  ],
+  [
+   "During Dussehra, girls of Mithila dance the Jhijhiya with clay pots on their heads. Lamplight twinkles through the holes.",
+   "दशहरे के दिनों में मिथिला की लड़कियाँ सिर पर मिट्टी के घड़े रखकर झिझिया नाचती हैं। छेदों से दीये की रोशनी टिमटिमाती है।",
+   "ದಸರಾ ದಿನಗಳಲ್ಲಿ ಮಿಥಿಲೆಯ ಹುಡುಗಿಯರು ತಲೆಯ ಮೇಲೆ ಮಡಕೆ ಹೊತ್ತು ಝಿಝಿಯಾ ಕುಣಿಯುತ್ತಾರೆ. ತೂತುಗಳಿಂದ ದೀಪದ ಬೆಳಕು ಮಿನುಗುತ್ತದೆ."
+  ],
+  [
+   "Bihar chose the friendly little house sparrow as one of its state symbols. Put out a bowl of water, and it may visit you.",
+   "बिहार ने प्यारी-सी गौरैया को अपने राज्य चिह्नों में चुना है। एक कटोरी पानी रखो, शायद वह तुमसे मिलने आए।",
+   "ಬಿಹಾರ ಪುಟ್ಟ ಗುಬ್ಬಚ್ಚಿಯನ್ನು ತನ್ನ ರಾಜ್ಯದ ಗುರುತುಗಳಲ್ಲಿ ಒಂದಾಗಿ ಆರಿಸಿಕೊಂಡಿದೆ. ಒಂದು ಬಟ್ಟಲು ನೀರಿಡಿ, ನಿಮ್ಮ ಮನೆಗೂ ಬಂದೀತು."
+  ],
+  [
+   "Its name means blue cow, but the nilgai is really Asia's biggest antelope. Only the grown males are blue-grey.",
+   "नाम नीलगाय है, पर यह असल में एशिया का सबसे बड़ा मृग है। सिर्फ़ बड़े नर नीले-सलेटी होते हैं।",
+   "ಹೆಸರಿಗೆ ನೀಲಿ ಹಸು, ಆದರೆ ಇದು ಏಷ್ಯಾದ ಅತಿ ದೊಡ್ಡ ಹುಲ್ಲೆ. ಬೆಳೆದ ಗಂಡಿಗೆ ಮಾತ್ರ ನೀಲಿ ಬೂದು ಬಣ್ಣ."
+  ],
+  [
+   "Lotuses fill the pond at Pawapuri. In Madhubani paintings, a big lotus is often drawn for new brides and grooms.",
+   "पावापुरी का तालाब कमलों से भरा रहता है। मधुबनी चित्रों में नए दूल्हा-दुल्हन के लिए अक्सर बड़ा कमल बनाते हैं।",
+   "ಪಾವಾಪುರಿಯ ಕೊಳದ ತುಂಬ ತಾವರೆ. ಮಧುಬನಿ ಚಿತ್ರಗಳಲ್ಲಿ ಹೊಸ ವಧೂವರರಿಗಾಗಿ ದೊಡ್ಡ ತಾವರೆ ಬಿಡಿಸುತ್ತಾರೆ."
+  ],
+  [
+   "Workers were to carry grain up one stairway of Golghar, tip it in through a hole at the top, and walk down the other side.",
+   "सोचा गया था कि मज़दूर गोलघर की एक सीढ़ी से अनाज ऊपर ले जाएँ, ऊपर के छेद से अंदर डालें और दूसरी सीढ़ी से उतर आएँ।",
+   "ಕೆಲಸಗಾರರು ಗೋಲ್‌ಘರ್‌ನ ಒಂದು ಕಡೆಯ ಮೆಟ್ಟಿಲಿನಿಂದ ಧಾನ್ಯ ಹೊತ್ತು ಹತ್ತಿ, ತುದಿಯ ತೂತಿನಿಂದ ಒಳಗೆ ಸುರಿದು, ಇನ್ನೊಂದು ಕಡೆ ಇಳಿಯುವಂತೆ ಕಟ್ಟಿದ್ದರು."
+  ],
+  [
+   "The great stupa of Nalanda grew like an onion. New layers were built over the old one at least seven times.",
+   "नालंदा का बड़ा स्तूप प्याज़ की तरह बढ़ता गया। पुराने के ऊपर कम से कम सात बार नई परत बनाई गई।",
+   "ನಳಂದದ ದೊಡ್ಡ ಸ್ತೂಪ ಈರುಳ್ಳಿಯಂತೆ ಬೆಳೆಯಿತು. ಹಳೆಯದರ ಮೇಲೆ ಕನಿಷ್ಠ ಏಳು ಬಾರಿ ಹೊಸ ಪದರ ಕಟ್ಟಿದ್ದಾರೆ."
+  ],
+  [
+   "Guru Gobind Singh ji, the tenth Sikh Guru, was born in Patna in 1666. This white gurdwara stands at that place, and its kitchen feeds everyone.",
+   "दसवें सिख गुरु, गुरु गोबिंद सिंह जी का जन्म 1666 में पटना में हुआ। उसी जगह यह सफ़ेद गुरुद्वारा है, जिसका लंगर सबको खिलाता है।",
+   "ಸಿಖ್ಖರ ಹತ್ತನೆಯ ಗುರು ಗೋಬಿಂದ್ ಸಿಂಗ್‌ಜೀ 1666ರಲ್ಲಿ ಪಟ್ನಾದಲ್ಲಿ ಹುಟ್ಟಿದರು. ಆ ಜಾಗದಲ್ಲೇ ಈ ಬಿಳಿ ಗುರುದ್ವಾರವಿದೆ; ಇಲ್ಲಿ ಎಲ್ಲರಿಗೂ ಊಟ."
+  ],
+  [
+   "Sher Shah's tomb is about 37 metres tall, with eight sides and a huge dome. It was finished in 1545.",
+   "शेरशाह का मक़बरा लगभग 37 मीटर ऊँचा है, आठ कोनों वाला, ऊपर विशाल गुंबद। यह 1545 में पूरा हुआ।",
+   "ಶೇರ್ ಶಾ ಸಮಾಧಿ ಸುಮಾರು 37 ಮೀಟರ್ ಎತ್ತರ; ಎಂಟು ಮೂಲೆ, ಮೇಲೆ ದೊಡ್ಡ ಗುಮ್ಮಟ. 1545ರಲ್ಲಿ ಕಟ್ಟಿ ಮುಗಿಸಿದರು."
+  ]
+ ],
+ "ride": [
+  [
+   [
+    "The bus bumps along between ponds and mango trees. Diya holds her first treasure tight.",
+    "It is a thin bamboo stick from the painter. \"This is your brush. Now find the colours!\""
+   ],
+   [
+    "बस तालाबों और आम के पेड़ों के बीच हिचकोले खाती चलती है। दीया ने अपना पहला ख़ज़ाना कसकर पकड़ा है।",
+    "चित्रकार की दी बाँस की पतली तीली। \"यह तुम्हारी कूची है। अब रंग ढूँढो!\""
+   ],
+   [
+    "ಕೊಳಗಳು, ಮಾವಿನ ಮರಗಳ ನಡುವೆ ಬಸ್ಸು ಕುಲುಕುತ್ತಾ ಸಾಗುತ್ತದೆ. ದಿಯಾ ತನ್ನ ಮೊದಲ ನಿಧಿಯನ್ನು ಗಟ್ಟಿಯಾಗಿ ಹಿಡಿದಿದ್ದಾಳೆ.",
+    "ಅದು ಚಿತ್ರಗಾರ್ತಿ ಕೊಟ್ಟ ಸಣ್ಣ ಬಿದಿರು ಕಡ್ಡಿ. \"ಇದು ನಿನ್ನ ಕುಂಚ. ಇನ್ನು ಬಣ್ಣ ಹುಡುಕು!\""
+   ]
+  ],
+  [
+   [
+    "Crunch, crunch! Everyone in the train is sharing one big bag of makhana.",
+    "A grandmother opens her lunch cloth and finds a knob of turmeric for Diya. Yellow!"
+   ],
+   [
+    "कुरुम-कुरुम! रेल के डिब्बे में सब मखाने के एक बड़े थैले से खा रहे हैं।",
+    "एक दादी अपनी पोटली खोलकर दीया को हल्दी की एक गाँठ देती हैं। पीला मिल गया!"
+   ],
+   [
+    "ಕುರುಂ ಕುರುಂ! ರೈಲಿನಲ್ಲಿ ಎಲ್ಲರೂ ಒಂದೇ ದೊಡ್ಡ ಚೀಲದ ಮಖಾನ ಹಂಚಿಕೊಂಡು ತಿನ್ನುತ್ತಿದ್ದಾರೆ.",
+    "ಒಬ್ಬ ಅಜ್ಜಿ ಬುತ್ತಿಯ ಗಂಟು ಬಿಚ್ಚಿ ದಿಯಾಗೆ ಅರಿಶಿನದ ಕೊಂಬು ಕೊಡುತ್ತಾರೆ. ಹಳದಿ ಸಿಕ್ಕಿತು!"
+   ]
+  ],
+  [
+   [
+    "The bus smells of litchis, and Diya's chin is sticky with juice.",
+    "At a stop, red hibiscus hangs over a wall. \"Take the fallen ones,\" says a girl. Red!"
+   ],
+   [
+    "बस में लीची की ख़ुशबू है, और दीया की ठुड्डी रस से चिपचिपी।",
+    "एक पड़ाव पर दीवार से लाल गुड़हल झाँकता है। \"जो गिर गए हैं, ले लो,\" एक लड़की कहती है। लाल!"
+   ],
+   [
+    "ಬಸ್ಸಿನ ತುಂಬ ಲಿಚಿ ಪರಿಮಳ; ದಿಯಾಳ ಗಲ್ಲವೆಲ್ಲ ರಸದಿಂದ ಅಂಟಂಟು.",
+    "ಒಂದು ನಿಲ್ದಾಣದಲ್ಲಿ ಗೋಡೆಯ ಮೇಲಿಂದ ಕೆಂಪು ದಾಸವಾಳ ಇಣುಕುತ್ತಿದೆ. \"ಬಿದ್ದಿರುವುದನ್ನು ತಗೋ,\" ಅನ್ನುತ್ತಾಳೆ ಒಬ್ಬ ಹುಡುಗಿ. ಕೆಂಪು!"
+   ]
+  ],
+  [
+   [
+    "A ferry crosses the wide, wide Ganga. Diya cannot tell where the river ends and the sky begins.",
+    "The boatman's old lamp has left a ring of soot. Diya collects it in a leaf. Black!"
+   ],
+   [
+    "नाव चौड़ी-चौड़ी गंगा पार करती है। दीया को पता ही नहीं चलता कि नदी कहाँ ख़त्म हुई और आसमान कहाँ शुरू।",
+    "नाविक के पुराने दीये ने कालिख का घेरा छोड़ा है। दीया उसे पत्ते में समेट लेती है। काला!"
+   ],
+   [
+    "ದೋಣಿ ಅಗಲವಾದ ಗಂಗೆಯನ್ನು ದಾಟುತ್ತದೆ. ನದಿ ಎಲ್ಲಿ ಮುಗಿಯಿತು, ಆಕಾಶ ಎಲ್ಲಿ ಶುರುವಾಯಿತು, ದಿಯಾಗೆ ತಿಳಿಯುವುದೇ ಇಲ್ಲ.",
+    "ಅಂಬಿಗರ ಹಳೆಯ ದೀಪದ ಸುತ್ತ ಮಸಿ ಕಟ್ಟಿದೆ. ದಿಯಾ ಅದನ್ನು ಎಲೆಯಲ್ಲಿ ಕೂಡಿಸುತ್ತಾಳೆ. ಕಪ್ಪು!"
+   ]
+  ],
+  [
+   [
+    "The bus rolls over a very long bridge. Diya counts boats until she runs out of numbers.",
+    "In a field, a farmer picks soft bean leaves for her. Rub them, and your fingers turn green!"
+   ],
+   [
+    "बस एक बहुत लंबे पुल पर दौड़ती है। दीया नावें गिनते-गिनते गिनती ही भूल जाती है।",
+    "खेत में एक किसान उसके लिए सेम की नरम पत्तियाँ तोड़ते हैं। मसलो तो उँगलियाँ हरी!"
+   ],
+   [
+    "ಬಸ್ಸು ತುಂಬಾ ಉದ್ದದ ಸೇತುವೆಯ ಮೇಲೆ ಸಾಗುತ್ತದೆ. ದೋಣಿ ಎಣಿಸಿ ಎಣಿಸಿ ದಿಯಾಗೆ ಲೆಕ್ಕವೇ ತಪ್ಪುತ್ತದೆ.",
+    "ಹೊಲದಲ್ಲಿ ಒಬ್ಬ ರೈತರು ಅವಳಿಗಾಗಿ ಅವರೆಯ ಎಳೆ ಎಲೆ ಕೀಳುತ್ತಾರೆ. ಉಜ್ಜಿದರೆ ಬೆರಳೆಲ್ಲ ಹಸಿರು!"
+   ]
+  ],
+  [
+   [
+    "The jeep passes carts, cows and a wedding band, all on one road!",
+    "A student on the way to Nalanda gives Diya a sheet of handmade paper. \"Good paper for a good picture.\""
+   ],
+   [
+    "जीप बैलगाड़ियों, गायों और एक बारात के बैंड के पास से गुज़रती है, सब एक ही सड़क पर!",
+    "नालंदा जाता एक छात्र हाथ के बने काग़ज़ का एक पन्ना देता है। \"अच्छे चित्र के लिए अच्छा काग़ज़।\""
+   ],
+   [
+    "ಜೀಪು ಎತ್ತಿನಗಾಡಿ, ಹಸು, ಮದುವೆಯ ವಾಲಗವನ್ನು ದಾಟುತ್ತದೆ; ಎಲ್ಲವೂ ಒಂದೇ ರಸ್ತೆಯಲ್ಲಿ!",
+    "ನಳಂದಕ್ಕೆ ಹೊರಟ ವಿದ್ಯಾರ್ಥಿಯೊಬ್ಬರು ಕೈಯಿಂದ ಮಾಡಿದ ಕಾಗದದ ಹಾಳೆ ಕೊಡುತ್ತಾರೆ. \"ಒಳ್ಳೆಯ ಚಿತ್ರಕ್ಕೆ ಒಳ್ಳೆಯ ಕಾಗದ.\""
+   ]
+  ],
+  [
+   [
+    "A tiny auto ride past yellow mustard. Honk, honk, a family of ducks has the right of way!",
+    "By a doorstep, a mother draws white patterns with rice paste. She fills a small cup for Diya. White!"
+   ],
+   [
+    "पीली सरसों के पास से छोटी-सी ऑटो की सवारी। पों-पों, पहले बत्तखों का परिवार जाएगा!",
+    "एक देहरी पर एक माँ चावल के घोल से सफ़ेद अरिपन बना रही हैं। वे दीया की प्याली भर देती हैं। सफ़ेद!"
+   ],
+   [
+    "ಹಳದಿ ಸಾಸಿವೆ ಹೊಲಗಳ ಪಕ್ಕ ಪುಟ್ಟ ರಿಕ್ಷಾ ಸವಾರಿ. ಪೋಂ ಪೋಂ, ಮೊದಲು ಬಾತುಕೋಳಿ ಸಂಸಾರ ದಾಟಲಿ!",
+    "ಹೊಸಿಲ ಬಳಿ ಒಬ್ಬ ತಾಯಿ ಅಕ್ಕಿ ಹಿಟ್ಟಿನ ನೀರಿನಿಂದ ರಂಗೋಲಿ ಬಿಡಿಸುತ್ತಿದ್ದಾರೆ. ದಿಯಾಗೂ ಒಂದು ಬಟ್ಟಲು ತುಂಬಿ ಕೊಡುತ್ತಾರೆ. ಬಿಳಿ!"
+   ]
+  ],
+  [
+   [
+    "A long train day beside the Ganga. Clickety-clack, just like a loom.",
+    "A silk weaver gives Diya a scrap of soft cloth. \"Tie it on your stick, and it will hold more colour.\""
+   ],
+   [
+    "गंगा के साथ-साथ रेल का लंबा दिन। खटखट-खटखट, बिल्कुल करघे जैसा।",
+    "एक रेशम बुनकर दीया को नरम कपड़े की कतरन देते हैं। \"इसे तीली पर बाँधो, रंग ज़्यादा टिकेगा।\""
+   ],
+   [
+    "ಗಂಗೆಯ ಪಕ್ಕದಲ್ಲೇ ದಿನವಿಡೀ ರೈಲು ಪಯಣ. ಲಟಪಟ ಲಟಪಟ, ಥೇಟ್ ಮಗ್ಗದ ಸದ್ದು.",
+    "ರೇಷ್ಮೆ ನೇಕಾರರೊಬ್ಬರು ಮೆತ್ತನೆಯ ಬಟ್ಟೆ ಚೂರು ಕೊಡುತ್ತಾರೆ. \"ಕಡ್ಡಿಗೆ ಕಟ್ಟು, ಬಣ್ಣ ಚೆನ್ನಾಗಿ ಹಿಡಿಯುತ್ತದೆ.\""
+   ]
+  ],
+  [
+   [
+    "Hills at last! Diya presses her nose to the train window.",
+    "The cloth dyer in the next seat has bright blue hands. \"It is indigo!\" the dyer laughs, and hands over a little blue cake."
+   ],
+   [
+    "आख़िर पहाड़ियाँ दिखीं! दीया रेल की खिड़की से नाक सटा लेती है।",
+    "बग़ल में बैठे रंगरेज़ के हाथ नीले हैं। \"नील है,\" वे हँसते हैं और एक छोटी नीली टिकिया देते हैं।"
+   ],
+   [
+    "ಕೊನೆಗೂ ಬೆಟ್ಟಗಳು! ದಿಯಾ ರೈಲಿನ ಕಿಟಕಿಗೆ ಮೂಗು ಒತ್ತಿ ನೋಡುತ್ತಾಳೆ.",
+    "ಪಕ್ಕದಲ್ಲಿ ಕೂತ ಬಟ್ಟೆಗೆ ಬಣ್ಣ ಹಾಕುವವರ ಕೈಯೆಲ್ಲ ನೀಲಿ. \"ಇದು ನೀಲಿಗಿಡದ ಬಣ್ಣ,\" ಎಂದು ನಕ್ಕು ಪುಟ್ಟ ನೀಲಿ ಬಿಲ್ಲೆ ಕೊಡುತ್ತಾರೆ."
+   ]
+  ],
+  [
+   [
+    "Monks in red and orange share the bus. One of them folds Diya a paper bird.",
+    "Near the temple a peepal leaf floats down, right into her bag. What a perfect shape to draw!"
+   ],
+   [
+    "लाल और केसरिया वस्त्रों वाले भिक्षु भी बस में हैं। उनमें से एक दीया के लिए काग़ज़ की चिड़िया बनाते हैं।",
+    "मंदिर के पास पीपल का एक पत्ता तैरता हुआ सीधे उसके बैग में आ गिरता है। चित्र के लिए कितना सुंदर आकार!"
+   ],
+   [
+    "ಕೆಂಪು, ಕೇಸರಿ ಬಟ್ಟೆಯ ಭಿಕ್ಷುಗಳೂ ಅದೇ ಬಸ್ಸಿನಲ್ಲಿದ್ದಾರೆ. ಒಬ್ಬರು ದಿಯಾಗೆ ಕಾಗದದ ಹಕ್ಕಿ ಮಡಚಿ ಕೊಡುತ್ತಾರೆ.",
+    "ದೇವಾಲಯದ ಬಳಿ ಅರಳಿ ಎಲೆಯೊಂದು ತೇಲುತ್ತಾ ಬಂದು ಸೀದಾ ಅವಳ ಚೀಲಕ್ಕೆ ಬೀಳುತ್ತದೆ. ಬಿಡಿಸಲು ಎಷ್ಟು ಚೆಂದದ ಆಕಾರ!"
+   ]
+  ],
+  [
+   [
+    "On the last train, a tea seller shows Diya sticky gum from a babul tree. \"Mix it in, or the colours will run away!\"",
+    "Yellow, red, black, green, white, blue, brush, paper, gum. Everything is ready. Let's paint!"
+   ],
+   [
+    "आख़िरी रेल में एक चाय वाले दीया को बबूल का चिपचिपा गोंद दिखाते हैं। \"इसे मिलाओ, नहीं तो रंग भाग जाएँगे!\"",
+    "पीला, लाल, काला, हरा, सफ़ेद, नीला, कूची, काग़ज़, गोंद। सब तैयार है। चलो, चित्र बनाएँ!"
+   ],
+   [
+    "ಕೊನೆಯ ರೈಲಿನಲ್ಲಿ ಚಹಾ ಮಾರುವವರು ದಿಯಾಗೆ ಜಾಲಿ ಮರದ ಅಂಟು ತೋರಿಸುತ್ತಾರೆ. \"ಇದನ್ನು ಬೆರೆಸು, ಇಲ್ಲದಿದ್ದರೆ ಬಣ್ಣ ಓಡಿಹೋಗುತ್ತದೆ!\"",
+    "ಹಳದಿ, ಕೆಂಪು, ಕಪ್ಪು, ಹಸಿರು, ಬಿಳಿ, ನೀಲಿ, ಕುಂಚ, ಕಾಗದ, ಅಂಟು. ಎಲ್ಲವೂ ಸಿದ್ಧ. ಬನ್ನಿ, ಚಿತ್ರ ಬಿಡಿಸೋಣ!"
+   ]
+  ]
+ ]
+}
