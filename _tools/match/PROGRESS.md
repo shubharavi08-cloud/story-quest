@@ -26,6 +26,10 @@ Playable: ka ga mh dd gj rj. Art ready but hidden: br od ap py tn kl ld (they st
   from the cloud is NOT good enough for painting/story art (1600x900); tiles would be soft. Used 1 generate + 1 upscale.
   Test run tip: serve with `python3 -m http.server` from repo root; file:// load hangs in headless Chromium.
 
+## Journeys without end (added 2 Jan 2027)
+- After the last built state Diya travels again (monsoon, festival, winter, spring ...). Code: block "journeys without end" in index.html; progress keys are `<state>@<journey>`; everything counts CH.length, so adding a state needs no change there.
+- When a state is added, the first journey gets 12 more levels and the later journeys' level numbers move up by 12; stars stay with their state.
+
 ## Next run
 0. Canva full-size works only if media.canva.com is allowed (her Settings > Capabilities) or from her Mac. Gemini in her Chrome is still plan A.
 1. If Chrome is available: make Haryana art in Gemini with `art_style_prompt` (wip/hr/content.py): 36 tiles (names+look+first 12 of more, 512px PNG, transparent or plain bg like rj), painting.jpg, story_1..3.jpg, colour.png (line art), save under _tools/match/wip/hr/ until complete.

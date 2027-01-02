@@ -6,7 +6,9 @@ import {LEVELS} from './data/levels.js';
 import {QUESTIONS} from './data/questions.js';
 import {runGame} from './minigames.js';
 import {attachStories} from './data/stories.js';
+import {boardAt} from './data/more.js';
 attachStories(LEVELS);
+const lvAt=i=>boardAt(i,LEVELS);   /* boards 10, 11, ... without end */
 
 const COLORS=['#e0405a','#3a6fd8','#46b882','#9b59d0'];
 const QA=new URLSearchParams(location.search).has('qa');
@@ -19,6 +21,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 /* ======================= save (all storage access is guarded: private browsing must not break the game) ======================= */
 let SAVE={unlocked:1,stars:[],best:[],set:{fast:false,diff:1,music:true,sfx:true,free:false,learn:false,voice:false},cur:null,played:0,stat:{ladder:0,brave:0,know:0},ach:{},story:{}};
 try{const s=JSON.parse(localStorage.getItem('rta3d2')||'null');if(s&&s.unlocked){const set=Object.assign({},SAVE.set,s.set||{}),stat=Object.assign({},SAVE.stat,s.stat||{});SAVE=Object.assign(SAVE,s,{set,stat,ach:s.ach||{},story:s.story||{}})}}catch(e){}
+if(SAVE.stars[8]&&SAVE.unlocked<10)SAVE.unlocked=10;   /* board 9 already won before the road went on */
 function persist(){try{localStorage.setItem('rta3d2',JSON.stringify(SAVE))}catch(e){}}
 const TURBO=QA&&new URLSearchParams(location.search).has('turbo');   /* QA only: near-instant animation for automated tests */
 const SPD=()=>TURBO?.02:SAVE.set.fast?.45:1;
@@ -79,8 +82,8 @@ const goldMat=new THREE.MeshStandardMaterial({color:0xe6a85a,roughness:.45,metal
 let boardGroup=null, hoverables=[], itemObjs={};
 
 /* special squares: picture + soft tile colour. Treasures use the level's own pictures and sit on the board as objects. */
-const SQ_ICON={s:'⭐',q:'❓',m:'🔮',b:'🎲',c:'🎯',y:'📜',k:'🚩',o:'🚧'};
-const SQ_TINT={s:'#ffe9a8',t:'#ffe2bd',q:'#cfe4ff',m:'#e6d4ff',b:'#d2f3da',c:'#ffd3d3',y:'#fff1cf',k:'#cdeee8',o:'#e3ddd3'};
+const SQ_ICON={s:'⭐',q:'❓',m:'🔮',b:'🎲',c:'🎯',y:'📜',k:'🚩',o:'🚧',g:'🛡️'};
+const SQ_TINT={s:'#ffe9a8',t:'#ffe2bd',q:'#cfe4ff',m:'#e6d4ff',b:'#d2f3da',c:'#ffd3d3',y:'#fff1cf',k:'#cdeee8',o:'#e3ddd3',g:'#d3e3ff'};
 function itemIcon(lv,n){const ks=Object.keys(lv.sp).filter(k=>lv.sp[k]==='t');return lv.items[Math.max(0,ks.indexOf(String(n)))%lv.items.length]}
 const EMOJI='"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
 
@@ -241,7 +244,7 @@ function initial(p){const s=displayName(p)||'?';try{return [...new Intl.Segmente
 const humans=()=>G.players.filter(q=>!q.bot).length;
 
 function startLevel(li,restore){
- LV=li;const lv=LEVELS[li];
+ LV=li;const lv=lvAt(li);
  G={players:playerCfg.map((c,i)=>({name:c.name,bot:c.bot,color:COLORS[i],pos:0,score:0,bites:0,items:0,cp:0,skip:0,done:{}})),turn:0,busy:false,winner:null,taken:{},usedQ:[],extra:false,intro:false,glimpsed:{},stones:0,bridge:false,cCount:Math.random()*6|0};
  if(restore){G.turn=restore.turn||0;G.taken=restore.taken||{};G.stones=restore.stones||0;G.bridge=!!restore.bridge;restore.players.forEach((s,i)=>G.players[i]&&Object.assign(G.players[i],s))}
  buildBoard(lv,li);
@@ -252,24 +255,24 @@ function startLevel(li,restore){
  saveCur();showIntro()}
 
 /* level introduction: one card, one tap to start */
-function showIntro(){const lv=LEVELS[LV];G.intro=true;const kinds=[...new Set(Object.values(lv.sp))];
- const c=overlay(`<div class="big">${lv.icon}</div><span class="tag">${t('level')} ${LV+1} / ${LEVELS.length}</span><h3>${tx(lv.place)}</h3><p>${tx(lv.line)}</p>
+function showIntro(){const lv=lvAt(LV);G.intro=true;const kinds=[...new Set(Object.values(lv.sp))];
+ const c=overlay(`<div class="big">${lv.icon}</div><span class="tag">${t('level')} ${LV+1}${LV>8?` · ${t('more').lap((LV/9|0)+1)}`:''}</span><h3>${tx(lv.place)}</h3><p>${tx(lv.line)}</p>
   <div class="small">${t('newHere')}</div><ul class="legend">${kinds.map(k=>`<li><span>${k==='t'?lv.items[0]:SQ_ICON[k]}</span><div><b>${t('sqName')[k]}</b> · ${t('sqDesc')[k]}</div></li>`).join('')}</ul>
   ${lv.bridge?`<p class="small">🪨 ${t('mg').bridge.count(0,lv.need)}</p>`:''}<button class="go" id="go">${t('letsGo')}</button>`);
  const go=()=>{if(!G.intro)return;G.intro=false;closeOv();firstGesture();SFX.conch();WOW.start();setHint(true);maybeBot()};
  c.querySelector('#go').onclick=go;c.querySelector('#go').focus()}
 
 /* remember the game in progress so a refresh or a closed tab continues where it stopped */
-function saveCur(){if(!G||G.winner)return;SAVE.cur={lv:LV,turn:G.turn,taken:G.taken,stones:G.stones,bridge:G.bridge,cfg:playerCfg,players:G.players.map(p=>({pos:p.pos,score:p.score,bites:p.bites,items:p.items,cp:p.cp,skip:p.skip,done:p.done}))};persist()}
+function saveCur(){if(!G||G.winner)return;SAVE.cur={lv:LV,turn:G.turn,taken:G.taken,stones:G.stones,bridge:G.bridge,cfg:playerCfg,players:G.players.map(p=>({pos:p.pos,score:p.score,bites:p.bites,items:p.items,cp:p.cp,shield:p.shield,skip:p.skip,done:p.done}))};persist()}
 
 /* ======================= UI ======================= */
 function renderUI(){
  $('#roll').textContent=G&&G.busy?t('rolling'):t('roll');document.documentElement.lang=lang;document.title=t('title')+' · Snakes & Ladders Adventure';
- $('#lvchip').textContent=`${LEVELS[LV].icon} ${t('level')} ${LV+1}/${LEVELS.length} · ${tx(LEVELS[LV].place)}`;
- $('#prog').innerHTML=LEVELS.map((_,i)=>`<span class="${i===LV?'cur':(SAVE.stars[i]?'done':'')}"></span>`).join('');
+ $('#lvchip').textContent=`${lvAt(LV).icon} ${t('level')} ${LV+1} · ${tx(lvAt(LV).place)}`;
+ $('#prog').innerHTML=LEVELS.map((_,k)=>{const i=(LV/9|0)*9+k;return`<span class="${i===LV?'cur':(SAVE.stars[i]?'done':'')}"></span>`}).join('');
  $('#menu').title=t('menu');$('#book').title=t('book');$('#music').title=t('music');$('#sound').title=t('sound');
  if(!G)return;const lead=Math.max(...G.players.map(p=>p.pos||0));
- $('#players').innerHTML=G.players.map((p,i)=>`<div class="pc ${i===G.turn&&!G.winner?'turn':''}">${lead>0&&(p.pos||0)===lead&&G.players.filter(q=>(q.pos||0)===lead).length===1?`<span class="crown" title="${t('ahead')}">👑</span>`:''}<span class="av" style="background:${p.color}">${p.bot?'<img src="img/diya_wave.png" alt="">':esc(initial(p))}</span><span class="nm"><b>${esc(displayName(p))}</b><small>${p.pos||0} / 100 · <em>⭐ ${p.score}</em></small></span></div>`).join('')}
+ $('#players').innerHTML=G.players.map((p,i)=>`<div class="pc ${i===G.turn&&!G.winner?'turn':''}">${lead>0&&(p.pos||0)===lead&&G.players.filter(q=>(q.pos||0)===lead).length===1?`<span class="crown" title="${t('ahead')}">👑</span>`:''}<span class="av" style="background:${p.color}">${p.bot?'<img src="img/diya_wave.png" alt="">':esc(initial(p))}</span><span class="nm"><b>${esc(displayName(p))}</b><small>${p.pos||0} / 100 · <em>⭐ ${p.score}</em>${p.shield?' 🛡️':''}</small></span></div>`).join('')}
 function setHint(first){if(!G||G.winner)return;const p=G.players[G.turn];
  $('#hint').textContent=first&&!p.bot&&!SAVE.played?(matchMedia('(pointer:coarse)').matches?t('tipStart').replace(/\s*\([^)]*\)/,'').split(/[.!।]/)[0]+'!':t('tipStart')):p.bot?t('botTurn')(displayName(p)):t('yourTurn')(humans()>1?displayName(p):(p.name===null?null:p.name));
  $('#roll').disabled=G.busy||p.bot;$('#roll').classList.toggle('pulse',!G.busy&&!p.bot);renderUI()}
@@ -283,7 +286,7 @@ function animate(fn,ms){ms*=SPD();return new Promise(res=>{const t0=performance.
 async function hopTo(i,target){const p=G.players[i],m=pawnMeshes[i];let step=0;const dir=target>p.pos?1:-1;
  while(p.pos!==target){const from=m.position.clone();p.pos+=dir;const to=sq(p.pos);
   await animate(s=>{m.position.lerpVectors(from,to,s);const h=Math.sin(s*Math.PI);m.position.y=h*.5;m.scale.setScalar(1+h*.28)},160);SFX.hop(step++);
-  if(p.pos!==target&&LEVELS[LV].sp[p.pos]==='y')glimpse(p.pos)}
+  if(p.pos!==target&&lvAt(LV).sp[p.pos]==='y')glimpse(p.pos)}
  m.scale.setScalar(1);const end=pawnSpot(i);await animate(s=>{m.position.lerp(end,s)},90);burstAt(m.position,'spark',8);SFX.land();renderUI()}
 async function glideTo(i,n){const m=pawnMeshes[i],from=m.position.clone();G.players[i].pos=n;const to=pawnSpot(i);await animate(s=>{m.position.lerpVectors(from,to,s);m.position.y=Math.sin(s*Math.PI)*.8;m.scale.setScalar(1+Math.sin(s*Math.PI)*.3)},600);m.scale.setScalar(1);renderUI()}
 async function followPath(i,path,ms,lift){const m=pawnMeshes[i];const curve=new THREE.CatmullRomCurve3(path.map(v=>v.clone()));
@@ -294,7 +297,7 @@ function addScore(p,n,at){p.score+=n;if(at)burstAt(at,'spark',14);renderUI()}
    Passing a story square queues a short glimpse (shown one at a time, never over a card, never stopping the move).
    Landing on it opens the full scene. Order of importance: win > full scene / challenge / treasure cards > glimpses > small effects.
    Everything discovered is kept in SAVE.story and can be re-read in the Storybook. */
-const storyAt=n=>LEVELS[LV].stories.find(s=>s.n===n);
+const storyAt=n=>lvAt(LV).stories.find(s=>s.n===n);
 const srec=id=>SAVE.story[id]||(SAVE.story[id]={seen:0,done:0,skipped:0,replayed:0,answered:0});
 const VOICE={en:'en-IN',hi:'hi-IN',kn:'kn-IN'};
 function speak(text,force){if(!force&&!SAVE.set.voice)return;try{if(!('speechSynthesis' in window)||!sfxOn&&!force)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=VOICE[lang];u.rate=.95;speechSynthesis.speak(u)}catch(e){}}
@@ -336,10 +339,11 @@ function infoCard(icon,tag,title,text){WOW.stop();return new Promise(res=>{const
  const b=c.querySelector('#ok');b.focus();b.onclick=()=>{closeOv();WOW.start();res()}})}
 
 /* ---------- what happens on the square a player stops on ---------- */
-async function resolveSquare(i,depth=0){const p=G.players[i],lv=LEVELS[LV],m=pawnMeshes[i];if(p.pos>=100)return;
+async function resolveSquare(i,depth=0){const p=G.players[i],lv=lvAt(LV),m=pawnMeshes[i];if(p.pos>=100)return;
  const lad=hoverables.find(h=>h.userData.kind==='ladder'&&h.userData.from===p.pos),snk=hoverables.find(h=>h.userData.kind==='snake'&&h.userData.from===p.pos);
  if(lad){toast(`🪜 ${t('ladderUp')} ${lad.userData.from} → ${lad.userData.to} · ${tx(lad.userData.title)}`,'ladder',2300);SFX.ladder();glowObj(lad,0x46b882);
   await followPath(i,lad.userData.path,1000,.25);p.pos=lad.userData.to;m.position.copy(pawnSpot(i));addScore(p,10,m.position);count(p,'ladder');return resolveSquare(i,depth+1)}
+ if(snk&&p.shield){p.shield=0;glowObj(snk,0x46b882);SFX.right();burstAt(m.position,'green',24);toast(t('more').gU,'ladder',2300);renderUI();return}
  if(snk){toast(`🐍 ${t('snakeDown')} ${snk.userData.from} → ${snk.userData.to} · ${tx(snk.userData.title)}`,'snake',2300);SFX.snake();shake=.25;p.bites++;snk.userData.bite=performance.now();glowObj(snk,0xe0405a);
   await followPath(i,snk.userData.path,1300,.1);p.pos=snk.userData.to;m.position.copy(pawnSpot(i));burstAt(m.position,'smoke',14);renderUI();
   if(p.cp>p.pos){await sleep(350*SPD());toast(t('cpSave'),'ladder');SFX.right();await glideTo(i,p.cp)}return}
@@ -348,6 +352,7 @@ async function resolveSquare(i,depth=0){const p=G.players[i],lv=LEVELS[LV],m=paw
    if(SAVE.set.learn&&!p.bot){await sleep(700*SPD());if(await quiz('⭐',t('sqName').q,t('learnQ'),t('wrong'))){addScore(p,10,m.position);count(p,'know')}}}}
  else if(ty==='t'){if(!G.taken[n]){G.taken[n]=1;p.items++;const s=itemObjs[n];if(s){boardGroup.remove(s);delete itemObjs[n]}addScore(p,20,m.position);toast(`${itemIcon(lv,n)} ${t('treasure')} +20`);SFX.right();if(!p.bot&&p.items>=Object.values(lv.sp).filter(x=>x==='t').length)award('hunter');if(lv.bridge){await sleep(900*SPD());await addStone()}}}
  else if(ty==='k'){if(p.cp<n){p.cp=n;toast(t('cpSet'));SFX.bell();burstAt(m.position,'green',20)}}
+ else if(ty==='g'){if(!p.shield){p.shield=1;toast(t('more').gT,'ladder',2300);SFX.bell();burstAt(m.position,'green',20);renderUI()}}
  else if(ty==='b'){G.extra=true;toast(t('bonusRoll'));SFX.right()}
  else if(ty==='y'){const st=storyAt(n),r=srec(st.id);G.glimpsed[n]=1;
   if(p.bot){if(!p.done[key]){p.done[key]=1;addScore(p,5);toast('📜 '+tx(st.title))}}
@@ -373,7 +378,7 @@ async function resolveSquare(i,depth=0){const p=G.players[i],lv=LEVELS[LV],m=paw
  else if(ty==='o'){const ok=p.bot?Math.random()<lv.bot:await quiz('🚧',t('sqName').o,t('oRight'),t('oWrong'));
   if(!ok){p.skip=1;if(p.bot)toast('🚧 '+t('skip')(displayName(p)))}else{count(p,'know');if(p.bot)toast('🚧 ✓')}}}
 /* Rameswaram: every stone brings the bridge closer; the finished bridge is a new ladder */
-async function addStone(){const lv=LEVELS[LV];if(!lv.bridge||G.bridge)return;G.stones++;toast('🪨 '+t('mg').bridge.count(Math.min(G.stones,lv.need),lv.need),'',1600);
+async function addStone(){const lv=lvAt(LV);if(!lv.bridge||G.bridge)return;G.stones++;toast('🪨 '+t('mg').bridge.count(Math.min(G.stones,lv.need),lv.need),'',1600);
  if(G.stones>=lv.need){G.bridge=true;await sleep(1000*SPD());const m=makeLadder(lv.bridge[0],lv.bridge[1],6);boardGroup.add(m);hoverables.push(m);glowObj(m,0x46b882);SFX.ladder();toast(t('mg').bridge.built,'ladder',2800);await sleep(1300*SPD())}}
 function glowObj(g,col){g.traverse(o=>{if(o.material&&o.material.emissive){o.material.emissive.setHex(col);o.material.emissiveIntensity=.6}});setTimeout(()=>g.traverse(o=>{if(o.material&&o.material.emissive)o.material.emissiveIntensity=0}),1300)}
 
@@ -396,22 +401,24 @@ async function maybeBot(){if(!G||G.winner||G.intro)return;const p=G.players[G.tu
 /* ======================= level end ======================= */
 function stars(p){return 1+(p.score>=60?1:0)+(p.bites<=1?1:0)}
 function starHtml(n){return `<div class="stars">${[0,1,2].map(i=>`<i class="${i<n?'on':''}">★</i>`).join('')}</div>`}
-function endLevel(p){WOW.stop();clearGlimpses();SAVE.cur=null;persist();renderUI();$('#hint').textContent='';const lv=LEVELS[LV],last=LV===LEVELS.length-1;
- if(!p.bot){p.score+=50;const s=stars(p);SAVE.stars[LV]=Math.max(SAVE.stars[LV]||0,s);SAVE.best[LV]=Math.max(SAVE.best[LV]||0,p.score);SAVE.unlocked=Math.max(SAVE.unlocked,Math.min(LEVELS.length,LV+2));persist();SFX.win();if(LEVELS.every((_,k)=>SAVE.stars[k]))award('master');renderUI();
+function endLevel(p){WOW.stop();clearGlimpses();SAVE.cur=null;persist();renderUI();$('#hint').textContent='';const lv=lvAt(LV),last=LV%9===8;
+ if(!p.bot){p.score+=50;const s=stars(p);SAVE.stars[LV]=Math.max(SAVE.stars[LV]||0,s);SAVE.best[LV]=Math.max(SAVE.best[LV]||0,p.score);SAVE.unlocked=Math.max(SAVE.unlocked,LV+2);persist();SFX.win();if(LEVELS.every((_,k)=>SAVE.stars[k]))award('master');renderUI();
   for(let k=0;k<(last?12:6);k++)setTimeout(()=>burst(W*(.15+Math.random()*.7),H*(.15+Math.random()*.35),'fire',60),k*260);setTimeout(()=>burst(W/2,H*.2,'petal',last?140:70),300);
   setTimeout(()=>{const c=overlay(`${last?'<img class="hero" src="img/return.jpg" alt="">':`<div class="big">${lv.icon}</div>`}<span class="tag">${t('level')} ${LV+1} · ${tx(lv.place)}</span><h3>${t('winTitle')(esc(displayName(p)),tx(lv.goal||lv.place))}</h3>${starHtml(s)}
-   <p><b>${t('score')}: ${p.score}</b></p><p>${last?t('finalText'):t('stepText')}</p>${last?`<p><b>${t('cert')(esc(displayName(p)),SAVE.stars.reduce((a,b)=>a+(b||0),0))}</b></p>`:''}<p class="small">${t('starsRule')}</p><div class="stack ${last?"":"row"}">${last?'':`<button class="go" id="nx">${t('next')}</button>`}<button class="go alt" id="ag">${t('again')}</button><button class="go ghost" id="mp">${t('map')}</button></div>`);
+   <p><b>${t('score')}: ${p.score}</b></p><p>${last&&LV<9?t('finalText'):last?t('more').onP:t('stepText')}</p>${last?`<p><b>${t('cert')(esc(displayName(p)),SAVE.stars.slice(LV-8,LV+1).reduce((a,b)=>a+(b||0),0))}</b></p>`:''}<p class="small">${t('starsRule')}</p><div class="stack ${last?"":"row"}"><button class="go" id="nx">${last?t('more').on:t('next')}</button><button class="go alt" id="ag">${t('again')}</button><button class="go ghost" id="mp">${t('map')}</button></div>`);
    c.querySelector('#nx')?.addEventListener('click',()=>{closeOv();WOW.ad(()=>startLevel(LV+1))});c.querySelector('#ag').onclick=()=>{closeOv();WOW.ad(()=>startLevel(LV))};c.querySelector('#mp').onclick=()=>showMap(true)},900)}
  else{SFX.lose();setTimeout(()=>{const c=overlay(`<div class="big">${lv.icon}</div><span class="tag">${t('level')} ${LV+1} · ${tx(lv.place)}</span><h3>${t('loseTitle')(esc(displayName(p)))}</h3><p>${t('loseText')}</p><div class="stack"><button class="go" id="ag">${t('retry')}</button><button class="go ghost" id="mp">${t('map')}</button></div>`);
    c.querySelector('#ag').onclick=()=>{closeOv();WOW.ad(()=>startLevel(LV))};c.querySelector('#mp').onclick=()=>showMap(true)},700)}}
 
 /* ======================= menu, journey map, players, rules ======================= */
-function showMap(mustPick){SFX.click();WOW.stop();const c=overlay(`<span class="tag">🗺️ ${t('journey')}</span><h3>${t('mapTitle')}</h3><div class="map">${LEVELS.map((l,i)=>{const open=mapOpen(i),s=SAVE.stars[i]||0;
+function showMap(mustPick,lap){SFX.click();WOW.stop();if(!Number.isInteger(lap))lap=LV/9|0;const far=SAVE.set.free?lap+1:Math.max(LV/9|0,(SAVE.unlocked-1)/9|0);const c=overlay(`<span class="tag">🗺️ ${t('journey')}</span><h3>${t('mapTitle')}</h3>
+ ${far||lap?`<div class="laps"><button data-p="${lap-1}" ${lap?'':'disabled'} aria-label="previous">‹</button><b>${t('more').lap(lap+1)}</b><button data-p="${lap+1}" ${lap<far?'':'disabled'} aria-label="next">›</button></div>`:''}<div class="map">${LEVELS.map((l,k)=>{const i=lap*9+k,open=mapOpen(i),s=SAVE.stars[i]||0;
  return `<button data-l="${i}" class="${i===LV?'cur':''}" ${open?'':'disabled title="'+t('locked')+'"'}><b>${open?l.icon:'🔒'}</b>${i+1}. ${tx(l.place)}<small>${'★'.repeat(s)}${'☆'.repeat(3-s)}</small></button>`}).join('')}</div>
  <p class="small">${t('locked')}</p>${mustPick===true?'':`<button class="go ghost" id="cl">${t('close')}</button>`}`);
+ c.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>showMap(mustPick,+b.dataset.p));
  c.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{closeOv();startLevel(+b.dataset.l)});const cl=c.querySelector('#cl');if(cl)cl.onclick=resume}
 function resume(){closeOv();if(G&&!G.winner&&!G.intro)WOW.start()}
-function showHow(){SFX.click();const c=overlay(`<span class="tag">❔ ${t('howTitle')}</span><p style="margin-top:8px">${t('rules')}</p><ul class="legend">${Object.keys(SQ_TINT).map(k=>`<li><span>${k==='t'?LEVELS[LV].items[0]:SQ_ICON[k]}</span><div><b>${t('sqName')[k]}</b> · ${t('sqDesc')[k]}</div></li>`).join('')}</ul>
+function showHow(){SFX.click();const c=overlay(`<span class="tag">❔ ${t('howTitle')}</span><p style="margin-top:8px">${t('rules')}</p><ul class="legend">${Object.keys(SQ_TINT).map(k=>`<li><span>${k==='t'?lvAt(LV).items[0]:SQ_ICON[k]}</span><div><b>${t('sqName')[k]}</b> · ${t('sqDesc')[k]}</div></li>`).join('')}</ul>
  <p class="small">${t('starsRule')}</p><button class="go" id="cl">${t('close')}</button>`);c.querySelector('#cl').onclick=showMenu}
 function showMenu(){if(G&&(G.busy||G.intro))return;SFX.click();WOW.stop();
  const seg=(id,opts,cur)=>`<div class="seg" id="${id}">${opts.map(([v,l])=>`<button data-v="${v}" aria-pressed="${String(v)===String(cur)}">${l}</button>`).join('')}</div>`,onoff=[[1,t('on')],[0,t('off')]];
@@ -427,7 +434,7 @@ function showMenu(){if(G&&(G.busy||G.intro))return;SFX.click();WOW.stop();
   <div class="stack row" style="margin-top:4px"><button class="go" id="m-how">❔ ${t('howTitle')}</button><button class="go alt" id="m-map">🗺️ ${t('journey')}</button><button class="go alt" id="m-who">👥 ${t('playersBtn')}</button></div>
   <div class="stack" style="margin-top:8px"><button class="go ghost" id="m-ach">🏅 ${t('achTitle')} ${Object.keys(SAVE.ach).length}/6</button><button class="go ghost" id="m-re">↺ ${t('restart')}</button><button class="go ghost" id="cl">${t('close')}</button></div>`);
  const on=(id,fn)=>c.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{SFX.click();fn(b.dataset.v);if(id!=='s-lang')c.querySelectorAll('#'+id+' button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
- on('s-lang',v=>{lang=v;try{localStorage.setItem('sq_lang',lang)}catch(e){}buildBoard(LEVELS[LV],LV);renderUI();setHint();showMenu()});
+ on('s-lang',v=>{lang=v;try{localStorage.setItem('sq_lang',lang)}catch(e){}buildBoard(lvAt(LV),LV);renderUI();setHint();showMenu()});
  on('s-mus',v=>{firstGesture();setMusic(v==='1')});on('s-sfx',v=>setSfx(v==='1'));on('s-fast',v=>{SAVE.set.fast=v==='1';persist()});on('s-diff',v=>{SAVE.set.diff=+v;persist()});on('s-learn',v=>{SAVE.set.learn=v==='1';persist()});on('s-free',v=>{SAVE.set.free=v==='1';persist()});on('s-voice',v=>{SAVE.set.voice=v==='1';persist()});
  c.querySelector('#m-how').onclick=showHow;c.querySelector('#m-map').onclick=()=>showMap();c.querySelector('#m-who').onclick=showSetup;
  c.querySelector('#m-ach').onclick=showAch;c.querySelector('#m-re').onclick=()=>{closeOv();startLevel(LV)};c.querySelector('#cl').onclick=resume}
@@ -480,7 +487,7 @@ function frame(ts){requestAnimationFrame(frame);placeCamera();if(diceAnim)diceAn
 /* ======================= boot ======================= */
 addEventListener('resize',layout);try{new ResizeObserver(()=>layout()).observe(document.querySelector('.rail'))}catch(e){}
 syncButtons();renderUI();layout();
-{const cur=SAVE.cur;if(cur&&LEVELS[cur.lv]&&cur.cfg&&cur.players&&cur.players.some(p=>p.pos>0)){playerCfg=cur.cfg;startLevel(cur.lv,cur)}else startLevel(Math.min(SAVE.unlocked-1,LEVELS.length-1))}
+{const cur=SAVE.cur;if(cur&&cur.lv>=0&&cur.cfg&&cur.players&&cur.players.some(p=>p.pos>0)){playerCfg=cur.cfg;startLevel(cur.lv,cur)}else startLevel(SAVE.unlocked-1)}
 let _ld=false;const ld=()=>{if(!_ld){_ld=true;WOW.loaded()}};requestAnimationFrame(()=>{frame(performance.now());ld()});setTimeout(ld,1200);  /* report 'loaded' even if the tab starts in the background */
-document.fonts?.ready?.then(()=>{numMat.map.dispose();numMat.map=numbersTexture();numMat.needsUpdate=true;if(G)buildBoard(LEVELS[LV],LV)});
-if(QA)window.__rta={get G(){return G},get LV(){return LV},startLevel,takeTurn,LEVELS,forced,SAVE,place(n,i=0){G.players[i].pos=n;pawnMeshes[i].position.copy(pawnSpot(i));renderUI()},sq:n=>{const v=sq(n);return[v.x,v.z]},game:k=>{window.__mg=null;runGame(k,{card:overlay,close:closeOv,t,tx,SFX,peek:v=>({sq:v,mark:''})}).then(r=>window.__mg=r)},setCfg(list){playerCfg=list;startLevel(LV)}};
+document.fonts?.ready?.then(()=>{numMat.map.dispose();numMat.map=numbersTexture();numMat.needsUpdate=true;if(G)buildBoard(lvAt(LV),LV)});
+if(QA)window.__rta={get G(){return G},get LV(){return LV},startLevel,takeTurn,LEVELS,lvAt,forced,SAVE,place(n,i=0){G.players[i].pos=n;pawnMeshes[i].position.copy(pawnSpot(i));renderUI()},sq:n=>{const v=sq(n);return[v.x,v.z]},game:k=>{window.__mg=null;runGame(k,{card:overlay,close:closeOv,t,tx,SFX,peek:v=>({sq:v,mark:''})}).then(r=>window.__mg=r)},setCfg(list){playerCfg=list;startLevel(LV)}};

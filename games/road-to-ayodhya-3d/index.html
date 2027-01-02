@@ -121,6 +121,7 @@ button:focus-visible{outline:3px solid var(--flame);outline-offset:2px}
 .map button b{display:block;font:800 22px var(--display)}
 .map button small{display:block;color:#f6a723;font-size:14px;letter-spacing:1px}
 .map button.cur{border-color:#3a1d0c;background:#ffe9b8}
+.laps{display:flex;align-items:center;justify-content:center;gap:6px;margin:4px 0}.laps b{font:800 21px/1.1 var(--display);min-width:6.5em}.laps button{border:0;background:#f6e3b4;color:#3a1d0c;width:46px;height:44px;border-radius:14px;font:800 26px/1 var(--display);cursor:pointer}.laps button:disabled{opacity:.3}
 .map button:disabled{opacity:.45;cursor:default}
 /* ---------- story glimpse: small card shown while a token passes a story square (never blocks play) ---------- */
 #glimpse{position:fixed;left:10px;right:calc(var(--rail) + 30px);bottom:14px;z-index:29;display:flex;gap:10px;align-items:center;background:var(--cloth);color:#3a1d0c;border:3px solid var(--marigold);border-radius:16px;padding:8px 12px;box-shadow:0 12px 30px #000a;font:600 14.5px/1.3 var(--body);opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .3s,transform .3s;max-width:520px;margin:0 auto}
@@ -199,6 +200,6 @@ body.ov-open #glimpse{opacity:0}
 <div id="toast"><div></div></div>
 <div id="tip"></div>
 <div id="overlay"></div>
-<script type="module" src="game.js?v=20261227a"></script>
+<script type="module" src="game.js?v=20261228a"></script>
 </body>
 </html>

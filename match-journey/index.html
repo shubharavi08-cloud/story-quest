@@ -17,7 +17,7 @@ addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&(e.code==='Key
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>Diya's Bharat Yatra: Match Journey · World of Wonders</title>
 <meta name="description" content="Diya's Bharat Yatra: Match Journey. A free tile-matching puzzle across India's folk arts, by World of Wonders Studio. Match three, restore the painting, travel on. English, Hindi and Kannada.">
-<link rel="canonical" href="https://worldofwondersstudio.com/match-journey/"><meta property="og:type" content="website"><meta property="og:site_name" content="World of Wonders Studio"><meta property="og:url" content="https://worldofwondersstudio.com/match-journey/"><meta property="og:title" content="Diya's Bharat Yatra: Match Journey, a free tile matching game across India"><meta property="og:description" content="Match three tiles, restore the painting and ride on with Diya through six states of India. 72 levels, free, in English, Hindi and Kannada."><meta property="og:image" content="https://worldofwondersstudio.com/match-journey/cover.jpg?v=261226"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://worldofwondersstudio.com/match-journey/"><meta property="og:type" content="website"><meta property="og:site_name" content="World of Wonders Studio"><meta property="og:url" content="https://worldofwondersstudio.com/match-journey/"><meta property="og:title" content="Diya's Bharat Yatra: Match Journey, a free tile matching game across India"><meta property="og:description" content="Match three tiles, restore the painting and ride on with Diya through six states of India. Levels that never end, free, in English, Hindi and Kannada."><meta property="og:image" content="https://worldofwondersstudio.com/match-journey/cover.jpg?v=261226"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icons/icon-32.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#2a1f5c"><link rel="apple-touch-icon" href="icons/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Diya's Yatra">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
@@ -467,6 +467,27 @@ button:focus-visible{outline:3px solid var(--flame);outline-offset:2px}
 @media (max-width:360px){.vis{margin-top:2px;padding:4px;font-size:13px}}
 @media (max-width:374px) and (max-aspect-ratio:1/1){.bar{gap:4px!important}.bar .ib{min-width:0!important;padding:0 2px!important}.bar #coinB{flex:1.5!important;font-size:13px;white-space:nowrap}.bar .ws-dock{flex:none}}
 html.mjov #wgNav{visibility:hidden}
+/* journeys without end */
+.t .gf{position:absolute;inset:0;border-radius:inherit;z-index:2;pointer-events:none;background:linear-gradient(90deg,#0000 40%,#ffe08a 40% 60%,#0000 60%),linear-gradient(#0000 42%,#ffc93c 42% 60%,#0000 60%),radial-gradient(circle at 30% 20%,#f0587a,#b01445);box-shadow:inset 0 0 0 1.5px #ffe9a8,inset 0 -6px 10px #0004;transition:transform .4s,opacity .4s}
+.t .gf b{position:absolute;left:50%;top:51%;width:54%;height:34%;transform:translate(-50%,-50%);background:radial-gradient(closest-side at 26% 50%,#0000 38%,#ffd95a 42% 92%,#0000 96%),radial-gradient(closest-side at 74% 50%,#0000 38%,#ffd95a 42% 92%,#0000 96%),radial-gradient(circle,#fff1b0 0 18%,#0000 20%);filter:drop-shadow(0 2px 2px #0006)}
+.t .gf.open{transform:scale(1.5) rotate(9deg);opacity:0}
+.rcl,.mky{position:absolute;left:0;top:0;z-index:4000;pointer-events:none;transition:transform .55s cubic-bezier(.3,1.2,.5,1),opacity .5s}
+.rcl{width:calc(var(--ts)*2.25);filter:brightness(.86) saturate(1.2) drop-shadow(0 8px 8px #0006);transition:transform 1s ease-in-out,opacity .5s}
+.mky{width:calc(var(--ts)*1.06);filter:drop-shadow(0 5px 4px #0008);z-index:4001}.mky.hop{animation:mkh .55s ease-out}@keyframes mkh{0%{translate:0 0}45%{translate:0 -46px}100%{translate:0 0}}
+.rcl.bye{opacity:0}.mky.bye{opacity:0;translate:0 -80px}
+.sfx{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:4}#stage>.sfx{border-radius:20px;z-index:0}
+.sfx i{position:absolute;top:-8%;will-change:transform}
+.sfx.s0 i{width:2px;height:34px;border-radius:2px;background:linear-gradient(#fff0,#dff1ffcc);opacity:var(--z);animation:sfR .95s linear infinite}@keyframes sfR{from{transform:translate(0,-10vh)}to{transform:translate(-9vh,112vh)}}
+.sfx.s1 i{top:auto;bottom:-6%;width:calc(16px*var(--z) + 5px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff7cf 0 18%,#ffc24a 34%,#ff8a1f88 56%,#ff8a1f00 72%);animation:sfU 11s linear infinite}@keyframes sfU{from{transform:translate(0,4vh)}50%{transform:translate(5vw,-54vh)}to{transform:translate(-2vw,-112vh)}}
+.sfx.s2 i{width:calc(9px*var(--z) + 2px);aspect-ratio:1;border-radius:50%;background:#fff;opacity:.9;box-shadow:0 0 5px #fff;animation:sfD 9s linear infinite}
+.sfx.s3 i{width:calc(15px*var(--z) + 4px);height:calc(10px*var(--z) + 3px);border-radius:80% 10% 80% 20%;background:linear-gradient(120deg,#ffd3e2,#ff7fae);animation:sfD 9s linear infinite}@keyframes sfD{from{transform:translate(0,-6vh) rotate(0)}50%{transform:translate(7vw,52vh) rotate(200deg)}to{transform:translate(-3vw,112vh) rotate(420deg)}}
+[data-sea="0"] .jbg::after,[data-sea="1"] .jbg::after,[data-sea="2"] .jbg::after,[data-sea="3"] .jbg::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none}
+[data-sea="0"] .jbg::after{background:#2f5f8a55}[data-sea="1"] .jbg::after{background:#3b0f5e66}[data-sea="2"] .jbg::after{background:#eef6ff70}[data-sea="3"] .jbg::after{background:#ff9cc433}
+[data-sea="1"] #stage::before{opacity:.5}[data-sea="0"] body{--rain:1}
+.trb{display:inline-flex;align-items:center;gap:2px;margin-top:4px;background:#3a2208;border-radius:999px;box-shadow:inset 0 0 0 2px #ffd35a}.trb b{font:800 17px/1.2 var(--display);color:#ffe9a8;padding:0 2px}.trb button{all:unset;cursor:pointer;min-width:44px;height:42px;text-align:center;font:800 26px/40px var(--display);color:#ffd35a}.trb button:disabled{opacity:.25}
+@media (prefers-reduced-motion:reduce){.sfx{display:none}}
+[data-sea]:not([data-sea='-1']) .wban small{font-size:13px;font-weight:700;opacity:1}
+@media (max-height:480px){.wihd{left:10px;transform:none}.wihd small{display:none}}
 </style>
 <style>/* phones: the game ends above the song video */
 @media(max-width:759px){html.wsong #app,html.wsong #ov,html.wsong #wmap,html.wsong #gate{bottom:200px}html.wsong #ov>*{max-height:calc(100dvh - 232px);overflow-y:auto}}</style>
@@ -749,12 +770,12 @@ const LV=[
  {n:54,g:1,L:5,mix:9,shape:'rect',w:6,h:6,par:110,look:1}];    // chapter boss
 /* Difficulty rises along the whole journey: a new tier every 3 states after the first (bigger, taller piles,
    more face-down tiles, a lower casual win rate), up to tier 10. Tier 0 = the first state only. */
-const TIER=ci=>window.__TO!=null?window.__TO:ci<1?0:Math.min(10,1+Math.floor((ci-1)/3)),LVC={};
+const TIER=ci=>window.__TO!=null?window.__TO:TR?trTier(ci):ci<1?0:Math.min(10,1+Math.floor((ci-1)/3)),LVC={};
 function lvc(li,ci=CI){const t=TIER(ci),k=t+':'+li;if(LVC[k])return LVC[k];const b=LV[li];if(!t)return LVC[k]=b;
   /* every chapter after the first opens already warm: the first boards grow fastest, the rest keep climbing to tier 8 */
   const n=Math.max(b.n+3*Math.min(t,8),9+6*Math.min(t,4)+3*li),L=b.L+(t>=2&&li>=1?1:0)+(t>=4&&li>=6?1:0);
   return LVC[k]={...b,n,L,mix:li>=2&&t>=3?9:li>=1&&t>=2?Math.max(6,b.mix):b.mix,par:Math.round(b.par*n/b.n*(1-.025*Math.min(t,8)))}}
-const glv=(li,ci=CI)=>ci*LV.length+li+1;   // global level number across India
+const glv=(li,ci=CI)=>(TR*CH.length+ci)*LV.length+li+1;   // global level number across India
 // boards picked offline by _tools/match/pick_seeds.py: [seed, scatter] — solvable, varied on top, tuned difficulty
 const LEVEL_SEEDS=[[[6300,1],[6307,1],[6314,1],[6321,1]],[[7300,1],[7307,1],[7314,1],[7321,1]],[[8531,1],[8145,0.8],[8243,0.8],[9076,0.8]],[[9335,1],[9342,1],[9356,1],[9363,1]],[[10300,1],[10328,1],[10335,1],[10349,1]],[[11300,1],[11342,1],[11384,1],[11398,1]],[[12461,1],[12489,1],[12671,1],[12685,1]],[[13363,1],[13370,1],[13552,1],[13678,1]],[[14307,1],[14741,1],[14860,1],[15007,1]],[[15348,0.8],[14495,0.3],[14642,0.3],[14950,0.3]],[[16377,1],[16398,1],[16881,1],[16937,1]],[[18357,1],[17823,0.6],[17830,0.6],[17879,0.6]]];
 const LEVEL_SEEDS_T=[LEVEL_SEEDS,[[[6300,1],[6328,1],[6335,1],[6713,1]],[[7349,1],[7384,1],[7475,1],[7524,1]],[[8342,1],[8517,1],[8678,1],[8685,1]],[[9335,1],[9426,1],[9433,1],[9440,1]],[[10377,1],[10524,1],[10580,1],[10657,1]],[[11321,1],[11342,1],[11468,1],[11559,1]],[[12314,1],[12461,1],[12909,1],[12131,0.8]],[[13314,1],[13384,1],[13671,1],[13727,1]],[[14433,1],[14580,1],[14706,1],[15210,1]],[[15706,1],[14997,0.6],[15165,0.6],[15278,0.45]],[[16566,1],[16601,1],[16608,1],[16678,1]],[[17902,1],[17186,0.6],[16830,0.45],[17131,0.45]]],[[[6314,1],[6342,1],[6377,1],[6482,1]],[[7370,1],[7377,1],[7447,1],[7468,1]],[[8377,1],[8398,1],[8426,1],[8433,1]],[[9328,1],[9510,1],[9587,1],[9874,1]],[[10727,1],[10748,1],[10825,1],[11091,1]],[[11300,1],[11321,1],[11468,1],[11517,1]],[[12614,0.8],[12585,0.6],[12865,0.6],[11907,0.45]],[[13349,1],[13454,1],[14056,1],[14147,1]],[[14328,1],[14053,0.6],[14165,0.6],[14865,0.6]],[[14414,0.2],[14505,0.2],[14673,0.2],[14869,0.2]],[[16753,0.6],[16138,0.45],[15964,0.3],[16447,0.3]],[[17257,0.45],[16796,0.3],[17377,0.3],[16596,0.2]]],[[[6328,1],[6356,1],[6433,1],[6454,1]],[[7363,1],[7377,1],[7419,1],[7440,1]],[[8398,1],[8461,1],[8664,1],[8916,1]],[[10210,1],[9109,0.6],[9221,0.6],[9249,0.6]],[[10236,0.8],[10690,0.6],[10026,0.45],[10075,0.45]],[[11370,1],[11475,1],[12042,1],[12063,1]],[[12187,0.8],[12460,0.8],[11906,0.6],[12788,0.6]],[[13552,1],[13720,1],[13103,0.45],[12621,0.3]],[[15056,1],[14544,0.8],[14151,0.6],[14292,0.45]],[[15538,1],[16287,1],[14530,0.3],[14656,0.3]],[[16732,0.6],[16201,0.45],[16446,0.45],[16495,0.45]],[[16844,0.45],[16921,0.45],[16628,0.3],[17048,0.3]]],[[[6328,1],[6335,1],[6363,1],[6377,1]],[[7300,1],[7433,1],[7475,1],[7496,1]],[[8762,1],[8853,1],[8930,1],[9000,1]],[[9025,0.6],[9375,0.6],[9466,0.6],[9655,0.6]],[[10433,1],[10390,0.8],[11006,0.8],[10144,0.6]],[[10822,0.6],[11131,0.45],[11369,0.45],[10558,0.3]],[[11900,0.45],[11908,0.3],[11950,0.3],[11964,0.3]],[[13586,0.8],[13851,0.6],[12450,0.12],[12527,0.12]],[[15049,1],[14466,0.6],[14802,0.6],[13837,0.45]],[[14418,0.3],[14551,0.3],[14288,0.2],[14337,0.2]],[[15946,0.2],[15779,0.12],[15554,0.06],[15610,0.06]],[[16530,0.3],[16218,0.06],[16498,0.06],[16771,0.06]]],[[[6328,1],[6335,1],[6363,1],[6384,1]],[[7300,1],[7433,1],[7475,1],[7496,1]],[[8482,1],[8762,1],[8853,1],[8930,1]],[[9375,0.6],[9655,0.6],[9110,0.45],[8999,0.3]],[[10433,1],[11098,1],[10390,0.8],[11006,0.8]],[[11131,0.45],[11173,0.45],[11369,0.45],[10530,0.3]],[[12564,0.6],[11900,0.45],[11642,0.3],[11908,0.3]],[[13586,0.8],[13851,0.6],[12316,0.2],[12505,0.2]],[[14447,1],[15049,1],[14466,0.6],[14718,0.6]],[[14970,0.45],[14509,0.3],[14635,0.3],[14519,0.2]],[[15404,0.3],[15673,0.2],[15946,0.2],[15779,0.12]],[[16673,0.2],[16331,0.12],[16436,0.12],[16492,0.12]]],[[[6328,1],[6335,1],[6391,1],[6433,1]],[[7300,1],[7321,1],[7356,1],[7377,1]],[[8482,1],[8573,1],[8762,1],[9294,1]],[[9375,0.6],[9417,0.6],[9655,0.6],[9110,0.45]],[[10433,1],[11098,1],[10383,0.8],[10390,0.8]],[[11335,1],[11208,0.8],[11131,0.45],[11173,0.45]],[[12186,0.6],[12453,0.45],[11775,0.3],[11999,0.3]],[[13586,0.8],[13851,0.6],[12316,0.2],[12505,0.2]],[[13726,0.3],[14461,0.3],[13764,0.2],[14023,0.2]],[[14932,0.2],[14296,0.12],[14429,0.12],[14562,0.12]],[[15404,0.3],[15673,0.2],[15946,0.2],[15779,0.12]],[[16922,0.3],[16358,0.2],[16547,0.2],[16205,0.12]]],[[[6328,1],[6335,1],[6391,1],[6433,1]],[[7300,1],[7321,1],[7356,1],[7377,1]],[[8482,1],[8573,1],[8587,1],[8762,1]],[[9375,0.6],[9417,0.6],[9655,0.6],[9110,0.45]],[[10433,1],[11098,1],[10383,0.8],[10390,0.8]],[[12175,1],[10836,0.6],[11025,0.6],[10606,0.45]],[[12810,0.8],[12830,0.6],[12299,0.45],[11628,0.3]],[[13586,0.8],[12316,0.2],[12484,0.2],[12505,0.2]],[[13866,0.3],[14216,0.3],[13358,0.2],[13379,0.2]],[[14324,0.12],[14506,0.12],[14884,0.12],[14982,0.12]],[[15404,0.3],[15344,0.2],[15673,0.2],[15688,0.12]],[[16197,0.06],[16344,0.06],[16407,0.06],[16449,0.06]]],[[[6328,1],[6342,1],[6391,1],[6433,1]],[[7300,1],[7314,1],[7321,1],[7349,1]],[[8482,1],[8587,1],[8762,1],[8804,1]],[[9740,0.8],[9747,0.8],[9095,0.6],[9284,0.6]],[[9620,0.45],[9274,0.2],[9484,0.2],[9673,0.2]],[[11888,1],[12392,1],[11719,0.8],[10871,0.6]],[[11390,0.3],[11705,0.3],[12405,0.3],[11260,0.2]],[[12635,0.3],[13321,0.3],[12316,0.2],[12484,0.2]],[[13925,0.2],[14009,0.2],[14086,0.2],[13275,0.12]],[[14569,0.12],[15227,0.12],[15262,0.12],[14141,0.06]],[[15404,0.3],[15344,0.2],[15673,0.2],[15156,0.12]],[[17038,0.12],[16134,0.06],[16155,0.06],[16211,0.06]]],[[[6328,1],[6342,1],[6391,1],[6433,1]],[[7300,1],[7314,1],[7321,1],[7356,1]],[[8307,1],[8314,1],[8482,1],[8573,1]],[[9740,0.8],[9747,0.8],[9095,0.6],[9284,0.6]],[[9620,0.45],[9782,0.3],[9274,0.2],[9484,0.2]],[[11888,1],[12392,1],[11474,0.8],[11719,0.8]],[[11390,0.3],[11705,0.3],[12405,0.3],[11260,0.2]],[[13321,0.3],[12316,0.2],[12484,0.2],[12540,0.2]],[[13925,0.2],[14009,0.2],[14086,0.2],[13275,0.12]],[[14569,0.12],[15227,0.12],[15262,0.12],[14141,0.06]],[[15404,0.3],[15344,0.2],[15673,0.2],[15869,0.2]],[[17038,0.12],[16134,0.06],[16155,0.06],[16211,0.06]]],[[[6328,1],[6342,1],[6391,1],[6433,1]],[[7300,1],[7314,1],[7321,1],[7349,1]],[[8307,1],[8398,1],[8482,1],[8573,1]],[[9740,0.8],[9747,0.8],[9095,0.6],[9263,0.6]],[[10802,0.6],[9620,0.45],[10075,0.45],[10257,0.45]],[[11888,1],[12392,1],[11474,0.8],[11712,0.8]],[[11390,0.3],[11705,0.3],[12405,0.3],[11260,0.2]],[[12732,0.45],[13285,0.45],[13691,0.45],[12453,0.3]],[[13925,0.2],[14009,0.2],[14086,0.2],[13275,0.12]],[[14569,0.12],[15227,0.12],[15262,0.12],[14141,0.06]],[[15404,0.3],[16055,0.3],[15344,0.2],[15673,0.2]],[[17038,0.12],[16134,0.06],[16155,0.06],[16211,0.06]]]];const TRIES={};  // each retry of a level brings a different picked board
@@ -989,9 +1010,59 @@ const ROUTE=['ka', 'ga', 'mh', 'dd', 'gj', 'rj', 'hr', 'dl', 'ch', 'pb', 'jk', '
 const chHide=ci=>ci<1?{}:ci<2?{6:.3,9:.35,11:.4}:ci<3?{3:.2,6:.3,9:.35,11:.45}:(()=>{const e=.02*Math.min(ci-3,6);return {3:.25+e,6:.3+e,9:.4+e,11:.45+e,...(ci>=8?{1:.12,5:.22,8:.3}:{})}})();
 let NEXT_UP=null;CH.length=6;
 if(!TEST_OPEN_ALL){const now=Date.now();for(let i=0;i<CH.length;i++){const c=CH[i],o=OPENS[c.key];if(o&&new Date(o).getTime()>now){NEXT_UP={key:c.key,on:o,name:c.name,peek:PEEK[c.key]||{en:''}};CH.splice(i);break}}}
+/* ================= journeys without end: after the last state Diya travels again, in the rains, at festival time, in winter, in spring, and so on. New boards, harder, own stars ================= */
+let TR=Math.max(0,store.get('tour',0)|0);
+const pk=i=>CH[i].key+(TR?'@'+TR:''),FK=()=>TR*1000+CI*100,SEA=()=>TR?(TR-1)%4:-1,Li=()=>({en:0,hi:1,kn:2}[lang]||0);
+const SEASN=[
+ {ic:'🌧️',n:['Monsoon journey','बारिश की यात्रा','ಮಳೆಗಾಲದ ಪ್ರಯಾಣ'],go:['Ajji looks at the first page of Diya\'s book. "Lovely! But have you seen India in the rain?" Diya packs her umbrella.','अज्जी दिया की कॉपी देखती हैं। "बहुत सुंदर! पर क्या तुमने बारिश में भारत देखा है?" दिया छाता रख लेती है।','ಅಜ್ಜಿ ದಿಯಾಳ ಪುಸ್ತಕ ನೋಡುತ್ತಾರೆ. "ತುಂಬಾ ಚೆನ್ನಾಗಿದೆ! ಆದರೆ ಮಳೆಯಲ್ಲಿ ಭಾರತ ನೋಡಿದ್ದೀಯಾ?" ದಿಯಾ ಕೊಡೆ ತೆಗೆದುಕೊಳ್ಳುತ್ತಾಳೆ.'],
+  tw:['A rain cloud drifts over the tiles. It moves each time you pick one.','बारिश का बादल टाइलों पर घूमता है। हर टाइल उठाने पर वह हटता है।','ಮಳೆಮೋಡ ಟೈಲ್‌ಗಳ ಮೇಲೆ ತೇಲುತ್ತದೆ. ನೀವು ಒಂದನ್ನು ತೆಗೆದಾಗಲೆಲ್ಲ ಅದು ಸರಿಯುತ್ತದೆ.'],
+  l:[['The road smells of wet earth. Diya rolls the window all the way down.','रास्ते में गीली मिट्टी की खुशबू है। दिया खिड़की पूरी खोल देती है।','ದಾರಿಯಲ್ಲಿ ಒದ್ದೆ ಮಣ್ಣಿನ ಪರಿಮಳ. ದಿಯಾ ಕಿಟಕಿಯನ್ನು ಪೂರ್ತಿ ತೆರೆಯುತ್ತಾಳೆ.'],['A tea seller shares his umbrella. Hot tea tastes best in the rain.','चायवाले चाचा अपना छाता बाँटते हैं। बारिश में गरम चाय सबसे अच्छी लगती है।','ಚಹಾ ಮಾರುವವರು ತಮ್ಮ ಕೊಡೆ ಹಂಚಿಕೊಳ್ಳುತ್ತಾರೆ. ಮಳೆಯಲ್ಲಿ ಬಿಸಿ ಚಹಾ ತುಂಬಾ ರುಚಿ.'],['Three paper boats race in a puddle. Diya\'s boat comes last, and she claps the loudest.','गड्ढे में तीन काग़ज़ की नावें दौड़ती हैं। दिया की नाव आख़िरी आती है, और ताली वही सबसे ज़ोर से बजाती है।','ನೀರಿನ ಹೊಂಡದಲ್ಲಿ ಮೂರು ಕಾಗದದ ದೋಣಿಗಳ ಓಟ. ದಿಯಾಳ ದೋಣಿ ಕೊನೆಗೆ ಬರುತ್ತದೆ, ಆದರೆ ಅವಳೇ ಜೋರಾಗಿ ಚಪ್ಪಾಳೆ ತಟ್ಟುತ್ತಾಳೆ.'],['The rain stops for a minute, and there is a rainbow over the road.','एक मिनट के लिए बारिश रुकती है, और सड़क के ऊपर इंद्रधनुष दिखता है।','ಒಂದು ನಿಮಿಷ ಮಳೆ ನಿಲ್ಲುತ್ತದೆ, ದಾರಿಯ ಮೇಲೆ ಕಾಮನಬಿಲ್ಲು ಕಾಣುತ್ತದೆ.'],['Every leaf is shining. Diya draws them all green, then runs out of green.','हर पत्ता चमक रहा है। दिया सब हरे रंग से बनाती है, और हरा रंग ही ख़त्म हो जाता है।','ಪ್ರತಿ ಎಲೆಯೂ ಹೊಳೆಯುತ್ತಿದೆ. ದಿಯಾ ಎಲ್ಲವನ್ನೂ ಹಸಿರಾಗಿ ಬಿಡಿಸುತ್ತಾಳೆ, ಹಸಿರು ಬಣ್ಣವೇ ಮುಗಿದುಹೋಗುತ್ತದೆ.'],['A frog sits on Diya\'s bag for two stops. It gets off like a real passenger.','एक मेंढक दो पड़ाव तक दिया के बैग पर बैठता है, फिर असली यात्री की तरह उतर जाता है।','ಒಂದು ಕಪ್ಪೆ ಎರಡು ನಿಲ್ದಾಣದವರೆಗೆ ದಿಯಾಳ ಬ್ಯಾಗಿನ ಮೇಲೆ ಕೂರುತ್ತದೆ, ನಿಜವಾದ ಪ್ರಯಾಣಿಕರಂತೆ ಇಳಿದುಹೋಗುತ್ತದೆ.']]},
+ {ic:'🪔',n:['Festival journey','त्योहारों की यात्रा','ಹಬ್ಬಗಳ ಪ್ರಯಾಣ'],go:['A letter comes from Ajji: "The lamps are being lit everywhere. Go and see!" Diya is ready before she finishes reading.','अज्जी की चिट्ठी आती है: "हर जगह दीये जल रहे हैं। जाओ, देखो!" पढ़ना ख़त्म होने से पहले ही दिया तैयार है।','ಅಜ್ಜಿಯಿಂದ ಪತ್ರ ಬರುತ್ತದೆ: "ಎಲ್ಲೆಡೆ ದೀಪ ಹಚ್ಚುತ್ತಿದ್ದಾರೆ. ಹೋಗಿ ನೋಡು!" ಓದಿ ಮುಗಿಸುವ ಮೊದಲೇ ದಿಯಾ ಸಿದ್ಧ.'],
+  tw:['Some tiles are wrapped as gifts. Tap to open one and win gold coins.','कुछ टाइलें तोहफ़े में लिपटी हैं। खोलने के लिए छुओ और सोने के सिक्के पाओ।','ಕೆಲವು ಟೈಲ್‌ಗಳು ಉಡುಗೊರೆಯಂತೆ ಸುತ್ತಿವೆ. ತೆರೆಯಲು ಮುಟ್ಟಿ, ಚಿನ್ನದ ನಾಣ್ಯ ಗೆಲ್ಲಿ.'],
+  l:[['Every doorstep has a rangoli. Diya walks around each one on tiptoe.','हर दहलीज़ पर रंगोली है। दिया हर एक के पास से पंजों पर चलती है।','ಪ್ರತಿ ಹೊಸ್ತಿಲಲ್ಲೂ ರಂಗೋಲಿ. ದಿಯಾ ಪ್ರತಿಯೊಂದರ ಸುತ್ತ ತುದಿಗಾಲಿನಲ್ಲಿ ನಡೆಯುತ್ತಾಳೆ.'],['Someone she has never met puts a sweet in her hand. "It is a festival, eat!"','जिनसे वह कभी मिली नहीं, वे उसके हाथ में मिठाई रख देते हैं। "त्योहार है, खाओ!"','ಅಪರಿಚಿತರೊಬ್ಬರು ಅವಳ ಕೈಗೆ ಸಿಹಿ ಇಡುತ್ತಾರೆ. "ಹಬ್ಬ ಇದೆ, ತಿನ್ನು!"'],['The drummers let Diya try. She plays two beats, and everyone dances to them.','ढोल वाले दिया को बजाने देते हैं। वह दो थाप देती है, और सब उसी पर नाचते हैं।','ಡೋಲು ಬಾರಿಸುವವರು ದಿಯಾಗೆ ಅವಕಾಶ ಕೊಡುತ್ತಾರೆ. ಅವಳು ಎರಡು ಪೆಟ್ಟು ಬಾರಿಸುತ್ತಾಳೆ, ಎಲ್ಲರೂ ಕುಣಿಯುತ್ತಾರೆ.'],['One small lamp is still dark. Diya lights it, and now the whole street is ready.','एक छोटा दीया अब भी बुझा है। दिया उसे जलाती है, और अब पूरी गली तैयार है।','ಒಂದು ಪುಟ್ಟ ದೀಪ ಇನ್ನೂ ಹಚ್ಚಿಲ್ಲ. ದಿಯಾ ಅದನ್ನು ಹಚ್ಚುತ್ತಾಳೆ, ಈಗ ಇಡೀ ಬೀದಿ ಸಿದ್ಧ.'],['Diya wears new bangles. She shakes her hand a little more than she needs to.','दिया ने नई चूड़ियाँ पहनी हैं। वह हाथ ज़रा ज़्यादा ही हिलाती है।','ದಿಯಾ ಹೊಸ ಬಳೆ ತೊಟ್ಟಿದ್ದಾಳೆ. ಬೇಕಿದ್ದಕ್ಕಿಂತ ಸ್ವಲ್ಪ ಹೆಚ್ಚೇ ಕೈ ಆಡಿಸುತ್ತಾಳೆ.'],['She saves half a laddu for Ajji. By evening only a quarter is left.','वह अज्जी के लिए आधा लड्डू बचाती है। शाम तक चौथाई ही बचता है।','ಅಜ್ಜಿಗಾಗಿ ಅರ್ಧ ಲಡ್ಡು ಉಳಿಸುತ್ತಾಳೆ. ಸಂಜೆಯ ಹೊತ್ತಿಗೆ ಕಾಲು ಭಾಗ ಮಾತ್ರ ಉಳಿದಿದೆ.']]},
+ {ic:'❄️',n:['Winter journey','सर्दियों की यात्रा','ಚಳಿಗಾಲದ ಪ್ರಯಾಣ'],go:['Ajji has knitted a red sweater. "Go now, the mornings are misty and beautiful." Someone small is hiding in Diya\'s bag.','अज्जी ने लाल स्वेटर बुना है। "अभी जाओ, सुबहें धुंधली और सुंदर हैं।" दिया के बैग में कोई छोटा-सा छिपा है।','ಅಜ್ಜಿ ಕೆಂಪು ಸ್ವೆಟರ್ ಹೆಣೆದಿದ್ದಾರೆ. "ಈಗ ಹೋಗು, ಮುಂಜಾನೆಗಳು ಮಂಜಿನಿಂದ ಸುಂದರ." ದಿಯಾಳ ಬ್ಯಾಗಿನಲ್ಲಿ ಯಾರೋ ಪುಟ್ಟವರು ಅಡಗಿದ್ದಾರೆ.'],
+  tw:['Chintu the monkey likes to sit on the tiles. Tap him and he hops to another one.','चिंटू बंदर को टाइलों पर बैठना पसंद है। उसे छुओ, तो वह दूसरी टाइल पर कूद जाएगा।','ಚಿಂಟು ಕೋತಿಗೆ ಟೈಲ್‌ಗಳ ಮೇಲೆ ಕೂರುವುದು ಇಷ್ಟ. ಅವನನ್ನು ಮುಟ್ಟಿ, ಬೇರೆ ಟೈಲ್‌ಗೆ ಜಿಗಿಯುತ್ತಾನೆ.'],
+  l:[['Chintu the monkey was in the bag all along! He has eaten the bananas and is very sorry.','चिंटू बंदर तो बैग में ही था! वह सारे केले खा चुका है और माफ़ी माँगता है।','ಚಿಂಟು ಕೋತಿ ಬ್ಯಾಗಿನಲ್ಲೇ ಇದ್ದ! ಬಾಳೆಹಣ್ಣೆಲ್ಲ ತಿಂದು ಕ್ಷಮೆ ಕೇಳುತ್ತಿದ್ದಾನೆ.'],['Diya breathes out a little cloud. "Look, I am a steam engine!"','दिया साँस छोड़ती है तो छोटा-सा बादल बनता है। "देखो, मैं भाप का इंजन हूँ!"','ದಿಯಾ ಉಸಿರು ಬಿಟ್ಟಾಗ ಪುಟ್ಟ ಮೋಡ ಬರುತ್ತದೆ. "ನೋಡಿ, ನಾನು ಉಗಿ ಬಂಡಿ!"'],['A family makes room for her beside a small fire. They share roasted peanuts.','एक परिवार अलाव के पास उसके लिए जगह बनाता है। वे भुनी मूँगफली बाँटते हैं।','ಒಂದು ಕುಟುಂಬ ಪುಟ್ಟ ಬೆಂಕಿಯ ಬಳಿ ಅವಳಿಗೆ ಜಾಗ ಕೊಡುತ್ತದೆ. ಹುರಿದ ಕಡಲೆಕಾಯಿ ಹಂಚಿಕೊಳ್ಳುತ್ತಾರೆ.'],['The mist hides everything. Then the sun comes, and the whole place appears like magic.','धुंध सब कुछ छिपा लेती है। फिर धूप आती है, और पूरी जगह जादू-सी दिखने लगती है।','ಮಂಜು ಎಲ್ಲವನ್ನೂ ಮರೆಮಾಡುತ್ತದೆ. ಆಮೇಲೆ ಬಿಸಿಲು ಬಂದು, ಇಡೀ ಜಾಗ ಮಾಯದಂತೆ ಕಾಣಿಸುತ್ತದೆ.'],['Chintu wants a sweater too. Diya gives him one sock, and he is proud of it.','चिंटू को भी स्वेटर चाहिए। दिया उसे एक मोज़ा देती है, और वह बहुत ख़ुश है।','ಚಿಂಟುಗೂ ಸ್ವೆಟರ್ ಬೇಕಂತೆ. ದಿಯಾ ಒಂದು ಕಾಲುಚೀಲ ಕೊಡುತ್ತಾಳೆ, ಅವನಿಗೆ ತುಂಬಾ ಖುಷಿ.'],['The sweater is warm, and it smells of Ajji\'s house.','स्वेटर गरम है, और उसमें अज्जी के घर की खुशबू है।','ಸ್ವೆಟರ್ ಬೆಚ್ಚಗಿದೆ, ಅದರಲ್ಲಿ ಅಜ್ಜಿ ಮನೆಯ ಪರಿಮಳವಿದೆ.']]},
+ {ic:'🌸',n:['Spring journey','वसंत की यात्रा','ವಸಂತದ ಪ್ರಯಾಣ'],go:['The trees are full of flowers. "One more round?" asks Ajji. This time she waves from the gate until Diya is out of sight.','पेड़ फूलों से भरे हैं। "एक चक्कर और?" अज्जी पूछती हैं। इस बार वे दिया के ओझल होने तक गेट से हाथ हिलाती रहती हैं।','ಮರಗಳ ತುಂಬಾ ಹೂವು. "ಇನ್ನೊಂದು ಸುತ್ತು?" ಎಂದು ಅಜ್ಜಿ ಕೇಳುತ್ತಾರೆ. ಈ ಸಲ ದಿಯಾ ಕಣ್ಮರೆಯಾಗುವವರೆಗೂ ಗೇಟಿನಿಂದ ಕೈ ಬೀಸುತ್ತಾರೆ.'],
+  tw:['Clouds, gifts and Chintu all come along on this journey.','इस यात्रा में बादल, तोहफ़े और चिंटू, सब साथ हैं।','ಈ ಪ್ರಯಾಣದಲ್ಲಿ ಮೋಡ, ಉಡುಗೊರೆ ಮತ್ತು ಚಿಂಟು, ಎಲ್ಲರೂ ಜೊತೆಗಿದ್ದಾರೆ.'],
+  l:[['Petals fall on Diya\'s hair. She decides not to comb it today.','दिया के बालों पर पंखुड़ियाँ गिरती हैं। वह तय करती है कि आज कंघी नहीं करेगी।','ದಿಯಾಳ ಕೂದಲ ಮೇಲೆ ಹೂದಳ ಬೀಳುತ್ತವೆ. ಇವತ್ತು ಬಾಚುವುದೇ ಬೇಡ ಎಂದುಕೊಳ್ಳುತ್ತಾಳೆ.'],['A little boy throws pink colour at her and runs. She throws yellow, and misses.','एक छोटा लड़का उस पर गुलाबी रंग डालकर भागता है। वह पीला फेंकती है, पर चूक जाती है।','ಒಬ್ಬ ಪುಟ್ಟ ಹುಡುಗ ಅವಳ ಮೇಲೆ ಗುಲಾಬಿ ಬಣ್ಣ ಎರಚಿ ಓಡುತ್ತಾನೆ. ಅವಳು ಹಳದಿ ಎರಚುತ್ತಾಳೆ, ಆದರೆ ಗುರಿ ತಪ್ಪುತ್ತದೆ.'],['The first mango of the year is sour. Diya eats all of it with one eye closed.','साल का पहला आम खट्टा है। दिया एक आँख बंद करके पूरा खा जाती है।','ವರ್ಷದ ಮೊದಲ ಮಾವು ಹುಳಿ. ದಿಯಾ ಒಂದು ಕಣ್ಣು ಮುಚ್ಚಿ ಪೂರ್ತಿ ತಿನ್ನುತ್ತಾಳೆ.'],['A cuckoo calls. Diya calls back, and it answers three times.','कोयल बोलती है। दिया भी बोलती है, और वह तीन बार जवाब देती है।','ಕೋಗಿಲೆ ಕೂಗುತ್ತದೆ. ದಿಯಾ ತಿರುಗಿ ಕೂಗುತ್ತಾಳೆ, ಅದು ಮೂರು ಸಲ ಉತ್ತರಿಸುತ್ತದೆ.'],['The shopkeepers know her now. "Diya is back!" they call to each other.','अब दुकानदार उसे पहचानते हैं। "दिया फिर आई है!" वे एक-दूसरे को आवाज़ देते हैं।','ಈಗ ಅಂಗಡಿಯವರಿಗೆ ಅವಳ ಪರಿಚಯವಿದೆ. "ದಿಯಾ ಮತ್ತೆ ಬಂದಳು!" ಎಂದು ಒಬ್ಬರಿಗೊಬ್ಬರು ಕೂಗಿ ಹೇಳುತ್ತಾರೆ.'],['Diya presses a flower in her book. The page now smells of spring.','दिया अपनी कॉपी में एक फूल दबाती है। अब उस पन्ने में वसंत की खुशबू है।','ದಿಯಾ ತನ್ನ ಪುಸ್ತಕದಲ್ಲಿ ಒಂದು ಹೂವು ಇಡುತ್ತಾಳೆ. ಈಗ ಆ ಪುಟದಲ್ಲಿ ವಸಂತದ ಪರಿಮಳ.']]}];
+const TXT={first:['First journey','पहली यात्रा','ಮೊದಲ ಪ್ರಯಾಣ'],start:['Start the journey','यात्रा शुरू करो','ಪ್ರಯಾಣ ಶುರು ಮಾಡಿ'],go:['Continue','आगे बढ़ो','ಮುಂದುವರಿಸಿ'],lock:['First finish every stop of this journey.','पहले इस यात्रा के सारे पड़ाव पूरे करो।','ಮೊದಲು ಈ ಪ್ರಯಾಣದ ಎಲ್ಲ ನಿಲ್ದಾಣ ಮುಗಿಸಿ.'],
+ all:['Every state, and one more journey is complete! Ajji keeps every postcard in a tin box.','सारे राज्य, और एक यात्रा पूरी! अज्जी हर पोस्टकार्ड एक डिब्बे में सँभालकर रखती हैं।','ಎಲ್ಲ ರಾಜ್ಯಗಳು, ಒಂದು ಪ್ರಯಾಣ ಪೂರ್ಣ! ಅಜ್ಜಿ ಪ್ರತಿ ಪೋಸ್ಟ್‌ಕಾರ್ಡನ್ನೂ ಒಂದು ಡಬ್ಬಿಯಲ್ಲಿ ಜೋಪಾನ ಮಾಡುತ್ತಾರೆ.'],end:[s=>`${s} is done! Diya sends Ajji a postcard and looks at the map again.`,s=>`${s} पूरा हुआ! दिया अज्जी को पोस्टकार्ड भेजती है और फिर नक्शा देखती है।`,s=>`${s} ಮುಗಿಯಿತು! ದಿಯಾ ಅಜ್ಜಿಗೆ ಪೋಸ್ಟ್‌ಕಾರ್ಡ್ ಕಳಿಸಿ ಮತ್ತೆ ನಕ್ಷೆ ನೋಡುತ್ತಾಳೆ.`],
+ gift:['A gift! +5 gold coins','तोहफ़ा! +5 सोने के सिक्के','ಉಡುಗೊರೆ! +5 ಚಿನ್ನದ ನಾಣ್ಯ'],stops:['new stops','नए पड़ाव','ಹೊಸ ನಿಲ್ದಾಣ']};
+const tx=k=>TXT[k][Li()],trName=(n=TR)=>{if(!n)return tx('first');const y=(n-1)/4|0;return SEASN[(n-1)%4].n[Li()]+(y?' '+(y+1):'')},trIc=n=>n?SEASN[(n-1)%4].ic:'🚆';
+const trDone=n=>{const k=TR;TR=n;const d=CH.every((c,i)=>chapDone(i));TR=k;return d},trOpen=n=>n<=0||trDone(n-1)||CH.some(c=>((prog[c.key+'@'+n]||{}).stars||[]).length);
+/* how hard: the first journey has steps 0 to 2; the next ones climb to 10, then swing between 6 and 10 */
+const trTier=ci=>TR<4?Math.min(9,2+Math.floor((TR-1)*2+ci*.5)):[6,8,7,9,8,10][(ci+TR)%6];
+function hashN(a){let h=2166136261;for(const c of a){h^=c;h=Math.imul(h,16777619);h^=h>>>13}return h>>>0||7}
+/* the same tested boards, turned over and dealt with other designs: still always solvable, and never the same twice */
+function vary(T,li,seed){const h=hashN([TR,CI,li,seed]),r=rng(h);r();r();const X=Math.max(...T.map(q=>q.x)),Y=Math.max(...T.map(q=>q.y));if(h&1)T.forEach(q=>q.x=X-q.x);if(h&2)T.forEach(q=>q.y=Y-q.y);
+  const a=[...new Set(T.map(q=>q.type))],b=levelTypes(li,rng(h^0x5bd1e995));if(b.length>=a.length){const m={};a.forEach((t,i)=>m[t]=b[i]);T.forEach(q=>q.type=m[q.type])}return T}
+/* what comes along on this level: c cloud, g gifts, m monkey */
+const extraOf=li=>{if(!TR||li<1)return'';const s=SEA(),y=(TR-1)/4|0,a=s===3?'cgm'[li%3]:'cgm'[s];return a+(y||(s===3&&li>7)?'cgm'[('cgm'.indexOf(a)+1+li%2)%3]:'')};
+function freeT(){return G.tiles.filter(q=>q.state==='board'&&!blocked(q)&&!q.sand)}
+function seasStart(){const B=$('#board');document.documentElement.dataset.sea=SEA();if(!G||!TR||G.challenge)return;const e=extraOf(G.li),r=rng(hashN([TR,CI,G.li,99]));r();
+  if(e.includes('g')){const p=G.tiles.filter(q=>!q.hidden&&!q.sand);for(let k=Math.min(4,2+(G.li/4|0));k>0&&p.length;k--){const q=p.splice(Math.floor(r()*p.length),1)[0];q.gift=true;q.el.insertAdjacentHTML('beforeend','<i class="gf"><b></b></i>');q.el.setAttribute('aria-label','🎁')}}
+  if(e.includes('c')){const c=document.createElement('img');c.src=A('img/map/cloud1.webp');c.className='rcl';c.alt='';B.appendChild(c);G.cl=c}
+  if(e.includes('m')){const c=document.createElement('img');c.src=A('img/match/chintu.webp');c.className='mky';c.alt='Chintu';B.appendChild(c);G.mk=c}
+  seasMove(true);const k='seenTw'+((TR-1)%4);if(!store.get(k,false)&&e){store.set(k,true);const p=$('#fc p');if(p){p.textContent=SEASN[SEA()].tw[Li()];fcFit()}}}
+function seasMove(only){if(!G||(!G.cl&&!G.mk))return;const f=freeT(),pos=(c,q,dx,dy)=>{c.style.transform=`translate(${(parseFloat(q.el.style.left)+dx*geo.ts).toFixed(1)}px,${(parseFloat(q.el.style.top)+dy*geo.ts).toFixed(1)}px)`};
+  if(G.mk){if(f.length<4){G.mq=null;G.mk.classList.add('bye');const m=G.mk;G.mk=null;setTimeout(()=>m.remove(),700)}else{const o=f.filter(q=>q!==G.mq&&!q.gift),q=o[Math.floor(Math.random()*o.length)]||f[0];G.mq=q;pos(G.mk,q,-.06,-.42);G.mk.classList.remove('hop');void G.mk.offsetWidth;G.mk.classList.add('hop')}}
+  if(G.cl&&only!==1){if(f.length<4){G.cl.classList.add('bye')}else{G.cl.classList.remove('bye');const o=f.filter(q=>q!==G.cq&&q!==G.mq),q=o[Math.floor(Math.random()*o.length)]||f[0];G.cq=q;pos(G.cl,q,-.62,-.1)}}}
+function seasPlace(){if(!G||!geo)return;if(G.mk&&G.mq)G.mk.style.transform=`translate(${parseFloat(G.mq.el.style.left)-.06*geo.ts}px,${parseFloat(G.mq.el.style.top)-.42*geo.ts}px)`;if(G.cl&&G.cq)G.cl.style.transform=`translate(${parseFloat(G.cq.el.style.left)-.62*geo.ts}px,${parseFloat(G.cq.el.style.top)-.1*geo.ts}px)`}
+/* true = this tap was used up by a gift or by Chintu */
+function seasTap(q){if(blocked(q))return false;
+  if(G.mk&&G.mq===q){SFX.whoosh();tone(900,.09,'sine',.06,0,1.5);tone(1150,.1,'sine',.06,.1,1.4);seasMove(1);return true}
+  if(q.gift){q.gift=false;const g=q.el.querySelector('.gf');g&&g.classList.add('open');setTimeout(()=>g&&g.remove(),420);q.el.setAttribute('aria-label',iName(CI,q.type));sparks(q.el);SFX.match(1);earn(5);say(tx('gift'));return true}return false}
+/* rain, floating lamps, snow, petals: only transforms, so it costs nothing */
+const seasFX=n=>{const s=SEA();if(s<0)return'';return`<div class="sfx s${s}" aria-hidden="true">${[...Array(n)].map((_,i)=>`<i style="left:${(i*61.8+7)%100}%;animation-delay:-${(i*1.37%9).toFixed(2)}s;--z:${(.6+(i*37%60)/100).toFixed(2)}"></i>`).join('')}</div>`};
+function trCard(n){const o=trOpen(n),cur=n===TR;overlay(`<img class="story" src="${A(CH[(n+CH.length-1)%CH.length].story[0].img)}" alt=""><h2>${trIc(n)} ${trName(n)}</h2>${n?`<p style="text-align:left">${SEASN[(n-1)%4].go[Li()]}</p><p class="muted">${CH.length*LV.length} ${tx('stops')} · ${SEASN[(n-1)%4].tw[Li()]}</p>`:''}${o?`<button class="go" onclick="trGo(${n})">${cur?tx('go'):tx('start')} →</button>`:`<p class="muted">🔒 ${tx('lock')}</p>`}<button class="go alt" onclick="${o?'':'closeOv();'}showMap()">${t('map')}</button>`)}
+function trGo(n){if(!trOpen(n))return;TR=n;store.set('tour',n);document.documentElement.dataset.sea=SEA();let i=CH.findIndex((c,k)=>!chapDone(k));if(i<0)i=0;CI=i;store.set('chap',i);const d=PG().stars.filter(Boolean).length;startLevel(Math.min(d,LV.length-1));if(d)showMap();else{showMap();showPlace(0)}}
+function trBar(){return`<div class="trb"><button ${TR?'':'disabled'} onclick="trLook(${TR-1})" aria-label="previous">‹</button><b>${trIc(TR)} ${trName()}</b><button onclick="trLook(${TR+1})" aria-label="next">›</button></div>`}
+function trLook(n){if(!trOpen(n)){toast('🔒 '+tx('lock'),1800);return}hideIndia();trCard(n)}
+document.documentElement.dataset.sea=SEA();
 let CI=Math.min(store.get('chap',0),CH.length-1);   // current chapter
-const PG=()=>prog[CH[CI].key]||(prog[CH[CI].key]={stars:[]});   // test build: every chapter open. Set false before publishing to the site/portals.
-const chapDone=i=>TEST_OPEN_ALL||(prog[CH[i].key]?.stars||[]).filter(Boolean).length>=12&&store.get('puzzled-'+CH[i].key,i===0&&store.get('puzzled',false));   // stars[i] = best stars for level i
+const PG=()=>prog[pk(CI)]||(prog[pk(CI)]={stars:[]});   // test build: every chapter open. Set false before publishing to the site/portals.
+const chapDone=i=>TEST_OPEN_ALL||(prog[pk(i)]?.stars||[]).filter(Boolean).length>=12&&store.get('puzzled-'+pk(i),i===0&&!TR&&store.get('puzzled',false));   // stars[i] = best stars for level i
 let soundOn=store.get('sound',true);
 let G=null; const SLOTS=7;
 /* ================= seeded random ================= */
@@ -1011,7 +1082,8 @@ function overlap(a,b){return Math.abs(a.x-b.x)<2&&Math.abs(a.y-b.y)<2}
 /* Boards: every design appears exactly 3 times, scattered at random over all layers (no ready-made triples
    sitting together on top). A board is kept only if the solver can clear it with the 7-slot tray, and (from
    level 3) no design shows more than twice among the tiles you can tap at the start. */
-function generate(li,seed){const P=(LEVEL_SEEDS_T[TIER(CI)]||[])[li];if(P&&P.length){let e=P[Math.abs(seed)%P.length];if((FAILS[CI*100+li]||0)>=2)e=P.slice().sort((a,b)=>a[1]-b[1])[0];const [sd,f]=e;return generate1(li,sd,f)}
+function generate(li,seed){const T=generate0(li,TR&&seed>=0?seed+CI+TR:seed);return TR&&seed>=0?vary(T,li,seed):T}
+function generate0(li,seed){const P=(LEVEL_SEEDS_T[TIER(CI)]||[])[li];if(P&&P.length){let e=P[Math.abs(seed)%P.length];if((FAILS[FK()+li]||0)>=2)e=P.slice().sort((a,b)=>a[1]-b[1])[0];const [sd,f]=e;return generate1(li,sd,f)}
   const cap=li<2?3:2;
   for(let k=0;k<80;k++){const T=generate1(li,seed+k*101,true);const fr=T.filter(q=>!T.some(o=>o!==q&&o.z>q.z&&overlap(o,q))),c={};fr.forEach(q=>c[q.type]=(c[q.type]||0)+1);
     if(Math.max(...Object.values(c))<=cap&&solvable(T))return T}
@@ -1159,7 +1231,7 @@ function layout(){if(!G)return;{const S=CH[CI].story,p=A(S[Math.min(S.length-1,M
   let ts=Math.min((st.width-12)/(cols+.25),(st.height-12)/(rows*1.08+.35),Math.max(110,Math.min(innerWidth,innerHeight)*.13));
   const dz=ts*.07;geo={ts,dz,minx,miny,ox:(st.width-cols*ts)/2+zs*dz/2,oy:(st.height-rows*ts*1.08)/2+zs*dz/2};
   document.documentElement.style.setProperty('--ts',ts+'px');
-  G.tiles.forEach(q=>{if(q.state==='board')place(q)});drawTray()}
+  G.tiles.forEach(q=>{if(q.state==='board')place(q)});drawTray();seasPlace()}
 function place(q){const e=q.el;e.style.width=geo.ts*.96+'px';e.style.height=geo.ts*1.04+'px';
   e.style.left=geo.ox+(q.x-geo.minx)/2*geo.ts-q.z*geo.dz+'px';e.style.top=geo.oy+(q.y-geo.miny)/2*geo.ts*1.08-q.z*geo.dz+'px';e.style.zIndex=q.z*100+q.y*2+q.x}
 function slotRect(i,row){const el=(row?$('#held'):$('#tray')).children[i];const r=el.getBoundingClientRect(),s=$('#stage').getBoundingClientRect();return{x:r.left-s.left,y:r.top-s.top,w:r.width,h:r.height}}
@@ -1196,23 +1268,24 @@ function showShop(){const row=k=>`<button ${bag.diya<PRICE[k]?'disabled':''} dat
   document.querySelectorAll('.shop button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(bag.diya<PRICE[k])return;bag.diya-=PRICE[k];bag[k]=(bag[k]||0)+1;saveBag();SFX.bell();if(G)refresh();showShop()})}
 // daily challenge: a fixed board for today (one of the picked boards of levels 6-12) with face-down tiles
 function dayNum(){const d=new Date();return Math.floor((d-new Date(d.getFullYear(),0,0))/864e5)+d.getFullYear()*400}
-function startChallenge(){const li=5+dayNum()%7,C=lvc(li);const keep=C.hide;C.hide=.35;TRIES[li]=(dayNum()%3);startLevel(li);C.hide=keep;G.challenge=true;$('#lvl').textContent='⭐ '+t('chT')}
+function startChallenge(){if(TR){const k=TR;TR=0;try{startChallenge0()}finally{TR=k}}else startChallenge0()}
+function startChallenge0(){const li=5+dayNum()%7,C=lvc(li);const keep=C.hide;C.hide=.35;TRIES[li]=(dayNum()%3);startLevel(li);C.hide=keep;G.challenge=true;$('#lvl').textContent='⭐ '+t('chT')}
 let FAILS=store.get('fails',{});
-function startLevel(li){fcHint();closeOv();hideMap();const ch=CH[CI];G={li,ch,tiles:generate(li,(TRIES[CI*100+li]=(TRIES[CI*100+li]||0)+1)-1),tray:[],held:[],hist:[],busy:false,over:false,t0:performance.now(),used:0,combo:0,
+function startLevel(li){fcHint();closeOv();hideMap();const ch=CH[CI];G={li,ch,tiles:generate(li,(TRIES[FK()+li]=(TRIES[FK()+li]||0)+1)-1),tray:[],held:[],hist:[],busy:false,over:false,t0:performance.now(),used:0,combo:0,
    boost:{undo:li<2?2:1,back:1,hint:li<2?2:1}};
   const B=$('#board'),frag=document.createDocumentFragment();
-  {const cfg=lvc(li),tt=TIER(CI),h0=cfg.hide||chHide(CI)[li]||(tt&&(tt>=4?[1,3,5,6,8,9,11]:[3,6,8,9,11]).includes(li)?.2:0),hd=h0?Math.min(.6,h0+.04*tt):0;if(hd){const r=rng(li*977+(TRIES[li]||1));G.tiles.forEach(q=>{if(q.z<=Math.max(0,cfg.L-3)&&blocked0(q)&&r()<hd)q.hidden=true})}}
+  {const cfg=lvc(li),tt=TIER(CI),h0=cfg.hide||chHide(TR?3+TR:CI)[li]||(tt&&(tt>=4?[1,3,5,6,8,9,11]:[3,6,8,9,11]).includes(li)?.2:0),hd=h0?Math.min(TR?.45:.6,h0+.04*tt):0;if(hd){const r=rng(li*977+(TRIES[li]||1));G.tiles.forEach(q=>{if(q.z<=Math.max(0,cfg.L-3)&&blocked0(q)&&r()<hd)q.hidden=true})}}
   /* special tile: sand (from Rajasthan) - a buried tile is dug out when a tile next to it is picked */
-  if(ROUTE.indexOf(ch.key)>=ROUTE.indexOf('rj')&&li>=1){const r=rng(li*131+7),nb=q=>G.tiles.some(o=>o!==q&&near(o,q)),pool=G.tiles.filter(q=>!q.hidden&&!blocked0(q)&&nb(q));
+  if(ROUTE.indexOf(ch.key)>=ROUTE.indexOf('rj')&&li>=1&&!(TR&&extraOf(li).length>1)){const r=rng(li*131+7),nb=q=>G.tiles.some(o=>o!==q&&near(o,q)),pool=G.tiles.filter(q=>!q.hidden&&!blocked0(q)&&nb(q));
     for(let k=Math.min(pool.length-3,li<4?1:li<8?2:3),i=0;k>0&&i<200;i++){const q=pool[Math.floor(r()*pool.length)];if(!q.sand){q.sand=true;k--}}
     if(G.tiles.some(q=>q.sand)&&!store.get('seenSand',false)){store.set('seenSand',true);setTimeout(()=>say(s2('sandT')),900)}}
   G.tiles.forEach(q=>{q.state='board';const e=document.createElement('div');e.className='t';e.dataset.type=q.type;e.innerHTML=tileArt(ch,q.type)+(q.sand?'<i class="sd"></i>':'');if(q.sand)e.classList.add('sand');
     e.setAttribute('role','button');e.setAttribute('aria-label',q.hidden?'?':q.type<12?ch.names[lang][q.type]:q.type<24?ch.look[q.type-12]:ch.more[q.type-24]);e.addEventListener('pointerdown',ev=>{ev.preventDefault();tapTile(q)});q.el=e;frag.appendChild(e)});
-  B.replaceChildren(frag);
+  B.replaceChildren(frag);{const o=$('#stage>.sfx');o&&o.remove();$('#stage').insertAdjacentHTML('afterbegin',seasFX(16))}
   {const pl=PL(li),g=G,e0=$('#ldr');if(e0)e0.remove();B.style.visibility='';levelArt(g,()=>{if(pl)setTimeout(()=>{if(G===g&&!$('#ov').classList.contains('on'))say(pl.icon+' '+pl.name)},300)})}
-  const nf=FAILS[CI*100+li]||0;if(nf>=2&&!G.challenge){G.boost.back++;if(nf>=3)G.boost.hint++;setTimeout(()=>say(t('mercy')),600)}
+  const nf=FAILS[FK()+li]||0;if(nf>=2&&!G.challenge){G.boost.back++;if(nf>=3)G.boost.hint++;setTimeout(()=>say(t('mercy')),600)}
   $('#lvl').textContent=t('lvl')(glv(li));$('#chap').textContent=t('chap')(CI+1,ch.name[lang]);
-  layout();refresh();store.set('last',li);
+  layout();refresh();seasStart();store.set('last',li);
   if(li===0&&!store.get('seenHow',false)){store.set('seenHow',true);overlay(`<img class="diya" src="${A('img/match/diya_face.png')}" alt="" style="border-radius:50%;box-shadow:0 0 0 3px var(--gold)"><h2>${t('how')}</h2><p style="text-align:left">${t('start')}</p><div style="clear:both"></div><button class="go" onclick="closeOv()">${t('play')}</button>`)}
   else{}}
 function near(a,b){return Math.abs(a.x-b.x)<=2&&Math.abs(a.y-b.y)<=2}
@@ -1222,11 +1295,12 @@ function tapTile(q){ac();startMusic();if(!G||G.busy||G.over||q.state!=='board')r
   if(q.sand&&!blocked(q)){SFX.no();q.el.animate([{transform:'rotate(0)'},{transform:'rotate(-4deg)'},{transform:'rotate(4deg)'},{transform:'rotate(0)'}],{duration:220});say(s2('sandHint'));return}
   if(blocked(q)){SFX.no();q.el.animate([{transform:'translateX(0)'},{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'translateX(0)'}],{duration:180});return}
   if(G.tray.length>=SLOTS)return;
+  if(TR&&seasTap(q))return;
   clearHint();
   // insert next to same type (keeps the tray readable), else at the end
   let at=G.tray.length;for(let i=G.tray.length-1;i>=0;i--){if(G.tray[i].type===q.type){at=i+1;break}}
   G.tray.splice(at,0,q);q.state='tray';G.hist.push(q);SFX.tap(G.tray.length);vib(8);digAround(q);
-  q.el.classList.remove('lock','free');q.el.classList.add('fly');drawTray();refresh();
+  q.el.classList.remove('lock','free');q.el.classList.add('fly');drawTray();refresh();if(TR)seasMove();
   setTimeout(()=>{q.el.classList.remove('fly');checkMatch()},260)}
 function drawTray(){const tr=$('#tray');if(tr.children.length!==SLOTS){tr.innerHTML='';for(let i=0;i<SLOTS;i++){const s=document.createElement('div');s.className='slot';tr.appendChild(s)}}
   const hd=$('#held');hd.innerHTML='';if(G&&G.held.length){hd.style.display='flex';for(let i=0;i<3;i++){const s=document.createElement('div');{const w=tr.children[0].getBoundingClientRect().width;s.style.cssText=`width:${w}px;height:${(w*1.08).toFixed(1)}px;flex:none`};hd.appendChild(s)}}else hd.style.display='none';
@@ -1266,7 +1340,7 @@ function tapHeld(q){if(!G||G.busy||G.tray.length>=SLOTS)return;G.held=G.held.fil
 document.addEventListener('pointerdown',e=>{const el=e.target.closest('.t');if(!el||!G)return;const q=G.tiles.find(x=>x.el===el&&x.state==='held');if(q){e.preventDefault();tapHeld(q)}},true);
 function clearHint(){document.querySelectorAll('.t.hint').forEach(e=>e.classList.remove('hint'))}
 function hint(){if(!G||G.busy||!has('hint'))return;clearHint();
-  const free=G.tiles.filter(q=>q.state==='board'&&!blocked(q)&&!q.sand);const cnt={};G.tray.forEach(q=>cnt[q.type]=(cnt[q.type]||0)+1);
+  const free=G.tiles.filter(q=>q.state==='board'&&!blocked(q)&&!q.sand&&!q.gift&&q!==G.mq);const cnt={};G.tray.forEach(q=>cnt[q.type]=(cnt[q.type]||0)+1);
   // best: complete a pair in the tray; else a free type that has 3 free; else 2 free of a type in tray
   let pick=null;const byT={};free.forEach(q=>(byT[q.type]=byT[q.type]||[]).push(q));
   for(const ty in cnt){if(cnt[ty]===2&&byT[ty]){pick=byT[ty].slice(0,1);break}}
@@ -1274,7 +1348,7 @@ function hint(){if(!G||G.busy||!has('hint'))return;clearHint();
   if(!pick)for(const ty in byT){if(byT[ty].length>=3){pick=byT[ty].slice(0,3);break}}
   if(!pick){toast('🪔',900);say(t('noHint'));return}
   spend('hint');G.used++;pick.forEach(q=>q.el.classList.add('hint'));SFX.bell();say(t('hintGot'));refresh()}
-function fail(){G.over=true;SFX.no();vib([60,40,60]);if(!G.challenge){FAILS[CI*100+G.li]=(FAILS[CI*100+G.li]||0)+1;store.set('fails',FAILS)}
+function fail(){G.over=true;SFX.no();vib([60,40,60]);if(!G.challenge){FAILS[FK()+G.li]=(FAILS[FK()+G.li]||0)+1;store.set('fails',FAILS)}
   const canBack=has('back')>0,canBuy=!canBack&&bag.diya>=PRICE.back;
   overlay(`<h2>${t('full')}</h2><p>${t('fullP')}</p>${canBack?`<button class="go" id="ovBack">${t('useBack')}</button>`:canBuy?`<button class="go" id="ovBuy">⤴ ${t('buyAsk')(PRICE.back)}</button>`:''}<button class="go ${canBack||canBuy?'alt':''}" onclick="${G.challenge?'startChallenge()':`startLevel(${G.li})`}">${t('retry')}</button>`);
   if(canBack)$('#ovBack').onclick=takeBack;
@@ -1282,7 +1356,7 @@ function fail(){G.over=true;SFX.no();vib([60,40,60]);if(!G.challenge){FAILS[CI*1
 function win(){G.over=true;const el=(performance.now()-G.t0)/1000;let s=3;if(G.used>0)s--;if(el>lvc(G.li).par)s--;s=Math.max(1,s);
   if(G.challenge){const pz={diya:50,[['undo','back','hint'][dayNum()%3]]:1};give(pz);store.set('chDay',today());celebrate(true);
     overlay(`${cheerHTML()}<h2>⭐ ${t('chT')}</h2><div class="bigstars">★★★</div><div class="prize">${prizeText(pz)}</div><button class="go" onclick="showMap()">${t('map')}</button>`);return}
-  delete FAILS[CI*100+G.li];store.set('fails',FAILS);
+  delete FAILS[FK()+G.li];store.set('fails',FAILS);
   const wasFirst=!PG().stars[G.li];const gain=10+5*s+(wasFirst?10:0);earn(gain);
   let giftHtml='';if(wasFirst&&(G.li+1)%3===0){const k=['hint','back','undo'][((G.li+1)/3-1)%3];give({[k]:1});giftHtml=`<p class="muted">🎁 ${t('gift')} ${ICON[k]}×1<span class="gp"> · ${t('giftP')}</span></p>`}
   const st=PG().stars;const first=!st[G.li];st[G.li]=Math.max(st[G.li]||0,s);store.set('prog',prog);celebrate(G.li===LV.length-1||s===3&&first);
@@ -1304,8 +1378,8 @@ function cheerHTML(){const c=t('cheers');return `<div class="cheer"><img src="${
 function paintHTML(fresh){const st=PG().stars;const ch=CH[CI];return `<div class="paint"><img src="${A(ch.paint)}" onerror="this.onerror=null;this.src='${A(ch.paintFallback)}'" alt="${ch.art[lang]}"><div class="veil">${LV.map((_,i)=>`<span class="${st[i]&&i!==fresh?'lit':''}" data-i="${i}"></span>`).join('')}</div></div>`+
   (fresh>=0?`<img src="data:," style="display:none" onerror="setTimeout(()=>{const v=document.querySelector('.veil span[data-i=\\'${fresh}\\']');v&&v.classList.add('lit')},500)">`:'')}
 function showStory(i,thenLevel){const s=CH[CI].story[i];
-  overlay(`<img class="story" src="${A(s.img)}" onerror="this.onerror=null;this.src='${A(i===0?'img/diya_wave.png':CH[CI].paintFallback)}';this.style.objectFit='contain';this.style.background='#f6ebd3'" alt=""><p style="text-align:left;margin-top:10px">${s[lang]}</p>
-   ${thenLevel>=0?`<button class="go" onclick="startLevel(${thenLevel})">${t('play')}</button>`:(CH[CI+1]?`<p class="muted">${t('done')}</p><button class="go" onclick="setChap(${CI+1});showStory(0,0)">${t('chap')(CI+2,CH[CI+1].name[lang])} →</button>`:`<p class="muted">${t('done')} ${t('soon')}</p><button class="go" onclick="showMap()">${t('map')}</button>`)}`)}
+  overlay(`<img class="story" src="${A(s.img)}" onerror="this.onerror=null;this.src='${A(i===0?'img/diya_wave.png':CH[CI].paintFallback)}';this.style.objectFit='contain';this.style.background='#f6ebd3'" alt=""><p style="text-align:left;margin-top:10px">${TR&&i>0?tx('end')(CH[CI].name[lang]):s[lang]}</p>
+   ${thenLevel>=0?`<button class="go" onclick="startLevel(${thenLevel})">${t('play')}</button>`:(CH[CI+1]?`<p class="muted">${t('done')}</p><button class="go" onclick="setChap(${CI+1});${TR?'showPlace(0)':'showStory(0,0)'}">${t('chap')(CI+2,CH[CI+1].name[lang])} →</button>`:`<p class="muted">${tx('all')}</p><button class="go" onclick="trCard(${TR+1})">${trIc(TR+1)} ${trName(TR+1)} →</button><button class="go alt" onclick="showMap()">${t('map')}</button>`)}`)}
 function startJigsaw(after){const ch=CH[CI],P=12;let ord;
   do{ord=[...Array(P).keys()];for(let i=P-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ord[i],ord[j]]=[ord[j],ord[i]]}}while(ord.filter((v,i)=>v===i).length>1);
   let sel=-1,moves=0,img=ch.paint;
@@ -1314,7 +1388,7 @@ function startJigsaw(after){const ch=CH[CI],P=12;let ord;
   function draw(){const solved=ord.every((v,i)=>v===i);
     overlay(`<h2>${solved?t('puzDone'):t('puzT')}</h2><p class="muted">${solved?'':t('puzP')}</p><div class="jig ${solved?'done':''}">${ord.map((v,i)=>`<button data-i="${i}" class="${i===sel?'sel':''} ${v===i?'ok':''}" style="${cellBg(v)}" aria-label="piece ${v+1}"></button>`).join('')}</div><p class="muted">${t('moves')(moves)}</p>${solved?`<button class="go" id="jgo">${t('cont')}</button>`:''}`);
     document.querySelectorAll('.jig button').forEach(b=>b.onclick=()=>tapPiece(+b.dataset.i));
-    if(solved)$('#jgo').onclick=()=>{store.set('puzzled-'+CH[CI].key,true);after()}}
+    if(solved)$('#jgo').onclick=()=>{store.set('puzzled-'+pk(CI),true);after()}}
   function tapPiece(i){ac();if(ord.every((v,k)=>v===k))return;
     if(sel<0){if(ord[i]===i)return;sel=i;SFX.tap(2);draw();return}
     if(sel===i){sel=-1;draw();return}
@@ -1338,8 +1412,8 @@ function miniRoute(li){const a=PL(li),b=PL(li+1);if(!b)return '';
    <div class="mme"><img src="${A('img/match/diya_face.png')}" alt="Diya"></div></div>
    <div class="fact" style="text-align:left">${t('nextStop')} <b>${b.icon} ${b.name}</b><br><span style="font-size:14px">💡 ${b.fact}</span></div>`}
 function showPlace(i,rode){const st=PG().stars,pl=PL(i)||{icon:'',name:'',fact:''};const sto=CH[CI].story.find(x=>x.at===i);
-  const tale=i>0?rideOf(i-1):null;overlay(`<div class="ab"><div class="aw">${placeArt(i)}</div><span class="ap">${pl.icon}</span><div class="lvbadge">${t('lvl')(glv(i))}</div><img class="dw" src="${A('img/match/diya_face.png')}" alt="Diya"></div><h2>${pl.name}</h2>${rode&&tale?`<p class="ast">${esc(tale[0])}</p>`:''}${tale?`<p class="ast">${esc(tale[1])}</p>`:''}<p class="muted">${CH[CI].name[lang]} · ${s2('tilesN')(LV[i].n)}</p><div class="fact">💡 ${pl.fact}</div>${st[i]?`<div class="bigstars" style="font-size:30px">${'★'.repeat(st[i])}<span class="off">${'★'.repeat(3-st[i])}</span></div>`:''}
-   <div class="pb"><button class="go" onclick="${i===0&&!st[0]?'showStory(0,0)':sto&&!st[i]?`showStory(${CH[CI].story.indexOf(sto)},${i})`:`startLevel(${i})`}">${t('play')}</button><button class="go alt" onclick="showMap()">${t('map')}</button></div>${SB.visit[CH[CI].key]?`<button class="vis" onclick="grownUp(()=>openExt(SB.visit[CH[CI].key]))">🧳 ${s2('visit')}</button>`:''}`)}
+  const tale=TR?rideOf(i):i>0?rideOf(i-1):null;overlay(`<div class="ab"><div class="aw">${placeArt(i)}</div><span class="ap">${pl.icon}</span><div class="lvbadge">${t('lvl')(glv(i))}</div><img class="dw" src="${A('img/match/diya_face.png')}" alt="Diya"></div><h2>${pl.name}</h2>${rode&&tale&&tale[0]?`<p class="ast">${esc(tale[0])}</p>`:''}${tale?`<p class="ast">${esc(tale[1])}</p>`:''}<p class="muted">${CH[CI].name[lang]} · ${s2('tilesN')(lvc(i).n)}</p><div class="fact">💡 ${pl.fact}</div>${st[i]?`<div class="bigstars" style="font-size:30px">${'★'.repeat(st[i])}<span class="off">${'★'.repeat(3-st[i])}</span></div>`:''}
+   <div class="pb"><button class="go" onclick="${i===0&&!st[0]&&!TR?'showStory(0,0)':sto&&!st[i]&&!TR?`showStory(${CH[CI].story.indexOf(sto)},${i})`:`startLevel(${i})`}">${t('play')}</button><button class="go alt" onclick="showMap()">${t('map')}</button></div>${SB.visit[CH[CI].key]?`<button class="vis" onclick="grownUp(()=>openExt(SB.visit[CH[CI].key]))">🧳 ${s2('visit')}</button>`:''}`)}
 function scrollRoute(){const r=document.getElementById('route'),c=$('#card');if(!r||!c)return;const cur=r.querySelector('.stop.cur')||r.querySelector('.me');if(cur){c.scrollTop=Math.max(0,cur.offsetTop+r.offsetTop-c.clientHeight/2)}}
 function setLang(l){lang=l;store.set('lang',l);document.documentElement.lang=l;labels();showMap()}
 /* ================= World map (saga style): full-screen painted map, Diya and the player walk the path ================= */
@@ -1597,7 +1671,7 @@ function setZoom(z,fx,fy){if(!$('#wworld'))return;const fit=fitZoom();if(z<fit*.
 function glideZoom(to,cx,cy){const tp=$('#wtip');tp&&tp.classList.remove('on');const v=camView();if(cx==null){cx=CAM.x+v.w/2/CAM.z;cy=CAM.y+v.h*.55/CAM.z}camGlide(cx,cy,to,450)}
 function hideMap(){const w=$('#wmap');if(w)w.classList.remove('on')}
 function showIndia(o={}){const w=$('#windia'),sc=$('#wscroll');if(!w||!sc)return;const tp=$('#wtip');tp&&tp.classList.remove('on');
-  w.style.top=sc.offsetTop+'px';w.innerHTML=`<div class="wihd"><b>🚆 ${s2('indiaT')}</b><small>${s2('indiaS')}</small></div>${indiaSVG()}<button class="wiback" onclick="hideIndia(1)">‹ ${CH[CI].name[lang]}</button>`;
+  w.style.top=sc.offsetTop+'px';w.innerHTML=`<div class="wihd"><b>🚆 ${s2('indiaT')}</b><small>${s2('indiaS')}</small>${trBar()}</div>${indiaSVG()}<button class="wiback" onclick="hideIndia(1)">‹ ${CH[CI].name[lang]}</button>`;
   w.classList.remove('trav','leg');w.classList.add('on');$('#wmap').classList.add('ind');SFX.tap(4);
   const p=$('#iptrack'),I=GEO_IN.in,keys=CH.map(c=>c.key),tot=p.getTotalLength(),S=[];for(let l=0;l<=tot;l+=1){const q=p.getPointAtLength(l);S.push([l,q.x,q.y])}
   const at=k=>{const[c0,c1]=I.c[k];let b=0,bd=1e9;S.forEach(([l,x,y])=>{const d=(x-c0)**2+(y-c1)**2;if(d<bd){bd=d;b=l}});return b};
@@ -1642,7 +1716,7 @@ function showTrack(){const nm=NEXT_ST.name[lang]||NEXT_ST.name.en,last=CH[CH.len
    <div class="row2"><button class="go alt" onclick="startQuiz()">🧓 ${s2('quizT')}</button><button class="go alt" onclick="showBook()">📒 ${s2('book')}</button></div>
    <button class="go alt" onclick="clearInterval(window.__tlT);showMap()">${t('map')}</button>`);}
 
-function chapStamps(i){const k=CH[i].key,st=(prog[k]&&prog[k].stars)||[];return{st:st.reduce((a,b)=>a+(b||0),0),pl:st.filter(Boolean).length,f:[...FOUND].filter(x=>x.startsWith(k+':')).length,n:(CH[i].avail||44)+(XTRA[k]||[]).length}}
+function chapStamps(i){const k=CH[i].key,st=(prog[pk(i)]&&prog[pk(i)].stars)||[];return{st:st.reduce((a,b)=>a+(b||0),0),pl:st.filter(Boolean).length,f:[...FOUND].filter(x=>x.startsWith(k+':')).length,n:(CH[i].avail||44)+(XTRA[k]||[]).length}}
 function indiaCard(i){const w=$('#windia');if(!w)return;let c=$('#wicard');if(!c){c=document.createElement('div');c.id='wicard';c.className='wicard';w.appendChild(c)}
   const ch=CH[i],S=chapStamps(i);SFX.tap(3);
   c.innerHTML=`<button class="x" onclick="this.parentNode.remove()">✕</button><small>${i+1} · ${ch.art[lang]}</small><b style="color:${MAPCOL[ch.key]}">${ch.name[lang]}</b>
@@ -1657,7 +1731,7 @@ function setChapMap(i){if(i<0||i>=CH.length)return;CI=i;store.set('chap',i);cons
 function cycleLang(){const L=['en','hi','kn'];lang=L[(L.indexOf(lang)+1)%3];store.set('lang',lang);document.documentElement.lang=lang;labels();showMap()}
 function showPainting(){const st=PG().stars,ch=CH[CI];overlay(`<h2>${ch.art[lang]}</h2><p class="muted">${t('chap')(CI+1,ch.name[lang])}</p>${paintHTML(-1)}<p class="muted">${st.filter(Boolean).length} / ${LV.length}</p><button class="go alt" onclick="closeOv()">${s2('close')}</button>`)}
 
-function labels(){$('#lUndo').textContent=t('undo');$('#lBack').textContent=t('back');$('#lHint').textContent=t('hint');$('#ttl').textContent=t('title');if(G){$('#lvl').textContent=t('lvl')(G.li+1);refresh()}}
+function labels(){$('#lUndo').textContent=t('undo');$('#lBack').textContent=t('back');$('#lHint').textContent=t('hint');$('#ttl').textContent=t('title');if(G){$('#lvl').textContent=t('lvl')(glv(G.li));refresh()}}
 function overlay(h){const c=$('#card');c.className='card'+(/class="(story|pcard|colc|alive)/.test(h)?' sty':h.includes('class="wb"')?' winc':h.includes('class="ab"')?' pcd':'');c.scrollTop=0;c.innerHTML=h;$('#ov').classList.add('on')}
 function closeOv(){$('#ov').classList.remove('on')}
 let tt=null;function toast(s,ms=1100){const e=$('#toast');e.textContent=s;{const q=$('#stage').getBoundingClientRect();if(q.height)e.style.top=Math.round(q.top+Math.max(34,q.height*.17))+'px'}e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),ms)}
@@ -2553,7 +2627,7 @@ function whistle(){jHorn('t')}
 function jPark(i){const m=mapM(),v=$('#jv');if(!v)return;if(i>=m.legs.length){v.innerHTML='';__jv=null;return}const ty=m.legs[i];jVeh(ty);jPut(m.sl[i]+(ty==='t'?152:102),1,0,false)}
 function jDots(L){const m=mapM();let h='';for(let l=m.sl[0]+42;l<L-34;l+=26){const p=jAt(m,l);if(m.stops.every(q=>Math.hypot(q[0]-p.x,q[1]-p.y)>46))h+=`<u style="left:${p.x.toFixed(0)}px;top:${p.y.toFixed(0)}px"></u>`}
   m.legs.split('').forEach((c,i)=>{if((c==='f'||c==='p')&&m.sl[i+1]>L)for(let l=m.sl[i]+70;l<m.sl[i+1]-60;l+=22){const p=jAt(m,l);h+=`<u class="w" style="left:${p.x.toFixed(0)}px;top:${p.y.toFixed(0)}px"></u>`}});return h}
-function walkTo(a,b){const me_=$('#wme'),m=mapM();if(!me_)return;const tale=b===a+1?rideOf(a):null;$('#wmap').classList.add('riding');const ty=m.legs[Math.min(a,b)],L0=m.sl[a],L1=m.sl[b],d=L1>=L0?1:-1;SFX.tap(6);
+function walkTo(a,b){const me_=$('#wme'),m=mapM();if(!me_)return;const tale=b===a+1&&!TR?rideOf(a):null;$('#wmap').classList.add('riding');const ty=m.legs[Math.min(a,b)],L0=m.sl[a],L1=m.sl[b],d=L1>=L0?1:-1;SFX.tap(6);
   jVeh(ty);const lead=ty==='t'?152:102,S=L0+d*Math.min(lead,Math.abs(L1-L0)*.5),dur=Math.min(1150,500+Math.abs(L1-S)*3);jPut(S,d,0,false);jHorn(ty);me_.classList.remove('idle');me_.classList.add('going');camStop();const id=CAM.anim,v=camView(),p0=nodeXY(a),q0=jAt(m,S),bz=CAM.z;let t0=0,quick=false;const off=tapSkip(()=>$('#wme')===me_&&$('#wmap').classList.contains('on'),()=>{quick=true});
   requestAnimationFrame(function f(t){if(!$('#jv')||$('#wme')!==me_)return;if(!t0)t0=t;let el=t-t0;
     if(el<220&&!quick){const k=el/220;jMe(p0.x+(q0.x-p0.x)*k,p0.y-18+(q0.y-(ty==='p'?62:ty==='c'?58:46)-p0.y+18)*k-Math.sin(k*Math.PI)*46);return requestAnimationFrame(f)}
@@ -2576,14 +2650,14 @@ function showMap(opt={}){closeOv();const st=PG().stars,done=st.filter(Boolean).l
   const drift=[[1,.16,230,95,-10],[2,.40,190,120,-70],[3,.63,250,105,-45],[1,.84,200,130,-100]].map(([n,y,w,s,d])=>cl(n,0,Math.round(g.h*y),w,`animation-duration:${s}s;animation-delay:${d}s`)).join('');
   $('#wmap').innerHTML=`<div class="wtop" style="--c:${col}"><button class="ib" onclick="hideMap()" aria-label="${s2('close')}">✕</button>
      <button class="ib warr" ${CI>0?'':'disabled'} onclick="setChapMap(${CI-1})" aria-label="previous">‹</button>
-     <div class="wban"><small>${CI+1} · ${ch.art[lang]}</small><b style="font-size:${Math.max(.62,Math.min(1,15/[...ch.name[lang]].length)).toFixed(2)}em">${ch.name[lang]}</b></div>
+     <div class="wban"><small>${TR?trIc(TR)+' '+trName():(CI+1)+' · '+ch.art[lang]}</small><b style="font-size:${Math.max(.62,Math.min(1,15/[...ch.name[lang]].length)).toFixed(2)}em">${ch.name[lang]}</b></div>
      <button class="ib warr" ${nx&&(chapDone(CI)||TEST_OPEN_ALL)?'':'disabled'} onclick="setChapMap(${CI+1})" aria-label="next">›</button>
      <button class="ib" onclick="showShop()">🪙 ${bag.diya}</button></div>
-   <div class="wnext ${chapDone(CI)?'open':''}" style="--c:${col}" ${nx&&chapDone(CI)?`onclick="trainTo(${CI+1})"`:!nx?`onclick="showTrack()"`:''}>${nx?`${chapDone(CI)?'🎉':'🔒'} ${t('nextStop')} <b>${nx.name[lang]}</b>`:`🚧 ${t('nextStop')} <b>${NEXT_ST.name[lang]||NEXT_ST.name.en}</b>`}</div>
+   <div class="wnext ${chapDone(CI)?'open':''}" style="--c:${col}" ${nx&&chapDone(CI)?`onclick="trainTo(${CI+1})"`:!nx?`onclick="trCard(${TR+1})"`:''}>${nx?`${chapDone(CI)?'🎉':'🔒'} ${t('nextStop')} <b>${nx.name[lang]}</b>`:`${chapDone(CI)?trIc(TR+1):'🔒'} ${t('nextStop')} <b>${trName(TR+1)}</b>`}</div>
    ${locatorHTML(key)}<div class="windia" id="windia"></div><div class="wscroll" id="wscroll"><div class="wworld" id="wworld" style="width:${g.w}px;height:${g.h}px"><div class="jbg" style="background-image:url(${M.lq})">${bg}</div>
      <div class="jd" id="jd">${jDots(M.sl[at])}</div>${spots}${nodes}<div class="jv" id="jv"></div>${bank}${drift}
      <div class="jme idle" id="wme"><span><img src="${avSrc(m)}" alt=""></span></div>
-   </div></div>
+   </div>${seasFX(22)}</div>
    <div class="wside">
      <button onclick="mapZoom()" aria-label="zoom">🔍</button>
      <button onclick="showBook()" aria-label="${s2('book')}">📒</button>
@@ -2616,7 +2690,7 @@ CH.forEach(c=>{const a={ka:4,ga:4,gj:4,rj:5}[c.key];if(a)c.story[1].at=a});   //
 const JEMO={t:'🚂',a:'🛺',b:'🚌',j:'🚙',f:'⛴️',p:'✈️',c:'🐪'};
 const RTX={to:{en:x=>`Ride to ${x}`,hi:x=>`चलें: ${x}`,kn:x=>`ಹೊರಡೋಣ: ${x}`},skip:{en:'Skip ›',hi:'आगे बढ़ें ›',kn:'ಮುಂದೆ ›'}};
 const LX=()=>({en:0,hi:1,kn:2}[lang]||0);
-function rideOf(i){const r=(RIDE[CH[CI].key]||[])[i];return r?r[LX()]:null}   // i = stretch from stop i to i+1
+function rideOf(i){if(TR){const L=SEASN[SEA()].l,n=CI*11+i;return n%2?null:['',L[(n/2|0)%L.length][Li()]]}const r=(RIDE[CH[CI].key]||[])[i];return r?r[LX()]:null}   // i = stretch from stop i to i+1
 const shortPl=i=>{const p=PL(i);return p?p.name.split(' · ')[0]:''};
 /* the country going by: two drawn layers, in each state's own colours, moving at two speeds */
 const RLAND={ka:['#8fd3f0','#fff1c9','#7fb98a','#4f9a57','palm'],ga:['#7ecbf0','#ffe9c4','#6fb7a0','#3f9a62','palm'],mh:['#ffd49a','#fff0cf','#b58a78','#7f9a4e','hut'],dd:['#79c9ee','#ffe3b8','#5fb0c8','#4fa06a','palm'],gj:['#ffc58a','#ffeccb','#d9a37a','#c9a45c','acacia'],rj:['#ffb87a','#ffe6bd','#d98f62','#d3a052','cactus']};
@@ -2653,7 +2727,7 @@ setInterval(()=>{if(G&&!G.over)$('#hs').textContent=starsNow()},1000);
 setSound(soundOn);labels();
 // open: first visit → story card; returning → map
 saveBag();
-const c0=CI;checkInvite(()=>{if(!(PG().stars||[]).filter(Boolean).length){startLevel(0);TRIES[CI*100]--;store.set('seenHow',false);store.set('daily',{last:today(),streak:1});showStory(0,0)}else{startLevel(Math.min(store.get('last',0),LV.length-1));TRIES[CI*100+G.li]--;checkDaily(()=>showMap())}});
+const c0=CI;checkInvite(()=>{if(!TR&&!(PG().stars||[]).filter(Boolean).length){startLevel(0);TRIES[CI*100]--;store.set('seenHow',false);store.set('daily',{last:today(),streak:1});showStory(0,0)}else{startLevel(Math.min(TR?PG().stars.filter(Boolean).length:store.get('last',0),LV.length-1));TRIES[FK()+G.li]--;checkDaily(()=>{showMap();if(TR&&!CI&&!PG().stars.filter(Boolean).length)trCard(TR)})}});
 Promise.all([...new Set((G?G.tiles:[]).map(q=>q.type))].map(i=>pic(`img/match/${CH[c0].key}/tile_${String(i+1).padStart(2,'0')}.png`))).then(()=>preloadArt(c0)).then(()=>{if(CH[c0+1])setTimeout(()=>preloadArt(c0+1),1500)});
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
