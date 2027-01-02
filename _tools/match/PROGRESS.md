@@ -1,8 +1,9 @@
 # Match Journey build log (daily run)
 
 Game: match-journey/index.html (+ img/, sw.js). Live: worldofwondersstudio.com/match-journey/
-Order still to build: pb jk la hp uk up jh wb sk as ar nl mn mz tr ml cg mp tg an
-Playable: ka ga mh dd gj rj hr dl ch. Art ready but hidden: br od ap py tn kl ld (they stay hidden until every state before them on ROUTE is built).
+Order still to build: la hp uk up br jh wb sk as ar nl mn mz tr ml od cg mp tg ap py tn kl ld an
+**2 Jan 2027, evening: the texts of ALL these states are written and read twice, their maps and pictures are being made by the task "Upgrade the World of Wonders web games", which puts them live in batches. The daily run has nothing to write or draw: leave these states alone and only check that the live game opens.**
+Playable: ka ga mh dd gj rj hr dl ch pb jk. Art ready but hidden: br od ap py tn kl ld (they stay hidden until every state before them on ROUTE is built).
 
 ## Status by state
 | State | Text (facts, stops, 3 languages) | Art | Map (MAPL/GEO/map webp) | Wired into index.html | Tested | Live |
@@ -10,6 +11,8 @@ Playable: ka ga mh dd gj rj hr dl ch. Art ready but hidden: br od ap py tn kl ld
 | hr Haryana | DONE 1 Jan 2027 (wip/hr/content.py, 22 sources) | DONE 2 Jan 2027 | DONE 2 Jan 2027 | DONE 2 Jan 2027 | DONE 2 Jan 2027 | 2 Jan 2027 |
 | dl Delhi | DONE 2 Jan 2027 (wip/dl/content.py, 23 sources; map legs "abtatbataaa") | DONE 2 Jan 2027 | DONE 2 Jan 2027 | DONE 2 Jan 2027 | DONE 2 Jan 2027 | 2 Jan 2027 |
 | ch Chandigarh | DONE 2 Jan 2027 (wip/ch/content.py) | DONE 2 Jan 2027 | DONE 2 Jan 2027 | DONE 2 Jan 2027 | DONE 2 Jan 2027 | 2 Jan 2027 |
+| pb Punjab | DONE 2 Jan 2027 (wip/pb/content.json) | DONE | DONE | DONE | DONE | 2 Jan 2027 |
+| jk Jammu and Kashmir | DONE 2 Jan 2027 (wip/jk/content.json) | DONE | DONE | DONE | DONE | 2 Jan 2027 |
 
 ## Run log
 - 1 Jan 2027 (run 1): old build tools not on any branch (checked all 12 branches). Mapped the game's data (below).
