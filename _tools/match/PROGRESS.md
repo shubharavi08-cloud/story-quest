@@ -8,7 +8,7 @@ Playable: ka ga mh dd gj rj. Art ready but hidden: br od ap py tn kl ld (they st
 | State | Text (facts, stops, 3 languages) | Art | Map (MAPL/GEO/map webp) | Wired into index.html | Tested | Live |
 |---|---|---|---|---|---|---|
 | hr Haryana | DONE 1 Jan 2027 (wip/hr/content.py, 22 sources) | DONE 2 Jan 2027 | DONE 2 Jan 2027 | DONE 2 Jan 2027 | DONE 2 Jan 2027 | 2 Jan 2027 |
-| dl Delhi | DONE 2 Jan 2027 (wip/dl/content.py, 23 sources; map legs planned "abtatbataaa") | NOT STARTED | NOT STARTED | tested on a copy after hr: JS parses, page loads, no errors | - | no |
+| dl Delhi | DONE 2 Jan 2027 (wip/dl/content.py, 23 sources; map legs "abtatbataaa") | DONE 2 Jan 2027 | DONE 2 Jan 2027 | DONE 2 Jan 2027 | DONE 2 Jan 2027 | 2 Jan 2027 |
 
 ## Run log
 - 1 Jan 2027 (run 1): old build tools not on any branch (checked all 12 branches). Mapped the game's data (below).
@@ -34,10 +34,15 @@ Playable: ka ga mh dd gj rj. Art ready but hidden: br od ap py tn kl ld (they st
 - Text, art (44 tiles, 6 stickers, painting, 3 stories, colouring page), painted map and India picture (`india7.webp`) are in the game. Do not redo them. There is no alive.mp4 for Haryana, so its CH entry has no `video`.
 - Art was made in Gemini in her Chrome by the games-upgrade task, the map in Blender; scripts are kept in that task's project folder (`work/haryana`).
 - The last story line of a state that is last for now must not name the next state (Haryana's Delhi line was taken out of the live text; it is still in wip/hr/content.json for when Delhi is added).
-- Delhi: text done, art and map not made yet.
+
+## Delhi is LIVE (2 Jan 2027, levels 85 to 96)
+- Text, art (44 tiles, 6 stickers, painting, 3 stories, colouring page), painted map and India picture (`india8.webp`) are in the game. Do not redo them. No alive.mp4, so its CH entry has no `video`.
+- Scripts are kept in the games-upgrade task's project folder (`work/delhi`). Delhi's place cards show tile pictures (`DLP` in index.html).
+- Haryana's last story names Delhi again. Delhi's last story must not name Chandigarh until Chandigarh is added (the line is in wip/dl/content.json).
+- Next state: Chandigarh, nothing written yet.
 
 ## Next run
-(Haryana art is finished, so skip step 1 for it; the next art is Delhi.)
+(Haryana and Delhi are finished, so skip step 1; go on with step 2, Chandigarh's text.)
 0. Canva full-size works only if media.canva.com is allowed (her Settings > Capabilities) or from her Mac. Gemini in her Chrome is still plan A.
 1. If Chrome is available: make Haryana art in Gemini with `art_style_prompt` (wip/hr/content.py): 36 tiles (names+look+first 12 of more, 512px PNG, transparent or plain bg like rj), painting.jpg, story_1..3.jpg, colour.png (line art), save under _tools/match/wip/hr/ until complete.
 2. If not: write Chandigarh (ch) text the same way (copy dl/content.py layout; dl story 3 already points to Chandigarh).
