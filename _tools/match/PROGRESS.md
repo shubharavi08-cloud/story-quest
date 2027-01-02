@@ -8,6 +8,7 @@ Playable: ka ga mh dd gj rj. Art ready but hidden: br od ap py tn kl ld (they st
 | State | Text (facts, stops, 3 languages) | Art | Map (MAPL/GEO/map webp) | Wired into index.html | Tested | Live |
 |---|---|---|---|---|---|---|
 | hr Haryana | DONE 1 Jan 2027 (wip/hr/content.py, 22 sources) | NOT STARTED (needs Gemini in her Chrome) | NOT STARTED | script ready, tested on a copy only | - | no |
+| dl Delhi | DONE 2 Jan 2027 (wip/dl/content.py, 23 sources; map legs planned "abtatbataaa") | NOT STARTED | NOT STARTED | tested on a copy after hr: JS parses, page loads, no errors | - | no |
 
 ## Run log
 - 1 Jan 2027 (run 1): old build tools not on any branch (checked all 12 branches). Mapped the game's data (below).
@@ -17,9 +18,18 @@ Playable: ka ga mh dd gj rj. Art ready but hidden: br od ap py tn kl ld (they st
   BLOCKED on art: this scheduled task runs in the cloud with no access to her Mac/Chrome, so Gemini can't be used.
   Fix: open the task in the Claude desktop app on her Mac and turn on "Require this computer". Added to PA needs.
 
+- 2 Jan 2027 (run 2): still no Chrome in this cloud run (art blocked, same reason; already in PA needs, no new message sent).
+  Wrote Delhi text: craft = Zardozi embroidery; 12 tiles + 12 look-alikes + 20 more, 44 facts, 3 stories, 12 stops, 6 stickers, 11 ride beats.
+  Tested integrate_text.py with hr then dl on a copy: JS OK, loads with no errors, live file untouched.
+  Tested Canva (approved backup) from the cloud: generate-image works (Murrah buffalo test, media MAHfeK4JOS4), but the
+  cloud only gets a 200px preview; full-size download (media.canva.com) is blocked by this session's network. So Canva
+  from the cloud is NOT good enough for painting/story art (1600x900); tiles would be soft. Used 1 generate + 1 upscale.
+  Test run tip: serve with `python3 -m http.server` from repo root; file:// load hangs in headless Chromium.
+
 ## Next run
+0. Canva full-size works only if media.canva.com is allowed (her Settings > Capabilities) or from her Mac. Gemini in her Chrome is still plan A.
 1. If Chrome is available: make Haryana art in Gemini with `art_style_prompt` (wip/hr/content.py): 36 tiles (names+look+first 12 of more, 512px PNG, transparent or plain bg like rj), painting.jpg, story_1..3.jpg, colour.png (line art), save under _tools/match/wip/hr/ until complete.
-2. If not: write Delhi (dl) text the same way (copy hr/content.py layout).
+2. If not: write Chandigarh (ch) text the same way (copy dl/content.py layout; dl story 3 already points to Chandigarh).
 3. Reverse-engineer the map data (MAPL = path pts, 12 stops, legs string of vehicles t/j/b/c/a/f/p, slots+items, lq = low-res webp data URI; GEO = size; map/<key>_c0-3, _l0-1, _r0-1 webp) and write _tools/match/make_map.py.
 
 ## Where each part lives in index.html (per state key)
