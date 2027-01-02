@@ -1,0 +1,953 @@
+{
+ "key": "od",
+ "name": {
+  "en": "Odisha",
+  "hi": "ओडिशा",
+  "kn": "ಒಡಿಶಾ"
+ },
+ "art": {
+  "en": "Pattachitra painting",
+  "hi": "पट्टचित्र",
+  "kn": "ಪಟ್ಟಚಿತ್ರ"
+ },
+ "art_style_prompt": "Odisha Pattachitra painting on polished cloth: fine black brush outlines, flat natural colours in vermilion red, golden yellow, conch-shell white, indigo blue and lamp black, temple towers, chariots, peacocks, flowering trees and sailing boats, thick floral borders all around; real, bright and detailed; no text",
+ "legs": "bjaajbbatft",
+ "tiles": [
+  "🛕",
+  "☸️",
+  "💃",
+  "🍮",
+  "🥻",
+  "🦚",
+  "☂️",
+  "🐢",
+  "🐬",
+  "📜",
+  "🐎",
+  "🍚"
+ ],
+ "names": {
+  "en": [
+   "Jagannath chariot",
+   "Konark wheel",
+   "Odissi dancer",
+   "Rasagola bowl",
+   "Sambalpuri saree",
+   "Silver peacock",
+   "Pipili umbrella",
+   "Olive ridley turtle",
+   "Chilika dolphin",
+   "Palm-leaf book",
+   "Dhokra horse",
+   "Pakhala bowl"
+  ],
+  "hi": [
+   "जगन्नाथ रथ",
+   "कोणार्क चक्र",
+   "ओडिसी नर्तकी",
+   "रसगोले की कटोरी",
+   "संबलपुरी साड़ी",
+   "चाँदी का मोर",
+   "पिपली की छतरी",
+   "ऑलिव रिडली कछुआ",
+   "चिलिका डॉल्फ़िन",
+   "ताड़पत्र की पोथी",
+   "ढोकरा घोड़ा",
+   "पखाल की कटोरी"
+  ],
+  "kn": [
+   "ಜಗನ್ನಾಥನ ರಥ",
+   "ಕೊನಾರ್ಕ್ ಚಕ್ರ",
+   "ಒಡಿಸ್ಸಿ ನರ್ತಕಿ",
+   "ರಸಗುಲ್ಲ ಬಟ್ಟಲು",
+   "ಸಂಬಲ್ಪುರಿ ಸೀರೆ",
+   "ಬೆಳ್ಳಿ ನವಿಲು",
+   "ಪಿಪಿಲಿ ಕೊಡೆ",
+   "ಆಲಿವ್ ರಿಡ್ಲಿ ಆಮೆ",
+   "ಚಿಲಿಕಾ ಡಾಲ್ಫಿನ್",
+   "ತಾಳೆಗರಿ ಪುಸ್ತಕ",
+   "ಢೋಕ್ರಾ ಕುದುರೆ",
+   "ಪಖಾಳ ಬಟ್ಟಲು"
+  ]
+ },
+ "look": [
+  "Balabhadra chariot",
+  "Chariot wheel",
+  "Gotipua dancer",
+  "Chhena poda",
+  "Bomkai saree",
+  "Ganjam brass fish",
+  "Pipili lantern",
+  "Baby turtle",
+  "Smooth-coated otter",
+  "Pattachitra",
+  "Dhokra elephant",
+  "Dalma bowl"
+ ],
+ "look_hi": [
+  "बलभद्र रथ",
+  "रथ का पहिया",
+  "गोटिपुआ नर्तक",
+  "छेना पोड़ा",
+  "बोमकाई साड़ी",
+  "गंजाम की पीतल मछली",
+  "पिपली की लालटेन",
+  "कछुए का बच्चा",
+  "ऊदबिलाव",
+  "पट्टचित्र",
+  "ढोकरा हाथी",
+  "दालमा की कटोरी"
+ ],
+ "look_kn": [
+  "ಬಲಭದ್ರನ ರಥ",
+  "ರಥದ ಗಾಲಿ",
+  "ಗೋಟಿಪುವ ನರ್ತಕ",
+  "ಛೇನಾ ಪೋಡ",
+  "ಬೊಮ್ಕಾಯಿ ಸೀರೆ",
+  "ಗಂಜಾಮ್ ಹಿತ್ತಾಳೆ ಮೀನು",
+  "ಪಿಪಿಲಿ ಲಾಂದ್ರ",
+  "ಆಮೆಯ ಮರಿ",
+  "ನೀರುನಾಯಿ",
+  "ಪಟ್ಟಚಿತ್ರ",
+  "ಢೋಕ್ರಾ ಆನೆ",
+  "ದಾಲ್ಮಾ ಬಟ್ಟಲು"
+ ],
+ "more": [
+  "Chhena jhili",
+  "Rasabali",
+  "Manda pitha",
+  "Enduri pitha",
+  "Dahibara aludum",
+  "Kewda flower",
+  "Ashoka flowers",
+  "Sabai grass basket",
+  "Ganjapa cards",
+  "Boita toy boat",
+  "Conch shell",
+  "Mardala drum",
+  "Kapdaganda shawl",
+  "Flamingo",
+  "Black tiger",
+  "Horseshoe crab",
+  "Lingaraj Temple",
+  "Dhauli rock elephant",
+  "Mukteswar arch",
+  "Ratnagiri doorway"
+ ],
+ "more_hi": [
+  "छेना झिली",
+  "रसाबली",
+  "मंडा पीठा",
+  "एंडुरी पीठा",
+  "दहीबड़ा आलूदम",
+  "केवड़े का फूल",
+  "अशोक के फूल",
+  "सबई घास की टोकरी",
+  "गंजपा के पत्ते",
+  "बोइता खिलौना नाव",
+  "शंख",
+  "मर्दल ढोल",
+  "कपड़ागंडा शॉल",
+  "राजहंस (फ़्लेमिंगो)",
+  "काला बाघ",
+  "नाल केकड़ा",
+  "लिंगराज मंदिर",
+  "धौली का हाथी",
+  "मुक्तेश्वर तोरण",
+  "रत्नागिरि का द्वार"
+ ],
+ "more_kn": [
+  "ಛೇನಾ ಝಿಲಿ",
+  "ರಸಾಬಲಿ",
+  "ಮಂಡಾ ಪಿಠಾ",
+  "ಎಂಡುರಿ ಪಿಠಾ",
+  "ದಹಿಬರಾ ಆಲೂದಮ್",
+  "ಕೇದಗೆ ಹೂವು",
+  "ಅಶೋಕ ಹೂಗಳು",
+  "ಸಬಾಯಿ ಹುಲ್ಲಿನ ಬುಟ್ಟಿ",
+  "ಗಂಜಪಾ ಇಸ್ಪೀಟು",
+  "ಬೋಯಿತಾ ಆಟಿಕೆ ದೋಣಿ",
+  "ಶಂಖ",
+  "ಮರ್ದಲ",
+  "ಕಪಡಗಂಡಾ ಶಾಲು",
+  "ರಾಜಹಂಸ",
+  "ಕಪ್ಪು ಹುಲಿ",
+  "ಲಾಳದ ಏಡಿ",
+  "ಲಿಂಗರಾಜ ದೇವಾಲಯ",
+  "ಧೌಲಿಯ ಕಲ್ಲಾನೆ",
+  "ಮುಕ್ತೇಶ್ವರ ತೋರಣ",
+  "ರತ್ನಗಿರಿಯ ಬಾಗಿಲು"
+ ],
+ "story": [
+  {
+   "img": "img/match/od/story_1.jpg",
+   "en": "Ajji's map glows beside the blue sea of Odisha. In the village of Raghurajpur, every wall is a picture. An old painter with a white beard sits on a mat, bending over a painted cloth. Diya sits down and forgets to blink. \"My red is a stone, my white is a shell and my black is lamp soot,\" says the painter.",
+   "hi": "अज्जी का नक्शा ओडिशा के नीले समुद्र के पास चमका। रघुराजपुर गाँव में हर दीवार एक चित्र है। सफ़ेद दाढ़ी वाले एक बूढ़े चित्रकार चटाई पर बैठे, कपड़े पर झुककर चित्र बना रहे हैं। दीया पास बैठ जाती है और पलक झपकाना भूल जाती है। \"मेरा लाल रंग पत्थर है, सफ़ेद शंख है और काला दीये की कालिख,\" चित्रकार कहते हैं।",
+   "kn": "ಅಜ್ಜಿಯ ನಕ್ಷೆ ಒಡಿಶಾದ ನೀಲಿ ಸಮುದ್ರದ ಪಕ್ಕ ಹೊಳೆಯಿತು. ರಘುರಾಜಪುರ ಹಳ್ಳಿಯಲ್ಲಿ ಪ್ರತಿ ಗೋಡೆಯೂ ಒಂದು ಚಿತ್ರ. ಬಿಳಿ ಗಡ್ಡದ ವಯಸ್ಸಾದ ಚಿತ್ರಕಾರರು ಚಾಪೆಯ ಮೇಲೆ ಕೂತು, ಬಟ್ಟೆಯ ಮೇಲೆ ಬಾಗಿ ಚಿತ್ರ ಬಿಡಿಸುತ್ತಿದ್ದಾರೆ. ಪಕ್ಕದಲ್ಲಿ ಕೂತ ದಿಯಾ ಕಣ್ಣು ಮಿಟುಕಿಸುವುದನ್ನೇ ಮರೆಯುತ್ತಾಳೆ. \"ನನ್ನ ಕೆಂಪು ಒಂದು ಕಲ್ಲು, ಬಿಳಿ ಒಂದು ಶಂಖ, ಕಪ್ಪು ದೀಪದ ಮಸಿ,\" ಅನ್ನುತ್ತಾರೆ ಅವರು."
+  },
+  {
+   "img": "img/match/od/story_2.jpg",
+   "at": 6,
+   "en": "It is Rath Yatra in Puri! Petals rain down and the drums go dham, dham, dham. Diya grabs the thick rope with hundreds of others and pulls. At first, the huge red and yellow chariot of Lord Jagannath does not move. Then, slowly, its wheels begin to turn. \"When everyone pulls together, the chariot moves,\" laughs the drummer.",
+   "hi": "पुरी में रथ यात्रा है! फूलों की पंखुड़ियाँ बरस रही हैं और ढोल धम-धम बज रहे हैं। दीया सैकड़ों लोगों के साथ मोटी रस्सी पकड़कर खींचती है। पहले तो भगवान जगन्नाथ का विशाल लाल-पीला रथ हिलता ही नहीं। फिर धीरे-धीरे उसके पहिए घूमने लगते हैं। \"सब मिलकर खींचें, तभी रथ चलता है,\" ढोल वाले हँसकर कहते हैं।",
+   "kn": "ಪುರಿಯಲ್ಲಿ ರಥಯಾತ್ರೆ! ಹೂವಿನ ದಳಗಳ ಮಳೆ, ಧಂ ಧಂ ಡೋಲಿನ ಸದ್ದು. ದಿಯಾ ನೂರಾರು ಜನರ ಜೊತೆ ದಪ್ಪ ಹಗ್ಗ ಹಿಡಿದು ಎಳೆಯುತ್ತಾಳೆ. ಜಗನ್ನಾಥನ ದೊಡ್ಡ ಕೆಂಪು ಹಳದಿ ರಥ ಮೊದಲು ಅಲುಗುವುದೇ ಇಲ್ಲ. ಆಮೇಲೆ ಮೆಲ್ಲಮೆಲ್ಲಗೆ ಗಾಲಿಗಳು ಉರುಳತೊಡಗುತ್ತವೆ. \"ಎಲ್ಲರೂ ಸೇರಿ ಎಳೆದರೆ ಮಾತ್ರ ರಥ ಸಾಗುತ್ತದೆ,\" ಎಂದು ಡೋಲು ಬಾರಿಸುವವರು ನಗುತ್ತಾರೆ."
+  },
+  {
+   "img": "img/match/od/story_3.jpg",
+   "at": 12,
+   "en": "Sunset on Puri beach. Ajji has come to see what Diya has painted. Together they hold it up: three tall chariots in Pattachitra red and gold, drawn with a brush as thin as an eyelash. \"You have pulled them all the way here!\" laughs Ajji. The picture is complete. Ajji's map lights up again, to the west, over hills and rice fields: Chhattisgarh.",
+   "hi": "पुरी के तट पर सूरज डूब रहा है। अज्जी दीया का बनाया चित्र देखने आई हैं। दोनों मिलकर उसे उठाती हैं: पट्टचित्र के लाल और सुनहरे रंगों में तीन ऊँचे रथ, पलक के बाल जितनी महीन कूची से बने। \"तू तो इन्हें खींचकर यहाँ तक ले आई!\" अज्जी हँसती हैं। चित्र पूरा हुआ। अज्जी का नक्शा फिर जगमगाया, पश्चिम में, पहाड़ियों और धान के खेतों पर: छत्तीसगढ़।",
+   "kn": "ಪುರಿಯ ಕಡಲತೀರದಲ್ಲಿ ಸೂರ್ಯ ಮುಳುಗುತ್ತಿದ್ದಾನೆ. ದಿಯಾ ಬಿಡಿಸಿದ ಚಿತ್ರ ನೋಡಲು ಅಜ್ಜಿ ಬಂದಿದ್ದಾರೆ. ಇಬ್ಬರೂ ಸೇರಿ ಅದನ್ನು ಎತ್ತಿ ಹಿಡಿಯುತ್ತಾರೆ: ಪಟ್ಟಚಿತ್ರದ ಕೆಂಪು, ಹೊಂಬಣ್ಣಗಳಲ್ಲಿ ಮೂರು ಎತ್ತರದ ರಥಗಳು, ರೆಪ್ಪೆಗೂದಲಿನಷ್ಟು ಸಣ್ಣ ಕುಂಚದಿಂದ ಬಿಡಿಸಿದ್ದು. \"ರಥಗಳನ್ನು ಇಲ್ಲಿಯವರೆಗೂ ಎಳೆದು ತಂದೆಯಲ್ಲೇ!\" ಎಂದು ಅಜ್ಜಿ ನಗುತ್ತಾರೆ. ಚಿತ್ರ ಪೂರ್ಣವಾಯಿತು. ಅಜ್ಜಿಯ ನಕ್ಷೆ ಮತ್ತೆ ಬೆಳಗಿತು, ಪಶ್ಚಿಮಕ್ಕೆ, ಬೆಟ್ಟಗಳು, ಭತ್ತದ ಗದ್ದೆಗಳ ಮೇಲೆ: ಛತ್ತೀಸ್‌ಗಢ."
+  }
+ ],
+ "places": [
+  [
+   "🛕",
+   "Puri",
+   "पुरी",
+   "ಪುರಿ",
+   "At Rath Yatra in Puri, thousands of people pull three giant wooden chariots from the Jagannath Temple down the wide Grand Road.",
+   "पुरी की रथ यात्रा में हज़ारों लोग जगन्नाथ मंदिर से लकड़ी के तीन विशाल रथ चौड़ी मुख्य सड़क पर खींचते हैं।",
+   "ಪುರಿಯ ರಥಯಾತ್ರೆಯಲ್ಲಿ ಸಾವಿರಾರು ಜನ ಜಗನ್ನಾಥ ದೇವಾಲಯದಿಂದ ಮೂರು ದೊಡ್ಡ ಮರದ ರಥಗಳನ್ನು ಅಗಲವಾದ ಬೀದಿಯಲ್ಲಿ ಎಳೆದೊಯ್ಯುತ್ತಾರೆ."
+  ],
+  [
+   "☸️",
+   "Konark",
+   "कोणार्क",
+   "ಕೊನಾರ್ಕ್",
+   "The Sun Temple was built around 1250 like a giant stone chariot, with 24 carved wheels and seven horses. It is a World Heritage Site.",
+   "सूर्य मंदिर लगभग 1250 में पत्थर के विशाल रथ जैसा बनाया गया, 24 नक्काशीदार पहियों और सात घोड़ों के साथ। यह विश्व धरोहर है।",
+   "ಸೂರ್ಯ ದೇವಾಲಯವನ್ನು ಸುಮಾರು 1250ರಲ್ಲಿ ದೊಡ್ಡ ಕಲ್ಲಿನ ರಥದಂತೆ ಕಟ್ಟಿದರು; ಕೆತ್ತನೆಯ 24 ಗಾಲಿಗಳು, ಏಳು ಕುದುರೆಗಳು. ಇದು ವಿಶ್ವ ಪರಂಪರೆಯ ತಾಣ."
+  ],
+  [
+   "🎨",
+   "Raghurajpur",
+   "रघुराजपुर",
+   "ರಘುರಾಜಪುರ",
+   "More than 120 houses stand in this village, and almost every family paints, carves or makes toys. Even the outside walls are covered in pictures.",
+   "इस गाँव में 120 से ज़्यादा घर हैं, और लगभग हर परिवार चित्र, नक्काशी या खिलौने बनाता है। घरों की बाहरी दीवारें भी चित्रों से भरी हैं।",
+   "ಈ ಹಳ್ಳಿಯಲ್ಲಿ 120ಕ್ಕೂ ಹೆಚ್ಚು ಮನೆಗಳಿವೆ; ಹೆಚ್ಚುಕಡಿಮೆ ಪ್ರತಿ ಮನೆಯವರೂ ಚಿತ್ರ, ಕೆತ್ತನೆ ಅಥವಾ ಆಟಿಕೆ ಮಾಡುತ್ತಾರೆ. ಹೊರಗೋಡೆಗಳ ತುಂಬವೂ ಚಿತ್ರಗಳೇ."
+  ],
+  [
+   "🛕",
+   "Bhubaneswar",
+   "भुवनेश्वर",
+   "ಭುವನೇಶ್ವರ",
+   "Bhubaneswar is called the Temple City. Hundreds of old stone temples stand here, and the great Lingaraj tower rises above them all.",
+   "भुवनेश्वर को मंदिरों का शहर कहते हैं। यहाँ सैकड़ों पुराने पत्थर के मंदिर हैं, और सबसे ऊपर लिंगराज का शिखर उठता है।",
+   "ಭುವನೇಶ್ವರಕ್ಕೆ ದೇವಾಲಯಗಳ ನಗರ ಎಂದು ಹೆಸರು. ಇಲ್ಲಿ ನೂರಾರು ಹಳೆಯ ಕಲ್ಲಿನ ದೇವಾಲಯಗಳಿವೆ; ಎಲ್ಲಕ್ಕಿಂತ ಎತ್ತರಕ್ಕೆ ಲಿಂಗರಾಜ ಗೋಪುರ ನಿಂತಿದೆ."
+  ],
+  [
+   "🍮",
+   "Pahala",
+   "पहाला",
+   "ಪಹಾಲಾ",
+   "Pahala sits beside the highway between Bhubaneswar and Cuttack. Row after row of sweet shops here sell soft, warm rasagola.",
+   "पहाला भुवनेश्वर और कटक के बीच बड़ी सड़क के किनारे है। यहाँ मिठाई की दुकानों की क़तारें नरम, गरम रसगोले बेचती हैं।",
+   "ಭುವನೇಶ್ವರ, ಕಟಕ್ ನಡುವಿನ ಹೆದ್ದಾರಿಯ ಪಕ್ಕದಲ್ಲಿ ಪಹಾಲಾ ಇದೆ. ಇಲ್ಲಿ ಸಾಲುಸಾಲು ಸಿಹಿ ಅಂಗಡಿಗಳಲ್ಲಿ ಮೆತ್ತನೆಯ, ಬೆಚ್ಚನೆಯ ರಸಗುಲ್ಲ ಸಿಗುತ್ತದೆ."
+  ],
+  [
+   "🐢",
+   "Gahirmatha",
+   "गहिरमाथा",
+   "ಗಹಿರ್‌ಮಾಥಾ",
+   "Lakhs of olive ridley turtles swim here and come ashore together to lay their eggs. It is one of the largest turtle nesting beaches in the world.",
+   "लाखों ऑलिव रिडली कछुए यहाँ तैरकर आते हैं और एक साथ तट पर अंडे देते हैं। यह दुनिया के सबसे बड़े कछुआ तटों में से एक है।",
+   "ಲಕ್ಷಾಂತರ ಆಲಿವ್ ರಿಡ್ಲಿ ಆಮೆಗಳು ಈಜಿ ಬಂದು ಒಟ್ಟಿಗೆ ಈ ಮರಳಿನಲ್ಲಿ ಮೊಟ್ಟೆ ಇಡುತ್ತವೆ. ಆಮೆಗಳು ಮೊಟ್ಟೆ ಇಡುವ ಜಗತ್ತಿನ ಅತಿ ದೊಡ್ಡ ಕಡಲತೀರಗಳಲ್ಲಿ ಇದೂ ಒಂದು."
+  ],
+  [
+   "🦚",
+   "Cuttack",
+   "कटक",
+   "ಕಟಕ್",
+   "Cuttack's silversmiths twist wire as thin as thread into shining lace. In November its Bali Jatra fair remembers sailors who crossed the sea to Bali.",
+   "कटक के सुनार धागे जैसे महीन चाँदी के तार से चमकती जाली बनाते हैं। नवंबर में यहाँ का बाली जात्रा मेला समुद्र पार बाली जाने वाले नाविकों को याद करता है।",
+   "ಕಟಕ್‌ನ ಅಕ್ಕಸಾಲಿಗರು ದಾರದಷ್ಟು ಸಣ್ಣ ಬೆಳ್ಳಿ ತಂತಿಯಿಂದ ಹೊಳೆಯುವ ಜಾಲರಿ ಹೆಣೆಯುತ್ತಾರೆ. ನವೆಂಬರ್‌ನ ಬಾಲಿ ಜಾತ್ರೆ ಕಡಲು ದಾಟಿ ಬಾಲಿಗೆ ಹೋಗುತ್ತಿದ್ದ ನಾವಿಕರ ನೆನಪು."
+  ],
+  [
+   "🗿",
+   "Udayagiri Caves",
+   "उदयगिरि गुफाएँ",
+   "ಉದಯಗಿರಿ ಗುಹೆಗಳು",
+   "King Kharavela had these caves cut for Jain monks more than 2,000 years ago. The Queen's Cave has two floors full of carved dancers and animals.",
+   "राजा खारवेल ने 2,000 साल से भी पहले जैन मुनियों के लिए ये गुफाएँ कटवाईं। रानी गुफा की दो मंज़िलें नाचते लोगों और जानवरों की नक्काशी से भरी हैं।",
+   "2,000 ವರ್ಷಗಳಿಗೂ ಹಿಂದೆ ರಾಜ ಖಾರವೇಲ ಜೈನ ಮುನಿಗಳಿಗಾಗಿ ಈ ಗುಹೆಗಳನ್ನು ಕೊರೆಸಿದರು. ಎರಡಂತಸ್ತಿನ ರಾಣಿ ಗುಹೆಯ ತುಂಬ ಕುಣಿಯುವವರು, ಪ್ರಾಣಿಗಳ ಕೆತ್ತನೆಗಳಿವೆ."
+  ],
+  [
+   "☂️",
+   "Pipili",
+   "पिपली",
+   "ಪಿಪಿಲಿ",
+   "The whole main street of Pipili glows with cloth umbrellas and lanterns. Families here have stitched canopies for the Puri chariots for generations.",
+   "पिपली की पूरी सड़क कपड़े की छतरियों और लालटेनों से चमकती है। यहाँ के परिवार पीढ़ियों से पुरी के रथों के चँदोवे सिलते आए हैं।",
+   "ಪಿಪಿಲಿಯ ಇಡೀ ಬೀದಿ ಬಟ್ಟೆಯ ಕೊಡೆ, ಲಾಂದ್ರಗಳಿಂದ ಝಗಮಗಿಸುತ್ತದೆ. ಇಲ್ಲಿನ ಮನೆತನಗಳು ತಲೆಮಾರುಗಳಿಂದ ಪುರಿಯ ರಥಗಳಿಗೆ ಮೇಲ್ಕಟ್ಟು ಹೊಲಿಯುತ್ತಾ ಬಂದಿವೆ."
+  ],
+  [
+   "🐬",
+   "Chilika Lake",
+   "चिलिका झील",
+   "ಚಿಲಿಕಾ ಸರೋವರ",
+   "Chilika is India's largest lagoon, where river water and sea water mix. Shy dolphins live here all year, and in winter lakhs of birds fly in.",
+   "चिलिका भारत की सबसे बड़ी लैगून झील है, जहाँ नदी और समुद्र का पानी मिलता है। शर्मीली डॉल्फ़िन यहाँ साल भर रहती हैं, और सर्दियों में लाखों पक्षी आते हैं।",
+   "ಚಿಲಿಕಾ ಭಾರತದ ಅತಿ ದೊಡ್ಡ ಹಿನ್ನೀರ ಸರೋವರ; ಇಲ್ಲಿ ನದಿ ನೀರು, ಸಮುದ್ರದ ನೀರು ಬೆರೆಯುತ್ತವೆ. ನಾಚಿಕೆಯ ಡಾಲ್ಫಿನ್‌ಗಳು ವರ್ಷವಿಡೀ ಇರುತ್ತವೆ; ಚಳಿಗಾಲದಲ್ಲಿ ಲಕ್ಷಾಂತರ ಹಕ್ಕಿಗಳು ಬರುತ್ತವೆ."
+  ],
+  [
+   "🧁",
+   "Nayagarh",
+   "नयागढ़",
+   "ನಯಾಗಢ",
+   "A sweet maker of this district left sweet cheese in a warm oven, and a brown, smoky cake was born. Now all Odisha loves chhena poda.",
+   "इस ज़िले के एक हलवाई ने मीठा छेना गरम भट्ठी में छोड़ दिया, और एक भूरा, सोंधा केक बन गया। आज पूरे ओडिशा को छेना पोड़ा पसंद है।",
+   "ಈ ಜಿಲ್ಲೆಯ ಮಿಠಾಯಿ ಮಾಡುವವರೊಬ್ಬರು ಸಿಹಿ ಛೇನಾವನ್ನು ಬಿಸಿ ಒಲೆಯಲ್ಲಿ ಬಿಟ್ಟರು; ಕಂದು ಬಣ್ಣದ ಘಮಘಮ ಕೇಕು ಹುಟ್ಟಿತು. ಈಗ ಇಡೀ ಒಡಿಶಾಕ್ಕೆ ಛೇನಾ ಪೋಡ ಇಷ್ಟ."
+  ],
+  [
+   "🥻",
+   "Sambalpur",
+   "संबलपुर",
+   "ಸಂಬಲ್ಪುರ",
+   "Around Sambalpur, weavers tie and dye the threads before they weave. Conch shells, wheels and flowers appear on the saree as if by magic.",
+   "संबलपुर के आसपास बुनकर बुनने से पहले ही धागों को बाँधकर रँगते हैं। साड़ी पर शंख, चक्र और फूल जादू की तरह उभर आते हैं।",
+   "ಸಂಬಲ್ಪುರದ ಸುತ್ತಮುತ್ತ ನೇಕಾರರು ನೇಯುವ ಮೊದಲೇ ನೂಲನ್ನು ಕಟ್ಟಿ ಬಣ್ಣ ಹಾಕುತ್ತಾರೆ. ಸೀರೆಯ ಮೇಲೆ ಶಂಖ, ಚಕ್ರ, ಹೂವು ಮಾಯದಂತೆ ಮೂಡುತ್ತವೆ."
+  ]
+ ],
+ "ploc": [
+  [
+   19.805,
+   85.818
+  ],
+  [
+   19.8875,
+   86.0947
+  ],
+  [
+   19.885,
+   85.83
+  ],
+  [
+   20.238,
+   85.834
+  ],
+  [
+   20.345,
+   85.88
+  ],
+  [
+   20.71,
+   87.05
+  ],
+  [
+   20.46,
+   85.88
+  ],
+  [
+   20.263,
+   85.785
+  ],
+  [
+   20.115,
+   85.83
+  ],
+  [
+   19.72,
+   85.32
+  ],
+  [
+   20.13,
+   85.1
+  ],
+  [
+   21.47,
+   83.97
+  ]
+ ],
+ "xtra": [
+  {
+   "ty": 100,
+   "la": 21.8333,
+   "lo": 86.3333,
+   "n": [
+    "Similipal Forest",
+    "सिमिलिपाल जंगल",
+    "ಸಿಮಿಲಿಪಾಲ್ ಕಾಡು"
+   ],
+   "f": [
+    "Similipal takes its name from the red silk cotton trees that bloom here. Barehipani Falls drops 217 metres, and some of the tigers look almost black.",
+    "सिमिलिपाल का नाम यहाँ खिलने वाले लाल सेमल के पेड़ों से आया है। बरेहिपानी झरना 217 मीटर नीचे गिरता है, और यहाँ के कुछ बाघ लगभग काले दिखते हैं।",
+    "ಇಲ್ಲಿ ಹೂಬಿಡುವ ಕೆಂಪು ಬೂರುಗದ ಮರಗಳಿಂದ ಸಿಮಿಲಿಪಾಲ್ ಎಂಬ ಹೆಸರು ಬಂದಿದೆ. ಬರೇಹಿಪಾನಿ ಜಲಪಾತ 217 ಮೀಟರ್ ಧುಮುಕುತ್ತದೆ; ಇಲ್ಲಿನ ಕೆಲವು ಹುಲಿಗಳು ಹೆಚ್ಚುಕಡಿಮೆ ಕಪ್ಪಗೆ ಕಾಣುತ್ತವೆ."
+   ]
+  },
+  {
+   "ty": 101,
+   "la": 20.73,
+   "lo": 86.87,
+   "n": [
+    "Bhitarkanika",
+    "भितरकनिका",
+    "ಭಿತರ್‌ಕನಿಕಾ"
+   ],
+   "f": [
+    "Boats glide through quiet creeks in one of India's largest mangrove forests. More than 1,800 saltwater crocodiles live here, so keep your hands inside!",
+    "भारत के सबसे बड़े मैंग्रोव जंगलों में से एक की शांत खाड़ियों में नावें चलती हैं। यहाँ 1,800 से ज़्यादा खारे पानी के मगरमच्छ रहते हैं, इसलिए हाथ नाव के अंदर रखो!",
+    "ಭಾರತದ ಅತಿ ದೊಡ್ಡ ಕಾಂಡ್ಲಾ ಕಾಡುಗಳಲ್ಲಿ ಒಂದಾದ ಇಲ್ಲಿ ದೋಣಿಗಳು ಸದ್ದಿಲ್ಲದ ತೊರೆಗಳಲ್ಲಿ ಸಾಗುತ್ತವೆ. 1,800ಕ್ಕೂ ಹೆಚ್ಚು ಉಪ್ಪುನೀರಿನ ಮೊಸಳೆಗಳಿವೆ; ಕೈ ದೋಣಿಯೊಳಗೇ ಇರಲಿ!"
+   ]
+  },
+  {
+   "ty": 102,
+   "la": 21.57,
+   "lo": 83.87,
+   "n": [
+    "Hirakud Dam",
+    "हीराकुड बाँध",
+    "ಹಿರಾಕುಡ್ ಅಣೆಕಟ್ಟು"
+   ],
+   "f": [
+    "This dam across the Mahanadi opened in 1957. With its long earthen walls it stretches for about 25 kilometres, one of the longest in the world.",
+    "महानदी पर बना यह बाँध 1957 में खुला। मिट्टी की लंबी दीवारों के साथ यह लगभग 25 किलोमीटर तक फैला है, दुनिया के सबसे लंबे बाँधों में से एक।",
+    "ಮಹಾನದಿಗೆ ಕಟ್ಟಿದ ಈ ಅಣೆಕಟ್ಟು 1957ರಲ್ಲಿ ತೆರೆಯಿತು. ಮಣ್ಣಿನ ಉದ್ದನೆಯ ಏರಿಗಳೂ ಸೇರಿ ಸುಮಾರು 25 ಕಿಲೋಮೀಟರ್ ಚಾಚಿದೆ; ಜಗತ್ತಿನ ಅತಿ ಉದ್ದದ ಅಣೆಕಟ್ಟುಗಳಲ್ಲಿ ಒಂದು."
+   ]
+  },
+  {
+   "ty": 103,
+   "la": 21.47,
+   "lo": 87.02,
+   "n": [
+    "Chandipur Beach",
+    "चांदीपुर तट",
+    "ಚಾಂದೀಪುರ ಕಡಲತೀರ"
+   ],
+   "f": [
+    "The sea plays hide and seek at Chandipur! At low tide it goes back up to 5 kilometres, and you can walk where the waves were.",
+    "चांदीपुर में समुद्र लुका-छिपी खेलता है! भाटे के समय वह 5 किलोमीटर तक पीछे हट जाता है, और जहाँ लहरें थीं वहाँ तुम चल सकते हो।",
+    "ಚಾಂದೀಪುರದಲ್ಲಿ ಸಮುದ್ರ ಕಣ್ಣಾಮುಚ್ಚಾಲೆ ಆಡುತ್ತದೆ! ಇಳಿತದ ಹೊತ್ತಿಗೆ 5 ಕಿಲೋಮೀಟರ್‌ವರೆಗೂ ಹಿಂದೆ ಸರಿಯುತ್ತದೆ; ಅಲೆಗಳಿದ್ದ ಜಾಗದಲ್ಲೇ ನಡೆದಾಡಬಹುದು."
+   ]
+  },
+  {
+   "ty": 104,
+   "la": 20.5401,
+   "lo": 84.8316,
+   "n": [
+    "Satkosia Gorge",
+    "सतकोसिया घाटी",
+    "ಸತ್ಕೋಸಿಯಾ ಕಮರಿ"
+   ],
+   "f": [
+    "The wide Mahanadi squeezes between forested hills here for 22 kilometres. Gharials and mugger crocodiles sun themselves on the sandbanks.",
+    "यहाँ चौड़ी महानदी 22 किलोमीटर तक जंगली पहाड़ियों के बीच सिमटकर बहती है। रेत के टीलों पर घड़ियाल और मगर धूप सेंकते हैं।",
+    "ಇಲ್ಲಿ ಅಗಲವಾದ ಮಹಾನದಿ 22 ಕಿಲೋಮೀಟರ್ ದೂರ ಕಾಡಿನ ಬೆಟ್ಟಗಳ ನಡುವೆ ನುಸುಳಿ ಹರಿಯುತ್ತದೆ. ಮರಳ ದಿಣ್ಣೆಗಳ ಮೇಲೆ ಘರಿಯಾಲ್, ಮೊಸಳೆಗಳು ಬಿಸಿಲು ಕಾಯುತ್ತವೆ."
+   ]
+  },
+  {
+   "ty": 105,
+   "la": 18.6756,
+   "lo": 82.9817,
+   "n": [
+    "Deomali Hill",
+    "देवमाली पहाड़ी",
+    "ದೇವಮಾಲಿ ಬೆಟ್ಟ"
+   ],
+   "f": [
+    "Deomali in Koraput is the highest peak in Odisha, 1,672 metres tall. In the early morning you can stand here and look down on the clouds.",
+    "कोरापुट की देवमाली 1,672 मीटर ऊँची, ओडिशा की सबसे ऊँची चोटी है। सुबह-सुबह यहाँ खड़े होकर बादलों को नीचे देख सकते हो।",
+    "ಕೋರಾಪುಟ್‌ನ ದೇವಮಾಲಿ ಒಡಿಶಾದ ಅತಿ ಎತ್ತರದ ಶಿಖರ, 1,672 ಮೀಟರ್. ಮುಂಜಾನೆ ಇಲ್ಲಿ ನಿಂತರೆ ಮೋಡಗಳು ಕಾಲ ಕೆಳಗೆ ಕಾಣುತ್ತವೆ."
+   ]
+  }
+ ],
+ "visit": "https://odishatourism.gov.in",
+ "spec": [
+  [
+   0,
+   19.81,
+   85.822
+  ],
+  [
+   1,
+   19.8875,
+   86.0947
+  ],
+  [
+   2,
+   20.255,
+   85.84
+  ],
+  [
+   3,
+   20.345,
+   85.88
+  ],
+  [
+   4,
+   21.33,
+   83.62
+  ],
+  [
+   5,
+   20.46,
+   85.88
+  ],
+  [
+   6,
+   20.115,
+   85.83
+  ],
+  [
+   7,
+   19.37,
+   85.06
+  ],
+  [
+   8,
+   19.66,
+   85.45
+  ],
+  [
+   9,
+   19.885,
+   85.83
+  ],
+  [
+   10,
+   20.66,
+   85.6
+  ],
+  [
+   11,
+   19.31,
+   84.79
+  ]
+ ],
+ "peek": {
+  "en": "A stone wheel that tells the time, a beach where lakhs of turtles land, and three giant chariots",
+  "hi": "समय बताने वाला पत्थर का पहिया, लाखों कछुओं वाला तट, और तीन विशाल रथ",
+  "kn": "ಸಮಯ ಹೇಳುವ ಕಲ್ಲಿನ ಗಾಲಿ, ಲಕ್ಷಾಂತರ ಆಮೆಗಳು ಬರುವ ಕಡಲತೀರ, ಮೂರು ದೊಡ್ಡ ರಥಗಳು"
+ },
+ "mapcol": "#9c3a22",
+ "landc": [
+  "#dcebaa",
+  "#a8c66d"
+ ],
+ "rland": [
+  "#8fd0ea",
+  "#fdeecb",
+  "#8dbb62",
+  "#4f8a3a",
+  "palm"
+ ],
+ "colpal": [
+  "#c1121f",
+  "#f4b400",
+  "#0b6e4f",
+  "#1d3557",
+  "#e76f51",
+  "#6a1b9a",
+  "#fbe7a1",
+  "#8d5524",
+  "#2a9d8f",
+  "#f28482",
+  "#222",
+  "#fff"
+ ],
+ "ground": {
+  "g": [
+   "#2f7a3a",
+   "#6aa84f",
+   "#b4d57c"
+  ],
+  "soil": "#d98f5c",
+  "f": [
+   "#a9cf57",
+   "#e3cf5e",
+   "#7db54b",
+   "#cfe08a"
+  ],
+  "trees": "palm broad bamboo",
+  "hill": "#7f9a5a",
+  "wall": [
+   "#c96f45",
+   "#f2e3c4",
+   "#e0a368"
+  ],
+  "roof": [
+   "#a9472b",
+   "#b98b4e"
+  ],
+  "kind": "coast"
+ },
+ "fact": [
+  [
+   "Lord Jagannath's chariot is red and yellow and rolls on 16 wheels. Carpenters build all three chariots anew every single year.",
+   "भगवान जगन्नाथ का रथ लाल-पीला है और 16 पहियों पर चलता है। बढ़ई हर साल तीनों रथ नए सिरे से बनाते हैं।",
+   "ಜಗನ್ನಾಥನ ರಥ ಕೆಂಪು, ಹಳದಿ; ಅದಕ್ಕೆ 16 ಗಾಲಿಗಳು. ಬಡಗಿಗಳು ಪ್ರತಿ ವರ್ಷ ಮೂರೂ ರಥಗಳನ್ನು ಹೊಸದಾಗಿ ಕಟ್ಟುತ್ತಾರೆ."
+  ],
+  [
+   "Each stone wheel at Konark is much taller than a grown-up. Its spokes work like a sundial: the shadow tells the time!",
+   "कोणार्क का हर पत्थर का पहिया बड़ों से भी बहुत ऊँचा है। इसकी तीलियाँ धूपघड़ी का काम करती हैं: छाया समय बताती है!",
+   "ಕೊನಾರ್ಕ್‌ನ ಪ್ರತಿ ಕಲ್ಲಿನ ಗಾಲಿ ದೊಡ್ಡವರಿಗಿಂತಲೂ ಎಷ್ಟೋ ಎತ್ತರ. ಅದರ ಕಡ್ಡಿಗಳು ಬಿಸಿಲು ಗಡಿಯಾರದಂತೆ: ನೆರಳು ನೋಡಿ ಸಮಯ ಹೇಳಬಹುದು!"
+  ],
+  [
+   "Odissi was born in Odisha's temples. In its favourite pose the body bends in three places, like a gentle letter S.",
+   "ओडिसी का जन्म ओडिशा के मंदिरों में हुआ। इसकी सबसे प्यारी मुद्रा त्रिभंग है, जिसमें शरीर तीन जगह से हल्का मुड़ता है।",
+   "ಒಡಿಸ್ಸಿ ಹುಟ್ಟಿದ್ದು ಒಡಿಶಾದ ದೇವಾಲಯಗಳಲ್ಲಿ. ಅದರ ಅತಿ ಚೆಂದದ ಭಂಗಿ ತ್ರಿಭಂಗಿ; ದೇಹ ಮೂರು ಕಡೆ ಮೆಲ್ಲಗೆ ಬಾಗುತ್ತದೆ."
+  ],
+  [
+   "Odisha's rasagola is soft, juicy and a little brown. It got its own GI tag in 2019.",
+   "ओडिशा का रसगोला नरम, रसीला और हल्का भूरा होता है। 2019 में इसे अपना जीआई टैग मिला।",
+   "ಒಡಿಶಾದ ರಸಗುಲ್ಲ ಮೆತ್ತಗೆ, ರಸಭರಿತ, ಸ್ವಲ್ಪ ಕಂದು ಬಣ್ಣ. 2019ರಲ್ಲಿ ಅದಕ್ಕೆ ತನ್ನದೇ ಜಿಐ ಗುರುತು ಸಿಕ್ಕಿತು."
+  ],
+  [
+   "In a Sambalpuri saree the pattern is the same on both sides, because the threads themselves are coloured.",
+   "संबलपुरी साड़ी में दोनों तरफ़ एक जैसा डिज़ाइन होता है, क्योंकि धागे ही रँगे हुए होते हैं।",
+   "ಸಂಬಲ್ಪುರಿ ಸೀರೆಯ ಎರಡೂ ಬದಿಯಲ್ಲಿ ಒಂದೇ ವಿನ್ಯಾಸ; ಏಕೆಂದರೆ ಬಣ್ಣ ಇರುವುದು ನೂಲಿನಲ್ಲೇ."
+  ],
+  [
+   "Cuttack's silver craft is called Tarakasi. Artists bend hair-thin silver wire into peacocks, flowers and even little chariots.",
+   "कटक की चाँदी की कला तारकशी कहलाती है। कलाकार बाल जैसे महीन तार से मोर, फूल और छोटे रथ तक बनाते हैं।",
+   "ಕಟಕ್‌ನ ಬೆಳ್ಳಿ ಕಲೆಯ ಹೆಸರು ತಾರಕಸಿ. ಕಲಾವಿದರು ಕೂದಲಿನಷ್ಟು ಸಣ್ಣ ತಂತಿ ಬಾಗಿಸಿ ನವಿಲು, ಹೂವು, ಪುಟ್ಟ ರಥವನ್ನೂ ಮಾಡುತ್ತಾರೆ."
+  ],
+  [
+   "Pipili artists cut bright cloth into flowers, birds and elephants, and stitch them on umbrellas. This is called applique.",
+   "पिपली के कलाकार रंगीन कपड़े से फूल, चिड़िया और हाथी काटकर छतरियों पर सिलते हैं। इसे एप्लिक कहते हैं।",
+   "ಪಿಪಿಲಿಯ ಕಲಾವಿದರು ಬಣ್ಣದ ಬಟ್ಟೆಯಲ್ಲಿ ಹೂವು, ಹಕ್ಕಿ, ಆನೆ ಕತ್ತರಿಸಿ ಕೊಡೆಯ ಮೇಲೆ ಹೊಲಿಯುತ್ತಾರೆ. ಇದಕ್ಕೆ ಅಪ್ಲಿಕ್ ಕೆಲಸ ಎನ್ನುತ್ತಾರೆ."
+  ],
+  [
+   "A mother olive ridley digs a hole in the sand and lays 100 or more eggs. Then she goes straight back to the sea.",
+   "माँ ऑलिव रिडली रेत में गड्ढा खोदकर 100 या उससे भी ज़्यादा अंडे देती है। फिर सीधे समुद्र में लौट जाती है।",
+   "ತಾಯಿ ಆಮೆ ಮರಳಿನಲ್ಲಿ ಗುಂಡಿ ತೋಡಿ ನೂರಕ್ಕೂ ಹೆಚ್ಚು ಮೊಟ್ಟೆ ಇಡುತ್ತದೆ. ಆಮೇಲೆ ಸೀದಾ ಸಮುದ್ರಕ್ಕೆ ಮರಳುತ್ತದೆ."
+  ],
+  [
+   "The Irrawaddy dolphins of Chilika have round faces and no beak. They look as if they are always smiling.",
+   "चिलिका की इरावदी डॉल्फ़िन का चेहरा गोल होता है, चोंच नहीं होती। लगता है जैसे वे हमेशा मुस्कुरा रही हों।",
+   "ಚಿಲಿಕಾದ ಇರಾವಡಿ ಡಾಲ್ಫಿನ್‌ಗಳಿಗೆ ದುಂಡು ಮುಖ, ಕೊಕ್ಕಿಲ್ಲ. ಯಾವಾಗಲೂ ನಗುತ್ತಿರುವಂತೆ ಕಾಣುತ್ತವೆ."
+  ],
+  [
+   "Long ago, books in Odisha were written on palm leaves. An iron pen scratched the letters, and soot made them black.",
+   "पुराने समय में ओडिशा में किताबें ताड़ के पत्तों पर लिखी जाती थीं। लोहे की क़लम अक्षर खुरचती थी और कालिख उन्हें काला करती थी।",
+   "ಹಿಂದೆ ಒಡಿಶಾದಲ್ಲಿ ತಾಳೆಗರಿಯ ಮೇಲೆ ಪುಸ್ತಕ ಬರೆಯುತ್ತಿದ್ದರು. ಕಬ್ಬಿಣದ ಕಂಟದಿಂದ ಅಕ್ಷರ ಕೊರೆದು, ಮಸಿ ತಿಕ್ಕಿ ಕಪ್ಪು ಮಾಡುತ್ತಿದ್ದರು."
+  ],
+  [
+   "A dhokra horse is first made of wax thread. Clay covers it, the wax melts away, and hot brass takes its place.",
+   "ढोकरा घोड़ा पहले मोम के धागों से बनता है। उस पर मिट्टी चढ़ती है, मोम पिघल जाता है और उसकी जगह गरम पीतल ले लेता है।",
+   "ಢೋಕ್ರಾ ಕುದುರೆಯನ್ನು ಮೊದಲು ಮೇಣದ ಎಳೆಗಳಿಂದ ಮಾಡುತ್ತಾರೆ. ಅದಕ್ಕೆ ಮಣ್ಣು ಮೆತ್ತಿ ಕಾಯಿಸಿದರೆ ಮೇಣ ಕರಗಿ, ಆ ಜಾಗಕ್ಕೆ ಕಾದ ಹಿತ್ತಾಳೆ ಸೇರುತ್ತದೆ."
+  ],
+  [
+   "Pakhala is cooked rice soaked in water, cool and a little sour. Odisha celebrates Pakhala Day on 20 March.",
+   "पखाल पानी में भिगोया हुआ भात है, ठंडा और हल्का खट्टा। ओडिशा 20 मार्च को पखाल दिवस मनाता है।",
+   "ಪಖಾಳ ಅಂದರೆ ನೀರಿನಲ್ಲಿ ನೆನೆಸಿದ ಅನ್ನ; ತಂಪು, ಸ್ವಲ್ಪ ಹುಳಿ. ಮಾರ್ಚ್ 20 ಒಡಿಶಾದಲ್ಲಿ ಪಖಾಳ ದಿನ."
+  ],
+  [
+   "Balabhadra's chariot is red and blue-green. It has 14 wheels, two fewer than his brother Jagannath's.",
+   "बलभद्र का रथ लाल और नीला-हरा है। इसमें 14 पहिए हैं, भाई जगन्नाथ के रथ से दो कम।",
+   "ಬಲಭದ್ರನ ರಥ ಕೆಂಪು ಮತ್ತು ನೀಲಿ ಹಸಿರು. ಅದಕ್ಕೆ 14 ಗಾಲಿಗಳು; ತಮ್ಮ ಜಗನ್ನಾಥನ ರಥಕ್ಕಿಂತ ಎರಡು ಕಡಿಮೆ."
+  ],
+  [
+   "The three Puri chariots need 42 big wooden wheels: 16, 14 and 12. Each one is painted by hand.",
+   "पुरी के तीनों रथों को लकड़ी के 42 बड़े पहिए चाहिए: 16, 14 और 12। हर पहिया हाथ से रँगा जाता है।",
+   "ಪುರಿಯ ಮೂರು ರಥಗಳಿಗೆ ಒಟ್ಟು 42 ದೊಡ್ಡ ಮರದ ಗಾಲಿಗಳು ಬೇಕು: 16, 14, 12. ಪ್ರತಿಯೊಂದಕ್ಕೂ ಕೈಯಲ್ಲೇ ಬಣ್ಣ ಬಳಿಯುತ್ತಾರೆ."
+  ],
+  [
+   "Gotipua means single boy. Boys dressed in silk dance and bend into towers and arches. Raghurajpur is famous for them.",
+   "गोटिपुआ यानी एक लड़का। रेशमी कपड़े पहने लड़के नाचते हुए शरीर को मोड़कर मीनार और मेहराब बना देते हैं। रघुराजपुर इसके लिए मशहूर है।",
+   "ಗೋಟಿಪುವ ಅಂದರೆ ಒಬ್ಬ ಹುಡುಗ. ರೇಷ್ಮೆ ಉಟ್ಟ ಹುಡುಗರು ಕುಣಿಯುತ್ತಾ ಮೈ ಬಾಗಿಸಿ ಗೋಪುರ, ಕಮಾನುಗಳಂತೆ ನಿಲ್ಲುತ್ತಾರೆ. ಇದಕ್ಕೆ ರಘುರಾಜಪುರ ಹೆಸರುವಾಸಿ."
+  ],
+  [
+   "Chhena poda means burnt cheese. Fresh chhena and sugar are baked for hours until the outside turns dark caramel.",
+   "छेना पोड़ा यानी जला हुआ छेना। ताज़े छेने और चीनी को घंटों सेंकते हैं, जब तक ऊपर गहरा भूरा न हो जाए।",
+   "ಛೇನಾ ಪೋಡ ಅಂದರೆ ಸುಟ್ಟ ಛೇನಾ. ತಾಜಾ ಛೇನಾ, ಸಕ್ಕರೆಯನ್ನು ಹೊರಗೆ ಗಾಢ ಕಂದು ಬಣ್ಣ ಬರುವವರೆಗೆ ಗಂಟೆಗಟ್ಟಲೆ ಬೇಯಿಸುತ್ತಾರೆ."
+  ],
+  [
+   "Bomkai sarees have bold borders with fish, temples and flowers woven in by hand, one thread at a time.",
+   "बोमकाई साड़ी के चटक किनारों पर मछली, मंदिर और फूल हाथ से, एक-एक धागा करके बुने जाते हैं।",
+   "ಬೊಮ್ಕಾಯಿ ಸೀರೆಯ ದಟ್ಟ ಅಂಚಿನಲ್ಲಿ ಮೀನು, ಗೋಪುರ, ಹೂವುಗಳನ್ನು ಕೈಯಲ್ಲೇ ಒಂದೊಂದೇ ಎಳೆ ಸೇರಿಸಿ ನೇಯುತ್ತಾರೆ."
+  ],
+  [
+   "This brass fish from Belaguntha wriggles in your hand! It is made of many small rings threaded together like scales.",
+   "बेलागुंठा की यह पीतल की मछली हाथ में सचमुच लहराती है! यह शल्कों जैसे बहुत-से छोटे छल्लों को पिरोकर बनती है।",
+   "ಬೆಳಗುಂಠದ ಈ ಹಿತ್ತಾಳೆ ಮೀನು ಕೈಯಲ್ಲಿ ಹಿಡಿದರೆ ಬಳುಕುತ್ತದೆ! ಪುಟ್ಟ ಪುಟ್ಟ ಬಳೆಗಳನ್ನು ಹುರುಪೆಯಂತೆ ಪೋಣಿಸಿ ಮಾಡಿದ್ದು."
+  ],
+  [
+   "Put a lamp inside a Pipili lantern, and the little cut flowers throw coloured light all over the room.",
+   "पिपली की लालटेन में दीया रखो, तो कपड़े के छोटे फूल पूरे कमरे में रंगीन रोशनी बिखेर देते हैं।",
+   "ಪಿಪಿಲಿ ಲಾಂದ್ರದೊಳಗೆ ದೀಪ ಇಟ್ಟರೆ, ಬಟ್ಟೆಯ ಪುಟ್ಟ ಹೂಗಳು ಕೋಣೆಯ ತುಂಬ ಬಣ್ಣದ ಬೆಳಕು ಚೆಲ್ಲುತ್ತವೆ."
+  ],
+  [
+   "Baby turtles hatch after about 50 days and run to the sea. Villagers and forest guards help them get there safely.",
+   "कछुए के बच्चे लगभग 50 दिन में अंडे से निकलकर समुद्र की ओर दौड़ते हैं। गाँव वाले और वनरक्षक उन्हें सही-सलामत पहुँचने में मदद करते हैं।",
+   "ಸುಮಾರು 50 ದಿನಕ್ಕೆ ಮರಿಗಳು ಮೊಟ್ಟೆಯೊಡೆದು ಸಮುದ್ರದತ್ತ ಓಡುತ್ತವೆ. ಹಳ್ಳಿಗರು, ಅರಣ್ಯ ಕಾವಲುಗಾರರು ಅವು ಕ್ಷೇಮವಾಗಿ ತಲುಪಲು ನೆರವಾಗುತ್ತಾರೆ."
+  ],
+  [
+   "Otters live in the marshes of Chilika too. They swim, slide and play in families, and squeak to each other.",
+   "ऊदबिलाव भी चिलिका के दलदल में रहते हैं। वे परिवार के साथ तैरते, फिसलते, खेलते हैं और चीं-चीं करके बातें करते हैं।",
+   "ಚಿಲಿಕಾದ ಜೌಗಿನಲ್ಲಿ ನೀರುನಾಯಿಗಳೂ ಇವೆ. ಸಂಸಾರ ಸಮೇತ ಈಜುತ್ತಾ, ಜಾರುತ್ತಾ ಆಡುತ್ತವೆ; ಚೀಂ ಚೀಂ ಎಂದು ಮಾತಾಡಿಕೊಳ್ಳುತ್ತವೆ."
+  ],
+  [
+   "Patta means cloth and chitra means picture. The cloth is coated with chalk and tamarind-seed gum, then rubbed smooth with stones.",
+   "पट्ट यानी कपड़ा, चित्र यानी तस्वीर। कपड़े पर खड़िया और इमली के बीज का गोंद लगाकर उसे पत्थर से घिसकर चिकना करते हैं।",
+   "ಪಟ್ಟ ಅಂದರೆ ಬಟ್ಟೆ. ಅದಕ್ಕೆ ಸೀಮೆಸುಣ್ಣ, ಹುಣಸೆ ಬೀಜದ ಅಂಟು ಹಚ್ಚಿ, ಕಲ್ಲಿನಿಂದ ಉಜ್ಜಿ ನುಣುಪು ಮಾಡಿ ಚಿತ್ರ ಬಿಡಿಸುತ್ತಾರೆ."
+  ],
+  [
+   "Every dhokra elephant is the only one of its kind. Its clay mould is broken to take it out.",
+   "हर ढोकरा हाथी अपने जैसा अकेला होता है। उसे निकालने के लिए मिट्टी का साँचा तोड़ना पड़ता है।",
+   "ಒಂದು ಢೋಕ್ರಾ ಆನೆಯಂಥದ್ದೇ ಇನ್ನೊಂದಿಲ್ಲ. ಅದನ್ನು ಹೊರತೆಗೆಯಲು ಮಣ್ಣಿನ ಅಚ್ಚನ್ನು ಒಡೆಯಲೇಬೇಕು."
+  ],
+  [
+   "Dalma is dal cooked with pumpkin, raw banana, brinjal and papaya, and finished with roasted cumin. It is a whole meal in a bowl.",
+   "दालमा में दाल कद्दू, कच्चे केले, बैंगन और पपीते के साथ पकती है, ऊपर से भुना जीरा। एक कटोरी में पूरा खाना।",
+   "ದಾಲ್ಮಾ ಅಂದರೆ ಕುಂಬಳಕಾಯಿ, ಬಾಳೆಕಾಯಿ, ಬದನೆ, ಪಪ್ಪಾಯ ಹಾಕಿ ಬೇಯಿಸಿದ ಬೇಳೆ; ಮೇಲೆ ಹುರಿದ ಜೀರಿಗೆ. ಒಂದೇ ಬಟ್ಟಲಲ್ಲಿ ಪೂರ್ತಿ ಊಟ."
+  ],
+  [
+   "Chhena jhili from Nimapada is fried chhena soaked in syrup. It is so soft that it melts before you can chew.",
+   "निमापड़ा की छेना झिली चाशनी में डूबा तला छेना है। इतनी नरम कि चबाने से पहले ही घुल जाए।",
+   "ನಿಮಾಪಡಾದ ಛೇನಾ ಝಿಲಿ ಪಾಕದಲ್ಲಿ ನೆನೆಸಿದ ಕರಿದ ಛೇನಾ. ಅಗಿಯುವ ಮೊದಲೇ ಬಾಯಲ್ಲಿ ಕರಗುತ್ತದೆ."
+  ],
+  [
+   "Rasabali are flat fried chhena cakes resting in thick, sweet milk. They come from the Baladevjew Temple town of Kendrapara.",
+   "रसाबली गाढ़े मीठे दूध में डूबी तले छेने की चपटी टिकिया है। यह बलदेवजीउ मंदिर वाले शहर केंद्रपाड़ा की मिठाई है।",
+   "ರಸಾಬಲಿ ಗಟ್ಟಿ ಸಿಹಿ ಹಾಲಿನಲ್ಲಿ ನೆನೆಸಿದ ಕರಿದ ಛೇನಾ ಬಿಲ್ಲೆ. ಇದು ಬಲದೇವ ದೇವಾಲಯವಿರುವ ಕೇಂದ್ರಾಪಡಾದ ಸಿಹಿ."
+  ],
+  [
+   "Manda pitha are steamed rice dumplings with coconut and jaggery inside. They are cousins of our modak.",
+   "मंडा पीठा भाप में पके चावल के गोले हैं, अंदर नारियल और गुड़। ये मोदक के रिश्तेदार हैं।",
+   "ಮಂಡಾ ಪಿಠಾ ಒಳಗೆ ತೆಂಗಿನಕಾಯಿ, ಬೆಲ್ಲವಿರುವ ಹಬೆಯಲ್ಲಿ ಬೇಯಿಸಿದ ಅಕ್ಕಿ ಉಂಡೆ. ನಮ್ಮ ಮೋದಕದ ನೆಂಟ!"
+  ],
+  [
+   "Enduri pitha is steamed inside a turmeric leaf, so it smells wonderful. Families make it at Prathamastami for their eldest child.",
+   "एंडुरी पीठा हल्दी के पत्ते में लपेटकर भाप में पकता है, इसलिए ख़ूब महकता है। प्रथमाष्टमी पर इसे घर के सबसे बड़े बच्चे के लिए बनाते हैं।",
+   "ಎಂಡುರಿ ಪಿಠಾವನ್ನು ಅರಿಶಿನದ ಎಲೆಯಲ್ಲಿ ಸುತ್ತಿ ಹಬೆಯಲ್ಲಿ ಬೇಯಿಸುತ್ತಾರೆ; ಘಮಘಮ! ಪ್ರಥಮಾಷ್ಟಮಿಯಂದು ಮನೆಯ ಹಿರಿಯ ಮಗುವಿಗಾಗಿ ಮಾಡುತ್ತಾರೆ."
+  ],
+  [
+   "Cuttack's favourite street food puts cool curd vadas and hot, spicy potato curry in the same leaf bowl.",
+   "कटक के सबसे प्यारे चाट में ठंडे दही-बड़े और गरम, तीखा आलूदम एक ही दोने में मिलते हैं।",
+   "ಕಟಕ್‌ನ ಜನರ ಅಚ್ಚುಮೆಚ್ಚಿನ ಬೀದಿ ತಿಂಡಿ: ತಣ್ಣನೆಯ ಮೊಸರು ವಡೆ, ಬಿಸಿಬಿಸಿ ಖಾರದ ಆಲೂಗಡ್ಡೆ ಪಲ್ಯ, ಎರಡೂ ಒಂದೇ ದೊನ್ನೆಯಲ್ಲಿ."
+  ],
+  [
+   "Kewda, the screw pine, grows by the sea in Ganjam. Its sweet-smelling flowers are made into perfume and kewda water.",
+   "केवड़ा गंजाम में समुद्र के किनारे उगता है। इसके ख़ुशबूदार फूलों से इत्र और केवड़ा जल बनता है।",
+   "ಕೇದಗೆ ಗಂಜಾಮ್‌ನ ಕಡಲತಡಿಯಲ್ಲಿ ಬೆಳೆಯುತ್ತದೆ. ಅದರ ಪರಿಮಳದ ಹೂವಿನಿಂದ ಸುಗಂಧ, ಕೇದಗೆ ನೀರು ಮಾಡುತ್ತಾರೆ."
+  ],
+  [
+   "Ashoka is the state flower of Odisha. Its orange bunches turn red as they grow older.",
+   "अशोक ओडिशा का राज्य पुष्प है। इसके नारंगी गुच्छे धीरे-धीरे लाल हो जाते हैं।",
+   "ಅಶೋಕ ಒಡಿಶಾದ ರಾಜ್ಯ ಹೂವು. ಕಿತ್ತಳೆ ಬಣ್ಣದ ಗೊಂಚಲುಗಳು ದಿನ ಕಳೆದಂತೆ ಕೆಂಪಾಗುತ್ತವೆ."
+  ],
+  [
+   "In Mayurbhanj, women twist sabai grass into strong golden rope, and coil the rope into baskets and mats.",
+   "मयूरभंज में औरतें सबई घास को बटकर मज़बूत सुनहरी रस्सी बनाती हैं, और रस्सी से टोकरियाँ और चटाइयाँ।",
+   "ಮಯೂರ್‌ಭಂಜ್‌ನಲ್ಲಿ ಹೆಂಗಸರು ಸಬಾಯಿ ಹುಲ್ಲನ್ನು ಹೊಸೆದು ಗಟ್ಟಿಯಾದ ಹೊಂಬಣ್ಣದ ಹಗ್ಗ ಮಾಡಿ, ಅದರಿಂದ ಬುಟ್ಟಿ, ಚಾಪೆ ಸುತ್ತುತ್ತಾರೆ."
+  ],
+  [
+   "Ganjapa cards are round! They are made of cloth and tamarind glue and painted by hand, so every pack is a work of art.",
+   "गंजपा के पत्ते गोल होते हैं! कपड़े और इमली के गोंद से बने, हाथ से चित्रित, हर गड्डी एक कलाकृति है।",
+   "ಗಂಜಪಾ ಇಸ್ಪೀಟಿನ ಎಲೆಗಳು ದುಂಡಗಿರುತ್ತವೆ! ಬಟ್ಟೆ, ಹುಣಸೆ ಅಂಟಿನಿಂದ ಮಾಡಿ ಕೈಯಲ್ಲೇ ಚಿತ್ರ ಬಿಡಿಸುತ್ತಾರೆ; ಪ್ರತಿ ಕಟ್ಟೂ ಒಂದು ಕಲಾಕೃತಿ."
+  ],
+  [
+   "On Kartik full moon, children float tiny boats with lamps. They remember Odia sailors who sailed to faraway islands to trade.",
+   "कार्तिक पूर्णिमा पर बच्चे दीयों वाली छोटी नावें तैराते हैं। वे उन ओड़िया नाविकों को याद करते हैं जो दूर द्वीपों तक व्यापार करने जाते थे।",
+   "ಕಾರ್ತಿಕ ಹುಣ್ಣಿಮೆಯಂದು ಮಕ್ಕಳು ದೀಪವಿಟ್ಟ ಪುಟ್ಟ ದೋಣಿಗಳನ್ನು ತೇಲಿಬಿಡುತ್ತಾರೆ. ದೂರದ ದ್ವೀಪಗಳಿಗೆ ವ್ಯಾಪಾರಕ್ಕೆ ಹೋಗುತ್ತಿದ್ದ ಒಡಿಯಾ ನಾವಿಕರ ನೆನಪಿಗೆ ಇದು."
+  ],
+  [
+   "The conch is blown at prayers in Odisha. Powdered conch also makes the brightest white in a Pattachitra painting.",
+   "ओडिशा में पूजा के समय शंख बजाते हैं। शंख के चूरे से ही पट्टचित्र का सबसे उजला सफ़ेद रंग बनता है।",
+   "ಒಡಿಶಾದಲ್ಲಿ ಪೂಜೆಯ ವೇಳೆ ಶಂಖ ಊದುತ್ತಾರೆ. ಪಟ್ಟಚಿತ್ರದ ಬೆಳ್ಳನೆಯ ಬಿಳಿ ಬಣ್ಣ ಬರುವುದೂ ಶಂಖದ ಪುಡಿಯಿಂದಲೇ."
+  ],
+  [
+   "The mardala is the drum of Odissi dance. Its player and the dancer's feet talk to each other all evening.",
+   "मर्दल ओडिसी नृत्य का ढोल है। इसे बजाने वाले के हाथ और नर्तकी के पाँव पूरी शाम बातें करते हैं।",
+   "ಮರ್ದಲ ಒಡಿಸ್ಸಿ ನೃತ್ಯದ ವಾದ್ಯ. ಅದನ್ನು ನುಡಿಸುವ ಕೈಗಳು, ನರ್ತಕಿಯ ಕಾಲುಗಳು ಸಂಜೆಯಿಡೀ ಮಾತಾಡಿಕೊಳ್ಳುತ್ತವೆ."
+  ],
+  [
+   "Dongria Kondh women of the Niyamgiri hills embroider these shawls. The lines and triangles stand for their mountains and forests.",
+   "नियमगिरि की पहाड़ियों की डोंगरिया कोंध औरतें ये शॉल काढ़ती हैं। रेखाएँ और त्रिकोण उनके पहाड़ों और जंगलों के लिए हैं।",
+   "ನಿಯಮಗಿರಿ ಬೆಟ್ಟಗಳ ಡೋಂಗ್ರಿಯಾ ಕೊಂಧ್ ಹೆಂಗಸರು ಈ ಶಾಲಿಗೆ ಕಸೂತಿ ಹಾಕುತ್ತಾರೆ. ಗೆರೆ, ತ್ರಿಕೋನಗಳು ಅವರ ಬೆಟ್ಟ, ಕಾಡಿನ ಗುರುತು."
+  ],
+  [
+   "Flamingos visit Chilika in winter. They turn their heads upside down to eat, and their food makes them pink.",
+   "राजहंस सर्दियों में चिलिका आते हैं। वे सिर उलटा करके खाते हैं, और उनका खाना ही उन्हें गुलाबी बनाता है।",
+   "ಚಳಿಗಾಲದಲ್ಲಿ ರಾಜಹಂಸಗಳು ಚಿಲಿಕಾಕ್ಕೆ ಬರುತ್ತವೆ. ತಲೆ ಕೆಳಗೆ ಮಾಡಿ ತಿನ್ನುತ್ತವೆ; ಅವುಗಳ ಗುಲಾಬಿ ಬಣ್ಣ ಬರುವುದೇ ತಿನ್ನುವ ಆಹಾರದಿಂದ."
+  ],
+  [
+   "Some tigers of Similipal have stripes so wide that they look black. It is the home of these rare black tigers.",
+   "सिमिलिपाल के कुछ बाघों की धारियाँ इतनी चौड़ी हैं कि वे काले दिखते हैं। यह इन दुर्लभ काले बाघों का घर है।",
+   "ಸಿಮಿಲಿಪಾಲ್‌ನ ಕೆಲವು ಹುಲಿಗಳ ಪಟ್ಟೆಗಳು ಎಷ್ಟು ಅಗಲವೆಂದರೆ ಹುಲಿಯೇ ಕಪ್ಪಗೆ ಕಾಣುತ್ತದೆ. ಈ ಅಪರೂಪದ ಕಪ್ಪು ಹುಲಿಗಳ ಮನೆ ಇದು."
+  ],
+  [
+   "This animal near Chandipur beach has looked almost the same since before the dinosaurs. Its blood is blue!",
+   "चांदीपुर तट के पास मिलने वाला यह जीव डायनासोर से भी पहले से लगभग ऐसा ही दिखता है। इसका ख़ून नीला होता है!",
+   "ಚಾಂದೀಪುರದ ಬಳಿ ಸಿಗುವ ಈ ಜೀವಿ ಡೈನೋಸಾರ್‌ಗಳಿಗಿಂತಲೂ ಮೊದಲಿನಿಂದ ಹೆಚ್ಚುಕಡಿಮೆ ಹೀಗೇ ಇದೆ. ಇದರ ರಕ್ತ ನೀಲಿ!"
+  ],
+  [
+   "Lingaraj is the largest temple in Bhubaneswar. Its great tower was built more than 900 years ago.",
+   "लिंगराज भुवनेश्वर का सबसे बड़ा मंदिर है। इसका विशाल शिखर 900 साल से भी पहले बना।",
+   "ಲಿಂಗರಾಜ ಭುವನೇಶ್ವರದ ಅತಿ ದೊಡ್ಡ ದೇವಾಲಯ. ಅದರ ದೊಡ್ಡ ಗೋಪುರ 900 ವರ್ಷಗಳಿಗೂ ಹಳೆಯದು."
+  ],
+  [
+   "At Dhauli, half an elephant steps out of a rock. It is more than 2,200 years old, one of India's oldest rock carvings.",
+   "धौली में चट्टान से आधा हाथी बाहर निकल रहा है। यह 2,200 साल से भी पुराना है, भारत की सबसे पुरानी शिला-मूर्तियों में से एक।",
+   "ಧೌಲಿಯಲ್ಲಿ ಬಂಡೆಯೊಳಗಿಂದ ಅರ್ಧ ಆನೆ ಹೊರಗೆ ಬರುತ್ತಿದೆ! 2,200 ವರ್ಷಗಳಿಗೂ ಹಳೆಯದು; ಭಾರತದ ಅತಿ ಹಳೆಯ ಬಂಡೆ ಕೆತ್ತನೆಗಳಲ್ಲಿ ಒಂದು."
+  ],
+  [
+   "This carved stone arch in Bhubaneswar is over 1,000 years old. Look for strings of beads, peacocks and cheeky monkeys on it.",
+   "भुवनेश्वर का यह नक्काशीदार तोरण 1,000 साल से ज़्यादा पुराना है। इस पर मोतियों की लड़ियाँ, मोर और शरारती बंदर ढूँढो।",
+   "ಭುವನೇಶ್ವರದ ಈ ಕೆತ್ತನೆಯ ಕಲ್ಲಿನ ತೋರಣ 1,000 ವರ್ಷಗಳಿಗೂ ಹಳೆಯದು. ಇದರಲ್ಲಿ ಮಣಿಸರ, ನವಿಲು, ತುಂಟ ಕೋತಿಗಳನ್ನು ಹುಡುಕಿ."
+  ],
+  [
+   "Buddhist monks studied at Ratnagiri over 1,200 years ago. This blue-green stone doorway is one of the loveliest in India.",
+   "1,200 साल से भी पहले रत्नागिरि में बौद्ध भिक्षु पढ़ते थे। नीले-हरे पत्थर का यह द्वार भारत के सबसे सुंदर द्वारों में से एक है।",
+   "1,200 ವರ್ಷಗಳಿಗೂ ಹಿಂದೆ ರತ್ನಗಿರಿಯಲ್ಲಿ ಬೌದ್ಧ ಭಿಕ್ಷುಗಳು ಓದುತ್ತಿದ್ದರು. ನೀಲಿ ಹಸಿರು ಕಲ್ಲಿನ ಈ ಬಾಗಿಲು ಭಾರತದ ಅತಿ ಚೆಂದದ ಬಾಗಿಲುಗಳಲ್ಲಿ ಒಂದು."
+  ]
+ ],
+ "ride": [
+  [
+   [
+    "The bus runs along the sea. On one side waves, on the other side casuarina trees, whispering.",
+    "An aunty folds a soft old cotton saree into Diya's bag. \"Every picture needs a good cloth.\""
+   ],
+   [
+    "बस समुद्र के साथ-साथ दौड़ती है। एक तरफ़ लहरें, दूसरी तरफ़ सरसराते झाऊ के पेड़।",
+    "एक आंटी दीया के बैग में नरम पुरानी सूती साड़ी रख देती हैं। \"हर चित्र को अच्छा कपड़ा चाहिए।\""
+   ],
+   [
+    "ಬಸ್ಸು ಸಮುದ್ರದ ಪಕ್ಕದಲ್ಲೇ ಓಡುತ್ತದೆ. ಒಂದು ಕಡೆ ಅಲೆಗಳು, ಇನ್ನೊಂದು ಕಡೆ ಪಿಸುಗುಡುವ ಗಾಳಿ ಮರಗಳು.",
+    "ಒಬ್ಬ ಅತ್ತೆ ಮೆತ್ತನೆಯ ಹಳೆಯ ಹತ್ತಿ ಸೀರೆ ಮಡಚಿ ದಿಯಾಳ ಚೀಲಕ್ಕೆ ಇಡುತ್ತಾರೆ. \"ಪ್ರತಿ ಚಿತ್ರಕ್ಕೂ ಒಳ್ಳೆಯ ಬಟ್ಟೆ ಬೇಕು.\""
+   ]
+  ],
+  [
+   [
+    "The jeep stops by the beach for two minutes. Diya races a crab, and the crab wins!",
+    "She brings back a broken white conch. Ground to powder, it will be the whitest white."
+   ],
+   [
+    "जीप दो मिनट के लिए तट पर रुकती है। दीया एक केकड़े से दौड़ लगाती है, और केकड़ा जीत जाता है!",
+    "वह एक टूटा सफ़ेद शंख उठा लाती है। पिसकर यह सबसे उजला सफ़ेद रंग बनेगा।"
+   ],
+   [
+    "ಜೀಪು ಎರಡು ನಿಮಿಷ ಕಡಲತೀರದಲ್ಲಿ ನಿಲ್ಲುತ್ತದೆ. ದಿಯಾ ಏಡಿಯ ಜೊತೆ ಓಟದ ಪಂದ್ಯ ಕಟ್ಟುತ್ತಾಳೆ; ಗೆದ್ದದ್ದು ಏಡಿ!",
+    "ಅವಳು ಒಂದು ಒಡೆದ ಬಿಳಿ ಶಂಖ ತರುತ್ತಾಳೆ. ಪುಡಿ ಮಾಡಿದರೆ ಅದೇ ಬೆಳ್ಳನೆಯ ಬಿಳಿ ಬಣ್ಣ."
+   ]
+  ],
+  [
+   [
+    "The auto hums past coconut palms. Diya still has a dot of paint on her nose.",
+    "In her fist are tamarind seeds from the old painter. \"Boil them, and you get the best glue.\""
+   ],
+   [
+    "ऑटो नारियल के पेड़ों के पास से गुनगुनाता निकलता है। दीया की नाक पर अब भी रंग की एक बिंदी है।",
+    "उसकी मुट्ठी में बूढ़े चित्रकार के दिए इमली के बीज हैं। \"इन्हें उबालो, सबसे अच्छा गोंद बनेगा।\""
+   ],
+   [
+    "ರಿಕ್ಷಾ ತೆಂಗಿನ ಮರಗಳ ಪಕ್ಕ ಗುಂಯ್‌ಗುಡುತ್ತಾ ಸಾಗುತ್ತದೆ. ದಿಯಾಳ ಮೂಗಿನ ಮೇಲೆ ಇನ್ನೂ ಬಣ್ಣದ ಒಂದು ಚುಕ್ಕೆ ಇದೆ.",
+    "ಅವಳ ಮುಷ್ಟಿಯಲ್ಲಿ ವಯಸ್ಸಾದ ಚಿತ್ರಕಾರರು ಕೊಟ್ಟ ಹುಣಸೆ ಬೀಜಗಳು. \"ಇದನ್ನು ಬೇಯಿಸು, ಒಳ್ಳೆಯ ಅಂಟು ಸಿಗುತ್ತದೆ.\""
+   ]
+  ],
+  [
+   [
+    "Sniff, sniff! The whole road smells of sugar syrup. The auto slows down all by itself.",
+    "A stone carver at the corner gives Diya a soft yellow stone. Yellow is done!"
+   ],
+   [
+    "सूँ-सूँ! पूरी सड़क से चाशनी की ख़ुशबू आ रही है। ऑटो अपने आप धीमा हो जाता है।",
+    "मोड़ पर एक मूर्तिकार दीया को नरम पीला पत्थर देते हैं। पीला मिल गया!"
+   ],
+   [
+    "ಆಹಾ! ರಸ್ತೆಯ ತುಂಬ ಸಕ್ಕರೆ ಪಾಕದ ಘಮ. ರಿಕ್ಷಾ ತಾನಾಗಿಯೇ ನಿಧಾನವಾಗುತ್ತದೆ.",
+    "ತಿರುವಿನಲ್ಲಿ ಒಬ್ಬ ಶಿಲ್ಪಿ ದಿಯಾಗೆ ಮೆತ್ತನೆಯ ಹಳದಿ ಕಲ್ಲು ಕೊಡುತ್ತಾರೆ. ಹಳದಿ ಸಿಕ್ಕಿತು!"
+   ]
+  ],
+  [
+   [
+    "The jeep bounces over little bridges, river after river, all the way to the sea.",
+    "\"Look under the red cliff,\" says the driver. Diya picks up a bright red stone. Red is done!"
+   ],
+   [
+    "जीप छोटे-छोटे पुलों पर उछलती है, एक नदी के बाद दूसरी नदी, समुद्र तक।",
+    "\"उस लाल टीले के नीचे देखो,\" ड्राइवर कहते हैं। दीया एक चटक लाल पत्थर उठाती है। लाल मिल गया!"
+   ],
+   [
+    "ಜೀಪು ಪುಟ್ಟ ಪುಟ್ಟ ಸೇತುವೆಗಳ ಮೇಲೆ ನೆಗೆಯುತ್ತಾ ಸಾಗುತ್ತದೆ; ಒಂದಾದ ಮೇಲೊಂದು ನದಿ, ಸಮುದ್ರದವರೆಗೂ.",
+    "\"ಆ ಕೆಂಪು ದಿಬ್ಬದ ಕೆಳಗೆ ನೋಡು,\" ಅನ್ನುತ್ತಾರೆ ಚಾಲಕರು. ದಿಯಾಗೆ ಕಡುಕೆಂಪು ಕಲ್ಲು ಸಿಗುತ್ತದೆ. ಕೆಂಪು ಸಿಕ್ಕಿತು!"
+   ]
+  ],
+  [
+   [
+    "Night bus! Everyone is asleep except Diya, who is saying goodnight to each turtle by name.",
+    "At the tea stop she scrapes soot from an old lamp. Black is done!"
+   ],
+   [
+    "रात की बस! सब सो गए, बस दीया जाग रही है और एक-एक कछुए का नाम लेकर शुभरात्रि कह रही है।",
+    "चाय के पड़ाव पर वह एक पुराने दीये की कालिख खुरचती है। काला मिल गया!"
+   ],
+   [
+    "ರಾತ್ರಿ ಬಸ್ಸು! ಎಲ್ಲರಿಗೂ ನಿದ್ದೆ; ದಿಯಾ ಮಾತ್ರ ಒಂದೊಂದು ಆಮೆಗೂ ಹೆಸರಿಟ್ಟು ಶುಭರಾತ್ರಿ ಹೇಳುತ್ತಿದ್ದಾಳೆ.",
+    "ಚಹಾ ಅಂಗಡಿಯಲ್ಲಿ ಅವಳು ಹಳೆಯ ದೀಪದ ಮಸಿ ಕೆರೆದುಕೊಳ್ಳುತ್ತಾಳೆ. ಕಪ್ಪು ಸಿಕ್ಕಿತು!"
+   ]
+  ],
+  [
+   [
+    "The bus crosses the wide Mahanadi. Diya holds her breath until the other side, and nearly makes it!",
+    "On the river sand lies a pebble as smooth as an egg, just right for polishing cloth."
+   ],
+   [
+    "बस चौड़ी महानदी पार करती है। दीया दूसरे किनारे तक साँस रोकती है, और लगभग पहुँच ही जाती है!",
+    "नदी की रेत पर अंडे जैसा चिकना एक पत्थर पड़ा है, कपड़ा घिसकर चमकाने के लिए बिल्कुल सही।"
+   ],
+   [
+    "ಬಸ್ಸು ಅಗಲವಾದ ಮಹಾನದಿ ದಾಟುತ್ತದೆ. ದಿಯಾ ಆ ದಡದವರೆಗೂ ಉಸಿರು ಬಿಗಿಹಿಡಿಯುತ್ತಾಳೆ; ಇನ್ನೇನು ಸ್ವಲ್ಪದರಲ್ಲಿ ತಪ್ಪಿತು!",
+    "ನದಿಯ ಮರಳಿನಲ್ಲಿ ಮೊಟ್ಟೆಯಷ್ಟು ನುಣುಪಾದ ಒಂದು ಕಲ್ಲು. ಬಟ್ಟೆ ಉಜ್ಜಿ ಹೊಳಪು ಕೊಡಲು ಸರಿಯಾಗಿದೆ."
+   ]
+  ],
+  [
+   [
+    "Suddenly the auto is driving through a rainbow! Umbrellas, umbrellas, everywhere.",
+    "A tailor ties up Diya's cloth with a red ribbon. \"So that your picture stays rolled and safe.\""
+   ],
+   [
+    "अचानक ऑटो इंद्रधनुष के बीच से गुज़रने लगता है! हर तरफ़ छतरियाँ ही छतरियाँ।",
+    "एक दर्ज़ी दीया के कपड़े को लाल फ़ीते से बाँध देते हैं। \"ताकि तुम्हारा चित्र लिपटा और सुरक्षित रहे।\""
+   ],
+   [
+    "ಇದ್ದಕ್ಕಿದ್ದಂತೆ ರಿಕ್ಷಾ ಕಾಮನಬಿಲ್ಲಿನೊಳಗೆ ನುಗ್ಗಿದಂತಿದೆ! ಎಲ್ಲಿ ನೋಡಿದರೂ ಕೊಡೆಗಳು, ಕೊಡೆಗಳು.",
+    "ದರ್ಜಿಯೊಬ್ಬರು ದಿಯಾಳ ಬಟ್ಟೆಗೆ ಕೆಂಪು ಪಟ್ಟಿ ಕಟ್ಟುತ್ತಾರೆ. \"ನಿನ್ನ ಚಿತ್ರ ಸುರುಳಿಯಾಗಿ ಭದ್ರವಾಗಿರಲಿ.\""
+   ]
+  ],
+  [
+   [
+    "The train slides along the edge of the lake. Water on this side, hills on that side!",
+    "A fisher child shows Diya how to cut a thin bamboo stick. \"That is half a brush,\" says Diya."
+   ],
+   [
+    "रेलगाड़ी झील के किनारे-किनारे सरकती है। इधर पानी, उधर पहाड़ियाँ!",
+    "मछुआरों का एक बच्चा दीया को बाँस की पतली तीली काटना सिखाता है। \"आधी कूची तो बन गई,\" दीया कहती है।"
+   ],
+   [
+    "ರೈಲು ಸರೋವರದ ಅಂಚಿನಲ್ಲೇ ಜಾರುತ್ತಾ ಸಾಗುತ್ತದೆ. ಈ ಕಡೆ ನೀರು, ಆ ಕಡೆ ಬೆಟ್ಟ!",
+    "ಮೀನುಗಾರರ ಮಗುವೊಂದು ಸಣ್ಣ ಬಿದಿರು ಕಡ್ಡಿ ಕತ್ತರಿಸುವುದನ್ನು ತೋರಿಸಿಕೊಡುತ್ತದೆ. \"ಅರ್ಧ ಕುಂಚ ಆಯಿತು,\" ಅನ್ನುತ್ತಾಳೆ ದಿಯಾ."
+   ]
+  ],
+  [
+   [
+    "Shh! The boatman stops the boat. A round grey face pops up, puffs, and is gone. A dolphin!",
+    "On the far bank a buffalo leaves a few tail hairs on a fence. Now the brush is whole."
+   ],
+   [
+    "श्श! नाविक नाव रोक देते हैं। एक गोल सलेटी चेहरा निकलता है, फुस्स करता है और ग़ायब। डॉल्फ़िन!",
+    "दूसरे किनारे पर एक भैंस की पूँछ के कुछ बाल बाड़ में अटके हैं। अब कूची पूरी हुई।"
+   ],
+   [
+    "ಶ್! ಅಂಬಿಗರು ದೋಣಿ ನಿಲ್ಲಿಸುತ್ತಾರೆ. ದುಂಡನೆಯ ಬೂದು ಮುಖವೊಂದು ಮೇಲೆ ಬಂದು, ಬುಸ್ ಎಂದು ಮಾಯ. ಡಾಲ್ಫಿನ್!",
+    "ಆಚೆ ದಡದ ಬೇಲಿಯಲ್ಲಿ ಎಮ್ಮೆಯ ಬಾಲದ ನಾಲ್ಕು ಕೂದಲು ಸಿಕ್ಕಿಕೊಂಡಿವೆ. ಈಗ ಕುಂಚ ಪೂರ್ತಿಯಾಯಿತು."
+   ]
+  ],
+  [
+   [
+    "The last long train climbs through the forest. Diya shares her chhena poda with the whole coach.",
+    "They give her six empty coconut shells for paint bowls. Cloth, glue, colours, brush: let's paint!"
+   ],
+   [
+    "आख़िरी लंबी रेल जंगल के बीच से चढ़ती है। दीया अपना छेना पोड़ा पूरे डिब्बे में बाँट देती है।",
+    "बदले में उसे रंग रखने को नारियल के छह ख़ाली खोल मिलते हैं। कपड़ा, गोंद, रंग, कूची: चलो, चित्र बनाएँ!"
+   ],
+   [
+    "ಕೊನೆಯ ಉದ್ದನೆಯ ರೈಲು ಕಾಡಿನ ನಡುವೆ ಏರುತ್ತದೆ. ದಿಯಾ ತನ್ನ ಛೇನಾ ಪೋಡವನ್ನು ಇಡೀ ಬೋಗಿಗೆ ಹಂಚುತ್ತಾಳೆ.",
+    "ಬಣ್ಣ ಇಡಲು ಅವರು ಆರು ಖಾಲಿ ತೆಂಗಿನ ಚಿಪ್ಪು ಕೊಡುತ್ತಾರೆ. ಬಟ್ಟೆ, ಅಂಟು, ಬಣ್ಣ, ಕುಂಚ: ಬನ್ನಿ, ಚಿತ್ರ ಬಿಡಿಸೋಣ!"
+   ]
+  ]
+ ]
+}

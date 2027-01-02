@@ -1,0 +1,953 @@
+{
+ "key": "cg",
+ "name": {
+  "en": "Chhattisgarh",
+  "hi": "छत्तीसगढ़",
+  "kn": "ಛತ್ತೀಸ್‌ಗಢ"
+ },
+ "art": {
+  "en": "Bastar Dhokra",
+  "hi": "बस्तर ढोकरा",
+  "kn": "ಬಸ್ತರ್ ಡೋಕ್ರಾ"
+ },
+ "art_style_prompt": "Bastar Dhokra bell metal casting: golden brown brass figures with fine coiled wax-thread texture, deer with tall antlers, buffaloes, hill mynas, drummers and dancers, sal leaves, on a dark earthy red ground, warm light on old metal; real, rich and detailed; no text",
+ "legs": "tbjbtbjbajb",
+ "tiles": [
+  "🦌",
+  "🐃",
+  "🐦",
+  "🛕",
+  "🎭",
+  "🏮",
+  "🥟",
+  "🌼",
+  "🪔",
+  "🛞",
+  "🥻",
+  "🥞"
+ ],
+ "names": {
+  "en": [
+   "Dhokra deer",
+   "Wild water buffalo",
+   "Hill myna",
+   "Bhoramdeo temple",
+   "Bison-horn headdress",
+   "Gourd lamp",
+   "Farra",
+   "Mahua flowers",
+   "Bastar iron lamp",
+   "Dussehra chariot",
+   "Kosa silk saree",
+   "Rice chila"
+  ],
+  "hi": [
+   "ढोकरा हिरण",
+   "वन भैंसा",
+   "पहाड़ी मैना",
+   "भोरमदेव मंदिर",
+   "सींगों वाला मुकुट",
+   "तुंबा दीपक",
+   "फरा",
+   "महुआ के फूल",
+   "बस्तर का लौह दीपक",
+   "दशहरा रथ",
+   "कोसा सिल्क साड़ी",
+   "चावल का चीला"
+  ],
+  "kn": [
+   "ಡೋಕ್ರಾ ಜಿಂಕೆ",
+   "ಕಾಡು ನೀರೆಮ್ಮೆ",
+   "ಬೆಟ್ಟದ ಮೈನಾ",
+   "ಭೋರಮ್‌ದೇವ್ ದೇಗುಲ",
+   "ಕೊಂಬಿನ ಕಿರೀಟ",
+   "ಸೋರೆ ಬುರುಡೆ ದೀಪ",
+   "ಫರಾ",
+   "ಹಿಪ್ಪೆ ಹೂವು",
+   "ಕಬ್ಬಿಣದ ದೀಪ",
+   "ದಸರಾ ರಥ",
+   "ಕೋಸಾ ರೇಷ್ಮೆ ಸೀರೆ",
+   "ಅಕ್ಕಿ ಚೀಲಾ"
+  ]
+ },
+ "look": [
+  "Dhokra peacock",
+  "Buffalo calf",
+  "Common myna",
+  "Laxman temple",
+  "Raut dance turban",
+  "Gourd bottle",
+  "Muthia",
+  "Dried mahua",
+  "Iron drummer",
+  "Flower chariot",
+  "Bastar cotton saree",
+  "Angakar roti"
+ ],
+ "look_hi": [
+  "ढोकरा मोर",
+  "भैंस का बच्चा",
+  "देसी मैना",
+  "लक्ष्मण मंदिर",
+  "राउत नाच की पगड़ी",
+  "तुंबे की सुराही",
+  "मुठिया",
+  "सूखा महुआ",
+  "लोहे का ढोलकिया",
+  "फूल रथ",
+  "बस्तर की सूती साड़ी",
+  "अंगाकर रोटी"
+ ],
+ "look_kn": [
+  "ಡೋಕ್ರಾ ನವಿಲು",
+  "ಎಮ್ಮೆ ಕರು",
+  "ಗೊರವಂಕ",
+  "ಲಕ್ಷ್ಮಣ ದೇಗುಲ",
+  "ರಾವುತ್ ಕುಣಿತದ ಪೇಟ",
+  "ಸೋರೆ ಬುರುಡೆ ಸೀಸೆ",
+  "ಮುಠಿಯಾ",
+  "ಒಣ ಹಿಪ್ಪೆ ಹೂವು",
+  "ಕಬ್ಬಿಣದ ಡೋಲುಗಾರ",
+  "ಹೂವಿನ ರಥ",
+  "ಬಸ್ತರ್ ಹತ್ತಿ ಸೀರೆ",
+  "ಅಂಗಾಕರ್ ರೊಟ್ಟಿ"
+ ],
+ "more": [
+  "Bafauri",
+  "Dehrori",
+  "Khurmi",
+  "Thethri",
+  "Tendu fruit",
+  "Tamarind",
+  "Sheaf of paddy",
+  "Mandar drum",
+  "Swinging flute",
+  "Gedi stilts",
+  "Pola clay bull",
+  "Suwa parrots",
+  "Cowrie bag",
+  "Clay elephant",
+  "Mainpat monastery",
+  "Mama-Bhanja temple",
+  "Giant dumper truck",
+  "Sloth bear",
+  "Blind cave fish",
+  "Sal leaf plate"
+ ],
+ "more_hi": [
+  "बफौरी",
+  "देहरौरी",
+  "खुरमी",
+  "ठेठरी",
+  "तेंदू फल",
+  "इमली",
+  "धान की बाली का गट्ठर",
+  "मांदर",
+  "झूलती बाँसुरी",
+  "गेड़ी",
+  "पोला का मिट्टी बैल",
+  "सुआ तोते",
+  "कौड़ी का थैला",
+  "मिट्टी का हाथी",
+  "मैनपाट का मठ",
+  "मामा-भांजा मंदिर",
+  "विशाल डंपर",
+  "भालू",
+  "गुफा की अंधी मछली",
+  "साल पत्तों का दोना"
+ ],
+ "more_kn": [
+  "ಬಫೌರಿ",
+  "ದೇಹ್ರೌರಿ",
+  "ಖುರ್ಮಿ",
+  "ಠೇಠ್ರಿ",
+  "ತೂಬರೆ ಹಣ್ಣು",
+  "ಹುಣಸೆ ಹಣ್ಣು",
+  "ಭತ್ತದ ಸಿವುಡು",
+  "ಮಾಂದರ್ ಮದ್ದಳೆ",
+  "ಬೀಸುವ ಕೊಳಲು",
+  "ಬಿದಿರಿನ ಮರಗಾಲು",
+  "ಪೋಲಾ ಮಣ್ಣಿನ ಎತ್ತು",
+  "ಸುವಾ ಗಿಳಿಗಳು",
+  "ಕವಡೆ ಚೀಲ",
+  "ಮಣ್ಣಿನ ಆನೆ",
+  "ಮೈನ್‌ಪಾಟ್ ಬೌದ್ಧ ಮಠ",
+  "ಮಾಮಾ ಭಾಂಜಾ ದೇಗುಲ",
+  "ದೈತ್ಯ ಡಂಪರ್ ಲಾರಿ",
+  "ಕರಡಿ",
+  "ಗುಹೆಯ ಕುರುಡು ಮೀನು",
+  "ಸಾಲ್ ಎಲೆಯ ತಟ್ಟೆ"
+ ],
+ "story": [
+  {
+   "img": "img/match/cg/story_1.jpg",
+   "en": "Ajji's map glows over green sal forests. The train from Odisha rolls into Raigarh, past golden rice fields that never seem to end. People call Chhattisgarh the rice bowl of India. \"Follow the sound of the drums,\" says a kind porter. \"Far in the south, in Bastar, they turn wax into metal.\" Diya's eyes grow round.",
+   "hi": "अज्जी का नक्शा साल के हरे जंगलों पर चमका। ओडिशा से आई रेलगाड़ी सुनहरे धान के खेतों के बीच से रायगढ़ पहुँचती है। लोग छत्तीसगढ़ को धान का कटोरा कहते हैं। \"ढोल की आवाज़ के पीछे चलती जाओ,\" एक भले कुली कहते हैं। \"दूर दक्षिण में, बस्तर में, लोग मोम को धातु में बदल देते हैं।\" दीया की आँखें गोल हो जाती हैं।",
+   "kn": "ಅಜ್ಜಿಯ ನಕ್ಷೆ ಸಾಲ್ ಮರಗಳ ಹಸಿರು ಕಾಡಿನ ಮೇಲೆ ಹೊಳೆಯಿತು. ಒಡಿಶಾದಿಂದ ಬಂದ ರೈಲು ಮುಗಿಯದ ಹೊಂಬಣ್ಣದ ಭತ್ತದ ಗದ್ದೆಗಳನ್ನು ದಾಟಿ ರಾಯಗಢ ತಲುಪುತ್ತದೆ. ಛತ್ತೀಸ್‌ಗಢಕ್ಕೆ ಭಾರತದ ಅಕ್ಕಿಯ ಬಟ್ಟಲು ಎಂಬ ಹೆಸರಿದೆ. \"ಡೋಲಿನ ಸದ್ದು ಬಂದ ಕಡೆ ಹೋಗು,\" ಅನ್ನುತ್ತಾರೆ ಒಬ್ಬ ಹಮಾಲಿ. \"ದೂರದ ದಕ್ಷಿಣದಲ್ಲಿ, ಬಸ್ತರ್‌ನಲ್ಲಿ, ಮೇಣವನ್ನು ಲೋಹ ಮಾಡುತ್ತಾರೆ.\" ದಿಯಾ ಕಣ್ಣರಳಿಸುತ್ತಾಳೆ."
+  },
+  {
+   "img": "img/match/cg/story_2.jpg",
+   "at": 5,
+   "en": "In a courtyard in Raipur, children walk as tall as giants! They are on gedi, bamboo stilts that farmers' children ride when the fields turn green. A smiling uncle holds Diya's hand. One step, two steps, a wobble, and a laugh. By evening she walks right round the banyan tree, and everyone claps.",
+   "hi": "रायपुर के एक आँगन में बच्चे दैत्यों जितने ऊँचे चल रहे हैं! वे गेड़ी पर हैं, बाँस की वे टाँगें जिन पर खेत हरे होते ही किसानों के बच्चे चढ़ जाते हैं। मुस्कुराते हुए एक काका दीया का हाथ थामते हैं। एक क़दम, दो क़दम, थोड़ी डगमग, और हँसी। शाम तक वह पूरे बरगद का चक्कर लगा लेती है, और सब तालियाँ बजाते हैं।",
+   "kn": "ರಾಯಪುರದ ಒಂದು ಅಂಗಳದಲ್ಲಿ ಮಕ್ಕಳು ದೈತ್ಯರಷ್ಟು ಎತ್ತರಕ್ಕೆ ನಡೆಯುತ್ತಿದ್ದಾರೆ! ಅವರು ಗೇಡಿ ಎಂಬ ಬಿದಿರಿನ ಮರಗಾಲು ಹತ್ತಿದ್ದಾರೆ; ಹೊಲ ಹಸಿರಾದಾಗ ರೈತರ ಮಕ್ಕಳು ಆಡುವ ಆಟ ಇದು. ನಗುಮುಖದ ಮಾವ ಒಬ್ಬರು ದಿಯಾಳ ಕೈ ಹಿಡಿಯುತ್ತಾರೆ. ಒಂದು ಹೆಜ್ಜೆ, ಎರಡು ಹೆಜ್ಜೆ, ಸ್ವಲ್ಪ ಓಲಾಟ, ಜೊತೆಗೆ ನಗು. ಸಂಜೆಯ ಹೊತ್ತಿಗೆ ಅವಳು ಆಲದ ಮರವನ್ನೇ ಒಂದು ಸುತ್ತು ಹಾಕುತ್ತಾಳೆ; ಎಲ್ಲರೂ ಚಪ್ಪಾಳೆ ತಟ್ಟುತ್ತಾರೆ."
+  },
+  {
+   "img": "img/match/cg/story_3.jpg",
+   "at": 12,
+   "en": "In Kondagaon, the metal artist winds thin threads of wax round a clay deer. More clay goes on top, then into the fire. The wax melts away, and hot brass flows into its place. Diya gently breaks the cool clay. A golden deer steps out! Ajji's map lights up again, to the west, over the heart of India: Madhya Pradesh.",
+   "hi": "कोंडागाँव में धातु के कलाकार मिट्टी के हिरण पर मोम के पतले धागे लपेटते हैं। ऊपर फिर मिट्टी चढ़ती है, और फिर वह आग में जाता है। मोम पिघलकर निकल जाता है, और उसकी जगह गरम पीतल भर जाता है। दीया ठंडी मिट्टी को धीरे से तोड़ती है। सुनहरा हिरण बाहर आ गया! अज्जी का नक्शा फिर जगमगाया, पश्चिम में, भारत के दिल पर: मध्य प्रदेश।",
+   "kn": "ಕೊಂಡಾಗಾಂವ್‌ನಲ್ಲಿ ಲೋಹದ ಕಲಾವಿದರು ಮಣ್ಣಿನ ಜಿಂಕೆಗೆ ಮೇಣದ ಸಣ್ಣ ಎಳೆಗಳನ್ನು ಸುತ್ತುತ್ತಾರೆ. ಮೇಲೆ ಮತ್ತೆ ಮಣ್ಣು ಮೆತ್ತಿ ಬೆಂಕಿಗೆ ಇಡುತ್ತಾರೆ. ಮೇಣ ಕರಗಿ ಹೊರಗೆ ಹೋಗುತ್ತದೆ, ಆ ಜಾಗಕ್ಕೆ ಬಿಸಿ ಹಿತ್ತಾಳೆ ಹರಿಯುತ್ತದೆ. ಆರಿದ ಮಣ್ಣನ್ನು ದಿಯಾ ಮೆಲ್ಲಗೆ ಒಡೆಯುತ್ತಾಳೆ. ಚಿನ್ನದ ಬಣ್ಣದ ಜಿಂಕೆ ಹೊರಗೆ ಬಂತು! ಅಜ್ಜಿಯ ನಕ್ಷೆ ಮತ್ತೆ ಬೆಳಗಿತು, ಪಶ್ಚಿಮಕ್ಕೆ, ಭಾರತದ ಹೃದಯದ ಮೇಲೆ: ಮಧ್ಯಪ್ರದೇಶ."
+  }
+ ],
+ "places": [
+  [
+   "🎶",
+   "Raigarh",
+   "रायगढ़",
+   "ರಾಯಗಢ",
+   "Raja Chakradhar Singh of Raigarh loved music and dance so much that the town grew its own style of Kathak. Raigarh is also known for its fine kosa silk.",
+   "रायगढ़ के राजा चक्रधर सिंह को संगीत और नृत्य से इतना प्यार था कि यहाँ कथक की अपनी शैली बन गई। रायगढ़ अपने महीन कोसा सिल्क के लिए भी जाना जाता है।",
+   "ರಾಯಗಢದ ರಾಜ ಚಕ್ರಧರ ಸಿಂಗ್ ಅವರಿಗೆ ಸಂಗೀತ, ನೃತ್ಯ ಅಂದರೆ ಪ್ರಾಣ. ಅವರ ಆಸರೆಯಲ್ಲಿ ಊರಿಗೆ ತನ್ನದೇ ಕಥಕ್ ಶೈಲಿ ಬೆಳೆಯಿತು. ನಯವಾದ ಕೋಸಾ ರೇಷ್ಮೆಗೂ ರಾಯಗಢ ಹೆಸರುವಾಸಿ."
+  ],
+  [
+   "🧵",
+   "Champa",
+   "चांपा",
+   "ಚಾಂಪಾ",
+   "In Champa, looms click in many homes. Weavers turn the cocoons of wild silk moths into golden kosa silk, and Champa silk has its own GI tag.",
+   "चांपा के बहुत से घरों में करघे खटकते हैं। बुनकर जंगली रेशम कीट के कोकून से सुनहरा कोसा सिल्क बुनते हैं, और चांपा सिल्क को अपना जीआई टैग मिला है।",
+   "ಚಾಂಪಾದ ಎಷ್ಟೋ ಮನೆಗಳಲ್ಲಿ ಮಗ್ಗದ ಸದ್ದು ಕೇಳುತ್ತದೆ. ನೇಕಾರರು ಕಾಡು ರೇಷ್ಮೆ ಗೂಡಿನಿಂದ ಹೊಂಬಣ್ಣದ ಕೋಸಾ ರೇಷ್ಮೆ ನೇಯುತ್ತಾರೆ. ಚಾಂಪಾ ರೇಷ್ಮೆಗೆ ತನ್ನದೇ ಜಿಐ ಗುರುತು ಇದೆ."
+  ],
+  [
+   "🏰",
+   "Ratanpur",
+   "रतनपुर",
+   "ರತನ್‌ಪುರ",
+   "Ratanpur was the capital of the Kalachuri kings for hundreds of years, until the 18th century. Its old Mahamaya temple is still full of visitors and bells.",
+   "रतनपुर कई सौ साल तक, 18वीं सदी तक, कलचुरि राजाओं की राजधानी रहा। इसका पुराना महामाया मंदिर आज भी लोगों और घंटियों की आवाज़ से भरा रहता है।",
+   "ರತನ್‌ಪುರ ನೂರಾರು ವರ್ಷ, 18ನೇ ಶತಮಾನದವರೆಗೆ, ಕಲಚುರಿ ರಾಜರ ರಾಜಧಾನಿಯಾಗಿತ್ತು. ಇಲ್ಲಿನ ಹಳೆಯ ಮಹಾಮಾಯಾ ದೇಗುಲದಲ್ಲಿ ಇಂದಿಗೂ ಜನಜಂಗುಳಿ, ಗಂಟೆಗಳ ಸದ್ದು."
+  ],
+  [
+   "🛕",
+   "Bhoramdeo",
+   "भोरमदेव",
+   "ಭೋರಮ್‌ದೇವ್",
+   "This stone temple was built in the 11th century at the foot of the Maikal hills. Its walls are so richly carved that people call it the Khajuraho of Chhattisgarh.",
+   "यह पत्थर का मंदिर 11वीं सदी में मैकल पहाड़ियों की तलहटी में बना। इसकी दीवारों पर इतनी सुंदर नक्काशी है कि लोग इसे छत्तीसगढ़ का खजुराहो कहते हैं।",
+   "ಈ ಕಲ್ಲಿನ ದೇಗುಲವನ್ನು 11ನೇ ಶತಮಾನದಲ್ಲಿ ಮೈಕಲ್ ಬೆಟ್ಟಗಳ ತಪ್ಪಲಿನಲ್ಲಿ ಕಟ್ಟಿದರು. ಗೋಡೆಯ ತುಂಬ ಸುಂದರ ಕೆತ್ತನೆ ಇರುವುದರಿಂದ ಇದನ್ನು ಛತ್ತೀಸ್‌ಗಢದ ಖಜುರಾಹೊ ಎನ್ನುತ್ತಾರೆ."
+  ],
+  [
+   "🏭",
+   "Bhilai",
+   "भिलाई",
+   "ಭಿಲಾಯಿ",
+   "The great steel plant at Bhilai started work in 1959. It makes rails for Indian Railways, and in 2016 it rolled out a single rail 130 metres long.",
+   "भिलाई के बड़े इस्पात कारख़ाने में 1959 में काम शुरू हुआ। यहाँ भारतीय रेल की पटरियाँ बनती हैं, और 2016 में यहाँ 130 मीटर लंबी एक ही पटरी बनी।",
+   "ಭಿಲಾಯಿಯ ದೊಡ್ಡ ಉಕ್ಕಿನ ಕಾರ್ಖಾನೆ 1959ರಲ್ಲಿ ಕೆಲಸ ಶುರು ಮಾಡಿತು. ಇಲ್ಲಿ ಭಾರತೀಯ ರೈಲ್ವೆಯ ಹಳಿಗಳು ತಯಾರಾಗುತ್ತವೆ. 2016ರಲ್ಲಿ 130 ಮೀಟರ್ ಉದ್ದದ ಒಂದೇ ಹಳಿ ಮಾಡಿದರು."
+  ],
+  [
+   "🏙️",
+   "Raipur",
+   "रायपुर",
+   "ರಾಯಪುರ",
+   "Raipur is the capital of Chhattisgarh, a state born on 1 November 2000. Near the city, the Purkhauti Muktangan garden shows village art, huts and dancers in the open air.",
+   "रायपुर छत्तीसगढ़ की राजधानी है, और यह राज्य 1 नवंबर 2000 को बना। शहर के पास पुरखौती मुक्तांगन में खुले आसमान के नीचे गाँव की कला, झोपड़ियाँ और नर्तकों की मूर्तियाँ हैं।",
+   "ರಾಯಪುರ ಛತ್ತೀಸ್‌ಗಢದ ರಾಜಧಾನಿ. ಈ ರಾಜ್ಯ ಹುಟ್ಟಿದ್ದು 1 ನವೆಂಬರ್ 2000ರಂದು. ನಗರದ ಹತ್ತಿರದ ಪುರಖೌತಿ ಮುಕ್ತಾಂಗಣದ ಬಯಲಿನಲ್ಲಿ ಹಳ್ಳಿಯ ಕಲೆ, ಗುಡಿಸಲು, ಕುಣಿಯುವವರ ಪ್ರತಿಮೆಗಳಿವೆ."
+  ],
+  [
+   "🧱",
+   "Sirpur",
+   "सिरपुर",
+   "ಸಿರ್‌ಪುರ್",
+   "Sirpur was a great city beside the Mahanadi 1,400 years ago. Its Laxman temple is built of red brick, and old Buddhist, Jain and Hindu halls stand close together.",
+   "1,400 साल पहले महानदी के किनारे सिरपुर एक बड़ा नगर था। इसका लक्ष्मण मंदिर लाल ईंटों का है, और बौद्ध, जैन और हिंदू इमारतें यहाँ पास-पास मिली हैं।",
+   "1,400 ವರ್ಷಗಳ ಹಿಂದೆ ಮಹಾನದಿಯ ದಡದಲ್ಲಿ ಸಿರ್‌ಪುರ್ ದೊಡ್ಡ ನಗರವಾಗಿತ್ತು. ಇಲ್ಲಿನ ಲಕ್ಷ್ಮಣ ದೇಗುಲ ಕೆಂಪು ಇಟ್ಟಿಗೆಯದು. ಬೌದ್ಧ, ಜೈನ, ಹಿಂದೂ ಕಟ್ಟಡಗಳು ಇಲ್ಲಿ ಅಕ್ಕಪಕ್ಕದಲ್ಲೇ ಇವೆ."
+  ],
+  [
+   "🌊",
+   "Rajim",
+   "राजिम",
+   "ರಾಜಿಮ್",
+   "Three rivers, the Mahanadi, the Pairi and the Sondur, meet at Rajim. The Rajiv Lochan temple here is from the 7th century, and a big fair fills the riverbank every year.",
+   "राजिम में तीन नदियाँ मिलती हैं: महानदी, पैरी और सोंढूर। यहाँ का राजीव लोचन मंदिर 7वीं सदी का है, और हर साल नदी किनारे बड़ा मेला लगता है।",
+   "ಮಹಾನದಿ, ಪೈರಿ, ಸೊಂಢೂರ್ ಎಂಬ ಮೂರು ನದಿಗಳು ರಾಜಿಮ್‌ನಲ್ಲಿ ಸೇರುತ್ತವೆ. ಇಲ್ಲಿನ ರಾಜೀವ ಲೋಚನ ದೇಗುಲ 7ನೇ ಶತಮಾನದ್ದು. ಪ್ರತಿ ವರ್ಷ ನದಿಯ ದಡದಲ್ಲಿ ದೊಡ್ಡ ಜಾತ್ರೆ ನಡೆಯುತ್ತದೆ."
+  ],
+  [
+   "🎪",
+   "Jagdalpur",
+   "जगदलपुर",
+   "ಜಗದಲ್‌ಪುರ್",
+   "Jagdalpur was the capital of the old Bastar kingdom. Its Bastar Dussehra lasts about 75 days and is some 600 years old. People pull a giant wooden chariot with ropes.",
+   "जगदलपुर पुराने बस्तर राज्य की राजधानी था। यहाँ का बस्तर दशहरा लगभग 75 दिन चलता है और क़रीब 600 साल पुराना है। लोग रस्सियों से लकड़ी का विशाल रथ खींचते हैं।",
+   "ಜಗದಲ್‌ಪುರ್ ಹಿಂದಿನ ಬಸ್ತರ್ ರಾಜ್ಯದ ರಾಜಧಾನಿ. ಇಲ್ಲಿನ ಬಸ್ತರ್ ದಸರಾ ಸುಮಾರು 75 ದಿನ ನಡೆಯುತ್ತದೆ; ಅದಕ್ಕೆ ಸುಮಾರು 600 ವರ್ಷಗಳ ಇತಿಹಾಸ. ಜನ ಮರದ ದೊಡ್ಡ ರಥವನ್ನು ಹಗ್ಗದಿಂದ ಎಳೆಯುತ್ತಾರೆ."
+  ],
+  [
+   "🦇",
+   "Kotumsar Cave",
+   "कुटुमसर गुफा",
+   "ಕೋಟುಮ್‌ಸರ್ ಗುಹೆ",
+   "Under the forest of Kanger Valley lies a cave about 200 metres long, full of stone pillars that grew drop by drop. Pale blind fish swim in its dark pools.",
+   "कांगेर घाटी के जंगल के नीचे लगभग 200 मीटर लंबी गुफा है, जहाँ बूँद-बूँद से पत्थर के खंभे बने हैं। इसके अँधेरे पानी में फीके रंग की अंधी मछलियाँ तैरती हैं।",
+   "ಕಾಂಗೇರ್ ಕಣಿವೆಯ ಕಾಡಿನ ಕೆಳಗೆ ಸುಮಾರು 200 ಮೀಟರ್ ಉದ್ದದ ಗುಹೆ ಇದೆ. ಹನಿ ಹನಿ ನೀರಿನಿಂದ ಬೆಳೆದ ಕಲ್ಲಿನ ಕಂಬಗಳು ಒಳಗೆ ತುಂಬಿವೆ. ಕತ್ತಲೆಯ ಕೊಳಗಳಲ್ಲಿ ಕಣ್ಣು ಕಾಣದ ಬಿಳಿಚು ಮೀನುಗಳು ಈಜುತ್ತವೆ."
+  ],
+  [
+   "💦",
+   "Chitrakote Falls",
+   "चित्रकोट झरना",
+   "ಚಿತ್ರಕೋಟೆ ಜಲಪಾತ",
+   "The Indravati river curves like a horseshoe and drops about 30 metres. In the rains the falls grow nearly 300 metres wide, the widest in India.",
+   "इंद्रावती नदी घोड़े की नाल की तरह मुड़कर लगभग 30 मीटर नीचे गिरती है। बरसात में यह झरना क़रीब 300 मीटर चौड़ा हो जाता है, भारत में सबसे चौड़ा।",
+   "ಇಂದ್ರಾವತಿ ನದಿ ಕುದುರೆ ಲಾಳದಂತೆ ಬಾಗಿ ಸುಮಾರು 30 ಮೀಟರ್ ಕೆಳಗೆ ಧುಮುಕುತ್ತದೆ. ಮಳೆಗಾಲದಲ್ಲಿ ಸುಮಾರು 300 ಮೀಟರ್ ಅಗಲವಾಗುತ್ತದೆ. ಇದು ಭಾರತದ ಅತಿ ಅಗಲದ ಜಲಪಾತ."
+  ],
+  [
+   "🦌",
+   "Kondagaon · Dhokra",
+   "कोंडागाँव · ढोकरा",
+   "ಕೊಂಡಾಗಾಂವ್ · ಡೋಕ್ರಾ",
+   "Kondagaon is a town of craftspeople. Dhokra artists here cast metal with wax and clay. Each clay mould is broken to take the figure out, so no two pieces are ever the same.",
+   "कोंडागाँव कारीगरों का शहर है। यहाँ ढोकरा कलाकार मोम और मिट्टी की मदद से धातु ढालते हैं। मूर्ति निकालने के लिए साँचा तोड़ना पड़ता है, इसलिए कोई दो चीज़ें एक जैसी नहीं होतीं।",
+   "ಕೊಂಡಾಗಾಂವ್ ಕುಶಲಕರ್ಮಿಗಳ ಊರು. ಡೋಕ್ರಾ ಕಲಾವಿದರು ಮೇಣ, ಮಣ್ಣು ಬಳಸಿ ಲೋಹದ ಎರಕ ಹೊಯ್ಯುತ್ತಾರೆ. ಬೊಂಬೆ ಹೊರತೆಗೆಯಲು ಅಚ್ಚನ್ನು ಒಡೆಯಲೇಬೇಕು; ಹಾಗಾಗಿ ಒಂದರಂತೆ ಇನ್ನೊಂದು ಇರುವುದಿಲ್ಲ."
+  ]
+ ],
+ "ploc": [
+  [
+   21.8975,
+   83.395
+  ],
+  [
+   22.04,
+   82.65
+  ],
+  [
+   22.288,
+   82.166
+  ],
+  [
+   22.116,
+   81.148
+  ],
+  [
+   21.19,
+   81.4
+  ],
+  [
+   21.2444,
+   81.6306
+  ],
+  [
+   21.345,
+   82.185
+  ],
+  [
+   20.965,
+   81.8817
+  ],
+  [
+   19.075,
+   82.01
+  ],
+  [
+   18.8692,
+   81.9347
+  ],
+  [
+   19.2065,
+   81.7
+  ],
+  [
+   19.59,
+   81.665
+  ]
+ ],
+ "xtra": [
+  {
+   "ty": 100,
+   "la": 22.8369,
+   "lo": 83.315,
+   "n": [
+    "Mainpat",
+    "मैनपाट",
+    "ಮೈನ್‌ಪಾಟ್"
+   ],
+   "f": [
+    "Mainpat is a cool green plateau more than 1,000 metres high. Tibetan families made their home here in the 1960s, so prayer flags flutter beside the fields.",
+    "मैनपाट 1,000 मीटर से ऊँचा एक ठंडा, हरा पठार है। 1960 के दशक में तिब्बती परिवार यहाँ बसे, इसलिए खेतों के पास रंगीन प्रार्थना झंडियाँ लहराती हैं।",
+    "ಮೈನ್‌ಪಾಟ್ 1,000 ಮೀಟರಿಗೂ ಎತ್ತರದ ತಂಪಾದ ಹಸಿರು ಪ್ರಸ್ಥಭೂಮಿ. 1960ರ ದಶಕದಲ್ಲಿ ಟಿಬೆಟಿನ ಕುಟುಂಬಗಳು ಇಲ್ಲಿ ನೆಲೆಸಿದವು. ಹಾಗಾಗಿ ಹೊಲಗಳ ಪಕ್ಕ ಪ್ರಾರ್ಥನೆಯ ಬಾವುಟಗಳು ಹಾರಾಡುತ್ತವೆ."
+   ]
+  },
+  {
+   "ty": 101,
+   "la": 22.8929,
+   "lo": 82.9064,
+   "n": [
+    "Sitabenga Cave",
+    "सीताबेंगा गुफा",
+    "ಸೀತಾಬೆಂಗಾ ಗುಹೆ"
+   ],
+   "f": [
+    "This cave, more than 2,000 years old, has rows of benches cut in the rock. Some scholars think it was one of India's oldest theatres.",
+    "2,000 साल से भी पुरानी इस गुफा में चट्टान काटकर बैठने की क़तारें बनी हैं। कुछ विद्वान इसे भारत के सबसे पुराने नाट्यघरों में से एक मानते हैं।",
+    "2,000 ವರ್ಷಕ್ಕೂ ಹಳೆಯ ಈ ಗುಹೆಯಲ್ಲಿ ಬಂಡೆ ಕೊರೆದು ಮಾಡಿದ ಆಸನಗಳ ಸಾಲುಗಳಿವೆ. ಇದು ಭಾರತದ ಅತಿ ಹಳೆಯ ನಾಟಕಶಾಲೆಗಳಲ್ಲಿ ಒಂದು ಎಂದು ಕೆಲವು ವಿದ್ವಾಂಸರು ಹೇಳುತ್ತಾರೆ."
+   ]
+  },
+  {
+   "ty": 102,
+   "la": 18.9142,
+   "lo": 81.8653,
+   "n": [
+    "Tirathgarh Falls",
+    "तीरथगढ़ झरना",
+    "ತೀರಥ್‌ಗಢ್ ಜಲಪಾತ"
+   ],
+   "f": [
+    "The Kanger river slides down dark rock steps here, about 91 metres in all, and breaks into hundreds of milky white threads.",
+    "यहाँ कांगेर नदी काली चट्टानों की सीढ़ियों से कुल लगभग 91 मीटर नीचे उतरती है और दूध जैसी सैकड़ों सफ़ेद धाराओं में बँट जाती है।",
+    "ಇಲ್ಲಿ ಕಾಂಗೇರ್ ನದಿ ಕಪ್ಪು ಬಂಡೆಗಳ ಮೆಟ್ಟಿಲಿನಿಂದ ಒಟ್ಟು ಸುಮಾರು 91 ಮೀಟರ್ ಕೆಳಗಿಳಿಯುತ್ತದೆ; ಹಾಲಿನಂಥ ನೂರಾರು ಎಳೆಗಳಾಗಿ ಹರಡುತ್ತದೆ."
+   ]
+  },
+  {
+   "ty": 103,
+   "la": 19.135,
+   "lo": 81.385,
+   "n": [
+    "Barsur",
+    "बारसूर",
+    "ಬಾರಸೂರ್"
+   ],
+   "f": [
+    "Barsur was once a capital of the Nagavanshi kings. Its Battisa temple gets its name from its 32 stone pillars, because battis means thirty-two.",
+    "बारसूर कभी नागवंशी राजाओं की राजधानी था। यहाँ के बत्तीसा मंदिर का नाम उसके 32 पत्थर के खंभों से पड़ा।",
+    "ಬಾರಸೂರ್ ಒಂದು ಕಾಲದಲ್ಲಿ ನಾಗವಂಶಿ ರಾಜರ ರಾಜಧಾನಿ. ಇಲ್ಲಿನ ಬತ್ತೀಸಾ ದೇಗುಲಕ್ಕೆ 32 ಕಲ್ಲಿನ ಕಂಬಗಳಿವೆ; ಹಿಂದಿಯಲ್ಲಿ ಬತ್ತೀಸ್ ಅಂದರೆ ಮೂವತ್ತೆರಡು."
+   ]
+  },
+  {
+   "ty": 104,
+   "la": 22.45,
+   "lo": 81.75,
+   "n": [
+    "Achanakmar Forest",
+    "अचानकमार जंगल",
+    "ಅಚಾನಕ್‌ಮಾರ್ ಕಾಡು"
+   ],
+   "f": [
+    "Tall sal trees, bamboo and quiet streams cover the Achanakmar hills. Leopards, gaur and spotted deer live in this tiger reserve.",
+    "अचानकमार की पहाड़ियों पर ऊँचे साल, बाँस और शांत नाले हैं। इस बाघ अभयारण्य में तेंदुए, गौर और चीतल रहते हैं।",
+    "ಅಚಾನಕ್‌ಮಾರ್ ಬೆಟ್ಟಗಳಲ್ಲಿ ಎತ್ತರದ ಸಾಲ್ ಮರಗಳು, ಬಿದಿರು, ಸದ್ದಿಲ್ಲದ ತೊರೆಗಳಿವೆ. ಈ ಹುಲಿ ಸಂರಕ್ಷಿತ ಕಾಡಿನಲ್ಲಿ ಚಿರತೆ, ಕಾಟಿ, ಚುಕ್ಕೆ ಜಿಂಕೆಗಳಿವೆ."
+   ]
+  },
+  {
+   "ty": 105,
+   "la": 20.6267,
+   "lo": 81.56,
+   "n": [
+    "Gangrel Dam",
+    "गंगरेल बाँध",
+    "ಗಂಗ್ರೇಲ್ ಅಣೆಕಟ್ಟು"
+   ],
+   "f": [
+    "Gangrel, on the Mahanadi, is the longest dam in Chhattisgarh, 1,830 metres from end to end. Its lake looks like a small blue sea.",
+    "महानदी पर बना गंगरेल छत्तीसगढ़ का सबसे लंबा बाँध है, एक सिरे से दूसरे सिरे तक 1,830 मीटर। इसकी झील छोटे नीले समुद्र जैसी दिखती है।",
+    "ಮಹಾನದಿಯ ಗಂಗ್ರೇಲ್ ಛತ್ತೀಸ್‌ಗಢದ ಅತಿ ಉದ್ದದ ಅಣೆಕಟ್ಟು; ಈ ತುದಿಯಿಂದ ಆ ತುದಿಗೆ 1,830 ಮೀಟರ್. ಇದರ ಜಲಾಶಯ ಪುಟ್ಟ ನೀಲಿ ಸಮುದ್ರದಂತೆ ಕಾಣುತ್ತದೆ."
+   ]
+  }
+ ],
+ "visit": "https://www.chhattisgarhtourism.in",
+ "spec": [
+  [
+   0,
+   19.59,
+   81.665
+  ],
+  [
+   1,
+   19.3,
+   80.65
+  ],
+  [
+   2,
+   18.88,
+   81.97
+  ],
+  [
+   3,
+   22.116,
+   81.148
+  ],
+  [
+   4,
+   19.04,
+   81.9
+  ],
+  [
+   5,
+   19.72,
+   81.25
+  ],
+  [
+   6,
+   21.25,
+   81.63
+  ],
+  [
+   7,
+   22.95,
+   83.17
+  ],
+  [
+   8,
+   19.62,
+   81.68
+  ],
+  [
+   9,
+   19.075,
+   82.01
+  ],
+  [
+   10,
+   22.04,
+   82.65
+  ],
+  [
+   11,
+   20.71,
+   81.55
+  ]
+ ],
+ "peek": {
+  "en": "India's widest waterfall, a festival of 75 days, and deer made of golden metal",
+  "hi": "भारत का सबसे चौड़ा झरना, 75 दिन का त्योहार, और सुनहरी धातु के हिरण",
+  "kn": "ಭಾರತದ ಅತಿ ಅಗಲದ ಜಲಪಾತ, 75 ದಿನದ ಹಬ್ಬ, ಹೊಂಬಣ್ಣದ ಲೋಹದ ಜಿಂಕೆಗಳು"
+ },
+ "mapcol": "#7a4413",
+ "landc": [
+  "#eaf3d6",
+  "#b7d391"
+ ],
+ "rland": [
+  "#9fd6ea",
+  "#f3fbe9",
+  "#6fa653",
+  "#3f7a33",
+  "broad"
+ ],
+ "colpal": [
+  "#b8802b",
+  "#f2c14e",
+  "#7a4413",
+  "#2e6b34",
+  "#8fbf5a",
+  "#c0392b",
+  "#f5efe0",
+  "#2b6ca3",
+  "#e87f2f",
+  "#6b5b4b",
+  "#222",
+  "#d9a3a0"
+ ],
+ "ground": {
+  "g": [
+   "#2f6b32",
+   "#5c9a45",
+   "#a9cf7a"
+  ],
+  "soil": "#b5673a",
+  "f": [
+   "#e3c54f",
+   "#9cc457",
+   "#c9d86a",
+   "#d9a441"
+  ],
+  "trees": "broad tall bamboo",
+  "hill": "#7fa868",
+  "wall": [
+   "#f1e3c6",
+   "#d99a63",
+   "#9fc3d6"
+  ],
+  "roof": [
+   "#b5553a",
+   "#8a5a36"
+  ],
+  "kind": "forest"
+ },
+ "fact": [
+  [
+   "A Dhokra deer starts as clay wrapped in threads of wax. The wax melts in the fire, and shining metal takes its place.",
+   "ढोकरा हिरण की शुरुआत मोम के धागों में लिपटी मिट्टी से होती है। आग में मोम पिघल जाता है, और उसकी जगह चमकती धातु भर जाती है।",
+   "ಡೋಕ್ರಾ ಜಿಂಕೆ ಮೊದಲು ಮೇಣದ ಎಳೆ ಸುತ್ತಿದ ಮಣ್ಣಿನ ಬೊಂಬೆ. ಬೆಂಕಿಯಲ್ಲಿ ಮೇಣ ಕರಗಿ, ಆ ಜಾಗಕ್ಕೆ ಹೊಳೆಯುವ ಲೋಹ ತುಂಬಿಕೊಳ್ಳುತ್ತದೆ."
+  ],
+  [
+   "The wild water buffalo is the state animal of Chhattisgarh. Very few are left, and forest guards watch over them with great care.",
+   "वन भैंसा छत्तीसगढ़ का राजकीय पशु है। अब ये बहुत कम बचे हैं, और वन रक्षक इनकी बड़े ध्यान से देखभाल करते हैं।",
+   "ಕಾಡು ನೀರೆಮ್ಮೆ ಛತ್ತೀಸ್‌ಗಢದ ರಾಜ್ಯ ಪ್ರಾಣಿ. ಈಗ ಇವು ತುಂಬಾ ಕಡಿಮೆ ಉಳಿದಿವೆ; ಅರಣ್ಯ ಕಾವಲುಗಾರರು ಬಹಳ ಜೋಪಾನ ಮಾಡುತ್ತಾರೆ."
+  ],
+  [
+   "The hill myna of Bastar is the state bird. It whistles, chuckles and copies sounds so well that people turn round to look.",
+   "बस्तर की पहाड़ी मैना राजकीय पक्षी है। वह सीटी बजाती है और आवाज़ों की ऐसी नक़ल करती है कि लोग मुड़कर देखते हैं।",
+   "ಬಸ್ತರ್‌ನ ಬೆಟ್ಟದ ಮೈನಾ ರಾಜ್ಯ ಪಕ್ಷಿ. ಸಿಳ್ಳೆ ಹಾಕುತ್ತದೆ, ಕೇಳಿದ ಸದ್ದನ್ನು ಹಾಗೇ ಅನುಕರಿಸುತ್ತದೆ; ಜನ ತಿರುಗಿ ನೋಡುತ್ತಾರೆ!"
+  ],
+  [
+   "Musicians, dancers and elephants are carved all over the Bhoramdeo temple, like a storybook in stone.",
+   "भोरमदेव मंदिर पर चारों ओर संगीतकार, नर्तक और हाथी तराशे गए हैं, जैसे पत्थर की कहानियों की किताब।",
+   "ಭೋರಮ್‌ದೇವ್ ದೇಗುಲದ ಸುತ್ತಲೂ ವಾದ್ಯ ನುಡಿಸುವವರು, ಕುಣಿಯುವವರು, ಆನೆಗಳ ಕೆತ್ತನೆ ಇದೆ; ಕಲ್ಲಿನಲ್ಲಿ ಬರೆದ ಕಥೆ ಪುಸ್ತಕದಂತೆ."
+  ],
+  [
+   "Dancers of Bastar wear this crown of horns, with strings of cowrie shells and feathers, and beat long drums at weddings.",
+   "बस्तर के नर्तक सींगों, कौड़ियों की लड़ियों और पंखों वाला यह मुकुट पहनते हैं और शादियों में लंबे ढोल बजाते हैं।",
+   "ಬಸ್ತರ್‌ನ ಕುಣಿತಗಾರರು ಮದುವೆಗಳಲ್ಲಿ ಕೊಂಬು, ಕವಡೆ ಸರ, ಗರಿಗಳ ಈ ಕಿರೀಟ ಧರಿಸಿ ಉದ್ದನೆಯ ಡೋಲು ಬಾರಿಸುತ್ತಾರೆ."
+  ],
+  [
+   "A dried bottle gourd, pierced with tiny holes, becomes a lamp. At night it throws flowers of light on the wall.",
+   "सूखी लौकी में नन्हे छेद करने से वह दीपक बन जाती है। रात को वह दीवार पर रोशनी के फूल बिखेरती है।",
+   "ಒಣಗಿದ ಸೋರೆ ಬುರುಡೆಗೆ ಪುಟ್ಟ ಪುಟ್ಟ ತೂತು ಮಾಡಿದರೆ ದೀಪವಾಗುತ್ತದೆ. ರಾತ್ರಿ ಗೋಡೆಯ ಮೇಲೆ ಬೆಳಕಿನ ಹೂಗಳು ಮೂಡುತ್ತವೆ."
+  ],
+  [
+   "Farra are soft rolls of rice dough, steamed and then tossed with mustard seeds and curry leaves. No oil bath needed!",
+   "फरा चावल के आटे के नरम बेलन हैं, जिन्हें भाप में पकाकर राई और करी पत्ते का छौंक लगाते हैं। तलने की ज़रूरत नहीं!",
+   "ಫರಾ ಅಂದರೆ ಅಕ್ಕಿ ಹಿಟ್ಟಿನ ಮೆತ್ತನೆ ಉರುಳೆಗಳು. ಹಬೆಯಲ್ಲಿ ಬೇಯಿಸಿ ಸಾಸಿವೆ, ಕರಿಬೇವಿನ ಒಗ್ಗರಣೆ ಹಾಕುತ್ತಾರೆ. ಎಣ್ಣೆಯಲ್ಲಿ ಕರಿಯಬೇಕಿಲ್ಲ!"
+  ],
+  [
+   "Mahua flowers fall at night like soft cream beads. Families go to the forest at dawn to gather them in baskets.",
+   "महुआ के फूल रात में नरम मोतियों की तरह झरते हैं। परिवार भोर में जंगल जाकर इन्हें टोकरियों में चुनते हैं।",
+   "ಹಿಪ್ಪೆ ಹೂಗಳು ರಾತ್ರಿ ಮೆತ್ತನೆಯ ಮುತ್ತುಗಳಂತೆ ಉದುರುತ್ತವೆ. ಮನೆಮಂದಿ ಬೆಳಗಾಗುವ ಮುಂಚೆ ಕಾಡಿಗೆ ಹೋಗಿ ಬುಟ್ಟಿಯಲ್ಲಿ ಆಯ್ದು ತರುತ್ತಾರೆ."
+  ],
+  [
+   "Bastar's blacksmiths heat iron till it glows and beat it thin. Their black lamps with tiny deer have a GI tag.",
+   "बस्तर के लोहार लोहे को लाल होने तक तपाकर पतला पीटते हैं। नन्हे हिरणों वाले उनके काले दीपकों की कला को जीआई टैग मिला है।",
+   "ಬಸ್ತರ್‌ನ ಕಮ್ಮಾರರು ಕಬ್ಬಿಣವನ್ನು ಕೆಂಪಗೆ ಕಾಯಿಸಿ ತೆಳ್ಳಗೆ ಬಡಿಯುತ್ತಾರೆ. ಪುಟ್ಟ ಜಿಂಕೆಗಳಿರುವ ಇಂಥ ಕಪ್ಪು ದೀಪಗಳ ಕಲೆಗೆ ಜಿಐ ಗುರುತು ಇದೆ."
+  ],
+  [
+   "Villagers build the great chariot of Bastar Dussehra from forest wood, and hundreds of people pull it together.",
+   "गाँव के लोग जंगल की लकड़ी से बस्तर दशहरे का बड़ा रथ बनाते हैं, और सैकड़ों लोग मिलकर उसे खींचते हैं।",
+   "ಹಳ್ಳಿಯ ಜನ ಕಾಡಿನ ಮರದಿಂದ ಬಸ್ತರ್ ದಸರಾದ ದೊಡ್ಡ ರಥ ಮಾಡುತ್ತಾರೆ; ನೂರಾರು ಜನ ಸೇರಿ ಅದನ್ನು ಎಳೆಯುತ್ತಾರೆ."
+  ],
+  [
+   "Kosa is tussar silk from forest cocoons. It is golden by itself, like honey, even before any dye touches it.",
+   "कोसा जंगल के कोकून से मिलने वाला टसर सिल्क है। बिना किसी रंग के भी यह शहद जैसा सुनहरा होता है।",
+   "ಕೋಸಾ ಅಂದರೆ ಕಾಡಿನ ಗೂಡುಗಳಿಂದ ಬರುವ ಟಸರ್ ರೇಷ್ಮೆ. ಬಣ್ಣ ಹಾಕುವ ಮೊದಲೇ ಅದು ಜೇನಿನಂತೆ ಹೊಂಬಣ್ಣ."
+  ],
+  [
+   "Chila is a thin pancake of rice batter, quick and soft. In many homes it is breakfast, with a hot tomato chutney.",
+   "चीला चावल के घोल का पतला, नरम और झटपट बनने वाला व्यंजन है। बहुत से घरों में यह टमाटर की तीखी चटनी के साथ नाश्ता है।",
+   "ಚೀಲಾ ಅಂದರೆ ಅಕ್ಕಿ ಹಿಟ್ಟಿನ ತೆಳು ದೋಸೆ; ಬೇಗ ಆಗುತ್ತದೆ. ಎಷ್ಟೋ ಮನೆಗಳಲ್ಲಿ ಖಾರದ ಟೊಮೆಟೊ ಚಟ್ನಿಯ ಜೊತೆ ಬೆಳಗಿನ ತಿಂಡಿ ಇದೇ."
+  ],
+  [
+   "Dhokra artists press lines of wax into feathers, so the metal peacock keeps every tiny stripe.",
+   "ढोकरा कलाकार मोम की लकीरों से पंख बनाते हैं, इसलिए धातु के मोर में हर बारीक धारी दिखती है।",
+   "ಡೋಕ್ರಾ ಕಲಾವಿದರು ಮೇಣದ ಗೆರೆಗಳಿಂದ ಗರಿ ಮಾಡುತ್ತಾರೆ; ಹಾಗಾಗಿ ಲೋಹದ ನವಿಲಿನಲ್ಲೂ ಒಂದೊಂದು ಗೆರೆ ಕಾಣುತ್ತದೆ."
+  ],
+  [
+   "A wild buffalo calf is born fluffy and light brown. Its coat turns dark as it grows, and the herd keeps it in the middle.",
+   "वन भैंसे का बछड़ा रोएँदार और हल्का भूरा होता है। बढ़ने पर वह काला हो जाता है, और झुंड उसे बीच में रखता है।",
+   "ಕಾಡು ನೀರೆಮ್ಮೆಯ ಕರು ಹುಟ್ಟಿದಾಗ ತಿಳಿಕಂದು, ಮೈತುಂಬ ಮೆತ್ತನೆ ಕೂದಲು. ಬೆಳೆದಂತೆ ಕಪ್ಪಾಗುತ್ತದೆ; ಹಿಂಡು ಅದನ್ನು ನಡುವೆ ಇಟ್ಟು ಕಾಯುತ್ತದೆ."
+  ],
+  [
+   "The common myna is brown with a yellow patch by its eye. It struts about courtyards looking for insects.",
+   "देसी मैना भूरी होती है और आँख के पास पीला धब्बा होता है। वह आँगन में ठुमककर कीड़े ढूँढती है।",
+   "ಗೊರವಂಕ ಕಂದು ಬಣ್ಣದ ಹಕ್ಕಿ; ಕಣ್ಣಿನ ಪಕ್ಕ ಹಳದಿ ಮಚ್ಚೆ. ಅಂಗಳದಲ್ಲಿ ಗತ್ತಿನಿಂದ ಓಡಾಡುತ್ತಾ ಹುಳು ಹುಡುಕುತ್ತದೆ."
+  ],
+  [
+   "The Laxman temple at Sirpur is about 1,400 years old. It is one of India's finest old temples made of brick.",
+   "सिरपुर का लक्ष्मण मंदिर लगभग 1,400 साल पुराना है। ईंटों से बने भारत के सबसे सुंदर पुराने मंदिरों में यह एक है।",
+   "ಸಿರ್‌ಪುರ್‌ನ ಲಕ್ಷ್ಮಣ ದೇಗುಲಕ್ಕೆ ಸುಮಾರು 1,400 ವರ್ಷ. ಇಟ್ಟಿಗೆಯಿಂದ ಕಟ್ಟಿದ ಭಾರತದ ಅತಿ ಸುಂದರ ಹಳೆಯ ದೇಗುಲಗಳಲ್ಲಿ ಇದೂ ಒಂದು."
+  ],
+  [
+   "After Diwali, cowherds dance the Raut Nacha in turbans full of paper flowers, singing short, clever couplets.",
+   "दिवाली के बाद ग्वाले काग़ज़ के फूलों से सजी पगड़ी पहनकर राउत नाच करते हैं और छोटे-छोटे मज़ेदार दोहे गाते हैं।",
+   "ದೀಪಾವಳಿಯ ನಂತರ ದನಗಾಹಿಗಳು ಕಾಗದದ ಹೂವಿನ ಪೇಟ ಸುತ್ತಿ ರಾವುತ್ ಕುಣಿತ ಮಾಡುತ್ತಾರೆ; ಪುಟ್ಟ ಜಾಣ ಪದ್ಯಗಳನ್ನು ಹಾಡುತ್ತಾರೆ."
+  ],
+  [
+   "A dried gourd makes a light water bottle. Forest people have carried tumba bottles on long walks for ages.",
+   "सूखी लौकी से पानी की हल्की सुराही बनती है। जंगल के लोग लंबे रास्तों पर तुंबा साथ रखते आए हैं।",
+   "ಒಣಗಿದ ಸೋರೆ ಬುರುಡೆ ಹಗುರವಾದ ನೀರಿನ ಸೀಸೆಯಾಗುತ್ತದೆ. ಕಾಡಿನ ಜನ ದೂರದ ಹಾದಿಗೆ ಇದನ್ನೇ ಹಿಡಿದು ಹೋಗುತ್ತಿದ್ದರು."
+  ],
+  [
+   "Muthia means a fistful. Rice and spices are pressed in the fist to give the dumpling its shape, then steamed.",
+   "मुठिया नाम मुट्ठी से आया है। चावल और मसालों को मुट्ठी में दबाकर आकार देते हैं, फिर भाप में पकाते हैं।",
+   "ಮುಠಿಯಾ ಅಂದರೆ ಮುಷ್ಟಿ. ಅಕ್ಕಿ, ಮಸಾಲೆಯನ್ನು ಮುಷ್ಟಿಯಲ್ಲಿ ಒತ್ತಿ ಆಕಾರ ಕೊಟ್ಟು ಹಬೆಯಲ್ಲಿ ಬೇಯಿಸುತ್ತಾರೆ."
+  ],
+  [
+   "Mahua dries in the sun till it looks like raisins. It is sweet, and people cook it into laddus and rotis.",
+   "महुआ धूप में सूखकर किशमिश जैसा दिखता है। यह मीठा होता है, और लोग इससे लड्डू और रोटी बनाते हैं।",
+   "ಹಿಪ್ಪೆ ಹೂವು ಬಿಸಿಲಿಗೆ ಒಣಗಿ ದ್ರಾಕ್ಷಿಯಂತೆ ಕಾಣುತ್ತದೆ. ಅದು ಸಿಹಿ; ಅದರಿಂದ ಲಡ್ಡು, ರೊಟ್ಟಿ ಮಾಡುತ್ತಾರೆ."
+  ],
+  [
+   "Bastar's iron figures are tall and thin, like shadows at sunset. This one is playing a drum for the dance.",
+   "बस्तर की लोहे की मूर्तियाँ शाम की परछाइयों जैसी लंबी और पतली होती हैं। यह वाली नाच के लिए ढोल बजा रही है।",
+   "ಬಸ್ತರ್‌ನ ಕಬ್ಬಿಣದ ಬೊಂಬೆಗಳು ಸಂಜೆಯ ನೆರಳಿನಂತೆ ಉದ್ದ, ತೆಳ್ಳಗೆ. ಈ ಬೊಂಬೆ ಕುಣಿತಕ್ಕೆ ಡೋಲು ಬಾರಿಸುತ್ತಿದೆ."
+  ],
+  [
+   "The smaller Phool Rath, the flower chariot, goes round Jagdalpur on evenings of Bastar Dussehra.",
+   "छोटा फूल रथ बस्तर दशहरे की शामों में जगदलपुर की परिक्रमा करता है।",
+   "ಬಸ್ತರ್ ದಸರಾದ ಸಂಜೆಗಳಲ್ಲಿ ಚಿಕ್ಕದಾದ ಹೂವಿನ ರಥ ಜಗದಲ್‌ಪುರ್‌ನಲ್ಲಿ ಒಂದು ಸುತ್ತು ಬರುತ್ತದೆ."
+  ],
+  [
+   "Bastar's thick cotton sarees are coloured with the root of the aal tree, which gives a deep, earthy red.",
+   "बस्तर की मोटी सूती साड़ियाँ आल पेड़ की जड़ से रँगी जाती हैं, जो मिट्टी जैसा गहरा लाल रंग देती है।",
+   "ಬಸ್ತರ್‌ನ ದಪ್ಪ ಹತ್ತಿ ಸೀರೆಗಳಿಗೆ ಆಲ್ ಎಂಬ ಮರದ ಬೇರಿನ ಬಣ್ಣ ಹಾಕುತ್ತಾರೆ; ಅದು ಮಣ್ಣಿನಂಥ ಗಾಢ ಕೆಂಪು."
+  ],
+  [
+   "Angakar roti is a thick rice bread wrapped in leaves and baked slowly on embers, smoky outside and soft inside.",
+   "अंगाकर रोटी चावल की मोटी रोटी है, जिसे पत्तों में लपेटकर अंगारों पर धीरे-धीरे सेंकते हैं। बाहर से सोंधी, अंदर से नरम।",
+   "ಅಂಗಾಕರ್ ದಪ್ಪನೆಯ ಅಕ್ಕಿ ರೊಟ್ಟಿ. ಎಲೆಯಲ್ಲಿ ಸುತ್ತಿ ಕೆಂಡದ ಮೇಲೆ ನಿಧಾನವಾಗಿ ಸುಡುತ್ತಾರೆ; ಹೊರಗೆ ಹೊಗೆಯ ಘಮ, ಒಳಗೆ ಮೆತ್ತಗೆ."
+  ],
+  [
+   "Bafauri is ground gram dal with onion and spices, steamed instead of fried. It is light and full of goodness.",
+   "बफौरी पिसी चना दाल, प्याज़ और मसालों से बनती है। इसे तला नहीं, भाप में पकाया जाता है, इसलिए हल्की रहती है।",
+   "ಬಫೌರಿ ಅಂದರೆ ರುಬ್ಬಿದ ಕಡಲೆಬೇಳೆ, ಈರುಳ್ಳಿ, ಮಸಾಲೆಯ ತಿಂಡಿ. ಕರಿಯದೆ ಹಬೆಯಲ್ಲಿ ಬೇಯಿಸುವುದರಿಂದ ಹೊಟ್ಟೆಗೆ ಹಗುರ."
+  ],
+  [
+   "For dehrori, rice and curd batter is fried into little cakes and dipped in sugar syrup. It is a Diwali treat.",
+   "देहरौरी के लिए चावल और दही के घोल की टिकियाँ तलकर चाशनी में डुबोते हैं। यह दिवाली की मिठाई है।",
+   "ದೇಹ್ರೌರಿಗೆ ಅಕ್ಕಿ, ಮೊಸರಿನ ಹಿಟ್ಟನ್ನು ಪುಟ್ಟ ಬಿಲ್ಲೆಗಳಂತೆ ಕರಿದು ಸಕ್ಕರೆ ಪಾಕದಲ್ಲಿ ಅದ್ದುತ್ತಾರೆ. ಇದು ದೀಪಾವಳಿಯ ಸಿಹಿ."
+  ],
+  [
+   "Khurmi is a crisp sweet biscuit of flour and jaggery. Children find it in their toy pots at the Pola festival.",
+   "खुरमी आटे और गुड़ का कुरकुरा मीठा है। पोला के त्योहार पर यह बच्चों के खिलौना बर्तनों में भी रखी जाती है।",
+   "ಖುರ್ಮಿ ಹಿಟ್ಟು, ಬೆಲ್ಲದ ಗರಿಗರಿ ಸಿಹಿ ಬಿಸ್ಕತ್ತು. ಪೋಲಾ ಹಬ್ಬದಲ್ಲಿ ಮಕ್ಕಳ ಆಟಿಕೆ ಪಾತ್ರೆಗಳಲ್ಲೂ ಇದನ್ನು ಇಡುತ್ತಾರೆ."
+  ],
+  [
+   "Thethri is gram flour dough twisted by hand into rings and knots, then fried. It stays crunchy for days.",
+   "ठेठरी बेसन के आटे को हाथ से मोड़कर छल्ले और गाँठें बनाकर तली जाती है। यह कई दिन कुरकुरी रहती है।",
+   "ಠೇಠ್ರಿ ಅಂದರೆ ಕಡಲೆ ಹಿಟ್ಟನ್ನು ಕೈಯಲ್ಲೇ ಉಂಗುರ, ಗಂಟಿನಂತೆ ತಿರುವಿ ಕರಿದ ತಿಂಡಿ. ಎಷ್ಟೋ ದಿನ ಗರಿಗರಿ ಇರುತ್ತದೆ."
+  ],
+  [
+   "Tendu fruit ripens in the summer forest. Inside the hard skin it is soft and sweet, and bears love it too.",
+   "तेंदू का फल गर्मियों के जंगल में पकता है। कड़े छिलके के अंदर यह नरम और मीठा होता है, और भालुओं को भी भाता है।",
+   "ತೂಬರೆ ಹಣ್ಣು ಬೇಸಿಗೆಯ ಕಾಡಿನಲ್ಲಿ ಹಣ್ಣಾಗುತ್ತದೆ. ಗಟ್ಟಿ ಸಿಪ್ಪೆಯ ಒಳಗೆ ಮೆತ್ತನೆಯ ಸಿಹಿ ತಿರುಳು; ಕರಡಿಗೂ ಇದು ಇಷ್ಟ."
+  ],
+  [
+   "Bastar's villages are full of tamarind trees. Families shell the sour brown pods together and sell them at the market.",
+   "बस्तर के गाँवों में इमली के बहुत पेड़ हैं। परिवार मिलकर खट्टी भूरी फलियाँ छीलते हैं और हाट में बेचते हैं।",
+   "ಬಸ್ತರ್‌ನ ಹಳ್ಳಿಗಳ ತುಂಬ ಹುಣಸೆ ಮರಗಳು. ಮನೆಮಂದಿ ಸೇರಿ ಹುಳಿ ಹುಣಸೆಯ ಸಿಪ್ಪೆ ಬಿಡಿಸಿ ಸಂತೆಯಲ್ಲಿ ಮಾರುತ್ತಾರೆ."
+  ],
+  [
+   "Rice covers most of the farmland here, so Chhattisgarh is called the rice bowl of India.",
+   "यहाँ के ज़्यादातर खेतों में धान होता है, इसलिए छत्तीसगढ़ को भारत का धान का कटोरा कहते हैं।",
+   "ಇಲ್ಲಿನ ಹೆಚ್ಚಿನ ಹೊಲಗಳಲ್ಲಿ ಬೆಳೆಯುವುದು ಭತ್ತ. ಅದಕ್ಕೇ ಛತ್ತೀಸ್‌ಗಢವನ್ನು ಭಾರತದ ಅಕ್ಕಿಯ ಬಟ್ಟಲು ಎನ್ನುತ್ತಾರೆ."
+  ],
+  [
+   "The mandar has a body of baked clay and a deep, round voice. Karma dancers step to its beat all night.",
+   "मांदर का खोल पकी मिट्टी का होता है और आवाज़ गहरी। करमा नाचने वाले रात भर इसकी ताल पर थिरकते हैं।",
+   "ಮಾಂದರ್ ಮದ್ದಳೆಯ ಒಡಲು ಸುಟ್ಟ ಮಣ್ಣಿನದು, ದನಿ ಗಂಭೀರ. ಕರ್ಮಾ ಕುಣಿತದವರು ರಾತ್ರಿಯಿಡೀ ಇದರ ತಾಳಕ್ಕೆ ಹೆಜ್ಜೆ ಹಾಕುತ್ತಾರೆ."
+  ],
+  [
+   "Nobody blows this flute! Swing it through the air and it sings. Walkers used it to keep wild animals away.",
+   "इस बाँसुरी को कोई फूँकता नहीं! हवा में घुमाओ और यह गाने लगती है। राहगीर इससे जंगली जानवरों को दूर रखते थे।",
+   "ಈ ಕೊಳಲನ್ನು ಯಾರೂ ಊದುವುದಿಲ್ಲ! ಗಾಳಿಯಲ್ಲಿ ಬೀಸಿದರೆ ಹಾಡುತ್ತದೆ. ಕಾಡಿನಲ್ಲಿ ನಡೆಯುವವರು ಇದನ್ನು ಬೀಸಿ ಪ್ರಾಣಿಗಳನ್ನು ದೂರ ಇಡುತ್ತಿದ್ದರು."
+  ],
+  [
+   "Gedi are bamboo stilts for the rainy Hareli festival. They lift children above the mud, and some even rattle.",
+   "गेड़ी बरसात के हरेली त्योहार की बाँस की टाँगें हैं। ये बच्चों को कीचड़ से ऊपर रखती हैं, और कुछ खड़खड़ाती भी हैं।",
+   "ಗೇಡಿ ಅಂದರೆ ಮಳೆಗಾಲದ ಹರೇಲಿ ಹಬ್ಬದ ಬಿದಿರಿನ ಮರಗಾಲು. ಮಕ್ಕಳನ್ನು ಕೆಸರಿನಿಂದ ಮೇಲೆ ಎತ್ತುತ್ತದೆ; ಕೆಲವು ಗಿಲಿಗಿಲಿ ಸದ್ದೂ ಮಾಡುತ್ತವೆ."
+  ],
+  [
+   "At Pola, farmers thank their oxen with a holiday. Children get a clay bull on wheels to pull along.",
+   "पोला पर किसान अपने बैलों को छुट्टी देकर धन्यवाद कहते हैं। बच्चों को खींचने के लिए पहियों वाला मिट्टी का बैल मिलता है।",
+   "ಪೋಲಾ ಹಬ್ಬದಂದು ರೈತರು ಎತ್ತುಗಳಿಗೆ ಬಿಡುವು ಕೊಟ್ಟು ಕೃತಜ್ಞತೆ ಹೇಳುತ್ತಾರೆ. ಮಕ್ಕಳಿಗೆ ಎಳೆದಾಡಲು ಚಕ್ರದ ಮಣ್ಣಿನ ಎತ್ತು ಸಿಗುತ್ತದೆ."
+  ],
+  [
+   "Suwa means parrot. Women place clay parrots in a basket of paddy and dance around it, clapping and singing.",
+   "सुआ यानी तोता। महिलाएँ धान की टोकरी में मिट्टी के तोते रखकर उसके चारों ओर ताली बजाते हुए नाचती और गाती हैं।",
+   "ಸುವಾ ಅಂದರೆ ಗಿಳಿ. ಹೆಂಗಸರು ಭತ್ತದ ಬುಟ್ಟಿಯಲ್ಲಿ ಮಣ್ಣಿನ ಗಿಳಿಗಳನ್ನಿಟ್ಟು, ಸುತ್ತ ಚಪ್ಪಾಳೆ ತಟ್ಟಿ ಹಾಡುತ್ತಾ ಕುಣಿಯುತ್ತಾರೆ."
+  ],
+  [
+   "Cowries were once used as money. Banjara women of Bastar stitch the little shells on bags, belts and caps.",
+   "कौड़ियाँ कभी पैसों की तरह चलती थीं। बस्तर की बंजारा महिलाएँ इन्हें थैलों, कमरबंद और टोपियों पर टाँकती हैं।",
+   "ಕವಡೆ ಒಂದು ಕಾಲದಲ್ಲಿ ಹಣವಾಗಿತ್ತು. ಬಸ್ತರ್‌ನ ಬಂಜಾರ ಹೆಂಗಸರು ಚೀಲ, ಸೊಂಟಪಟ್ಟಿ, ಟೋಪಿಗಳಿಗೆ ಕವಡೆ ಹೊಲಿಯುತ್ತಾರೆ."
+  ],
+  [
+   "Potters of Nagarnar in Bastar make proud clay elephants, with beads, bells and blankets all shaped by hand.",
+   "बस्तर के नगरनार के कुम्हार शान से खड़े मिट्टी के हाथी बनाते हैं, जिनकी मालाएँ, घंटियाँ और झूल सब हाथ से गढ़ी जाती हैं।",
+   "ಬಸ್ತರ್‌ನ ನಗರನಾರ್ ಊರಿನ ಕುಂಬಾರರು ಗತ್ತಿನ ಮಣ್ಣಿನ ಆನೆ ಮಾಡುತ್ತಾರೆ; ಮಣಿಸರ, ಗಂಟೆ, ಹೊದಿಕೆ ಎಲ್ಲವೂ ಕೈಯಲ್ಲೇ ಮಾಡಿದ್ದು."
+  ],
+  [
+   "On the cool Mainpat plateau, Tibetan monks chant in bright painted monasteries among the green fields.",
+   "मैनपाट के ठंडे पठार पर खेतों के बीच रंग-बिरंगे मठों में तिब्बती भिक्षु मंत्र गाते हैं।",
+   "ತಂಪಾದ ಮೈನ್‌ಪಾಟ್‌ನಲ್ಲಿ ಹೊಲಗಳ ನಡುವೆ ಬಣ್ಣಬಣ್ಣದ ಮಠಗಳಿವೆ; ಅಲ್ಲಿ ಟಿಬೆಟಿನ ಭಿಕ್ಷುಗಳು ಮಂತ್ರ ಪಠಿಸುತ್ತಾರೆ."
+  ],
+  [
+   "Mama and bhanja mean uncle and nephew. A story says an uncle and his nephew built this tall temple at Barsur.",
+   "एक कहानी कहती है कि बारसूर का यह ऊँचा मंदिर एक मामा और उनके भांजे ने मिलकर बनाया, इसलिए इसका यह नाम पड़ा।",
+   "ಮಾಮಾ ಅಂದರೆ ಸೋದರಮಾವ, ಭಾಂಜಾ ಅಂದರೆ ಸೋದರಳಿಯ. ಬಾರಸೂರ್‌ನ ಈ ಎತ್ತರದ ದೇಗುಲವನ್ನು ಮಾವ, ಅಳಿಯ ಸೇರಿ ಕಟ್ಟಿದರೆಂದು ಕಥೆ ಹೇಳುತ್ತದೆ."
+  ],
+  [
+   "Giant dumpers carry coal in the open mines of Korba. One wheel is taller than a grown-up!",
+   "कोरबा की खुली खदानों में विशाल डंपर कोयला ढोते हैं। इनका एक पहिया बड़े आदमी से भी ऊँचा होता है!",
+   "ಕೋರ್ಬಾದ ತೆರೆದ ಗಣಿಗಳಲ್ಲಿ ದೈತ್ಯ ಡಂಪರ್‌ಗಳು ಕಲ್ಲಿದ್ದಲು ಸಾಗಿಸುತ್ತವೆ. ಇದರ ಒಂದು ಚಕ್ರ ದೊಡ್ಡವರಿಗಿಂತ ಎತ್ತರ!"
+  ],
+  [
+   "The sloth bear eats ants, honey and mahua flowers. A mother carries her cubs on her shaggy back.",
+   "भालू चींटियाँ, शहद और महुआ के फूल खाता है। माँ भालू अपने बच्चों को झबरी पीठ पर बिठाकर चलती है।",
+   "ಕರಡಿ ಇರುವೆ, ಜೇನು, ಹಿಪ್ಪೆ ಹೂವು ತಿನ್ನುತ್ತದೆ. ತಾಯಿ ಕರಡಿ ಮರಿಗಳನ್ನು ಕೂದಲು ತುಂಬಿದ ಬೆನ್ನ ಮೇಲೆ ಹೊತ್ತು ನಡೆಯುತ್ತದೆ."
+  ],
+  [
+   "This little fish lives in the dark of Kotumsar Cave. It cannot see, so it finds its way by touch.",
+   "यह नन्ही मछली कुटुमसर गुफा के अँधेरे में रहती है। यह देख नहीं सकती, इसलिए छूकर रास्ता ढूँढती है।",
+   "ಈ ಪುಟ್ಟ ಮೀನು ಕೋಟುಮ್‌ಸರ್ ಗುಹೆಯ ಕತ್ತಲೆಯಲ್ಲಿ ಬದುಕುತ್ತದೆ. ಕಣ್ಣು ಕಾಣದು; ಮುಟ್ಟಿ ಮುಟ್ಟಿ ದಾರಿ ಹುಡುಕುತ್ತದೆ."
+  ],
+  [
+   "Sal is the state tree. Its big leaves are pinned together with bits of bamboo to make plates and bowls.",
+   "साल राजकीय पेड़ है। इसके बड़े पत्तों को बाँस की सींकों से जोड़कर पत्तल और दोने बनते हैं।",
+   "ಸಾಲ್ ರಾಜ್ಯದ ಅಧಿಕೃತ ಮರ. ಇದರ ಅಗಲ ಎಲೆಗಳನ್ನು ಬಿದಿರಿನ ಕಡ್ಡಿಯಿಂದ ಚುಚ್ಚಿ ತಟ್ಟೆ, ದೊನ್ನೆ ಮಾಡುತ್ತಾರೆ."
+  ]
+ ],
+ "ride": [
+  [
+   [
+    "Clackety-clack! The train hums along beside the paddy fields. A bell maker shares a window seat.",
+    "\"My old brass bell has cracked,\" the bell maker says. \"Take it. It can sing again as something new.\""
+   ],
+   [
+    "छुक-छुक! रेलगाड़ी धान के खेतों के साथ-साथ चलती है। खिड़की के पास एक घंटी बनाने वाले बैठे हैं।",
+    "\"मेरी यह पीतल की घंटी चटक गई है,\" वे कहते हैं। \"ले लो। यह कुछ नया बनकर फिर गाएगी।\""
+   ],
+   [
+    "ಚುಕುಬುಕು! ರೈಲು ಭತ್ತದ ಗದ್ದೆಗಳ ಪಕ್ಕದಲ್ಲೇ ಓಡುತ್ತದೆ. ಕಿಟಕಿಯ ಬಳಿ ಗಂಟೆ ಮಾಡುವವರೊಬ್ಬರು ಕುಳಿತಿದ್ದಾರೆ.",
+    "\"ನನ್ನ ಹಿತ್ತಾಳೆ ಗಂಟೆ ಬಿರುಕು ಬಿಟ್ಟಿದೆ,\" ಅನ್ನುತ್ತಾರೆ. \"ತಗೋ. ಹೊಸದೇನೋ ಆಗಿ ಮತ್ತೆ ಹಾಡಲಿ.\""
+   ]
+  ],
+  [
+   [
+    "The bus smells of guavas and wet earth. A weaver shows Diya a cocoon, as light as a feather.",
+    "\"Keep this bit of thread,\" says the weaver. \"Every good thing begins with a thread.\""
+   ],
+   [
+    "बस में अमरूद और गीली मिट्टी की ख़ुशबू है। एक बुनकर दीया को पंख जैसा हल्का कोकून दिखाती हैं।",
+    "\"यह धागा रख लो,\" बुनकर कहती हैं। \"हर अच्छी चीज़ एक धागे से शुरू होती है।\""
+   ],
+   [
+    "ಬಸ್ಸಿನಲ್ಲಿ ಸೀಬೆ ಹಣ್ಣು, ಹಸಿ ಮಣ್ಣಿನ ಘಮ. ನೇಕಾರ್ತಿಯೊಬ್ಬರು ದಿಯಾಗೆ ಗರಿಯಷ್ಟು ಹಗುರವಾದ ರೇಷ್ಮೆ ಗೂಡು ತೋರಿಸುತ್ತಾರೆ.",
+    "\"ಈ ಎಳೆ ಇಟ್ಟುಕೋ,\" ಅನ್ನುತ್ತಾರೆ. \"ಒಳ್ಳೆಯದೆಲ್ಲ ಒಂದು ಎಳೆಯಿಂದಲೇ ಶುರು.\""
+   ]
+  ],
+  [
+   [
+    "Bump, bump! The jeep climbs into the Maikal hills. Bees buzz round a tall tree.",
+    "A honey gatherer gives Diya a lump of golden beeswax. It smells like flowers."
+   ],
+   [
+    "धड़-धड़! जीप मैकल की पहाड़ियों में चढ़ती है। एक ऊँचे पेड़ के चारों ओर मधुमक्खियाँ भिनभिनाती हैं।",
+    "शहद निकालने वाले एक काका दीया को सुनहरे मोम का डला देते हैं। उससे फूलों की ख़ुशबू आती है।"
+   ],
+   [
+    "ದಡಬಡ! ಜೀಪು ಮೈಕಲ್ ಬೆಟ್ಟ ಹತ್ತುತ್ತದೆ. ಎತ್ತರದ ಮರದ ಸುತ್ತ ಜೇನ್ನೊಣಗಳು ಗುಂಯ್‌ಗುಡುತ್ತವೆ.",
+    "ಜೇನು ಕೀಳುವವರು ದಿಯಾಗೆ ಹೊಂಬಣ್ಣದ ಮೇಣದ ಉಂಡೆ ಕೊಡುತ್ತಾರೆ. ಅದಕ್ಕೆ ಹೂವಿನ ಘಮ."
+   ]
+  ],
+  [
+   [
+    "The bus rolls down to the plains. Far away, tall chimneys stand like pencils.",
+    "\"That is where the rails are made,\" says the driver. \"Your train ran on them!\""
+   ],
+   [
+    "बस मैदान में उतर आती है। दूर ऊँची चिमनियाँ पेंसिलों जैसी खड़ी हैं।",
+    "\"पटरियाँ वहीं बनती हैं,\" ड्राइवर कहते हैं। \"तुम्हारी रेलगाड़ी उन्हीं पर चली थी!\""
+   ],
+   [
+    "ಬಸ್ಸು ಬಯಲಿಗೆ ಇಳಿಯುತ್ತದೆ. ದೂರದಲ್ಲಿ ಎತ್ತರದ ಚಿಮಣಿಗಳು ಪೆನ್ಸಿಲ್‌ಗಳಂತೆ ನಿಂತಿವೆ.",
+    "\"ಹಳಿಗಳು ತಯಾರಾಗುವುದು ಅಲ್ಲೇ,\" ಅನ್ನುತ್ತಾರೆ ಚಾಲಕರು. \"ನಿನ್ನ ರೈಲು ಓಡಿದ್ದೂ ಅವುಗಳ ಮೇಲೇ!\""
+   ]
+  ],
+  [
+   [
+    "A short train hop! A steel worker polishes an old brass button for Diya.",
+    "\"Brass never gets old,\" the worker winks. \"It only waits for a new shape.\""
+   ],
+   [
+    "रेल की छोटी-सी सवारी! इस्पात कारख़ाने के एक कामगार दीया के लिए पीतल का पुराना बटन चमकाते हैं।",
+    "\"पीतल बूढ़ा नहीं होता,\" वे आँख मारकर कहते हैं। \"बस नए रूप का इंतज़ार करता है।\""
+   ],
+   [
+    "ರೈಲಿನಲ್ಲಿ ಪುಟ್ಟ ಪಯಣ! ಉಕ್ಕಿನ ಕಾರ್ಖಾನೆಯ ಕೆಲಸಗಾರರೊಬ್ಬರು ಹಳೆಯ ಹಿತ್ತಾಳೆ ಗುಂಡಿಯನ್ನು ಉಜ್ಜಿ ಹೊಳೆಯಿಸಿ ದಿಯಾಗೆ ಕೊಡುತ್ತಾರೆ.",
+    "\"ಹಿತ್ತಾಳೆಗೆ ವಯಸ್ಸಾಗುವುದಿಲ್ಲ,\" ಎಂದು ಕಣ್ಣು ಮಿಟುಕಿಸುತ್ತಾರೆ. \"ಹೊಸ ರೂಪಕ್ಕಾಗಿ ಕಾಯುತ್ತದೆ, ಅಷ್ಟೇ.\""
+   ]
+  ],
+  [
+   [
+    "Sacks of new rice ride on the bus roof. One has a tiny hole, and husk rains down like gold dust!",
+    "Achoo! Diya fills a paper cone with rice husk. The artist will need it for the clay."
+   ],
+   [
+    "बस की छत पर नए चावल की बोरियाँ हैं। एक में नन्हा छेद है, और भूसी सुनहरी धूल-सी बरसती है!",
+    "आक्छी! दीया काग़ज़ की पुड़िया में धान की भूसी भर लेती है। मिट्टी में मिलाने के काम आएगी।"
+   ],
+   [
+    "ಬಸ್ಸಿನ ಮೇಲೆ ಹೊಸ ಅಕ್ಕಿಯ ಮೂಟೆಗಳು. ಒಂದಕ್ಕೆ ಪುಟ್ಟ ತೂತು; ಹೊಟ್ಟು ಚಿನ್ನದ ಪುಡಿಯಂತೆ ಉದುರುತ್ತದೆ!",
+    "ಆಕ್ಷೀ! ದಿಯಾ ಕಾಗದದ ಪೊಟ್ಟಣದಲ್ಲಿ ಭತ್ತದ ಹೊಟ್ಟು ತುಂಬಿಕೊಳ್ಳುತ್ತಾಳೆ. ಮಣ್ಣಿಗೆ ಬೆರೆಸಲು ಬೇಕಾಗುತ್ತದೆ."
+   ]
+  ],
+  [
+   [
+    "The jeep follows the wide Mahanadi. Kingfishers dive, splash, and come up with breakfast.",
+    "At the river's edge Diya scoops up soft clay and rolls it in a leaf."
+   ],
+   [
+    "जीप चौड़ी महानदी के साथ-साथ चलती है। किलकिला ग़ोता लगाता है, छपाक, और नाश्ता लेकर निकलता है।",
+    "नदी किनारे दीया नरम चिकनी मिट्टी उठाकर पत्ते में लपेट लेती है।"
+   ],
+   [
+    "ಜೀಪು ಅಗಲವಾದ ಮಹಾನದಿಯ ಪಕ್ಕದಲ್ಲೇ ಸಾಗುತ್ತದೆ. ಮಿಂಚುಳ್ಳಿ ಮುಳುಗಿ, ಚಳಕ್, ತಿಂಡಿ ಹಿಡಿದು ಮೇಲೇಳುತ್ತದೆ.",
+    "ನದಿಯ ದಡದಲ್ಲಿ ದಿಯಾ ಮೆತ್ತನೆಯ ಜೇಡಿಮಣ್ಣು ತೆಗೆದು ಎಲೆಯಲ್ಲಿ ಸುತ್ತಿಕೊಳ್ಳುತ್ತಾಳೆ."
+   ]
+  ],
+  [
+   [
+    "A long, long bus ride south, up the winding Keshkal road. The sal forest closes in like a green door.",
+    "A grandmother gives Diya drops of sal resin. \"It makes wax strong,\" she says."
+   ],
+   [
+    "दक्षिण की ओर लंबी, बहुत लंबी बस यात्रा, केशकाल की घुमावदार चढ़ाई से। साल का जंगल हरे दरवाज़े-सा बंद हो जाता है।",
+    "एक दादी दीया को साल की गोंद के कुछ दाने देती हैं। \"इससे मोम मज़बूत होता है,\" वे कहती हैं।"
+   ],
+   [
+    "ದಕ್ಷಿಣದ ಕಡೆಗೆ ಉದ್ದನೆಯ ಬಸ್ ಪಯಣ; ಕೇಶ್‌ಕಾಲ್ ಘಾಟಿಯ ತಿರುವುಗಳಲ್ಲಿ ಏರುತ್ತದೆ. ಸಾಲ್ ಕಾಡು ಹಸಿರು ಬಾಗಿಲಿನಂತೆ ಮುಚ್ಚಿಕೊಳ್ಳುತ್ತದೆ.",
+    "ಅಜ್ಜಿಯೊಬ್ಬರು ದಿಯಾಗೆ ಸಾಲ್ ಮರದ ಅಂಟಿನ ಹನಿಗಳನ್ನು ಕೊಡುತ್ತಾರೆ. \"ಇದರಿಂದ ಮೇಣ ಗಟ್ಟಿಯಾಗುತ್ತದೆ,\" ಅನ್ನುತ್ತಾರೆ."
+   ]
+  ],
+  [
+   [
+    "The auto beeps at a family of hens crossing the road. They take their time!",
+    "A tea seller gives Diya three black lumps of charcoal. Now her fingers look like the night."
+   ],
+   [
+    "ऑटो सड़क पार करते मुर्ग़ी के परिवार को देखकर पीं-पीं करता है। उन्हें कोई जल्दी नहीं!",
+    "एक चाय वाले दीया को कोयले के तीन काले टुकड़े देते हैं। अब उसकी उँगलियाँ रात जैसी काली हैं।"
+   ],
+   [
+    "ರಸ್ತೆ ದಾಟುವ ಕೋಳಿ ಸಂಸಾರ ನೋಡಿ ರಿಕ್ಷಾ ಪೀಂ ಪೀಂ ಅನ್ನುತ್ತದೆ. ಅವಕ್ಕೆ ಅವಸರವೇ ಇಲ್ಲ!",
+    "ಚಹಾ ಮಾರುವವರು ದಿಯಾಗೆ ಮೂರು ತುಂಡು ಇದ್ದಿಲು ಕೊಡುತ್ತಾರೆ. ಈಗ ಅವಳ ಬೆರಳುಗಳು ಇರುಳಿನಷ್ಟೇ ಕಪ್ಪು."
+   ]
+  ],
+  [
+   [
+    "Is that thunder? No, the sky is blue. The jeep turns a corner, and the whole river is falling!",
+    "Cool spray washes Diya's black fingers clean. Her brass bell shines in a rainbow."
+   ],
+   [
+    "क्या बादल गरजे? नहीं, आसमान तो नीला है। जीप मोड़ मुड़ती है, और सामने पूरी नदी गिर रही है!",
+    "ठंडी फुहार दीया की काली उँगलियाँ धो देती है। उसकी पीतल की घंटी इंद्रधनुष में चमकती है।"
+   ],
+   [
+    "ಗುಡುಗಾ? ಅಲ್ಲ, ಆಕಾಶ ನೀಲಿಯಾಗಿದೆ. ಜೀಪು ತಿರುವು ದಾಟುತ್ತದೆ; ಎದುರಿಗೆ ಇಡೀ ನದಿಯೇ ಧುಮುಕುತ್ತಿದೆ!",
+    "ತಣ್ಣನೆಯ ತುಂತುರು ದಿಯಾಳ ಕಪ್ಪು ಬೆರಳುಗಳನ್ನು ತೊಳೆಯುತ್ತದೆ. ಅವಳ ಹಿತ್ತಾಳೆ ಗಂಟೆ ಕಾಮನಬಿಲ್ಲಿನಲ್ಲಿ ಹೊಳೆಯುತ್ತದೆ."
+   ]
+  ],
+  [
+   [
+    "Tink, tink, tonk! The last bus stops in a lane where every house is a workshop.",
+    "Out come the bell, button, wax, resin, clay, husk and charcoal. \"You have brought a whole deer!\" laughs the artist."
+   ],
+   [
+    "टिंक, टिंक, टॉन्क! आख़िरी बस उस गली में रुकती है जहाँ हर घर एक कारख़ाना है।",
+    "बैग से निकलते हैं घंटी, बटन, मोम, गोंद, मिट्टी, भूसी और कोयला। \"तुम तो पूरा हिरण ले आई हो!\" कलाकार हँसते हैं।"
+   ],
+   [
+    "ಟಿಣ್, ಟಿಣ್, ಟಣ್! ಕೊನೆಯ ಬಸ್ಸು ನಿಲ್ಲುವ ಓಣಿಯಲ್ಲಿ ಪ್ರತಿ ಮನೆಯೂ ಒಂದು ಕಾರ್ಯಾಗಾರ.",
+    "ಚೀಲದಿಂದ ಗಂಟೆ, ಗುಂಡಿ, ಮೇಣ, ಅಂಟು, ಮಣ್ಣು, ಹೊಟ್ಟು, ಇದ್ದಿಲು. \"ನೀನು ಇಡೀ ಜಿಂಕೆಯನ್ನೇ ತಂದಿದ್ದೀಯ!\" ಎಂದು ಕಲಾವಿದರು ನಗುತ್ತಾರೆ."
+   ]
+  ]
+ ]
+}

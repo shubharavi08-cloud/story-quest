@@ -1,0 +1,953 @@
+{
+ "key": "kl",
+ "name": {
+  "en": "Kerala",
+  "hi": "केरल",
+  "kn": "ಕೇರಳ"
+ },
+ "art": {
+  "en": "Kerala mural art",
+  "hi": "केरल भित्तिचित्र कला",
+  "kn": "ಕೇರಳದ ಗೋಡೆಚಿತ್ರ ಕಲೆ"
+ },
+ "art_style_prompt": "Kerala temple mural style: flat ochre yellow, brick red, leaf green, black outlines and white, large almond eyes, swans, elephants, lotus ponds, coconut palms and dancers, curling leaf borders, painted on an old lime wall in lamplight; real, bright and detailed; no text",
+ "legs": "ttjbtjbjbft",
+ "tiles": [
+  "🐘",
+  "🛶",
+  "🍌",
+  "🎭",
+  "🌴",
+  "🎨",
+  "🏠",
+  "🌸",
+  "🪔",
+  "🥞",
+  "🍵",
+  "🐦"
+ ],
+ "names": {
+  "en": [
+   "Festival elephant",
+   "Snake boat",
+   "Onam sadya",
+   "Kathakali face",
+   "Coconut palm",
+   "Kerala mural",
+   "Houseboat",
+   "Pookalam",
+   "Nilavilakku lamp",
+   "Appam",
+   "Tea leaves",
+   "Great hornbill"
+  ],
+  "hi": [
+   "सजा हुआ हाथी",
+   "सर्प नौका",
+   "ओणम की दावत",
+   "कथकली का चेहरा",
+   "नारियल का पेड़",
+   "केरल का भित्तिचित्र",
+   "हाउसबोट",
+   "पूकलम",
+   "निलविलक्कु दीप",
+   "अप्पम",
+   "चाय की पत्तियाँ",
+   "बड़ा धनेश"
+  ],
+  "kn": [
+   "ಸಿಂಗರಿಸಿದ ಆನೆ",
+   "ಹಾವು ದೋಣಿ",
+   "ಓಣಂ ಊಟ",
+   "ಕಥಕ್ಕಳಿ ಮುಖ",
+   "ತೆಂಗಿನ ಮರ",
+   "ಕೇರಳದ ಗೋಡೆಚಿತ್ರ",
+   "ದೋಣಿಮನೆ",
+   "ಹೂವಿನ ರಂಗೋಲಿ",
+   "ಕಾಲುದೀಪ",
+   "ಅಪ್ಪಂ",
+   "ಟೀ ಎಲೆ",
+   "ದೊಡ್ಡ ಮಂಗಟ್ಟೆ ಹಕ್ಕಿ"
+  ]
+ },
+ "look": [
+  "Nettipattam",
+  "Iruttukuthi boat",
+  "Puttu and kadala",
+  "Red-beard face",
+  "Rubber tree",
+  "Mural pot",
+  "Country canoe",
+  "Thumba flower",
+  "Hanging lamp",
+  "Idiyappam",
+  "Cardamom plant",
+  "Grey hornbill"
+ ],
+ "look_hi": [
+  "नेट्टिपट्टम",
+  "इरुट्टुकुत्ति नाव",
+  "पुट्टु और कडला",
+  "लाल दाढ़ी वाला चेहरा",
+  "रबर का पेड़",
+  "चित्रों वाला घड़ा",
+  "छोटी डोंगी",
+  "तुम्बा का फूल",
+  "लटकता दीप",
+  "इडियप्पम",
+  "इलायची का पौधा",
+  "मालाबार धनेश"
+ ],
+ "look_kn": [
+  "ಆನೆಯ ಹಣೆಪಟ್ಟಿ",
+  "ಇರುಟ್ಟುಕುತ್ತಿ ದೋಣಿ",
+  "ಪುಟ್ಟು ಕಡಲೆ",
+  "ಕೆಂಪು ಗಡ್ಡದ ಮುಖ",
+  "ರಬ್ಬರ್ ಮರ",
+  "ಚಿತ್ತಾರದ ಮಡಕೆ",
+  "ಪುಟ್ಟ ದೋಣಿ",
+  "ತುಂಬೆ ಹೂವು",
+  "ತೂಗುದೀಪ",
+  "ಒತ್ತು ಶಾವಿಗೆ",
+  "ಏಲಕ್ಕಿ ಗಿಡ",
+  "ಮಲಬಾರ್ ಮಂಗಟ್ಟೆ"
+ ],
+ "more": [
+  "Round temple",
+  "Chinese fishing net",
+  "Neelakurinji",
+  "Lion-tailed macaque",
+  "Kalaripayattu",
+  "Mohiniyattam dancer",
+  "Santa Cruz Basilica",
+  "Kasavu sari",
+  "Aranmula mirror",
+  "Coir rope",
+  "Jackfruit",
+  "Payasam",
+  "Chenda drum",
+  "Festival parasol",
+  "Bekal Fort tower",
+  "Pearl spot fish",
+  "Black pepper",
+  "Nalukettu house",
+  "Giant squirrel",
+  "Mishkal Mosque"
+ ],
+ "more_hi": [
+  "गोल मंदिर",
+  "चीनी मछली जाल",
+  "नीलकुरिंजी",
+  "शेर जैसी पूँछ वाला बंदर",
+  "कलरिपयट्टु",
+  "मोहिनीअट्टम नर्तकी",
+  "सांता क्रूज़ गिरजाघर",
+  "कसवु साड़ी",
+  "आरनमुला दर्पण",
+  "नारियल की रस्सी",
+  "कटहल",
+  "पायसम",
+  "चेंडा ढोल",
+  "उत्सव की छतरी",
+  "बेकल किले का बुर्ज",
+  "करिमीन मछली",
+  "काली मिर्च",
+  "नालुकेट्टु घर",
+  "बड़ी गिलहरी",
+  "मिश्काल मस्जिद"
+ ],
+ "more_kn": [
+  "ದುಂಡು ದೇವಾಲಯ",
+  "ಚೀನೀ ಮೀನುಬಲೆ",
+  "ನೀಲಕುರಿಂಜಿ",
+  "ಸಿಂಗಳೀಕ",
+  "ಕಳರಿಪಯಟ್ಟು",
+  "ಮೋಹಿನಿಯಾಟ್ಟಂ ನರ್ತಕಿ",
+  "ಸಾಂತಾ ಕ್ರೂಸ್ ಚರ್ಚ್",
+  "ಕಸವು ಸೀರೆ",
+  "ಆರನ್ಮುಳ ಕನ್ನಡಿ",
+  "ತೆಂಗಿನ ನಾರಿನ ಹಗ್ಗ",
+  "ಹಲಸಿನ ಹಣ್ಣು",
+  "ಪಾಯಸ",
+  "ಚಂಡೆ",
+  "ಜಾತ್ರೆಯ ಕೊಡೆ",
+  "ಬೇಕಲ ಕೋಟೆ ಬುರುಜು",
+  "ಕರಿಮೀನು",
+  "ಕಾಳುಮೆಣಸು",
+  "ನಾಲುಕೆಟ್ಟು ಮನೆ",
+  "ಕೆಂದಳಿಲು",
+  "ಮಿಶ್ಕಾಲ್ ಮಸೀದಿ"
+ ],
+ "story": [
+  {
+   "img": "img/match/kl/story_1.jpg",
+   "en": "Ajji's map glows over Kerala, green as a parrot. Diya and her new friend Ammu sit at the front of a houseboat and let the breeze play with their hair. Coconut palms lean over the water to look at themselves. Six white ducks paddle past in a line, and a fisher throws a net that opens like a flower.",
+   "hi": "अज्जी का नक्शा केरल पर चमका, तोते जैसा हरा। दीया और उसकी नई सहेली अम्मू हाउसबोट के आगे बैठी हैं और हवा उनके बालों से खेल रही है। नारियल के पेड़ पानी पर झुककर अपनी परछाईं देखते हैं। छह सफ़ेद बत्तखें कतार में तैरती निकलती हैं, और एक मछुआरे का फेंका जाल फूल की तरह खुलता है।",
+   "kn": "ಅಜ್ಜಿಯ ನಕ್ಷೆ ಕೇರಳದ ಮೇಲೆ ಹೊಳೆಯಿತು, ಗಿಳಿಯಂತೆ ಹಸಿರಾಗಿ. ದಿಯಾ ಮತ್ತು ಅವಳ ಹೊಸ ಗೆಳತಿ ಅಮ್ಮು ದೋಣಿಮನೆಯ ಮುಂದೆ ಕುಳಿತಿದ್ದಾರೆ; ತಂಗಾಳಿಗೆ ಕೂದಲು ಹಾರಾಡುತ್ತಿದೆ. ತೆಂಗಿನ ಮರಗಳು ಬಾಗಿ ನೀರಿನಲ್ಲಿ ತಮ್ಮ ನೆರಳು ನೋಡಿಕೊಳ್ಳುತ್ತಿವೆ. ಆರು ಬಿಳಿ ಬಾತುಕೋಳಿಗಳು ಸಾಲಾಗಿ ಈಜಿ ಹೋಗುತ್ತವೆ. ಮೀನುಗಾರರು ಬೀಸಿದ ಬಲೆ ಹೂವಿನಂತೆ ಅರಳುತ್ತದೆ."
+  },
+  {
+   "img": "img/match/kl/story_2.jpg",
+   "at": 6,
+   "en": "Behind the stage, lamps flicker. Ammu's grandfather has painted his face bright green for Kathakali, with a white frame round his chin and eyes that roll like marbles. \"Green means a good hero,\" whispers Ammu. He winks at Diya, and she nearly jumps. Then the drums thunder, the tall golden crown goes on, and Grandfather becomes a king.",
+   "hi": "मंच के पीछे दीये टिमटिमाते हैं। अम्मू के दादाजी ने कथकली के लिए चेहरा चटक हरा रँगा है, ठुड्डी के चारों ओर सफ़ेद घेरा है और आँखें कंचों जैसी घूमती हैं। \"हरा मतलब अच्छा नायक,\" अम्मू फुसफुसाती है। वे दीया को आँख मारते हैं और वह चौंक जाती है। फिर ढोल गरजते हैं, ऊँचा सुनहरा मुकुट सिर पर आता है, और दादाजी राजा बन जाते हैं।",
+   "kn": "ರಂಗದ ಹಿಂದೆ ದೀಪಗಳು ಮಿನುಗುತ್ತಿವೆ. ಅಮ್ಮುವಿನ ಅಜ್ಜ ಕಥಕ್ಕಳಿಗಾಗಿ ಮುಖಕ್ಕೆ ಹಸಿರು ಬಣ್ಣ ಬಳಿದಿದ್ದಾರೆ; ಗಲ್ಲದ ಸುತ್ತ ಬಿಳಿ ಚೌಕಟ್ಟು, ಗೋಲಿಯಂತೆ ತಿರುಗುವ ಕಣ್ಣು. \"ಹಸಿರು ಅಂದರೆ ಒಳ್ಳೆಯ ನಾಯಕ,\" ಎಂದು ಅಮ್ಮು ಪಿಸುಗುಡುತ್ತಾಳೆ. ಅಜ್ಜ ದಿಯಾಗೆ ಕಣ್ಣು ಹೊಡೆಯುತ್ತಾರೆ, ಅವಳು ಬೆಚ್ಚಿ ಬೀಳುತ್ತಾಳೆ. ಆಮೇಲೆ ಚಂಡೆ ಗುಡುಗುತ್ತದೆ, ಎತ್ತರದ ಚಿನ್ನದ ಕಿರೀಟ ತಲೆಗೇರುತ್ತದೆ. ಅಜ್ಜ ಈಗ ರಾಜ."
+  },
+  {
+   "img": "img/match/kl/story_3.jpg",
+   "at": 12,
+   "en": "Onam has come! Diya and Ammu sit beside their round flower carpet, a feast waits on a banana leaf, and long snake boats fly across the lake to a hundred happy shouts. On Ammu's school wall the mural is finished too, two swans in red, yellow and green. Ajji's map lights up again, west across the sea, over tiny coral islands: Lakshadweep.",
+   "hi": "ओणम आ गया! दीया और अम्मू अपने गोल फूलों के गलीचे के पास बैठी हैं, केले के पत्ते पर दावत सजी है, और लंबी सर्प नौकाएँ झील पर उड़ी जाती हैं, सैकड़ों लोग शोर मचाते हैं। अम्मू के स्कूल की दीवार पर भित्तिचित्र भी पूरा हुआ, लाल, पीले और हरे रंग के दो हंस। अज्जी का नक्शा फिर जगमगाया, पश्चिम में समुद्र के पार, मूँगे के नन्हे द्वीपों पर: लक्षद्वीप।",
+   "kn": "ಓಣಂ ಹಬ್ಬ ಬಂತು! ದಿಯಾ, ಅಮ್ಮು ತಾವೇ ಹಾಕಿದ ದುಂಡು ಹೂವಿನ ರಂಗೋಲಿಯ ಪಕ್ಕ ಕುಳಿತಿದ್ದಾರೆ. ಬಾಳೆಎಲೆಯ ಮೇಲೆ ಹಬ್ಬದೂಟ ಕಾಯುತ್ತಿದೆ. ನೂರಾರು ಜನರ ಕೂಗಿನ ನಡುವೆ ಉದ್ದನೆಯ ಹಾವು ದೋಣಿಗಳು ನೀರಿನ ಮೇಲೆ ಹಾರಿದಂತೆ ಓಡುತ್ತವೆ. ಅಮ್ಮುವಿನ ಶಾಲೆಯ ಗೋಡೆಚಿತ್ರವೂ ಮುಗಿಯಿತು; ಕೆಂಪು, ಹಳದಿ, ಹಸಿರಿನ ಎರಡು ಹಂಸಗಳು. ಅಜ್ಜಿಯ ನಕ್ಷೆ ಮತ್ತೆ ಬೆಳಗಿತು, ಪಶ್ಚಿಮಕ್ಕೆ, ಕಡಲಿನ ಆಚೆ, ಪುಟ್ಟ ಹವಳದ ದ್ವೀಪಗಳ ಮೇಲೆ: ಲಕ್ಷದ್ವೀಪ."
+  }
+ ],
+ "places": [
+  [
+   "🏰",
+   "Bekal Fort",
+   "बेकल किला",
+   "ಬೇಕಲ ಕೋಟೆ",
+   "Kerala's largest fort was finished around 1650 by Shivappa Nayaka of Keladi in Karnataka. The sea touches most of its strong red-brown walls.",
+   "केरल का सबसे बड़ा किला कर्नाटक के केलदी के शिवप्पा नायक ने लगभग 1650 में पूरा किया। इसकी मज़बूत लाल-भूरी दीवारों को ज़्यादातर ओर से समुद्र छूता है।",
+   "ಇದು ಕೇರಳದ ಅತಿ ದೊಡ್ಡ ಕೋಟೆ. ನಮ್ಮ ಕರ್ನಾಟಕದ ಕೆಳದಿಯ ಶಿವಪ್ಪ ನಾಯಕರು ಸುಮಾರು 1650ರಲ್ಲಿ ಕಟ್ಟಿ ಮುಗಿಸಿದರು. ಇದರ ಗಟ್ಟಿಯಾದ ಕೆಂಪು ಗೋಡೆಗಳಿಗೆ ಬಹುಪಾಲು ಕಡೆ ಕಡಲೇ ತಾಗುತ್ತದೆ."
+  ],
+  [
+   "🔥",
+   "Kannur",
+   "कन्नूर",
+   "ಕಣ್ಣೂರು",
+   "In the villages around Kannur, Theyyam dancers in huge red headdresses and painted faces dance at shrines through the night, from about October to May.",
+   "कन्नूर के आसपास के गाँवों में विशाल लाल मुकुट और रँगे चेहरे वाले तेय्यम कलाकार लगभग अक्टूबर से मई तक मंदिरों के आँगन में रात भर नाचते हैं।",
+   "ಕಣ್ಣೂರಿನ ಸುತ್ತಲ ಹಳ್ಳಿಗಳಲ್ಲಿ ದೊಡ್ಡ ಕೆಂಪು ಕಿರೀಟ, ಬಣ್ಣ ಬಳಿದ ಮುಖದ ತೆಯ್ಯಂ ಕಲಾವಿದರು ಸುಮಾರು ಅಕ್ಟೋಬರ್‌ನಿಂದ ಮೇವರೆಗೆ ದೈವಸ್ಥಾನಗಳಲ್ಲಿ ರಾತ್ರಿಯಿಡೀ ಕುಣಿಯುತ್ತಾರೆ."
+  ],
+  [
+   "⛵",
+   "Kozhikode",
+   "कोझिकोड",
+   "ಕೋಳಿಕ್ಕೋಡ್",
+   "This old port was rich in pepper and spices. In 1498 the Portuguese sailor Vasco da Gama came ashore near here, after finding the sea route from Europe.",
+   "यह पुराना बंदरगाह काली मिर्च और मसालों से समृद्ध था। 1498 में पुर्तगाली नाविक वास्को द गामा यूरोप से समुद्री रास्ता खोजकर यहीं पास उतरे थे।",
+   "ಈ ಹಳೆಯ ಬಂದರು ಕಾಳುಮೆಣಸು, ಮಸಾಲೆ ವ್ಯಾಪಾರದಿಂದ ಸಿರಿವಂತವಾಗಿತ್ತು. ಯುರೋಪಿನಿಂದ ಕಡಲ ದಾರಿ ಹುಡುಕಿದ ಪೋರ್ಚುಗೀಸ್ ನಾವಿಕ ವಾಸ್ಕೋ ಡ ಗಾಮಾ 1498ರಲ್ಲಿ ಇಲ್ಲೇ ಹತ್ತಿರ ಬಂದಿಳಿದರು."
+  ],
+  [
+   "🪨",
+   "Wayanad",
+   "वायनाड",
+   "ವಯನಾಡು",
+   "High on a hill here are the Edakkal Caves. People scratched figures, animals and signs on the rock walls thousands of years ago, some perhaps 8,000 years back.",
+   "यहाँ एक पहाड़ी पर एडक्कल गुफाएँ हैं। हज़ारों साल पहले लोगों ने चट्टान पर इंसान, जानवर और चिह्न उकेरे थे, कुछ शायद 8,000 साल पुराने हैं।",
+   "ಇಲ್ಲಿನ ಬೆಟ್ಟದ ಮೇಲೆ ಎಡಕ್ಕಲ್ ಗುಹೆಗಳಿವೆ. ಸಾವಿರಾರು ವರ್ಷಗಳ ಹಿಂದೆ ಜನ ಬಂಡೆಯ ಮೇಲೆ ಮನುಷ್ಯರು, ಪ್ರಾಣಿಗಳು, ಗುರುತುಗಳನ್ನು ಕೊರೆದಿದ್ದಾರೆ; ಕೆಲವು ಬಹುಶಃ 8,000 ವರ್ಷ ಹಳೆಯವು."
+  ],
+  [
+   "🛕",
+   "Thrissur",
+   "त्रिशूर",
+   "ತ್ರಿಶೂರ್",
+   "The old Vadakkunnathan temple stands in the middle of Thrissur. At the Thrissur Pooram festival its grounds fill with decorated elephants, drums and bright parasols.",
+   "त्रिशूर के बीचोंबीच पुराना वडक्कुन्नाथन मंदिर है। त्रिशूर पूरम उत्सव में इसका मैदान सजे हुए हाथियों, ढोलों और चमकीली छतरियों से भर जाता है।",
+   "ತ್ರಿಶೂರಿನ ನಡುವೆ ಹಳೆಯ ವಡಕ್ಕುನ್ನಾಥನ್ ದೇವಾಲಯವಿದೆ. ತ್ರಿಶೂರ್ ಪೂರಂ ಜಾತ್ರೆಯಲ್ಲಿ ಇದರ ಮೈದಾನದ ತುಂಬಾ ಸಿಂಗರಿಸಿದ ಆನೆಗಳು, ಚಂಡೆ ಮೇಳ, ಬಣ್ಣಬಣ್ಣದ ಕೊಡೆಗಳು."
+  ],
+  [
+   "🎣",
+   "Fort Kochi",
+   "फ़ोर्ट कोच्चि",
+   "ಫೋರ್ಟ್ ಕೊಚ್ಚಿ",
+   "Giant Chinese fishing nets stand along this shore. A team lowers each net into the sea with ropes and heavy stones, waits a few minutes, and lifts it up again.",
+   "इस तट पर विशाल चीनी मछली जाल खड़े हैं। एक टोली रस्सियों और भारी पत्थरों से जाल को समुद्र में उतारती है, कुछ मिनट रुकती है और फिर ऊपर उठाती है।",
+   "ಈ ತೀರದಲ್ಲಿ ದೊಡ್ಡ ದೊಡ್ಡ ಚೀನೀ ಮೀನುಬಲೆಗಳು ನಿಂತಿವೆ. ಹಗ್ಗ, ಭಾರದ ಕಲ್ಲುಗಳಿಂದ ಒಂದು ತಂಡ ಬಲೆಯನ್ನು ಕಡಲಿಗೆ ಇಳಿಸಿ, ಕೆಲವು ನಿಮಿಷ ಕಾದು, ಮತ್ತೆ ಮೇಲೆತ್ತುತ್ತದೆ."
+  ],
+  [
+   "💧",
+   "Athirappilly Falls",
+   "अथिरापल्ली झरना",
+   "ಅತಿರಪ್ಪಿಳ್ಳಿ ಜಲಪಾತ",
+   "Kerala's largest waterfall drops about 25 metres on the Chalakudy river. In the forest around it live elephants, hornbills and lion-tailed macaques.",
+   "केरल का सबसे बड़ा झरना चालक्कुडी नदी पर लगभग 25 मीटर नीचे गिरता है। इसके आसपास के जंगल में हाथी, धनेश और शेर जैसी पूँछ वाले बंदर रहते हैं।",
+   "ಚಾಲಕ್ಕುಡಿ ನದಿಯ ಈ ಜಲಪಾತ ಕೇರಳದಲ್ಲೇ ಅತಿ ದೊಡ್ಡದು; ಸುಮಾರು 25 ಮೀಟರ್ ಎತ್ತರದಿಂದ ಧುಮ್ಮಿಕ್ಕುತ್ತದೆ. ಸುತ್ತಲ ಕಾಡಿನಲ್ಲಿ ಆನೆ, ಮಂಗಟ್ಟೆ ಹಕ್ಕಿ, ಸಿಂಗಳೀಕಗಳಿವೆ."
+  ],
+  [
+   "🍃",
+   "Munnar",
+   "मुन्नार",
+   "ಮುನ್ನಾರ್",
+   "High in the Western Ghats, the hills of Munnar wear neat green rows of tea bushes. Mornings are cool, and clouds walk right through the gardens.",
+   "पश्चिमी घाट की ऊँचाई पर मुन्नार की पहाड़ियाँ चाय की झाड़ियों की हरी कतारों से सजी हैं। सुबह ठंडी होती है और बादल बाग़ों के बीच से गुज़रते हैं।",
+   "ಪಶ್ಚಿಮ ಘಟ್ಟದ ಎತ್ತರದಲ್ಲಿರುವ ಮುನ್ನಾರಿನ ಬೆಟ್ಟಗಳ ತುಂಬಾ ಅಚ್ಚುಕಟ್ಟಾದ ಟೀ ಗಿಡಗಳ ಸಾಲು. ಬೆಳಗಿನ ಹೊತ್ತು ಚಳಿ ಚಳಿ; ಮೋಡಗಳು ತೋಟದ ನಡುವೆಯೇ ತೇಲಿಹೋಗುತ್ತವೆ."
+  ],
+  [
+   "🐅",
+   "Thekkady",
+   "तेक्कडी",
+   "ತೇಕ್ಕಡಿ",
+   "Periyar Tiger Reserve has a forest lake, made when a dam was built in 1895. From a boat you may see wild elephants, gaur and deer coming down to drink.",
+   "पेरियार टाइगर रिज़र्व में जंगल के बीच एक झील है, जो 1895 में बाँध बनने से बनी। नाव से जंगली हाथी, गौर और हिरण पानी पीने आते दिख सकते हैं।",
+   "ಪೆರಿಯಾರ್ ಹುಲಿ ಮೀಸಲು ಕಾಡಿನ ನಡುವೆ ಒಂದು ಸರೋವರವಿದೆ; 1895ರಲ್ಲಿ ಅಣೆಕಟ್ಟು ಕಟ್ಟಿದಾಗ ಆದದ್ದು. ದೋಣಿಯಲ್ಲಿ ಹೋದರೆ ನೀರು ಕುಡಿಯಲು ಬರುವ ಕಾಡಾನೆ, ಕಾಡುಕೋಣ, ಜಿಂಕೆ ಕಾಣಬಹುದು."
+  ],
+  [
+   "🦆",
+   "Kumarakom",
+   "कुमारकोम",
+   "ಕುಮರಕಂ",
+   "Kumarakom lies on Vembanad, India's longest lake. Herons, cormorants and kingfishers live in its bird sanctuary among mangroves and coconut groves.",
+   "कुमारकोम भारत की सबसे लंबी झील वेम्बनाड के किनारे है। यहाँ के पक्षी अभयारण्य में मैंग्रोव और नारियल के बाग़ों के बीच बगुले, जलकौवे और किलकिला रहते हैं।",
+   "ಭಾರತದ ಅತಿ ಉದ್ದದ ಸರೋವರ ವೇಂಬನಾಡಿನ ದಡದಲ್ಲಿ ಕುಮರಕಂ ಇದೆ. ಇಲ್ಲಿನ ಪಕ್ಷಿಧಾಮದ ಕಾಂಡ್ಲಾ ಮರ, ತೆಂಗಿನ ತೋಪುಗಳಲ್ಲಿ ಬಕ, ನೀರುಕಾಗೆ, ಮಿಂಚುಳ್ಳಿಗಳಿವೆ."
+  ],
+  [
+   "🚣",
+   "Alappuzha",
+   "अलप्पुझा",
+   "ಆಲಪ್ಪುಳ",
+   "Alappuzha is a land of canals, and some of its paddy fields lie below the level of the sea. On Punnamada Lake, snake boats race for the Nehru Trophy every year.",
+   "अलप्पुझा नहरों की धरती है, और इसके कुछ धान के खेत समुद्र तल से भी नीचे हैं। पुन्नमडा झील पर हर साल सर्प नौकाएँ नेहरू ट्रॉफ़ी के लिए दौड़ती हैं।",
+   "ಆಲಪ್ಪುಳ ಕಾಲುವೆಗಳ ನಾಡು; ಇಲ್ಲಿನ ಕೆಲವು ಗದ್ದೆಗಳು ಸಮುದ್ರ ಮಟ್ಟಕ್ಕಿಂತಲೂ ಕೆಳಗಿವೆ. ಪುನ್ನಮಡ ಸರೋವರದಲ್ಲಿ ಪ್ರತಿ ವರ್ಷ ಹಾವು ದೋಣಿಗಳು ನೆಹರೂ ಟ್ರೋಫಿಗಾಗಿ ಓಡುತ್ತವೆ."
+  ],
+  [
+   "🪷",
+   "Thiruvananthapuram",
+   "तिरुवनंतपुरम",
+   "ತಿರುವನಂತಪುರ",
+   "The capital of Kerala. The tower of its great Padmanabhaswamy Temple has seven tiers and is 30 metres high, and its stone corridor has more than 360 carved pillars.",
+   "केरल की राजधानी। यहाँ के प्रसिद्ध पद्मनाभस्वामी मंदिर का गोपुरम सात मंज़िल का और 30 मीटर ऊँचा है, और इसके पत्थर के गलियारे में 360 से ज़्यादा नक्काशीदार खंभे हैं।",
+   "ಕೇರಳದ ರಾಜಧಾನಿ. ಇಲ್ಲಿನ ಪದ್ಮನಾಭಸ್ವಾಮಿ ದೇವಾಲಯದ ಗೋಪುರಕ್ಕೆ ಏಳು ಅಂತಸ್ತು, 30 ಮೀಟರ್ ಎತ್ತರ. ಕಲ್ಲಿನ ಪ್ರಾಂಗಣದಲ್ಲಿ 360ಕ್ಕೂ ಹೆಚ್ಚು ಕೆತ್ತನೆಯ ಕಂಬಗಳಿವೆ."
+  ]
+ ],
+ "ploc": [
+  [
+   12.3926,
+   75.0331
+  ],
+  [
+   11.9886,
+   75.4026
+  ],
+  [
+   11.3833,
+   75.7167
+  ],
+  [
+   11.6247,
+   76.2353
+  ],
+  [
+   10.5244,
+   76.2144
+  ],
+  [
+   9.9673,
+   76.2421
+  ],
+  [
+   10.2851,
+   76.5698
+  ],
+  [
+   10.0889,
+   77.0595
+  ],
+  [
+   9.6031,
+   77.1615
+  ],
+  [
+   9.6176,
+   76.4299
+  ],
+  [
+   9.4981,
+   76.3388
+  ],
+  [
+   8.4828,
+   76.9436
+  ]
+ ],
+ "xtra": [
+  {
+   "ty": 100,
+   "la": 9.9582,
+   "lo": 76.2593,
+   "n": [
+    "Mattancherry Palace",
+    "मट्टनचेरी महल",
+    "ಮಟ್ಟಾಂಚೇರಿ ಅರಮನೆ"
+   ],
+   "f": [
+    "The Portuguese built this palace around 1545 as a gift for the king of Kochi. Its walls carry some of the finest old murals in Kerala.",
+    "पुर्तगालियों ने यह महल लगभग 1545 में कोच्चि के राजा को भेंट देने के लिए बनाया। इसकी दीवारों पर केरल के कुछ सबसे सुंदर पुराने भित्तिचित्र हैं।",
+    "ಪೋರ್ಚುಗೀಸರು ಸುಮಾರು 1545ರಲ್ಲಿ ಈ ಅರಮನೆ ಕಟ್ಟಿ ಕೊಚ್ಚಿಯ ರಾಜರಿಗೆ ಉಡುಗೊರೆಯಾಗಿ ಕೊಟ್ಟರು. ಕೇರಳದ ಅತಿ ಸುಂದರ ಹಳೆಯ ಗೋಡೆಚಿತ್ರಗಳಲ್ಲಿ ಕೆಲವು ಇಲ್ಲಿವೆ."
+   ]
+  },
+  {
+   "ty": 101,
+   "la": 9.985,
+   "lo": 76.275,
+   "n": [
+    "Kochi Water Metro",
+    "कोच्चि वॉटर मेट्रो",
+    "ಕೊಚ್ಚಿ ಜಲ ಮೆಟ್ರೋ"
+   ],
+   "f": [
+    "India's first water metro began here in April 2023. Quiet battery boats carry people between the city and the islands around it.",
+    "भारत की पहली वॉटर मेट्रो अप्रैल 2023 में यहाँ शुरू हुई। बैटरी से चलने वाली शांत नावें लोगों को शहर और आसपास के द्वीपों के बीच ले जाती हैं।",
+    "ಭಾರತದ ಮೊದಲ ಜಲ ಮೆಟ್ರೋ 2023ರ ಏಪ್ರಿಲ್‌ನಲ್ಲಿ ಇಲ್ಲಿ ಶುರುವಾಯಿತು. ಸದ್ದಿಲ್ಲದ ಬ್ಯಾಟರಿ ದೋಣಿಗಳು ಜನರನ್ನು ನಗರ ಮತ್ತು ಸುತ್ತಲ ದ್ವೀಪಗಳ ನಡುವೆ ಕರೆದೊಯ್ಯುತ್ತವೆ."
+   ]
+  },
+  {
+   "ty": 102,
+   "la": 8.3725,
+   "lo": 76.9986,
+   "n": [
+    "Vizhinjam Seaport",
+    "विझिंजम बंदरगाह",
+    "ವಿಳಿಂಜಂ ಬಂದರು"
+   ],
+   "f": [
+    "Opened in May 2025, this is India's first port made for moving containers from one giant ship to another. The sea here is naturally about 24 metres deep.",
+    "मई 2025 में खुला यह भारत का पहला बंदरगाह है जो एक विशाल जहाज़ से दूसरे में कंटेनर पहुँचाने के लिए बना है। यहाँ समुद्र अपने आप लगभग 24 मीटर गहरा है।",
+    "2025ರ ಮೇ ತಿಂಗಳಲ್ಲಿ ತೆರೆದ ಇದು ಒಂದು ದೊಡ್ಡ ಹಡಗಿನಿಂದ ಇನ್ನೊಂದಕ್ಕೆ ಸರಕಿನ ಪೆಟ್ಟಿಗೆ ಸಾಗಿಸಲೆಂದೇ ಮಾಡಿದ ಭಾರತದ ಮೊದಲ ಬಂದರು. ಇಲ್ಲಿ ಕಡಲು ಸಹಜವಾಗಿಯೇ ಸುಮಾರು 24 ಮೀಟರ್ ಆಳ."
+   ]
+  },
+  {
+   "ty": 103,
+   "la": 10.2,
+   "lo": 77.08,
+   "n": [
+    "Eravikulam National Park",
+    "एरविकुलम राष्ट्रीय उद्यान",
+    "ಇರವಿಕುಳಂ ಉದ್ಯಾನ"
+   ],
+   "f": [
+    "The Nilgiri tahr, a rare mountain goat, lives on these grassy hills. Anamudi, South India's highest peak at 2,695 metres, is here too.",
+    "दुर्लभ पहाड़ी बकरी नीलगिरि तहर इन घास भरी पहाड़ियों पर रहती है। 2,695 मीटर ऊँची आनमुडी, दक्षिण भारत की सबसे ऊँची चोटी, भी यहीं है।",
+    "ಅಪರೂಪದ ಬೆಟ್ಟದ ಆಡು ವರಯಾಡು ಈ ಹುಲ್ಲುಬೆಟ್ಟಗಳಲ್ಲಿದೆ. 2,695 ಮೀಟರ್ ಎತ್ತರದ ಆನೆಮುಡಿ, ಅಂದರೆ ದಕ್ಷಿಣ ಭಾರತದ ಅತಿ ಎತ್ತರದ ಶಿಖರ, ಇರುವುದೂ ಇಲ್ಲೇ."
+   ]
+  },
+  {
+   "ty": 104,
+   "la": 10.7376,
+   "lo": 76.2771,
+   "n": [
+    "Kerala Kalamandalam",
+    "केरल कलामंडलम",
+    "ಕೇರಳ ಕಲಾಮಂಡಲಂ"
+   ],
+   "f": [
+    "The poet Vallathol helped start this school in 1930 so that Kathakali and other old arts would not be lost. Students still practise here from early morning.",
+    "कवि वल्लत्तोल ने 1930 में यह विद्यालय शुरू करने में मदद की ताकि कथकली और दूसरी पुरानी कलाएँ खो न जाएँ। विद्यार्थी आज भी यहाँ सुबह-सुबह अभ्यास करते हैं।",
+    "ಕಥಕ್ಕಳಿಯಂಥ ಹಳೆಯ ಕಲೆಗಳು ಮರೆಯಾಗಬಾರದೆಂದು ಕವಿ ವಳ್ಳತ್ತೋಳ್ ಮತ್ತು ಗೆಳೆಯರು 1930ರಲ್ಲಿ ಈ ಶಾಲೆ ಶುರು ಮಾಡಿದರು. ವಿದ್ಯಾರ್ಥಿಗಳು ಈಗಲೂ ಬೆಳಗಿನ ಜಾವವೇ ಅಭ್ಯಾಸ ಮಾಡುತ್ತಾರೆ."
+   ]
+  },
+  {
+   "ty": 105,
+   "la": 11.13,
+   "lo": 76.47,
+   "n": [
+    "Silent Valley",
+    "साइलेंट वैली",
+    "ಸೈಲೆಂಟ್ ವ್ಯಾಲಿ"
+   ],
+   "f": [
+    "People across India spoke up to save this rainforest from being drowned by a dam. It became a national park in 1984 and is full of lion-tailed macaques.",
+    "इस वर्षावन को बाँध में डूबने से बचाने के लिए पूरे भारत के लोगों ने आवाज़ उठाई। यह 1984 में राष्ट्रीय उद्यान बना, और यहाँ शेर जैसी पूँछ वाले बहुत से बंदर हैं।",
+    "ಅಣೆಕಟ್ಟಿನ ನೀರಿನಲ್ಲಿ ಮುಳುಗಲಿದ್ದ ಈ ಮಳೆಕಾಡನ್ನು ಉಳಿಸಲು ದೇಶದ ಎಲ್ಲ ಕಡೆಯ ಜನ ದನಿ ಎತ್ತಿದರು. 1984ರಲ್ಲಿ ಇದು ರಾಷ್ಟ್ರೀಯ ಉದ್ಯಾನವಾಯಿತು; ಸಿಂಗಳೀಕಗಳು ಇಲ್ಲಿ ಬಹಳಷ್ಟಿವೆ."
+   ]
+  }
+ ],
+ "visit": "https://www.keralatourism.org",
+ "spec": [
+  [
+   0,
+   10.5946,
+   76.0394
+  ],
+  [
+   1,
+   9.51,
+   76.35
+  ],
+  [
+   2,
+   10.035,
+   76.33
+  ],
+  [
+   3,
+   10.738,
+   76.277
+  ],
+  [
+   4,
+   11.05,
+   75.93
+  ],
+  [
+   5,
+   9.9582,
+   76.2593
+  ],
+  [
+   6,
+   9.44,
+   76.37
+  ],
+  [
+   7,
+   10.53,
+   76.2
+  ],
+  [
+   8,
+   12.07,
+   75.23
+  ],
+  [
+   9,
+   9.59,
+   76.52
+  ],
+  [
+   10,
+   10.0889,
+   77.0595
+  ],
+  [
+   11,
+   10.3,
+   76.6
+  ]
+ ],
+ "peek": {
+  "en": "Boats with tails like cobras, a green-faced dancing king, and houses that float on the water",
+  "hi": "नाग के फन जैसी पूँछ वाली नावें, हरे चेहरे वाला नाचता राजा, और पानी पर तैरते घर",
+  "kn": "ನಾಗರಹೆಡೆಯಂಥ ಬಾಲದ ದೋಣಿಗಳು, ಹಸಿರು ಮುಖದ ಕುಣಿಯುವ ರಾಜ, ನೀರಿನ ಮೇಲೆ ತೇಲುವ ಮನೆಗಳು"
+ },
+ "mapcol": "#166534",
+ "landc": [
+  "#dcefc4",
+  "#a5d388"
+ ],
+ "rland": [
+  "#8fd6ea",
+  "#eefaf0",
+  "#5fa45a",
+  "#3b7d3a",
+  "palm"
+ ],
+ "colpal": [
+  "#e0a526",
+  "#b91c1c",
+  "#15803d",
+  "#111",
+  "#fdf6e3",
+  "#f97316",
+  "#0e7490",
+  "#7c2d12",
+  "#facc15",
+  "#4d7c0f",
+  "#ec4899",
+  "#ffffff"
+ ],
+ "ground": {
+  "g": [
+   "#1f6b33",
+   "#3f9a45",
+   "#93cf6e"
+  ],
+  "soil": "#b5502f",
+  "f": [
+   "#8fcf52",
+   "#5fb04a",
+   "#c6dc6a",
+   "#3f8f4a"
+  ],
+  "trees": "palm palm tall",
+  "hill": "#4f8f5a",
+  "wall": [
+   "#fff4dc",
+   "#f2d3a0",
+   "#bfe3d6"
+  ],
+  "roof": [
+   "#a8452c",
+   "#7f3a26"
+  ],
+  "kind": "coast"
+ },
+ "fact": [
+  [
+   "The elephant is Kerala's state animal. At temple festivals it wears a shining golden forehead cover, and people love to watch its slow, proud walk.",
+   "हाथी केरल का राज्य पशु है। मंदिर के उत्सवों में वह माथे पर चमकती सुनहरी पट्टी पहनता है, और लोग उसकी धीमी, शानदार चाल देखते रह जाते हैं।",
+   "ಆನೆ ಕೇರಳದ ರಾಜ್ಯ ಪ್ರಾಣಿ. ದೇವಾಲಯದ ಜಾತ್ರೆಗಳಲ್ಲಿ ಅದಕ್ಕೆ ಹೊಳೆಯುವ ಚಿನ್ನದ ಹಣೆಪಟ್ಟಿ ಕಟ್ಟುತ್ತಾರೆ. ಅದರ ಗಜಗಾಂಭೀರ್ಯದ ನಡಿಗೆ ನೋಡುವುದೇ ಒಂದು ಸೊಗಸು."
+  ],
+  [
+   "A snake boat is over 100 feet long, and its high back end rises like a cobra's hood. Dozens of rowers pull together to the beat of a boat song.",
+   "सर्प नौका 100 फ़ुट से भी लंबी होती है और उसका पिछला सिरा नाग के फन जैसा उठा रहता है। दर्जनों लोग नाव-गीत की ताल पर एक साथ चप्पू चलाते हैं।",
+   "ಹಾವು ದೋಣಿ 100 ಅಡಿಗಿಂತ ಉದ್ದ; ಅದರ ಹಿಂಭಾಗ ನಾಗರಹೆಡೆಯಂತೆ ಎದ್ದಿರುತ್ತದೆ. ದೋಣಿ ಹಾಡಿನ ತಾಳಕ್ಕೆ ಹತ್ತಾರು ಜನ ಒಟ್ಟಿಗೆ ಹುಟ್ಟು ಹಾಕುತ್ತಾರೆ."
+  ],
+  [
+   "The Onam feast is served on a banana leaf: rice, more than twenty dishes, and sweet payasam at the end. Everyone eats with their fingers.",
+   "ओणम की दावत केले के पत्ते पर परोसी जाती है: चावल, बीस से ज़्यादा व्यंजन और अंत में मीठा पायसम। सब उँगलियों से खाते हैं।",
+   "ಓಣಂ ಹಬ್ಬದೂಟವನ್ನು ಬಾಳೆಎಲೆಯಲ್ಲಿ ಬಡಿಸುತ್ತಾರೆ: ಅನ್ನ, ಇಪ್ಪತ್ತಕ್ಕೂ ಹೆಚ್ಚು ಬಗೆಯ ಅಡುಗೆ, ಕೊನೆಗೆ ಸಿಹಿ ಪಾಯಸ. ಎಲ್ಲರೂ ಕೈಯಲ್ಲೇ ಊಟ ಮಾಡುತ್ತಾರೆ."
+  ],
+  [
+   "In Kathakali a green face belongs to a good and noble hero. Putting on the make-up and costume can take hours.",
+   "कथकली में हरा चेहरा अच्छे और महान नायक का होता है। रंग लगाने और पोशाक पहनने में घंटों लग सकते हैं।",
+   "ಕಥಕ್ಕಳಿಯಲ್ಲಿ ಹಸಿರು ಮುಖ ಎಂದರೆ ಒಳ್ಳೆಯ ಗುಣದ ನಾಯಕ. ಬಣ್ಣ ಹಚ್ಚಿ ವೇಷ ಕಟ್ಟಲು ಗಂಟೆಗಟ್ಟಲೆ ಬೇಕು."
+  ],
+  [
+   "The coconut palm is Kerala's state tree. Many people say that the name Kerala itself comes from kera, a word for coconut.",
+   "नारियल का पेड़ केरल का राज्य वृक्ष है। बहुत से लोग कहते हैं कि केरल नाम ही केरा से आया है, यानी नारियल।",
+   "ತೆಂಗು ಕೇರಳದ ರಾಜ್ಯ ಮರ. ಕೇರ ಎಂದರೆ ತೆಂಗು; ಕೇರಳ ಎಂಬ ಹೆಸರೇ ಅದರಿಂದ ಬಂತು ಎಂದು ಹಲವರು ಹೇಳುತ್ತಾರೆ."
+  ],
+  [
+   "Kerala murals use five colours: red and yellow from stones, green from leaves, black from lamp soot, and white, which is the lime wall itself.",
+   "केरल के भित्तिचित्रों में पाँच रंग होते हैं: पत्थरों से लाल और पीला, पत्तियों से हरा, दीये की कालिख से काला, और सफ़ेद, जो चूने की दीवार ही है।",
+   "ಕೇರಳದ ಗೋಡೆಚಿತ್ರಕ್ಕೆ ಐದು ಬಣ್ಣ: ಕಲ್ಲಿನಿಂದ ಕೆಂಪು, ಹಳದಿ; ಎಲೆಯಿಂದ ಹಸಿರು; ದೀಪದ ಮಸಿಯಿಂದ ಕಪ್ಪು; ಬಿಳಿ ಎಂದರೆ ಸುಣ್ಣದ ಗೋಡೆಯೇ."
+  ],
+  [
+   "Houseboats were once rice boats called kettuvallam. Their planks are tied with coir rope, and the roof is woven from bamboo and palm leaves.",
+   "हाउसबोट कभी चावल ढोने वाली नावें थीं, जिन्हें केट्टुवल्लम कहते हैं। इनके तख़्ते नारियल की रस्सी से बँधे होते हैं और छत बाँस और ताड़ के पत्तों से बुनी जाती है।",
+   "ಈ ದೋಣಿಮನೆಗಳು ಹಿಂದೆ ಅಕ್ಕಿ ಸಾಗಿಸುವ ಕೆಟ್ಟುವಳ್ಳಂ ದೋಣಿಗಳಾಗಿದ್ದವು. ಹಲಗೆಗಳನ್ನು ತೆಂಗಿನ ನಾರಿನ ಹಗ್ಗದಿಂದ ಕಟ್ಟುತ್ತಾರೆ; ಚಾವಣಿಯನ್ನು ಬಿದಿರು, ಗರಿಗಳಿಂದ ಹೆಣೆಯುತ್ತಾರೆ."
+  ],
+  [
+   "In the ten days of Onam, families lay a carpet of petals called pookalam at the door. It grows bigger every day.",
+   "ओणम के दस दिनों में परिवार दरवाज़े पर पंखुड़ियों का गलीचा बिछाते हैं, जिसे पूकलम कहते हैं। वह हर दिन बड़ा होता जाता है।",
+   "ಓಣಂನ ಹತ್ತು ದಿನ ಮನೆ ಬಾಗಿಲಲ್ಲಿ ಹೂದಳಗಳ ರಂಗೋಲಿ ಹಾಕುತ್ತಾರೆ; ಮಲಯಾಳಂನಲ್ಲಿ ಇದು ಪೂಕಳಂ. ದಿನದಿನವೂ ಅದು ದೊಡ್ಡದಾಗುತ್ತಾ ಹೋಗುತ್ತದೆ."
+  ],
+  [
+   "The nilavilakku is a tall brass lamp. Many homes light it at sunset, and big programmes begin by lighting it.",
+   "निलविलक्कु पीतल का ऊँचा दीप है। कई घरों में इसे शाम ढलते ही जलाते हैं, और बड़े कार्यक्रम भी इसे जलाकर शुरू होते हैं।",
+   "ನಿಲವಿಳಕ್ಕು ಎಂದರೆ ಹಿತ್ತಾಳೆಯ ಎತ್ತರದ ಕಾಲುದೀಪ. ಮುಸ್ಸಂಜೆಗೆ ಮನೆಗಳಲ್ಲಿ ಹಚ್ಚುತ್ತಾರೆ; ದೊಡ್ಡ ಕಾರ್ಯಕ್ರಮಗಳೂ ಈ ದೀಪ ಬೆಳಗಿಯೇ ಶುರುವಾಗುತ್ತವೆ."
+  ],
+  [
+   "Appam is a rice pancake shaped like a bowl, soft in the middle with crisp, lacy edges. It is lovely with coconut milk stew.",
+   "अप्पम कटोरी जैसा चावल का पकवान है, बीच में नरम और किनारों पर कुरकुरी जाली। नारियल के दूध वाले स्टू के साथ बड़ा अच्छा लगता है।",
+   "ಅಪ್ಪಂ ಬಟ್ಟಲಿನ ಆಕಾರದ ಅಕ್ಕಿ ದೋಸೆ; ನಡುವೆ ಮೆತ್ತಗೆ, ಅಂಚು ಗರಿಗರಿ ಜಾಲರಿ. ತೆಂಗಿನಹಾಲಿನ ಸ್ಟೂ ಜೊತೆ ಬಲು ರುಚಿ."
+  ],
+  [
+   "Tea pickers in Munnar take only the two youngest leaves and a bud. The bushes are kept low so that hands can reach them.",
+   "मुन्नार में चाय तोड़ने वाले सिर्फ़ दो सबसे कोमल पत्तियाँ और एक कली लेते हैं। झाड़ियाँ छोटी रखी जाती हैं ताकि हाथ पहुँच सके।",
+   "ಮುನ್ನಾರಿನಲ್ಲಿ ಎರಡು ಎಳೆಯ ಎಲೆ, ಒಂದು ಮೊಗ್ಗು, ಇಷ್ಟನ್ನೇ ಕೀಳುತ್ತಾರೆ. ಕೈಗೆ ಸಿಗಲೆಂದು ಟೀ ಗಿಡಗಳನ್ನು ಸೊಂಟದ ಎತ್ತರಕ್ಕೇ ಕತ್ತರಿಸುತ್ತಿರುತ್ತಾರೆ."
+  ],
+  [
+   "The great hornbill is Kerala's state bird. Its big yellow beak has a helmet on top, and its wings beat so loudly that you hear it coming.",
+   "बड़ा धनेश केरल का राज्य पक्षी है। इसकी बड़ी पीली चोंच पर टोप जैसा उभार होता है, और पंखों की आवाज़ इतनी तेज़ कि आने से पहले ही सुनाई दे।",
+   "ದೊಡ್ಡ ಮಂಗಟ್ಟೆ ಕೇರಳದ ರಾಜ್ಯ ಪಕ್ಷಿ. ಇದರ ಹಳದಿ ಕೊಕ್ಕಿನ ಮೇಲೆ ಟೋಪಿಯಂಥ ಉಬ್ಬು. ರೆಕ್ಕೆ ಬಡಿತದ ಸದ್ದು ಎಷ್ಟು ಜೋರೆಂದರೆ ಹಕ್ಕಿ ಕಾಣುವ ಮೊದಲೇ ಕೇಳುತ್ತದೆ."
+  ],
+  [
+   "This is the golden ornament an elephant wears on its forehead. Hundreds of little gold-coloured domes are stitched on by hand.",
+   "यह हाथी के माथे का सुनहरा गहना है। इस पर सैकड़ों छोटे सुनहरे गुंबद हाथ से सिले जाते हैं।",
+   "ಇದು ಆನೆಯ ಹಣೆಗೆ ಕಟ್ಟುವ ಒಡವೆ; ಹೆಸರು ನೆಟ್ಟಿಪಟ್ಟಂ. ಚಿನ್ನದ ಬಣ್ಣದ ನೂರಾರು ಪುಟ್ಟ ಬಿಲ್ಲೆಗಳನ್ನು ಕೈಯಿಂದಲೇ ಹೊಲಿದು ಕೂರಿಸುತ್ತಾರೆ."
+  ],
+  [
+   "Iruttukuthi boats are smaller than snake boats but very quick. They have races of their own at the big boat festivals.",
+   "इरुट्टुकुत्ति नावें सर्प नौकाओं से छोटी, पर बहुत तेज़ होती हैं। बड़े नौका उत्सवों में इनकी अपनी अलग दौड़ होती है।",
+   "ಇರುಟ್ಟುಕುತ್ತಿ ದೋಣಿ ಹಾವು ದೋಣಿಗಿಂತ ಚಿಕ್ಕದು, ಆದರೆ ಬಲು ಚುರುಕು. ದೊಡ್ಡ ದೋಣಿ ಹಬ್ಬಗಳಲ್ಲಿ ಇವಕ್ಕೆ ಬೇರೆಯೇ ಸ್ಪರ್ಧೆ ಇರುತ್ತದೆ."
+  ],
+  [
+   "Puttu is rice flour and coconut steamed in a tube. Push it out, and breakfast is ready with black chickpea curry, called kadala.",
+   "पुट्टु चावल का आटा और नारियल है, जो नली में भाप से पकता है। बाहर निकालो, और काले चने की कडला करी के साथ नाश्ता तैयार।",
+   "ಅಕ್ಕಿಹಿಟ್ಟು, ತೆಂಗಿನತುರಿಯನ್ನು ಕೊಳವೆಯಲ್ಲಿ ತುಂಬಿ ಆವಿಯಲ್ಲಿ ಬೇಯಿಸಿದರೆ ಪುಟ್ಟು. ಕಪ್ಪು ಕಡಲೆ ಸಾರಿನ ಜೊತೆ ಇದು ಕೇರಳದ ಬೆಳಗಿನ ತಿಂಡಿ."
+  ],
+  [
+   "A red beard in Kathakali warns you: here comes a fierce, loud villain! He growls and stamps, and children love him.",
+   "कथकली में लाल दाढ़ी का मतलब है: सावधान, ग़ुस्सैल खलनायक आ रहा है! वह गुर्राता और पैर पटकता है, और बच्चों को बड़ा मज़ा आता है।",
+   "ಕಥಕ್ಕಳಿಯಲ್ಲಿ ಕೆಂಪು ಗಡ್ಡ ಕಂಡರೆ ಸಿಡುಕಿನ ಖಳನಾಯಕ ಬಂದ ಎಂದರ್ಥ! ಅವನು ಗುಟುರು ಹಾಕುತ್ತಾ ಕಾಲು ಅಪ್ಪಳಿಸಿದರೆ ಮಕ್ಕಳಿಗೆ ಬಲು ಖುಷಿ."
+  ],
+  [
+   "Around Kottayam rubber trees stand in neat rows. Early in the morning a thin cut is made in the bark, and white sap drips into a cup.",
+   "कोट्टयम के आसपास रबर के पेड़ सीधी कतारों में खड़े हैं। सुबह-सुबह छाल में पतला चीरा लगाते हैं और सफ़ेद दूध कटोरी में टपकता है।",
+   "ಕೋಟ್ಟಯಂ ಸುತ್ತ ರಬ್ಬರ್ ಮರಗಳು ಸಾಲಾಗಿ ನಿಂತಿವೆ. ಬೆಳಗಿನ ಜಾವ ತೊಗಟೆಗೆ ತೆಳುವಾಗಿ ಗೀರು ಹಾಕಿದರೆ ಬಿಳಿ ಹಾಲು ಬಟ್ಟಲಿಗೆ ತೊಟ್ಟಿಕ್ಕುತ್ತದೆ."
+  ],
+  [
+   "Mural artists today paint on pots, cloth and canvas as well as walls. The five old colours look just as warm on clay.",
+   "भित्तिचित्र के कलाकार अब दीवारों के साथ घड़ों, कपड़ों और कैनवास पर भी चित्र बनाते हैं। वही पाँच पुराने रंग मिट्टी पर भी उतने ही सुंदर लगते हैं।",
+   "ಗೋಡೆಚಿತ್ರದ ಕಲಾವಿದರು ಈಗ ಮಡಕೆ, ಬಟ್ಟೆ, ಕ್ಯಾನ್ವಾಸ್ ಮೇಲೂ ಬಿಡಿಸುತ್ತಾರೆ. ಅದೇ ಐದು ಹಳೆಯ ಬಣ್ಣ ಮಣ್ಣಿನ ಮೇಲೂ ಅಷ್ಟೇ ಚೆಂದ ಕಾಣುತ್ತದೆ."
+  ],
+  [
+   "In the backwaters a small canoe is like a bicycle. People use it to go to school, to the shop and to a friend's house.",
+   "बैकवॉटर में छोटी डोंगी साइकिल जैसी है। लोग इससे स्कूल, दुकान और दोस्त के घर जाते हैं।",
+   "ಹಿನ್ನೀರಿನ ಊರುಗಳಲ್ಲಿ ಪುಟ್ಟ ದೋಣಿ ಎಂದರೆ ನಮ್ಮ ಸೈಕಲ್ ಇದ್ದಂತೆ. ಶಾಲೆಗೆ, ಅಂಗಡಿಗೆ, ಗೆಳೆಯರ ಮನೆಗೆ ಜನ ಅದರಲ್ಲೇ ಹೋಗುತ್ತಾರೆ."
+  ],
+  [
+   "The tiny white thumba flower is dear to everyone at Onam. The first flower carpets are often made with it.",
+   "नन्हा सफ़ेद तुम्बा फूल ओणम में सबका प्यारा है। पहले दिन का पूकलम अक्सर इसी से बनता है।",
+   "ಪುಟಾಣಿ ಬಿಳಿ ತುಂಬೆ ಹೂವು ಓಣಂನಲ್ಲಿ ಎಲ್ಲರಿಗೂ ಅಚ್ಚುಮೆಚ್ಚು. ಮೊದಲ ದಿನದ ರಂಗೋಲಿಗೆ ಹೆಚ್ಚಾಗಿ ಇದನ್ನೇ ಬಳಸುತ್ತಾರೆ."
+  ],
+  [
+   "In Kerala's temples brass lamps hang from chains, each with many little wicks. At night they glow in long rows.",
+   "केरल के मंदिरों में पीतल के दीये ज़ंजीरों से लटकते हैं, हर एक में कई छोटी बत्तियाँ। रात में इनकी लंबी कतारें जगमगाती हैं।",
+   "ಕೇರಳದ ದೇವಾಲಯಗಳಲ್ಲಿ ಹಿತ್ತಾಳೆ ದೀಪಗಳು ಸರಪಳಿಯಲ್ಲಿ ತೂಗುತ್ತಿರುತ್ತವೆ; ಒಂದೊಂದಕ್ಕೂ ಹಲವು ಬತ್ತಿ. ರಾತ್ರಿ ಅವು ಸಾಲಾಗಿ ಬೆಳಗುತ್ತವೆ."
+  ],
+  [
+   "Rice dough is pressed through tiny holes into thin threads and steamed. The little nests are called idiyappam.",
+   "चावल के गूँथे आटे को छोटे छेदों से दबाकर पतले धागे बनाते हैं और भाप में पकाते हैं। इन छोटे घोंसलों का नाम है इडियप्पम।",
+   "ಅಕ್ಕಿಹಿಟ್ಟಿನ ಉಂಡೆಯನ್ನು ಒರಳಿನಲ್ಲಿ ಒತ್ತಿದರೆ ತೆಳು ಎಳೆಗಳು ಬರುತ್ತವೆ; ಆವಿಯಲ್ಲಿ ಬೇಯಿಸಿದರೆ ಶಾವಿಗೆ ಸಿದ್ಧ. ಕೇರಳದಲ್ಲಿ ಇದು ಇಡಿಯಪ್ಪಂ."
+  ],
+  [
+   "Cardamom is called the queen of spices. Its green pods grow low, near the ground, in the shade of the Idukki hills.",
+   "इलायची को मसालों की रानी कहते हैं। इसकी हरी फलियाँ इडुक्की की पहाड़ियों की छाया में ज़मीन के पास लगती हैं।",
+   "ಏಲಕ್ಕಿಗೆ ಮಸಾಲೆಗಳ ರಾಣಿ ಎಂಬ ಹೆಸರಿದೆ. ಇಡುಕ್ಕಿ ಬೆಟ್ಟಗಳ ನೆರಳಿನಲ್ಲಿ ಇದರ ಹಸಿರು ಕಾಯಿ ಗಿಡದ ಬುಡದಲ್ಲೇ ಬಿಡುತ್ತದೆ."
+  ],
+  [
+   "The Malabar grey hornbill lives only in the Western Ghats. It is small, has no helmet, and its call sounds like somebody laughing.",
+   "मालाबार भूरा धनेश सिर्फ़ पश्चिमी घाट में रहता है। यह छोटा है, इसके सिर पर टोप नहीं, और इसकी आवाज़ किसी की हँसी जैसी लगती है।",
+   "ಮಲಬಾರ್ ಬೂದು ಮಂಗಟ್ಟೆ ಪಶ್ಚಿಮ ಘಟ್ಟಗಳಲ್ಲಿ ಮಾತ್ರ ಕಾಣುತ್ತದೆ. ಗಾತ್ರದಲ್ಲಿ ಚಿಕ್ಕದು, ಕೊಕ್ಕಿನ ಮೇಲೆ ಉಬ್ಬು ಇಲ್ಲ; ಕೂಗಿದರೆ ಯಾರೋ ನಕ್ಕಂತೆ ಕೇಳುತ್ತದೆ."
+  ],
+  [
+   "Many old Kerala temples have a round shrine with a cone-shaped roof of tiles or copper. Rain slides off it quickly.",
+   "केरल के कई पुराने मंदिरों का गर्भगृह गोल होता है, जिस पर खपरैल या ताँबे की शंकु जैसी छत होती है। बारिश उस पर से तुरंत फिसल जाती है।",
+   "ಕೇರಳದ ಹಲವು ಹಳೆಯ ದೇವಾಲಯಗಳ ಗುಡಿ ದುಂಡಗಿರುತ್ತದೆ; ಮೇಲೆ ಹೆಂಚು ಅಥವಾ ತಾಮ್ರದ ಚೂಪು ಚಾವಣಿ. ಮಳೆನೀರು ಸರಕ್ಕನೆ ಜಾರಿಹೋಗುತ್ತದೆ."
+  ],
+  [
+   "Up to six people work one Chinese net. Big stones on ropes balance it, like a giant see-saw over the sea.",
+   "एक चीनी जाल को छह तक लोग चलाते हैं। रस्सियों पर लटके बड़े पत्थर उसे समुद्र पर विशाल झूले की तरह संतुलित रखते हैं।",
+   "ಒಂದು ಚೀನೀ ಬಲೆ ನಡೆಸಲು ಆರು ಜನರವರೆಗೆ ಬೇಕು. ಹಗ್ಗಕ್ಕೆ ಕಟ್ಟಿದ ದೊಡ್ಡ ಕಲ್ಲುಗಳು ಅದನ್ನು ಏತದಂತೆ ತೂಗಿಸುತ್ತವೆ."
+  ],
+  [
+   "Neelakurinji flowers only once in about twelve years. Then the hills near Munnar turn purple-blue.",
+   "नीलकुरिंजी लगभग बारह साल में एक बार खिलता है। तब मुन्नार के पास की पहाड़ियाँ नीली-बैंगनी हो जाती हैं।",
+   "ನೀಲಕುರಿಂಜಿ ಸುಮಾರು ಹನ್ನೆರಡು ವರ್ಷಕ್ಕೊಮ್ಮೆ ಮಾತ್ರ ಅರಳುತ್ತದೆ. ಆಗ ಮುನ್ನಾರಿನ ಸುತ್ತಲ ಬೆಟ್ಟಗಳೆಲ್ಲ ನೀಲಿ ನೇರಳೆ."
+  ],
+  [
+   "This shy monkey has a silver mane round its black face and a tuft on its tail, like a lion. It lives high in the rainforest trees.",
+   "इस शर्मीले बंदर के काले चेहरे के चारों ओर चाँदी जैसी अयाल और पूँछ पर शेर जैसा गुच्छा होता है। यह वर्षावन के ऊँचे पेड़ों पर रहता है।",
+   "ನಾಚಿಕೆಯ ಈ ಕೋತಿಯ ಕಪ್ಪು ಮುಖದ ಸುತ್ತ ಬೆಳ್ಳಿ ಬಣ್ಣದ ಕೇಸರ, ಬಾಲದ ತುದಿಯಲ್ಲಿ ಸಿಂಹದಂತೆ ಕುಚ್ಚು. ಮಳೆಕಾಡಿನ ಎತ್ತರದ ಮರಗಳೇ ಇದರ ಮನೆ."
+  ],
+  [
+   "Kalaripayattu is one of the oldest martial arts. Students practise high kicks and leaps in an earthen hall called a kalari.",
+   "कलरिपयट्टु सबसे पुरानी युद्ध कलाओं में से एक है। विद्यार्थी कलरी नाम के मिट्टी के अखाड़े में ऊँची किक और छलाँग सीखते हैं।",
+   "ಕಳರಿಪಯಟ್ಟು ಅತಿ ಹಳೆಯ ಸಮರಕಲೆಗಳಲ್ಲಿ ಒಂದು. ಕಳರಿ ಎಂಬ ಮಣ್ಣಿನ ಅಂಗಳದಲ್ಲಿ ಮಕ್ಕಳು ಎತ್ತರಕ್ಕೆ ಕಾಲು ಬೀಸುವುದು, ನೆಗೆಯುವುದು ಕಲಿಯುತ್ತಾರೆ."
+  ],
+  [
+   "Mohiniyattam is a gentle classical dance. In cream and gold, the dancer sways like a palm leaf in the breeze.",
+   "मोहिनीअट्टम कोमल शास्त्रीय नृत्य है। मलाई और सुनहरे रंग की पोशाक में नर्तकी हवा में ताड़ के पत्ते की तरह लहराती है।",
+   "ಮೋಹಿನಿಯಾಟ್ಟಂ ನಾಜೂಕಿನ ಶಾಸ್ತ್ರೀಯ ನೃತ್ಯ. ಕೆನೆ ಬಣ್ಣ, ಚಿನ್ನದ ಅಂಚಿನ ಉಡುಗೆಯಲ್ಲಿ ನರ್ತಕಿ ತೆಂಗಿನ ಗರಿಯಂತೆ ಮೆಲ್ಲಗೆ ತೂಗುತ್ತಾರೆ."
+  ],
+  [
+   "This tall white church in Fort Kochi was first built by the Portuguese in 1505. The one you see today opened in 1905.",
+   "फ़ोर्ट कोच्चि का यह ऊँचा सफ़ेद गिरजाघर पहली बार पुर्तगालियों ने 1505 में बनाया। आज जो दिखता है वह 1905 में खुला।",
+   "ಫೋರ್ಟ್ ಕೊಚ್ಚಿಯ ಈ ಎತ್ತರದ ಬಿಳಿ ಚರ್ಚನ್ನು ಮೊದಲು ಪೋರ್ಚುಗೀಸರು 1505ರಲ್ಲಿ ಕಟ್ಟಿದರು. ಈಗ ಕಾಣುವ ಕಟ್ಟಡ ತೆರೆದದ್ದು 1905ರಲ್ಲಿ."
+  ],
+  [
+   "The kasavu sari is cream-white with a golden border. Many people wear it for Onam and Vishu.",
+   "कसवु साड़ी मलाई जैसी सफ़ेद होती है, किनारा सुनहरा। ओणम और विषु पर बहुत से लोग इसे पहनते हैं।",
+   "ಕಸವು ಸೀರೆಯದು ಕೆನೆ ಬಿಳಿ ಬಣ್ಣ, ಚಿನ್ನದ ಅಂಚು. ಓಣಂ, ವಿಷು ಹಬ್ಬಕ್ಕೆ ಹಲವರು ಇದನ್ನೇ ಉಡುತ್ತಾರೆ."
+  ],
+  [
+   "The Aranmula mirror is not glass but polished metal, a mix of copper and tin. Only a few families know how to make it. It has had a GI tag since 2005.",
+   "आरनमुला दर्पण काँच का नहीं, चमकाई हुई धातु का है, ताँबे और टिन का मेल। इसे बनाना कुछ ही परिवार जानते हैं। 2005 से इसका जीआई टैग है।",
+   "ಆರನ್ಮುಳ ಕನ್ನಡಿ ಗಾಜಿನದಲ್ಲ; ತಾಮ್ರ, ತವರ ಬೆರೆಸಿ ಹೊಳಪು ಕೊಟ್ಟ ಲೋಹದ್ದು. ಮಾಡುವ ಬಗೆ ಕೆಲವೇ ಮನೆತನಗಳಿಗೆ ಗೊತ್ತು. 2005ರಲ್ಲಿ ಜಿಐ ಗುರುತು ಸಿಕ್ಕಿತು."
+  ],
+  [
+   "Coir is the strong fibre of the coconut husk. In Alappuzha it is spun into rope and woven into doormats.",
+   "कॉयर नारियल के छिलके का मज़बूत रेशा है। अलप्पुझा में इससे रस्सी बटी जाती है और पायदान बुने जाते हैं।",
+   "ತೆಂಗಿನ ಸಿಪ್ಪೆಯ ನಾರು ಬಲು ಗಟ್ಟಿ. ಆಲಪ್ಪುಳದಲ್ಲಿ ಅದರಿಂದ ಹಗ್ಗ ಹೊಸೆಯುತ್ತಾರೆ, ಕಾಲೊರಸು ನೇಯುತ್ತಾರೆ."
+  ],
+  [
+   "The jackfruit became Kerala's state fruit in 2018. It is the largest fruit that grows on a tree and can weigh more than a small child.",
+   "कटहल 2018 में केरल का राज्य फल बना। यह पेड़ पर लगने वाला सबसे बड़ा फल है और छोटे बच्चे से भी भारी हो सकता है।",
+   "ಹಲಸು 2018ರಲ್ಲಿ ಕೇರಳದ ರಾಜ್ಯ ಹಣ್ಣಾಯಿತು. ಮರದಲ್ಲಿ ಬಿಡುವ ಹಣ್ಣುಗಳಲ್ಲೇ ಇದು ಅತಿ ದೊಡ್ಡದು; ಪುಟ್ಟ ಮಗುವಿಗಿಂತ ಭಾರ ಇರಬಹುದು."
+  ],
+  [
+   "Payasam is the sweet end of every feast. The Onam favourite, ada pradhaman, has rice flakes, jaggery and coconut milk.",
+   "पायसम हर दावत का मीठा अंत है। ओणम का प्यारा अडा प्रथमन चावल की पत्तियों, गुड़ और नारियल के दूध से बनता है।",
+   "ಹಬ್ಬದೂಟ ಮುಗಿಯುವುದೇ ಪಾಯಸದಿಂದ. ಓಣಂಗೆ ಅಡ ಪ್ರಥಮನ್ ಆಗಲೇಬೇಕು: ಅಕ್ಕಿಯ ಅಡೆ, ಬೆಲ್ಲ, ತೆಂಗಿನಹಾಲು."
+  ],
+  [
+   "The chenda is a drum with a voice like thunder, played with two sticks. When dozens play together, you feel it in your tummy!",
+   "चेंडा गरजने वाला ढोल है, जो दो छड़ियों से बजता है। जब दर्जनों एक साथ बजते हैं तो आवाज़ पेट तक महसूस होती है!",
+   "ಚಂಡೆಯ ಸದ್ದು ಗುಡುಗಿನಂತೆ; ಎರಡು ಕೋಲಿನಿಂದ ಬಾರಿಸುತ್ತಾರೆ. ಹತ್ತಾರು ಚಂಡೆ ಒಟ್ಟಿಗೆ ಮೊಳಗಿದರೆ ಹೊಟ್ಟೆಯೊಳಗೂ ಗುಡುಗಿದಂತೆ!"
+  ],
+  [
+   "At Thrissur Pooram two teams stand face to face on elephants and swap bright silk parasols again and again. Who has the best ones?",
+   "त्रिशूर पूरम में दो दल हाथियों पर आमने-सामने खड़े होकर बार-बार चमकीली रेशमी छतरियाँ बदलते हैं। किसकी सबसे सुंदर?",
+   "ತ್ರಿಶೂರ್ ಪೂರಂನಲ್ಲಿ ಎರಡು ತಂಡಗಳು ಆನೆಗಳ ಮೇಲೆ ಎದುರು ಬದುರು ನಿಂತು ಬಣ್ಣಬಣ್ಣದ ರೇಷ್ಮೆ ಕೊಡೆಗಳನ್ನು ಬದಲಿಸುತ್ತಲೇ ಇರುತ್ತವೆ. ಯಾರದು ಹೆಚ್ಚು ಚೆಂದ?"
+  ],
+  [
+   "From this round watchtower in Bekal Fort, guards could see far along the coast and out to sea.",
+   "बेकल किले के इस गोल बुर्ज से पहरेदार दूर तक समुद्र और तट देख सकते थे।",
+   "ಬೇಕಲ ಕೋಟೆಯ ಈ ದುಂಡು ಬುರುಜಿನಿಂದ ಕಾವಲುಗಾರರು ಕಡಲನ್ನೂ ಕರಾವಳಿಯನ್ನೂ ಬಹಳ ದೂರದವರೆಗೆ ನೋಡಬಹುದಿತ್ತು."
+  ],
+  [
+   "The pearl spot, or karimeen, became Kerala's state fish in 2010. It lives in the backwaters, and the grown-up fish guard the little ones.",
+   "करिमीन 2010 में केरल की राज्य मछली बनी। यह बैकवॉटर में रहती है, और बड़ी मछलियाँ मिलकर बच्चों की रखवाली करती हैं।",
+   "ಕರಿಮೀನು 2010ರಲ್ಲಿ ಕೇರಳದ ರಾಜ್ಯ ಮೀನಾಯಿತು. ಹಿನ್ನೀರಿನಲ್ಲಿ ಬದುಕುತ್ತದೆ; ದೊಡ್ಡ ಮೀನುಗಳು ಸೇರಿ ಮರಿಗಳನ್ನು ಕಾಯುತ್ತವೆ."
+  ],
+  [
+   "Pepper was once so precious that it was called black gold. Ships came to Kerala from Rome, Arabia and China to buy it.",
+   "काली मिर्च कभी इतनी क़ीमती थी कि उसे काला सोना कहते थे। इसे ख़रीदने रोम, अरब और चीन से जहाज़ केरल आते थे।",
+   "ಕಾಳುಮೆಣಸಿಗೆ ಹಿಂದೆ ಕಪ್ಪು ಚಿನ್ನ ಎಂಬ ಹೆಸರಿತ್ತು, ಅಷ್ಟು ಬೆಲೆ! ಅದನ್ನು ಕೊಳ್ಳಲು ರೋಮ್, ಅರೇಬಿಯಾ, ಚೀನಾದಿಂದ ಹಡಗುಗಳು ಕೇರಳಕ್ಕೆ ಬರುತ್ತಿದ್ದವು."
+  ],
+  [
+   "A nalukettu is an old Kerala house with four wings round an open courtyard. When it rains, it rains in the middle of the house!",
+   "नालुकेट्टु केरल का पुराना घर है, जिसके चार हिस्से खुले आँगन के चारों ओर होते हैं। बारिश होती है तो घर के बीचोंबीच होती है!",
+   "ನಾಲುಕೆಟ್ಟು ಕೇರಳದ ಹಳೆಯ ಕಾಲದ ಮನೆ; ನಡುವೆ ತೆರೆದ ಅಂಗಳ, ಸುತ್ತ ನಾಲ್ಕು ಪಡಸಾಲೆ. ಮಳೆ ಬಂದರೆ ಮನೆಯ ನಡುವೆಯೇ ಮಳೆ! ನಮ್ಮ ತೊಟ್ಟಿಮನೆಯಂತೆ."
+  ],
+  [
+   "This forest squirrel is maroon and cream and, with its bushy tail, as long as a cat. It can leap about six metres from tree to tree.",
+   "यह जंगली गिलहरी कत्थई और मलाई रंग की होती है और झबरी पूँछ समेत बिल्ली जितनी लंबी। यह एक पेड़ से दूसरे पर लगभग छह मीटर छलाँग लगा लेती है।",
+   "ಕಾಡಿನ ಈ ಅಳಿಲಿಗೆ ಕಂದುಗೆಂಪು, ಕೆನೆ ಬಣ್ಣ; ಪೊದೆಯಂಥ ಬಾಲವೂ ಸೇರಿದರೆ ಬೆಕ್ಕಿನಷ್ಟು ಉದ್ದ. ಮರದಿಂದ ಮರಕ್ಕೆ ಸುಮಾರು ಆರು ಮೀಟರ್ ನೆಗೆಯುತ್ತದೆ."
+  ],
+  [
+   "A rich ship owner named Mishkal built this wooden mosque in Kozhikode about 700 years ago. It has four storeys, 47 doors and no minaret.",
+   "कोझिकोड की यह लकड़ी की मस्जिद लगभग 700 साल पहले मिश्काल नाम के धनी जहाज़ मालिक ने बनवाई। इसमें चार मंज़िलें और 47 दरवाज़े हैं, पर मीनार नहीं।",
+   "ಕೋಳಿಕ್ಕೋಡಿನ ಈ ಮರದ ಮಸೀದಿಯನ್ನು ಸುಮಾರು 700 ವರ್ಷಗಳ ಹಿಂದೆ ಮಿಶ್ಕಾಲ್ ಎಂಬ ಹಡಗಿನ ಒಡೆಯರು ಕಟ್ಟಿಸಿದರು. ನಾಲ್ಕು ಅಂತಸ್ತು, 47 ಬಾಗಿಲು; ಮಿನಾರು ಮಾತ್ರ ಇಲ್ಲ."
+  ]
+ ],
+ "ride": [
+  [
+   [
+    "The train runs so close to the sea that Diya can smell the salt. \"Our school has a bare wall,\" says Ammu. \"Let us paint a mural!\"",
+    "Diya shows her a lump of red stone from the fort. \"Here is our red.\""
+   ],
+   [
+    "रेल समुद्र के इतने पास चलती है कि दीया को नमक की महक आती है। \"हमारे स्कूल की एक दीवार ख़ाली है,\" अम्मू कहती है। \"उस पर भित्तिचित्र बनाएँ!\"",
+    "दीया किले के पास मिला लाल पत्थर दिखाती है। \"यह रहा हमारा लाल रंग।\""
+   ],
+   [
+    "ರೈಲು ಕಡಲಿಗೆ ಎಷ್ಟು ಹತ್ತಿರ ಓಡುತ್ತದೆಂದರೆ ದಿಯಾಗೆ ಉಪ್ಪಿನ ವಾಸನೆ ಬರುತ್ತದೆ. \"ನಮ್ಮ ಶಾಲೆಯ ಒಂದು ಗೋಡೆ ಖಾಲಿ ಇದೆ,\" ಎನ್ನುತ್ತಾಳೆ ಅಮ್ಮು. \"ಅದರ ಮೇಲೆ ಚಿತ್ರ ಬರೆಯೋಣ!\"",
+    "ದಿಯಾ ಕೋಟೆಯ ಹತ್ತಿರ ಸಿಕ್ಕ ಕೆಂಪು ಕಲ್ಲು ತೋರಿಸುತ್ತಾಳೆ. \"ಇಗೋ ನಮ್ಮ ಕೆಂಪು ಬಣ್ಣ.\""
+   ]
+  ],
+  [
+   [
+    "A boy on the train plays a tune on two spoons. The whole coach taps along.",
+    "Ammu empties a bag of white seashells. Burnt and ground, they make lime as white as milk."
+   ],
+   [
+    "रेल में एक लड़का दो चम्मचों पर धुन बजाता है। पूरा डिब्बा ताल देता है।",
+    "अम्मू थैली से सफ़ेद सीपियाँ निकालती है। जलाकर पीसो तो दूध जैसा सफ़ेद चूना बनता है।"
+   ],
+   [
+    "ರೈಲಿನಲ್ಲಿ ಹುಡುಗನೊಬ್ಬ ಎರಡು ಚಮಚದಿಂದ ತಾಳ ಹಾಕುತ್ತಾನೆ. ಇಡೀ ಬೋಗಿ ಜೊತೆಗೆ ತಟ್ಟುತ್ತದೆ.",
+    "ಅಮ್ಮು ಚೀಲದಿಂದ ಬಿಳಿ ಕಪ್ಪೆಚಿಪ್ಪು ಸುರಿಯುತ್ತಾಳೆ. ಸುಟ್ಟು ಪುಡಿ ಮಾಡಿದರೆ ಹಾಲಿನಂಥ ಬಿಳಿ ಸುಣ್ಣ."
+   ]
+  ],
+  [
+   [
+    "The jeep climbs into the clouds. Left, right, left, right, and Diya's tummy turns too!",
+    "By the road Ammu picks a handful of neelamari leaves. Crush them, and your fingers turn green."
+   ],
+   [
+    "जीप बादलों में चढ़ती जाती है। बाएँ, दाएँ, बाएँ, दाएँ, और दीया का पेट भी घूमता है!",
+    "सड़क किनारे अम्मू नीलमरी की मुट्ठी भर पत्तियाँ लेती है। मसलो तो उँगलियाँ हरी।"
+   ],
+   [
+    "ಜೀಪು ಮೋಡಗಳೊಳಗೆ ಏರುತ್ತದೆ. ಎಡ, ಬಲ, ಎಡ, ಬಲ, ದಿಯಾಳ ಹೊಟ್ಟೆಯೂ ತಿರುಗುತ್ತದೆ!",
+    "ದಾರಿ ಪಕ್ಕ ಅಮ್ಮು ಒಂದು ಹಿಡಿ ನೀಲಿ ಗಿಡದ ಎಲೆ ಕೀಳುತ್ತಾಳೆ. ತಿಕ್ಕಿದರೆ ಬೆರಳೆಲ್ಲ ಹಸಿರು."
+   ]
+  ],
+  [
+   [
+    "The bus rolls down from the hills. Everybody shares banana chips, and the floor goes crunch.",
+    "At a tea stop they find a yellow stone in the red earth. That makes four colours!"
+   ],
+   [
+    "बस पहाड़ से नीचे उतरती है। सब केले के चिप्स बाँटते हैं, और फ़र्श भी कुरकुरा हो जाता है।",
+    "चाय के लिए रुके तो लाल मिट्टी में पीला पत्थर मिला। चार रंग हो गए!"
+   ],
+   [
+    "ಬಸ್ಸು ಬೆಟ್ಟದಿಂದ ಇಳಿಯುತ್ತದೆ. ಎಲ್ಲರೂ ಬಾಳೆಕಾಯಿ ಚಿಪ್ಸ್ ಹಂಚಿಕೊಳ್ಳುತ್ತಾರೆ; ಬಸ್ಸಿನ ನೆಲವೂ ಕರುಂ ಕುರುಂ.",
+    "ಟೀ ಕುಡಿಯಲು ನಿಂತಾಗ ಕೆಂಪು ಮಣ್ಣಿನಲ್ಲಿ ಹಳದಿ ಕಲ್ಲು ಸಿಗುತ್ತದೆ. ನಾಲ್ಕು ಬಣ್ಣವಾಯಿತು!"
+   ]
+  ],
+  [
+   [
+    "On the train Diya opens a tiny box of soot from a temple lamp. \"Our black,\" she says proudly.",
+    "Then she scratches her nose. Ammu laughs until the next station."
+   ],
+   [
+    "रेल में दीया मंदिर के दीये की कालिख की नन्ही डिबिया खोलती है। \"हमारा काला रंग,\" वह गर्व से कहती है।",
+    "फिर वह नाक खुजाती है। अम्मू अगले स्टेशन तक हँसती रहती है।"
+   ],
+   [
+    "ರೈಲಿನಲ್ಲಿ ದಿಯಾ ದೇವಾಲಯದ ದೀಪದ ಮಸಿ ತುಂಬಿದ ಪುಟ್ಟ ಡಬ್ಬಿ ತೆರೆಯುತ್ತಾಳೆ. \"ನಮ್ಮ ಕಪ್ಪು ಬಣ್ಣ,\" ಎನ್ನುತ್ತಾಳೆ ಹೆಮ್ಮೆಯಿಂದ.",
+    "ಆಮೇಲೆ ಮೂಗು ತುರಿಸಿಕೊಳ್ಳುತ್ತಾಳೆ. ಮುಂದಿನ ನಿಲ್ದಾಣದವರೆಗೂ ಅಮ್ಮು ನಗುತ್ತಲೇ ಇರುತ್ತಾಳೆ."
+   ]
+  ],
+  [
+   [
+    "The jeep drives into the forest, and everyone goes quiet. Whoosh, whoosh, whoosh! A great hornbill flies over.",
+    "Five empty coconut shells roll at their feet. One bowl for each colour."
+   ],
+   [
+    "जीप जंगल में जाती है और सब चुप हो जाते हैं। हुश्श, हुश्श, हुश्श! ऊपर से बड़ा धनेश उड़ता है।",
+    "पैरों के पास नारियल की पाँच ख़ाली कटोरियाँ लुढ़कती हैं। हर रंग के लिए एक।"
+   ],
+   [
+    "ಜೀಪು ಕಾಡಿನೊಳಗೆ ಹೋದಾಗ ಎಲ್ಲರೂ ಸುಮ್ಮನಾಗುತ್ತಾರೆ. ವೂಶ್, ವೂಶ್, ವೂಶ್! ಮೇಲೆ ದೊಡ್ಡ ಮಂಗಟ್ಟೆ ಹಾರಿಹೋಗುತ್ತದೆ.",
+    "ಕಾಲ ಬಳಿ ಐದು ತೆಂಗಿನ ಚಿಪ್ಪು ಉರುಳಾಡುತ್ತಿವೆ. ಒಂದೊಂದು ಬಣ್ಣಕ್ಕೆ ಒಂದೊಂದು ಬಟ್ಟಲು."
+   ]
+  ],
+  [
+   [
+    "Up and up goes the bus, and on come the shawls. A cloud gets in at one window and out at the other.",
+    "A tea picker ties soft grass to a twig. \"A brush, for fine lines.\""
+   ],
+   [
+    "बस ऊपर चढ़ती जाती है, और शॉलें निकल आती हैं। एक बादल एक खिड़की से आता है और दूसरी से निकल जाता है।",
+    "एक चाय तोड़ने वाली टहनी पर नरम घास बाँधती हैं। \"पतली रेखाओं के लिए कूँची।\""
+   ],
+   [
+    "ಬಸ್ಸು ಮೇಲೆ ಮೇಲೆ ಏರುತ್ತದೆ, ಎಲ್ಲರೂ ಶಾಲು ಹೊದೆಯುತ್ತಾರೆ. ಮೋಡವೊಂದು ಒಂದು ಕಿಟಕಿಯಿಂದ ಬಂದು ಇನ್ನೊಂದರಿಂದ ಹೋಗುತ್ತದೆ.",
+    "ಟೀ ಎಲೆ ಕೀಳುವವರು ಕಡ್ಡಿಗೆ ಮೆತ್ತನೆಯ ಹುಲ್ಲು ಕಟ್ಟಿಕೊಡುತ್ತಾರೆ. \"ತೆಳು ಗೆರೆಗೆ ಕುಂಚ.\""
+   ]
+  ],
+  [
+   [
+    "The jeep smells of cardamom, pepper and one wet dog. The dog is not even theirs!",
+    "He guards the paint box all the way and hops off at his own village."
+   ],
+   [
+    "जीप में इलायची, काली मिर्च और एक भीगे कुत्ते की गंध है। कुत्ता तो उनका है भी नहीं!",
+    "वह सारे रास्ते रंगों के डिब्बे की रखवाली करता है और अपने गाँव पर उतर जाता है।"
+   ],
+   [
+    "ಜೀಪಿನ ತುಂಬಾ ಏಲಕ್ಕಿ, ಮೆಣಸು, ಒದ್ದೆ ನಾಯಿಯ ವಾಸನೆ. ಆ ನಾಯಿ ಇವರದ್ದೇ ಅಲ್ಲ!",
+    "ದಾರಿಯುದ್ದಕ್ಕೂ ಬಣ್ಣದ ಪೆಟ್ಟಿಗೆ ಕಾಯುತ್ತದೆ; ತನ್ನ ಊರು ಬಂದಾಗ ಟಣ್ಣನೆ ಇಳಿದುಹೋಗುತ್ತದೆ."
+   ]
+  ],
+  [
+   [
+    "The bus winds down past rubber trees and churches and little shops full of umbrellas.",
+    "Ammu buys a tender coconut. They drink half. The other half is glue for the paint!"
+   ],
+   [
+    "बस रबर के पेड़ों, गिरजाघरों और छाता बेचने वाली छोटी दुकानों के पास से उतरती है।",
+    "अम्मू कच्चा नारियल लेती है। आधा पानी वे पी लेती हैं। बाक़ी आधा रंग का गोंद है!"
+   ],
+   [
+    "ರಬ್ಬರ್ ಮರ, ಚರ್ಚು, ಕೊಡೆ ಮಾರುವ ಪುಟ್ಟ ಅಂಗಡಿಗಳ ಪಕ್ಕದಲ್ಲಿ ಬಸ್ಸು ಇಳಿದು ಬರುತ್ತದೆ.",
+    "ಅಮ್ಮು ಎಳನೀರು ಕೊಳ್ಳುತ್ತಾಳೆ. ಅರ್ಧ ಕುಡಿಯುತ್ತಾರೆ. ಉಳಿದರ್ಧ ಬಣ್ಣಕ್ಕೆ ಅಂಟು!"
+   ]
+  ],
+  [
+   [
+    "The ferry slides over the wide lake. Two white birds float side by side, and their necks make a heart.",
+    "\"That is our picture,\" both girls say together."
+   ],
+   [
+    "नाव चौड़ी झील पर सरकती है। दो सफ़ेद पक्षी साथ-साथ तैरते हैं और उनकी गर्दनें मिलकर दिल बनाती हैं।",
+    "\"यही हमारा चित्र है,\" दोनों लड़कियाँ एक साथ कहती हैं।"
+   ],
+   [
+    "ದೋಣಿ ವಿಶಾಲವಾದ ಸರೋವರದ ಮೇಲೆ ಜಾರುತ್ತದೆ. ಎರಡು ಬಿಳಿ ಹಕ್ಕಿಗಳು ಜೊತೆಜೊತೆಯಾಗಿ ತೇಲುತ್ತವೆ; ಅವುಗಳ ಕತ್ತು ಸೇರಿ ಹೃದಯದ ಆಕಾರ.",
+    "\"ಇದೇ ನಮ್ಮ ಚಿತ್ರ,\" ಎಂದು ಇಬ್ಬರೂ ಒಟ್ಟಿಗೆ ಹೇಳುತ್ತಾರೆ."
+   ]
+  ],
+  [
+   [
+    "The last train hums south. A mural artist in the next seat looks at their five bowls and smiles.",
+    "\"Red, yellow, green, black, white. You have everything. Shall I show you the first line?\""
+   ],
+   [
+    "आख़िरी रेल दक्षिण की ओर गुनगुनाती है। पास बैठे एक भित्तिचित्र कलाकार उनके पाँच कटोरे देखकर मुस्कुराते हैं।",
+    "\"लाल, पीला, हरा, काला, सफ़ेद। सब कुछ है तुम्हारे पास। पहली रेखा मैं दिखाऊँ?\""
+   ],
+   [
+    "ಕೊನೆಯ ರೈಲು ದಕ್ಷಿಣಕ್ಕೆ ಗುನುಗುತ್ತಾ ಸಾಗುತ್ತದೆ. ಪಕ್ಕದಲ್ಲಿ ಕೂತ ಗೋಡೆಚಿತ್ರದ ಕಲಾವಿದರು ಇವರ ಐದು ಬಟ್ಟಲು ನೋಡಿ ನಗುತ್ತಾರೆ.",
+    "\"ಕೆಂಪು, ಹಳದಿ, ಹಸಿರು, ಕಪ್ಪು, ಬಿಳಿ. ಎಲ್ಲಾ ಇದೆ. ಮೊದಲ ಗೆರೆ ಹೇಗೆಂದು ತೋರಿಸಲಾ?\""
+   ]
+  ]
+ ]
+}

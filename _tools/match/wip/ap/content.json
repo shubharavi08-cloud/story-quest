@@ -1,0 +1,953 @@
+{
+ "key": "ap",
+ "name": {
+  "en": "Andhra Pradesh",
+  "hi": "आंध्र प्रदेश",
+  "kn": "ಆಂಧ್ರಪ್ರದೇಶ"
+ },
+ "art": {
+  "en": "Kalamkari painting",
+  "hi": "कलमकारी",
+  "kn": "ಕಲಂಕಾರಿ"
+ },
+ "art_style_prompt": "Andhra Kalamkari painting on unbleached cotton: flowing hand-drawn bamboo-pen outlines in iron black, natural dyes in rust red, indigo blue, mustard yellow and leaf green, tree of life, peacocks, lotus creepers, temple gateways, veena players and dancers, flowering vine border; real, bright and detailed; no text",
+ "legs": "btjtbfbattj",
+ "tiles": [
+  "🪆",
+  "🐃",
+  "☕",
+  "🌶️",
+  "🎻",
+  "🎭",
+  "🥄",
+  "🐂",
+  "🟠",
+  "🖼️",
+  "💃",
+  "🥭"
+ ],
+ "names": {
+  "en": [
+   "Etikoppaka dolls",
+   "Kondapalli toy cart",
+   "Araku coffee",
+   "Guntur chillies",
+   "Bobbili veena",
+   "Leather puppet",
+   "Udayagiri spoon",
+   "Lepakshi Nandi",
+   "Tirupati laddu",
+   "Kalamkari cloth",
+   "Kuchipudi dancer",
+   "Banganapalle mango"
+  ],
+  "hi": [
+   "एटिकोप्पाका गुड़ियाँ",
+   "कोंडापल्ली बैलगाड़ी",
+   "अराकू कॉफ़ी",
+   "गुंटूर की लाल मिर्च",
+   "बोब्बिली वीणा",
+   "चमड़े की कठपुतली",
+   "उदयगिरि का चम्मच",
+   "लेपाक्षी नंदी",
+   "तिरुपति लड्डू",
+   "कलमकारी कपड़ा",
+   "कुचिपुड़ी नर्तकी",
+   "बंगनपल्ली आम"
+  ],
+  "kn": [
+   "ಏಟಿಕೊಪ್ಪಾಕ ಬೊಂಬೆಗಳು",
+   "ಕೊಂಡಪಲ್ಲಿ ಎತ್ತಿನಗಾಡಿ",
+   "ಅರಕು ಕಾಫಿ",
+   "ಗುಂಟೂರು ಮೆಣಸಿನಕಾಯಿ",
+   "ಬೊಬ್ಬಿಲಿ ವೀಣೆ",
+   "ತೊಗಲು ಬೊಂಬೆ",
+   "ಉದಯಗಿರಿ ಚಮಚ",
+   "ಲೇಪಾಕ್ಷಿ ನಂದಿ",
+   "ತಿರುಪತಿ ಲಡ್ಡು",
+   "ಕಲಂಕಾರಿ ಬಟ್ಟೆ",
+   "ಕೂಚಿಪುಡಿ ನರ್ತಕಿ",
+   "ಬಂಗನಪಲ್ಲಿ ಮಾವು"
+  ]
+ },
+ "look": [
+  "Etikoppaka top",
+  "Kondapalli elephant",
+  "Coffee beans",
+  "Green chillies",
+  "Tambura",
+  "Puppet deer",
+  "Udayagiri fork",
+  "Ongole bull",
+  "Sunnundalu",
+  "Wooden print block",
+  "Plate dancer",
+  "Raw mango"
+ ],
+ "look_hi": [
+  "एटिकोप्पाका लट्टू",
+  "कोंडापल्ली हाथी",
+  "कॉफ़ी के बीज",
+  "हरी मिर्च",
+  "तंबूरा",
+  "कठपुतली हिरण",
+  "उदयगिरि का काँटा",
+  "ओंगोल बैल",
+  "सुन्नुंडलु",
+  "छपाई का ठप्पा",
+  "थाली पर नर्तकी",
+  "कच्चा आम"
+ ],
+ "look_kn": [
+  "ಏಟಿಕೊಪ್ಪಾಕ ಬುಗುರಿ",
+  "ಕೊಂಡಪಲ್ಲಿ ಆನೆ",
+  "ಕಾಫಿ ಬೀಜಗಳು",
+  "ಹಸಿಮೆಣಸಿನಕಾಯಿ",
+  "ತಂಬೂರಿ",
+  "ತೊಗಲು ಜಿಂಕೆ",
+  "ಉದಯಗಿರಿ ಮುಳ್ಳುಚಮಚ",
+  "ಒಂಗೋಲ್ ಎತ್ತು",
+  "ಉದ್ದಿನ ಉಂಡೆ",
+  "ಮರದ ಅಚ್ಚು",
+  "ತಟ್ಟೆಯ ಮೇಲೆ ನರ್ತಕಿ",
+  "ಮಾವಿನಕಾಯಿ"
+ ],
+ "more": [
+  "Pootharekulu",
+  "Kakinada kaja",
+  "Ariselu",
+  "Pulihora",
+  "Pesarattu",
+  "Avakaya pickle",
+  "Gongura leaves",
+  "Uppada silk saree",
+  "Red sanders wood",
+  "Budithi brass pot",
+  "Kolatam sticks",
+  "Dhimsa drum",
+  "Spot-billed pelican",
+  "Golden gecko",
+  "Jerdon's courser",
+  "Jasmine",
+  "Tirumala gopuram",
+  "Kursura submarine",
+  "Godavari bridge",
+  "Space rocket"
+ ],
+ "more_hi": [
+  "पूतरेकुलु",
+  "काकीनाडा काजा",
+  "अरिसेलु",
+  "पुलिहोरा",
+  "पेसरट्टु",
+  "आवकाया अचार",
+  "गोंगुरा के पत्ते",
+  "उप्पाडा रेशमी साड़ी",
+  "लाल चंदन की लकड़ी",
+  "बुडिथी पीतल का घड़ा",
+  "कोलाटम की डंडियाँ",
+  "धिम्सा ढोल",
+  "हवासील पक्षी",
+  "सुनहरी छिपकली",
+  "जेर्डन कोर्सर",
+  "चमेली",
+  "तिरुमला गोपुरम",
+  "कुरसुरा पनडुब्बी",
+  "गोदावरी पुल",
+  "अंतरिक्ष रॉकेट"
+ ],
+ "more_kn": [
+  "ಪೂತರೇಕುಲು",
+  "ಕಾಕಿನಾಡ ಕಾಜಾ",
+  "ಅರಿಸೇಲು",
+  "ಪುಳಿಹೋರ",
+  "ಪೆಸರಟ್ಟು",
+  "ಆವಕಾಯ ಉಪ್ಪಿನಕಾಯಿ",
+  "ಪುಂಡಿ ಸೊಪ್ಪು",
+  "ಉಪ್ಪಾಡ ರೇಷ್ಮೆ ಸೀರೆ",
+  "ರಕ್ತಚಂದನದ ಮರ",
+  "ಬುಡಿತಿ ಹಿತ್ತಾಳೆ ಕೊಡ",
+  "ಕೋಲಾಟದ ಕೋಲು",
+  "ಧಿಮ್ಸಾ ಡೋಲು",
+  "ಹೆಜ್ಜಾರ್ಲೆ",
+  "ಚಿನ್ನದ ಹಲ್ಲಿ",
+  "ಜೆರ್ಡನ್ ಹಕ್ಕಿ",
+  "ಮಲ್ಲಿಗೆ",
+  "ತಿರುಮಲ ಗೋಪುರ",
+  "ಕುರ್ಸುರಾ ಜಲಾಂತರ್ಗಾಮಿ",
+  "ಗೋದಾವರಿ ಸೇತುವೆ",
+  "ಬಾಹ್ಯಾಕಾಶ ರಾಕೆಟ್"
+ ],
+ "story": [
+  {
+   "img": "img/match/ap/story_1.jpg",
+   "en": "Ajji's map glows over Andhra Pradesh. Beside the Varaha river, in the toy village of Etikoppaka, Diya folds her hands to greet an old toy-maker. Whirr! The soft wood spins on the turning machine, and out come tops, carts and round-faced dolls. \"The colours are from seeds, bark and turmeric,\" says the toy-maker. \"Even a baby may play with them.\"",
+   "hi": "अज्जी का नक्शा आंध्र प्रदेश पर चमका। वराह नदी के किनारे, खिलौनों के गाँव एटिकोप्पाका में, दीया एक बूढ़े खिलौना कारीगर को हाथ जोड़कर नमस्ते करती है। घर्र! खराद पर नरम लकड़ी घूमती है और लट्टू, गाड़ियाँ और गोल-मटोल गुड़ियाँ निकल आती हैं। \"रंग बीज, छाल और हल्दी के हैं,\" कारीगर कहते हैं। \"नन्हा बच्चा भी इनसे खेल सकता है।\"",
+   "kn": "ಅಜ್ಜಿಯ ನಕ್ಷೆ ಆಂಧ್ರಪ್ರದೇಶದ ಮೇಲೆ ಹೊಳೆಯಿತು. ವರಾಹ ನದಿಯ ದಡದ ಬೊಂಬೆಗಳ ಹಳ್ಳಿ ಏಟಿಕೊಪ್ಪಾಕದಲ್ಲಿ ದಿಯಾ ವಯಸ್ಸಾದ ಬೊಂಬೆ ಮಾಡುವವರಿಗೆ ಕೈಮುಗಿಯುತ್ತಾಳೆ. ಗರ್ರ್! ಮೆತ್ತನೆಯ ಮರ ಗಿರಗಿರನೆ ತಿರುಗುತ್ತದೆ; ಬುಗುರಿ, ಗಾಡಿ, ದುಂಡು ಮುಖದ ಬೊಂಬೆಗಳು ಹೊರಬರುತ್ತವೆ. \"ಬಣ್ಣ ಬಂದದ್ದು ಬೀಜ, ತೊಗಟೆ, ಅರಿಶಿನದಿಂದ,\" ಅನ್ನುತ್ತಾರೆ ಅವರು. \"ಪುಟ್ಟ ಮಗುವೂ ಇದರಲ್ಲಿ ಆಡಬಹುದು.\""
+  },
+  {
+   "img": "img/match/ap/story_2.jpg",
+   "at": 5,
+   "en": "Morning mist fills Araku Valley like milk in a bowl. Diya helps a family of farmers pick coffee, and only the ripe red cherries go into her basket. Dum, dum, dum! Up on the slope a drum calls. Everybody links hands for the Dhimsa dance, and the long line curls round the hill like a happy snake.",
+   "hi": "सुबह की धुंध अराकू घाटी में ऐसे भरी है जैसे कटोरे में दूध। दीया एक किसान परिवार के साथ कॉफ़ी तोड़ती है, और उसकी टोकरी में बस पकी लाल चेरी जाती हैं। डम, डम, डम! ऊपर ढलान से ढोल बुलाता है। सब हाथ थामकर धिम्सा नाचते हैं, और लंबी क़तार ख़ुश साँप की तरह पहाड़ी पर लहराती है।",
+   "kn": "ಬೆಳಗಿನ ಮಂಜು ಬಟ್ಟಲಿನಲ್ಲಿ ಹಾಲು ತುಂಬಿದಂತೆ ಅರಕು ಕಣಿವೆಯನ್ನು ತುಂಬಿದೆ. ದಿಯಾ ಒಂದು ರೈತ ಕುಟುಂಬದ ಜೊತೆ ಕಾಫಿ ಕೊಯ್ಯುತ್ತಾಳೆ; ಅವಳ ಬುಟ್ಟಿಗೆ ಮಾಗಿದ ಕೆಂಪು ಹಣ್ಣು ಮಾತ್ರ. ಡಂ, ಡಂ, ಡಂ! ಮೇಲಿನ ಇಳಿಜಾರಿನಿಂದ ಡೋಲು ಕರೆಯುತ್ತದೆ. ಎಲ್ಲರೂ ಕೈ ಕೈ ಹಿಡಿದು ಧಿಮ್ಸಾ ಕುಣಿಯುತ್ತಾರೆ; ಉದ್ದನೆಯ ಸಾಲು ಖುಷಿಯ ಹಾವಿನಂತೆ ಬೆಟ್ಟದ ಸುತ್ತ ಬಳುಕುತ್ತದೆ."
+  },
+  {
+   "img": "img/match/ap/story_3.jpg",
+   "at": 12,
+   "en": "In a sunny courtyard, the Kalamkari artist washes the cloth one last time and lays down the bamboo pen. Ajji and Diya hold it up. A great tree has grown on it, full of leaves and birds, and Diya drew the smallest bird herself! The picture is complete. Ajji's map lights up again, to the south, along the blue coast: Puducherry.",
+   "hi": "धूप भरे आँगन में कलमकारी कलाकार कपड़े को आख़िरी बार धोते हैं और बाँस की क़लम रख देते हैं। अज्जी और दीया उसे उठाकर देखती हैं। कपड़े पर पत्तों और चिड़ियों से भरा एक बड़ा पेड़ उग आया है, और सबसे छोटी चिड़िया ख़ुद दीया ने बनाई है! चित्र पूरा हुआ। अज्जी का नक्शा फिर जगमगाया, दक्षिण में, नीले समुद्र तट के साथ: पुडुचेरी।",
+   "kn": "ಬಿಸಿಲು ತುಂಬಿದ ಅಂಗಳದಲ್ಲಿ ಕಲಂಕಾರಿ ಕಲಾವಿದರು ಬಟ್ಟೆಯನ್ನು ಕೊನೆಯ ಬಾರಿ ತೊಳೆದು, ಬಿದಿರಿನ ಲೇಖನಿ ಕೆಳಗಿಡುತ್ತಾರೆ. ಅಜ್ಜಿ, ದಿಯಾ ಅದನ್ನು ಎತ್ತಿ ಹಿಡಿಯುತ್ತಾರೆ. ಎಲೆ, ಹಕ್ಕಿಗಳು ತುಂಬಿದ ದೊಡ್ಡ ಮರವೊಂದು ಬಟ್ಟೆಯ ಮೇಲೆ ಬೆಳೆದಿದೆ; ಎಲ್ಲಕ್ಕಿಂತ ಪುಟ್ಟ ಹಕ್ಕಿಯನ್ನು ದಿಯಾ ತಾನೇ ಬಿಡಿಸಿದ್ದು! ಚಿತ್ರ ಪೂರ್ಣವಾಯಿತು. ಅಜ್ಜಿಯ ನಕ್ಷೆ ಮತ್ತೆ ಬೆಳಗಿತು, ದಕ್ಷಿಣಕ್ಕೆ, ನೀಲಿ ಕರಾವಳಿಯ ಉದ್ದಕ್ಕೂ: ಪುದುಚೇರಿ."
+  }
+ ],
+ "places": [
+  [
+   "🪆",
+   "Etikoppaka",
+   "एटिकोप्पाका",
+   "ಏಟಿಕೊಪ್ಪಾಕ",
+   "Etikoppaka is a toy village on the Varaha river. Its smooth lacquered toys have no sharp corners, and they have a GI tag.",
+   "एटिकोप्पाका वराह नदी के किनारे खिलौनों का गाँव है। यहाँ के चिकने लाख वाले खिलौनों में कोई नुकीला कोना नहीं होता, और इन्हें जीआई टैग मिला है।",
+   "ಏಟಿಕೊಪ್ಪಾಕ ವರಾಹ ನದಿಯ ದಡದ ಬೊಂಬೆಗಳ ಹಳ್ಳಿ. ಅರಗಿನ ಹೊಳಪಿನ ಇಲ್ಲಿನ ಆಟಿಕೆಗಳಿಗೆ ಚೂಪಾದ ಮೂಲೆಯೇ ಇಲ್ಲ; ಇವಕ್ಕೆ ಜಿಐ ಗುರುತೂ ಸಿಕ್ಕಿದೆ."
+  ],
+  [
+   "🏖️",
+   "Visakhapatnam",
+   "विशाखापत्तनम",
+   "ವಿಶಾಖಪಟ್ಟಣ",
+   "Vizag is a big port city between green hills and the sea. On its beach you can walk right through a real submarine, INS Kursura.",
+   "विज़ाग हरी पहाड़ियों और समुद्र के बीच बसा बड़ा बंदरगाह शहर है। इसके तट पर असली पनडुब्बी आईएनएस कुरसुरा के अंदर घूम सकते हो।",
+   "ವೈಜಾಗ್ ಹಸಿರು ಬೆಟ್ಟ, ಸಮುದ್ರದ ನಡುವಿನ ದೊಡ್ಡ ಬಂದರು ನಗರ. ಇಲ್ಲಿನ ಕಡಲತೀರದಲ್ಲಿ ಐಎನ್‌ಎಸ್ ಕುರ್ಸುರಾ ಎಂಬ ನಿಜವಾದ ಜಲಾಂತರ್ಗಾಮಿಯೊಳಗೇ ನಡೆದು ನೋಡಬಹುದು."
+  ],
+  [
+   "🎻",
+   "Bobbili",
+   "बोब्बिली",
+   "ಬೊಬ್ಬಿಲಿ",
+   "Veena makers of Bobbili carve the whole veena out of one piece of jackfruit wood. Little carved ones make lovely gifts too.",
+   "बोब्बिली के कारीगर पूरी वीणा कटहल की लकड़ी के एक ही टुकड़े से तराशते हैं। यहाँ की छोटी वीणाएँ तोहफ़े में भी दी जाती हैं।",
+   "ಬೊಬ್ಬಿಲಿಯ ಕುಶಲಕರ್ಮಿಗಳು ಇಡೀ ವೀಣೆಯನ್ನು ಹಲಸಿನ ಮರದ ಒಂದೇ ತುಂಡಿನಿಂದ ಕೆತ್ತುತ್ತಾರೆ. ಪುಟ್ಟ ಪುಟ್ಟ ವೀಣೆಗಳನ್ನು ಉಡುಗೊರೆಯಾಗಿಯೂ ಕೊಡುತ್ತಾರೆ."
+  ],
+  [
+   "⛰️",
+   "Borra Caves",
+   "बोर्रा गुफाएँ",
+   "ಬೊರ್ರಾ ಗುಹೆಗಳು",
+   "Water has dripped here for a very long time and made stone curtains, mushrooms and candles. The caves go about 80 metres deep.",
+   "यहाँ बहुत लंबे समय से पानी टपक रहा है, जिससे पत्थर के परदे, कुकुरमुत्ते और मोमबत्तियाँ बन गई हैं। गुफाएँ लगभग 80 मीटर गहरी हैं।",
+   "ಇಲ್ಲಿ ಎಷ್ಟೋ ಕಾಲದಿಂದ ನೀರು ತೊಟ್ಟಿಕ್ಕಿ ಕಲ್ಲಿನ ಪರದೆ, ಅಣಬೆ, ಮೇಣದಬತ್ತಿಗಳಂಥ ಆಕಾರಗಳು ಮೂಡಿವೆ. ಗುಹೆಗಳು ಸುಮಾರು 80 ಮೀಟರ್ ಆಳ."
+  ],
+  [
+   "☕",
+   "Araku Valley",
+   "अराकू घाटी",
+   "ಅರಕು ಕಣಿವೆ",
+   "Adivasi farmers grow coffee in the shade of tall trees on these misty hills. Araku coffee is now enjoyed far across the world.",
+   "आदिवासी किसान इन धुंध भरी पहाड़ियों पर ऊँचे पेड़ों की छाया में कॉफ़ी उगाते हैं। आज अराकू कॉफ़ी दूर-दूर के देशों में पी जाती है।",
+   "ಆದಿವಾಸಿ ರೈತರು ಈ ಮಂಜಿನ ಬೆಟ್ಟಗಳಲ್ಲಿ ಎತ್ತರದ ಮರಗಳ ನೆರಳಿನಲ್ಲಿ ಕಾಫಿ ಬೆಳೆಯುತ್ತಾರೆ. ಇಂದು ದೂರದ ದೇಶಗಳಲ್ಲೂ ಜನ ಅರಕು ಕಾಫಿ ಕುಡಿಯುತ್ತಾರೆ."
+  ],
+  [
+   "🍬",
+   "Atreyapuram",
+   "आत्रेयपुरम",
+   "ಆತ್ರೇಯಪುರಂ",
+   "In this village near the Godavari, women make sweets out of paper! It is rice paper, folded with ghee, sugar and nuts.",
+   "गोदावरी के पास के इस गाँव में औरतें काग़ज़ से मिठाई बनाती हैं! यह चावल का काग़ज़ है, जिसमें घी, चीनी और मेवे लपेटे जाते हैं।",
+   "ಗೋದಾವರಿಯ ಬಳಿಯ ಈ ಹಳ್ಳಿಯಲ್ಲಿ ಹೆಂಗಸರು ಕಾಗದದಿಂದ ಸಿಹಿ ಮಾಡುತ್ತಾರೆ! ಅದು ಅಕ್ಕಿಯ ಕಾಗದ; ಒಳಗೆ ತುಪ್ಪ, ಸಕ್ಕರೆ, ಗೋಡಂಬಿ."
+  ],
+  [
+   "🌴",
+   "Konaseema",
+   "कोनसीमा",
+   "ಕೋನಸೀಮ",
+   "Before it meets the sea, the Godavari splits into many arms. Between them lies Konaseema, all coconut palms, canals and green rice.",
+   "समुद्र से मिलने से पहले गोदावरी कई धाराओं में बँट जाती है। उनके बीच है कोनसीमा, नारियल के पेड़ों, नहरों और हरे धान की धरती।",
+   "ಸಮುದ್ರ ಸೇರುವ ಮೊದಲು ಗೋದಾವರಿ ಹಲವು ಕವಲುಗಳಾಗಿ ಒಡೆಯುತ್ತದೆ. ಅವುಗಳ ನಡುವೆ ಕೋನಸೀಮ: ತೆಂಗಿನ ಮರ, ಕಾಲುವೆ, ಹಸಿರು ಗದ್ದೆಗಳ ನಾಡು."
+  ],
+  [
+   "🎨",
+   "Machilipatnam",
+   "मछलीपट्टनम",
+   "ಮಚಲಿಪಟ್ಟಣ",
+   "In and around this old port, artists print Kalamkari cloth with carved wooden blocks. Long ago, ships carried it to Persia and Europe.",
+   "इस पुराने बंदरगाह के आसपास कलाकार लकड़ी के नक्काशीदार ठप्पों से कलमकारी कपड़ा छापते हैं। पहले जहाज़ इसे फ़ारस और यूरोप ले जाते थे।",
+   "ಈ ಹಳೆಯ ಬಂದರಿನ ಸುತ್ತಮುತ್ತ ಕಲಾವಿದರು ಕೆತ್ತಿದ ಮರದ ಅಚ್ಚುಗಳಿಂದ ಕಲಂಕಾರಿ ಬಟ್ಟೆ ಮುದ್ರಿಸುತ್ತಾರೆ. ಹಿಂದೆ ಹಡಗುಗಳು ಇದನ್ನು ಪರ್ಷಿಯಾ, ಯುರೋಪಿಗೆ ಒಯ್ಯುತ್ತಿದ್ದವು."
+  ],
+  [
+   "🐘",
+   "Kondapalli",
+   "कोंडापल्ली",
+   "ಕೊಂಡಪಲ್ಲಿ",
+   "Below an old hill fort lies Toys Colony, where whole families carve and paint. Wood for the toys comes from the Kondapalli hills.",
+   "एक पुराने पहाड़ी क़िले के नीचे खिलौना कॉलोनी है, जहाँ पूरे के पूरे परिवार तराशते और रँगते हैं। लकड़ी कोंडापल्ली की पहाड़ियों से आती है।",
+   "ಹಳೆಯ ಬೆಟ್ಟದ ಕೋಟೆಯ ಕೆಳಗೆ ಬೊಂಬೆಗಳ ಕಾಲೊನಿ ಇದೆ; ಇಲ್ಲಿ ಇಡೀ ಮನೆಮಂದಿ ಕೆತ್ತುತ್ತಾರೆ, ಬಣ್ಣ ಹಚ್ಚುತ್ತಾರೆ. ಮರ ಬರುವುದು ಕೊಂಡಪಲ್ಲಿ ಬೆಟ್ಟಗಳಿಂದ."
+  ],
+  [
+   "🌶️",
+   "Guntur",
+   "गुंटूर",
+   "ಗುಂಟೂರು",
+   "Achoo! Guntur has one of the biggest chilli markets in Asia. In the season, mountains of red chillies wait here in sacks.",
+   "आक्छू! गुंटूर में एशिया के सबसे बड़े मिर्च बाज़ारों में से एक है। मौसम में यहाँ बोरियों में लाल मिर्च के पहाड़ लग जाते हैं।",
+   "ಆಕ್ಷೀ! ಗುಂಟೂರಿನಲ್ಲಿ ಏಷ್ಯಾದ ಅತಿ ದೊಡ್ಡ ಮೆಣಸಿನಕಾಯಿ ಮಾರುಕಟ್ಟೆಗಳಲ್ಲಿ ಒಂದಿದೆ. ಕಾಲ ಬಂದಾಗ ಇಲ್ಲಿ ಮೂಟೆಮೂಟೆ ಕೆಂಪು ಮೆಣಸಿನಕಾಯಿಯ ಬೆಟ್ಟಗಳೇ!"
+  ],
+  [
+   "🛕",
+   "Tirupati",
+   "तिरुपति",
+   "ತಿರುಪತಿ",
+   "From Tirupati, pilgrims climb the seven hills of Tirumala to the Venkateswara Temple. More than 60,000 people come on most days.",
+   "तिरुपति से तीर्थयात्री तिरुमला की सात पहाड़ियाँ चढ़कर वेंकटेश्वर मंदिर जाते हैं। ज़्यादातर दिनों में 60,000 से ज़्यादा लोग आते हैं।",
+   "ತಿರುಪತಿಯಿಂದ ಭಕ್ತರು ತಿರುಮಲದ ಏಳು ಬೆಟ್ಟ ಹತ್ತಿ ವೆಂಕಟೇಶ್ವರ ದೇವಾಲಯಕ್ಕೆ ಹೋಗುತ್ತಾರೆ. ಹೆಚ್ಚಿನ ದಿನಗಳಲ್ಲಿ 60,000ಕ್ಕೂ ಹೆಚ್ಚು ಜನ ಬರುತ್ತಾರೆ."
+  ],
+  [
+   "🐂",
+   "Lepakshi",
+   "लेपाक्षी",
+   "ಲೇಪಾಕ್ಷಿ",
+   "The temple at Lepakshi was built around 1530. One of its stone pillars barely touches the floor, and visitors slide a cloth under it!",
+   "लेपाक्षी का मंदिर लगभग 1530 में बना। इसका एक पत्थर का खंभा ज़मीन को मुश्किल से छूता है, और लोग उसके नीचे से कपड़ा सरकाते हैं!",
+   "ಲೇಪಾಕ್ಷಿಯ ದೇವಾಲಯವನ್ನು ಸುಮಾರು 1530ರಲ್ಲಿ ಕಟ್ಟಿದರು. ಇಲ್ಲಿನ ಒಂದು ಕಲ್ಲಿನ ಕಂಬ ನೆಲವನ್ನು ಮುಟ್ಟಿಯೂ ಮುಟ್ಟದಂತಿದೆ; ಜನ ಅದರ ಕೆಳಗೆ ಬಟ್ಟೆ ಸರಿಸಿ ನೋಡುತ್ತಾರೆ!"
+  ]
+ ],
+ "ploc": [
+  [
+   17.5,
+   82.73
+  ],
+  [
+   17.71,
+   83.32
+  ],
+  [
+   18.57,
+   83.36
+  ],
+  [
+   18.281,
+   83.04
+  ],
+  [
+   18.33,
+   82.87
+  ],
+  [
+   16.83,
+   81.79
+  ],
+  [
+   16.58,
+   82.0
+  ],
+  [
+   16.19,
+   81.14
+  ],
+  [
+   16.62,
+   80.54
+  ],
+  [
+   16.3,
+   80.44
+  ],
+  [
+   13.63,
+   79.42
+  ],
+  [
+   13.802,
+   77.609
+  ]
+ ],
+ "xtra": [
+  {
+   "ty": 100,
+   "la": 16.5753,
+   "lo": 80.358,
+   "n": [
+    "Amaravati Stupa",
+    "अमरावती स्तूप",
+    "ಅಮರಾವತಿ ಸ್ತೂಪ"
+   ],
+   "f": [
+    "About 2,000 years ago a huge Buddhist stupa stood here, covered in pale carved stone. Today its carvings are treasures of museums in many countries.",
+    "लगभग 2,000 साल पहले यहाँ हल्के रंग के नक्काशीदार पत्थर से सजा एक विशाल बौद्ध स्तूप था। आज इसकी नक्काशियाँ कई देशों के संग्रहालयों का ख़ज़ाना हैं।",
+    "ಸುಮಾರು 2,000 ವರ್ಷಗಳ ಹಿಂದೆ ಇಲ್ಲಿ ಕೆತ್ತನೆಯ ಬಿಳಿಗಲ್ಲಿನಿಂದ ಮುಚ್ಚಿದ ದೊಡ್ಡ ಬೌದ್ಧ ಸ್ತೂಪವಿತ್ತು. ಇಂದು ಅದರ ಕೆತ್ತನೆಗಳು ಹಲವು ದೇಶಗಳ ವಸ್ತುಸಂಗ್ರಹಾಲಯಗಳ ನಿಧಿ."
+   ]
+  },
+  {
+   "ty": 101,
+   "la": 17.7664,
+   "lo": 83.2505,
+   "n": [
+    "Simhachalam Temple",
+    "सिंहाचलम मंदिर",
+    "ಸಿಂಹಾಚಲಂ ದೇವಾಲಯ"
+   ],
+   "f": [
+    "This old hill temple near Vizag smells of sandalwood. The image inside is covered in sandal paste nearly all year, and seen without it for only one special day.",
+    "विज़ाग के पास पहाड़ी का यह पुराना मंदिर चंदन से महकता है। अंदर की मूर्ति लगभग साल भर चंदन के लेप से ढकी रहती है, बस एक ख़ास दिन को छोड़कर।",
+    "ವೈಜಾಗ್ ಬಳಿಯ ಬೆಟ್ಟದ ಈ ಹಳೆಯ ದೇವಾಲಯದ ತುಂಬ ಗಂಧದ ಪರಿಮಳ. ಒಳಗಿನ ಮೂರ್ತಿಗೆ ಹೆಚ್ಚುಕಡಿಮೆ ವರ್ಷವಿಡೀ ಗಂಧದ ಲೇಪ; ಒಂದು ವಿಶೇಷ ದಿನ ಮಾತ್ರ ಲೇಪವಿಲ್ಲದ ದರ್ಶನ."
+   ]
+  },
+  {
+   "ty": 102,
+   "la": 16.5219,
+   "lo": 79.2429,
+   "n": [
+    "Nagarjunakonda",
+    "नागार्जुनकोंडा",
+    "ನಾಗಾರ್ಜುನಕೊಂಡ"
+   ],
+   "f": [
+    "When the Nagarjuna Sagar dam made a lake, an old Buddhist city went under water. Its treasures were moved to this hilltop, now an island with a museum.",
+    "जब नागार्जुन सागर बाँध से झील बनी, तो एक पुराना बौद्ध नगर पानी में डूब गया। उसका ख़ज़ाना इस पहाड़ी पर लाया गया, जो अब संग्रहालय वाला टापू है।",
+    "ನಾಗಾರ್ಜುನ ಸಾಗರ ಅಣೆಕಟ್ಟಿನಿಂದ ಸರೋವರವಾದಾಗ ಹಳೆಯ ಬೌದ್ಧ ನಗರವೊಂದು ಮುಳುಗಿತು. ಅದರ ನಿಧಿಗಳನ್ನು ಈ ಬೆಟ್ಟದ ತುದಿಗೆ ತಂದರು; ಈಗ ಇದು ವಸ್ತುಸಂಗ್ರಹಾಲಯವಿರುವ ದ್ವೀಪ."
+   ]
+  },
+  {
+   "ty": 103,
+   "la": 14.8147,
+   "lo": 78.2867,
+   "n": [
+    "Gandikota",
+    "गंडिकोटा",
+    "ಗಂಡಿಕೋಟ"
+   ],
+   "f": [
+    "The Penna river has cut a deep red gorge here, and people call it the Grand Canyon of India. An old fort with a temple and a mosque looks down on it.",
+    "पेन्ना नदी ने यहाँ गहरी लाल घाटी काटी है, जिसे लोग भारत का ग्रैंड कैन्यन कहते हैं। मंदिर और मस्जिद वाला एक पुराना क़िला इसे ऊपर से देखता है।",
+    "ಪೆನ್ನಾ ನದಿ ಇಲ್ಲಿ ಆಳವಾದ ಕೆಂಪು ಕಮರಿ ಕೊರೆದಿದೆ; ಜನ ಇದನ್ನು ಭಾರತದ ಗ್ರ್ಯಾಂಡ್ ಕ್ಯಾನ್ಯನ್ ಅನ್ನುತ್ತಾರೆ. ದೇವಾಲಯ, ಮಸೀದಿ ಎರಡೂ ಇರುವ ಹಳೆಯ ಕೋಟೆ ಮೇಲಿನಿಂದ ನೋಡುತ್ತಿದೆ."
+   ]
+  },
+  {
+   "ty": 104,
+   "la": 17.47,
+   "lo": 81.48,
+   "n": [
+    "Papi Hills",
+    "पापी पहाड़ियाँ",
+    "ಪಾಪಿಕೊಂಡಲು ಬೆಟ್ಟಗಳು"
+   ],
+   "f": [
+    "Here the mighty Godavari squeezes between steep green hills. Boats carry visitors through the gorge, past a national park made in 2008.",
+    "यहाँ विशाल गोदावरी खड़ी हरी पहाड़ियों के बीच सिमट जाती है। नावें लोगों को घाटी से, 2008 में बने राष्ट्रीय उद्यान के पास से ले जाती हैं।",
+    "ಇಲ್ಲಿ ದೊಡ್ಡ ಗೋದಾವರಿ ಕಡಿದಾದ ಹಸಿರು ಬೆಟ್ಟಗಳ ನಡುವೆ ನುಸುಳುತ್ತದೆ. 2008ರಲ್ಲಿ ಆದ ರಾಷ್ಟ್ರೀಯ ಉದ್ಯಾನದ ಪಕ್ಕದಲ್ಲೇ ದೋಣಿಗಳು ಜನರನ್ನು ಕರೆದೊಯ್ಯುತ್ತವೆ."
+   ]
+  },
+  {
+   "ty": 105,
+   "la": 16.65,
+   "lo": 81.217,
+   "n": [
+    "Kolleru Lake",
+    "कोल्लेरु झील",
+    "ಕೊಲ್ಲೇರು ಸರೋವರ"
+   ],
+   "f": [
+    "Kolleru is a wide, shallow freshwater lake between the Krishna and the Godavari. At Atapaka, pelicans fill the trees like big white fruits.",
+    "कोल्लेरु कृष्णा और गोदावरी के बीच चौड़ी, उथली मीठे पानी की झील है। अटपाका में हवासील पेड़ों पर बड़े सफ़ेद फलों की तरह भरे रहते हैं।",
+    "ಕೊಲ್ಲೇರು ಕೃಷ್ಣಾ, ಗೋದಾವರಿ ನದಿಗಳ ನಡುವಿನ ಅಗಲವಾದ, ಆಳವಿಲ್ಲದ ಸಿಹಿನೀರಿನ ಸರೋವರ. ಅಟಪಾಕದಲ್ಲಿ ಹೆಜ್ಜಾರ್ಲೆಗಳು ಮರದ ತುಂಬ ದೊಡ್ಡ ಬಿಳಿ ಹಣ್ಣುಗಳಂತೆ ಕೂತಿರುತ್ತವೆ."
+   ]
+  }
+ ],
+ "visit": "https://tourism.ap.gov.in",
+ "spec": [
+  [
+   0,
+   17.5,
+   82.73
+  ],
+  [
+   1,
+   16.62,
+   80.54
+  ],
+  [
+   2,
+   18.33,
+   82.87
+  ],
+  [
+   3,
+   16.3,
+   80.44
+  ],
+  [
+   4,
+   18.57,
+   83.36
+  ],
+  [
+   5,
+   14.4,
+   77.72
+  ],
+  [
+   6,
+   14.87,
+   79.31
+  ],
+  [
+   7,
+   13.804,
+   77.612
+  ],
+  [
+   8,
+   13.683,
+   79.347
+  ],
+  [
+   9,
+   13.75,
+   79.7
+  ],
+  [
+   10,
+   16.25,
+   80.9
+  ],
+  [
+   11,
+   15.32,
+   78.23
+  ]
+ ],
+ "peek": {
+  "en": "Sweets made of rice paper, a submarine you can walk into, and a pillar that hangs in the air",
+  "hi": "चावल के काग़ज़ की मिठाई, अंदर से घूमने वाली पनडुब्बी, और हवा में लटका खंभा",
+  "kn": "ಅಕ್ಕಿ ಕಾಗದದ ಸಿಹಿ, ಒಳಗೆ ನಡೆದು ನೋಡುವ ಜಲಾಂತರ್ಗಾಮಿ, ಗಾಳಿಯಲ್ಲಿ ತೂಗುವ ಕಲ್ಲಿನ ಕಂಬ"
+ },
+ "mapcol": "#2d4a7a",
+ "landc": [
+  "#d4ecc6",
+  "#93c58c"
+ ],
+ "rland": [
+  "#8ccdec",
+  "#fbf0d2",
+  "#88b85e",
+  "#4c8a3c",
+  "palm"
+ ],
+ "colpal": [
+  "#7b2d26",
+  "#c8102e",
+  "#d9a441",
+  "#2e5e3a",
+  "#24456b",
+  "#e07a2f",
+  "#f2e0b8",
+  "#5b3a29",
+  "#3a8d8d",
+  "#c66b8c",
+  "#222",
+  "#fff"
+ ],
+ "ground": {
+  "g": [
+   "#2e7d3c",
+   "#74ad4a",
+   "#bcd87e"
+  ],
+  "soil": "#c9784a",
+  "f": [
+   "#a6cf52",
+   "#d9483b",
+   "#ecd25c",
+   "#7ab648"
+  ],
+  "trees": "palm broad tall",
+  "hill": "#8a9a5b",
+  "wall": [
+   "#f6ead0",
+   "#e9b872",
+   "#ffffff"
+  ],
+  "roof": [
+   "#b4492c",
+   "#a8763e"
+  ],
+  "kind": "coast"
+ },
+ "fact": [
+  [
+   "Etikoppaka dolls are turned from soft ankudu wood. A stick of coloured lac melts on the spinning wood and makes it shine.",
+   "एटिकोप्पाका गुड़ियाँ नरम अंकुडु लकड़ी से बनती हैं। घूमती लकड़ी पर रंगीन लाख की छड़ी पिघलकर उसे चमका देती है।",
+   "ಏಟಿಕೊಪ್ಪಾಕ ಬೊಂಬೆಗಳನ್ನು ಮೆತ್ತನೆಯ ಅಂಕುಡು ಮರದಿಂದ ಮಾಡುತ್ತಾರೆ. ತಿರುಗುವ ಮರದ ಮೇಲೆ ಬಣ್ಣದ ಅರಗಿನ ಕಡ್ಡಿ ಕರಗಿ ಹೊಳಪು ಕೊಡುತ್ತದೆ."
+  ],
+  [
+   "Kondapalli toy-makers love village life: bullock carts, farmers, toddy palms and women at the well.",
+   "कोंडापल्ली के कारीगरों को गाँव का जीवन पसंद है: बैलगाड़ी, किसान, ताड़ के पेड़ और कुएँ पर पानी भरती औरतें।",
+   "ಕೊಂಡಪಲ್ಲಿ ಕುಶಲಕರ್ಮಿಗಳಿಗೆ ಹಳ್ಳಿಯ ಬದುಕು ಇಷ್ಟ: ಎತ್ತಿನಗಾಡಿ, ರೈತರು, ತಾಳೆ ಮರ, ಬಾವಿಯ ಬಳಿ ನೀರು ಸೇದುವ ಹೆಂಗಸರು."
+  ],
+  [
+   "Araku coffee grows in the shade of tall trees, where pepper vines climb. In 2019 it got a GI tag.",
+   "अराकू कॉफ़ी ऊँचे पेड़ों की छाया में उगती है, जिन पर काली मिर्च की बेलें चढ़ती हैं। 2019 में इसे जीआई टैग मिला।",
+   "ಅರಕು ಕಾಫಿ ಎತ್ತರದ ಮರಗಳ ನೆರಳಿನಲ್ಲಿ ಬೆಳೆಯುತ್ತದೆ; ಆ ಮರಗಳಿಗೆ ಮೆಣಸಿನ ಬಳ್ಳಿ ಹಬ್ಬಿರುತ್ತದೆ. 2019ರಲ್ಲಿ ಇದಕ್ಕೆ ಜಿಐ ಗುರುತು ಸಿಕ್ಕಿತು."
+  ],
+  [
+   "The famous Guntur Sannam chilli is long, thin and bright red. It is hot, but its colour is loved even more.",
+   "मशहूर गुंटूर सन्नम मिर्च लंबी, पतली और चटक लाल होती है। यह तीखी है, पर इसका रंग और भी ज़्यादा पसंद किया जाता है।",
+   "ಹೆಸರಾಂತ ಗುಂಟೂರು ಸಣ್ಣಂ ಮೆಣಸಿನಕಾಯಿ ಉದ್ದ, ಸಪೂರ, ಕಡುಕೆಂಪು. ಖಾರವೂ ಹೌದು, ಬಣ್ಣ ಇನ್ನೂ ಚೆನ್ನ."
+  ],
+  [
+   "A veena has 24 metal frets, seven strings and one sweet, deep voice. Bobbili veenas are cut from a single piece of wood.",
+   "वीणा में धातु के 24 परदे, सात तार और एक मीठी, गहरी आवाज़ होती है। बोब्बिली वीणा लकड़ी के एक ही टुकड़े से बनती है।",
+   "ವೀಣೆಗೆ ಲೋಹದ 24 ಮೆಟ್ಟಿಲು, ಏಳು ತಂತಿ, ಇಂಪಾದ ಗಂಭೀರ ದನಿ. ಬೊಬ್ಬಿಲಿ ವೀಣೆಯನ್ನು ಒಂದೇ ಮರದ ತುಂಡಿನಿಂದ ಕೆತ್ತುತ್ತಾರೆ."
+  ],
+  [
+   "Tholu bommalata means the dance of leather dolls. Behind a white cloth and a lamp, the puppets glow like coloured glass.",
+   "तोलु बोम्मलाटा यानी चमड़े की गुड़ियों का नाच। सफ़ेद परदे के पीछे दीये की रोशनी में कठपुतलियाँ रंगीन काँच जैसी चमकती हैं।",
+   "ತೆಲುಗಿನಲ್ಲಿ ಇದು ತೋಲು ಬೊಮ್ಮಲಾಟ, ಅಂದರೆ ತೊಗಲು ಬೊಂಬೆಯಾಟ. ಬಿಳಿ ಪರದೆಯ ಹಿಂದೆ ದೀಪದ ಬೆಳಕಿನಲ್ಲಿ ಬೊಂಬೆಗಳು ಬಣ್ಣದ ಗಾಜಿನಂತೆ ಹೊಳೆಯುತ್ತವೆ."
+  ],
+  [
+   "More than a hundred families in Udayagiri carve wooden spoons. The handles have vines and flowers cut through them like lace.",
+   "उदयगिरि में सौ से ज़्यादा परिवार लकड़ी के चम्मच तराशते हैं। हत्थों पर बेलें और फूल जाली की तरह कटे होते हैं।",
+   "ಉದಯಗಿರಿಯಲ್ಲಿ ನೂರಕ್ಕೂ ಹೆಚ್ಚು ಕುಟುಂಬಗಳು ಮರದ ಚಮಚ ಕೆತ್ತುತ್ತವೆ. ಹಿಡಿಯ ಮೇಲೆ ಬಳ್ಳಿ, ಹೂವುಗಳು ಜಾಲರಿಯಂತೆ ಮೂಡಿರುತ್ತವೆ."
+  ],
+  [
+   "The Lepakshi Nandi is 9 metres long and 6 metres high, as big as a small house, and carved from one single rock.",
+   "लेपाक्षी का नंदी 9 मीटर लंबा और 6 मीटर ऊँचा है, छोटे घर जितना बड़ा, और एक ही चट्टान से तराशा गया है।",
+   "ಲೇಪಾಕ್ಷಿಯ ನಂದಿ 9 ಮೀಟರ್ ಉದ್ದ, 6 ಮೀಟರ್ ಎತ್ತರ; ಪುಟ್ಟ ಮನೆಯಷ್ಟು ದೊಡ್ಡದು. ಒಂದೇ ಬಂಡೆಯಲ್ಲಿ ಕೆತ್ತಿದ್ದಾರೆ."
+  ],
+  [
+   "The Tirupati laddu is big, golden and full of cashews and raisins. Only the temple kitchen may make and sell it.",
+   "तिरुपति लड्डू बड़ा, सुनहरा और काजू-किशमिश से भरा होता है। इसे सिर्फ़ मंदिर की रसोई ही बना और बेच सकती है।",
+   "ತಿರುಪತಿ ಲಡ್ಡು ದೊಡ್ಡದು, ಹೊಂಬಣ್ಣ; ತುಂಬ ಗೋಡಂಬಿ, ಒಣದ್ರಾಕ್ಷಿ. ಇದನ್ನು ಮಾಡಿ ಮಾರುವ ಹಕ್ಕು ದೇವಸ್ಥಾನದ ಅಡುಗೆಮನೆಗೆ ಮಾತ್ರ."
+  ],
+  [
+   "Kalam means pen, and kari means work. In Srikalahasti, artists draw the whole picture by hand with a bamboo pen.",
+   "कलमकारी यानी क़लम का काम। श्रीकालहस्ती में कलाकार पूरा चित्र बाँस की क़लम से हाथ से बनाते हैं।",
+   "ಕಲಂ ಅಂದರೆ ಲೇಖನಿ, ಕಾರಿ ಅಂದರೆ ಕೆಲಸ. ಶ್ರೀಕಾಳಹಸ್ತಿಯಲ್ಲಿ ಕಲಾವಿದರು ಇಡೀ ಚಿತ್ರವನ್ನು ಬಿದಿರಿನ ಲೇಖನಿಯಿಂದ ಕೈಯಲ್ಲೇ ಬಿಡಿಸುತ್ತಾರೆ."
+  ],
+  [
+   "Kuchipudi is a village in Krishna district that gave its name to a dance. Dancers act, and sometimes even speak, on stage.",
+   "कुचिपुड़ी कृष्णा ज़िले का गाँव है, जिसके नाम पर यह नृत्य है। इसमें नर्तक मंच पर अभिनय करते हैं और कभी-कभी बोलते भी हैं।",
+   "ಕೂಚಿಪುಡಿ ಕೃಷ್ಣಾ ಜಿಲ್ಲೆಯ ಒಂದು ಹಳ್ಳಿ; ನೃತ್ಯಕ್ಕೂ ಅದೇ ಹೆಸರು. ನರ್ತಕರು ವೇದಿಕೆಯ ಮೇಲೆ ಅಭಿನಯಿಸುತ್ತಾರೆ, ಕೆಲವೊಮ್ಮೆ ಮಾತನ್ನೂ ಆಡುತ್ತಾರೆ."
+  ],
+  [
+   "The Banganapalle is a big, smooth, golden mango with no strings in its flesh. Its skin is so thin you can almost see the summer inside.",
+   "बंगनपल्ली बड़ा, चिकना, सुनहरा आम है, जिसके गूदे में रेशे नहीं होते। इसका छिलका बहुत पतला होता है।",
+   "ಬಂಗನಪಲ್ಲಿ ದೊಡ್ಡ, ನುಣುಪಾದ, ಹೊಂಬಣ್ಣದ ಮಾವು; ತಿರುಳಿನಲ್ಲಿ ನಾರೇ ಇಲ್ಲ. ಸಿಪ್ಪೆಯಂತೂ ತೀರಾ ತೆಳು."
+  ],
+  [
+   "Spin an Etikoppaka top, and its coloured rings melt into one. The red, yellow and brown come from seeds, bark and roots.",
+   "एटिकोप्पाका लट्टू घुमाओ तो उसके रंगीन छल्ले एक हो जाते हैं। लाल, पीला और भूरा रंग बीज, छाल और जड़ों से आता है।",
+   "ಏಟಿಕೊಪ್ಪಾಕ ಬುಗುರಿ ತಿರುಗಿಸಿದರೆ ಅದರ ಬಣ್ಣದ ಪಟ್ಟಿಗಳು ಒಂದಾಗುತ್ತವೆ. ಕೆಂಪು, ಹಳದಿ, ಕಂದು ಬಣ್ಣ ಬರುವುದು ಬೀಜ, ತೊಗಟೆ, ಬೇರಿನಿಂದ."
+  ],
+  [
+   "The trunk, ears and legs of a Kondapalli elephant are carved one by one, then joined with tamarind-seed paste and sawdust.",
+   "कोंडापल्ली हाथी की सूँड़, कान और पैर अलग-अलग तराशे जाते हैं, फिर इमली के बीज की लेई और बुरादे से जोड़े जाते हैं।",
+   "ಕೊಂಡಪಲ್ಲಿ ಆನೆಯ ಸೊಂಡಿಲು, ಕಿವಿ, ಕಾಲುಗಳನ್ನು ಬೇರೆ ಬೇರೆಯಾಗಿ ಕೆತ್ತಿ, ಹುಣಸೆ ಬೀಜದ ಅಂಟು, ಮರದ ಹೊಟ್ಟಿನಿಂದ ಜೋಡಿಸುತ್ತಾರೆ."
+  ],
+  [
+   "A coffee bean is really the seed of a red cherry. It turns from pale green to dark brown when it is roasted.",
+   "कॉफ़ी का बीज असल में एक लाल चेरी के अंदर होता है। भूनने पर वह हल्के हरे से गहरा भूरा हो जाता है।",
+   "ಕಾಫಿ ಬೀಜ ಇರುವುದು ಕೆಂಪು ಹಣ್ಣಿನೊಳಗೆ. ತಿಳಿಹಸಿರು ಬೀಜ ಹುರಿದಾಗ ಗಾಢ ಕಂದು ಬಣ್ಣಕ್ಕೆ ತಿರುಗುತ್ತದೆ."
+  ],
+  [
+   "Green and red chillies grow on the same plant. The green ones are just younger. Dip them in batter, and you have mirapakaya bajji!",
+   "हरी और लाल मिर्च एक ही पौधे पर लगती हैं, हरी बस छोटी उम्र की होती है। बेसन में डुबोकर तलो तो मिरपकाया बज्जी!",
+   "ಹಸಿರು, ಕೆಂಪು ಮೆಣಸಿನಕಾಯಿ ಒಂದೇ ಗಿಡದಲ್ಲಿ ಬಿಡುತ್ತವೆ; ಹಸಿರು ಇನ್ನೂ ಎಳೆಯದು. ಕಡಲೆಹಿಟ್ಟಿನಲ್ಲಿ ಅದ್ದಿ ಕರಿದರೆ ಬಿಸಿಬಿಸಿ ಬಜ್ಜಿ!"
+  ],
+  [
+   "In Burrakatha, a storyteller sings with a tambura while two friends play small drums and joke. It can last all night.",
+   "बुर्रकथा में कथाकार तंबूरा लेकर गाते हैं, और दो साथी छोटे ढोल बजाकर मज़ाक़ करते हैं। यह रात भर चल सकती है।",
+   "ಬುರ್ರಕಥೆಯಲ್ಲಿ ಕಥೆ ಹೇಳುವವರು ತಂಬೂರಿ ಹಿಡಿದು ಹಾಡುತ್ತಾರೆ; ಜೊತೆಗಿರುವ ಇಬ್ಬರು ಪುಟ್ಟ ಡೋಲು ಬಾರಿಸುತ್ತಾ ತಮಾಷೆ ಮಾಡುತ್ತಾರೆ. ರಾತ್ರಿಯಿಡೀ ನಡೆಯಬಹುದು."
+  ],
+  [
+   "Puppet-makers punch tiny holes in the painted leather. When the lamp shines through, the deer's spots sparkle.",
+   "कठपुतली बनाने वाले रँगे चमड़े में नन्हे छेद करते हैं। दीये की रोशनी निकलती है तो हिरण की चित्तियाँ झिलमिलाती हैं।",
+   "ಬೊಂಬೆ ಮಾಡುವವರು ಬಣ್ಣದ ತೊಗಲಿನಲ್ಲಿ ಸಣ್ಣ ಸಣ್ಣ ತೂತು ಕೊರೆಯುತ್ತಾರೆ. ದೀಪದ ಬೆಳಕು ಹಾದಾಗ ಜಿಂಕೆಯ ಚುಕ್ಕೆಗಳು ಮಿನುಗುತ್ತವೆ."
+  ],
+  [
+   "Udayagiri's forks and spoons are finished with files and no chemicals. Hard wood makes the big serving spoons for feasts.",
+   "उदयगिरि के काँटे-चम्मच रेती से घिसकर, बिना रसायन के बनते हैं। दावत के बड़े चम्मच सख़्त लकड़ी से बनाए जाते हैं।",
+   "ಉದಯಗಿರಿಯ ಚಮಚಗಳನ್ನು ಅರದಿಂದ ಉಜ್ಜಿ, ರಾಸಾಯನಿಕವಿಲ್ಲದೆ ಮುಗಿಸುತ್ತಾರೆ. ಔತಣದ ದೊಡ್ಡ ಸೌಟುಗಳಿಗೆ ಗಟ್ಟಿ ಮರ ಬಳಸುತ್ತಾರೆ."
+  ],
+  [
+   "The Ongole bull is white, tall and very strong, with a big hump. Brazil's famous Nelore cattle come from this family.",
+   "ओंगोल बैल सफ़ेद, ऊँचा और बहुत ताक़तवर होता है, पीठ पर बड़ा कूबड़। ब्राज़ील की मशहूर नेलोर गायें इसी वंश की हैं।",
+   "ಒಂಗೋಲ್ ಎತ್ತು ಬಿಳಿ, ಎತ್ತರ, ಬಲು ಬಲಶಾಲಿ; ಬೆನ್ನ ಮೇಲೆ ದೊಡ್ಡ ಹಿಣಿಲು. ಬ್ರೆಜಿಲ್‌ನ ಹೆಸರಾಂತ ನೆಲೋರ್ ದನಗಳು ಇದೇ ವಂಶದವು."
+  ],
+  [
+   "Sunnundalu are laddus of roasted urad dal, jaggery and ghee. Grandmothers say they make children strong.",
+   "सुन्नुंडलु भुनी उड़द दाल, गुड़ और घी के लड्डू हैं। दादी-नानी कहती हैं कि इनसे बच्चे मज़बूत बनते हैं।",
+   "ಸುನ್ನುಂಡಲು ಅಂದರೆ ಹುರಿದ ಉದ್ದಿನಬೇಳೆ, ಬೆಲ್ಲ, ತುಪ್ಪದ ಉಂಡೆ. ತಿಂದರೆ ಮಕ್ಕಳಿಗೆ ಶಕ್ತಿ ಬರುತ್ತದೆ ಅನ್ನುತ್ತಾರೆ ಅಜ್ಜಿಯರು."
+  ],
+  [
+   "In and near Machilipatnam, one carved block prints the outline and others add each colour. A single cloth may need many blocks.",
+   "मछलीपट्टनम के आसपास एक ठप्पा रेखाएँ छापता है और दूसरे ठप्पे एक-एक रंग। एक कपड़े में कई ठप्पे लग सकते हैं।",
+   "ಮಚಲಿಪಟ್ಟಣದ ಸುತ್ತ ಒಂದು ಅಚ್ಚು ಗೆರೆ ಮೂಡಿಸುತ್ತದೆ, ಬೇರೆ ಅಚ್ಚುಗಳು ಒಂದೊಂದು ಬಣ್ಣ ತುಂಬುತ್ತವೆ. ಒಂದು ಬಟ್ಟೆಗೆ ಹಲವು ಅಚ್ಚು ಬೇಕಾಗಬಹುದು."
+  ],
+  [
+   "In the Tarangam dance, the dancer moves on the rim of a brass plate, sometimes with a pot of water on the head!",
+   "तरंगम नृत्य में नर्तकी पीतल की थाली के किनारे पर नाचती है, कभी-कभी सिर पर पानी का लोटा रखकर!",
+   "ತರಂಗಂ ನೃತ್ಯದಲ್ಲಿ ನರ್ತಕಿ ಹಿತ್ತಾಳೆ ತಟ್ಟೆಯ ಅಂಚಿನ ಮೇಲೆ ನಿಂತು ಕುಣಿಯುತ್ತಾಳೆ, ಕೆಲವೊಮ್ಮೆ ತಲೆಯ ಮೇಲೆ ನೀರಿನ ಚೆಂಬು ಇಟ್ಟುಕೊಂಡು!"
+  ],
+  [
+   "Raw mango goes into Ugadi pachadi, the New Year dish with six tastes: sweet, sour, salty, bitter, hot and puckery.",
+   "कच्चा आम उगादि पच्चड़ी में पड़ता है, नए साल का वह व्यंजन जिसमें छह स्वाद होते हैं: मीठा, खट्टा, नमकीन, कड़वा, तीखा और कसैला।",
+   "ಯುಗಾದಿ ಪಚ್ಚಡಿಗೆ ಮಾವಿನಕಾಯಿ ಬೇಕೇ ಬೇಕು. ಹೊಸ ವರ್ಷದ ಈ ತಿನಿಸಿನಲ್ಲಿ ಆರು ರುಚಿ: ಸಿಹಿ, ಹುಳಿ, ಉಪ್ಪು, ಕಹಿ, ಖಾರ, ಒಗರು."
+  ],
+  [
+   "A cloth dipped in thin rice batter touches a hot upturned pot for a moment, and a see-through sheet is ready to roll into pootharekulu.",
+   "पतले चावल के घोल में डूबा कपड़ा उलटे गरम घड़े को पल भर छूता है, और पारदर्शी परत तैयार, जिससे पूतरेकुलु बनते हैं।",
+   "ತೆಳು ಅಕ್ಕಿ ಹಿಟ್ಟಿನಲ್ಲಿ ಅದ್ದಿದ ಬಟ್ಟೆಯನ್ನು ಬಿಸಿ ಮಡಕೆಯ ಬೆನ್ನಿಗೆ ಒಮ್ಮೆ ಸವರಿದರೆ ಸಾಕು, ತೆಳ್ಳನೆಯ ಹಾಳೆ ಸಿದ್ಧ. ಅದನ್ನು ಸುತ್ತಿದರೆ ಪೂತರೇಕುಲು."
+  ],
+  [
+   "Kakinada kaja looks like a little barrel. Bite it carefully, because warm syrup is waiting inside!",
+   "काकीनाडा काजा छोटे पीपे जैसा दिखता है। सँभलकर काटना, अंदर मीठी चाशनी भरी है!",
+   "ಕಾಕಿನಾಡ ಕಾಜಾ ಪುಟ್ಟ ಪೀಪಾಯಿಯಂತಿದೆ. ಜೋಪಾನವಾಗಿ ಕಚ್ಚಿ, ಒಳಗೆ ಸಿಹಿ ಪಾಕ ತುಂಬಿದೆ!"
+  ],
+  [
+   "Ariselu are rice and jaggery cakes dotted with sesame. Every Telugu home smells of them at Sankranti. Karnataka calls them kajjaya.",
+   "अरिसेलु तिल लगी चावल और गुड़ की टिकियाँ हैं। संक्रांति पर हर तेलुगु घर इनसे महकता है। कर्नाटक में ये कज्जाय हैं।",
+   "ಅರಿಸೇಲು ಅಂದರೆ ಎಳ್ಳು ಹಚ್ಚಿದ ಅಕ್ಕಿ, ಬೆಲ್ಲದ ಸಿಹಿ; ಥೇಟ್ ನಮ್ಮ ಕಜ್ಜಾಯ. ಸಂಕ್ರಾಂತಿಗೆ ಪ್ರತಿ ತೆಲುಗು ಮನೆಯಲ್ಲೂ ಇದರ ಘಮ."
+  ],
+  [
+   "Pulihora is rice made tangy with tamarind, with peanuts and curry leaves. It is packed for every temple visit and train journey.",
+   "पुलिहोरा इमली वाला खट्टा चावल है, मूँगफली और करी पत्ते के साथ। मंदिर जाना हो या रेल का सफ़र, यह साथ जाता है।",
+   "ಪುಳಿಹೋರ ಅಂದರೆ ನಮ್ಮ ಪುಳಿಯೋಗರೆಯ ತಂಗಿ: ಹುಣಸೆ, ಕಡಲೆಕಾಯಿ, ಕರಿಬೇವು. ದೇವಸ್ಥಾನಕ್ಕೂ ರೈಲು ಪಯಣಕ್ಕೂ ಬುತ್ತಿ ಇದೇ."
+  ],
+  [
+   "Pesarattu is a green dosa made of whole moong, with ginger and onion on top. Fill it with upma, and it becomes an MLA pesarattu!",
+   "पेसरट्टु साबुत मूँग का हरा डोसा है, ऊपर अदरक और प्याज़। इसमें उपमा भर दो तो यह एमएलए पेसरट्टु बन जाता है!",
+   "ಪೆಸರಟ್ಟು ಅಂದರೆ ಹೆಸರುಕಾಳಿನ ಹಸಿರು ದೋಸೆ; ಮೇಲೆ ಶುಂಠಿ, ಈರುಳ್ಳಿ. ಒಳಗೆ ಉಪ್ಪಿಟ್ಟು ಇಟ್ಟರೆ ಅದು ಎಂಎಲ್‌ಎ ಪೆಸರಟ್ಟು!"
+  ],
+  [
+   "Every summer, families cut raw mangoes and mix them with mustard, red chilli and oil. The avakaya jar lasts the whole year.",
+   "हर गर्मी में परिवार कच्चे आम काटकर सरसों, लाल मिर्च और तेल में मिलाते हैं। आवकाया का मर्तबान साल भर चलता है।",
+   "ಪ್ರತಿ ಬೇಸಿಗೆಯಲ್ಲಿ ಮನೆಮಂದಿ ಮಾವಿನಕಾಯಿ ಹೆಚ್ಚಿ ಸಾಸಿವೆ ಪುಡಿ, ಖಾರದ ಪುಡಿ, ಎಣ್ಣೆ ಬೆರೆಸುತ್ತಾರೆ. ಆವಕಾಯ ಜಾಡಿ ವರ್ಷವಿಡೀ ಬಾಳುತ್ತದೆ."
+  ],
+  [
+   "Gongura leaves are wonderfully sour. They are cooked into dal and pounded into pickle, and Andhra cannot do without them.",
+   "गोंगुरा के पत्ते मज़ेदार खट्टे होते हैं। ये दाल में पकते हैं और इनका अचार बनता है; आंध्र का खाना इनके बिना अधूरा है।",
+   "ಪುಂಡಿ ಸೊಪ್ಪಿಗೆ ಆಂಧ್ರದಲ್ಲಿ ಗೋಂಗೂರ ಎಂದು ಹೆಸರು. ಹುಳಿಹುಳಿ ಎಲೆ; ಬೇಳೆಗೂ ಹಾಕುತ್ತಾರೆ, ಉಪ್ಪಿನಕಾಯಿಯೂ ಮಾಡುತ್ತಾರೆ."
+  ],
+  [
+   "Uppada sarees are woven by the sea near Kakinada. The silk is so fine that a whole saree feels light as a feather.",
+   "उप्पाडा साड़ियाँ काकीनाडा के पास समुद्र किनारे बुनी जाती हैं। रेशम इतना महीन कि पूरी साड़ी पंख जैसी हल्की लगे।",
+   "ಉಪ್ಪಾಡ ಸೀರೆ ನೇಯುವುದು ಕಾಕಿನಾಡದ ಬಳಿಯ ಕಡಲತಡಿಯ ಊರಿನಲ್ಲಿ. ರೇಷ್ಮೆ ಎಷ್ಟು ನಯವೆಂದರೆ ಇಡೀ ಸೀರೆ ಗರಿಯಷ್ಟು ಹಗುರ."
+  ],
+  [
+   "Red sanders is a rare tree that grows wild only in the southern Eastern Ghats. The law protects it, because its red wood is precious.",
+   "लाल चंदन एक दुर्लभ पेड़ है, जो जंगल में सिर्फ़ दक्षिणी पूर्वी घाट में उगता है। इसकी लाल लकड़ी क़ीमती है, इसलिए क़ानून इसकी रक्षा करता है।",
+   "ರಕ್ತಚಂದನ ಅಪರೂಪದ ಮರ; ಪೂರ್ವ ಘಟ್ಟಗಳ ದಕ್ಷಿಣ ಭಾಗದ ಕಾಡಿನಲ್ಲಿ ಮಾತ್ರ ತಾನಾಗಿ ಬೆಳೆಯುತ್ತದೆ. ಅದರ ಕೆಂಪು ಮರ ಅಮೂಲ್ಯ; ಕಾನೂನಿನ ಕಾವಲಿದೆ."
+  ],
+  [
+   "In Budithi village, smiths melt, cast and beat shining pots of brass and bell metal, all by hand.",
+   "बुडिथी गाँव में कारीगर पीतल और काँसे को पिघलाकर, ढालकर और पीटकर चमकते बर्तन बनाते हैं, सब हाथ से।",
+   "ಬುಡಿತಿ ಹಳ್ಳಿಯಲ್ಲಿ ಕುಶಲಕರ್ಮಿಗಳು ಹಿತ್ತಾಳೆ, ಕಂಚು ಕರಗಿಸಿ, ಎರಕ ಹೊಯ್ದು, ಬಡಿದು ಹೊಳೆಯುವ ಪಾತ್ರೆ ಮಾಡುತ್ತಾರೆ; ಎಲ್ಲವೂ ಕೈಯಲ್ಲೇ."
+  ],
+  [
+   "Tik, tak! In Kolatam, dancers go round in two circles and tap each other's sticks in time with the song.",
+   "टिक, टक! कोलाटम में नाचने वाले दो घेरों में घूमते हैं और गीत की ताल पर एक-दूसरे की डंडियाँ बजाते हैं।",
+   "ಟಿಕ್, ಟಕ್! ಕೋಲಾಟದಲ್ಲಿ ಎರಡು ಸುತ್ತಾಗಿ ತಿರುಗುತ್ತಾ, ಹಾಡಿನ ತಾಳಕ್ಕೆ ಒಬ್ಬರು ಇನ್ನೊಬ್ಬರ ಕೋಲಿಗೆ ತಟ್ಟುತ್ತಾರೆ."
+  ],
+  [
+   "When this big drum booms in the Araku hills, people put their arms round each other and dance the Dhimsa.",
+   "अराकू की पहाड़ियों में जब यह बड़ा ढोल गूँजता है, लोग एक-दूसरे की कमर में बाँहें डालकर धिम्सा नाचते हैं।",
+   "ಅರಕು ಬೆಟ್ಟಗಳಲ್ಲಿ ಈ ದೊಡ್ಡ ಡೋಲು ಮೊಳಗಿದರೆ, ಜನ ಒಬ್ಬರ ಬೆನ್ನಿಗೆ ಒಬ್ಬರು ಕೈ ಬಳಸಿ ಧಿಮ್ಸಾ ಕುಣಿಯುತ್ತಾರೆ."
+  ],
+  [
+   "The spot-billed pelican scoops up fish with a pouch like a fishing net. Hundreds of them nest at Kolleru Lake.",
+   "यह पक्षी जाल जैसी थैली से मछली पकड़ता है। कोल्लेरु झील पर सैकड़ों हवासील घोंसले बनाते हैं।",
+   "ಹೆಜ್ಜಾರ್ಲೆ ಬಲೆಯಂಥ ತನ್ನ ಕೊಕ್ಕಿನ ಚೀಲದಿಂದ ಮೀನು ಮೊಗೆಯುತ್ತದೆ. ಕೊಲ್ಲೇರು ಸರೋವರದಲ್ಲಿ ನೂರಾರು ಹೆಜ್ಜಾರ್ಲೆಗಳು ಗೂಡು ಕಟ್ಟುತ್ತವೆ."
+  ],
+  [
+   "This gecko glows like gold among the dark rocks of the Tirupati hills. Nobody had seen one for about 100 years, until 1986.",
+   "यह छिपकली तिरुपति की पहाड़ियों की अँधेरी चट्टानों में सोने जैसी चमकती है। लगभग 100 साल तक किसी ने इसे नहीं देखा था, 1986 तक।",
+   "ತಿರುಪತಿ ಬೆಟ್ಟಗಳ ಕತ್ತಲ ಬಂಡೆಗಳ ನಡುವೆ ಈ ಹಲ್ಲಿ ಚಿನ್ನದಂತೆ ಹೊಳೆಯುತ್ತದೆ. ಸುಮಾರು 100 ವರ್ಷ ಯಾರ ಕಣ್ಣಿಗೂ ಬೀಳದೆ, 1986ರಲ್ಲಿ ಮತ್ತೆ ಸಿಕ್ಕಿತು."
+  ],
+  [
+   "This shy night bird lives only in Andhra Pradesh, as far as we know. People thought it was gone for ever, but it was found again in 1986.",
+   "जहाँ तक हम जानते हैं, रात को जागने वाला यह शर्मीला पक्षी सिर्फ़ आंध्र प्रदेश में रहता है। सबने सोचा यह मिट गया, पर 1986 में यह फिर मिला।",
+   "ನಮಗೆ ತಿಳಿದಂತೆ ಈ ನಾಚಿಕೆಯ ಇರುಳು ಹಕ್ಕಿ ಇರುವುದು ಆಂಧ್ರಪ್ರದೇಶದಲ್ಲಿ ಮಾತ್ರ. ಅಳಿದೇ ಹೋಯಿತು ಎಂದುಕೊಂಡಿದ್ದರು; 1986ರಲ್ಲಿ ಮತ್ತೆ ಸಿಕ್ಕಿತು."
+  ],
+  [
+   "Jasmine is the state flower of Andhra Pradesh. In the evening, markets sell it by the arm's length for plaits and prayers.",
+   "चमेली आंध्र प्रदेश का राज्य पुष्प है। शाम को बाज़ार में इसकी मालाएँ हाथ से नापकर बिकती हैं, चोटी और पूजा के लिए।",
+   "ಮಲ್ಲಿಗೆ ಆಂಧ್ರಪ್ರದೇಶದ ರಾಜ್ಯ ಹೂವು. ಸಂಜೆ ಮಾರುಕಟ್ಟೆಯಲ್ಲಿ ಜಡೆಗೂ ಪೂಜೆಗೂ ಮೊಳದ ಲೆಕ್ಕದಲ್ಲಿ ಮಾರುತ್ತಾರೆ."
+  ],
+  [
+   "A gopuram is a temple's tall gateway. The one at Tirumala stands on the seventh of seven green hills.",
+   "गोपुरम मंदिर का ऊँचा द्वार होता है। तिरुमला का गोपुरम सात हरी पहाड़ियों में से सातवीं पर खड़ा है।",
+   "ಗೋಪುರ ಅಂದರೆ ದೇವಾಲಯದ ಎತ್ತರದ ಹೆಬ್ಬಾಗಿಲು. ತಿರುಮಲದ ಗೋಪುರ ಏಳು ಹಸಿರು ಬೆಟ್ಟಗಳಲ್ಲಿ ಏಳನೆಯದರ ಮೇಲಿದೆ."
+  ],
+  [
+   "INS Kursura served India under the sea for 31 years. Since 2002 it has rested on Vizag's beach as a museum, 91 metres long.",
+   "आईएनएस कुरसुरा ने 31 साल समुद्र के नीचे देश की सेवा की। 2002 से यह 91 मीटर लंबी पनडुब्बी विज़ाग के तट पर संग्रहालय है।",
+   "ಐಎನ್‌ಎಸ್ ಕುರ್ಸುರಾ 31 ವರ್ಷ ಸಮುದ್ರದೊಳಗೆ ದೇಶಸೇವೆ ಮಾಡಿತು. 2002ರಿಂದ 91 ಮೀಟರ್ ಉದ್ದದ ಇದು ವೈಜಾಗ್ ಕಡಲತೀರದಲ್ಲಿ ವಸ್ತುಸಂಗ್ರಹಾಲಯ."
+  ],
+  [
+   "At Rajahmundry, trains cross the Godavari on a bridge with 28 white arches. It is about 2.7 kilometres long.",
+   "राजमुंदरी में रेलगाड़ियाँ 28 सफ़ेद मेहराबों वाले पुल से गोदावरी पार करती हैं। यह लगभग 2.7 किलोमीटर लंबा है।",
+   "ರಾಜಮಂಡ್ರಿಯಲ್ಲಿ ರೈಲುಗಳು 28 ಬಿಳಿ ಕಮಾನುಗಳ ಸೇತುವೆಯ ಮೇಲೆ ಗೋದಾವರಿ ದಾಟುತ್ತವೆ. ಸೇತುವೆ ಸುಮಾರು 2.7 ಕಿಲೋಮೀಟರ್ ಉದ್ದ."
+  ],
+  [
+   "Five, four, three, two, one! India's big rockets fly from Sriharikota island. Chandrayaan-3 left for the Moon from here in July 2023.",
+   "पाँच, चार, तीन, दो, एक! भारत के बड़े रॉकेट श्रीहरिकोटा द्वीप से उड़ते हैं। जुलाई 2023 में चंद्रयान-3 यहीं से चाँद की ओर गया।",
+   "ಐದು, ನಾಲ್ಕು, ಮೂರು, ಎರಡು, ಒಂದು! ಭಾರತದ ದೊಡ್ಡ ರಾಕೆಟ್‌ಗಳು ಹಾರುವುದು ಶ್ರೀಹರಿಕೋಟ ದ್ವೀಪದಿಂದ. ಜುಲೈ 2023ರಲ್ಲಿ ಚಂದ್ರಯಾನ-3 ಇಲ್ಲಿಂದಲೇ ಹೊರಟಿತು."
+  ]
+ ],
+ "ride": [
+  [
+   [
+    "The bus rolls past cashew trees and red hills. On Diya's lap sits a tiny lacquer box from the toy-maker.",
+    "\"It is empty,\" the toy-maker had said, \"so that your journey can fill it.\""
+   ],
+   [
+    "बस काजू के पेड़ों और लाल पहाड़ियों के पास से गुज़रती है। दीया की गोद में कारीगर का दिया लाख का नन्हा डिब्बा है।",
+    "\"यह ख़ाली है,\" उन्होंने कहा था, \"ताकि तुम्हारा सफ़र इसे भर दे।\""
+   ],
+   [
+    "ಬಸ್ಸು ಗೋಡಂಬಿ ಮರಗಳು, ಕೆಂಪು ಬೆಟ್ಟಗಳನ್ನು ದಾಟುತ್ತದೆ. ದಿಯಾಳ ಮಡಿಲಲ್ಲಿ ಬೊಂಬೆ ಮಾಡುವವರು ಕೊಟ್ಟ ಪುಟ್ಟ ಅರಗಿನ ಡಬ್ಬಿ.",
+    "\"ಇದು ಖಾಲಿ,\" ಎಂದಿದ್ದರು ಅವರು, \"ನಿನ್ನ ಪಯಣವೇ ಇದನ್ನು ತುಂಬಲಿ.\""
+   ]
+  ],
+  [
+   [
+    "The train leaves the sea behind. Diya waves to it, and a wave waves back!",
+    "A weaver in the next seat cuts her a piece of plain cotton. \"Cream coloured, like a page waiting for a story.\""
+   ],
+   [
+    "रेल समुद्र को पीछे छोड़ती है। दीया हाथ हिलाती है, और एक लहर भी जवाब में हाथ हिलाती है!",
+    "बग़ल में बैठे बुनकर उसे सादे सूती कपड़े का टुकड़ा देते हैं। \"कहानी के इंतज़ार में ख़ाली पन्ने जैसा।\""
+   ],
+   [
+    "ರೈಲು ಸಮುದ್ರವನ್ನು ಹಿಂದೆ ಬಿಟ್ಟು ಹೊರಡುತ್ತದೆ. ದಿಯಾ ಕೈ ಬೀಸುತ್ತಾಳೆ; ಒಂದು ಅಲೆಯೂ ತಿರುಗಿ ಕೈ ಬೀಸುತ್ತದೆ!",
+    "ಪಕ್ಕದಲ್ಲಿದ್ದ ನೇಕಾರರು ಅವಳಿಗೆ ಹತ್ತಿ ಬಟ್ಟೆಯ ತುಂಡು ಕೊಡುತ್ತಾರೆ. \"ಕಥೆಗಾಗಿ ಕಾದಿರುವ ಖಾಲಿ ಪುಟದಂತಿದೆ.\""
+   ]
+  ],
+  [
+   [
+    "Up, up, up goes the jeep. The air turns cool and smells of wet leaves.",
+    "Under a tree lie hard little myrobalan nuts. \"Soak your cloth in these with milk,\" says the driver, \"and it will drink colour.\""
+   ],
+   [
+    "जीप ऊपर, और ऊपर चढ़ती है। हवा ठंडी हो जाती है और उसमें गीले पत्तों की ख़ुशबू है।",
+    "एक पेड़ के नीचे कड़ी-कड़ी हरड़ पड़ी हैं। \"कपड़े को इनमें और दूध में भिगोना,\" ड्राइवर कहते हैं, \"फिर वह रंग पी लेगा।\""
+   ],
+   [
+    "ಜೀಪು ಮೇಲೆ, ಇನ್ನೂ ಮೇಲೆ ಏರುತ್ತದೆ. ಗಾಳಿ ತಣ್ಣಗಾಗಿ ಒದ್ದೆ ಎಲೆಗಳ ವಾಸನೆ ಬರುತ್ತದೆ.",
+    "ಒಂದು ಮರದ ಕೆಳಗೆ ಗಟ್ಟಿ ಅಳಲೆಕಾಯಿಗಳು ಬಿದ್ದಿವೆ. \"ಇದರಲ್ಲಿ, ಹಾಲಿನಲ್ಲಿ ಬಟ್ಟೆ ನೆನೆಸು,\" ಅನ್ನುತ್ತಾರೆ ಚಾಲಕರು, \"ಬಣ್ಣ ಚೆನ್ನಾಗಿ ಹೀರುತ್ತದೆ.\""
+   ]
+  ],
+  [
+   [
+    "Dark, light, dark, light! The little hill train dives through tunnel after tunnel, and everyone shouts in each one.",
+    "A hill farmer gives Diya a thin piece of bamboo. \"Sharpen it, and you have a pen.\""
+   ],
+   [
+    "अँधेरा, उजाला, अँधेरा, उजाला! पहाड़ी रेल एक के बाद एक सुरंग में घुसती है, और हर सुरंग में सब चिल्लाते हैं।",
+    "एक पहाड़ी किसान दीया को बाँस का पतला टुकड़ा देते हैं। \"इसे छील लो, क़लम बन जाएगी।\""
+   ],
+   [
+    "ಕತ್ತಲು, ಬೆಳಕು, ಕತ್ತಲು, ಬೆಳಕು! ಬೆಟ್ಟದ ರೈಲು ಒಂದಾದ ಮೇಲೊಂದು ಸುರಂಗಕ್ಕೆ ನುಗ್ಗುತ್ತದೆ; ಪ್ರತಿ ಸುರಂಗದಲ್ಲೂ ಎಲ್ಲರೂ ಕೂಗುತ್ತಾರೆ.",
+    "ಬೆಟ್ಟದ ರೈತರೊಬ್ಬರು ಸಪೂರ ಬಿದಿರಿನ ತುಂಡು ಕೊಡುತ್ತಾರೆ. \"ತುದಿ ಚೂಪು ಮಾಡು, ಅದೇ ಲೇಖನಿ.\""
+   ]
+  ],
+  [
+   [
+    "A long, long bus ride down to the plains. Diya's feet are still dancing the Dhimsa in her sleep.",
+    "A dancer has tied wool around her bamboo pen. Press the wool, and the colour runs to the tip!"
+   ],
+   [
+    "मैदानों तक बस का लंबा, बहुत लंबा सफ़र। नींद में भी दीया के पैर धिम्सा नाच रहे हैं।",
+    "एक नर्तकी ने उसकी बाँस की क़लम पर ऊन लपेट दी है। ऊन दबाओ तो रंग नोक तक आ जाता है!"
+   ],
+   [
+    "ಬಯಲಿಗೆ ಇಳಿಯುವ ಉದ್ದನೆಯ ಬಸ್ ಪಯಣ. ನಿದ್ದೆಯಲ್ಲೂ ದಿಯಾಳ ಕಾಲುಗಳು ಧಿಮ್ಸಾ ಕುಣಿಯುತ್ತಿವೆ.",
+    "ಕುಣಿದವರೊಬ್ಬರು ಅವಳ ಬಿದಿರಿನ ಲೇಖನಿಗೆ ಉಣ್ಣೆ ಸುತ್ತಿ ಕೊಟ್ಟಿದ್ದಾರೆ. ಉಣ್ಣೆ ಒತ್ತಿದರೆ ಬಣ್ಣ ತುದಿಗೆ ಇಳಿಯುತ್ತದೆ!"
+   ]
+  ],
+  [
+   [
+    "The boat slides down the Godavari between two green walls of coconut. Plop! Was that a fish or a coconut?",
+    "The sweet maker's gift, a lump of jaggery, sits in the box. Diya licks her finger only once. Well, twice."
+   ],
+   [
+    "नाव गोदावरी पर नारियल की दो हरी दीवारों के बीच सरकती है। छपाक! मछली थी या नारियल?",
+    "मिठाई वाली की दी गुड़ की डली डिब्बे में है। दीया बस एक बार उँगली चाटती है। अच्छा, दो बार।"
+   ],
+   [
+    "ದೋಣಿ ತೆಂಗಿನ ಮರಗಳ ಎರಡು ಹಸಿರು ಗೋಡೆಗಳ ನಡುವೆ ಗೋದಾವರಿಯಲ್ಲಿ ಜಾರುತ್ತದೆ. ಗುಳುಂ! ಅದು ಮೀನೋ, ತೆಂಗಿನಕಾಯಿಯೋ?",
+    "ಸಿಹಿ ಮಾಡುವವರು ಕೊಟ್ಟ ಬೆಲ್ಲದ ಅಚ್ಚು ಡಬ್ಬಿಯಲ್ಲಿದೆ. ದಿಯಾ ಒಂದೇ ಸಲ ಬೆರಳು ನೆಕ್ಕುತ್ತಾಳೆ. ಸರಿ, ಎರಡು ಸಲ."
+   ]
+  ],
+  [
+   [
+    "The bus hops over canal after canal. White egrets stand in the rice like folded paper.",
+    "A boat builder gives Diya rusty iron nails. Iron and jaggery in water make the best black!"
+   ],
+   [
+    "बस एक के बाद एक नहर पार करती है। धान में सफ़ेद बगुले मुड़े हुए काग़ज़ जैसे खड़े हैं।",
+    "एक नाव बनाने वाले दीया को लोहे की ज़ंग लगी कीलें देते हैं। पानी में लोहा और गुड़ मिलकर सबसे अच्छा काला बनाते हैं!"
+   ],
+   [
+    "ಬಸ್ಸು ಕಾಲುವೆಯ ಮೇಲೆ ಕಾಲುವೆ ದಾಟುತ್ತದೆ. ಗದ್ದೆಗಳಲ್ಲಿ ಬೆಳ್ಳಕ್ಕಿಗಳು ಮಡಚಿಟ್ಟ ಕಾಗದದಂತೆ ನಿಂತಿವೆ.",
+    "ದೋಣಿ ಕಟ್ಟುವವರೊಬ್ಬರು ತುಕ್ಕು ಹಿಡಿದ ಮೊಳೆಗಳನ್ನು ಕೊಡುತ್ತಾರೆ. ನೀರಿನಲ್ಲಿ ಕಬ್ಬಿಣ, ಬೆಲ್ಲ ಸೇರಿದರೆ ಒಳ್ಳೆಯ ಕಪ್ಪು ಬಣ್ಣ!"
+   ]
+  ],
+  [
+   [
+    "The auto putters along with painted parrots on its back. Real parrots fly beside it, rather puzzled.",
+    "The block printer has given Diya a crystal of alum, clear as ice. \"It makes red stay for ever.\""
+   ],
+   [
+    "ऑटो फट-फट चलता है, उसकी पीठ पर तोते बने हैं। असली तोते साथ-साथ उड़ते हैं, थोड़े हैरान।",
+    "ठप्पे वाले कलाकार ने दीया को बर्फ़ जैसी साफ़ फिटकरी दी है। \"इससे लाल रंग हमेशा टिकता है।\""
+   ],
+   [
+    "ಬೆನ್ನ ಮೇಲೆ ಗಿಳಿಯ ಚಿತ್ರವಿರುವ ರಿಕ್ಷಾ ಪುಟುಪುಟು ಸಾಗುತ್ತದೆ. ನಿಜವಾದ ಗಿಳಿಗಳು ಪಕ್ಕದಲ್ಲೇ ಹಾರುತ್ತಾ ತಬ್ಬಿಬ್ಬಾಗಿವೆ.",
+    "ಅಚ್ಚು ಒತ್ತುವ ಕಲಾವಿದರು ಮಂಜುಗಡ್ಡೆಯಂತೆ ತಿಳಿಯಾದ ಪಟಿಕದ ಹರಳು ಕೊಟ್ಟಿದ್ದಾರೆ. \"ಇದರಿಂದ ಕೆಂಪು ಬಣ್ಣ ಎಂದಿಗೂ ಮಾಸುವುದಿಲ್ಲ.\""
+   ]
+  ],
+  [
+   [
+    "Dhad, dhad, dhad! The train crosses the wide Krishna river, and coins of sunlight jump on the water.",
+    "A toy painter's present is a bundle of thin red roots. Boil them slowly, and out comes red."
+   ],
+   [
+    "धड़, धड़, धड़! रेल चौड़ी कृष्णा नदी पार करती है, और पानी पर धूप के सिक्के उछलते हैं।",
+    "खिलौने रँगने वाली का तोहफ़ा है पतली लाल जड़ों की गठरी। धीरे-धीरे उबालो तो लाल रंग निकलता है।"
+   ],
+   [
+    "ಧಡ್ ಧಡ್ ಧಡ್! ರೈಲು ಅಗಲವಾದ ಕೃಷ್ಣಾ ನದಿ ದಾಟುತ್ತದೆ; ನೀರಿನ ಮೇಲೆ ಬಿಸಿಲಿನ ನಾಣ್ಯಗಳು ಕುಣಿಯುತ್ತವೆ.",
+    "ಬೊಂಬೆಗೆ ಬಣ್ಣ ಹಚ್ಚುವವರ ಉಡುಗೊರೆ ಒಂದು ಕಟ್ಟು ಸಣ್ಣ ಕೆಂಪು ಬೇರು. ನಿಧಾನವಾಗಿ ಕುದಿಸಿದರೆ ಕೆಂಪು ಬಣ್ಣ ಬಿಡುತ್ತದೆ."
+   ]
+  ],
+  [
+   [
+    "Achoo! Somebody in the train has a sack of chillies. Achoo! Now the whole coach is sneezing and laughing.",
+    "To say sorry, the chilli seller gives Diya a small blue cake of indigo. Blue!"
+   ],
+   [
+    "आक्छू! रेल में किसी के पास मिर्च की बोरी है। आक्छू! अब पूरा डिब्बा छींक रहा है और हँस रहा है।",
+    "माफ़ी माँगते हुए मिर्च वाले दीया को नील की छोटी टिकिया देते हैं। नीला!"
+   ],
+   [
+    "ಆಕ್ಷೀ! ರೈಲಿನಲ್ಲಿ ಯಾರದೋ ಮೆಣಸಿನಕಾಯಿ ಮೂಟೆ ಇದೆ. ಆಕ್ಷೀ! ಈಗ ಇಡೀ ಬೋಗಿಯೇ ಸೀನುತ್ತಾ ನಗುತ್ತಿದೆ.",
+    "ಕ್ಷಮೆ ಕೇಳಲು ಮೆಣಸಿನಕಾಯಿ ವ್ಯಾಪಾರಿ ದಿಯಾಗೆ ನೀಲಿ ಬಣ್ಣದ ಪುಟ್ಟ ಬಿಲ್ಲೆ ಕೊಡುತ್ತಾರೆ. ನೀಲಿ ಸಿಕ್ಕಿತು!"
+   ]
+  ],
+  [
+   [
+    "The jeep crosses a land of giant round rocks, piled up as if a baby elephant had been playing marbles.",
+    "At a fruit stall Diya keeps the pomegranate peel for yellow. The little box is full. Let's draw!"
+   ],
+   [
+    "जीप बड़ी-बड़ी गोल चट्टानों के देश से गुज़रती है, जैसे हाथी का बच्चा कंचे खेलकर गया हो।",
+    "फल की दुकान पर दीया पीले रंग के लिए अनार का छिलका रख लेती है। नन्हा डिब्बा भर गया। चलो, चित्र बनाएँ!"
+   ],
+   [
+    "ಜೀಪು ದೊಡ್ಡ ದೊಡ್ಡ ದುಂಡು ಬಂಡೆಗಳ ನಾಡನ್ನು ದಾಟುತ್ತದೆ; ಆನೆಮರಿ ಗೋಲಿಯಾಡಿ ಬಿಟ್ಟುಹೋದಂತಿದೆ.",
+    "ಹಣ್ಣಿನಂಗಡಿಯಲ್ಲಿ ದಿಯಾ ಹಳದಿ ಬಣ್ಣಕ್ಕಾಗಿ ದಾಳಿಂಬೆ ಸಿಪ್ಪೆ ಎತ್ತಿಟ್ಟುಕೊಳ್ಳುತ್ತಾಳೆ. ಪುಟ್ಟ ಡಬ್ಬಿ ತುಂಬಿತು. ಬನ್ನಿ, ಚಿತ್ರ ಬಿಡಿಸೋಣ!"
+   ]
+  ]
+ ]
+}

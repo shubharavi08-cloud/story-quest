@@ -1,0 +1,953 @@
+{
+ "key": "tn",
+ "name": {
+  "en": "Tamil Nadu",
+  "hi": "तमिलनाडु",
+  "kn": "ತಮಿಳುನಾಡು"
+ },
+ "art": {
+  "en": "Tanjore painting",
+  "hi": "तंजौर चित्रकला",
+  "kn": "ತಂಜಾವೂರು ಚಿತ್ರಕಲೆ"
+ },
+ "art_style_prompt": "Tanjore painting of Thanjavur, Tamil Nadu: raised work covered in shining gold foil, red and green glass stones, rich red, green and blue flat colours, peacocks, elephants, parrots, flowering trees and dancers under carved arches, dark wooden frame, lamplight glowing on gold; real, bright and detailed; no text",
+ "legs": "jbtbtbttbab",
+ "tiles": [
+  "🛕",
+  "🖼️",
+  "💃",
+  "🍲",
+  "🌀",
+  "🌴",
+  "🚂",
+  "🎻",
+  "👗",
+  "🪆",
+  "☕",
+  "🌼"
+ ],
+ "names": {
+  "en": [
+   "Temple gopuram",
+   "Tanjore painting",
+   "Bharatanatyam dancer",
+   "Pongal pot",
+   "Kolam",
+   "Palmyra palm",
+   "Nilgiri toy train",
+   "Veena",
+   "Kanchipuram silk",
+   "Dancing doll",
+   "Filter coffee",
+   "Madurai jasmine"
+  ],
+  "hi": [
+   "मंदिर का गोपुरम",
+   "तंजौर चित्र",
+   "भरतनाट्यम नर्तकी",
+   "पोंगल की हाँडी",
+   "कोलम",
+   "ताड़ का पेड़",
+   "नीलगिरि की छोटी रेल",
+   "वीणा",
+   "कांचीपुरम रेशम",
+   "नाचती गुड़िया",
+   "फ़िल्टर कॉफ़ी",
+   "मदुरै की चमेली"
+  ],
+  "kn": [
+   "ದೇವಾಲಯದ ಗೋಪುರ",
+   "ತಂಜಾವೂರು ಚಿತ್ರ",
+   "ಭರತನಾಟ್ಯ ನರ್ತಕಿ",
+   "ಪೊಂಗಲ್ ಮಡಕೆ",
+   "ಎಳೆ ರಂಗೋಲಿ",
+   "ತಾಳೆ ಮರ",
+   "ನೀಲಗಿರಿ ಪುಟಾಣಿ ರೈಲು",
+   "ವೀಣೆ",
+   "ಕಂಚಿ ರೇಷ್ಮೆ ಸೀರೆ",
+   "ತಲೆಯಾಡಿಸುವ ಬೊಂಬೆ",
+   "ಫಿಲ್ಟರ್ ಕಾಫಿ",
+   "ಮಧುರೈ ಮಲ್ಲಿಗೆ"
+  ]
+ },
+ "look": [
+  "Temple chariot",
+  "Glass painting",
+  "Kuchipudi dancer",
+  "Clay water pot",
+  "Colour kolam",
+  "Banana plant",
+  "Bullock cart",
+  "Violin",
+  "Chettinad sari",
+  "Marapachi dolls",
+  "Coffee filter",
+  "Kanakambaram"
+ ],
+ "look_hi": [
+  "मंदिर का रथ",
+  "काँच पर चित्र",
+  "कुचिपुड़ी नर्तकी",
+  "मिट्टी का घड़ा",
+  "रंगीन कोलम",
+  "केले का पौधा",
+  "बैलगाड़ी",
+  "वायलिन",
+  "चेट्टिनाड साड़ी",
+  "मरप्पाची गुड़ियाँ",
+  "कॉफ़ी का फ़िल्टर",
+  "कनकाम्बरम फूल"
+ ],
+ "look_kn": [
+  "ದೇವಾಲಯದ ರಥ",
+  "ಗಾಜಿನ ಮೇಲಿನ ಚಿತ್ರ",
+  "ಕೂಚಿಪುಡಿ ನರ್ತಕಿ",
+  "ಮಣ್ಣಿನ ಕೊಡ",
+  "ಬಣ್ಣದ ರಂಗೋಲಿ",
+  "ಬಾಳೆ ಗಿಡ",
+  "ಎತ್ತಿನ ಗಾಡಿ",
+  "ಪಿಟೀಲು",
+  "ಚೆಟ್ಟಿನಾಡ್ ಸೀರೆ",
+  "ಮರಪಾಚಿ ಬೊಂಬೆಗಳು",
+  "ಕಾಫಿ ಫಿಲ್ಟರ್",
+  "ಕನಕಾಂಬರ"
+ ],
+ "more": [
+  "Shore Temple",
+  "Athangudi tile",
+  "Stone chariot temple",
+  "Big Temple",
+  "Vivekananda Rock",
+  "Velankanni church",
+  "Pamban Bridge",
+  "Nilgiri tahr",
+  "Emerald dove",
+  "Gloriosa lily",
+  "Chettinad mansion",
+  "Dosa",
+  "Idli",
+  "Jigarthanda",
+  "Mridangam",
+  "Nadaswaram",
+  "Peanut candy",
+  "Murukku",
+  "Pearl oyster",
+  "Tamil yeoman"
+ ],
+ "more_hi": [
+  "तटीय मंदिर",
+  "अत्तंगुडी टाइल",
+  "पत्थर का रथ मंदिर",
+  "बड़ा मंदिर",
+  "विवेकानंद शिला",
+  "वेलंकन्नी गिरजाघर",
+  "पम्बन पुल",
+  "नीलगिरि तहर",
+  "पन्ना कबूतर",
+  "कलिहारी का फूल",
+  "चेट्टिनाड हवेली",
+  "डोसा",
+  "इडली",
+  "जिगरठंडा",
+  "मृदंगम",
+  "नादस्वरम",
+  "मूँगफली की चिक्की",
+  "मुरुक्कु",
+  "मोती वाली सीप",
+  "तमिल योमन तितली"
+ ],
+ "more_kn": [
+  "ಕಡಲ ತೀರದ ದೇವಾಲಯ",
+  "ಅತ್ತಂಗುಡಿ ಹಾಸುಬಿಲ್ಲೆ",
+  "ಕಲ್ಲಿನ ರಥ",
+  "ಬೃಹದೀಶ್ವರ ದೇವಾಲಯ",
+  "ವಿವೇಕಾನಂದ ಬಂಡೆ",
+  "ವೇಲಂಕಣಿ ಚರ್ಚ್",
+  "ಪಾಂಬನ್ ಸೇತುವೆ",
+  "ವರಯಾಡು",
+  "ಪಚ್ಚೆ ಪಾರಿವಾಳ",
+  "ಅಗ್ನಿಶಿಖೆ ಹೂವು",
+  "ಚೆಟ್ಟಿನಾಡ್ ಮಹಲು",
+  "ದೋಸೆ",
+  "ಇಡ್ಲಿ",
+  "ಜಿಗರ್‌ಠಂಡಾ",
+  "ಮೃದಂಗ",
+  "ನಾದಸ್ವರ",
+  "ಕಡಲೆಕಾಯಿ ಮಿಠಾಯಿ",
+  "ಮುರುಕ್ಕು",
+  "ಮುತ್ತಿನ ಚಿಪ್ಪು",
+  "ತಮಿಳು ಯೋಮನ್ ಚಿಟ್ಟೆ"
+ ],
+ "story": [
+  {
+   "img": "img/match/tn/story_1.jpg",
+   "en": "Ajji's map glows over Tamil Nadu. Diya and her new friend Meena lean out of the little blue train as it puffs out of a dark tunnel. Tea gardens roll past, tall trees stand in the mist, and the engine climbs so slowly that a butterfly overtakes it. \"Next stop, Ooty!\" shouts Meena, and both girls wave at the hills.",
+   "hi": "अज्जी का नक्शा तमिलनाडु पर चमका। अँधेरी सुरंग से छुक-छुक करती छोटी नीली रेल निकली, और दीया अपनी नई सहेली मीना के साथ बाहर झाँकने लगी। चाय के बाग़ पीछे छूटते जाते हैं, ऊँचे पेड़ कोहरे में खड़े हैं, और इंजन इतना धीरे चढ़ता है कि एक तितली उससे आगे निकल जाती है। \"अगला स्टेशन ऊटी!\" मीना चिल्लाती है, और दोनों पहाड़ों को हाथ हिलाती हैं।",
+   "kn": "ಅಜ್ಜಿಯ ನಕ್ಷೆ ತಮಿಳುನಾಡಿನ ಮೇಲೆ ಹೊಳೆಯಿತು. ಕತ್ತಲೆಯ ಸುರಂಗದಿಂದ ಪುಟ್ಟ ನೀಲಿ ರೈಲು ಚುಕುಬುಕು ಎನ್ನುತ್ತಾ ಹೊರಬರುತ್ತದೆ; ದಿಯಾ ಮತ್ತು ಅವಳ ಹೊಸ ಗೆಳತಿ ಮೀನಾ ಹೊರಗೆ ಇಣುಕುತ್ತಾರೆ. ಟೀ ತೋಟಗಳು ಹಿಂದೆ ಸರಿಯುತ್ತವೆ, ಎತ್ತರದ ಮರಗಳು ಮಂಜಿನಲ್ಲಿ ನಿಂತಿವೆ. ರೈಲು ಎಷ್ಟು ನಿಧಾನ ಎಂದರೆ ಒಂದು ಚಿಟ್ಟೆ ಅದನ್ನು ಹಿಂದೆ ಹಾಕುತ್ತದೆ! \"ಮುಂದಿನ ನಿಲ್ದಾಣ ಊಟಿ,\" ಎಂದು ಮೀನಾ ಕೂಗುತ್ತಾಳೆ. ಇಬ್ಬರೂ ಬೆಟ್ಟಗಳಿಗೆ ಕೈ ಬೀಸುತ್ತಾರೆ."
+  },
+  {
+   "img": "img/match/tn/story_2.jpg",
+   "at": 6,
+   "en": "In the courtyard of a great stone temple, Meena's dance teacher shows the girls a Bharatanatyam step. An old musician keeps the beat on his mridangam, and Meena's ankle bells answer. Diya bends her knees, opens her fingers and tries to make a lotus. \"It looks like a cabbage,\" she giggles. The teacher smiles and shows her again.",
+   "hi": "पत्थर के एक विशाल मंदिर के आँगन में मीना की नृत्य गुरु लड़कियों को भरतनाट्यम का एक क़दम सिखाती हैं। एक बूढ़े संगीतकार मृदंगम पर ताल देते हैं, और मीना के घुँघरू जवाब देते हैं। दीया घुटने मोड़ती है, उँगलियाँ खोलती है और कमल बनाने की कोशिश करती है। \"यह तो पत्तागोभी लग रही है,\" वह खिलखिलाती है। गुरु जी मुस्कुराकर फिर से दिखाती हैं।",
+   "kn": "ಭವ್ಯವಾದ ಕಲ್ಲಿನ ದೇವಾಲಯದ ಅಂಗಳದಲ್ಲಿ ಮೀನಾಳ ನೃತ್ಯ ಗುರುಗಳು ಹುಡುಗಿಯರಿಗೆ ಭರತನಾಟ್ಯದ ಒಂದು ಹೆಜ್ಜೆ ಹೇಳಿಕೊಡುತ್ತಾರೆ. ವಯಸ್ಸಾದ ಕಲಾವಿದರೊಬ್ಬರು ಮೃದಂಗ ನುಡಿಸುತ್ತಾರೆ, ಮೀನಾಳ ಗೆಜ್ಜೆ ಘಲ್ ಘಲ್ ಎಂದು ಜೊತೆಗೂಡುತ್ತದೆ. ದಿಯಾ ಮಂಡಿ ಬಗ್ಗಿಸಿ, ಬೆರಳು ಬಿಡಿಸಿ ತಾವರೆ ಮಾಡಲು ನೋಡುತ್ತಾಳೆ. \"ಇದು ಎಲೆಕೋಸಿನಂತೆ ಇದೆ,\" ಎಂದು ಕಿಲಕಿಲ ನಗುತ್ತಾಳೆ. ಗುರುಗಳೂ ನಕ್ಕು, ಮತ್ತೊಮ್ಮೆ ತೋರಿಸುತ್ತಾರೆ."
+  },
+  {
+   "img": "img/match/tn/story_3.jpg",
+   "at": 12,
+   "en": "It is Pongal. The sweet rice foams over the clay pot, and Diya and Meena throw up their hands. \"Pongalo Pongal!\" The cows wear garlands, and a big kolam shines on the ground. Inside hangs the Tanjore painting they finished with Meena's grandmother, all gold. Ajji's map lights up again, west over the hills, above a palm-fringed river: Kerala.",
+   "hi": "पोंगल आ गया। मीठे चावल मिट्टी की हाँडी से उफनते हैं, और दीया और मीना हाथ ऊपर उठा देती हैं। \"पोंगलो पोंगल!\" गायों के गले में मालाएँ हैं, और ज़मीन पर बड़ा कोलम चमक रहा है। अंदर वह तंजौर चित्र टँगा है जो उन्होंने मीना की दादी के साथ पूरा किया, सोने से दमकता हुआ। अज्जी का नक्शा फिर जगमगाया, पश्चिम में, पहाड़ियों के पार, ताड़ों से घिरी एक नदी पर: केरल।",
+   "kn": "ಪೊಂಗಲ್ ಹಬ್ಬ ಬಂತು! ಮಣ್ಣಿನ ಮಡಕೆಯಲ್ಲಿ ಸಿಹಿ ಅನ್ನ ಉಕ್ಕಿ ಬರುತ್ತದೆ; ದಿಯಾ, ಮೀನಾ ಕೈ ಮೇಲೆತ್ತಿ \"ಪೊಂಗಲೋ ಪೊಂಗಲ್\" ಎಂದು ಕೂಗುತ್ತಾರೆ. ಹಸುಗಳ ಕೊರಳಲ್ಲಿ ಹಾರ, ನೆಲದ ಮೇಲೆ ದೊಡ್ಡ ರಂಗೋಲಿ. ಮೀನಾಳ ಅಜ್ಜಿಯ ಜೊತೆ ಸೇರಿ ಮುಗಿಸಿದ ತಂಜಾವೂರು ಚಿತ್ರ ಒಳಗೆ ಗೋಡೆಯ ಮೇಲೆ ಚಿನ್ನದಂತೆ ಹೊಳೆಯುತ್ತಿದೆ. ಅಜ್ಜಿಯ ನಕ್ಷೆ ಮತ್ತೆ ಬೆಳಗಿತು, ಪಶ್ಚಿಮಕ್ಕೆ, ಬೆಟ್ಟಗಳ ಆಚೆ, ತೆಂಗಿನ ಸಾಲಿನ ನದಿಯೊಂದರ ಮೇಲೆ: ಕೇರಳ."
+  }
+ ],
+ "places": [
+  [
+   "🚂",
+   "Ooty",
+   "ऊटी",
+   "ಊಟಿ",
+   "The Nilgiri Mountain Railway climbs to Ooty through 16 tunnels. On the steep part, its toothed wheels grip a toothed middle rail. It is a World Heritage railway.",
+   "नीलगिरि पर्वतीय रेल 16 सुरंगों से होकर ऊटी चढ़ती है। खड़ी चढ़ाई पर इसके दाँतेदार पहिये बीच की दाँतेदार पटरी को पकड़ लेते हैं। यह विश्व धरोहर रेल है।",
+   "ನೀಲಗಿರಿ ಬೆಟ್ಟದ ರೈಲು 16 ಸುರಂಗಗಳನ್ನು ದಾಟಿ ಊಟಿಗೆ ಏರುತ್ತದೆ. ಕಡಿದಾದ ಕಡೆ ಅದರ ಹಲ್ಲಿನ ಚಕ್ರ ನಡುವಿನ ಹಲ್ಲಿನ ಹಳಿಯನ್ನು ಗಟ್ಟಿಯಾಗಿ ಹಿಡಿಯುತ್ತದೆ. ಇದು ವಿಶ್ವ ಪರಂಪರೆಯ ರೈಲು."
+  ],
+  [
+   "⛰️",
+   "Kodaikanal",
+   "कोडैकनाल",
+   "ಕೊಡೈಕೆನಾಲ್",
+   "A cool hill town in the Palani Hills. Its big star-shaped lake was made in 1863, and families still row boats on it and cycle all around it.",
+   "पलनी पहाड़ियों में एक ठंडा पहाड़ी शहर। तारे के आकार की इसकी बड़ी झील 1863 में बनाई गई थी, और आज भी परिवार इसमें नाव चलाते हैं और इसके चारों ओर साइकिल पर घूमते हैं।",
+   "ಪಳನಿ ಬೆಟ್ಟಗಳಲ್ಲಿರುವ ತಂಪಾದ ಊರು. ನಕ್ಷತ್ರದ ಆಕಾರದ ದೊಡ್ಡ ಕೆರೆಯನ್ನು 1863ರಲ್ಲಿ ಮಾಡಿದರು. ಈಗಲೂ ಮನೆಮಂದಿ ಅದರಲ್ಲಿ ದೋಣಿ ನಡೆಸುತ್ತಾರೆ, ಸುತ್ತಲೂ ಸೈಕಲ್ ಓಡಿಸುತ್ತಾರೆ."
+  ],
+  [
+   "🛕",
+   "Madurai",
+   "मदुरै",
+   "ಮಧುರೈ",
+   "The Meenakshi Temple here is like a small town. It has 14 gateway towers crowded with painted figures, and the tallest is about 52 metres high.",
+   "यहाँ का मीनाक्षी मंदिर एक छोटे नगर जैसा है। इसके 14 गोपुरम रंगीन मूर्तियों से भरे हैं, और सबसे ऊँचा लगभग 52 मीटर का है।",
+   "ಇಲ್ಲಿನ ಮೀನಾಕ್ಷಿ ದೇವಾಲಯ ಒಂದು ಪುಟ್ಟ ಊರಿನಷ್ಟು ದೊಡ್ಡದು. ಅದರ 14 ಗೋಪುರಗಳ ತುಂಬಾ ಬಣ್ಣದ ಶಿಲ್ಪಗಳು; ಎಲ್ಲಕ್ಕಿಂತ ಎತ್ತರದ್ದು ಸುಮಾರು 52 ಮೀಟರ್."
+  ],
+  [
+   "🌅",
+   "Kanniyakumari",
+   "कन्याकुमारी",
+   "ಕನ್ಯಾಕುಮಾರಿ",
+   "The southern tip of India's mainland, where three seas meet. Out on the rocks stand the Vivekananda memorial and a 133-foot statue of the poet Thiruvalluvar.",
+   "भारत की मुख्य भूमि का दक्षिणी छोर, जहाँ तीन समुद्र मिलते हैं। समुद्र की चट्टानों पर विवेकानंद स्मारक और कवि तिरुवल्लुवर की 133 फ़ुट ऊँची मूर्ति है।",
+   "ಭಾರತದ ಭೂಭಾಗದ ದಕ್ಷಿಣ ತುದಿ ಇದು; ಮೂರು ಸಮುದ್ರಗಳು ಇಲ್ಲಿ ಸೇರುತ್ತವೆ. ಕಡಲ ಬಂಡೆಗಳ ಮೇಲೆ ವಿವೇಕಾನಂದ ಸ್ಮಾರಕ ಮತ್ತು ಕವಿ ತಿರುವಳ್ಳುವರ್ ಅವರ 133 ಅಡಿ ಎತ್ತರದ ಪ್ರತಿಮೆ ಇವೆ."
+  ],
+  [
+   "🌉",
+   "Rameswaram",
+   "रामेश्वरम",
+   "ರಾಮೇಶ್ವರಂ",
+   "Trains reach this island on the new Pamban Bridge, about 2 km long. Its middle part lifts straight up so that ships can pass. It opened in April 2025.",
+   "रेलगाड़ियाँ लगभग 2 किलोमीटर लंबे नए पम्बन पुल से इस द्वीप तक आती हैं। इसका बीच का हिस्सा सीधा ऊपर उठ जाता है ताकि जहाज़ निकल सकें। यह अप्रैल 2025 में खुला।",
+   "ಸುಮಾರು 2 ಕಿಲೋಮೀಟರ್ ಉದ್ದದ ಹೊಸ ಪಾಂಬನ್ ಸೇತುವೆಯ ಮೇಲೆ ರೈಲು ಈ ದ್ವೀಪಕ್ಕೆ ಬರುತ್ತದೆ. ಹಡಗು ಬಂದರೆ ಸೇತುವೆಯ ನಡುಭಾಗ ನೇರವಾಗಿ ಮೇಲೇಳುತ್ತದೆ. ಇದು 2025ರ ಏಪ್ರಿಲ್‌ನಲ್ಲಿ ತೆರೆಯಿತು."
+  ],
+  [
+   "🏛️",
+   "Chettinad",
+   "चेट्टिनाड",
+   "ಚೆಟ್ಟಿನಾಡ್",
+   "Around Karaikudi stand the grand old mansions of trading families, with pillared halls, sunny courtyards and bright handmade Athangudi tiles on the floor.",
+   "कराइकुडी के आसपास व्यापारी परिवारों की शानदार पुरानी हवेलियाँ हैं, जिनमें खंभों वाले बरामदे, धूप भरे आँगन और हाथ से बनी रंगीन अत्तंगुडी टाइलों के फ़र्श हैं।",
+   "ಕಾರೈಕುಡಿಯ ಸುತ್ತ ವ್ಯಾಪಾರಿ ಮನೆತನಗಳ ಭವ್ಯವಾದ ಹಳೆಯ ಮಹಲುಗಳಿವೆ. ಕಂಬಗಳ ಪಡಸಾಲೆ, ಬಿಸಿಲು ಬೀಳುವ ಅಂಗಳ, ಕೈಯಿಂದ ಮಾಡಿದ ಬಣ್ಣಬಣ್ಣದ ಅತ್ತಂಗುಡಿ ಬಿಲ್ಲೆಗಳ ನೆಲ ಅಲ್ಲಿದೆ."
+  ],
+  [
+   "🪨",
+   "Tiruchirappalli",
+   "तिरुचिरापल्ली",
+   "ತಿರುಚಿರಾಪಳ್ಳಿ",
+   "A giant rock, 83 metres high, rises in the middle of this city. Hundreds of steps cut in the stone lead to the temple on top, with a view of the Kaveri.",
+   "इस शहर के बीचोंबीच 83 मीटर ऊँची एक विशाल चट्टान है। पत्थर में कटी सैकड़ों सीढ़ियाँ चोटी के मंदिर तक जाती हैं, जहाँ से कावेरी नदी दिखती है।",
+   "ಈ ನಗರದ ನಡುವೆ 83 ಮೀಟರ್ ಎತ್ತರದ ದೊಡ್ಡ ಬಂಡೆ ಎದ್ದು ನಿಂತಿದೆ. ಕಲ್ಲಿನಲ್ಲಿ ಕಡಿದ ನೂರಾರು ಮೆಟ್ಟಿಲು ಹತ್ತಿದರೆ ತುದಿಯಲ್ಲಿ ದೇವಾಲಯ; ಅಲ್ಲಿಂದ ಕಾವೇರಿ ನದಿ ಕಾಣುತ್ತದೆ."
+  ],
+  [
+   "🏯",
+   "Thanjavur",
+   "तंजावुर",
+   "ತಂಜಾವೂರು",
+   "King Rajaraja Chola finished the Big Temple here in 1010. Its granite tower is more than 60 metres tall. This is also the home town of Tanjore painting.",
+   "राजा राजराज चोल ने यहाँ का बड़ा मंदिर 1010 में पूरा किया। ग्रेनाइट का इसका शिखर 60 मीटर से भी ऊँचा है। तंजौर चित्रकला का घर भी यही शहर है।",
+   "ರಾಜರಾಜ ಚೋಳರು ಇಲ್ಲಿನ ಬೃಹದೀಶ್ವರ ದೇವಾಲಯವನ್ನು 1010ರಲ್ಲಿ ಕಟ್ಟಿ ಮುಗಿಸಿದರು. ಅದರ ಗ್ರಾನೈಟ್ ಗೋಪುರ 60 ಮೀಟರಿಗಿಂತಲೂ ಎತ್ತರ. ತಂಜಾವೂರು ಚಿತ್ರಕಲೆಯ ತವರೂ ಇದೇ ಊರು."
+  ],
+  [
+   "🔥",
+   "Chidambaram",
+   "चिदंबरम",
+   "ಚಿದಂಬರಂ",
+   "This great temple honours Shiva as Nataraja, the lord of dance. One of its gateways is carved with 108 dance poses, and the roof of its inner hall is golden.",
+   "यह बड़ा मंदिर नृत्य के स्वामी नटराज के रूप में शिव का है। इसके एक गोपुरम पर नृत्य की 108 मुद्राएँ तराशी गई हैं, और भीतरी सभा की छत सुनहरी है।",
+   "ಈ ದೊಡ್ಡ ದೇವಾಲಯ ನೃತ್ಯದ ಒಡೆಯ ನಟರಾಜನದು. ಇಲ್ಲಿನ ಒಂದು ಗೋಪುರದಲ್ಲಿ ನೃತ್ಯದ 108 ಭಂಗಿಗಳನ್ನು ಕೆತ್ತಿದ್ದಾರೆ; ಒಳಗಿನ ಸಭೆಯ ಚಾವಣಿ ಬಂಗಾರದ್ದು."
+  ],
+  [
+   "🧵",
+   "Kanchipuram",
+   "कांचीपुरम",
+   "ಕಾಂಚೀಪುರಂ",
+   "People call it the city of a thousand temples. It is just as famous for silk saris, woven on handlooms with borders of golden thread.",
+   "लोग इसे हज़ार मंदिरों का शहर कहते हैं। यह हथकरघे पर बुनी सुनहरे किनारे वाली रेशमी साड़ियों के लिए भी उतना ही मशहूर है।",
+   "ಸಾವಿರ ದೇವಾಲಯಗಳ ಊರು ಎಂದು ಇದನ್ನು ಕರೆಯುತ್ತಾರೆ. ಕೈಮಗ್ಗದಲ್ಲಿ ನೇಯ್ದ ಜರಿ ಅಂಚಿನ ರೇಷ್ಮೆ ಸೀರೆಗಳಿಗೂ ಅಷ್ಟೇ ಹೆಸರುವಾಸಿ."
+  ],
+  [
+   "🗿",
+   "Mahabalipuram",
+   "महाबलीपुरम",
+   "ಮಹಾಬಲಿಪುರಂ",
+   "About 1,300 years ago Pallava kings had whole temples carved from rock here. There is also a huge rock wall full of carved elephants, people and animals.",
+   "लगभग 1,300 साल पहले पल्लव राजाओं ने यहाँ चट्टानों से पूरे के पूरे मंदिर तराशवाए। यहाँ एक विशाल चट्टान भी है, जिस पर हाथी, लोग और जानवर उकेरे गए हैं।",
+   "ಸುಮಾರು 1,300 ವರ್ಷಗಳ ಹಿಂದೆ ಪಲ್ಲವ ರಾಜರು ಇಲ್ಲಿ ಬಂಡೆಯಿಂದಲೇ ಇಡೀ ದೇವಾಲಯಗಳನ್ನು ಕೆತ್ತಿಸಿದರು. ಆನೆ, ಜನ, ಪ್ರಾಣಿಗಳನ್ನು ಕೆತ್ತಿದ ದೊಡ್ಡ ಬಂಡೆಯೂ ಇಲ್ಲಿದೆ."
+  ],
+  [
+   "🏖️",
+   "Chennai",
+   "चेन्नई",
+   "ಚೆನ್ನೈ",
+   "The state capital. Its sandy Marina Beach runs for kilometres along the Bay of Bengal, and in the evening families fly kites and eat hot sundal there.",
+   "राज्य की राजधानी। इसका रेतीला मरीना बीच बंगाल की खाड़ी के साथ किलोमीटरों तक जाता है, और शाम को परिवार वहाँ पतंग उड़ाते हैं और गरम सुंडल खाते हैं।",
+   "ರಾಜ್ಯದ ರಾಜಧಾನಿ. ಇಲ್ಲಿನ ಮರೀನಾ ಕಡಲತೀರ ಬಂಗಾಳಕೊಲ್ಲಿಯ ಉದ್ದಕ್ಕೂ ಹಲವು ಕಿಲೋಮೀಟರ್ ಹಬ್ಬಿದೆ. ಸಂಜೆ ಮನೆಮಂದಿ ಅಲ್ಲಿ ಗಾಳಿಪಟ ಹಾರಿಸುತ್ತಾರೆ, ಬಿಸಿ ಉಸಲಿ ತಿನ್ನುತ್ತಾರೆ."
+  ]
+ ],
+ "ploc": [
+  [
+   11.4102,
+   76.695
+  ],
+  [
+   10.2381,
+   77.4892
+  ],
+  [
+   9.9195,
+   78.1193
+  ],
+  [
+   8.078,
+   77.555
+  ],
+  [
+   9.2881,
+   79.3129
+  ],
+  [
+   10.073,
+   78.78
+  ],
+  [
+   10.8285,
+   78.6976
+  ],
+  [
+   10.7828,
+   79.1318
+  ],
+  [
+   11.3993,
+   79.6935
+  ],
+  [
+   12.8342,
+   79.7036
+  ],
+  [
+   12.6165,
+   80.1992
+  ],
+  [
+   13.05,
+   80.2824
+  ]
+ ],
+ "xtra": [
+  {
+   "ty": 100,
+   "la": 8.078,
+   "lo": 77.5545,
+   "n": [
+    "Glass bridge, Kanniyakumari",
+    "काँच का पुल, कन्याकुमारी",
+    "ಗಾಜಿನ ಸೇತುವೆ, ಕನ್ಯಾಕುಮಾರಿ"
+   ],
+   "f": [
+    "This was India's first glass bridge over the sea, opened in December 2024. It is 77 metres long and joins two rocks, with waves splashing under your feet.",
+    "यह समुद्र पर बना भारत का पहला काँच का पुल है, जो दिसंबर 2024 में खुला। 77 मीटर लंबा यह पुल दो चट्टानों को जोड़ता है, और पैरों के नीचे लहरें उछलती दिखती हैं।",
+    "ಸಮುದ್ರದ ಮೇಲೆ ಕಟ್ಟಿದ ಭಾರತದ ಮೊದಲ ಗಾಜಿನ ಸೇತುವೆ ಇದು; 2024ರ ಡಿಸೆಂಬರ್‌ನಲ್ಲಿ ತೆರೆಯಿತು. 77 ಮೀಟರ್ ಉದ್ದ, ಎರಡು ಬಂಡೆಗಳನ್ನು ಸೇರಿಸುತ್ತದೆ. ಕಾಲ ಕೆಳಗೇ ಅಲೆಗಳು ಚಿಮ್ಮುವುದು ಕಾಣುತ್ತದೆ."
+   ]
+  },
+  {
+   "ty": 101,
+   "la": 9.8631,
+   "lo": 78.1821,
+   "n": [
+    "Keeladi",
+    "कीलड़ी",
+    "ಕೀಳಡಿ"
+   ],
+   "f": [
+    "Near Madurai, diggers found a town more than 2,000 years old, with brick walls, ring wells, beads and pots scratched with old Tamil letters. A museum shows them.",
+    "मदुरै के पास खुदाई में 2,000 साल से भी पुराना नगर मिला, जिसमें ईंट की दीवारें, कुएँ, मनके और पुराने तमिल अक्षरों वाले बर्तन थे। ये सब एक संग्रहालय में रखे हैं।",
+    "ಮಧುರೈ ಹತ್ತಿರ ನೆಲ ಅಗೆದಾಗ 2,000 ವರ್ಷಕ್ಕೂ ಹಳೆಯ ಊರು ಸಿಕ್ಕಿತು: ಇಟ್ಟಿಗೆ ಗೋಡೆ, ಬಾವಿ, ಮಣಿ, ಹಳೆಯ ತಮಿಳು ಅಕ್ಷರ ಕೊರೆದ ಮಡಕೆಗಳು. ಎಲ್ಲವೂ ಇಲ್ಲಿನ ವಸ್ತುಸಂಗ್ರಹಾಲಯದಲ್ಲಿವೆ."
+   ]
+  },
+  {
+   "ty": 102,
+   "la": 12.5456,
+   "lo": 79.8558,
+   "n": [
+    "Vedanthangal",
+    "वेडंतांगल",
+    "ವೇಡಂತಾಂಗಲ್"
+   ],
+   "f": [
+    "One of India's oldest bird sanctuaries. For over 200 years villagers have guarded the birds, because their droppings make the lake water good for the fields.",
+    "भारत के सबसे पुराने पक्षी अभयारण्यों में से एक। गाँव वाले 200 से ज़्यादा सालों से पक्षियों की रखवाली करते हैं, क्योंकि उनकी बीट से झील का पानी खेतों के लिए बढ़िया बन जाता है।",
+    "ಭಾರತದ ಅತಿ ಹಳೆಯ ಪಕ್ಷಿಧಾಮಗಳಲ್ಲಿ ಒಂದು. ಹಳ್ಳಿಯವರು 200ಕ್ಕೂ ಹೆಚ್ಚು ವರ್ಷದಿಂದ ಹಕ್ಕಿಗಳನ್ನು ಕಾಯುತ್ತಿದ್ದಾರೆ; ಅವುಗಳ ಹಿಕ್ಕೆ ಬಿದ್ದ ಕೆರೆಯ ನೀರು ಹೊಲಗಳಿಗೆ ಒಳ್ಳೆಯ ಗೊಬ್ಬರ."
+   ]
+  },
+  {
+   "ty": 103,
+   "la": 8.25,
+   "lo": 77.53,
+   "n": [
+    "Muppandal",
+    "मुप्पंदल",
+    "ಮುಪ್ಪಂದಲ್"
+   ],
+   "f": [
+    "Strong wind rushes through a gap in the hills here. So hundreds of tall wind turbines stand in the fields and turn the wind into electricity.",
+    "यहाँ पहाड़ियों के बीच के रास्ते से तेज़ हवा बहती है। इसलिए खेतों में सैकड़ों ऊँची पवन चक्कियाँ खड़ी हैं, जो हवा से बिजली बनाती हैं।",
+    "ಇಲ್ಲಿ ಬೆಟ್ಟಗಳ ಸಂದಿನಿಂದ ಜೋರಾಗಿ ಗಾಳಿ ನುಗ್ಗುತ್ತದೆ. ಅದಕ್ಕೇ ಹೊಲಗಳಲ್ಲಿ ನೂರಾರು ಎತ್ತರದ ಗಾಳಿಯಂತ್ರಗಳಿವೆ; ಅವು ಗಾಳಿಯಿಂದ ವಿದ್ಯುತ್ ಮಾಡುತ್ತವೆ."
+   ]
+  },
+  {
+   "ty": 104,
+   "la": 11.2063,
+   "lo": 79.4486,
+   "n": [
+    "Gangaikonda Cholapuram",
+    "गंगैकोंड चोलपुरम",
+    "ಗಂಗೈಕೊಂಡ ಚೋಳಪುರಂ"
+   ],
+   "f": [
+    "Rajendra Chola, son of the king who built the Big Temple, made his own capital and a great temple here about 1,000 years ago. It is a World Heritage temple.",
+    "बड़ा मंदिर बनवाने वाले राजा के बेटे राजेंद्र चोल ने लगभग 1,000 साल पहले यहाँ अपनी राजधानी और एक भव्य मंदिर बनवाया। यह विश्व धरोहर मंदिर है।",
+    "ತಂಜಾವೂರಿನ ದೊಡ್ಡ ದೇವಾಲಯ ಕಟ್ಟಿಸಿದ ರಾಜನ ಮಗ ರಾಜೇಂದ್ರ ಚೋಳ ಸುಮಾರು 1,000 ವರ್ಷಗಳ ಹಿಂದೆ ಇಲ್ಲಿ ತಮ್ಮ ರಾಜಧಾನಿ, ಭವ್ಯ ದೇವಾಲಯ ಕಟ್ಟಿಸಿದರು. ಇದೂ ವಿಶ್ವ ಪರಂಪರೆಯ ದೇವಾಲಯ."
+   ]
+  },
+  {
+   "ty": 105,
+   "la": 11.6,
+   "lo": 76.95,
+   "n": [
+    "Nilgiri Biosphere",
+    "नीलगिरि जीवमंडल",
+    "ನೀಲಗಿರಿ ಜೀವಗೋಳ"
+   ],
+   "f": [
+    "Started in 1986, this was India's first biosphere reserve. Its forests spread into Karnataka and Kerala and are home to elephants, tigers and the Nilgiri tahr.",
+    "1986 में बना यह भारत का पहला जीवमंडल आरक्षित क्षेत्र था। इसके जंगल कर्नाटक और केरल तक फैले हैं, जिनमें हाथी, बाघ और नीलगिरि तहर रहते हैं।",
+    "1986ರಲ್ಲಿ ಶುರುವಾದ ಇದು ಭಾರತದ ಮೊದಲ ಜೀವಗೋಳ ಮೀಸಲು ಪ್ರದೇಶ. ಇದರ ಕಾಡು ಕರ್ನಾಟಕ, ಕೇರಳಕ್ಕೂ ಹಬ್ಬಿದೆ; ಆನೆ, ಹುಲಿ, ವರಯಾಡು ಎಲ್ಲಾ ಇಲ್ಲಿವೆ."
+   ]
+  }
+ ],
+ "visit": "https://www.tamilnadutourism.tn.gov.in",
+ "spec": [
+  [
+   0,
+   9.9195,
+   78.1193
+  ],
+  [
+   1,
+   10.787,
+   79.137
+  ],
+  [
+   2,
+   11.3993,
+   79.6935
+  ],
+  [
+   3,
+   10.45,
+   78.9
+  ],
+  [
+   4,
+   13.033,
+   80.268
+  ],
+  [
+   5,
+   8.76,
+   78.08
+  ],
+  [
+   6,
+   11.35,
+   76.8
+  ],
+  [
+   7,
+   10.75,
+   79.1
+  ],
+  [
+   8,
+   12.8342,
+   79.7036
+  ],
+  [
+   9,
+   10.81,
+   79.17
+  ],
+  [
+   10,
+   10.96,
+   79.38
+  ],
+  [
+   11,
+   9.95,
+   78.07
+  ]
+ ],
+ "peek": {
+  "en": "A painting made with real gold, a doll that never falls down, and a little blue train that climbs with teeth",
+  "hi": "असली सोने से बना चित्र, कभी न गिरने वाली गुड़िया, और दाँतों के सहारे पहाड़ चढ़ती छोटी नीली रेल",
+  "kn": "ನಿಜವಾದ ಚಿನ್ನದಿಂದ ಮಾಡಿದ ಚಿತ್ರ, ಎಂದೂ ಬೀಳದ ಬೊಂಬೆ, ಹಲ್ಲಿನ ಚಕ್ರದಲ್ಲಿ ಬೆಟ್ಟ ಹತ್ತುವ ಪುಟ್ಟ ನೀಲಿ ರೈಲು"
+ },
+ "mapcol": "#9a3412",
+ "landc": [
+  "#f6e7bd",
+  "#dcc98a"
+ ],
+ "rland": [
+  "#8fd3f0",
+  "#fdf1d2",
+  "#8fb86a",
+  "#c79a58",
+  "palm"
+ ],
+ "colpal": [
+  "#b91c1c",
+  "#15803d",
+  "#1d4ed8",
+  "#d4a017",
+  "#f59e0b",
+  "#7c2d12",
+  "#ec4899",
+  "#0e7490",
+  "#facc15",
+  "#222",
+  "#f5deb3",
+  "#ffffff"
+ ],
+ "ground": {
+  "g": [
+   "#35743a",
+   "#74a852",
+   "#bcd584"
+  ],
+  "soil": "#c9744a",
+  "f": [
+   "#9ccf5e",
+   "#e6cf62",
+   "#7dbb56",
+   "#d9a05a"
+  ],
+  "trees": "palm palm broad",
+  "hill": "#6f9a7c",
+  "wall": [
+   "#f6e2b8",
+   "#f2b66d",
+   "#a9d3d8"
+  ],
+  "roof": [
+   "#b5532f",
+   "#8c4a2c"
+  ],
+  "kind": "plain"
+ },
+ "fact": [
+  [
+   "A gopuram is the tall gateway tower of a South Indian temple. It grows narrower as it rises and is covered with painted figures of people, animals and stories.",
+   "गोपुरम दक्षिण भारतीय मंदिर के दरवाज़े पर बनी ऊँची मीनार है। ऊपर जाते-जाते यह पतली होती जाती है और लोगों, जानवरों और कहानियों की रंगीन मूर्तियों से ढकी होती है।",
+   "ದಕ್ಷಿಣ ಭಾರತದ ದೇವಾಲಯಗಳ ಬಾಗಿಲ ಮೇಲಿರುವ ಎತ್ತರದ ಕಟ್ಟಡವೇ ಗೋಪುರ. ಮೇಲೆ ಹೋದಂತೆ ಕಿರಿದಾಗುತ್ತದೆ; ಜನ, ಪ್ರಾಣಿ, ಕಥೆಗಳ ಬಣ್ಣದ ಶಿಲ್ಪಗಳಿಂದ ತುಂಬಿರುತ್ತದೆ."
+  ],
+  [
+   "First the artist builds up parts of the picture with chalk paste. Then real gold foil is pressed on top and glass stones are set in, so it glows even by lamplight.",
+   "पहले कलाकार चाक के लेप से चित्र के कुछ हिस्से उभारते हैं। फिर उन पर असली सोने की पन्नी दबाते हैं और काँच के नग जड़ते हैं, इसलिए यह दीये की रोशनी में भी दमकता है।",
+   "ಮೊದಲು ಸುಣ್ಣದ ಪುಡಿಯ ಮಿಶ್ರಣದಿಂದ ಚಿತ್ರದ ಕೆಲವು ಭಾಗಗಳನ್ನು ಉಬ್ಬಿಸುತ್ತಾರೆ. ಅದರ ಮೇಲೆ ನಿಜವಾದ ಚಿನ್ನದ ಹಾಳೆ ಒತ್ತಿ, ಗಾಜಿನ ಹರಳು ಕೂರಿಸುತ್ತಾರೆ. ಹಣತೆಯ ಬೆಳಕಿನಲ್ಲೂ ಅದು ಹೊಳೆಯುತ್ತದೆ."
+  ],
+  [
+   "Bharatanatyam is the classical dance of Tamil Nadu. Dancers tell whole stories with their eyes, their faces and hand signs called mudras.",
+   "भरतनाट्यम तमिलनाडु का शास्त्रीय नृत्य है। नर्तक अपनी आँखों, चेहरे और मुद्रा कहलाने वाले हाथ के इशारों से पूरी कहानी सुना देते हैं।",
+   "ಭರತನಾಟ್ಯ ತಮಿಳುನಾಡಿನ ಶಾಸ್ತ್ರೀಯ ನೃತ್ಯ. ಕಣ್ಣು, ಮುಖಭಾವ ಮತ್ತು ಮುದ್ರೆ ಎಂಬ ಕೈಸನ್ನೆಗಳಿಂದಲೇ ನರ್ತಕರು ಇಡೀ ಕಥೆ ಹೇಳುತ್ತಾರೆ."
+  ],
+  [
+   "At the Pongal harvest festival in January, new rice is cooked with milk and jaggery until it boils over the pot. That means a year of plenty.",
+   "जनवरी में पोंगल की फ़सल के त्योहार पर नए चावल को दूध और गुड़ के साथ तब तक पकाते हैं जब तक वह हाँडी से उफन न जाए। यह भरे-पूरे साल का शगुन है।",
+   "ಜನವರಿಯ ಪೊಂಗಲ್ ಸುಗ್ಗಿ ಹಬ್ಬದಲ್ಲಿ ಹೊಸ ಅಕ್ಕಿಗೆ ಹಾಲು, ಬೆಲ್ಲ ಹಾಕಿ ಮಡಕೆಯಿಂದ ಉಕ್ಕುವವರೆಗೆ ಬೇಯಿಸುತ್ತಾರೆ. ಉಕ್ಕಿದರೆ ವರ್ಷವಿಡೀ ಸಮೃದ್ಧಿ ಎಂಬ ನಂಬಿಕೆ."
+  ],
+  [
+   "Every morning many families draw a kolam at the door with rice flour. Ants and birds eat the flour, so the drawing feeds small creatures too.",
+   "हर सुबह कई परिवार दरवाज़े पर चावल के आटे से कोलम बनाते हैं। चींटियाँ और चिड़ियाँ वह आटा खाती हैं, इसलिए यह चित्र छोटे जीवों का पेट भी भरता है।",
+   "ಪ್ರತಿದಿನ ಬೆಳಿಗ್ಗೆ ಬಾಗಿಲ ಮುಂದೆ ಅಕ್ಕಿಹಿಟ್ಟಿನಿಂದ ಎಳೆ ರಂಗೋಲಿ ಹಾಕುತ್ತಾರೆ; ತಮಿಳಿನಲ್ಲಿ ಇದಕ್ಕೆ ಕೋಲಂ ಎಂದು ಹೆಸರು. ಆ ಹಿಟ್ಟನ್ನು ಇರುವೆ, ಹಕ್ಕಿಗಳು ತಿನ್ನುತ್ತವೆ."
+  ],
+  [
+   "The palmyra is Tamil Nadu's state tree. Long ago books were written on its leaves, and its cool, jelly-like nungu fruit is a summer treat.",
+   "ताड़ तमिलनाडु का राज्य वृक्ष है। बहुत पहले इसके पत्तों पर किताबें लिखी जाती थीं, और इसका ठंडा, जेली जैसा नुंगु फल गर्मियों में सबको भाता है।",
+   "ತಾಳೆ ತಮಿಳುನಾಡಿನ ರಾಜ್ಯ ಮರ. ಹಿಂದೆ ಇದರ ಗರಿಗಳ ಮೇಲೆ ಪುಸ್ತಕ ಬರೆಯುತ್ತಿದ್ದರು. ಇದರ ತಂಪಾದ, ಮೆತ್ತನೆಯ ತಾಟಿನುಂಗು ಬೇಸಿಗೆಗೆ ಬಲು ಹಿತ."
+  ],
+  [
+   "This little train crosses 250 bridges on its way up. Going uphill to Ooty takes almost five hours, and nobody minds.",
+   "यह छोटी रेल ऊपर जाते हुए 250 पुल पार करती है। ऊटी तक चढ़ने में लगभग पाँच घंटे लगते हैं, और किसी को जल्दी नहीं होती।",
+   "ಈ ಪುಟಾಣಿ ರೈಲು ಮೇಲೆ ಹೋಗುವಾಗ 250 ಸೇತುವೆ ದಾಟುತ್ತದೆ. ಊಟಿಗೆ ಏರಲು ಸುಮಾರು ಐದು ಗಂಟೆ ಬೇಕು; ಆದರೂ ಯಾರಿಗೂ ಬೇಸರವಿಲ್ಲ."
+  ],
+  [
+   "The Thanjavur veena can be carved from one single block of jackfruit wood. It has seven strings, and its neck often ends in a dragon's head.",
+   "तंजावुर की वीणा कटहल की लकड़ी के एक ही टुकड़े से भी तराशी जाती है। इसमें सात तार होते हैं, और इसका सिरा अक्सर यालि नाम के जीव के मुँह जैसा होता है।",
+   "ತಂಜಾವೂರು ವೀಣೆಯನ್ನು ಹಲಸಿನ ಮರದ ಒಂದೇ ತುಂಡಿನಿಂದಲೂ ಕೆತ್ತುತ್ತಾರೆ. ಇದಕ್ಕೆ ಏಳು ತಂತಿಗಳು; ತುದಿಯಲ್ಲಿ ಹೆಚ್ಚಾಗಿ ಯಾಳಿಯ ತಲೆ ಕೆತ್ತಿರುತ್ತಾರೆ."
+  ],
+  [
+   "Kanchipuram saris use thick silk and shining zari thread. The border is often woven apart and then joined so firmly that it does not come off.",
+   "कांचीपुरम साड़ियाँ मोटे रेशम और चमकते ज़री के धागे से बुनी जाती हैं। किनारा अक्सर अलग बुनकर इतनी मज़बूती से जोड़ते हैं कि वह अलग नहीं होता।",
+   "ಕಂಚಿ ಸೀರೆಗೆ ದಪ್ಪ ರೇಷ್ಮೆ, ಹೊಳೆಯುವ ಜರಿ ಎಳೆ ಬಳಸುತ್ತಾರೆ. ಅಂಚನ್ನು ಬೇರೆಯಾಗಿ ನೇಯ್ದು ಎಂದೂ ಬಿಡದಷ್ಟು ಗಟ್ಟಿಯಾಗಿ ಜೋಡಿಸುತ್ತಾರೆ."
+  ],
+  [
+   "This Thanjavur doll has a heavy, round bottom, so it never falls over. Touch it and it nods and sways for a long time.",
+   "तंजावुर की इस गुड़िया का तला भारी और गोल होता है, इसलिए यह कभी नहीं गिरती। छू दो तो देर तक सिर हिलाती और झूमती रहती है।",
+   "ತಂಜಾವೂರಿನ ಈ ಬೊಂಬೆಯ ತಳ ಭಾರ, ದುಂಡಗೆ; ಅದಕ್ಕೇ ಅದು ಎಂದೂ ಬೀಳುವುದಿಲ್ಲ. ಮುಟ್ಟಿದರೆ ಸಾಕು, ಬಹಳ ಹೊತ್ತು ತಲೆ ಆಡಿಸುತ್ತಾ ತೂಗುತ್ತಿರುತ್ತದೆ."
+  ],
+  [
+   "Strong coffee drips slowly through a metal filter and is mixed with hot milk. It is poured from up high between a tumbler and a dabara to make foam.",
+   "गाढ़ी कॉफ़ी धातु के फ़िल्टर से धीरे-धीरे टपकती है और गरम दूध में मिलाई जाती है। झाग के लिए इसे गिलास और डबरा के बीच ऊँचाई से उड़ेलते हैं।",
+   "ಫಿಲ್ಟರಿನಿಂದ ನಿಧಾನವಾಗಿ ಇಳಿದ ಗಟ್ಟಿ ಡಿಕಾಕ್ಷನ್‌ಗೆ ಬಿಸಿ ಹಾಲು ಬೆರೆಸುತ್ತಾರೆ. ಲೋಟದಿಂದ ಡಬರಿಗೆ ಎತ್ತರದಿಂದ ಹೊಯ್ದರೆ ನೊರೆ ನೊರೆ ಕಾಫಿ ಸಿದ್ಧ."
+  ],
+  [
+   "Madurai jasmine is loved for its strong, sweet smell and has its own GI tag. People wear strings of it in their hair.",
+   "मदुरै की चमेली अपनी तेज़ मीठी ख़ुशबू के लिए प्यारी है और इसका अपना जीआई टैग है। लोग इसके गजरे बालों में लगाते हैं।",
+   "ಮಧುರೈ ಮಲ್ಲಿಗೆಯ ಘಮಘಮ ಪರಿಮಳ ಎಲ್ಲರಿಗೂ ಅಚ್ಚುಮೆಚ್ಚು; ಇದಕ್ಕೆ ತನ್ನದೇ ಜಿಐ ಗುರುತಿದೆ. ಇದರ ದಂಡೆ ಕಟ್ಟಿ ಜಡೆಗೆ ಮುಡಿಯುತ್ತಾರೆ."
+  ],
+  [
+   "On festival days a huge wooden chariot rolls through the streets. Hundreds of people pull it together with thick ropes.",
+   "उत्सव के दिनों में लकड़ी का विशाल रथ गलियों से गुज़रता है। सैकड़ों लोग मिलकर उसे मोटी रस्सियों से खींचते हैं।",
+   "ಜಾತ್ರೆಯ ದಿನ ದೊಡ್ಡ ಮರದ ರಥ ಬೀದಿಗಳಲ್ಲಿ ಸಾಗುತ್ತದೆ. ನೂರಾರು ಜನ ಸೇರಿ ದಪ್ಪ ಹಗ್ಗ ಹಿಡಿದು ಎಳೆಯುತ್ತಾರೆ."
+  ],
+  [
+   "A glass painting is done backwards! The artist paints on the back of the glass, outlines first and background last.",
+   "काँच का चित्र उलटे क्रम से बनता है! कलाकार काँच के पीछे रंग भरते हैं, पहले रेखाएँ और सबसे आख़िर में पीछे का रंग।",
+   "ಗಾಜಿನ ಚಿತ್ರವನ್ನು ಹಿಂದುಮುಂದಾಗಿ ಬಿಡಿಸುತ್ತಾರೆ! ಗಾಜಿನ ಹಿಂಭಾಗದಲ್ಲಿ ಮೊದಲು ಗೆರೆ ಎಳೆದು, ಎಲ್ಲಕ್ಕಿಂತ ಕೊನೆಗೆ ಹಿನ್ನೆಲೆಯ ಬಣ್ಣ ಬಳಿಯುತ್ತಾರೆ."
+  ],
+  [
+   "Kuchipudi comes from next door, from Andhra Pradesh. Its dancers sometimes dance standing on the rim of a brass plate!",
+   "कुचिपुड़ी पड़ोस के आंध्र प्रदेश का नृत्य है। इसके नर्तक कभी-कभी पीतल की थाली के किनारे पर खड़े होकर नाचते हैं!",
+   "ಕೂಚಿಪುಡಿ ಪಕ್ಕದ ಆಂಧ್ರಪ್ರದೇಶದ ನೃತ್ಯ. ನರ್ತಕರು ಕೆಲವು ಸಲ ಹಿತ್ತಾಳೆ ತಟ್ಟೆಯ ಅಂಚಿನ ಮೇಲೆ ನಿಂತು ಕುಣಿಯುತ್ತಾರೆ!"
+  ],
+  [
+   "Water stays cool in a clay pot even on hot days. A little of it seeps out through the clay and dries, and that cools the rest.",
+   "मिट्टी के घड़े में पानी गरमी में भी ठंडा रहता है। थोड़ा पानी मिट्टी से रिसकर सूखता है, और इसी से बाक़ी पानी ठंडा होता है।",
+   "ಮಣ್ಣಿನ ಕೊಡದ ನೀರು ಬೇಸಿಗೆಯಲ್ಲೂ ತಣ್ಣಗಿರುತ್ತದೆ. ಸ್ವಲ್ಪ ನೀರು ಮಣ್ಣಿನಿಂದ ಜಿನುಗಿ ಆರುತ್ತದೆ; ಅದರಿಂದಲೇ ಉಳಿದ ನೀರು ತಂಪಾಗುತ್ತದೆ."
+  ],
+  [
+   "In the cool month of Margazhi, streets turn into picture books. Families fill big kolams with coloured powder, one brighter than the next.",
+   "मार्गळि के ठंडे महीने में गलियाँ चित्रों की किताब बन जाती हैं। परिवार बड़े कोलम में रंग भरते हैं, एक से बढ़कर एक।",
+   "ಮಾರ್ಗಳಿ ಎಂಬ ಚಳಿಯ ತಿಂಗಳಲ್ಲಿ ಬೀದಿಗಳೇ ಚಿತ್ರಪುಸ್ತಕ. ಮನೆ ಮನೆಯ ಮುಂದೆ ದೊಡ್ಡ ರಂಗೋಲಿಗೆ ಬಣ್ಣ ತುಂಬುತ್ತಾರೆ, ಒಂದಕ್ಕಿಂತ ಒಂದು ಚೆಂದ."
+  ],
+  [
+   "Every part of the banana plant is useful: the fruit, the flower cooked as a vegetable, and the big leaves that become dinner plates.",
+   "केले के पौधे का हर हिस्सा काम आता है: फल, सब्ज़ी बनने वाला फूल, और थाली बनने वाले बड़े पत्ते।",
+   "ಬಾಳೆ ಗಿಡದ ಎಲ್ಲವೂ ಉಪಯೋಗಕ್ಕೆ ಬರುತ್ತದೆ: ಹಣ್ಣು, ಪಲ್ಯಕ್ಕೆ ಬಾಳೆಹೂವು, ಊಟಕ್ಕೆ ತಟ್ಟೆಯಾಗುವ ದೊಡ್ಡ ಎಲೆ."
+  ],
+  [
+   "On Mattu Pongal farmers thank their cattle. They wash the bulls, paint their horns in bright colours and give them sweet rice.",
+   "मट्टु पोंगल पर किसान अपने मवेशियों को धन्यवाद देते हैं। वे बैलों को नहलाते हैं, सींग चटक रंगों से रँगते हैं और मीठे चावल खिलाते हैं।",
+   "ಮಾಟ್ಟು ಪೊಂಗಲ್ ದಿನ ರೈತರು ಎತ್ತು, ಹಸುಗಳಿಗೆ ಧನ್ಯವಾದ ಹೇಳುತ್ತಾರೆ. ಅವುಗಳ ಮೈ ತೊಳೆದು, ಕೊಂಬಿಗೆ ಬಣ್ಣ ಬಳಿದು, ಸಿಹಿ ಪೊಂಗಲ್ ತಿನ್ನಿಸುತ್ತಾರೆ."
+  ],
+  [
+   "The violin came from Europe about 200 years ago. Carnatic players sit cross-legged and rest it between the chest and the foot.",
+   "वायलिन लगभग 200 साल पहले यूरोप से आया। कर्नाटक संगीत के कलाकार पालथी मारकर इसे सीने और पैर के बीच टिकाकर बजाते हैं।",
+   "ಪಿಟೀಲು ಸುಮಾರು 200 ವರ್ಷಗಳ ಹಿಂದೆ ಯುರೋಪಿನಿಂದ ಬಂತು. ಕರ್ನಾಟಕ ಸಂಗೀತಗಾರರು ಚಕ್ಕಳಮಕ್ಕಳ ಕೂತು, ಅದನ್ನು ಎದೆ ಮತ್ತು ಪಾದದ ನಡುವೆ ಆನಿಸಿಕೊಂಡು ನುಡಿಸುತ್ತಾರೆ."
+  ],
+  [
+   "Chettinad cotton saris have bold checks and stripes in strong colours. They are light and cool in hot weather.",
+   "चेट्टिनाड की सूती साड़ियों में चटक रंगों के बड़े चौखाने और धारियाँ होती हैं। गरमी में ये हल्की और ठंडी रहती हैं।",
+   "ಚೆಟ್ಟಿನಾಡ್ ಹತ್ತಿ ಸೀರೆಗಳಲ್ಲಿ ಗಾಢ ಬಣ್ಣದ ದೊಡ್ಡ ಚೌಕಳಿ, ಪಟ್ಟೆಗಳಿರುತ್ತವೆ. ಬಿಸಿಲಿಗೆ ಉಡಲು ಹಗುರ, ತಂಪು."
+  ],
+  [
+   "Marapachi dolls are a wooden pair, a man and a woman. Families dress them up and give them the first place in the Navaratri doll show.",
+   "मरप्पाची गुड़ियाँ लकड़ी का एक जोड़ा होती हैं, एक पुरुष और एक स्त्री। नवरात्रि की गुड़ियों की सजावट में इन्हें सजाकर सबसे पहले रखते हैं।",
+   "ಮರಪಾಚಿ ಎಂದರೆ ಗಂಡು ಹೆಣ್ಣಿನ ಮರದ ಬೊಂಬೆ ಜೋಡಿ; ನಮ್ಮಲ್ಲಿ ಪಟ್ಟದ ಬೊಂಬೆ ಎನ್ನುತ್ತಾರೆ. ನವರಾತ್ರಿಯಲ್ಲಿ ಇವಕ್ಕೆ ಬಟ್ಟೆ ಉಡಿಸಿ ಮೊದಲ ಸ್ಥಾನ ಕೊಡುತ್ತಾರೆ."
+  ],
+  [
+   "The coffee filter is two metal cups, one on top of the other. Hot water goes through the coffee powder above and drips below, drop by drop.",
+   "कॉफ़ी का फ़िल्टर धातु के दो डिब्बे हैं, एक के ऊपर एक। गरम पानी ऊपर के कॉफ़ी पाउडर से होकर बूँद-बूँद नीचे टपकता है।",
+   "ಕಾಫಿ ಫಿಲ್ಟರ್ ಎಂದರೆ ಒಂದರ ಮೇಲೊಂದು ಕೂರುವ ಎರಡು ಪಾತ್ರೆ. ಮೇಲಿನ ಕಾಫಿಪುಡಿಗೆ ಬಿಸಿನೀರು ಹಾಕಿದರೆ ಡಿಕಾಕ್ಷನ್ ಹನಿ ಹನಿಯಾಗಿ ಕೆಳಗೆ ಇಳಿಯುತ್ತದೆ."
+  ],
+  [
+   "Bright orange kanakambaram flowers have almost no smell, so they are strung together with jasmine. One gives colour, the other perfume.",
+   "चटक नारंगी कनकाम्बरम में ख़ुशबू लगभग नहीं होती, इसलिए इसे चमेली के साथ पिरोते हैं। एक रंग देता है, दूसरी महक।",
+   "ಕಿತ್ತಳೆ ಬಣ್ಣದ ಕನಕಾಂಬರಕ್ಕೆ ಪರಿಮಳ ಇಲ್ಲವೆಂದೇ ಹೇಳಬೇಕು; ಅದಕ್ಕೇ ಮಲ್ಲಿಗೆಯ ಜೊತೆ ಕಟ್ಟುತ್ತಾರೆ. ಒಂದು ಬಣ್ಣ ಕೊಡುತ್ತದೆ, ಇನ್ನೊಂದು ಪರಿಮಳ."
+  ],
+  [
+   "The Shore Temple has stood beside the waves for about 1,300 years. It is one of the oldest temples in South India built of stone blocks.",
+   "तटीय मंदिर लगभग 1,300 सालों से लहरों के किनारे खड़ा है। यह पत्थर की शिलाओं से बने दक्षिण भारत के सबसे पुराने मंदिरों में से एक है।",
+   "ಈ ದೇವಾಲಯ ಸುಮಾರು 1,300 ವರ್ಷಗಳಿಂದ ಅಲೆಗಳ ಪಕ್ಕದಲ್ಲೇ ನಿಂತಿದೆ. ಕಲ್ಲಿನ ದಿಮ್ಮಿ ಜೋಡಿಸಿ ಕಟ್ಟಿದ ದಕ್ಷಿಣ ಭಾರತದ ಅತಿ ಹಳೆಯ ದೇವಾಲಯಗಳಲ್ಲಿ ಇದೂ ಒಂದು."
+  ],
+  [
+   "Athangudi tiles are made one by one on a sheet of glass, with local sand, cement and colour. The glass leaves them smooth and shiny.",
+   "अत्तंगुडी की टाइलें काँच की पट्टी पर एक-एक करके बनती हैं, वहीं की रेत, सीमेंट और रंग से। काँच के कारण ये चिकनी और चमकदार निकलती हैं।",
+   "ಅತ್ತಂಗುಡಿ ಬಿಲ್ಲೆಗಳನ್ನು ಗಾಜಿನ ಮೇಲೆ ಒಂದೊಂದಾಗಿ ಕೈಯಲ್ಲೇ ಮಾಡುತ್ತಾರೆ; ಅಲ್ಲಿನದೇ ಮರಳು, ಸಿಮೆಂಟು, ಬಣ್ಣ ಸಾಕು. ಗಾಜಿನಿಂದಾಗಿ ನುಣುಪು, ಹೊಳಪು ಬರುತ್ತದೆ."
+  ],
+  [
+   "At Mahabalipuram five temples shaped like chariots were cut out of solid rock. A life-size stone elephant stands beside them.",
+   "महाबलीपुरम में ठोस चट्टान काटकर रथ के आकार के पाँच मंदिर बनाए गए। पास में असली हाथी जितना बड़ा पत्थर का हाथी खड़ा है।",
+   "ಮಹಾಬಲಿಪುರಂನಲ್ಲಿ ರಥದ ಆಕಾರದ ಐದು ದೇವಾಲಯಗಳನ್ನು ಬಂಡೆಯಿಂದಲೇ ಕಡಿದಿದ್ದಾರೆ. ಪಕ್ಕದಲ್ಲಿ ನಿಜವಾದ ಆನೆಯಷ್ಟೇ ದೊಡ್ಡ ಕಲ್ಲಿನ ಆನೆ ನಿಂತಿದೆ."
+  ],
+  [
+   "The huge granite cap near the top of the Big Temple's tower is said to weigh about 80 tons. How did they lift it 1,000 years ago?",
+   "बड़े मंदिर के शिखर पर रखे ग्रेनाइट के विशाल गुंबद का वज़न लगभग 80 टन बताते हैं। 1,000 साल पहले उसे ऊपर कैसे चढ़ाया होगा?",
+   "ಬೃಹದೀಶ್ವರ ದೇವಾಲಯದ ಗೋಪುರದ ತುದಿಯ ದೊಡ್ಡ ಗ್ರಾನೈಟ್ ಶಿಖರ ಸುಮಾರು 80 ಟನ್ ತೂಕ ಎನ್ನುತ್ತಾರೆ. 1,000 ವರ್ಷಗಳ ಹಿಂದೆ ಅದನ್ನು ಹೇಗೆ ಮೇಲೆ ಏರಿಸಿದರೋ?"
+  ],
+  [
+   "Swami Vivekananda is said to have swum to this rock in 1892 and sat there in deep thought. The memorial on it opened in 1970.",
+   "कहते हैं कि स्वामी विवेकानंद 1892 में तैरकर इस चट्टान पर पहुँचे और यहाँ ध्यान किया। इस पर बना स्मारक 1970 में खुला।",
+   "ಸ್ವಾಮಿ ವಿವೇಕಾನಂದರು 1892ರಲ್ಲಿ ಈಜಿಕೊಂಡು ಈ ಬಂಡೆಗೆ ಬಂದು ಧ್ಯಾನ ಮಾಡಿದರು ಎನ್ನುತ್ತಾರೆ. ಇದರ ಮೇಲಿನ ಸ್ಮಾರಕ 1970ರಲ್ಲಿ ತೆರೆಯಿತು."
+  ],
+  [
+   "The white church of Velankanni stands close to the sea. People of many faiths come to its big festival, from 29 August to 8 September.",
+   "वेलंकन्नी का सफ़ेद गिरजाघर समुद्र के पास है। 29 अगस्त से 8 सितंबर तक के इसके बड़े उत्सव में कई धर्मों के लोग आते हैं।",
+   "ವೇಲಂಕಣಿಯ ಬಿಳಿ ಚರ್ಚ್ ಸಮುದ್ರದ ಹತ್ತಿರವೇ ಇದೆ. ಆಗಸ್ಟ್ 29ರಿಂದ ಸೆಪ್ಟೆಂಬರ್ 8ರವರೆಗಿನ ದೊಡ್ಡ ಹಬ್ಬಕ್ಕೆ ಬೇರೆ ಬೇರೆ ಧರ್ಮದ ಜನ ಬರುತ್ತಾರೆ."
+  ],
+  [
+   "The middle of the new Pamban Bridge goes straight up like a lift, and ships sail under it. It is India's first sea bridge of this kind.",
+   "नए पम्बन पुल का बीच का हिस्सा लिफ़्ट की तरह सीधा ऊपर जाता है और जहाज़ नीचे से निकल जाते हैं। यह भारत का अपनी तरह का पहला समुद्री पुल है।",
+   "ಹೊಸ ಪಾಂಬನ್ ಸೇತುವೆಯ ನಡುಭಾಗ ಲಿಫ್ಟಿನಂತೆ ನೇರವಾಗಿ ಮೇಲೆ ಹೋಗುತ್ತದೆ; ಹಡಗು ಕೆಳಗಿನಿಂದ ಸಾಗುತ್ತದೆ. ಭಾರತದಲ್ಲಿ ಇಂಥ ಮೊದಲ ಕಡಲ ಸೇತುವೆ ಇದು."
+  ],
+  [
+   "The Nilgiri tahr, a sturdy wild mountain goat, is the state animal. Tamil Nadu keeps 7 October as Nilgiri Tahr Day.",
+   "गठीली पहाड़ी बकरी जैसा नीलगिरि तहर तमिलनाडु का राज्य पशु है। यहाँ 7 अक्टूबर को नीलगिरि तहर दिवस मनाते हैं।",
+   "ವರಯಾಡು ಎಂದರೆ ನೀಲಗಿರಿ ಬೆಟ್ಟದ ಕಾಡು ಆಡು; ಇದು ತಮಿಳುನಾಡಿನ ರಾಜ್ಯ ಪ್ರಾಣಿ. ಅಕ್ಟೋಬರ್ 7 ಇಲ್ಲಿ ವರಯಾಡು ದಿನ."
+  ],
+  [
+   "The emerald dove is the state bird. It has shiny green wings and walks quietly on the forest floor looking for seeds.",
+   "पन्ना कबूतर राज्य पक्षी है। इसके पंख चमकीले हरे होते हैं और यह जंगल की ज़मीन पर चुपचाप दाने ढूँढता चलता है।",
+   "ಪಚ್ಚೆ ಪಾರಿವಾಳ ರಾಜ್ಯ ಪಕ್ಷಿ. ಇದರ ರೆಕ್ಕೆ ಹೊಳೆಯುವ ಹಸಿರು; ಕಾಡಿನ ನೆಲದಲ್ಲಿ ಸದ್ದಿಲ್ಲದೆ ನಡೆಯುತ್ತಾ ಕಾಳು ಹುಡುಕುತ್ತದೆ."
+  ],
+  [
+   "The gloriosa lily is the state flower. Its red and yellow petals curl back like little flames. Look, but never taste: it is poisonous.",
+   "कलिहारी राज्य पुष्प है। इसकी लाल-पीली पंखुड़ियाँ नन्ही लपटों की तरह पीछे मुड़ी होती हैं। देखो, पर चखो मत, यह ज़हरीला है।",
+   "ಅಗ್ನಿಶಿಖೆ ರಾಜ್ಯದ ಹೂವು. ಇದರ ಕೆಂಪು ಹಳದಿ ದಳಗಳು ಪುಟ್ಟ ಬೆಂಕಿಯ ಜ್ವಾಲೆಯಂತೆ ಹಿಂದಕ್ಕೆ ಬಾಗಿರುತ್ತವೆ. ನೋಡಲು ಮಾತ್ರ, ಇದು ವಿಷದ ಗಿಡ."
+  ],
+  [
+   "Chettinad's trading families sailed across South-East Asia. They brought home Burma teak for pillars and marble from Italy for the floors.",
+   "चेट्टिनाड के व्यापारी परिवार दक्षिण-पूर्व एशिया तक जाते थे। वे खंभों के लिए बर्मा का सागौन और फ़र्श के लिए इटली का संगमरमर लाए।",
+   "ಚೆಟ್ಟಿನಾಡಿನ ವ್ಯಾಪಾರಿಗಳು ಹಡಗಿನಲ್ಲಿ ಆಗ್ನೇಯ ಏಷ್ಯಾಕ್ಕೆ ಹೋಗುತ್ತಿದ್ದರು. ಕಂಬಗಳಿಗೆ ಬರ್ಮಾದ ತೇಗ, ನೆಲಕ್ಕೆ ಇಟಲಿಯ ಅಮೃತಶಿಲೆ ತಂದು ಈ ಮಹಲು ಕಟ್ಟಿದರು."
+  ],
+  [
+   "Dosa batter is rice and urad dal, ground and left overnight to rise. On a hot griddle it turns thin, golden and crisp.",
+   "डोसे का घोल चावल और उड़द दाल पीसकर रात भर रखने से फूलता है। गरम तवे पर यह पतला, सुनहरा और कुरकुरा हो जाता है।",
+   "ಅಕ್ಕಿ, ಉದ್ದಿನಬೇಳೆ ರುಬ್ಬಿ ರಾತ್ರಿಯಿಡೀ ಇಟ್ಟರೆ ದೋಸೆ ಹಿಟ್ಟು ಹುದುಗುತ್ತದೆ. ಕಾದ ಕಾವಲಿಯ ಮೇಲೆ ತೆಳುವಾಗಿ ಹರಡಿದರೆ ಗರಿಗರಿ ದೋಸೆ."
+  ],
+  [
+   "Idlis are steamed, not fried, so they are light and soft. They go with coconut chutney and hot sambar at breakfast.",
+   "इडली तली नहीं, भाप में पकाई जाती है, इसलिए हल्की और नरम होती है। नाश्ते में इसे नारियल चटनी और गरम सांबर के साथ खाते हैं।",
+   "ಇಡ್ಲಿಯನ್ನು ಎಣ್ಣೆಯಲ್ಲಿ ಕರಿಯುವುದಿಲ್ಲ, ಆವಿಯಲ್ಲಿ ಬೇಯಿಸುತ್ತಾರೆ; ಅದಕ್ಕೇ ಅಷ್ಟು ಹಗುರ, ಮೃದು. ತೆಂಗಿನ ಚಟ್ನಿ, ಬಿಸಿ ಸಾಂಬಾರ್ ಜೊತೆ ಬೆಳಗಿನ ತಿಂಡಿ ಬಲು ಸೊಗಸು."
+  ],
+  [
+   "Jigarthanda is Madurai's own cold drink of milk, almond gum, sweet syrup and ice cream. The name means cool heart.",
+   "जिगरठंडा मदुरै का अपना ठंडा पेय है, दूध, बादाम गोंद, मीठे शरबत और आइसक्रीम से बना। नाम का मतलब है ठंडा दिल।",
+   "ಜಿಗರ್‌ಠಂಡಾ ಮಧುರೈನ ತಂಪು ಪಾನೀಯ; ಹಾಲು, ಬಾದಾಮಿ ಗೋಂದು, ಸಿಹಿ ಪಾಕ, ಐಸ್‌ಕ್ರೀಂ ಹಾಕಿ ಮಾಡುತ್ತಾರೆ. ಹೆಸರಿನ ಅರ್ಥ ತಂಪಾದ ಹೃದಯ."
+  ],
+  [
+   "The mridangam is a drum with two faces, played with fingers and palms. It keeps the beat in Carnatic music and for dancers.",
+   "मृदंगम दो मुँह वाला ढोल है, जो उँगलियों और हथेलियों से बजता है। कर्नाटक संगीत और नृत्य में ताल यही देता है।",
+   "ಮೃದಂಗಕ್ಕೆ ಎರಡೂ ಕಡೆ ಮುಖ; ಬೆರಳು, ಅಂಗೈಯಿಂದ ನುಡಿಸುತ್ತಾರೆ. ಕರ್ನಾಟಕ ಸಂಗೀತಕ್ಕೂ ನೃತ್ಯಕ್ಕೂ ತಾಳ ಇದರದ್ದೇ."
+  ],
+  [
+   "The nadaswaram is a long pipe with a very loud, happy sound. No temple festival or wedding feels complete without it.",
+   "नादस्वरम बहुत तेज़ और मंगल ध्वनि वाला लंबा वाद्य है। इसके बिना मंदिर का उत्सव या शादी अधूरी लगती है।",
+   "ನಾದಸ್ವರ ಉದ್ದನೆಯ ಊದುವ ವಾದ್ಯ; ಇದರ ಮಂಗಳಕರ ಧ್ವನಿ ಬಹಳ ದೂರ ಕೇಳುತ್ತದೆ. ಇದಿಲ್ಲದೆ ಜಾತ್ರೆಯೂ ಇಲ್ಲ, ಮದುವೆಯೂ ಇಲ್ಲ."
+  ],
+  [
+   "Kovilpatti town is famous for this crunchy candy of roasted peanuts and jaggery syrup. It has its own GI tag.",
+   "कोविलपट्टी क़स्बा भुनी मूँगफली और गुड़ की चाशनी की इस कुरकुरी चिक्की के लिए मशहूर है। इसका अपना जीआई टैग है।",
+   "ಹುರಿದ ಕಡಲೆಕಾಯಿಗೆ ಬೆಲ್ಲದ ಪಾಕ ಬೆರೆಸಿ ಮಾಡುವ ಈ ಗರಿಗರಿ ಮಿಠಾಯಿಗೆ ಕೋವಿಲ್‌ಪಟ್ಟಿ ಊರು ಹೆಸರುವಾಸಿ. ಇದಕ್ಕೆ ತನ್ನದೇ ಜಿಐ ಗುರುತೂ ಇದೆ."
+  ],
+  [
+   "Murukku means twisted. Rice dough is pressed into spirals and fried till it crunches. The ones from Manapparai got a GI tag in 2023.",
+   "मुरुक्कु का अर्थ है मुड़ा हुआ। चावल के आटे के घेरे बनाकर कुरकुरा होने तक तलते हैं। मनप्पारै के मुरुक्कु को 2023 में जीआई टैग मिला।",
+   "ಮುರುಕ್ಕು ಎಂದರೆ ತಿರುಚಿದ್ದು, ನಮ್ಮ ಚಕ್ಕುಲಿಯಂತೆ. ಅಕ್ಕಿಹಿಟ್ಟನ್ನು ಸುತ್ತು ಸುತ್ತಾಗಿ ಒತ್ತಿ ಗರಿಗರಿಯಾಗಿ ಕರಿಯುತ್ತಾರೆ. ಮಣಪ್ಪಾರೈ ಮುರುಕ್ಕಿಗೆ 2023ರಲ್ಲಿ ಜಿಐ ಗುರುತು ಸಿಕ್ಕಿತು."
+  ],
+  [
+   "Thoothukudi is called the Pearl City. For hundreds of years its divers brought up oysters with pearls from the Gulf of Mannar.",
+   "थूथुकुडी को मोतियों का शहर कहते हैं। सैकड़ों साल तक यहाँ के गोताखोर मन्नार की खाड़ी से मोती वाली सीपियाँ निकालते रहे।",
+   "ತೂತ್ತುಕುಡಿಗೆ ಮುತ್ತಿನ ನಗರ ಎಂದು ಹೆಸರು. ನೂರಾರು ವರ್ಷ ಇಲ್ಲಿನ ಮುಳುಗುಗಾರರು ಮನ್ನಾರ್ ಕೊಲ್ಲಿಯ ಆಳದಿಂದ ಮುತ್ತಿನ ಚಿಪ್ಪು ತರುತ್ತಿದ್ದರು."
+  ],
+  [
+   "The Tamil yeoman is the state butterfly. Its orange wings have dark zigzag edges, and its Tamil name, Tamil Maravan, means Tamil warrior.",
+   "तमिल योमन राज्य तितली है। इसके नारंगी पंखों के किनारे गहरे और टेढ़े-मेढ़े होते हैं। इसके तमिल नाम तमिल मरवन का अर्थ है तमिल वीर।",
+   "ತಮಿಳು ಯೋಮನ್ ರಾಜ್ಯದ ಚಿಟ್ಟೆ. ಕಿತ್ತಳೆ ರೆಕ್ಕೆಗಳಿಗೆ ಅಂಕುಡೊಂಕಾದ ಕಪ್ಪು ಅಂಚು. ತಮಿಳಿನಲ್ಲಿ ಇದರ ಹೆಸರು ತಮಿಳ್ ಮರವನ್; ಅಂದರೆ ತಮಿಳು ವೀರ."
+  ]
+ ],
+ "ride": [
+  [
+   [
+    "The jeep twists round forty bends. \"My grandmother makes Tanjore paintings,\" says Meena. \"We must take her everything she needs.\"",
+    "A carpenter on the way gives them a smooth wooden board. That is number one!"
+   ],
+   [
+    "जीप चालीस मोड़ घूमती है। \"मेरी दादी तंजौर चित्र बनाती हैं,\" मीना कहती है। \"उनके लिए सारा सामान ले जाना है।\"",
+    "रास्ते में एक बढ़ई उन्हें लकड़ी का चिकना तख़्ता देते हैं। पहली चीज़ मिल गई!"
+   ],
+   [
+    "ಜೀಪು ನಲವತ್ತು ತಿರುವು ತಿರುಗುತ್ತದೆ. \"ನನ್ನ ಅಜ್ಜಿ ತಂಜಾವೂರು ಚಿತ್ರ ಮಾಡ್ತಾರೆ,\" ಎನ್ನುತ್ತಾಳೆ ಮೀನಾ. \"ಅವರಿಗೆ ಬೇಕಾದದ್ದೆಲ್ಲ ನಾವೇ ಒಯ್ಯಬೇಕು.\"",
+    "ದಾರಿಯಲ್ಲಿ ಬಡಗಿಯೊಬ್ಬರು ನುಣುಪಾದ ಮರದ ಹಲಗೆ ಕೊಡುತ್ತಾರೆ. ಮೊದಲನೆಯದು ಸಿಕ್ಕಿತು!"
+   ]
+  ],
+  [
+   [
+    "Down from the hills, and the jackets come off! The bus is as warm as a dosa pan.",
+    "A tailor folds up a piece of white cotton. \"Stick this on your board. It must be as flat as a pond.\""
+   ],
+   [
+    "पहाड़ों से नीचे आते ही जैकेट उतर गए! बस डोसे के तवे जैसी गरम है।",
+    "एक दर्ज़ी सफ़ेद सूती कपड़ा तह करके देते हैं। \"इसे तख़्ते पर चिपकाना। तालाब जैसा सपाट रहे।\""
+   ],
+   [
+    "ಬೆಟ್ಟ ಇಳಿದದ್ದೇ ತಡ, ಜಾಕೆಟ್ ಬಿಚ್ಚಿದ್ದಾಯಿತು! ಬಸ್ಸು ದೋಸೆ ಕಾವಲಿಯಷ್ಟು ಬಿಸಿ.",
+    "ದರ್ಜಿಯೊಬ್ಬರು ಬಿಳಿ ಹತ್ತಿ ಬಟ್ಟೆ ಮಡಚಿ ಕೊಡುತ್ತಾರೆ. \"ಇದನ್ನು ಹಲಗೆಗೆ ಅಂಟಿಸಿ. ಕೆರೆಯ ನೀರಿನಂತೆ ಸಮವಾಗಿರಲಿ.\""
+   ]
+  ],
+  [
+   [
+    "The night train rocks like a cradle. In the top berth Meena whispers, \"What shall we paint?\"",
+    "Diya dreams of a peacock with a tail full of moons. In the morning they both know."
+   ],
+   [
+    "रात की रेल पालने जैसी झूलती है। ऊपर की बर्थ से मीना फुसफुसाती है, \"हम क्या बनाएँगे?\"",
+    "दीया को सपने में चाँदों से भरी पूँछ वाला मोर दिखता है। सुबह तय हो जाता है।"
+   ],
+   [
+    "ರಾತ್ರಿಯ ರೈಲು ತೊಟ್ಟಿಲಿನಂತೆ ತೂಗುತ್ತದೆ. ಮೇಲಿನ ಬರ್ತಿನಿಂದ ಮೀನಾ ಪಿಸುಗುಡುತ್ತಾಳೆ, \"ಏನು ಚಿತ್ರ ಮಾಡೋಣ?\"",
+    "ದಿಯಾಗೆ ಕನಸಿನಲ್ಲಿ ಚಂದ್ರಗಳೇ ತುಂಬಿದ ಗರಿಯ ನವಿಲು ಕಾಣುತ್ತದೆ. ಬೆಳಿಗ್ಗೆ ಉತ್ತರ ಸಿಕ್ಕಿತು."
+   ]
+  ],
+  [
+   [
+    "The bus runs along white salt fields near the sea. Diya opens a packet of chalk powder to look, and atchoo!",
+    "Now two girls, one conductor and a hen are all white."
+   ],
+   [
+    "बस समुद्र के पास नमक के सफ़ेद खेतों के किनारे चलती है। दीया चाक के चूर्ण की पुड़िया खोलकर देखती है, और आक्छीं!",
+    "अब दो लड़कियाँ, एक कंडक्टर और एक मुर्ग़ी, सब सफ़ेद हैं।"
+   ],
+   [
+    "ಬಸ್ಸು ಕಡಲ ಪಕ್ಕದ ಬಿಳಿ ಉಪ್ಪಿನ ಗದ್ದೆಗಳ ದಾರಿಯಲ್ಲಿ ಹೋಗುತ್ತದೆ. ದಿಯಾ ಸುಣ್ಣದ ಪುಡಿಯ ಪೊಟ್ಟಣ ಬಿಚ್ಚಿ ನೋಡುತ್ತಾಳೆ, ಆಕ್ಷೀ!",
+    "ಈಗ ಇಬ್ಬರು ಹುಡುಗಿಯರು, ನಿರ್ವಾಹಕರು, ಒಂದು ಕೋಳಿ, ಎಲ್ಲರೂ ಬಿಳಿ."
+   ]
+  ],
+  [
+   [
+    "The train goes slowly over the sea bridge. Blue water on the left, blue water on the right!",
+    "Diya draws the peacock in her notebook. The train shakes, so he has a wavy neck."
+   ],
+   [
+    "रेल समुद्र वाले पुल पर धीरे-धीरे चलती है। बाएँ नीला पानी, दाएँ नीला पानी!",
+    "दीया कॉपी में मोर बनाती है। रेल हिलती है, तो मोर की गर्दन लहरदार हो जाती है।"
+   ],
+   [
+    "ರೈಲು ಕಡಲ ಸೇತುವೆಯ ಮೇಲೆ ನಿಧಾನವಾಗಿ ಸಾಗುತ್ತದೆ. ಎಡಕ್ಕೂ ನೀಲಿ ನೀರು, ಬಲಕ್ಕೂ ನೀಲಿ ನೀರು!",
+    "ದಿಯಾ ಪುಸ್ತಕದಲ್ಲಿ ನವಿಲು ಬಿಡಿಸುತ್ತಾಳೆ. ರೈಲು ಅಲುಗಿದ್ದಕ್ಕೆ ನವಿಲಿನ ಕತ್ತು ಅಂಕುಡೊಂಕು."
+   ]
+  ],
+  [
+   [
+    "An old lady in a cotton sari shares her murukku on the bus. Crunch, crunch, all the way.",
+    "From her purse she takes ten glass stones, red and green. \"From my old bangle box. Let them shine again.\""
+   ],
+   [
+    "सूती साड़ी वाली एक दादी बस में अपना मुरुक्कु बाँटती हैं। सारे रास्ते कुर्र-कुर्र!",
+    "वे बटुए से काँच के दस नग निकालती हैं, लाल और हरे। \"मेरी पुरानी चूड़ियों के डिब्बे से हैं। फिर से चमकें।\""
+   ],
+   [
+    "ಹತ್ತಿ ಸೀರೆಯ ಅಜ್ಜಿಯೊಬ್ಬರು ಬಸ್ಸಿನಲ್ಲಿ ಮುರುಕ್ಕು ಹಂಚುತ್ತಾರೆ. ದಾರಿಯುದ್ದಕ್ಕೂ ಕರುಂ ಕುರುಂ!",
+    "ಕೈಚೀಲದಿಂದ ಹತ್ತು ಗಾಜಿನ ಹರಳು ತೆಗೆಯುತ್ತಾರೆ, ಕೆಂಪು, ಹಸಿರು. \"ನನ್ನ ಹಳೆಯ ಬಳೆ ಡಬ್ಬಿಯದು. ಮತ್ತೆ ಹೊಳೆಯಲಿ.\""
+   ]
+  ],
+  [
+   [
+    "At the station a monkey looks at the stones. Then it looks at Diya's banana.",
+    "\"Banana!\" decide both of them. The stones are safe, and the train is off to Thanjavur."
+   ],
+   [
+    "स्टेशन पर एक बंदर नगों को देखता है। फिर वह दीया के केले को देखता है।",
+    "\"केला!\" दोनों का एक ही फ़ैसला। नग बच गए, और रेल तंजावुर चल दी।"
+   ],
+   [
+    "ನಿಲ್ದಾಣದಲ್ಲಿ ಒಂದು ಕೋತಿ ಹರಳುಗಳನ್ನು ನೋಡುತ್ತದೆ. ಆಮೇಲೆ ದಿಯಾಳ ಬಾಳೆಹಣ್ಣನ್ನು ನೋಡುತ್ತದೆ.",
+    "ಬಾಳೆಹಣ್ಣೇ ಸರಿ! ಹರಳುಗಳು ಉಳಿದವು, ರೈಲು ತಂಜಾವೂರಿಗೆ ಹೊರಟಿತು."
+   ]
+  ],
+  [
+   [
+    "Grandmother has joined them on the train, with a little book of gold foil. It is thinner than a petal.",
+    "\"Nobody sneeze,\" says Meena. The whole coach holds its breath!"
+   ],
+   [
+    "अब दादी भी रेल में साथ हैं, सोने की पन्नी की छोटी-सी गड्डी लिए। वह पंखुड़ी से भी पतली है।",
+    "\"कोई छींकना मत,\" मीना कहती है। पूरा डिब्बा साँस रोक लेता है!"
+   ],
+   [
+    "ಈಗ ಅಜ್ಜಿಯೂ ರೈಲಿನಲ್ಲಿದ್ದಾರೆ, ಜೊತೆಗೆ ಚಿನ್ನದ ಹಾಳೆಯ ಪುಟ್ಟ ಪುಸ್ತಕ. ಅದು ಹೂವಿನ ದಳಕ್ಕಿಂತ ತೆಳು.",
+    "\"ಯಾರೂ ಸೀನಬೇಡಿ,\" ಎನ್ನುತ್ತಾಳೆ ಮೀನಾ. ಇಡೀ ಬೋಗಿ ಉಸಿರು ಬಿಗಿಹಿಡಿಯುತ್ತದೆ!"
+   ]
+  ],
+  [
+   [
+    "The bus to Kanchipuram is full of silk thread: red, green, blue, gold. Diya feels she is riding inside a rainbow.",
+    "A weaver lets her match the colours. \"Peacock blue? Take this one home in your eyes.\""
+   ],
+   [
+    "कांचीपुरम की बस रेशम के धागों से भरी है: लाल, हरे, नीले, सुनहरे। दीया को लगता है वह इंद्रधनुष के अंदर बैठी है।",
+    "एक बुनकर उसे रंग मिलाने देते हैं। \"मोर वाला नीला? इसे आँखों में भर लो।\""
+   ],
+   [
+    "ಕಾಂಚೀಪುರಂ ಬಸ್ಸಿನ ತುಂಬಾ ರೇಷ್ಮೆ ನೂಲು: ಕೆಂಪು, ಹಸಿರು, ನೀಲಿ, ಚಿನ್ನದ ಬಣ್ಣ. ಕಾಮನಬಿಲ್ಲಿನೊಳಗೆ ಕೂತಂತೆ ದಿಯಾಗೆ ಅನ್ನಿಸುತ್ತದೆ.",
+    "ನೇಕಾರರೊಬ್ಬರು ಬಣ್ಣ ಹೋಲಿಸಿ ನೋಡಲು ಬಿಡುತ್ತಾರೆ. \"ನವಿಲಿನ ನೀಲಿ ಬೇಕಾ? ಇದನ್ನು ಕಣ್ಣಲ್ಲಿ ತುಂಬಿಕೊಂಡು ಹೋಗು.\""
+   ]
+  ],
+  [
+   [
+    "The auto goes tuk-tuk past men and women carving stone. Tink, tink, tink, says every hammer.",
+    "\"How long for one elephant?\" asks Diya. \"Until he is ready to walk,\" says the carver."
+   ],
+   [
+    "ऑटो पत्थर तराशते कारीगरों के पास से टुक-टुक निकलता है। हर हथौड़ी कहती है टिंक, टिंक, टिंक।",
+    "\"एक हाथी में कितना समय लगता है?\" दीया पूछती है। कारीगर कहते हैं, \"जब तक वह चलने को तैयार न हो जाए।\""
+   ],
+   [
+    "ಕಲ್ಲು ಕೆತ್ತುವವರ ಪಕ್ಕದಲ್ಲಿ ಆಟೊ ಟುಕ್ ಟುಕ್ ಎಂದು ಹೋಗುತ್ತದೆ. ಪ್ರತಿ ಸುತ್ತಿಗೆಯೂ ಟಿಣ್ ಟಿಣ್ ಟಿಣ್ ಎನ್ನುತ್ತದೆ.",
+    "\"ಒಂದು ಆನೆಗೆ ಎಷ್ಟು ದಿನ ಬೇಕು?\" ಎಂದು ದಿಯಾ ಕೇಳುತ್ತಾಳೆ. \"ಅದು ನಡೆಯಲು ಸಿದ್ಧವಾಗುವವರೆಗೆ,\" ಎನ್ನುತ್ತಾರೆ ಶಿಲ್ಪಿ."
+   ]
+  ],
+  [
+   [
+    "The bus follows the sea road. In Grandmother's lap the peacock already has gold feathers and ruby spots.",
+    "Only his eye is missing. \"That always comes last,\" she says. \"Then he will look at you.\""
+   ],
+   [
+    "बस समुद्र वाली सड़क पर चलती है। दादी की गोद में मोर के पंख सोने के हो चुके हैं, लाल नगों के साथ।",
+    "बस आँख बाक़ी है। \"वह हमेशा आख़िर में बनती है,\" दादी कहती हैं। \"फिर वह तुम्हें देखेगा।\""
+   ],
+   [
+    "ಬಸ್ಸು ಕಡಲ ದಾರಿಯಲ್ಲಿ ಸಾಗುತ್ತದೆ. ಅಜ್ಜಿಯ ತೊಡೆಯ ಮೇಲಿನ ನವಿಲಿಗೆ ಆಗಲೇ ಚಿನ್ನದ ಗರಿ, ಕೆಂಪು ಹರಳು ಬಂದಿದೆ.",
+    "ಕಣ್ಣು ಮಾತ್ರ ಬಾಕಿ. \"ಅದನ್ನು ಯಾವಾಗಲೂ ಕೊನೆಗೆ ಬರೆಯುವುದು,\" ಎನ್ನುತ್ತಾರೆ ಅಜ್ಜಿ. \"ಆಮೇಲೆ ಅದು ನಿನ್ನನ್ನೇ ನೋಡುತ್ತದೆ.\""
+   ]
+  ]
+ ]
+}

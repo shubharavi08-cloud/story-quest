@@ -1,0 +1,953 @@
+{
+ "key": "mp",
+ "name": {
+  "en": "Madhya Pradesh",
+  "hi": "मध्य प्रदेश",
+  "kn": "ಮಧ್ಯಪ್ರದೇಶ"
+ },
+ "art": {
+  "en": "Gond painting",
+  "hi": "गोंड चित्रकला",
+  "kn": "ಗೊಂಡ ಚಿತ್ರಕಲೆ"
+ },
+ "art_style_prompt": "Gond painting of Madhya Pradesh: animals, birds and trees in bright flat colours, every shape filled with tiny dots, dashes and fish-scale lines, swamp deer with antlers growing into branches, tigers, flycatchers with ribbon tails, mustard yellow, orange, teal, deep blue and white; real, joyful and detailed; no text",
+ "legs": "jbtbtbtbjtj",
+ "tiles": [
+  "🎨",
+  "🦌",
+  "🛕",
+  "🐅",
+  "🍛",
+  "🥻",
+  "🛕",
+  "🌺",
+  "🌽",
+  "🐆",
+  "🏰",
+  "🍠"
+ ],
+ "names": {
+  "en": [
+   "Gond deer painting",
+   "Barasingha",
+   "Sanchi Stupa",
+   "White tiger",
+   "Indori poha",
+   "Chanderi saree",
+   "Khajuraho temple",
+   "Bagh print",
+   "Bhutte ka kees",
+   "Cheetah",
+   "Man Singh Palace",
+   "Garadu"
+  ],
+  "hi": [
+   "गोंड हिरण चित्र",
+   "बारहसिंगा",
+   "साँची स्तूप",
+   "सफ़ेद बाघ",
+   "इंदौरी पोहा",
+   "चंदेरी साड़ी",
+   "खजुराहो मंदिर",
+   "बाघ प्रिंट",
+   "भुट्टे का कीस",
+   "चीता",
+   "मान सिंह महल",
+   "गराडू"
+  ],
+  "kn": [
+   "ಗೊಂಡ ಜಿಂಕೆ ಚಿತ್ರ",
+   "ಬಾರಾಸಿಂಘಾ ಜಿಂಕೆ",
+   "ಸಾಂಚಿ ಸ್ತೂಪ",
+   "ಬಿಳಿ ಹುಲಿ",
+   "ಇಂದೋರಿ ಅವಲಕ್ಕಿ",
+   "ಚಂದೇರಿ ಸೀರೆ",
+   "ಖಜುರಾಹೊ ದೇಗುಲ",
+   "ಬಾಘ್ ಅಚ್ಚಿನ ಬಟ್ಟೆ",
+   "ಜೋಳದ ಕೀಸ್",
+   "ಚೀತಾ",
+   "ಮಾನ್ ಸಿಂಗ್ ಅರಮನೆ",
+   "ಗರಾಡು"
+  ]
+ },
+ "look": [
+  "Gond tree painting",
+  "Four-horned antelope",
+  "Sanchi gateway",
+  "Bengal tiger",
+  "Sabudana khichdi",
+  "Maheshwari saree",
+  "Orchha cenotaph",
+  "Bherugarh batik",
+  "Roasted corn",
+  "Leopard",
+  "Jahaz Mahal",
+  "Khopra patties"
+ ],
+ "look_hi": [
+  "गोंड पेड़ चित्र",
+  "चौसिंगा",
+  "साँची का तोरण",
+  "बंगाल बाघ",
+  "साबूदाना खिचड़ी",
+  "महेश्वरी साड़ी",
+  "ओरछा की छतरी",
+  "भेरूगढ़ बाटिक",
+  "भुना भुट्टा",
+  "तेंदुआ",
+  "जहाज़ महल",
+  "खोपरा पैटीज़"
+ ],
+ "look_kn": [
+  "ಗೊಂಡ ಮರದ ಚಿತ್ರ",
+  "ಕೊಂಡುಕುರಿ",
+  "ಸಾಂಚಿ ತೋರಣ",
+  "ಬಂಗಾಳ ಹುಲಿ",
+  "ಸಾಬಕ್ಕಿ ಖಿಚಡಿ",
+  "ಮಹೇಶ್ವರಿ ಸೀರೆ",
+  "ಓರ್ಛಾ ಛತ್ರಿ",
+  "ಭೇರುಗಢ ಬಾಟಿಕ್",
+  "ಸುಟ್ಟ ಮೆಕ್ಕೆಜೋಳ",
+  "ಚಿರತೆ",
+  "ಜಹಾಜ್ ಮಹಲ್",
+  "ಕೊಬ್ಬರಿ ಪ್ಯಾಟೀಸ್"
+ ],
+ "more": [
+  "Mawa bati",
+  "Indori shikanji",
+  "Morena gajak",
+  "Ratlami sev",
+  "Khoya jalebi",
+  "Sharbati wheat",
+  "Riyawan garlic",
+  "Paradise flycatcher",
+  "Gharial",
+  "Indian skimmer",
+  "Bhopali batua",
+  "Budhni toys",
+  "Jhabua dolls",
+  "Sarod",
+  "Matki dancer",
+  "Bhimbetka painting",
+  "Heliodorus pillar",
+  "Marble elephant",
+  "Indian wolf",
+  "Taj-ul-Masajid"
+ ],
+ "more_hi": [
+  "मावा बाटी",
+  "इंदौरी शिकंजी",
+  "मुरैना की गजक",
+  "रतलामी सेव",
+  "खोया जलेबी",
+  "शरबती गेहूँ",
+  "रियावन लहसुन",
+  "दूधराज",
+  "घड़ियाल",
+  "पनचीरा",
+  "भोपाली बटुआ",
+  "बुधनी के खिलौने",
+  "झाबुआ की गुड़ियाँ",
+  "सरोद",
+  "मटकी नर्तकी",
+  "भीमबेटका शैलचित्र",
+  "हेलियोडोरस स्तंभ",
+  "संगमरमर का हाथी",
+  "भारतीय भेड़िया",
+  "ताज-उल-मसाजिद"
+ ],
+ "more_kn": [
+  "ಮಾವಾ ಬಾಟಿ",
+  "ಇಂದೋರಿ ಶಿಕಂಜಿ",
+  "ಮೊರೇನಾ ಗಜಕ್",
+  "ರತ್ಲಾಮಿ ಸೇವು",
+  "ಖೋವಾ ಜಿಲೇಬಿ",
+  "ಶರ್ಬತಿ ಗೋಧಿ",
+  "ರಿಯಾವನ್ ಬೆಳ್ಳುಳ್ಳಿ",
+  "ಬಾಲದಂಡೆ ಹಕ್ಕಿ",
+  "ಘರಿಯಾಲ್ ಮೊಸಳೆ",
+  "ಸ್ಕಿಮ್ಮರ್ ಹಕ್ಕಿ",
+  "ಭೋಪಾಲಿ ಬಟುವಾ",
+  "ಬುಧ್ನಿ ಆಟಿಕೆಗಳು",
+  "ಝಾಬುವಾ ಬೊಂಬೆಗಳು",
+  "ಸರೋದ್",
+  "ಮಟ್ಕಿ ನರ್ತಕಿ",
+  "ಭೀಮ್‌ಬೇಟ್ಕಾ ಚಿತ್ರ",
+  "ಹೆಲಿಯೊಡೋರಸ್ ಕಂಬ",
+  "ಅಮೃತಶಿಲೆಯ ಆನೆ",
+  "ತೋಳ",
+  "ತಾಜ್ ಉಲ್ ಮಸಾಜಿದ್"
+ ],
+ "story": [
+  {
+   "img": "img/match/mp/story_1.jpg",
+   "en": "Ajji's map glows right in the middle, in the heart of India. A little bus from Chhattisgarh climbs through misty sal forest to Amarkantak. Here the great Narmada river begins, in a pool so small that Diya could walk round it. \"Every long journey starts like this,\" smiles the tea seller. \"With a few drops.\"",
+   "hi": "अज्जी का नक्शा ठीक बीच में चमका, भारत के दिल में। छत्तीसगढ़ से आई छोटी बस धुंध भरे साल के जंगल से चढ़कर अमरकंटक पहुँचती है। यहीं से विशाल नर्मदा नदी निकलती है, इतने छोटे कुंड से कि दीया उसका चक्कर लगा ले। \"हर लंबा सफ़र ऐसे ही शुरू होता है,\" चाय वाले मुस्कुराते हैं। \"कुछ बूँदों से।\"",
+   "kn": "ಅಜ್ಜಿಯ ನಕ್ಷೆ ನಟ್ಟನಡುವೆ, ಭಾರತದ ಹೃದಯದಲ್ಲಿ ಹೊಳೆಯಿತು. ಛತ್ತೀಸ್‌ಗಢದಿಂದ ಬಂದ ಪುಟ್ಟ ಬಸ್ಸು ಮಂಜು ಮುಸುಕಿದ ಸಾಲ್ ಕಾಡು ಹತ್ತಿ ಅಮರಕಂಟಕ ತಲುಪುತ್ತದೆ. ದೊಡ್ಡ ನರ್ಮದಾ ನದಿ ಹುಟ್ಟುವುದು ಇಲ್ಲೇ, ದಿಯಾ ಒಂದು ಸುತ್ತು ಹಾಕಬಹುದಾದ ಪುಟ್ಟ ಕೊಳದಲ್ಲಿ. \"ದೊಡ್ಡ ಪಯಣವೆಲ್ಲ ಹೀಗೇ ಶುರುವಾಗುತ್ತದೆ,\" ಎಂದು ಚಹಾ ಮಾರುವವರು ನಗುತ್ತಾರೆ. \"ಕೆಲವೇ ಹನಿಗಳಿಂದ.\""
+  },
+  {
+   "img": "img/match/mp/story_2.jpg",
+   "at": 5,
+   "en": "Evening on the hill of Sanchi. A huge stone dome sits there as quietly as a sleeping moon. On the carved gateway Diya finds elephants, deer, peacocks and tiny people peeping from windows. \"It is a storybook without words,\" says the guide. So Diya reads it aloud, making up every line, and nobody wants her to stop.",
+   "hi": "साँची की पहाड़ी पर शाम हुई। पत्थर का विशाल गुंबद सोए हुए चाँद जैसा शांत बैठा है। नक्काशीदार तोरण पर दीया को हाथी, हिरण, मोर और खिड़कियों से झाँकते नन्हे लोग मिलते हैं। \"यह बिना शब्दों की कहानी की किताब है,\" गाइड कहती हैं। तो दीया उसे ज़ोर से पढ़ती है, हर पंक्ति ख़ुद गढ़कर, और कोई नहीं चाहता कि वह रुके।",
+   "kn": "ಸಾಂಚಿ ಬೆಟ್ಟದ ಮೇಲೆ ಸಂಜೆಯಾಯಿತು. ಕಲ್ಲಿನ ದೊಡ್ಡ ಗುಮ್ಮಟ ಮಲಗಿದ ಚಂದ್ರನಂತೆ ಸುಮ್ಮನೆ ಕುಳಿತಿದೆ. ಕೆತ್ತನೆಯ ತೋರಣದಲ್ಲಿ ದಿಯಾಗೆ ಆನೆ, ಜಿಂಕೆ, ನವಿಲು, ಕಿಟಕಿಯಿಂದ ಇಣುಕುವ ಪುಟ್ಟ ಜನ ಕಾಣುತ್ತಾರೆ. \"ಇದು ಪದಗಳೇ ಇಲ್ಲದ ಕಥೆ ಪುಸ್ತಕ,\" ಅನ್ನುತ್ತಾರೆ ಗೈಡ್. ಹಾಗಾದರೆ ಓದೋಣ ಎಂದು ದಿಯಾ ತಾನೇ ಸಾಲು ಕಟ್ಟಿ ಜೋರಾಗಿ ಓದುತ್ತಾಳೆ. ಅವಳು ನಿಲ್ಲಿಸುವುದು ಯಾರಿಗೂ ಬೇಡ."
+  },
+  {
+   "img": "img/match/mp/story_3.jpg",
+   "at": 12,
+   "en": "In Patangarh even the walls are full of birds and trees. The Gond artist has drawn a deer whose antlers grow into a forest. Diya fills it with every pattern from her notebook, and the last branch gets her very own, a row of tiny braids. The deer almost leaps! Ajji's map lights up again, to the south, over a tower of flowers: Telangana.",
+   "hi": "पाटनगढ़ में दीवारें भी चिड़ियों और पेड़ों से भरी हैं। गोंड कलाकार ने एक हिरण बनाया है, जिसके सींग जंगल बन जाते हैं। दीया उसमें अपनी कॉपी के सारे नमूने भरती है, और आख़िरी डाली पर उसका अपना नमूना, नन्ही चोटियों की क़तार। हिरण मानो छलाँग लगाने को है! अज्जी का नक्शा फिर जगमगाया, दक्षिण में, फूलों की एक मीनार पर: तेलंगाना।",
+   "kn": "ಪಾಟನ್‌ಗಢದಲ್ಲಿ ಗೋಡೆಗಳ ತುಂಬವೂ ಹಕ್ಕಿ, ಮರಗಳು. ಗೊಂಡ ಕಲಾವಿದೆ ಒಂದು ಜಿಂಕೆ ಬಿಡಿಸಿದ್ದಾರೆ; ಅದರ ಕೊಂಬುಗಳೇ ಕಾಡಾಗಿ ಬೆಳೆದಿವೆ. ದಿಯಾ ತನ್ನ ಪುಸ್ತಕದ ಎಲ್ಲ ವಿನ್ಯಾಸಗಳನ್ನು ಅದರಲ್ಲಿ ತುಂಬುತ್ತಾಳೆ. ಕೊನೆಯ ಕೊಂಬೆಗೆ ಅವಳದೇ ವಿನ್ಯಾಸ, ಪುಟ್ಟ ಜಡೆಗಳ ಸಾಲು. ಜಿಂಕೆ ಇನ್ನೇನು ನೆಗೆಯುವಂತಿದೆ! ಅಜ್ಜಿಯ ನಕ್ಷೆ ಮತ್ತೆ ಬೆಳಗಿತು, ದಕ್ಷಿಣಕ್ಕೆ, ಹೂವಿನ ಗೋಪುರವೊಂದರ ಮೇಲೆ: ತೆಲಂಗಾಣ."
+  }
+ ],
+ "places": [
+  [
+   "💧",
+   "Amarkantak",
+   "अमरकंटक",
+   "ಅಮರಕಂಟಕ",
+   "Two big rivers, the Narmada and the Sone, begin in the forests of Amarkantak. The Vindhya and Satpura hills meet here, more than 1,000 metres high.",
+   "दो बड़ी नदियाँ, नर्मदा और सोन, अमरकंटक के जंगलों से निकलती हैं। यहाँ 1,000 मीटर से ऊँचाई पर विंध्य और सतपुड़ा की पहाड़ियाँ मिलती हैं।",
+   "ನರ್ಮದಾ, ಸೋನ್ ಎಂಬ ಎರಡು ದೊಡ್ಡ ನದಿಗಳು ಅಮರಕಂಟಕದ ಕಾಡಿನಲ್ಲಿ ಹುಟ್ಟುತ್ತವೆ. 1,000 ಮೀಟರಿಗೂ ಎತ್ತರದ ಈ ಜಾಗದಲ್ಲಿ ವಿಂಧ್ಯ, ಸಾತ್ಪುರ ಬೆಟ್ಟಗಳು ಸೇರುತ್ತವೆ."
+  ],
+  [
+   "🐅",
+   "Bandhavgarh",
+   "बांधवगढ़",
+   "ಬಾಂಧವಗಢ",
+   "Bandhavgarh is one of the best places in India to see a tiger. An old fort stands high on a hill in the middle of the forest.",
+   "बांधवगढ़ भारत में बाघ देखने की सबसे अच्छी जगहों में से एक है। जंगल के बीच एक ऊँची पहाड़ी पर पुराना क़िला खड़ा है।",
+   "ಹುಲಿ ನೋಡಲು ಭಾರತದ ಅತ್ಯುತ್ತಮ ಜಾಗಗಳಲ್ಲಿ ಬಾಂಧವಗಢವೂ ಒಂದು. ಕಾಡಿನ ನಡುವೆ ಎತ್ತರದ ಬೆಟ್ಟದ ಮೇಲೆ ಹಳೆಯ ಕೋಟೆ ಇದೆ."
+  ],
+  [
+   "🛕",
+   "Khajuraho",
+   "खजुराहो",
+   "ಖಜುರಾಹೊ",
+   "The Chandela kings built about 85 temples here around a thousand years ago, and some 25 still stand. They became a World Heritage Site in 1986.",
+   "चंदेल राजाओं ने लगभग एक हज़ार साल पहले यहाँ क़रीब 85 मंदिर बनवाए, जिनमें से लगभग 25 आज भी खड़े हैं। 1986 में ये विश्व धरोहर बने।",
+   "ಸುಮಾರು ಸಾವಿರ ವರ್ಷಗಳ ಹಿಂದೆ ಚಂದೇಲ ರಾಜರು ಇಲ್ಲಿ ಸುಮಾರು 85 ದೇಗುಲಗಳನ್ನು ಕಟ್ಟಿಸಿದರು. ಇಂದು ಸುಮಾರು 25 ಉಳಿದಿವೆ. 1986ರಲ್ಲಿ ಇವು ವಿಶ್ವ ಪರಂಪರೆಯ ತಾಣವಾದವು."
+  ],
+  [
+   "🏰",
+   "Orchha",
+   "ओरछा",
+   "ಓರ್ಛಾ",
+   "Orchha is a small town of big palaces, built by the Bundela kings about 500 years ago. Tall stone cenotaphs look at themselves in the Betwa river.",
+   "ओरछा बड़े महलों वाला छोटा शहर है, जिसे लगभग 500 साल पहले बुंदेला राजाओं ने बसाया। ऊँची पत्थर की छतरियाँ बेतवा नदी में अपना चेहरा देखती हैं।",
+   "ಓರ್ಛಾ ದೊಡ್ಡ ಅರಮನೆಗಳಿರುವ ಪುಟ್ಟ ಊರು. ಸುಮಾರು 500 ವರ್ಷಗಳ ಹಿಂದೆ ಬುಂದೇಲ ರಾಜರು ಕಟ್ಟಿದ್ದು. ಎತ್ತರದ ಕಲ್ಲಿನ ಛತ್ರಿಗಳು ಬೇತ್ವಾ ನದಿಯಲ್ಲಿ ತಮ್ಮ ನೆರಳು ನೋಡಿಕೊಳ್ಳುತ್ತವೆ."
+  ],
+  [
+   "🏯",
+   "Gwalior Fort",
+   "ग्वालियर क़िला",
+   "ಗ್ವಾಲಿಯರ್ ಕೋಟೆ",
+   "This hilltop fort has a palace with bright blue tiles. In a tiny temple on the way up, one of the oldest written zeros in the world is cut in stone.",
+   "पहाड़ी पर बने इस क़िले में चमकीली नीली टाइलों वाला महल है। चढ़ाई के रास्ते के एक छोटे मंदिर में पत्थर पर दुनिया के सबसे पुराने लिखे शून्यों में से एक खुदा है।",
+   "ಬೆಟ್ಟದ ಮೇಲಿನ ಈ ಕೋಟೆಯಲ್ಲಿ ಹೊಳೆಯುವ ನೀಲಿ ಹೆಂಚುಗಳ ಅರಮನೆ ಇದೆ. ಹತ್ತುವ ದಾರಿಯ ಪುಟ್ಟ ದೇಗುಲದಲ್ಲಿ, ಜಗತ್ತಿನ ಅತಿ ಹಳೆಯ ಬರೆದ ಸೊನ್ನೆಗಳಲ್ಲಿ ಒಂದನ್ನು ಕಲ್ಲಿನಲ್ಲಿ ಕೆತ್ತಿದ್ದಾರೆ."
+  ],
+  [
+   "☸️",
+   "Sanchi",
+   "साँची",
+   "ಸಾಂಚಿ",
+   "Emperor Ashoka started the Great Stupa in the 3rd century BCE. It is one of India's oldest stone buildings, and its four gateways are covered with stories of the Buddha's lives.",
+   "सम्राट अशोक ने ईसा पूर्व तीसरी सदी में महान स्तूप शुरू करवाया। यह भारत की सबसे पुरानी पत्थर की इमारतों में है, और इसके चार तोरणों पर बुद्ध के जीवन की कहानियाँ हैं।",
+   "ದೊಡ್ಡ ಸ್ತೂಪವನ್ನು ಶುರು ಮಾಡಿಸಿದ್ದು ಸಾಮ್ರಾಟ ಅಶೋಕ, ಕ್ರಿಸ್ತಪೂರ್ವ 3ನೇ ಶತಮಾನದಲ್ಲಿ. ಇದು ಭಾರತದ ಅತಿ ಹಳೆಯ ಕಲ್ಲಿನ ಕಟ್ಟಡಗಳಲ್ಲಿ ಒಂದು. ನಾಲ್ಕು ತೋರಣಗಳ ತುಂಬ ಬುದ್ಧನ ಕಥೆಗಳಿವೆ."
+  ],
+  [
+   "⛵",
+   "Bhopal",
+   "भोपाल",
+   "ಭೋಪಾಲ್",
+   "Bhopal is called the City of Lakes. Its Upper Lake was made about a thousand years ago, and for over a century four queens, the Begums, ruled the city one after another.",
+   "भोपाल को झीलों का शहर कहते हैं। इसका बड़ा तालाब लगभग एक हज़ार साल पहले बना, और सौ से ज़्यादा साल तक एक के बाद एक चार बेगमों ने यहाँ राज किया।",
+   "ಭೋಪಾಲ್ ಅಂದರೆ ಕೆರೆಗಳ ನಗರ. ಇಲ್ಲಿನ ದೊಡ್ಡ ಕೆರೆ ಮಾಡಿ ಸುಮಾರು ಸಾವಿರ ವರ್ಷವಾಯಿತು. ಒಬ್ಬರ ನಂತರ ಒಬ್ಬರಂತೆ ನಾಲ್ವರು ಬೇಗಂ ರಾಣಿಯರು ನೂರಕ್ಕೂ ಹೆಚ್ಚು ವರ್ಷ ಇಲ್ಲಿ ಆಳಿದರು."
+  ],
+  [
+   "🔭",
+   "Ujjain",
+   "उज्जैन",
+   "ಉಜ್ಜಯಿನಿ",
+   "Ujjain, on the Shipra river, is one of India's oldest cities. Stargazers worked in its stone observatory 300 years ago, and a giant fair, the Simhastha, comes every 12 years.",
+   "शिप्रा नदी पर बसा उज्जैन भारत के सबसे पुराने शहरों में है। 300 साल पहले यहाँ की पत्थर की वेधशाला में तारे देखे जाते थे, और हर 12 साल में सिंहस्थ का विशाल मेला लगता है।",
+   "ಶಿಪ್ರಾ ನದಿಯ ದಡದ ಉಜ್ಜಯಿನಿ ಭಾರತದ ಅತಿ ಹಳೆಯ ನಗರಗಳಲ್ಲಿ ಒಂದು. 300 ವರ್ಷಗಳ ಹಿಂದೆ ಇಲ್ಲಿನ ಕಲ್ಲಿನ ವೀಕ್ಷಣಾಲಯದಲ್ಲಿ ನಕ್ಷತ್ರ ನೋಡುತ್ತಿದ್ದರು. 12 ವರ್ಷಕ್ಕೊಮ್ಮೆ ಸಿಂಹಸ್ಥ ಎಂಬ ದೊಡ್ಡ ಮೇಳ ನಡೆಯುತ್ತದೆ."
+  ],
+  [
+   "🚢",
+   "Mandu",
+   "मांडू",
+   "ಮಾಂಡು",
+   "Mandu is a ruined city on a hilltop, inside walls almost 37 km long. Its Jahaz Mahal stands between two ponds, so in the rains it looks like a ship on water.",
+   "मांडू पहाड़ी पर बसा एक पुराना उजड़ा नगर है, लगभग 37 किलोमीटर लंबी दीवार के अंदर। जहाज़ महल दो तालाबों के बीच है, इसलिए बरसात में पानी पर खड़े जहाज़ जैसा दिखता है।",
+   "ಮಾಂಡು ಬೆಟ್ಟದ ಮೇಲಿನ ಪಾಳುಬಿದ್ದ ನಗರ; ಸುತ್ತಲೂ ಸುಮಾರು 37 ಕಿಲೋಮೀಟರ್ ಉದ್ದದ ಕೋಟೆ ಗೋಡೆ. ಜಹಾಜ್ ಮಹಲ್ ಎರಡು ಕೊಳಗಳ ನಡುವೆ ಇದೆ; ಮಳೆಗಾಲದಲ್ಲಿ ನೀರಿನ ಮೇಲಿನ ಹಡಗಿನಂತೆ ಕಾಣುತ್ತದೆ."
+  ],
+  [
+   "⛰️",
+   "Pachmarhi",
+   "पचमढ़ी",
+   "ಪಚ್‌ಮಢಿ",
+   "Pachmarhi is a cool hill town called the Queen of Satpura. Close by is Dhupgarh, the highest point of Madhya Pradesh at 1,352 metres, loved for its sunsets.",
+   "पचमढ़ी ठंडी पहाड़ी जगह है, जिसे सतपुड़ा की रानी कहते हैं। पास में धूपगढ़ है, 1,352 मीटर पर मध्य प्रदेश की सबसे ऊँची चोटी, जो सूर्यास्त के लिए मशहूर है।",
+   "ಪಚ್‌ಮಢಿ ತಂಪಾದ ಗಿರಿಧಾಮ; ಸಾತ್ಪುರದ ರಾಣಿ ಎಂದು ಕರೆಯುತ್ತಾರೆ. ಹತ್ತಿರದ ಧೂಪ್‌ಗಢ 1,352 ಮೀಟರ್; ಮಧ್ಯಪ್ರದೇಶದ ಅತಿ ಎತ್ತರದ ಜಾಗ. ಅಲ್ಲಿನ ಸೂರ್ಯಾಸ್ತ ನೋಡಲು ಜನ ಸೇರುತ್ತಾರೆ."
+  ],
+  [
+   "🛶",
+   "Bhedaghat",
+   "भेड़ाघाट",
+   "ಭೇಡಾಘಾಟ್",
+   "Near Jabalpur, the Narmada flows between shining cliffs of marble, white, grey and honey coloured. Boats glide through, and the Dhuandhar falls throw up spray like smoke.",
+   "जबलपुर के पास नर्मदा सफ़ेद, सलेटी और शहद के रंग की संगमरमर की चमकती चट्टानों के बीच बहती है। नावें इनके बीच से गुज़रती हैं, और धुआँधार झरना धुएँ जैसी फुहार उड़ाता है।",
+   "ಜಬಲ್‌ಪುರದ ಹತ್ತಿರ ನರ್ಮದಾ ನದಿ ಬಿಳಿ, ಬೂದು, ಜೇನು ಬಣ್ಣದ ಹೊಳೆಯುವ ಅಮೃತಶಿಲೆಯ ಬಂಡೆಗಳ ನಡುವೆ ಹರಿಯುತ್ತದೆ. ದೋಣಿಗಳು ಒಳಗೆ ಸಾಗುತ್ತವೆ. ಧುವಾಂಧಾರ್ ಜಲಪಾತ ಹೊಗೆಯಂಥ ತುಂತುರು ಎಬ್ಬಿಸುತ್ತದೆ."
+  ],
+  [
+   "🎨",
+   "Patangarh · Gond Art",
+   "पाटनगढ़ · गोंड कला",
+   "ಪಾಟನ್‌ಗಢ · ಗೊಂಡ ಕಲೆ",
+   "Patangarh is a village of painters. Jangarh Singh Shyam grew up here and took Gond art from mud walls to paper and canvas, and then to museums far away.",
+   "पाटनगढ़ चित्रकारों का गाँव है। जनगढ़ सिंह श्याम यहीं बड़े हुए और गोंड कला को मिट्टी की दीवारों से काग़ज़ और कैनवस पर, फिर दूर-दूर के संग्रहालयों तक ले गए।",
+   "ಪಾಟನ್‌ಗಢ ಚಿತ್ರಕಾರರ ಹಳ್ಳಿ. ಇಲ್ಲೇ ಬೆಳೆದ ಜನ್‌ಗಢ್ ಸಿಂಗ್ ಶ್ಯಾಮ್ ಗೊಂಡ ಕಲೆಯನ್ನು ಮಣ್ಣಿನ ಗೋಡೆಯಿಂದ ಕಾಗದ, ಕ್ಯಾನ್‌ವಾಸಿಗೆ ತಂದರು; ದೂರದ ವಸ್ತುಸಂಗ್ರಹಾಲಯಗಳಿಗೂ ತಲುಪಿಸಿದರು."
+  ]
+ ],
+ "ploc": [
+  [
+   22.672,
+   81.755
+  ],
+  [
+   23.72,
+   81.02
+  ],
+  [
+   24.853,
+   79.921
+  ],
+  [
+   25.351,
+   78.641
+  ],
+  [
+   26.2303,
+   78.1689
+  ],
+  [
+   23.4795,
+   77.7397
+  ],
+  [
+   23.25,
+   77.395
+  ],
+  [
+   23.18,
+   75.77
+  ],
+  [
+   22.345,
+   75.395
+  ],
+  [
+   22.467,
+   78.433
+  ],
+  [
+   23.13,
+   79.801
+  ],
+  [
+   22.8,
+   81.33
+  ]
+ ],
+ "xtra": [
+  {
+   "ty": 100,
+   "la": 22.718,
+   "lo": 75.855,
+   "n": [
+    "Sarafa, Indore",
+    "सराफ़ा, इंदौर",
+    "ಸರಾಫಾ, ಇಂದೋರ್"
+   ],
+   "f": [
+    "By day the Sarafa lanes of Indore sell gold and silver. At night the jewellers go home and the same lanes fill with food stalls till very late.",
+    "दिन में इंदौर की सराफ़ा गलियों में सोना-चाँदी बिकता है। रात को सुनार घर जाते हैं और वही गलियाँ देर तक खाने के ठेलों से भर जाती हैं।",
+    "ಹಗಲಲ್ಲಿ ಇಂದೋರಿನ ಸರಾಫಾ ಓಣಿಗಳಲ್ಲಿ ಚಿನ್ನ, ಬೆಳ್ಳಿ ಮಾರುತ್ತಾರೆ. ರಾತ್ರಿ ಅಕ್ಕಸಾಲಿಗರು ಮನೆಗೆ ಹೋದ ಮೇಲೆ ಅದೇ ಓಣಿಗಳು ತಡರಾತ್ರಿಯವರೆಗೆ ತಿಂಡಿ ಅಂಗಡಿಗಳಿಂದ ತುಂಬುತ್ತವೆ."
+   ]
+  },
+  {
+   "ty": 101,
+   "la": 22.9383,
+   "lo": 77.6131,
+   "n": [
+    "Bhimbetka",
+    "भीमबेटका",
+    "ಭೀಮ್‌ಬೇಟ್ಕಾ"
+   ],
+   "f": [
+    "More than 750 rock shelters hide in this forest, and about 400 have paintings made by people thousands of years ago. It is a World Heritage Site.",
+    "इस जंगल में 750 से ज़्यादा चट्टानी आश्रय हैं, और लगभग 400 में हज़ारों साल पहले के लोगों के बनाए चित्र हैं। यह विश्व धरोहर है।",
+    "ಈ ಕಾಡಿನಲ್ಲಿ 750ಕ್ಕೂ ಹೆಚ್ಚು ಬಂಡೆ ಗುಹೆಗಳಿವೆ; ಸುಮಾರು 400ರಲ್ಲಿ ಸಾವಿರಾರು ವರ್ಷಗಳ ಹಿಂದಿನ ಜನ ಬಿಡಿಸಿದ ಚಿತ್ರಗಳಿವೆ. ಇದು ವಿಶ್ವ ಪರಂಪರೆಯ ತಾಣ."
+   ]
+  },
+  {
+   "ty": 102,
+   "la": 22.1767,
+   "lo": 75.587,
+   "n": [
+    "Maheshwar",
+    "महेश्वर",
+    "ಮಹೇಶ್ವರ"
+   ],
+   "f": [
+    "Queen Ahilyabai Holkar made Maheshwar her capital in the 18th century. Her fort still looks down on wide stone steps, and looms click near the Narmada.",
+    "रानी अहिल्याबाई होलकर ने 18वीं सदी में महेश्वर को राजधानी बनाया। उनका क़िला आज भी चौड़े घाटों को निहारता है, और नर्मदा के पास करघे खटकते हैं।",
+    "ರಾಣಿ ಅಹಲ್ಯಾಬಾಯಿ ಹೋಳ್ಕರ್ 18ನೇ ಶತಮಾನದಲ್ಲಿ ಮಹೇಶ್ವರವನ್ನು ರಾಜಧಾನಿ ಮಾಡಿಕೊಂಡರು. ಅವರ ಕೋಟೆಯ ಕೆಳಗೆ ಅಗಲವಾದ ಕಲ್ಲಿನ ಮೆಟ್ಟಿಲುಗಳಿವೆ; ನರ್ಮದೆಯ ಪಕ್ಕ ಮಗ್ಗಗಳ ಸದ್ದು."
+   ]
+  },
+  {
+   "ty": 103,
+   "la": 22.2275,
+   "lo": 80.645,
+   "n": [
+    "Kanha Forest",
+    "कान्हा जंगल",
+    "ಕಾನ್ಹಾ ಕಾಡು"
+   ],
+   "f": [
+    "Kanha's golden meadows helped to save the barasingha of central India. The park even has its own mascot, a smiling deer named Bhoorsingh.",
+    "कान्हा के सुनहरे मैदानों ने मध्य भारत के बारहसिंगा को बचाने में मदद की। यहाँ का अपना शुभंकर भी है, भूरसिंह नाम का मुस्कुराता बारहसिंगा।",
+    "ಕಾನ್ಹಾದ ಹೊಂಬಣ್ಣದ ಹುಲ್ಲುಗಾವಲು ಮಧ್ಯಭಾರತದ ಬಾರಾಸಿಂಘಾ ಜಿಂಕೆಗಳನ್ನು ಉಳಿಸಲು ನೆರವಾಯಿತು. ಇಲ್ಲಿಗೆ ಭೂರ್‌ಸಿಂಗ್ ಎಂಬ ನಗುವ ಜಿಂಕೆಯ ಬೊಂಬೆ ಗುರುತೂ ಇದೆ."
+   ]
+  },
+  {
+   "ty": 104,
+   "la": 24.64,
+   "lo": 80.0,
+   "n": [
+    "Panna",
+    "पन्ना",
+    "ಪನ್ನಾ"
+   ],
+   "f": [
+    "Panna is famous for diamonds under the ground and tigers above it. The clear Ken river runs through its forest, past cliffs and crocodiles.",
+    "पन्ना ज़मीन के नीचे हीरों और ऊपर बाघों के लिए मशहूर है। साफ़ केन नदी इसके जंगल से, चट्टानों और मगरमच्छों के पास से बहती है।",
+    "ಪನ್ನಾದಲ್ಲಿ ನೆಲದ ಕೆಳಗೆ ವಜ್ರ, ನೆಲದ ಮೇಲೆ ಹುಲಿ! ತಿಳಿನೀರಿನ ಕೇನ್ ನದಿ ಇಲ್ಲಿನ ಕಾಡಿನಲ್ಲಿ ಬಂಡೆಗಳು, ಮೊಸಳೆಗಳನ್ನು ದಾಟಿ ಹರಿಯುತ್ತದೆ."
+   ]
+  },
+  {
+   "ty": 105,
+   "la": 24.713,
+   "lo": 78.138,
+   "n": [
+    "Chanderi",
+    "चंदेरी",
+    "ಚಂದೇರಿ"
+   ],
+   "f": [
+    "Chanderi has been a weavers' town for hundreds of years. Forts, gates and stepwells stand all around, and in the lanes you hear looms.",
+    "चंदेरी सैकड़ों साल से बुनकरों का शहर है। चारों ओर क़िला, दरवाज़े और बावड़ियाँ हैं, और गलियों में करघों की आवाज़ आती है।",
+    "ಚಂದೇರಿ ನೂರಾರು ವರ್ಷಗಳಿಂದ ನೇಕಾರರ ಊರು. ಸುತ್ತಲೂ ಕೋಟೆ, ಹೆಬ್ಬಾಗಿಲು, ಮೆಟ್ಟಿಲು ಬಾವಿಗಳು; ಓಣಿಗಳಲ್ಲಿ ಮಗ್ಗದ ಸದ್ದು."
+   ]
+  }
+ ],
+ "visit": "https://www.mptourism.com",
+ "spec": [
+  [
+   0,
+   22.8,
+   81.33
+  ],
+  [
+   1,
+   22.2275,
+   80.645
+  ],
+  [
+   2,
+   23.4795,
+   77.7397
+  ],
+  [
+   3,
+   24.43,
+   81.24
+  ],
+  [
+   4,
+   22.718,
+   75.855
+  ],
+  [
+   5,
+   24.713,
+   78.138
+  ],
+  [
+   6,
+   24.853,
+   79.921
+  ],
+  [
+   7,
+   22.36,
+   74.79
+  ],
+  [
+   8,
+   22.72,
+   75.86
+  ],
+  [
+   9,
+   25.65,
+   77.25
+  ],
+  [
+   10,
+   26.2303,
+   78.1689
+  ],
+  [
+   11,
+   22.716,
+   75.85
+  ]
+ ],
+ "peek": {
+  "en": "A white tiger, a palace like a ship, and a deer whose antlers grow into a forest",
+  "hi": "एक सफ़ेद बाघ, जहाज़ जैसा महल, और एक हिरण जिसके सींग जंगल बन जाते हैं",
+  "kn": "ಒಂದು ಬಿಳಿ ಹುಲಿ, ಹಡಗಿನಂಥ ಅರಮನೆ, ಕೊಂಬುಗಳೇ ಕಾಡಾದ ಜಿಂಕೆ"
+ },
+ "mapcol": "#8a2f1d",
+ "landc": [
+  "#f8edcf",
+  "#dfc98a"
+ ],
+ "rland": [
+  "#a7d8ec",
+  "#fdf6e0",
+  "#a9b85e",
+  "#6f8a3a",
+  "broad"
+ ],
+ "colpal": [
+  "#e8782a",
+  "#f3c13a",
+  "#0f8b8d",
+  "#1f4e9c",
+  "#c0392b",
+  "#2e7d4f",
+  "#ffffff",
+  "#8d5a3b",
+  "#9adbe8",
+  "#7a4fb0",
+  "#222",
+  "#e88fb1"
+ ],
+ "ground": {
+  "g": [
+   "#4c7a33",
+   "#8aa84c",
+   "#c6cf7c"
+  ],
+  "soil": "#a5623a",
+  "f": [
+   "#e6c34a",
+   "#d9a441",
+   "#a8bf55",
+   "#efd98a"
+  ],
+  "trees": "broad tall bamboo",
+  "hill": "#a89a5e",
+  "wall": [
+   "#f6e7c6",
+   "#e0a06a",
+   "#cfd9c0"
+  ],
+  "roof": [
+   "#b0502f",
+   "#7d5a3c"
+  ],
+  "kind": "plain"
+ },
+ "fact": [
+  [
+   "Gond artists fill every animal with dots and dashes. They say that seeing a good picture brings good luck.",
+   "गोंड कलाकार हर जानवर को बिंदुओं और छोटी लकीरों से भरते हैं। वे मानते हैं कि अच्छी तस्वीर देखने से भाग्य अच्छा होता है।",
+   "ಗೊಂಡ ಕಲಾವಿದರು ಪ್ರತಿ ಪ್ರಾಣಿಯೊಳಗೂ ಚುಕ್ಕೆ, ಪುಟ್ಟ ಗೆರೆ ತುಂಬುತ್ತಾರೆ. ಒಳ್ಳೆಯ ಚಿತ್ರ ನೋಡಿದರೆ ಅದೃಷ್ಟ ಬರುತ್ತದೆ ಎಂಬುದು ಅವರ ನಂಬಿಕೆ."
+  ],
+  [
+   "The barasingha is the state animal. Its name means twelve horns, but a big stag can have even more points.",
+   "बारहसिंगा राजकीय पशु है। नाम का मतलब है बारह सींग, पर बड़े नर के सींगों पर इससे भी ज़्यादा नोकें हो सकती हैं।",
+   "ಬಾರಾಸಿಂಘಾ ರಾಜ್ಯ ಪ್ರಾಣಿ. ಹೆಸರಿನ ಅರ್ಥ ಹನ್ನೆರಡು ಕೊಂಬು; ಆದರೆ ದೊಡ್ಡ ಗಂಡು ಜಿಂಕೆಗೆ ಇನ್ನೂ ಹೆಚ್ಚು ಕವಲುಗಳಿರಬಹುದು."
+  ],
+  [
+   "The Great Stupa is about 16 metres high and 36 metres wide. People walk round it slowly, in peace.",
+   "महान स्तूप लगभग 16 मीटर ऊँचा और 36 मीटर चौड़ा है। लोग शांति से धीरे-धीरे इसकी परिक्रमा करते हैं।",
+   "ದೊಡ್ಡ ಸ್ತೂಪ ಸುಮಾರು 16 ಮೀಟರ್ ಎತ್ತರ, 36 ಮೀಟರ್ ಅಗಲ. ಜನ ಶಾಂತವಾಗಿ, ನಿಧಾನವಾಗಿ ಇದರ ಸುತ್ತ ನಡೆಯುತ್ತಾರೆ."
+  ],
+  [
+   "In 1951 a white cub named Mohan was found in the forests of Rewa. White tigers in zoos today are his family.",
+   "1951 में रीवा के जंगलों में मोहन नाम का सफ़ेद शावक मिला। आज चिड़ियाघरों के सफ़ेद बाघ उसी के परिवार के हैं।",
+   "1951ರಲ್ಲಿ ರೇವಾ ಕಾಡಿನಲ್ಲಿ ಮೋಹನ್ ಎಂಬ ಬಿಳಿ ಹುಲಿಮರಿ ಸಿಕ್ಕಿತು. ಇಂದು ಮೃಗಾಲಯಗಳಲ್ಲಿರುವ ಬಿಳಿ ಹುಲಿಗಳು ಅದರದೇ ಸಂತತಿ."
+  ],
+  [
+   "Indore wakes up to poha: soft flattened rice, steamed, with sev, lemon and a pinch of special jeeravan masala.",
+   "इंदौर की सुबह पोहे से होती है: भाप में पका नरम पोहा, ऊपर सेव, नींबू और चुटकी भर जीरावन मसाला।",
+   "ಇಂದೋರಿನ ಬೆಳಗು ಶುರುವಾಗುವುದು ಅವಲಕ್ಕಿಯಿಂದ: ಹಬೆಯಲ್ಲಿ ಬೆಂದ ಮೆತ್ತನೆ ಅವಲಕ್ಕಿ, ಮೇಲೆ ಸೇವು, ನಿಂಬೆ, ಚಿಟಿಕೆ ಜೀರಾವನ್ ಮಸಾಲೆ."
+  ],
+  [
+   "Chanderi cloth mixes silk and cotton. It is so light and sheer that people call it woven air.",
+   "चंदेरी कपड़ा रेशम और सूत से बुना जाता है। यह इतना हल्का और महीन होता है कि लोग इसे बुनी हुई हवा कहते हैं।",
+   "ಚಂದೇರಿ ಬಟ್ಟೆ ರೇಷ್ಮೆ, ಹತ್ತಿ ಸೇರಿಸಿ ನೇಯ್ದದ್ದು. ಎಷ್ಟು ಹಗುರ, ತೆಳು ಅಂದರೆ ಜನ ಇದನ್ನು ನೇಯ್ದ ಗಾಳಿ ಎನ್ನುತ್ತಾರೆ."
+  ],
+  [
+   "The Kandariya Mahadeva temple rises like a mountain of little peaks, more than 30 metres high.",
+   "कंदरिया महादेव मंदिर छोटी-छोटी चोटियों वाले पहाड़ की तरह 30 मीटर से भी ऊँचा उठता है।",
+   "ಕಂದರಿಯಾ ಮಹಾದೇವ ದೇಗುಲ ಪುಟ್ಟ ಪುಟ್ಟ ಶಿಖರಗಳ ಬೆಟ್ಟದಂತೆ 30 ಮೀಟರಿಗೂ ಹೆಚ್ಚು ಎತ್ತರಕ್ಕೆ ಏರುತ್ತದೆ."
+  ],
+  [
+   "Bagh cloth is printed by hand with carved wooden blocks. The red and black cloth is washed in the village river.",
+   "बाघ का कपड़ा लकड़ी के तराशे ठप्पों से हाथ से छापा जाता है। लाल और काला कपड़ा गाँव की नदी में धोया जाता है।",
+   "ಬಾಘ್ ಬಟ್ಟೆಗೆ ಕೆತ್ತಿದ ಮರದ ಅಚ್ಚುಗಳಿಂದ ಕೈಯಲ್ಲೇ ಅಚ್ಚು ಹಾಕುತ್ತಾರೆ. ಕೆಂಪು, ಕಪ್ಪು ಬಣ್ಣದ ಬಟ್ಟೆಯನ್ನು ಊರಿನ ಹೊಳೆಯಲ್ಲಿ ತೊಳೆಯುತ್ತಾರೆ."
+  ],
+  [
+   "For bhutte ka kees, fresh corn is grated and cooked slowly with ghee, milk and mild spices. So creamy!",
+   "भुट्टे के कीस के लिए ताज़ा भुट्टा कसकर घी, दूध और हल्के मसालों में धीरे-धीरे पकाते हैं। एकदम मलाईदार!",
+   "ಜೋಳದ ಕೀಸ್‌ಗೆ ಹಸಿ ಮೆಕ್ಕೆಜೋಳ ತುರಿದು, ತುಪ್ಪ, ಹಾಲು, ಹಿತವಾದ ಮಸಾಲೆಯಲ್ಲಿ ನಿಧಾನವಾಗಿ ಬೇಯಿಸುತ್ತಾರೆ. ಕೆನೆಯಂತೆ ಮೆತ್ತಗೆ!"
+  ],
+  [
+   "Cheetahs had vanished from India for 70 years. In September 2022, eight came from Namibia to live in Kuno.",
+   "भारत से चीते 70 साल तक ग़ायब रहे। सितंबर 2022 में नामीबिया से आठ चीते कूनो में रहने आए।",
+   "ಭಾರತದಲ್ಲಿ 70 ವರ್ಷ ಚೀತಾಗಳೇ ಇರಲಿಲ್ಲ. ಸೆಪ್ಟೆಂಬರ್ 2022ರಲ್ಲಿ ನಮೀಬಿಯಾದಿಂದ ಎಂಟು ಚೀತಾಗಳು ಕೂನೋ ಕಾಡಿಗೆ ಬಂದವು."
+  ],
+  [
+   "Raja Man Singh Tomar built this palace 500 years ago. Look for the row of yellow ducks on its blue tiles!",
+   "राजा मान सिंह तोमर ने यह महल 500 साल पहले बनवाया। नीली टाइलों पर पीली बत्तखों की क़तार ढूँढो!",
+   "ರಾಜ ಮಾನ್ ಸಿಂಗ್ ತೋಮರ್ 500 ವರ್ಷಗಳ ಹಿಂದೆ ಈ ಅರಮನೆ ಕಟ್ಟಿಸಿದರು. ನೀಲಿ ಹೆಂಚುಗಳ ಮೇಲಿನ ಹಳದಿ ಬಾತುಕೋಳಿ ಸಾಲನ್ನು ಹುಡುಕಿ!"
+  ],
+  [
+   "Garadu is a winter yam. Indore's night market fries it crisp and tosses it with lemon and a hot masala.",
+   "गराडू सर्दियों का कंद है। इंदौर के रात के बाज़ार में इसे कुरकुरा तलकर नींबू और तीखा मसाला डालते हैं।",
+   "ಗರಾಡು ಚಳಿಗಾಲದ ಒಂದು ಗೆಣಸು. ಇಂದೋರಿನ ರಾತ್ರಿ ಸಂತೆಯಲ್ಲಿ ಇದನ್ನು ಗರಿಗರಿ ಕರಿದು ನಿಂಬೆ, ಖಾರದ ಮಸಾಲೆ ಹಾಕುತ್ತಾರೆ."
+  ],
+  [
+   "Trees in Gond art are full of guests: birds on the branches, deer in the shade, and sometimes a whole story.",
+   "गोंड कला के पेड़ मेहमानों से भरे रहते हैं: डालियों पर चिड़ियाँ, छाया में हिरण, और कभी पूरी कहानी।",
+   "ಗೊಂಡ ಕಲೆಯ ಮರಗಳ ತುಂಬ ಅತಿಥಿಗಳು: ಕೊಂಬೆಯಲ್ಲಿ ಹಕ್ಕಿ, ನೆರಳಲ್ಲಿ ಜಿಂಕೆ, ಕೆಲವೊಮ್ಮೆ ಒಂದಿಡೀ ಕಥೆ."
+  ],
+  [
+   "The chausingha is the only antelope with four horns. It is small and shy, and hides in tall grass.",
+   "चौसिंगा अकेला मृग है जिसके चार सींग होते हैं। यह छोटा और शर्मीला है, और ऊँची घास में छिप जाता है।",
+   "ನಾಲ್ಕು ಕೊಂಬುಗಳಿರುವ ಒಂದೇ ಹುಲ್ಲೆ ಕೊಂಡುಕುರಿ. ಚಿಕ್ಕದು, ನಾಚಿಕೆ ಸ್ವಭಾವ; ಎತ್ತರದ ಹುಲ್ಲಿನಲ್ಲಿ ಅಡಗುತ್ತದೆ."
+  ],
+  [
+   "Sanchi's four gateways are about 2,000 years old. Ivory carvers from nearby Vidisha helped to carve one of them.",
+   "साँची के चार तोरण लगभग 2,000 साल पुराने हैं। इनमें से एक को तराशने में पास के विदिशा के हाथीदाँत कारीगरों ने मदद की।",
+   "ಸಾಂಚಿಯ ನಾಲ್ಕು ತೋರಣಗಳಿಗೆ ಸುಮಾರು 2,000 ವರ್ಷ. ಒಂದನ್ನು ಕೆತ್ತಲು ಹತ್ತಿರದ ವಿದಿಶಾದ ದಂತದ ಕುಶಲಕರ್ಮಿಗಳು ನೆರವಾದರು."
+  ],
+  [
+   "No two tigers have the same stripes. Madhya Pradesh has so many that it is called the Tiger State.",
+   "किन्हीं दो बाघों की धारियाँ एक जैसी नहीं होतीं। मध्य प्रदेश में इतने बाघ हैं कि इसे टाइगर स्टेट कहते हैं।",
+   "ಒಂದು ಹುಲಿಯ ಪಟ್ಟೆ ಇನ್ನೊಂದಕ್ಕೆ ಇರುವುದಿಲ್ಲ. ಮಧ್ಯಪ್ರದೇಶದಲ್ಲಿ ಎಷ್ಟೊಂದು ಹುಲಿಗಳಿವೆ ಅಂದರೆ ಇದನ್ನು ಹುಲಿಗಳ ರಾಜ್ಯ ಎನ್ನುತ್ತಾರೆ."
+  ],
+  [
+   "Sabudana pearls come from the tapioca root. Indore steams this khichdi and tops it with peanuts and chips.",
+   "साबूदाना टैपिओका की जड़ से बनता है। इंदौर में इसकी खिचड़ी भाप पर गरम रखकर मूँगफली और चिप्स डालते हैं।",
+   "ಸಾಬಕ್ಕಿ ಮಾಡುವುದು ಮರಗೆಣಸಿನಿಂದ. ಇಂದೋರಿನಲ್ಲಿ ಈ ಖಿಚಡಿಯನ್ನು ಹಬೆಯಲ್ಲಿ ಬಿಸಿ ಇಟ್ಟು, ಮೇಲೆ ಕಡಲೆಕಾಯಿ, ಚಿಪ್ಸ್ ಹಾಕುತ್ತಾರೆ."
+  ],
+  [
+   "Queen Ahilyabai Holkar brought weavers to Maheshwar. The borders copy carvings on the fort and waves of the Narmada.",
+   "रानी अहिल्याबाई होलकर ने महेश्वर में बुनकर बसाए। साड़ी के किनारों पर क़िले की नक्काशी और नर्मदा की लहरें उतरी हैं।",
+   "ರಾಣಿ ಅಹಲ್ಯಾಬಾಯಿ ಹೋಳ್ಕರ್ ಮಹೇಶ್ವರಕ್ಕೆ ನೇಕಾರರನ್ನು ಕರೆಸಿದರು. ಸೀರೆಯ ಅಂಚಿನಲ್ಲಿ ಕೋಟೆಯ ಕೆತ್ತನೆ, ನರ್ಮದೆಯ ಅಲೆಗಳ ವಿನ್ಯಾಸ."
+  ],
+  [
+   "Orchha's stone cenotaphs were built to remember its kings. Big vultures like to rest on the tall spires.",
+   "ओरछा की पत्थर की छतरियाँ उसके राजाओं की याद में बनीं। ऊँचे शिखरों पर बड़े-बड़े गिद्ध आराम करते हैं।",
+   "ಓರ್ಛಾದ ಕಲ್ಲಿನ ಛತ್ರಿಗಳನ್ನು ರಾಜರ ನೆನಪಿಗಾಗಿ ಕಟ್ಟಿದರು. ಎತ್ತರದ ಶಿಖರಗಳ ಮೇಲೆ ದೊಡ್ಡ ರಣಹದ್ದುಗಳು ವಿಶ್ರಮಿಸುತ್ತವೆ."
+  ],
+  [
+   "In batik, hot wax is drawn on cloth so the dye cannot enter. Bherugarh, near Ujjain, is full of batik makers.",
+   "बाटिक में कपड़े पर गरम मोम से चित्र बनाते हैं, ताकि वहाँ रंग न चढ़े। उज्जैन के पास भेरूगढ़ में बहुत से बाटिक कारीगर हैं।",
+   "ಬಾಟಿಕ್‌ನಲ್ಲಿ ಬಟ್ಟೆಯ ಮೇಲೆ ಬಿಸಿ ಮೇಣದಿಂದ ಚಿತ್ರ ಬಿಡಿಸುತ್ತಾರೆ; ಅಲ್ಲಿ ಬಣ್ಣ ಹಿಡಿಯುವುದಿಲ್ಲ. ಉಜ್ಜಯಿನಿಯ ಹತ್ತಿರದ ಭೇರುಗಢದ ತುಂಬ ಬಾಟಿಕ್ ಕಲಾವಿದರು."
+  ],
+  [
+   "When the first rain falls, corn is roasted on glowing coals and rubbed with lemon, salt and chilli.",
+   "पहली बारिश आते ही भुट्टे अंगारों पर सिकते हैं और उन पर नींबू, नमक और मिर्च मली जाती है।",
+   "ಮೊದಲ ಮಳೆ ಬಂದೊಡನೆ ಮೆಕ್ಕೆಜೋಳವನ್ನು ಕೆಂಡದ ಮೇಲೆ ಸುಟ್ಟು, ನಿಂಬೆ, ಉಪ್ಪು, ಖಾರ ಸವರುತ್ತಾರೆ."
+  ],
+  [
+   "A leopard has rings of spots called rosettes, and it can carry its food up a tree. Spot the difference from the cheetah!",
+   "तेंदुए के धब्बे फूल जैसे छल्ले होते हैं, और वह खाना पेड़ पर चढ़ा लेता है। चीते से फ़र्क़ पहचानो!",
+   "ಚಿರತೆಯ ಮೈಮೇಲೆ ಹೂವಿನಂಥ ಉಂಗುರದ ಮಚ್ಚೆಗಳು; ಆಹಾರವನ್ನು ಮರದ ಮೇಲೆ ಹೊತ್ತೊಯ್ಯುತ್ತದೆ. ಚೀತಾಗೂ ಇದಕ್ಕೂ ವ್ಯತ್ಯಾಸ ಹುಡುಕಿ!"
+  ],
+  [
+   "Jahaz Mahal means ship palace. It is long and narrow, with water on both sides and little pavilions like cabins on top.",
+   "जहाज़ महल लंबा और पतला है, दोनों ओर पानी है, और छत पर छोटी छतरियाँ जहाज़ के कमरों जैसी लगती हैं।",
+   "ಜಹಾಜ್ ಅಂದರೆ ಹಡಗು. ಉದ್ದ, ಕಿರಿದಾದ ಈ ಮಹಲಿನ ಎರಡೂ ಕಡೆ ನೀರು; ಮೇಲಿನ ಪುಟ್ಟ ಮಂಟಪಗಳು ಹಡಗಿನ ಕೋಣೆಗಳಂತೆ."
+  ],
+  [
+   "Khopra patties hide a surprise. Under the potato crust is sweet grated coconut with nuts and raisins.",
+   "खोपरा पैटीज़ में एक राज़ छिपा है। आलू की परत के अंदर मीठा कसा नारियल, मेवे और किशमिश होते हैं।",
+   "ಕೊಬ್ಬರಿ ಪ್ಯಾಟೀಸಿನಲ್ಲಿ ಒಂದು ಗುಟ್ಟಿದೆ. ಆಲೂಗಡ್ಡೆ ಹೊದಿಕೆಯೊಳಗೆ ಸಿಹಿ ತೆಂಗಿನ ತುರಿ, ಗೋಡಂಬಿ, ಒಣದ್ರಾಕ್ಷಿ."
+  ],
+  [
+   "Mawa bati is a big cousin of the gulab jamun, made of khoya, with a filling of nuts and a bath of syrup.",
+   "मावा बाटी गुलाब जामुन की बड़ी बहन है: खोए की बनी, अंदर मेवे, और चाशनी में नहाई हुई।",
+   "ಮಾವಾ ಬಾಟಿ ಗುಲಾಬ್ ಜಾಮೂನಿನ ದೊಡ್ಡಕ್ಕ: ಖೋವಾದಿಂದ ಮಾಡಿ, ಒಳಗೆ ಗೋಡಂಬಿ, ಬಾದಾಮಿ ತುಂಬಿ, ಪಾಕದಲ್ಲಿ ಮುಳುಗಿಸಿದ್ದು."
+  ],
+  [
+   "Elsewhere shikanji is lemon water. In Indore it is a thick, cold drink of milk, saffron, cardamom and nuts.",
+   "और जगह शिकंजी नींबू पानी होती है। इंदौर में यह दूध, केसर, इलायची और मेवों का गाढ़ा, ठंडा पेय है।",
+   "ಬೇರೆ ಕಡೆ ಶಿಕಂಜಿ ಅಂದರೆ ನಿಂಬೆ ಪಾನಕ. ಇಂದೋರಿನಲ್ಲಿ ಅದು ಹಾಲು, ಕೇಸರಿ, ಏಲಕ್ಕಿ, ಗೋಡಂಬಿ ಹಾಕಿದ ಗಟ್ಟಿಯಾದ ತಂಪು ಪಾನೀಯ."
+  ],
+  [
+   "Gajak is sesame and jaggery beaten flat again and again until it snaps. Morena's gajak has a GI tag.",
+   "गजक के लिए तिल और गुड़ को बार-बार कूटते हैं, जब तक वह ख़स्ता न हो जाए। मुरैना की गजक को जीआई टैग मिला है।",
+   "ಎಳ್ಳು, ಬೆಲ್ಲವನ್ನು ಮತ್ತೆ ಮತ್ತೆ ಕುಟ್ಟಿ ಚಪ್ಪಟೆ ಮಾಡಿದರೆ ಗರಿಗರಿ ಗಜಕ್. ಮೊರೇನಾದ ಗಜಕ್‌ಗೆ ಜಿಐ ಗುರುತು ಇದೆ."
+  ],
+  [
+   "Ratlam's sev is thick, crunchy and spiced with clove and pepper. In Malwa it goes on almost everything!",
+   "रतलाम की सेव मोटी, कुरकुरी और लौंग-काली मिर्च वाली होती है। मालवा में यह लगभग हर चीज़ पर डलती है!",
+   "ರತ್ಲಾಮಿನ ಸೇವು ದಪ್ಪ, ಗರಿಗರಿ; ಲವಂಗ, ಕಾಳುಮೆಣಸಿನ ಖಾರ. ಮಾಲ್ವಾದಲ್ಲಿ ಇದನ್ನು ಹಾಕದ ತಿಂಡಿಯೇ ಇಲ್ಲ ಅನ್ನಬಹುದು!"
+  ],
+  [
+   "This jalebi is made with khoya, so it turns dark brown, almost black, and tastes like a gulab jamun in a swirl.",
+   "यह जलेबी खोए से बनती है, इसलिए गहरी भूरी, लगभग काली हो जाती है। स्वाद घुमावदार गुलाब जामुन जैसा!",
+   "ಈ ಜಿಲೇಬಿಯನ್ನು ಖೋವಾದಿಂದ ಮಾಡುತ್ತಾರೆ; ಹಾಗಾಗಿ ಬಣ್ಣ ಕಡುಕಂದು, ಹೆಚ್ಚುಕಮ್ಮಿ ಕಪ್ಪು. ರುಚಿ ಸುರುಳಿ ಸುತ್ತಿದ ಗುಲಾಬ್ ಜಾಮೂನಿನಂತೆ."
+  ],
+  [
+   "Sharbati wheat shines like gold and tastes a little sweet. Its flour makes rotis that stay soft for hours.",
+   "शरबती गेहूँ सोने जैसा चमकता है और हल्का मीठा होता है। इसके आटे की रोटी घंटों नरम रहती है।",
+   "ಶರ್ಬತಿ ಗೋಧಿ ಚಿನ್ನದಂತೆ ಹೊಳೆಯುತ್ತದೆ, ರುಚಿ ಸ್ವಲ್ಪ ಸಿಹಿ. ಇದರ ರೊಟ್ಟಿ ಗಂಟೆಗಟ್ಟಲೆ ಮೆತ್ತಗೇ ಇರುತ್ತದೆ."
+  ],
+  [
+   "Madhya Pradesh grows more garlic than any other state. Riyawan village gave its name to a strong, white kind.",
+   "मध्य प्रदेश सबसे ज़्यादा लहसुन उगाने वाला राज्य है। रियावन गाँव के नाम पर एक तीखी, सफ़ेद क़िस्म मशहूर है।",
+   "ಭಾರತದಲ್ಲಿ ಅತಿ ಹೆಚ್ಚು ಬೆಳ್ಳುಳ್ಳಿ ಬೆಳೆಯುವ ರಾಜ್ಯ ಮಧ್ಯಪ್ರದೇಶ. ಘಾಟಾದ ಒಂದು ಬಿಳಿ ತಳಿಗೆ ರಿಯಾವನ್ ಹಳ್ಳಿಯ ಹೆಸರೇ ಇದೆ."
+  ],
+  [
+   "The state bird is called dudhraj, the milk king. The white male trails two long ribbons behind him as he flies.",
+   "राजकीय पक्षी दूधराज है। सफ़ेद नर उड़ता है तो पीछे दो लंबे फ़ीते लहराते हैं।",
+   "ರಾಜ್ಯ ಪಕ್ಷಿ ಇದು; ಹಿಂದಿಯಲ್ಲಿ ದೂಧ್‌ರಾಜ್. ಬಿಳಿ ಗಂಡು ಹಕ್ಕಿ ಹಾರುವಾಗ ಹಿಂದೆ ಉದ್ದನೆಯ ಎರಡು ರಿಬ್ಬನ್ ತೇಲುತ್ತವೆ."
+  ],
+  [
+   "The gharial eats fish and has a snout like a long pair of tongs. The Chambal river is one of its last homes.",
+   "घड़ियाल मछली खाता है और उसका थूथन लंबे चिमटे जैसा होता है। चंबल नदी उसके आख़िरी घरों में से एक है।",
+   "ಘರಿಯಾಲ್ ಮೀನು ತಿನ್ನುವ ಮೊಸಳೆ; ಮೂತಿ ಉದ್ದನೆಯ ಇಕ್ಕಳದಂತೆ. ಚಂಬಲ್ ನದಿ ಅದರ ಕೊನೆಯ ನೆಲೆಗಳಲ್ಲಿ ಒಂದು."
+  ],
+  [
+   "The skimmer flies low with its long lower beak cutting the water like scissors, until it touches a fish.",
+   "पनचीरा नीचे उड़ते हुए अपनी लंबी निचली चोंच से कैंची की तरह पानी चीरता है, जब तक मछली न छू जाए।",
+   "ಸ್ಕಿಮ್ಮರ್ ಕೆಳಗೆ ಹಾರುತ್ತಾ, ಉದ್ದನೆಯ ಕೆಳಕೊಕ್ಕಿನಿಂದ ಕತ್ತರಿಯಂತೆ ನೀರು ಸೀಳುತ್ತದೆ; ಮೀನು ತಗುಲಿದೊಡನೆ ಹಿಡಿಯುತ್ತದೆ."
+  ],
+  [
+   "A batua is a tiny drawstring purse from old Bhopal, stitched with beads and gold thread by patient hands.",
+   "बटुआ पुराने भोपाल की डोरी वाली नन्ही थैली है, जिस पर धैर्य से मोती और सुनहरे धागे टाँके जाते हैं।",
+   "ಬಟುವಾ ಹಳೆ ಭೋಪಾಲಿನ ದಾರ ಎಳೆಯುವ ಪುಟ್ಟ ಚೀಲ; ತಾಳ್ಮೆಯಿಂದ ಮಣಿ, ಜರಿದಾರ ಹೊಲಿದು ಮಾಡುತ್ತಾರೆ."
+  ],
+  [
+   "In Budhni, wood spins on a lathe while sticks of colour melt on to it. Out come tops, rattles and carts.",
+   "बुधनी में लकड़ी ख़राद पर घूमती है और रंगीन लाख उस पर पिघलती है। फिर निकलते हैं लट्टू, झुनझुने और गाड़ियाँ।",
+   "ಬುಧ್ನಿಯಲ್ಲಿ ಮರ ಚರಕಿಯ ಮೇಲೆ ತಿರುಗುವಾಗ ಬಣ್ಣದ ಅರಗು ಕರಗಿ ಅಂಟುತ್ತದೆ. ಬುಗುರಿ, ಗಿಲಕಿ, ಗಾಡಿಗಳು ತಯಾರು!"
+  ],
+  [
+   "Jhabua's cloth dolls come in pairs, dressed like villagers of the Bhil community, with turbans, silver and bright skirts.",
+   "झाबुआ की कपड़े की गुड़ियाँ जोड़ी में आती हैं, भील गाँवों के लोगों जैसी सजी: पगड़ी, चाँदी और चटक घाघरा।",
+   "ಝಾಬುವಾದ ಬಟ್ಟೆ ಬೊಂಬೆಗಳು ಜೋಡಿಯಾಗಿ ಬರುತ್ತವೆ; ಭಿಲ್ ಹಳ್ಳಿಗರಂತೆ ಪೇಟ, ಬೆಳ್ಳಿ ಒಡವೆ, ಬಣ್ಣದ ಲಂಗ ತೊಟ್ಟಿರುತ್ತವೆ."
+  ],
+  [
+   "Gwalior is a city of music. In the Sarod Ghar museum, a family of sarod players keeps its old instruments.",
+   "ग्वालियर संगीत का शहर है। सरोद घर संग्रहालय में सरोद बजाने वाले एक परिवार के पुराने वाद्य रखे हैं।",
+   "ಗ್ವಾಲಿಯರ್ ಸಂಗೀತದ ನಗರ. ಸರೋದ್ ಘರ್ ಸಂಗ್ರಹಾಲಯದಲ್ಲಿ ಸರೋದ್ ವಾದಕರ ಮನೆತನವೊಂದರ ಹಳೆಯ ವಾದ್ಯಗಳಿವೆ."
+  ],
+  [
+   "In Malwa, a woman dances the Matki alone, turning in circles with a pot balanced on her veiled head.",
+   "मालवा में मटकी नाच एक महिला अकेले करती है, घूँघट वाले सिर पर मटकी सँभाले गोल-गोल घूमते हुए।",
+   "ಮಾಲ್ವಾದಲ್ಲಿ ಮಟ್ಕಿ ಕುಣಿತವನ್ನು ಮಹಿಳೆ ಒಬ್ಬರೇ ಮಾಡುತ್ತಾರೆ; ಸೆರಗು ಹೊದ್ದ ತಲೆಯ ಮೇಲೆ ಮಡಕೆ ಹೊತ್ತು ಗಿರಗಿರನೆ ಸುತ್ತುತ್ತಾರೆ."
+  ],
+  [
+   "Long, long ago people painted bison, deer and dancers on these rocks, in white and red earth colours.",
+   "बहुत-बहुत पहले लोगों ने इन चट्टानों पर सफ़ेद और लाल मिट्टी के रंगों से भैंसे, हिरण और नाचते लोग बनाए।",
+   "ಬಹಳ ಬಹಳ ಹಿಂದೆ ಜನ ಈ ಬಂಡೆಗಳ ಮೇಲೆ ಬಿಳಿ, ಕೆಂಪು ಮಣ್ಣಿನ ಬಣ್ಣದಿಂದ ಕಾಡುಕೋಣ, ಜಿಂಕೆ, ಕುಣಿಯುವವರನ್ನು ಬಿಡಿಸಿದರು."
+  ],
+  [
+   "Heliodorus, a visitor sent by a Greek king, raised this pillar near Vidisha more than 2,100 years ago.",
+   "एक यूनानी राजा के भेजे दूत हेलियोडोरस ने 2,100 से ज़्यादा साल पहले विदिशा के पास यह स्तंभ खड़ा करवाया।",
+   "ಗ್ರೀಕ್ ರಾಜರೊಬ್ಬರು ಕಳುಹಿಸಿದ ರಾಯಭಾರಿ ಹೆಲಿಯೊಡೋರಸ್ 2,100ಕ್ಕೂ ಹೆಚ್ಚು ವರ್ಷಗಳ ಹಿಂದೆ ವಿದಿಶಾದ ಬಳಿ ಈ ಕಂಬ ನಿಲ್ಲಿಸಿದರು."
+  ],
+  [
+   "Carvers at Bhedaghat turn soft marble into little elephants, lamps and boxes beside the river.",
+   "भेड़ाघाट के कारीगर नदी किनारे नरम संगमरमर से छोटे हाथी, दीपक और डिब्बे तराशते हैं।",
+   "ಭೇಡಾಘಾಟ್‌ನ ಶಿಲ್ಪಿಗಳು ನದಿಯ ಪಕ್ಕ ಕುಳಿತು ಮೆದು ಅಮೃತಶಿಲೆಯಲ್ಲಿ ಪುಟ್ಟ ಆನೆ, ದೀಪ, ಡಬ್ಬಿಗಳನ್ನು ಕೆತ್ತುತ್ತಾರೆ."
+  ],
+  [
+   "In The Jungle Book, wolves bring up the boy Mowgli. The story is set in the Seoni hills of Madhya Pradesh.",
+   "जंगल बुक में भेड़िये मोगली को पालते हैं। यह कहानी मध्य प्रदेश की सिवनी की पहाड़ियों की है।",
+   "ಜಂಗಲ್ ಬುಕ್ ಕಥೆಯಲ್ಲಿ ಮೋಗ್ಲಿಯನ್ನು ಸಾಕುವುದು ತೋಳಗಳು. ಆ ಕಥೆ ನಡೆಯುವುದು ಮಧ್ಯಪ್ರದೇಶದ ಸಿವನಿ ಬೆಟ್ಟಗಳಲ್ಲಿ."
+  ],
+  [
+   "The name means crown of mosques. Begum Shah Jahan of Bhopal began it, and it is among the largest in India.",
+   "नाम का मतलब है मस्जिदों का ताज। भोपाल की शाहजहाँ बेगम ने इसे शुरू करवाया, और यह भारत की सबसे बड़ी मस्जिदों में है।",
+   "ಹೆಸರಿನ ಅರ್ಥ ಮಸೀದಿಗಳ ಕಿರೀಟ. ಭೋಪಾಲಿನ ಷಾಜಹಾನ್ ಬೇಗಂ ಇದನ್ನು ಶುರು ಮಾಡಿಸಿದರು. ಇದು ಭಾರತದ ಅತಿ ದೊಡ್ಡ ಮಸೀದಿಗಳಲ್ಲಿ ಒಂದು."
+  ]
+ ],
+ "ride": [
+  [
+   [
+    "The jeep slips through the morning mist. Every leaf wears a row of shining drops.",
+    "Diya opens her notebook and draws them: dot, dot, dot. That is pattern number one!"
+   ],
+   [
+    "जीप सुबह की धुंध में से निकलती है। हर पत्ते पर चमकती बूँदों की क़तार है।",
+    "दीया अपनी कॉपी खोलकर उन्हें बनाती है: बिंदु, बिंदु, बिंदु। यह हुआ पहला नमूना!"
+   ],
+   [
+    "ಜೀಪು ಬೆಳಗಿನ ಮಂಜಿನಲ್ಲಿ ನುಸುಳುತ್ತದೆ. ಪ್ರತಿ ಎಲೆಯ ಮೇಲೂ ಹೊಳೆಯುವ ಹನಿಗಳ ಸಾಲು.",
+    "ದಿಯಾ ಪುಸ್ತಕ ತೆರೆದು ಬಿಡಿಸುತ್ತಾಳೆ: ಚುಕ್ಕೆ, ಚುಕ್ಕೆ, ಚುಕ್ಕೆ. ಇದು ಮೊದಲ ವಿನ್ಯಾಸ!"
+   ]
+  ],
+  [
+   [
+    "\"Look, a tiger walked here!\" whispers the forest guard. Round toe marks cross the sandy path.",
+    "From the bus, Diya draws them quickly, and looks behind her just once. Or twice."
+   ],
+   [
+    "\"देखो, यहाँ से बाघ गया है!\" वन रक्षक फुसफुसाते हैं। रेतीले रास्ते पर गोल पंजों के निशान हैं।",
+    "बस में बैठकर दीया उन्हें झट से बनाती है, और पीछे मुड़कर बस एक बार देखती है। या दो बार।"
+   ],
+   [
+    "\"ನೋಡು, ಇಲ್ಲಿ ಹುಲಿ ನಡೆದಿದೆ!\" ಎಂದು ಅರಣ್ಯ ಕಾವಲುಗಾರರು ಪಿಸುಗುಟ್ಟುತ್ತಾರೆ. ಮರಳಿನ ಹಾದಿಯಲ್ಲಿ ದುಂಡನೆಯ ಹೆಜ್ಜೆ ಗುರುತುಗಳು.",
+    "ಬಸ್ಸಿನಲ್ಲಿ ಕುಳಿತು ದಿಯಾ ಬೇಗ ಬೇಗ ಬಿಡಿಸುತ್ತಾಳೆ. ಒಂದೇ ಒಂದು ಸಲ ಹಿಂದೆ ತಿರುಗಿ ನೋಡುತ್ತಾಳೆ. ಇಲ್ಲ, ಎರಡು ಸಲ."
+   ]
+  ],
+  [
+   [
+    "The train pulls away, and the temple tops grow smaller and smaller, like a line of little hills.",
+    "Up, down, up, down goes her pencil. Triangles fill a whole page."
+   ],
+   [
+    "रेलगाड़ी चल पड़ती है, और मंदिरों के शिखर छोटे होते जाते हैं, जैसे नन्ही पहाड़ियों की क़तार।",
+    "ऊपर, नीचे, ऊपर, नीचे चलती है पेंसिल। पूरा पन्ना तिकोनों से भर जाता है।"
+   ],
+   [
+    "ರೈಲು ಹೊರಡುತ್ತದೆ; ದೇಗುಲದ ಶಿಖರಗಳು ಚಿಕ್ಕದಾಗುತ್ತಾ ಪುಟ್ಟ ಬೆಟ್ಟಗಳ ಸಾಲಿನಂತೆ ಕಾಣುತ್ತವೆ.",
+    "ಮೇಲೆ, ಕೆಳಗೆ, ಮೇಲೆ, ಕೆಳಗೆ ಪೆನ್ಸಿಲ್ ಓಡುತ್ತದೆ. ಒಂದು ಪುಟದ ತುಂಬ ತ್ರಿಕೋನಗಳು."
+   ]
+  ],
+  [
+   [
+    "On the bus Diya peeps at the sun through her fingers, just like the stone window screens of Orchha.",
+    "Six little sides, and then six more. \"Like a honeycomb!\" says the boy in the next seat."
+   ],
+   [
+    "बस में दीया उँगलियों के बीच से सूरज को झाँककर देखती है, जैसे ओरछा की पत्थर की जालियों से।",
+    "छह छोटी भुजाएँ, फिर और छह। \"शहद के छत्ते जैसा!\" बग़ल की सीट का लड़का कहता है।"
+   ],
+   [
+    "ಬಸ್ಸಿನಲ್ಲಿ ದಿಯಾ ಬೆರಳುಗಳ ಸಂದಿಯಿಂದ ಸೂರ್ಯನನ್ನು ಇಣುಕಿ ನೋಡುತ್ತಾಳೆ, ಓರ್ಛಾದ ಕಲ್ಲಿನ ಜಾಲಂಧ್ರದಲ್ಲಿ ನೋಡಿದಂತೆ.",
+    "ಆರು ಪುಟ್ಟ ಬದಿಗಳು, ಮತ್ತೆ ಆರು. \"ಜೇನುಗೂಡಿನ ಹಾಗೆ!\" ಅನ್ನುತ್ತಾನೆ ಪಕ್ಕದ ಸೀಟಿನ ಹುಡುಗ."
+   ]
+  ],
+  [
+   [
+    "A musician on the train plays the sarod softly. The sound goes up and down like water.",
+    "\"Can you draw a tune?\" asks the musician. Diya can. It is a wavy line that never stops."
+   ],
+   [
+    "रेलगाड़ी में एक संगीतकार धीमे-धीमे सरोद बजाते हैं। सुर पानी की तरह ऊपर-नीचे जाता है।",
+    "\"क्या तुम धुन का चित्र बना सकती हो?\" वे पूछते हैं। हाँ! एक लहरदार लकीर, जो रुकती ही नहीं।"
+   ],
+   [
+    "ರೈಲಿನಲ್ಲಿ ವಾದಕರೊಬ್ಬರು ಮೆಲ್ಲಗೆ ಸರೋದ್ ನುಡಿಸುತ್ತಾರೆ. ಸ್ವರ ನೀರಿನಂತೆ ಏರಿ ಇಳಿಯುತ್ತದೆ.",
+    "\"ರಾಗದ ಚಿತ್ರ ಬಿಡಿಸುತ್ತೀಯಾ?\" ಎಂದು ಕೇಳುತ್ತಾರೆ. ಓಹೋ! ಅದು ನಿಲ್ಲದೆ ಸಾಗುವ ಅಲೆಗಳ ಗೆರೆ."
+   ]
+  ],
+  [
+   [
+    "The bus crosses a line painted on the road. It is the Tropic of Cancer, which runs right round the Earth!",
+    "Hop! One foot here, one foot there. Diya adds a neat row of dashes."
+   ],
+   [
+    "बस सड़क पर बनी एक रेखा पार करती है। यह कर्क रेखा है, जो पूरी पृथ्वी का चक्कर लगाती है!",
+    "कूद! एक पैर इधर, एक पैर उधर। दीया छोटी-छोटी लकीरों की साफ़ क़तार बनाती है।"
+   ],
+   [
+    "ಬಸ್ಸು ರಸ್ತೆಯ ಮೇಲೆ ಬಳಿದ ಒಂದು ಗೆರೆ ದಾಟುತ್ತದೆ. ಅದು ಕರ್ಕಾಟಕ ಸಂಕ್ರಾಂತಿ ವೃತ್ತ; ಇಡೀ ಭೂಮಿಯನ್ನು ಸುತ್ತುತ್ತದೆ!",
+    "ಕುಪ್ಪಳಿಸು! ಒಂದು ಕಾಲು ಈ ಕಡೆ, ಇನ್ನೊಂದು ಆ ಕಡೆ. ದಿಯಾ ಪುಟ್ಟ ಗೆರೆಗಳ ಅಚ್ಚುಕಟ್ಟಾದ ಸಾಲು ಬಿಡಿಸುತ್ತಾಳೆ."
+   ]
+  ],
+  [
+   [
+    "A grandmother on the train opens her beaded Bhopali purse. Out comes a cardamom for Diya.",
+    "Diya copies the purse, bead by bead by bead. Tiny circles, all holding hands."
+   ],
+   [
+    "रेलगाड़ी में एक दादी अपना मोतियों वाला भोपाली बटुआ खोलती हैं। दीया के लिए एक इलायची निकलती है।",
+    "दीया बटुए की नक़ल करती है, मोती के बाद मोती। नन्हे गोले, सब हाथ पकड़े हुए।"
+   ],
+   [
+    "ರೈಲಿನಲ್ಲಿ ಅಜ್ಜಿಯೊಬ್ಬರು ಮಣಿ ಹೊಲಿದ ಭೋಪಾಲಿ ಬಟುವಾ ಬಿಚ್ಚುತ್ತಾರೆ. ದಿಯಾಗೆ ಒಂದು ಏಲಕ್ಕಿ ಸಿಗುತ್ತದೆ.",
+    "ದಿಯಾ ಆ ಬಟುವಾ ನೋಡಿ ಒಂದೊಂದೇ ಮಣಿ ಬಿಡಿಸುತ್ತಾಳೆ. ಕೈ ಕೈ ಹಿಡಿದ ಪುಟ್ಟ ಪುಟ್ಟ ವೃತ್ತಗಳು."
+   ]
+  ],
+  [
+   [
+    "Golden wheat waves on both sides of the road. The whole bus smells of fresh rotis.",
+    "A farmer gives Diya one ear of wheat. She draws its grains, two by two by two."
+   ],
+   [
+    "सड़क के दोनों ओर सुनहरा गेहूँ लहराता है। पूरी बस में ताज़ी रोटी की ख़ुशबू है।",
+    "एक किसान दीया को गेहूँ की एक बाली देते हैं। वह उसके दाने बनाती है, दो-दो करके।"
+   ],
+   [
+    "ರಸ್ತೆಯ ಎರಡೂ ಕಡೆ ಹೊಂಬಣ್ಣದ ಗೋಧಿ ತೂಗುತ್ತದೆ. ಬಸ್ಸಿನ ತುಂಬ ಬಿಸಿ ರೊಟ್ಟಿಯ ಘಮ.",
+    "ರೈತರೊಬ್ಬರು ದಿಯಾಗೆ ಒಂದು ಗೋಧಿ ತೆನೆ ಕೊಡುತ್ತಾರೆ. ಅದರ ಕಾಳುಗಳನ್ನು ಅವಳು ಎರಡೆರಡಾಗಿ ಬಿಡಿಸುತ್ತಾಳೆ."
+   ]
+  ],
+  [
+   [
+    "The jeep has a long way to go. At a river crossing, silver fish flash under the bridge.",
+    "Diya draws their scales, one curve tucked under another, like tiles on a roof."
+   ],
+   [
+    "जीप को बहुत दूर जाना है। नदी के पुल के नीचे चाँदी जैसी मछलियाँ चमकती हैं।",
+    "दीया उनके शल्क बनाती है, एक मोड़ दूसरे के नीचे, जैसे छत की खपरैल।"
+   ],
+   [
+    "ಜೀಪು ಬಹಳ ದೂರ ಹೋಗಬೇಕು. ಹೊಳೆಯ ಸೇತುವೆಯ ಕೆಳಗೆ ಬೆಳ್ಳಿ ಮೀನುಗಳು ಮಿಂಚುತ್ತವೆ.",
+    "ದಿಯಾ ಮೀನಿನ ಪೊರೆ ಬಿಡಿಸುತ್ತಾಳೆ; ಒಂದರ ಕೆಳಗೊಂದು ಸೇರಿದ ಬಾಗು ಗೆರೆಗಳು, ಮಾಡಿನ ಹೆಂಚಿನಂತೆ."
+   ]
+  ],
+  [
+   [
+    "Tra-ta-ta, sings the train over the sleepers. A giant squirrel watches from a teak tree.",
+    "Rails and sleepers, rails and sleepers. Her next pattern is a long, long ladder."
+   ],
+   [
+    "त-र-र-र, पटरियों पर रेलगाड़ी गाती है। सागौन के पेड़ से एक बड़ी गिलहरी देखती है।",
+    "पटरी और पट्टी, पटरी और पट्टी। अगला नमूना है एक लंबी, बहुत लंबी सीढ़ी।"
+   ],
+   [
+    "ಟರ ಟರ ಟರ, ಹಳಿಯ ಮೇಲೆ ರೈಲು ಹಾಡುತ್ತದೆ. ತೇಗದ ಮರದಿಂದ ದೊಡ್ಡ ಕೆಂಜಳಿಲೊಂದು ನೋಡುತ್ತಿದೆ.",
+    "ಹಳಿ, ಅಡ್ಡಪಟ್ಟಿ, ಹಳಿ, ಅಡ್ಡಪಟ್ಟಿ. ಮುಂದಿನ ವಿನ್ಯಾಸ ಉದ್ದೋ ಉದ್ದದ ಏಣಿ."
+   ]
+  ],
+  [
+   [
+    "The last jeep bumps past painted houses. \"Each of us has a pattern of our own,\" says the artist. \"Which is yours?\"",
+    "Diya thinks and thinks, pulls her hair, and laughs. A braid! Over, under, over, under."
+   ],
+   [
+    "आख़िरी जीप रँगे हुए घरों के पास से हिचकोले खाती निकलती है। \"हम सबका अपना एक नमूना है,\" कलाकार कहती हैं। \"तुम्हारा कौन-सा?\"",
+    "दीया सोचती है, सोचती है, अपनी चोटी खींचती है, और हँस पड़ती है। चोटी! ऊपर, नीचे, ऊपर, नीचे।"
+   ],
+   [
+    "ಕೊನೆಯ ಜೀಪು ಚಿತ್ರ ತುಂಬಿದ ಮನೆಗಳ ಮುಂದೆ ಕುಲುಕುತ್ತಾ ಸಾಗುತ್ತದೆ. \"ನಮ್ಮಲ್ಲಿ ಒಬ್ಬೊಬ್ಬರಿಗೂ ಒಂದೊಂದು ವಿನ್ಯಾಸ,\" ಅನ್ನುತ್ತಾರೆ ಕಲಾವಿದೆ. \"ನಿನ್ನದು ಯಾವುದು?\"",
+    "ದಿಯಾ ಯೋಚಿಸುತ್ತಾಳೆ, ಜಡೆ ಎಳೆಯುತ್ತಾಳೆ, ನಕ್ಕುಬಿಡುತ್ತಾಳೆ. ಜಡೆಯೇ! ಮೇಲೆ, ಕೆಳಗೆ, ಮೇಲೆ, ಕೆಳಗೆ."
+   ]
+  ]
+ ]
+}

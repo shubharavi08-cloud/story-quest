@@ -1,0 +1,953 @@
+{
+ "key": "an",
+ "name": {
+  "en": "Andaman and Nicobar",
+  "hi": "अंडमान और निकोबार",
+  "kn": "ಅಂಡಮಾನ್ ಮತ್ತು ನಿಕೋಬಾರ್"
+ },
+ "art": {
+  "en": "Shell craft",
+  "hi": "सीप शिल्प",
+  "kn": "ಕಪ್ಪೆಚಿಪ್ಪಿನ ಕಲೆ"
+ },
+ "art_style_prompt": "Andaman shell craft: pictures and lamps made from many small sea shells set side by side, white, cream, coral, brown and pearly green, dolphins, dugong, turtles, starfish, palms and round waves, soft glow of pearl, warm island sunlight; real, delicate and detailed; no text",
+ "legs": "jbbfafabjba",
+ "tiles": [
+  "🐚",
+  "🕊️",
+  "🌊",
+  "🏛️",
+  "🐚",
+  "🦀",
+  "🌸",
+  "🐘",
+  "🍒",
+  "🤿",
+  "⛴️",
+  "🌋"
+ ],
+ "names": {
+  "en": [
+   "Shell lamp",
+   "Nicobar pigeon",
+   "Dugong",
+   "Cellular Jail",
+   "Green turban shell",
+   "Coconut crab",
+   "Pyinma flowers",
+   "Swimming elephant",
+   "Rambutan",
+   "Sea-walk helmet",
+   "Island ferry",
+   "Volcano island"
+  ],
+  "hi": [
+   "सीप का दीपक",
+   "निकोबार कबूतर",
+   "समुद्री गाय",
+   "सेल्युलर जेल",
+   "हरी पगड़ी सीप",
+   "नारियल केकड़ा",
+   "पाइनमा के फूल",
+   "तैरता हाथी",
+   "रामबुतान",
+   "समुद्री सैर हेलमेट",
+   "द्वीपों की फ़ेरी",
+   "बैरन ज्वालामुखी"
+  ],
+  "kn": [
+   "ಚಿಪ್ಪಿನ ದೀಪ",
+   "ನಿಕೋಬಾರ್ ಪಾರಿವಾಳ",
+   "ಕಡಲ ಹಸು",
+   "ಸೆಲ್ಯುಲಾರ್ ಜೈಲು",
+   "ಹಸಿರು ಸುರುಳಿ ಚಿಪ್ಪು",
+   "ತೆಂಗಿನ ಏಡಿ",
+   "ಪಿನ್ಮಾ ಹೂವು",
+   "ಈಜುವ ಆನೆ",
+   "ರಂಬುಟಾನ್ ಹಣ್ಣು",
+   "ಕಡಲ ನಡಿಗೆ ಹೆಲ್ಮೆಟ್",
+   "ದ್ವೀಪಗಳ ಹಡಗು",
+   "ಬ್ಯಾರನ್ ಜ್ವಾಲಾಮುಖಿ"
+  ]
+ },
+ "look": [
+  "Shell necklace",
+  "Andaman wood pigeon",
+  "Bottlenose dolphin",
+  "Ross Island church",
+  "Trochus shell",
+  "Ghost crab",
+  "Sea hibiscus",
+  "Timber elephant",
+  "Mangosteen",
+  "Scuba tank",
+  "Wooden dinghy",
+  "Mud volcano"
+ ],
+ "look_hi": [
+  "सीप की माला",
+  "अंडमान वन कबूतर",
+  "बॉटलनोज़ डॉल्फ़िन",
+  "रॉस द्वीप का चर्च",
+  "ट्रोकस सीप",
+  "भूतिया केकड़ा",
+  "समुद्री गुड़हल",
+  "लट्ठा ढोता हाथी",
+  "मैंगोस्टीन",
+  "गोताख़ोर की टंकी",
+  "लकड़ी की डोंगी",
+  "कीचड़ ज्वालामुखी"
+ ],
+ "look_kn": [
+  "ಚಿಪ್ಪಿನ ಸರ",
+  "ಅಂಡಮಾನ್ ಪಾರಿವಾಳ",
+  "ಡಾಲ್ಫಿನ್",
+  "ರಾಸ್ ದ್ವೀಪದ ಚರ್ಚ್",
+  "ಟ್ರೋಕಸ್ ಚಿಪ್ಪು",
+  "ಮರಳು ಏಡಿ",
+  "ಕಡಲ ದಾಸವಾಳ",
+  "ದಿಮ್ಮಿ ಎಳೆಯುವ ಆನೆ",
+  "ಮ್ಯಾಂಗೋಸ್ಟೀನ್",
+  "ಮುಳುಗುಗಾರರ ಸಿಲಿಂಡರ್",
+  "ಮರದ ಪುಟ್ಟ ದೋಣಿ",
+  "ಕೆಸರಿನ ಜ್ವಾಲಾಮುಖಿ"
+ ],
+ "more": [
+  "Coconut laddu",
+  "Banana fritters",
+  "Pineapple",
+  "Cinnamon sticks",
+  "Nutmeg and mace",
+  "Coconut curry",
+  "Star fruit",
+  "Padauk wood box",
+  "Cane chair",
+  "Saltwater crocodile",
+  "Andaman day gecko",
+  "Narcondam hornbill",
+  "Leatherback turtle",
+  "Blue sea star",
+  "Seahorse",
+  "White orchids",
+  "Mangrove tree",
+  "North Bay lighthouse",
+  "Whale skeleton",
+  "Aberdeen clock tower"
+ ],
+ "more_hi": [
+  "नारियल के लड्डू",
+  "केले के पकौड़े",
+  "अनानास",
+  "दालचीनी",
+  "जायफल और जावित्री",
+  "नारियल की करी",
+  "कमरख",
+  "पडौक का डिब्बा",
+  "बेंत की कुर्सी",
+  "खारे पानी का मगर",
+  "अंडमान हरी छिपकली",
+  "नारकोंडम धनेश",
+  "लेदरबैक कछुआ",
+  "नीला तारामीन",
+  "समुद्री घोड़ा",
+  "सफ़ेद ऑर्किड",
+  "मैंग्रोव पेड़",
+  "नॉर्थ बे प्रकाशस्तंभ",
+  "व्हेल का कंकाल",
+  "एबरडीन घंटाघर"
+ ],
+ "more_kn": [
+  "ತೆಂಗಿನಕಾಯಿ ಲಡ್ಡು",
+  "ಬಾಳೆಹಣ್ಣಿನ ಬೋಂಡಾ",
+  "ಅನಾನಸ್",
+  "ದಾಲ್ಚಿನ್ನಿ ಚಕ್ಕೆ",
+  "ಜಾಯಿಕಾಯಿ, ಜಾಪತ್ರೆ",
+  "ತೆಂಗಿನ ಹಾಲಿನ ಸಾರು",
+  "ಕಮರಾಕ್ಷಿ ಹಣ್ಣು",
+  "ಪಡೌಕ್ ಮರದ ಪೆಟ್ಟಿಗೆ",
+  "ಬೆತ್ತದ ಕುರ್ಚಿ",
+  "ಉಪ್ಪುನೀರಿನ ಮೊಸಳೆ",
+  "ಅಂಡಮಾನ್ ಹಸಿರು ಹಲ್ಲಿ",
+  "ನಾರ್ಕೊಂಡಂ ಮಂಗಟ್ಟೆ",
+  "ಲೆದರ್‌ಬ್ಯಾಕ್ ಆಮೆ",
+  "ನೀಲಿ ನಕ್ಷತ್ರಮೀನು",
+  "ಕಡಲ ಕುದುರೆ",
+  "ಬಿಳಿ ಆರ್ಕಿಡ್",
+  "ಕಾಂಡ್ಲಾ ಮರ",
+  "ನಾರ್ತ್ ಬೇ ದೀಪಸ್ತಂಭ",
+  "ತಿಮಿಂಗಿಲದ ಅಸ್ಥಿಪಂಜರ",
+  "ಅಬರ್ಡೀನ್ ಗಡಿಯಾರ ಗೋಪುರ"
+ ],
+ "story": [
+  {
+   "img": "img/match/an/story_1.jpg",
+   "en": "Only one dark corner is left on Ajji's map, far out in the eastern sea. Diya flies all the way from Lakshadweep, then sleeps on a big white ship under a million stars. In the morning she steps on to warm sand between two green islands. \"Welcome to the Andamans,\" says the boatman. \"You have come to the last page.\"",
+   "hi": "अज्जी के नक्शे पर बस एक अँधेरा कोना बचा है, दूर पूरब के समुद्र में। दीया लक्षद्वीप से उड़कर आती है, फिर लाखों तारों के नीचे एक बड़े सफ़ेद जहाज़ पर सोती है। सुबह वह दो हरे द्वीपों के बीच गरम रेत पर पैर रखती है। \"अंडमान में स्वागत है,\" नाविक कहते हैं। \"तुम आख़िरी पन्ने पर आ गई हो।\"",
+   "kn": "ಅಜ್ಜಿಯ ನಕ್ಷೆಯಲ್ಲಿ ಇನ್ನು ಉಳಿದಿರುವುದು ಒಂದೇ ಕತ್ತಲೆಯ ಮೂಲೆ, ದೂರದ ಪೂರ್ವ ಸಮುದ್ರದಲ್ಲಿ. ದಿಯಾ ಲಕ್ಷದ್ವೀಪದಿಂದ ವಿಮಾನದಲ್ಲಿ ಹಾರಿ ಬಂದು, ಲಕ್ಷ ನಕ್ಷತ್ರಗಳ ಕೆಳಗೆ ದೊಡ್ಡ ಬಿಳಿ ಹಡಗಿನಲ್ಲಿ ಮಲಗುತ್ತಾಳೆ. ಬೆಳಿಗ್ಗೆ ಎರಡು ಹಸಿರು ದ್ವೀಪಗಳ ನಡುವಿನ ಬೆಚ್ಚನೆಯ ಮರಳಿನ ಮೇಲೆ ಕಾಲಿಡುತ್ತಾಳೆ. \"ಅಂಡಮಾನ್‌ಗೆ ಸ್ವಾಗತ,\" ಅನ್ನುತ್ತಾರೆ ಅಂಬಿಗರು. \"ನೀನು ಕೊನೆಯ ಪುಟಕ್ಕೆ ಬಂದಿದ್ದೀಯ.\""
+  },
+  {
+   "img": "img/match/an/story_2.jpg",
+   "at": 5,
+   "en": "The sun comes up early on Kalapathar Beach. Diya finds a perfect spiral shell and reaches out. Then it grows legs and walks away! \"Every shell here is somebody's home,\" says the beach guard, smiling. So Diya opens her notebook and draws it instead. The little hermit crab stops, just for a moment, as if it wants to look nice.",
+   "hi": "कालापत्थर बीच पर सूरज जल्दी निकलता है। दीया को एक सुंदर घुमावदार सीप दिखती है और वह हाथ बढ़ाती है। तभी उसके पैर निकल आते हैं और वह चल देती है! \"यहाँ हर सीप किसी का घर है,\" बीच रक्षक मुस्कुराकर कहते हैं। तो दीया कॉपी खोलकर उसका चित्र बना लेती है। नन्हा केकड़ा पल भर रुकता है, मानो सुंदर दिखना चाहता हो।",
+   "kn": "ಕಾಲಾಪತ್ಥರ್ ಕಡಲತೀರದಲ್ಲಿ ಸೂರ್ಯ ಬೇಗ ಹುಟ್ಟುತ್ತಾನೆ. ದಿಯಾಗೆ ಚೆಂದದ ಸುರುಳಿ ಚಿಪ್ಪೊಂದು ಕಾಣುತ್ತದೆ; ಕೈ ಚಾಚುತ್ತಾಳೆ. ಅಷ್ಟರಲ್ಲಿ ಅದಕ್ಕೆ ಕಾಲು ಬಂದು ನಡೆದುಬಿಡುತ್ತದೆ! \"ಇಲ್ಲಿನ ಒಂದೊಂದು ಚಿಪ್ಪೂ ಯಾರದೋ ಮನೆ,\" ಎಂದು ಕಾವಲುಗಾರರು ನಗುತ್ತಾರೆ. ಹಾಗಾದರೆ ಚಿತ್ರ ಸಾಕು ಎಂದು ದಿಯಾ ಪುಸ್ತಕ ತೆರೆಯುತ್ತಾಳೆ. ಪುಟ್ಟ ಏಡಿ ಒಂದು ಕ್ಷಣ ನಿಲ್ಲುತ್ತದೆ, ಚೆನ್ನಾಗಿ ಕಾಣಬೇಕೆಂಬಂತೆ."
+  },
+  {
+   "img": "img/match/an/story_3.jpg",
+   "at": 12,
+   "en": "The shell artist fixes the last white shell, and Diya switches on the lamp. Its glow falls on Ajji's map. Camel bells, snow, tea gardens, looms, drums and a hundred kind faces all come back to her. \"You carried the light everywhere,\" says Ajji's voice in her heart. Ajji's map lights up again, from the snows to the sea, every state shining together: India.",
+   "hi": "सीप कलाकार आख़िरी सफ़ेद सीप लगाती हैं, और दीया दीपक जलाती है। उसकी रोशनी अज्जी के नक्शे पर पड़ती है। ऊँट की घंटियाँ, बर्फ़, चाय के बाग़, करघे, ढोल और सैकड़ों प्यारे चेहरे, सब याद आ जाते हैं। \"तुम हर जगह उजाला ले गईं,\" दिल में अज्जी की आवाज़ आती है। अज्जी का नक्शा फिर जगमगाया, बर्फ़ से समुद्र तक, हर राज्य एक साथ चमकता हुआ: भारत।",
+   "kn": "ಚಿಪ್ಪಿನ ಕಲಾವಿದೆ ಕೊನೆಯ ಬಿಳಿ ಚಿಪ್ಪು ಅಂಟಿಸುತ್ತಾರೆ; ದಿಯಾ ದೀಪ ಹಚ್ಚುತ್ತಾಳೆ. ಅದರ ಬೆಳಕು ಅಜ್ಜಿಯ ನಕ್ಷೆಯ ಮೇಲೆ ಬೀಳುತ್ತದೆ. ಒಂಟೆಯ ಗಂಟೆ, ಹಿಮ, ಚಹಾ ತೋಟ, ಮಗ್ಗ, ಡೋಲು, ನೂರಾರು ಪ್ರೀತಿಯ ಮುಖಗಳು, ಎಲ್ಲವೂ ನೆನಪಾಗುತ್ತವೆ. \"ಹೋದಲ್ಲೆಲ್ಲ ಬೆಳಕು ಕೊಂಡೊಯ್ದೆ ಕಂದಾ,\" ಎಂಬ ಅಜ್ಜಿಯ ದನಿ ಮನಸ್ಸಿನಲ್ಲಿ ಕೇಳುತ್ತದೆ. ಅಜ್ಜಿಯ ನಕ್ಷೆ ಮತ್ತೆ ಬೆಳಗಿತು, ಹಿಮದಿಂದ ಕಡಲಿನವರೆಗೆ, ಎಲ್ಲ ರಾಜ್ಯಗಳೂ ಒಟ್ಟಿಗೇ ಹೊಳೆಯುತ್ತಾ: ಭಾರತ."
+  }
+ ],
+ "places": [
+  [
+   "🏝️",
+   "Ross and Smith",
+   "रॉस और स्मिथ",
+   "ರಾಸ್ ಮತ್ತು ಸ್ಮಿತ್",
+   "These are twin islands near Diglipur, in the far north. At low tide a strip of white sand joins them, so you can walk from one island to the other.",
+   "ये दूर उत्तर में दिगलीपुर के पास जुड़वाँ द्वीप हैं। भाटे के समय सफ़ेद रेत की पट्टी इन्हें जोड़ देती है, और एक से दूसरे द्वीप तक पैदल जा सकते हैं।",
+   "ದೂರದ ಉತ್ತರದಲ್ಲಿ ದಿಗ್ಲಿಪುರದ ಹತ್ತಿರದ ಅವಳಿ ದ್ವೀಪಗಳಿವು. ಇಳಿತದ ಹೊತ್ತಿನಲ್ಲಿ ಬಿಳಿ ಮರಳಿನ ಪಟ್ಟಿ ಎರಡನ್ನೂ ಸೇರಿಸುತ್ತದೆ; ಒಂದರಿಂದ ಇನ್ನೊಂದಕ್ಕೆ ನಡೆದೇ ಹೋಗಬಹುದು."
+  ],
+  [
+   "🐢",
+   "Kalipur Beach",
+   "कालीपुर बीच",
+   "ಕಾಲಿಪುರ್ ಕಡಲತೀರ",
+   "Four kinds of sea turtles come to lay eggs on this one dark beach: leatherback, hawksbill, green and olive ridley. That is very rare anywhere in the world.",
+   "इस एक गहरे रंग के तट पर चार तरह के समुद्री कछुए अंडे देने आते हैं: लेदरबैक, हॉक्सबिल, हरा और ऑलिव रिडली। दुनिया में ऐसा बहुत कम होता है।",
+   "ಈ ಒಂದೇ ಕಪ್ಪು ಮರಳಿನ ತೀರಕ್ಕೆ ನಾಲ್ಕು ಬಗೆಯ ಕಡಲಾಮೆಗಳು ಮೊಟ್ಟೆ ಇಡಲು ಬರುತ್ತವೆ: ಲೆದರ್‌ಬ್ಯಾಕ್, ಹಾಕ್ಸ್‌ಬಿಲ್, ಹಸಿರಾಮೆ, ಆಲಿವ್ ರಿಡ್ಲಿ. ಜಗತ್ತಿನಲ್ಲಿ ಇದು ಬಹಳ ಅಪರೂಪ."
+  ],
+  [
+   "⚓",
+   "Mayabunder",
+   "मायाबंदर",
+   "ಮಾಯಾಬಂದರ್",
+   "Mayabunder is a quiet harbour town with green hills and mangrove creeks. Families from Bengal, Ranchi, South India and Burma settled here and share each other's songs and food.",
+   "मायाबंदर हरी पहाड़ियों और मैंग्रोव की खाड़ियों वाला शांत बंदरगाह है। बंगाल, राँची, दक्षिण भारत और बर्मा से आए परिवार यहाँ बसे और एक-दूसरे के गीत और खाना बाँटते हैं।",
+   "ಮಾಯಾಬಂದರ್ ಹಸಿರು ಬೆಟ್ಟ, ಕಾಂಡ್ಲಾ ತೊರೆಗಳಿರುವ ಶಾಂತ ಬಂದರು. ಬಂಗಾಳ, ರಾಂಚಿ, ದಕ್ಷಿಣ ಭಾರತ, ಬರ್ಮಾದಿಂದ ಬಂದ ಮನೆಗಳು ಇಲ್ಲಿ ನೆಲೆಸಿ, ಹಾಡು, ಅಡುಗೆ ಹಂಚಿಕೊಂಡು ಬಾಳುತ್ತಿವೆ."
+  ],
+  [
+   "🌿",
+   "Rangat Mangroves",
+   "रंगत मैंग्रोव",
+   "ರಂಗತ್ ಕಾಂಡ್ಲಾ ಕಾಡು",
+   "At Dhani Nallah near Rangat, a wooden path 713 metres long winds through the mangroves. The trees stand on stilt roots in salty water, and crabs wave from the mud.",
+   "रंगत के पास धनी नाला में लकड़ी का 713 मीटर लंबा रास्ता मैंग्रोव के बीच से जाता है। पेड़ खारे पानी में जड़ों की टाँगों पर खड़े हैं, और कीचड़ से केकड़े हाथ हिलाते हैं।",
+   "ರಂಗತ್ ಹತ್ತಿರದ ಧನಿ ನಾಲಾದಲ್ಲಿ 713 ಮೀಟರ್ ಉದ್ದದ ಮರದ ಹಾದಿ ಕಾಂಡ್ಲಾ ಕಾಡಿನೊಳಗೆ ಸಾಗುತ್ತದೆ. ಮರಗಳು ಉಪ್ಪುನೀರಿನಲ್ಲಿ ಬೇರಿನ ಮರಗಾಲ ಮೇಲೆ ನಿಂತಿವೆ; ಕೆಸರಿನಿಂದ ಏಡಿಗಳು ಕೈ ಬೀಸುತ್ತವೆ."
+  ],
+  [
+   "🏖️",
+   "Radhanagar Beach",
+   "राधानगर बीच",
+   "ರಾಧಾನಗರ ಕಡಲತೀರ",
+   "This long white beach is on Swaraj Dweep, once called Havelock Island. Time magazine named it Asia's best beach in 2004, and it won the clean Blue Flag in 2020.",
+   "यह लंबा सफ़ेद तट स्वराज द्वीप पर है, जिसे पहले हैवलॉक कहते थे। 2004 में टाइम पत्रिका ने इसे एशिया का सबसे अच्छा तट कहा, और 2020 में इसे सफ़ाई का ब्लू फ़्लैग मिला।",
+   "ಈ ಉದ್ದನೆಯ ಬಿಳಿ ತೀರ ಇರುವುದು ಸ್ವರಾಜ್ ದ್ವೀಪದಲ್ಲಿ; ಹಿಂದಿನ ಹೆಸರು ಹ್ಯಾವ್‌ಲಾಕ್. 2004ರಲ್ಲಿ ಟೈಮ್ ಪತ್ರಿಕೆ ಇದನ್ನು ಏಷ್ಯಾದ ಅತ್ಯುತ್ತಮ ತೀರ ಎಂದಿತು. 2020ರಲ್ಲಿ ಸ್ವಚ್ಛತೆಗೆ ಬ್ಲೂ ಫ್ಲ್ಯಾಗ್ ಸಿಕ್ಕಿತು."
+  ],
+  [
+   "🌅",
+   "Kalapathar Beach",
+   "कालापत्थर बीच",
+   "ಕಾಲಾಪತ್ಥರ್ ಕಡಲತೀರ",
+   "Kala pathar means black stone, and dark rocks lie along this pale sand. It faces east, so early risers come to watch the sun climb out of the sea.",
+   "यहाँ की हल्की रेत पर काले पत्थर बिखरे हैं, इसी से यह नाम पड़ा। यह पूरब की ओर है, इसलिए जल्दी उठने वाले समुद्र से निकलता सूरज देखने आते हैं।",
+   "ಕಾಲಾ ಪತ್ಥರ್ ಅಂದರೆ ಕಪ್ಪು ಕಲ್ಲು. ಬಿಳಿ ಮರಳಿನ ಉದ್ದಕ್ಕೂ ಕಪ್ಪು ಬಂಡೆಗಳಿವೆ. ತೀರ ಪೂರ್ವಕ್ಕೆ ಮುಖ ಮಾಡಿದೆ; ಬೇಗ ಎದ್ದವರು ಕಡಲಿನಿಂದ ಏಳುವ ಸೂರ್ಯನನ್ನು ನೋಡಲು ಬರುತ್ತಾರೆ."
+  ],
+  [
+   "🏛️",
+   "Cellular Jail",
+   "सेल्युलर जेल",
+   "ಸೆಲ್ಯುಲಾರ್ ಜೈಲು",
+   "The British finished this prison in 1906 and kept India's freedom fighters in its 696 small cells. Today it is a national memorial, and people bow their heads here with thanks.",
+   "अंग्रेज़ों ने 1906 में यह जेल पूरी की और इसकी 696 छोटी कोठरियों में भारत के स्वतंत्रता सेनानियों को रखा। आज यह राष्ट्रीय स्मारक है, और लोग यहाँ आभार से सिर झुकाते हैं।",
+   "ಬ್ರಿಟಿಷರು 1906ರಲ್ಲಿ ಕಟ್ಟಿ ಮುಗಿಸಿದ ಈ ಜೈಲಿನ 696 ಪುಟ್ಟ ಕೋಣೆಗಳಲ್ಲಿ ಭಾರತದ ಸ್ವಾತಂತ್ರ್ಯ ಹೋರಾಟಗಾರರನ್ನು ಇಟ್ಟಿದ್ದರು. ಇಂದು ಇದು ರಾಷ್ಟ್ರೀಯ ಸ್ಮಾರಕ; ಜನ ಕೃತಜ್ಞತೆಯಿಂದ ತಲೆ ಬಾಗುತ್ತಾರೆ."
+  ],
+  [
+   "🪚",
+   "Chatham Saw Mill",
+   "चैथम आरा मिल",
+   "ಚಾಥಮ್ ಮರದ ಮಿಲ್ಲು",
+   "This saw mill began in 1883 on a tiny island joined to the town by a bridge. It is one of the oldest in Asia, and a forest museum beside it shows carvings in island wood.",
+   "यह आरा मिल 1883 में एक नन्हे द्वीप पर शुरू हुई, जो पुल से शहर से जुड़ा है। यह एशिया की सबसे पुरानी आरा मिलों में है, और पास के वन संग्रहालय में द्वीपों की लकड़ी की नक्काशी है।",
+   "ಸೇತುವೆಯಿಂದ ಊರಿಗೆ ಸೇರಿದ ಪುಟ್ಟ ದ್ವೀಪದಲ್ಲಿ 1883ರಲ್ಲಿ ಈ ಮಿಲ್ಲು ಶುರುವಾಯಿತು. ಏಷ್ಯಾದ ಅತಿ ಹಳೆಯ ಮರದ ಮಿಲ್ಲುಗಳಲ್ಲಿ ಇದೂ ಒಂದು. ಪಕ್ಕದ ಅರಣ್ಯ ಸಂಗ್ರಹಾಲಯದಲ್ಲಿ ಮರದ ಕೆತ್ತನೆಗಳಿವೆ."
+  ],
+  [
+   "⛰️",
+   "Mount Manipur",
+   "माउंट मणिपुर",
+   "ಮೌಂಟ್ ಮಣಿಪುರ",
+   "From this forest hill, 383 metres high, you look down on lighthouse, islands and sea. It was called Mount Harriet, and its new name honours freedom fighters from Manipur.",
+   "383 मीटर ऊँची इस जंगली पहाड़ी से प्रकाशस्तंभ, द्वीप और समुद्र दिखते हैं। पहले इसे माउंट हैरियट कहते थे, और नया नाम मणिपुर के स्वतंत्रता सेनानियों के सम्मान में है।",
+   "383 ಮೀಟರ್ ಎತ್ತರದ ಈ ಕಾಡು ಬೆಟ್ಟದಿಂದ ದೀಪಸ್ತಂಭ, ದ್ವೀಪಗಳು, ಕಡಲು ಕಾಣುತ್ತವೆ. ಮೊದಲ ಹೆಸರು ಮೌಂಟ್ ಹ್ಯಾರಿಯಟ್. ಈಗಿನ ಹೆಸರು ಮಣಿಪುರದ ಸ್ವಾತಂತ್ರ್ಯ ಹೋರಾಟಗಾರರ ಗೌರವಕ್ಕೆ."
+  ],
+  [
+   "🐠",
+   "Wandoor",
+   "वंडूर",
+   "ವಂಡೂರ್",
+   "Boats leave from Wandoor for a marine park named after Mahatma Gandhi. Its small islands are ringed by coral gardens full of fish. Visitors look, and take nothing away.",
+   "वंडूर से नावें महात्मा गांधी के नाम वाले समुद्री पार्क को जाती हैं। इसके छोटे द्वीपों के चारों ओर मछलियों से भरे मूँगे के बाग़ हैं। लोग देखते हैं, कुछ ले नहीं जाते।",
+   "ಮಹಾತ್ಮ ಗಾಂಧಿ ಅವರ ಹೆಸರಿನ ಕಡಲ ಉದ್ಯಾನಕ್ಕೆ ವಂಡೂರಿನಿಂದ ದೋಣಿಗಳು ಹೊರಡುತ್ತವೆ. ಪುಟ್ಟ ದ್ವೀಪಗಳ ಸುತ್ತ ಮೀನು ತುಂಬಿದ ಹವಳದ ತೋಟಗಳು. ನೋಡಬಹುದು, ಏನನ್ನೂ ತರುವಂತಿಲ್ಲ."
+  ],
+  [
+   "🦜",
+   "Chidiya Tapu",
+   "चिड़िया टापू",
+   "ಚಿಡಿಯಾ ಟಾಪು",
+   "The name means bird island. Parakeets, woodpeckers and sunbirds call in the tall trees here, and in the evening people gather to watch the sun sink into the sea.",
+   "नाम ही बताता है, यहाँ चिड़ियों का राज है। ऊँचे पेड़ों में तोते, कठफोड़वे और शकरखोरे बोलते हैं, और शाम को लोग समुद्र में डूबता सूरज देखने जुटते हैं।",
+   "ಹೆಸರಿನ ಅರ್ಥ ಹಕ್ಕಿಗಳ ದ್ವೀಪ. ಇಲ್ಲಿನ ಎತ್ತರದ ಮರಗಳಲ್ಲಿ ಗಿಳಿ, ಮರಕುಟಿಗ, ಸೂರಕ್ಕಿಗಳ ಕೂಗು. ಸಂಜೆ ಕಡಲಿನಲ್ಲಿ ಮುಳುಗುವ ಸೂರ್ಯನನ್ನು ನೋಡಲು ಜನ ಸೇರುತ್ತಾರೆ."
+  ],
+  [
+   "🐚",
+   "Sri Vijaya Puram · Shells",
+   "श्री विजय पुरम · सीप कला",
+   "ಶ್ರೀ ವಿಜಯ ಪುರಂ · ಚಿಪ್ಪು",
+   "The islands' capital, once Port Blair, is now officially Sri Vijaya Puram. Artists here turn sea shells into lamps, frames and jewellery. Living shells are protected and stay in the sea.",
+   "द्वीपों की राजधानी पोर्ट ब्लेयर का सरकारी नाम अब श्री विजय पुरम है। यहाँ कलाकार सीपों से दीपक, फ़्रेम और गहने बनाते हैं। जीवित सीपें सुरक्षित हैं और समुद्र में ही रहती हैं।",
+   "ದ್ವೀಪಗಳ ರಾಜಧಾನಿ ಪೋರ್ಟ್ ಬ್ಲೇರ್‌ನ ಅಧಿಕೃತ ಹೆಸರು ಈಗ ಶ್ರೀ ವಿಜಯ ಪುರಂ. ಇಲ್ಲಿನ ಕಲಾವಿದರು ಚಿಪ್ಪುಗಳಿಂದ ದೀಪ, ಚೌಕಟ್ಟು, ಒಡವೆ ಮಾಡುತ್ತಾರೆ. ಜೀವಂತ ಚಿಪ್ಪುಜೀವಿಗಳಿಗೆ ರಕ್ಷಣೆ ಇದೆ; ಅವು ಕಡಲಲ್ಲೇ ಇರುತ್ತವೆ."
+  ]
+ ],
+ "ploc": [
+  [
+   13.305,
+   93.075
+  ],
+  [
+   13.225,
+   93.045
+  ],
+  [
+   12.917,
+   92.917
+  ],
+  [
+   12.6,
+   92.955
+  ],
+  [
+   11.984,
+   92.951
+  ],
+  [
+   11.97,
+   93.012
+  ],
+  [
+   11.675,
+   92.748
+  ],
+  [
+   11.685,
+   92.722
+  ],
+  [
+   11.7164,
+   92.7339
+  ],
+  [
+   11.595,
+   92.61
+  ],
+  [
+   11.505,
+   92.702
+  ],
+  [
+   11.667,
+   92.737
+  ]
+ ],
+ "xtra": [
+  {
+   "ty": 100,
+   "la": 11.675,
+   "lo": 92.763,
+   "n": [
+    "Ross Island ruins",
+    "रॉस द्वीप के खंडहर",
+    "ರಾಸ್ ದ್ವೀಪದ ಪಾಳುಕಟ್ಟಡ"
+   ],
+   "f": [
+    "The British once ruled the islands from here, with a church, a bakery and a printing press. Now tree roots hug the walls and deer walk about. It is renamed after Netaji Subhas Chandra Bose.",
+    "अंग्रेज़ कभी यहीं से द्वीपों पर राज करते थे। यहाँ चर्च, बेकरी और छापाख़ाना था। अब पेड़ों की जड़ें दीवारों से लिपटी हैं और हिरण घूमते हैं। इसका नया नाम नेताजी सुभाष चंद्र बोस पर है।",
+    "ಬ್ರಿಟಿಷರು ಒಂದು ಕಾಲದಲ್ಲಿ ಇಲ್ಲಿಂದಲೇ ದ್ವೀಪಗಳನ್ನು ಆಳುತ್ತಿದ್ದರು; ಚರ್ಚ್, ಬೇಕರಿ, ಮುದ್ರಣಾಲಯ ಇದ್ದವು. ಈಗ ಮರದ ಬೇರುಗಳು ಗೋಡೆಗಳನ್ನು ಅಪ್ಪಿವೆ, ಜಿಂಕೆಗಳು ಅಡ್ಡಾಡುತ್ತವೆ. ಹೊಸ ಹೆಸರು ನೇತಾಜಿ ಸುಭಾಷ್ ಚಂದ್ರ ಬೋಸ್ ಅವರದು."
+   ]
+  },
+  {
+   "ty": 101,
+   "la": 11.702,
+   "lo": 92.752,
+   "n": [
+    "North Bay",
+    "नॉर्थ बे",
+    "ನಾರ್ತ್ ಬೇ"
+   ],
+   "f": [
+    "A slim lighthouse stands on this green hill above a coral bay. An old twenty-rupee note carried a picture of this very view.",
+    "मूँगे की खाड़ी के ऊपर हरी पहाड़ी पर एक पतला प्रकाशस्तंभ खड़ा है। पुराने बीस रुपये के नोट पर यही नज़ारा छपा था।",
+    "ಹವಳದ ಕೊಲ್ಲಿಯ ಮೇಲಿನ ಹಸಿರು ಬೆಟ್ಟದಲ್ಲಿ ತೆಳ್ಳನೆಯ ದೀಪಸ್ತಂಭವಿದೆ. ಹಳೆಯ ಇಪ್ಪತ್ತು ರೂಪಾಯಿ ನೋಟಿನ ಮೇಲೆ ಇದೇ ನೋಟವಿತ್ತು."
+   ]
+  },
+  {
+   "ty": 102,
+   "la": 11.834,
+   "lo": 93.03,
+   "n": [
+    "Shaheed Dweep",
+    "शहीद द्वीप",
+    "ಶಹೀದ್ ದ್ವೀಪ"
+   ],
+   "f": [
+    "On this small farming island, once called Neil, the sea has carved a bridge of rock. At low tide you can walk under it and peep into pools full of life.",
+    "खेतों वाले इस छोटे द्वीप को पहले नील कहते थे। यहाँ समुद्र ने चट्टान का पुल तराशा है। भाटे में इसके नीचे चलकर जीवों से भरे छोटे कुंड देख सकते हैं।",
+    "ಹೊಲಗಳಿರುವ ಈ ಪುಟ್ಟ ದ್ವೀಪದ ಹಿಂದಿನ ಹೆಸರು ನೀಲ್. ಇಲ್ಲಿ ಕಡಲೇ ಬಂಡೆಯ ಸೇತುವೆ ಕೆತ್ತಿದೆ. ಇಳಿತದಲ್ಲಿ ಅದರ ಕೆಳಗೆ ನಡೆದು, ಜೀವಿಗಳು ತುಂಬಿದ ಪುಟ್ಟ ಕೊಳಗಳನ್ನು ನೋಡಬಹುದು."
+   ]
+  },
+  {
+   "ty": 103,
+   "la": 12.13,
+   "lo": 92.79,
+   "n": [
+    "Baratang",
+    "बाराटांग",
+    "ಬಾರಾಟಾಂಗ್"
+   ],
+   "f": [
+    "Glup, glup! On Baratang island cool grey mud bubbles out of the ground and builds little cones. These are India's best-known mud volcanoes.",
+    "ग्लप, ग्लप! बाराटांग द्वीप पर ज़मीन से ठंडा सलेटी कीचड़ बुदबुदाकर निकलता है और छोटे शंकु बनाता है। भारत के सबसे मशहूर कीचड़ के ज्वालामुखी यही हैं।",
+    "ಗುಳುಗುಳು! ಬಾರಾಟಾಂಗ್ ದ್ವೀಪದಲ್ಲಿ ನೆಲದಿಂದ ತಣ್ಣನೆಯ ಬೂದು ಕೆಸರು ಉಕ್ಕಿ ಪುಟ್ಟ ಗುಡ್ಡೆಗಳಾಗುತ್ತದೆ. ಭಾರತದಲ್ಲಿ ಅತಿ ಹೆಸರುವಾಸಿಯಾದ ಕೆಸರಿನ ಜ್ವಾಲಾಮುಖಿಗಳು ಇವೇ."
+   ]
+  },
+  {
+   "ty": 104,
+   "la": 12.278,
+   "lo": 93.858,
+   "n": [
+    "Barren Island",
+    "बैरन द्वीप",
+    "ಬ್ಯಾರನ್ ದ್ವೀಪ"
+   ],
+   "f": [
+    "India's only active volcano rises from the sea about 138 km from Sri Vijaya Puram (Port Blair). Nobody lives there. Ships pass at a distance and see smoke curl from the top.",
+    "भारत का अकेला सक्रिय ज्वालामुखी श्री विजय पुरम (पोर्ट ब्लेयर) से लगभग 138 किलोमीटर दूर समुद्र से उठता है। वहाँ कोई नहीं रहता। दूर से गुज़रते जहाज़ों से चोटी का धुआँ दिखता है।",
+    "ಭಾರತದ ಏಕೈಕ ಸಕ್ರಿಯ ಜ್ವಾಲಾಮುಖಿ ಶ್ರೀ ವಿಜಯ ಪುರಂನಿಂದ (ಪೋರ್ಟ್ ಬ್ಲೇರ್) ಸುಮಾರು 138 ಕಿಲೋಮೀಟರ್ ದೂರದ ಕಡಲಿನಲ್ಲಿದೆ. ಅಲ್ಲಿ ಯಾರೂ ವಾಸವಿಲ್ಲ. ದೂರದಲ್ಲಿ ಸಾಗುವ ಹಡಗುಗಳಿಂದ ತುದಿಯ ಹೊಗೆ ಕಾಣುತ್ತದೆ."
+   ]
+  },
+  {
+   "ty": 105,
+   "la": 11.672,
+   "lo": 92.726,
+   "n": [
+    "Samudrika Museum",
+    "समुद्रिका संग्रहालय",
+    "ಸಮುದ್ರಿಕಾ ಸಂಗ್ರಹಾಲಯ"
+   ],
+   "f": [
+    "The Indian Navy looks after this museum of the sea. Shells, corals and fish tanks fill its rooms, and a whale's skeleton greets you outside.",
+    "भारतीय नौसेना समुद्र के इस संग्रहालय की देखभाल करती है। कमरों में सीपें, मूँगे और मछलियों के टैंक हैं, और बाहर व्हेल का कंकाल स्वागत करता है।",
+    "ಈ ಕಡಲ ಸಂಗ್ರಹಾಲಯವನ್ನು ಭಾರತೀಯ ನೌಕಾಪಡೆ ನೋಡಿಕೊಳ್ಳುತ್ತದೆ. ಒಳಗೆ ಚಿಪ್ಪು, ಹವಳ, ಮೀನಿನ ತೊಟ್ಟಿಗಳು; ಹೊರಗೆ ತಿಮಿಂಗಿಲದ ಅಸ್ಥಿಪಂಜರ ಸ್ವಾಗತಿಸುತ್ತದೆ."
+   ]
+  }
+ ],
+ "visit": "https://www.andamantourism.gov.in",
+ "spec": [
+  [
+   0,
+   11.667,
+   92.737
+  ],
+  [
+   1,
+   9.17,
+   92.78
+  ],
+  [
+   2,
+   11.834,
+   93.03
+  ],
+  [
+   3,
+   11.675,
+   92.748
+  ],
+  [
+   4,
+   11.57,
+   92.6
+  ],
+  [
+   5,
+   8.13,
+   93.5
+  ],
+  [
+   6,
+   12.917,
+   92.917
+  ],
+  [
+   7,
+   11.984,
+   92.951
+  ],
+  [
+   8,
+   11.62,
+   92.69
+  ],
+  [
+   9,
+   11.702,
+   92.752
+  ],
+  [
+   10,
+   12.03,
+   92.99
+  ],
+  [
+   11,
+   12.278,
+   93.858
+  ]
+ ],
+ "peek": {
+  "en": "A smoking volcano in the sea, an elephant that swam, and the last dark corner of Ajji's map",
+  "hi": "समुद्र में धुआँ उड़ाता ज्वालामुखी, तैरने वाला हाथी, और अज्जी के नक्शे का आख़िरी अँधेरा कोना",
+  "kn": "ಕಡಲಿನಲ್ಲಿ ಹೊಗೆಯಾಡುವ ಜ್ವಾಲಾಮುಖಿ, ಈಜುತ್ತಿದ್ದ ಆನೆ, ಅಜ್ಜಿಯ ನಕ್ಷೆಯ ಕೊನೆಯ ಕತ್ತಲೆಯ ಮೂಲೆ"
+ },
+ "mapcol": "#0b5c7d",
+ "landc": [
+  "#e2f5e6",
+  "#93d1a8"
+ ],
+ "rland": [
+  "#7fd3ee",
+  "#e9fbff",
+  "#3f9a5a",
+  "#f0dfb0",
+  "palm"
+ ],
+ "colpal": [
+  "#0e7fa6",
+  "#7fd8d8",
+  "#ffffff",
+  "#f6c9a8",
+  "#2e7d4f",
+  "#e4572e",
+  "#f3c13a",
+  "#b48cd0",
+  "#8d5a3b",
+  "#34506b",
+  "#222",
+  "#f5efe0"
+ ],
+ "ground": {
+  "g": [
+   "#1f6b3c",
+   "#3f9a5a",
+   "#9ad07e"
+  ],
+  "soil": "#efdcae",
+  "f": [
+   "#a8d56f",
+   "#7fc06a",
+   "#d9d98a",
+   "#f0e3b8"
+  ],
+  "trees": "tall palm broad",
+  "hill": "#4f9a66",
+  "wall": [
+   "#ffffff",
+   "#bfe3ea",
+   "#f8d6a8"
+  ],
+  "roof": [
+   "#c0553a",
+   "#4f8aa0"
+  ],
+  "kind": "coast"
+ },
+ "fact": [
+  [
+   "Many small shells, set ring upon ring, soften the light of this lamp. It glows like the moon on a calm sea.",
+   "गोल-गोल सजी छोटी सीपें इस दीपक की रोशनी को नरम कर देती हैं। यह शांत समुद्र पर चाँद जैसा चमकता है।",
+   "ಸುತ್ತು ಸುತ್ತಾಗಿ ಜೋಡಿಸಿದ ಪುಟ್ಟ ಚಿಪ್ಪುಗಳು ಈ ದೀಪದ ಬೆಳಕನ್ನು ಮೃದುವಾಗಿಸುತ್ತವೆ. ಶಾಂತ ಕಡಲಿನ ಮೇಲಿನ ಬೆಳದಿಂಗಳಂತೆ ಹೊಳೆಯುತ್ತದೆ."
+  ],
+  [
+   "The Nicobar pigeon shines green, copper and blue. Its white tail may help the flock stay together over the sea at dusk.",
+   "निकोबार कबूतर हरा, ताँबई और नीला चमकता है। माना जाता है कि इसकी सफ़ेद पूँछ शाम को समुद्र पर झुंड को साथ रखती है।",
+   "ನಿಕೋಬಾರ್ ಪಾರಿವಾಳ ಹಸಿರು, ತಾಮ್ರ, ನೀಲಿ ಬಣ್ಣಗಳಲ್ಲಿ ಹೊಳೆಯುತ್ತದೆ. ಮುಸ್ಸಂಜೆ ಕಡಲ ಮೇಲೆ ಹಾರುವಾಗ ಅದರ ಬಿಳಿ ಬಾಲ ನೋಡಿ ಹಿಂಡು ಒಟ್ಟಿಗಿರುತ್ತದಂತೆ."
+  ],
+  [
+   "The gentle dugong is the state animal of the islands. It grazes on sea grass like a cow, so it is called the sea cow.",
+   "शांत समुद्री गाय, यानी डुगोंग, द्वीपों का राजकीय पशु है। यह गाय की तरह समुद्री घास चरती है।",
+   "ಸಾಧು ಸ್ವಭಾವದ ಕಡಲ ಹಸು, ಅಂದರೆ ಡುಗಾಂಗ್, ದ್ವೀಪಗಳ ರಾಜ್ಯ ಪ್ರಾಣಿ. ಹಸುವಿನಂತೆಯೇ ಕಡಲಿನ ಹುಲ್ಲು ಮೇಯುತ್ತದೆ."
+  ],
+  [
+   "Cellular Jail had seven long wings around one tower, like a wheel. Three wings and the tower still stand.",
+   "सेल्युलर जेल में एक मीनार के चारों ओर पहिए की तरह सात लंबे हिस्से थे। आज तीन हिस्से और मीनार बचे हैं।",
+   "ಸೆಲ್ಯುಲಾರ್ ಜೈಲಿಗೆ ಒಂದು ಗೋಪುರದ ಸುತ್ತ ಚಕ್ರದ ಕಡ್ಡಿಗಳಂತೆ ಏಳು ಉದ್ದನೆಯ ಕಟ್ಟಡಗಳಿದ್ದವು. ಇಂದು ಮೂರು ಕಟ್ಟಡ, ಗೋಪುರ ಉಳಿದಿವೆ."
+  ],
+  [
+   "The green turban is one of the biggest sea snails. Its shell is lined with shining pearl, and the living snail is protected by law.",
+   "हरी पगड़ी सबसे बड़े समुद्री घोंघों में है। इसके अंदर मोती जैसी चमक होती है, और जीवित घोंघे की रक्षा क़ानून करता है।",
+   "ಇದು ಅತಿ ದೊಡ್ಡ ಕಡಲ ಬಸವನಹುಳುಗಳಲ್ಲಿ ಒಂದರ ಚಿಪ್ಪು. ಒಳಭಾಗ ಮುತ್ತಿನಂತೆ ಹೊಳೆಯುತ್ತದೆ. ಜೀವಂತ ಹುಳುವಿಗೆ ಕಾನೂನಿನ ರಕ್ಷಣೆ ಇದೆ."
+  ],
+  [
+   "The coconut crab is the largest crab that lives on land. It climbs palm trees and can crack a coconut with its claws!",
+   "नारियल केकड़ा ज़मीन पर रहने वाला सबसे बड़ा केकड़ा है। यह ताड़ पर चढ़ता है और अपने पंजों से नारियल तोड़ सकता है!",
+   "ತೆಂಗಿನ ಏಡಿ ನೆಲದ ಮೇಲೆ ಬದುಕುವ ಅತಿ ದೊಡ್ಡ ಏಡಿ. ತೆಂಗಿನ ಮರ ಹತ್ತುತ್ತದೆ; ಕೊಂಡಿಯಿಂದ ಕಾಯಿಯನ್ನೇ ಒಡೆಯಬಲ್ಲದು!"
+  ],
+  [
+   "Pyinma is the state flower. Its petals are crinkled like thin paper, in soft shades of mauve.",
+   "पाइनमा राजकीय फूल है। इसकी पंखुड़ियाँ पतले काग़ज़ जैसी सिलवटों वाली और हल्की बैंगनी होती हैं।",
+   "ಪಿನ್ಮಾ ದ್ವೀಪಗಳ ಅಧಿಕೃತ ಹೂವು. ದಳಗಳು ಸುಕ್ಕುಗಟ್ಟಿದ ತೆಳು ಕಾಗದದಂತೆ, ತಿಳಿನೇರಳೆ ಬಣ್ಣ. ನಮ್ಮ ಹೊಳೆ ದಾಸವಾಳದ ನೆಂಟ!"
+  ],
+  [
+   "An elephant named Rajan loved to swim in the sea at Swaraj Dweep. He lived to be 66 and is still remembered.",
+   "राजन नाम के हाथी को स्वराज द्वीप के समुद्र में तैरना बहुत पसंद था। वह 66 साल जिया और आज भी याद किया जाता है।",
+   "ರಾಜನ್ ಎಂಬ ಆನೆಗೆ ಸ್ವರಾಜ್ ದ್ವೀಪದ ಕಡಲಲ್ಲಿ ಈಜುವುದೆಂದರೆ ಬಲು ಇಷ್ಟ. ಅದು 66 ವರ್ಷ ಬದುಕಿತು; ಜನ ಇಂದಿಗೂ ನೆನೆಯುತ್ತಾರೆ."
+  ],
+  [
+   "Rambutan means hairy. Peel off the red, hairy coat and there is a sweet white fruit inside, like a litchi.",
+   "रामबुतान का मतलब है बालों वाला। लाल रोएँदार छिलका उतारो, तो अंदर लीची जैसा मीठा सफ़ेद फल है।",
+   "ರಂಬುಟಾನ್ ಅಂದರೆ ಕೂದಲಿರುವುದು ಎಂದರ್ಥ. ಕೆಂಪು ಕೂದಲಿನ ಸಿಪ್ಪೆ ಸುಲಿದರೆ ಒಳಗೆ ಲಿಚಿಯಂಥ ಸಿಹಿ ಬಿಳಿ ಹಣ್ಣು."
+  ],
+  [
+   "At North Bay you can walk on the sea floor! Air comes down a pipe into the helmet, so your hair stays dry.",
+   "नॉर्थ बे में समुद्र के तल पर चल सकते हैं! पाइप से हेलमेट में हवा आती है, इसलिए बाल भी नहीं भीगते।",
+   "ನಾರ್ತ್ ಬೇಯಲ್ಲಿ ಕಡಲ ತಳದಲ್ಲಿ ನಡೆಯಬಹುದು! ಕೊಳವೆಯಿಂದ ಹೆಲ್ಮೆಟ್ಟಿಗೆ ಗಾಳಿ ಬರುತ್ತದೆ; ತಲೆಕೂದಲೂ ಒದ್ದೆಯಾಗುವುದಿಲ್ಲ."
+  ],
+  [
+   "Here the ferry is the school bus, the post van and the market cart, all in one. It ties the islands together.",
+   "यहाँ फ़ेरी ही स्कूल बस, डाक गाड़ी और सब्ज़ी का ठेला है। वही द्वीपों को आपस में जोड़ती है।",
+   "ಇಲ್ಲಿ ಶಾಲೆ ಬಸ್ಸು, ಅಂಚೆ ಗಾಡಿ, ತರಕಾರಿ ಗಾಡಿ, ಎಲ್ಲವೂ ಹಡಗೇ. ದ್ವೀಪಗಳನ್ನು ಒಂದಕ್ಕೊಂದು ಜೋಡಿಸುವುದು ಅದೇ."
+  ],
+  [
+   "Sailors first wrote about Barren Island erupting in 1787. Since then it has slept for long years and woken again.",
+   "नाविकों ने 1787 में पहली बार बैरन द्वीप के फटने की बात लिखी। तब से यह कई बरस सोया और फिर जागा है।",
+   "ಬ್ಯಾರನ್ ದ್ವೀಪ ಬೆಂಕಿ ಉಗುಳಿದ ಮೊದಲ ದಾಖಲೆ 1787ರದು. ಆಮೇಲೆ ಎಷ್ಟೋ ವರ್ಷ ಮಲಗಿ, ಮತ್ತೆ ಎದ್ದಿದೆ."
+  ],
+  [
+   "Shell artists sort shells by size and colour before they string even one. Patience is half the craft.",
+   "सीप कलाकार एक भी दाना पिरोने से पहले सीपों को आकार और रंग से छाँटते हैं। धैर्य आधी कला है।",
+   "ಒಂದು ಚಿಪ್ಪು ಪೋಣಿಸುವ ಮೊದಲು ಕಲಾವಿದರು ಎಲ್ಲವನ್ನೂ ಗಾತ್ರ, ಬಣ್ಣದಂತೆ ಬೇರ್ಪಡಿಸುತ್ತಾರೆ. ಅರ್ಧ ಕಲೆ ತಾಳ್ಮೆಯೇ."
+  ],
+  [
+   "The Andaman wood pigeon is the state bird. It lives in tall island forests and is found almost nowhere else.",
+   "अंडमान वन कबूतर राजकीय पक्षी है। यह द्वीपों के ऊँचे जंगलों में रहता है और दुनिया में लगभग कहीं और नहीं मिलता।",
+   "ಇದು ದ್ವೀಪಗಳ ರಾಜ್ಯ ಪಕ್ಷಿ. ಎತ್ತರದ ಮರಗಳ ಕಾಡಿನಲ್ಲಿ ಇರುತ್ತದೆ; ಜಗತ್ತಿನಲ್ಲಿ ಬೇರೆಲ್ಲೂ ಸಿಗುವುದು ತೀರಾ ಅಪರೂಪ."
+  ],
+  [
+   "Dolphins love to race beside ferries. Each one has its own whistle, a bit like a name.",
+   "डॉल्फ़िन फ़ेरी के साथ दौड़ लगाना पसंद करती हैं। हर एक की अपनी सीटी होती है, जैसे उसका नाम।",
+   "ಡಾಲ್ಫಿನ್‌ಗಳಿಗೆ ಹಡಗಿನ ಜೊತೆ ಓಟ ಕಟ್ಟುವುದೆಂದರೆ ಇಷ್ಟ. ಒಂದೊಂದಕ್ಕೂ ತನ್ನದೇ ಸಿಳ್ಳೆ, ಹೆಸರು ಇದ್ದಂತೆ."
+  ],
+  [
+   "The old church on Ross Island has no roof now. Fig roots hold up its walls, and birds sing where the choir stood.",
+   "रॉस द्वीप के पुराने चर्च की अब छत नहीं है। पेड़ की जड़ें दीवारें थामे हैं, और जहाँ गीत गाए जाते थे, वहाँ चिड़ियाँ गाती हैं।",
+   "ರಾಸ್ ದ್ವೀಪದ ಹಳೆಯ ಚರ್ಚಿಗೆ ಈಗ ಛಾವಣಿ ಇಲ್ಲ. ಮರದ ಬೇರುಗಳು ಗೋಡೆಗಳನ್ನು ಹಿಡಿದು ನಿಂತಿವೆ; ಪ್ರಾರ್ಥನೆ ಹಾಡುತ್ತಿದ್ದ ಜಾಗದಲ್ಲಿ ಹಕ್ಕಿಗಳು ಹಾಡುತ್ತವೆ."
+  ],
+  [
+   "The trochus is shaped like a spinning top. Pearly buttons were once cut from such shells. Today the living ones are protected.",
+   "ट्रोकस लट्टू जैसा होता है। कभी ऐसी सीपों से चमकीले बटन काटे जाते थे। आज जीवित ट्रोकस सुरक्षित हैं।",
+   "ಟ್ರೋಕಸ್ ಚಿಪ್ಪು ಬುಗುರಿಯಂತಿದೆ. ಹಿಂದೆ ಇಂಥ ಚಿಪ್ಪಿನಿಂದ ಹೊಳೆಯುವ ಗುಂಡಿಗಳನ್ನು ಮಾಡುತ್ತಿದ್ದರು. ಈಗ ಜೀವಂತ ಟ್ರೋಕಸ್‌ಗೆ ರಕ್ಷಣೆ ಇದೆ."
+  ],
+  [
+   "The ghost crab is the colour of sand, so it seems to vanish. It runs sideways, very fast, into its hole.",
+   "भूतिया केकड़े का रंग रेत जैसा होता है, इसलिए वह ग़ायब-सा हो जाता है। वह तिरछा, बहुत तेज़ दौड़कर बिल में घुस जाता है।",
+   "ಈ ಏಡಿಯದು ಮರಳಿನದೇ ಬಣ್ಣ; ನೋಡನೋಡುತ್ತಲೇ ಮಾಯವಾದಂತೆ ಅನಿಸುತ್ತದೆ. ಅಡ್ಡಡ್ಡ ಓಡಿ ಬಿಲ ಸೇರುತ್ತದೆ."
+  ],
+  [
+   "Sea hibiscus opens yellow in the morning and turns orange red by evening. Then the flower floats away on the tide.",
+   "समुद्री गुड़हल सुबह पीला खिलता है और शाम तक नारंगी-लाल हो जाता है। फिर फूल लहरों पर तैर जाता है।",
+   "ಕಡಲ ದಾಸವಾಳ ಬೆಳಿಗ್ಗೆ ಹಳದಿಯಾಗಿ ಅರಳಿ ಸಂಜೆಯ ಹೊತ್ತಿಗೆ ಕಿತ್ತಳೆಗೆಂಪಾಗುತ್ತದೆ. ಆಮೇಲೆ ಹೂವು ಅಲೆಗಳ ಮೇಲೆ ತೇಲಿಹೋಗುತ್ತದೆ."
+  ],
+  [
+   "Elephants came to the islands by ship to help move heavy logs. Some even swam between islands to get to work.",
+   "भारी लट्ठे ढोने के लिए हाथी जहाज़ से द्वीपों पर लाए गए। कुछ तो काम के लिए एक द्वीप से दूसरे तक तैरकर जाते थे।",
+   "ಭಾರದ ದಿಮ್ಮಿ ಸಾಗಿಸಲು ಆನೆಗಳನ್ನು ಹಡಗಿನಲ್ಲಿ ದ್ವೀಪಗಳಿಗೆ ತಂದರು. ಕೆಲವು ಆನೆಗಳು ಕೆಲಸಕ್ಕೆ ಒಂದು ದ್ವೀಪದಿಂದ ಇನ್ನೊಂದಕ್ಕೆ ಈಜಿ ಹೋಗುತ್ತಿದ್ದವು."
+  ],
+  [
+   "Count the little petals under a mangosteen. They tell you how many white pieces are inside!",
+   "मैंगोस्टीन के नीचे बनी नन्ही पंखुड़ियाँ गिनो। अंदर उतनी ही सफ़ेद फाँकें होंगी!",
+   "ಮ್ಯಾಂಗೋಸ್ಟೀನಿನ ತಳದಲ್ಲಿರುವ ಪುಟ್ಟ ದಳಗಳನ್ನು ಎಣಿಸಿ. ಒಳಗೆ ಅಷ್ಟೇ ಬಿಳಿ ತೊಳೆಗಳಿರುತ್ತವೆ!"
+  ],
+  [
+   "A diver carries air in a tank and breathes slowly. Under the water, hands do the talking.",
+   "गोताख़ोर टंकी में हवा लेकर जाते हैं और धीरे-धीरे साँस लेते हैं। पानी के नीचे हाथ ही बातें करते हैं।",
+   "ಮುಳುಗುಗಾರರು ಸಿಲಿಂಡರಿನಲ್ಲಿ ಗಾಳಿ ಹೊತ್ತು ನಿಧಾನವಾಗಿ ಉಸಿರಾಡುತ್ತಾರೆ. ನೀರಿನ ಕೆಳಗೆ ಮಾತೆಲ್ಲ ಕೈಸನ್ನೆಯಲ್ಲೇ."
+  ],
+  [
+   "Small wooden boats, called dunghis here, slip through mangrove creeks where big boats cannot go.",
+   "छोटी लकड़ी की नावें, जिन्हें यहाँ डोंगी कहते हैं, मैंग्रोव की उन खाड़ियों में निकल जाती हैं जहाँ बड़ी नावें नहीं जा सकतीं।",
+   "ದೊಡ್ಡ ದೋಣಿ ಹೋಗಲಾಗದ ಕಾಂಡ್ಲಾ ತೊರೆಗಳಲ್ಲಿ ಡೋಂಗಿ ಎಂಬ ಈ ಪುಟ್ಟ ಮರದ ದೋಣಿ ಸಲೀಸಾಗಿ ನುಸುಳುತ್ತದೆ."
+  ],
+  [
+   "A mud volcano has no fire. Gas from deep below pushes up cool, wet mud, one fat bubble at a time.",
+   "कीचड़ के ज्वालामुखी में आग नहीं होती। ज़मीन के नीचे की गैस ठंडा गीला कीचड़ ऊपर धकेलती है, एक-एक मोटा बुलबुला।",
+   "ಕೆಸರಿನ ಜ್ವಾಲಾಮುಖಿಯಲ್ಲಿ ಬೆಂಕಿ ಇಲ್ಲ. ನೆಲದಾಳದ ಅನಿಲ ತಣ್ಣನೆಯ ಕೆಸರನ್ನು ಮೇಲೆ ತಳ್ಳುತ್ತದೆ; ಒಂದೊಂದೇ ದಪ್ಪ ಗುಳ್ಳೆ!"
+  ],
+  [
+   "Coconut palms grow all over the islands. Fresh coconut and sugar make laddus that vanish before tea is ready.",
+   "द्वीपों पर हर तरफ़ नारियल के पेड़ हैं। ताज़े नारियल और चीनी के लड्डू चाय बनने से पहले ही ख़त्म हो जाते हैं।",
+   "ದ್ವೀಪಗಳ ತುಂಬ ತೆಂಗಿನ ಮರಗಳು. ಹಸಿ ತೆಂಗಿನಕಾಯಿ, ಸಕ್ಕರೆಯ ಲಡ್ಡು ಚಹಾ ಆಗುವ ಮೊದಲೇ ಖಾಲಿ!"
+  ],
+  [
+   "Ripe bananas dipped in batter and fried make a hot snack for a rainy day by the harbour.",
+   "पके केले घोल में डुबोकर तलो, और बंदरगाह पर बरसात के दिन का गरम नाश्ता तैयार।",
+   "ಮಾಗಿದ ಬಾಳೆಹಣ್ಣನ್ನು ಹಿಟ್ಟಿನಲ್ಲಿ ಅದ್ದಿ ಕರಿದರೆ, ಬಂದರಿನ ಮಳೆಗಾಲಕ್ಕೆ ಬಿಸಿಬಿಸಿ ತಿಂಡಿ."
+  ],
+  [
+   "A pineapple is really a crowd of little fruits joined together. Each bump was once a flower.",
+   "अनानास असल में बहुत से छोटे फलों का जुड़ा हुआ झुंड है। हर उभार कभी एक फूल था।",
+   "ಅನಾನಸ್ ನಿಜವಾಗಿ ಒಟ್ಟಿಗೆ ಅಂಟಿಕೊಂಡ ಪುಟ್ಟ ಹಣ್ಣುಗಳ ಗುಂಪು. ಒಂದೊಂದು ಕಣ್ಣೂ ಮೊದಲು ಒಂದು ಹೂವಾಗಿತ್ತು."
+  ],
+  [
+   "Cinnamon is the inner bark of a tree. It is peeled off in strips, and curls up by itself as it dries.",
+   "दालचीनी एक पेड़ की अंदरूनी छाल है। इसे पट्टियों में छीलते हैं, और सूखते हुए यह ख़ुद मुड़ जाती है।",
+   "ಚಕ್ಕೆ ಒಂದು ಮರದ ಒಳತೊಗಟೆ. ಪಟ್ಟಿ ಪಟ್ಟಿಯಾಗಿ ಸುಲಿದು ಒಣಗಿಸಿದರೆ ತಾನಾಗಿಯೇ ಸುರುಳಿ ಸುತ್ತಿಕೊಳ್ಳುತ್ತದೆ."
+  ],
+  [
+   "One fruit, two spices! The seed is nutmeg, and the red lace wrapped around it is mace.",
+   "एक फल, दो मसाले! बीज जायफल है, और उस पर लिपटी लाल जाली जावित्री।",
+   "ಒಂದು ಹಣ್ಣು, ಎರಡು ಸಾಂಬಾರ ಪದಾರ್ಥ! ಬೀಜವೇ ಜಾಯಿಕಾಯಿ; ಅದಕ್ಕೆ ಸುತ್ತಿದ ಕೆಂಪು ಜಾಲರಿಯೇ ಜಾಪತ್ರೆ."
+  ],
+  [
+   "Families from all over India live here, so one street can smell of curry leaves, mustard and coconut milk together.",
+   "यहाँ पूरे भारत से आए परिवार रहते हैं, इसलिए एक ही गली में करी पत्ते, सरसों और नारियल के दूध की ख़ुशबू साथ आती है।",
+   "ಇಲ್ಲಿ ಭಾರತದ ಎಲ್ಲ ಕಡೆಯ ಜನರಿದ್ದಾರೆ. ಹಾಗಾಗಿ ಒಂದೇ ಬೀದಿಯಲ್ಲಿ ಕರಿಬೇವು, ಸಾಸಿವೆ, ತೆಂಗಿನ ಹಾಲಿನ ಘಮ ಒಟ್ಟಿಗೇ ಬರುತ್ತದೆ."
+  ],
+  [
+   "Cut a star fruit across, and every slice is a star. It is juicy, and a little sour.",
+   "कमरख को आड़ा काटो, तो हर टुकड़ा एक तारा है। यह रसीला और थोड़ा खट्टा होता है।",
+   "ಕಮರಾಕ್ಷಿಯನ್ನು ಅಡ್ಡಲಾಗಿ ಕತ್ತರಿಸಿದರೆ ಪ್ರತಿ ಹೋಳೂ ಒಂದು ನಕ್ಷತ್ರ. ರಸಭರಿತ, ಸ್ವಲ್ಪ ಹುಳಿ."
+  ],
+  [
+   "Andaman padauk is the state tree. Its wood is red, strong and smooth, and carvers love it.",
+   "अंडमान पडौक राजकीय पेड़ है। इसकी लकड़ी लाल, मज़बूत और चिकनी होती है, और नक्काशी करने वालों को बहुत भाती है।",
+   "ಅಂಡಮಾನ್ ಪಡೌಕ್ ದ್ವೀಪಗಳ ಅಧಿಕೃತ ಮರ. ಇದರ ಮರ ಕೆಂಪು, ಗಟ್ಟಿ, ನುಣುಪು; ಕೆತ್ತುವವರಿಗೆ ಅಚ್ಚುಮೆಚ್ಚು."
+  ],
+  [
+   "Cane is a climbing palm of the rainforest. Warmed over a flame it bends, and becomes a curly chair.",
+   "बेंत वर्षावन की चढ़ने वाली ताड़ है। आँच पर गरम करने से यह मुड़ती है और घुमावदार कुर्सी बन जाती है।",
+   "ಬೆತ್ತ ಮಳೆಕಾಡಿನಲ್ಲಿ ಹಬ್ಬುವ ಒಂದು ಬಗೆಯ ತಾಳೆ ಬಳ್ಳಿ. ಬೆಂಕಿಯ ಶಾಖ ಕೊಟ್ಟರೆ ಬಾಗುತ್ತದೆ; ಸುರುಳಿ ಕುರ್ಚಿಯಾಗುತ್ತದೆ."
+  ],
+  [
+   "This is the biggest reptile in the world. It lives in mangrove creeks here, so always read the warning boards.",
+   "यह दुनिया का सबसे बड़ा सरीसृप है। यह यहाँ मैंग्रोव की खाड़ियों में रहता है, इसलिए चेतावनी के बोर्ड ज़रूर पढ़ो।",
+   "ಇದು ಜಗತ್ತಿನ ಅತಿ ದೊಡ್ಡ ಸರೀಸೃಪ. ಇಲ್ಲಿನ ಕಾಂಡ್ಲಾ ತೊರೆಗಳಲ್ಲಿದೆ; ಹಾಗಾಗಿ ಎಚ್ಚರಿಕೆಯ ಫಲಕಗಳನ್ನು ತಪ್ಪದೆ ಓದಿ."
+  ],
+  [
+   "Most geckos wake at night. This bright green one loves the sun, and it lives only in the Andamans.",
+   "ज़्यादातर छिपकलियाँ रात को जागती हैं। इस चमकीली हरी छिपकली को धूप पसंद है, और यह सिर्फ़ अंडमान में रहती है।",
+   "ಹೆಚ್ಚಿನ ಹಲ್ಲಿಗಳು ರಾತ್ರಿ ಎಚ್ಚರ. ಈ ಹೊಳೆಯುವ ಹಸಿರು ಹಲ್ಲಿಗೆ ಬಿಸಿಲೇ ಇಷ್ಟ; ಇದು ಅಂಡಮಾನ್‌ನಲ್ಲಿ ಮಾತ್ರ ಇದೆ."
+  ],
+  [
+   "All the wild Narcondam hornbills in the world live on one tiny island, less than 7 square kilometres in size.",
+   "दुनिया के सारे जंगली नारकोंडम धनेश एक ही नन्हे द्वीप पर रहते हैं, जो 7 वर्ग किलोमीटर से भी छोटा है।",
+   "ಜಗತ್ತಿನ ಎಲ್ಲ ಕಾಡು ನಾರ್ಕೊಂಡಂ ಮಂಗಟ್ಟೆಗಳು ಇರುವುದು ಒಂದೇ ಪುಟ್ಟ ದ್ವೀಪದಲ್ಲಿ; ಅದು 7 ಚದರ ಕಿಲೋಮೀಟರಿಗಿಂತ ಚಿಕ್ಕದು."
+  ],
+  [
+   "The leatherback is the largest turtle on Earth. Its back is soft like leather, and it swims across whole oceans.",
+   "लेदरबैक पृथ्वी का सबसे बड़ा कछुआ है। इसकी पीठ चमड़े जैसी नरम होती है, और यह पूरे महासागर तैरकर पार करता है।",
+   "ಲೆದರ್‌ಬ್ಯಾಕ್ ಭೂಮಿಯ ಅತಿ ದೊಡ್ಡ ಆಮೆ. ಬೆನ್ನು ತೊಗಲಿನಂತೆ ಮೆದು; ಇಡೀ ಮಹಾಸಾಗರವನ್ನೇ ಈಜಿ ದಾಟುತ್ತದೆ."
+  ],
+  [
+   "A sea star walks on hundreds of tiny tube feet. If it loses an arm, it can slowly grow a new one.",
+   "तारामीन सैकड़ों नन्हे नली जैसे पैरों पर चलता है। एक भुजा टूट जाए, तो धीरे-धीरे नई उगा लेता है।",
+   "ನಕ್ಷತ್ರಮೀನು ನೂರಾರು ಪುಟ್ಟ ಕೊಳವೆ ಕಾಲುಗಳ ಮೇಲೆ ನಡೆಯುತ್ತದೆ. ಒಂದು ತೋಳು ಹೋದರೆ ನಿಧಾನವಾಗಿ ಹೊಸದು ಬೆಳೆಸಿಕೊಳ್ಳುತ್ತದೆ."
+  ],
+  [
+   "Among seahorses it is the father who carries the babies, safe in a pouch on his belly.",
+   "समुद्री घोड़ों में बच्चों को पिता सँभालते हैं, अपने पेट की थैली में सुरक्षित रखकर।",
+   "ಕಡಲ ಕುದುರೆಗಳಲ್ಲಿ ಮರಿಗಳನ್ನು ಹೊರುವುದು ಅಪ್ಪ; ಹೊಟ್ಟೆಯ ಚೀಲದಲ್ಲಿ ಜೋಪಾನವಾಗಿ ಇಟ್ಟುಕೊಳ್ಳುತ್ತದೆ."
+  ],
+  [
+   "Wild orchids sit high on rainforest branches. They drink rain and mist with their hanging roots.",
+   "जंगली ऑर्किड वर्षावन की ऊँची डालियों पर बैठते हैं। वे लटकती जड़ों से बारिश और धुंध पीते हैं।",
+   "ಕಾಡಿನ ಆರ್ಕಿಡ್‌ಗಳು ಎತ್ತರದ ಕೊಂಬೆಗಳ ಮೇಲೆ ಕೂರುತ್ತವೆ. ತೂಗಾಡುವ ಬೇರುಗಳಿಂದ ಮಳೆ, ಮಂಜು ಕುಡಿಯುತ್ತವೆ."
+  ],
+  [
+   "Mangrove roots hold the shore together when big waves come, and baby fish hide safely between them.",
+   "बड़ी लहरें आएँ तो मैंग्रोव की जड़ें किनारे को थामे रखती हैं, और मछलियों के बच्चे उनके बीच छिपते हैं।",
+   "ದೊಡ್ಡ ಅಲೆಗಳು ಬಂದಾಗ ಕಾಂಡ್ಲಾ ಬೇರುಗಳು ತೀರವನ್ನು ಹಿಡಿದಿಡುತ್ತವೆ; ಮೀನುಮರಿಗಳು ಅವುಗಳ ನಡುವೆ ಅಡಗುತ್ತವೆ."
+  ],
+  [
+   "Every night this tall lighthouse blinks over the harbour and tells ships, here is home.",
+   "हर रात यह ऊँचा प्रकाशस्तंभ बंदरगाह पर टिमटिमाता है और जहाज़ों से कहता है, घर यहीं है।",
+   "ಪ್ರತಿ ರಾತ್ರಿ ಈ ಎತ್ತರದ ದೀಪಸ್ತಂಭ ಬಂದರಿನ ಮೇಲೆ ಮಿನುಗುತ್ತಾ, ಮನೆ ಇಲ್ಲೇ ಇದೆ ಎಂದು ಹಡಗುಗಳಿಗೆ ಹೇಳುತ್ತದೆ."
+  ],
+  [
+   "The blue whale is the largest animal that has ever lived. Its skeleton at Samudrika makes grown-ups look tiny.",
+   "नीली व्हेल अब तक का सबसे बड़ा जीव है। समुद्रिका में उसके कंकाल के पास बड़े लोग भी नन्हे लगते हैं।",
+   "ನೀಲಿ ತಿಮಿಂಗಿಲ ಇದುವರೆಗೆ ಬದುಕಿದ ಅತಿ ದೊಡ್ಡ ಪ್ರಾಣಿ. ಸಮುದ್ರಿಕಾದಲ್ಲಿ ಅದರ ಅಸ್ಥಿಪಂಜರದ ಮುಂದೆ ದೊಡ್ಡವರೂ ಪುಟಾಣಿಗಳು."
+  ],
+  [
+   "\"Meet me at the clock tower!\" people say in Aberdeen Bazaar, the busy heart of the capital.",
+   "\"घंटाघर पर मिलना!\" राजधानी के व्यस्त एबरडीन बाज़ार में लोग यही कहते हैं।",
+   "\"ಗಡಿಯಾರದ ಹತ್ತಿರ ಸಿಗೋಣ!\" ರಾಜಧಾನಿಯ ಗಿಜಿಗುಡುವ ಅಬರ್ಡೀನ್ ಬಜಾರಿನಲ್ಲಿ ಜನ ಹೀಗೇ ಹೇಳುತ್ತಾರೆ."
+  ]
+ ],
+ "ride": [
+  [
+   [
+    "The jeep runs beside the sea, in and out of the shade. Diya's toes are still full of sand.",
+    "The driver ties her notebook with a bit of coconut rope. \"Now no wave can steal it.\""
+   ],
+   [
+    "जीप समुद्र के साथ-साथ छाँव और धूप में दौड़ती है। दीया के पैरों में अब भी रेत भरी है।",
+    "ड्राइवर उसकी कॉपी को नारियल की रस्सी से बाँध देते हैं। \"अब कोई लहर इसे नहीं चुरा सकती।\""
+   ],
+   [
+    "ಜೀಪು ಕಡಲಿನ ಪಕ್ಕದಲ್ಲೇ ಬಿಸಿಲು ನೆರಳಿನಲ್ಲಿ ಓಡುತ್ತದೆ. ದಿಯಾಳ ಕಾಲ್ಬೆರಳ ತುಂಬ ಇನ್ನೂ ಮರಳು.",
+    "ಚಾಲಕರು ಅವಳ ಪುಸ್ತಕಕ್ಕೆ ತೆಂಗಿನ ನಾರಿನ ಹಗ್ಗ ಕಟ್ಟುತ್ತಾರೆ. \"ಇನ್ನು ಯಾವ ಅಲೆಯೂ ಕದಿಯಲಾರದು.\""
+   ]
+  ],
+  [
+   [
+    "Whoosh! Trees taller than temples fly past the bus. A green gecko rides along on the window.",
+    "Diya draws last night's turtle tracks, two long zips across the sand."
+   ],
+   [
+    "सर्र! मंदिरों से ऊँचे पेड़ बस के पास से भागते हैं। एक हरी छिपकली खिड़की पर सवार है।",
+    "दीया रात के कछुए के निशान बनाती है, रेत पर दो लंबी ज़िप जैसे।"
+   ],
+   [
+    "ಸುಂಯ್! ದೇಗುಲಕ್ಕಿಂತ ಎತ್ತರದ ಮರಗಳು ಬಸ್ಸಿನ ಪಕ್ಕ ಓಡುತ್ತವೆ. ಕಿಟಕಿಯ ಮೇಲೆ ಹಸಿರು ಹಲ್ಲಿಯೊಂದು ಸವಾರಿ ಮಾಡುತ್ತಿದೆ.",
+    "ದಿಯಾ ರಾತ್ರಿಯ ಆಮೆಯ ಹೆಜ್ಜೆ ಗುರುತು ಬಿಡಿಸುತ್ತಾಳೆ; ಮರಳಿನ ಮೇಲೆ ಎರಡು ಉದ್ದನೆಯ ಜಿಪ್ ಎಳೆದಂತೆ."
+   ]
+  ],
+  [
+   [
+    "A cane weaver on the bus is finishing a basket. Over, under, over, under go the quick fingers.",
+    "\"This end is too short for me,\" says the weaver. It is just right for the rim of a lamp."
+   ],
+   [
+    "बस में बेंत बुनने वाले एक काका टोकरी पूरी कर रहे हैं। ऊपर, नीचे, ऊपर, नीचे चलती हैं उँगलियाँ।",
+    "\"यह टुकड़ा मेरे लिए छोटा है,\" वे कहते हैं। दीपक के घेरे के लिए यह बिल्कुल ठीक है।"
+   ],
+   [
+    "ಬಸ್ಸಿನಲ್ಲಿ ಬೆತ್ತ ಹೆಣೆಯುವವರೊಬ್ಬರು ಬುಟ್ಟಿ ಮುಗಿಸುತ್ತಿದ್ದಾರೆ. ಮೇಲೆ, ಕೆಳಗೆ, ಮೇಲೆ, ಕೆಳಗೆ ಬೆರಳು ಓಡುತ್ತವೆ.",
+    "\"ಈ ತುಂಡು ನನಗೆ ಚಿಕ್ಕದಾಯಿತು,\" ಅನ್ನುತ್ತಾರೆ. ದೀಪದ ಅಂಚಿಗೆ ಅದೇ ಸರಿಯಾದ ಅಳತೆ!"
+   ]
+  ],
+  [
+   [
+    "The ferry hums, and the sea turns from green to glass blue. Suddenly, dolphins! One, two, five!",
+    "A sailor finds Diya a little brass hook from an old lantern. \"Every lamp must hang from something.\""
+   ],
+   [
+    "फ़ेरी गुनगुनाती है, और समुद्र हरे से काँच-सा नीला हो जाता है। अचानक, डॉल्फ़िन! एक, दो, पाँच!",
+    "एक नाविक दीया को पुरानी लालटेन का छोटा पीतल का हुक देते हैं। \"हर दीपक को टँगने की जगह चाहिए।\""
+   ],
+   [
+    "ಹಡಗು ಗುನುಗುತ್ತಾ ಸಾಗುತ್ತದೆ; ಕಡಲು ಹಸಿರಿನಿಂದ ಗಾಜಿನ ನೀಲಿಗೆ ತಿರುಗುತ್ತದೆ. ಅಗೋ, ಡಾಲ್ಫಿನ್! ಒಂದು, ಎರಡು, ಐದು!",
+    "ನಾವಿಕರೊಬ್ಬರು ಹಳೆ ಲಾಟೀನಿನ ಪುಟ್ಟ ಹಿತ್ತಾಳೆ ಕೊಕ್ಕೆ ಕೊಡುತ್ತಾರೆ. \"ದೀಪಕ್ಕೆ ತೂಗಲು ಒಂದು ಆಸರೆ ಬೇಕಲ್ಲ.\""
+   ]
+  ],
+  [
+   [
+    "It is still dark when the auto starts. The driver yawns, Diya yawns, and even the auto seems to yawn.",
+    "\"Look up,\" says the driver. So many stars! She counts to ninety and begins again."
+   ],
+   [
+    "ऑटो चलता है तो अभी अँधेरा है। ड्राइवर जम्हाई लेते हैं, दीया जम्हाई लेती है, और लगता है ऑटो भी।",
+    "\"ऊपर देखो,\" ड्राइवर कहते हैं। इतने तारे! वह नब्बे तक गिनती है और फिर से शुरू करती है।"
+   ],
+   [
+    "ರಿಕ್ಷಾ ಹೊರಟಾಗ ಇನ್ನೂ ಕತ್ತಲು. ಚಾಲಕರು ಆಕಳಿಸುತ್ತಾರೆ, ದಿಯಾ ಆಕಳಿಸುತ್ತಾಳೆ, ರಿಕ್ಷಾ ಕೂಡ ಆಕಳಿಸಿದಂತಿದೆ.",
+    "\"ಮೇಲೆ ನೋಡು,\" ಅನ್ನುತ್ತಾರೆ ಚಾಲಕರು. ಎಷ್ಟೊಂದು ನಕ್ಷತ್ರ! ತೊಂಬತ್ತರವರೆಗೆ ಎಣಿಸಿ ಮತ್ತೆ ಮೊದಲಿನಿಂದ ಶುರು."
+   ]
+  ],
+  [
+   [
+    "A big boat now, with flying fish skipping beside it like flat stones on a pond.",
+    "An old sailor tells Diya about the prisoners who once crossed this sea, and how they sang. She holds the rail and listens."
+   ],
+   [
+    "अब एक बड़ा जहाज़, और साथ-साथ उड़न मछलियाँ, जैसे तालाब पर फिसलते चपटे पत्थर।",
+    "एक बूढ़े नाविक दीया को उन क़ैदियों की बात सुनाते हैं जो कभी यह समुद्र पार करके आए थे, और कैसे वे गाते थे। वह रेलिंग थामे सुनती है।"
+   ],
+   [
+    "ಈಗ ದೊಡ್ಡ ಹಡಗು. ಪಕ್ಕದಲ್ಲಿ ಹಾರುವ ಮೀನುಗಳು, ಕೆರೆಯ ಮೇಲೆ ಎಸೆದ ಚಪ್ಪಟೆ ಕಲ್ಲಿನಂತೆ ಪುಟಿಯುತ್ತವೆ.",
+    "ವಯಸ್ಸಾದ ನಾವಿಕರೊಬ್ಬರು ಹಿಂದೆ ಈ ಕಡಲು ದಾಟಿ ಬಂದ ಸೆರೆಯಾಳುಗಳ ಕಥೆ, ಅವರು ಹಾಡುತ್ತಿದ್ದ ಹಾಡು ಹೇಳುತ್ತಾರೆ. ದಿಯಾ ಕಂಬಿ ಹಿಡಿದು ಕೇಳುತ್ತಾಳೆ."
+   ]
+  ],
+  [
+   [
+    "Diya is quiet in the auto. She has left a small drawing of a lamp at the memorial flame.",
+    "The driver is quiet too. Then a bulbul starts to sing, and both of them smile."
+   ],
+   [
+    "ऑटो में दीया चुप है। वह स्मारक की ज्योति के पास दीपक का एक छोटा चित्र रख आई है।",
+    "ड्राइवर भी चुप हैं। फिर एक बुलबुल गाने लगती है, और दोनों मुस्कुरा देते हैं।"
+   ],
+   [
+    "ರಿಕ್ಷಾದಲ್ಲಿ ದಿಯಾ ಸುಮ್ಮನಿದ್ದಾಳೆ. ಸ್ಮಾರಕದ ಜ್ಯೋತಿಯ ಬಳಿ ದೀಪದ ಪುಟ್ಟ ಚಿತ್ರವೊಂದನ್ನು ಇಟ್ಟು ಬಂದಿದ್ದಾಳೆ.",
+    "ಚಾಲಕರೂ ಸುಮ್ಮನಿದ್ದಾರೆ. ಆಗ ಪಿಕಳಾರ ಹಕ್ಕಿಯೊಂದು ಹಾಡಲು ಶುರು ಮಾಡುತ್ತದೆ; ಇಬ್ಬರೂ ನಗುತ್ತಾರೆ."
+   ]
+  ],
+  [
+   [
+    "Sawdust on her nose again! At the mill they gave Diya a round slice of red padauk, no bigger than a saucer.",
+    "On the bus she counts its rings. This little slice is older than Ajji!"
+   ],
+   [
+    "नाक पर फिर बुरादा! मिल में दीया को लाल पडौक का गोल टुकड़ा मिला, तश्तरी जितना छोटा।",
+    "बस में वह उसके छल्ले गिनती है। यह नन्हा टुकड़ा तो अज्जी से भी बड़ी उम्र का है!"
+   ],
+   [
+    "ಮೂಗಿನ ಮೇಲೆ ಮತ್ತೆ ಮರದ ಹೊಟ್ಟು! ಮಿಲ್ಲಿನಲ್ಲಿ ದಿಯಾಗೆ ಕೆಂಪು ಪಡೌಕ್ ಮರದ ದುಂಡನೆಯ ತುಂಡು ಸಿಕ್ಕಿದೆ; ತಟ್ಟೆಯಷ್ಟೇ ಪುಟ್ಟದು.",
+    "ಬಸ್ಸಿನಲ್ಲಿ ಅದರ ಉಂಗುರಗಳನ್ನು ಎಣಿಸುತ್ತಾಳೆ. ಈ ಪುಟ್ಟ ತುಂಡಿಗೆ ಅಜ್ಜಿಗಿಂತ ಹೆಚ್ಚು ವಯಸ್ಸು!"
+   ]
+  ],
+  [
+   [
+    "Down the forest hill goes the jeep, round and round, until the sea pops up on the wrong side.",
+    "\"Left!\" shouts Diya. \"No, right!\" The driver laughs so much that they have to stop for coconut water."
+   ],
+   [
+    "जीप जंगल की पहाड़ी से गोल-गोल उतरती है, यहाँ तक कि समुद्र ग़लत तरफ़ निकल आता है।",
+    "\"बाएँ!\" दीया चिल्लाती है। \"नहीं, दाएँ!\" ड्राइवर इतना हँसते हैं कि नारियल पानी के लिए रुकना पड़ता है।"
+   ],
+   [
+    "ಜೀಪು ಕಾಡು ಬೆಟ್ಟದಿಂದ ಸುತ್ತಿ ಸುತ್ತಿ ಇಳಿಯುತ್ತದೆ; ಕಡಲು ಈಗ ಬೇರೆ ಕಡೆ ಇಣುಕುತ್ತದೆ!",
+    "\"ಎಡಕ್ಕೆ!\" ಎಂದು ದಿಯಾ ಕೂಗುತ್ತಾಳೆ. \"ಅಲ್ಲ, ಬಲಕ್ಕೆ!\" ಚಾಲಕರಿಗೆ ನಗು ತಡೆಯದೆ, ಎಳನೀರು ಕುಡಿಯಲು ನಿಲ್ಲಬೇಕಾಗುತ್ತದೆ."
+   ]
+  ],
+  [
+   [
+    "The bus is full of sleepy swimmers with wet hair. Diya shows them her drawings: thirty shells, and every one still at home in the sea.",
+    "A little girl adds a smile to the crab. Now it is perfect."
+   ],
+   [
+    "बस गीले बालों वाले उनींदे तैराकों से भरी है। दीया उन्हें अपने चित्र दिखाती है: तीस सीपें, और सब अब भी समुद्र में अपने घर।",
+    "एक छोटी लड़की केकड़े पर मुस्कान बना देती है। अब वह एकदम पूरा है।"
+   ],
+   [
+    "ಬಸ್ಸಿನ ತುಂಬ ಒದ್ದೆ ಕೂದಲಿನ, ನಿದ್ದೆಗಣ್ಣಿನ ಈಜುಗಾರರು. ದಿಯಾ ತನ್ನ ಚಿತ್ರಗಳನ್ನು ತೋರಿಸುತ್ತಾಳೆ: ಮೂವತ್ತು ಚಿಪ್ಪುಗಳು, ಎಲ್ಲವೂ ಇನ್ನೂ ಕಡಲಿನ ಮನೆಯಲ್ಲೇ.",
+    "ಪುಟ್ಟ ಹುಡುಗಿಯೊಬ್ಬಳು ಏಡಿಗೆ ಒಂದು ನಗು ಬಿಡಿಸುತ್ತಾಳೆ. ಈಗ ಚಿತ್ರ ಪೂರ್ಣ."
+   ]
+  ],
+  [
+   [
+    "The very last ride of the whole journey! Diya asks the auto to go slowly, please, a little more slowly.",
+    "Rope, cane, hook and wood come out of the bag. \"My grandmother kept a box of old shells for a special day,\" says the artist. \"I think it is today.\""
+   ],
+   [
+    "पूरे सफ़र की सबसे आख़िरी सवारी! दीया ऑटो से कहती है, धीरे चलो, थोड़ा और धीरे।",
+    "बैग से रस्सी, बेंत, हुक और लकड़ी निकलते हैं। \"मेरी दादी ने ख़ास दिन के लिए पुरानी सीपों की डिब्बी रखी थी,\" कलाकार कहती हैं। \"लगता है, वह दिन आज है।\""
+   ],
+   [
+    "ಇಡೀ ಪಯಣದ ಕಟ್ಟಕಡೆಯ ಸವಾರಿ! ಮೆಲ್ಲಗೆ ಹೋಗಿ, ಇನ್ನೂ ಸ್ವಲ್ಪ ಮೆಲ್ಲಗೆ, ಅನ್ನುತ್ತಾಳೆ ದಿಯಾ.",
+    "ಚೀಲದಿಂದ ಹಗ್ಗ, ಬೆತ್ತ, ಕೊಕ್ಕೆ, ಮರದ ತುಂಡು. \"ನಮ್ಮಜ್ಜಿ ಒಂದು ವಿಶೇಷ ದಿನಕ್ಕೆಂದು ಹಳೆಯ ಚಿಪ್ಪುಗಳ ಪೆಟ್ಟಿಗೆ ಇಟ್ಟಿದ್ದರು,\" ಅನ್ನುತ್ತಾರೆ ಕಲಾವಿದೆ. \"ಆ ದಿನ ಇವತ್ತೇ ಇರಬೇಕು.\""
+   ]
+  ]
+ ]
+}

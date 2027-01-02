@@ -31,7 +31,22 @@ def main(key, src, dst):
     assert prev, 'no previous state in CH'
     i = s.index(f"{{key:'{prev}'")
     j = s.index("\n {key:'", i + 5) if "\n {key:'" in s[i + 5:] else None
-    assert j, 'cannot find the end of the previous CH entry'
+    if not j:   # the last entry of CH: count brackets to its end
+        d = 0; q = None; j = i
+        while True:
+            c = s[j]
+            if q:
+                if c == '\\': j += 1
+                elif c == q: q = None
+            elif c in '"\'`': q = c
+            elif c in '{[(': d += 1
+            elif c in '}])':
+                d -= 1
+                if d == 0: break
+            j += 1
+        j += 1
+        if s[j] == ',': j += 1
+        else: s = s[:j] + ',' + s[j:]; j += 1
     d = f'img/match/{key}'
     story = []
     for st in C['story']:

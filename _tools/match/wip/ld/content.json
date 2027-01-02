@@ -1,0 +1,953 @@
+{
+ "key": "ld",
+ "name": {
+  "en": "Lakshadweep",
+  "hi": "लक्षद्वीप",
+  "kn": "ಲಕ್ಷದ್ವೀಪ"
+ },
+ "art": {
+  "en": "Minicoy painted craft",
+  "hi": "मिनिकॉय चित्रित शिल्प",
+  "kn": "ಮಿನಿಕಾಯ್ ಬಣ್ಣದ ಕರಕುಶಲ"
+ },
+ "art_style_prompt": "Minicoy painted boat craft of Lakshadweep: small wooden boats and swing cots painted in bold bands, dots, waves and leaves, red, yellow, turquoise, green and white, glossy enamel paint on wood, turquoise lagoon and coconut palms behind, bright island sunlight; real, bright and detailed; no text",
+ "legs": "fffffffffff",
+ "tiles": [
+  "🐠",
+  "🐦",
+  "🌳",
+  "🥥",
+  "🐟",
+  "🛶",
+  "🗼",
+  "🐢",
+  "🪸",
+  "🥁",
+  "🚤",
+  "🐚"
+ ],
+ "names": {
+  "en": [
+   "Butterfly fish",
+   "Sooty tern",
+   "Breadfruit",
+   "Coconut",
+   "Skipjack tuna",
+   "Jahadhoni boat",
+   "Minicoy lighthouse",
+   "Green sea turtle",
+   "Staghorn coral",
+   "Daf drum",
+   "Glass-bottom boat",
+   "Cowrie shell"
+  ],
+  "hi": [
+   "तितली मछली",
+   "सूटी टर्न पक्षी",
+   "ब्रेडफ़्रूट",
+   "नारियल",
+   "स्किपजैक टूना",
+   "जहधोनी नाव",
+   "मिनिकॉय लाइटहाउस",
+   "हरा समुद्री कछुआ",
+   "शाखाओं वाला मूँगा",
+   "दफ़",
+   "काँच के तले वाली नाव",
+   "कौड़ी"
+  ],
+  "kn": [
+   "ಚಿಟ್ಟೆ ಮೀನು",
+   "ಕಪ್ಪುಬೆನ್ನ ಕಡಲಹಕ್ಕಿ",
+   "ಜೀಗುಜ್ಜೆ",
+   "ತೆಂಗಿನಕಾಯಿ",
+   "ಪಟ್ಟೆ ಟ್ಯೂನಾ ಮೀನು",
+   "ಜಹಧೋನಿ ದೋಣಿ",
+   "ಮಿನಿಕಾಯ್ ದೀಪಸ್ತಂಭ",
+   "ಹಸಿರು ಕಡಲಾಮೆ",
+   "ಕವಲು ಹವಳ",
+   "ದಫ್ ವಾದ್ಯ",
+   "ಗಾಜಿನ ತಳದ ದೋಣಿ",
+   "ಕವಡೆ"
+  ]
+ },
+ "look": [
+  "Moorish idol fish",
+  "Brown noddy",
+  "Screw pine",
+  "Tender coconut",
+  "Yellowfin tuna",
+  "Dugout canoe",
+  "Sea beacon",
+  "Hawksbill turtle",
+  "Brain coral",
+  "Lava dance drum",
+  "Kayak",
+  "Conch shell"
+ ],
+ "look_hi": [
+  "मूरिश आइडल मछली",
+  "ब्राउन नॉडी पक्षी",
+  "केवड़ा",
+  "कच्चा नारियल",
+  "येलोफ़िन टूना",
+  "लकड़ी की डोंगी",
+  "समुद्री निशान-स्तंभ",
+  "हॉक्सबिल कछुआ",
+  "दिमाग़ जैसा मूँगा",
+  "लावा नृत्य का ढोल",
+  "कयाक",
+  "शंख"
+ ],
+ "look_kn": [
+  "ಮೂರಿಶ್ ಐಡಲ್ ಮೀನು",
+  "ಕಂದು ಕಡಲಹಕ್ಕಿ",
+  "ಕೇದಗೆ",
+  "ಎಳನೀರು",
+  "ಹಳದಿರೆಕ್ಕೆ ಟ್ಯೂನಾ",
+  "ಮರದ ಪುಟ್ಟ ದೋಣಿ",
+  "ಕಡಲ ಗುರುತುಕಂಬ",
+  "ಗಿಡುಗಕೊಕ್ಕಿನ ಆಮೆ",
+  "ಮಿದುಳು ಹವಳ",
+  "ಲಾವಾ ಕುಣಿತದ ಡೋಲು",
+  "ಕಯಾಕ್",
+  "ಶಂಖ"
+ ],
+ "more": [
+  "Coconut jaggery",
+  "Kilanji",
+  "Manta ray",
+  "Spinner dolphin",
+  "Octopus",
+  "Hermit crab",
+  "Parrotfish",
+  "Clownfish",
+  "Blacktip reef shark",
+  "Lava dancer",
+  "Kolkali sticks",
+  "Coconut-leaf mat",
+  "Ujra Mosque",
+  "Painted swing cot",
+  "Model sailing boat",
+  "Passenger ship",
+  "Helicopter",
+  "Snorkel mask",
+  "Giant clam",
+  "Coconut scraper"
+ ],
+ "more_hi": [
+  "नारियल का गुड़",
+  "किलांजी",
+  "मंटा रे",
+  "स्पिनर डॉल्फ़िन",
+  "ऑक्टोपस",
+  "शंख वाला केकड़ा",
+  "तोता मछली",
+  "क्लाउनफ़िश",
+  "ब्लैकटिप रीफ़ शार्क",
+  "लावा नर्तक",
+  "कोलकली की छड़ियाँ",
+  "नारियल के पत्तों की चटाई",
+  "उजरा मस्जिद",
+  "रँगा हुआ झूला-पलंग",
+  "पाल वाली नाव का नमूना",
+  "यात्री जहाज़",
+  "हेलिकॉप्टर",
+  "स्नॉर्कल मास्क",
+  "विशाल सीप",
+  "नारियल कसने की पीढ़ी"
+ ],
+ "more_kn": [
+  "ತೆಂಗಿನ ಬೆಲ್ಲ",
+  "ಕಿಲಾಂಜಿ",
+  "ಮಂಟಾ ತೊರಕೆ ಮೀನು",
+  "ಗಿರಕಿ ಡಾಲ್ಫಿನ್",
+  "ಅಷ್ಟಪದಿ",
+  "ಶಂಖದ ಏಡಿ",
+  "ಗಿಣಿಮೀನು",
+  "ಕೋಡಂಗಿ ಮೀನು",
+  "ಕರಿತುದಿ ಶಾರ್ಕ್",
+  "ಲಾವಾ ನರ್ತಕ",
+  "ಕೋಲ್ಕಳಿ ಕೋಲುಗಳು",
+  "ತೆಂಗಿನ ಗರಿಯ ಚಾಪೆ",
+  "ಉಜ್ರಾ ಮಸೀದಿ",
+  "ಬಣ್ಣದ ಉಯ್ಯಾಲೆ ಮಂಚ",
+  "ಹಾಯಿದೋಣಿ ಮಾದರಿ",
+  "ಪ್ರಯಾಣಿಕರ ಹಡಗು",
+  "ಹೆಲಿಕಾಪ್ಟರ್",
+  "ಮುಳುಗು ಕನ್ನಡಕ",
+  "ದೈತ್ಯ ಚಿಪ್ಪು",
+  "ತೆಂಗಿನ ತುರಿಮಣೆ"
+ ],
+ "story": [
+  {
+   "img": "img/match/ld/story_1.jpg",
+   "en": "Ajji's map glows far out in the sea, where there is more water than land. A little plane comes down on Agatti's runway, with a turquoise lagoon on each side. Diya's new friend Ayisha is waiting on the white sand and gives her a green coconut with a straw. \"Welcome,\" she says. \"Here our roads are made of water!\"",
+   "hi": "अज्जी का नक्शा दूर समुद्र में चमका, जहाँ ज़मीन कम और पानी ज़्यादा है। एक छोटा हवाई जहाज़ अगत्ती की पट्टी पर उतरता है, जिसके दोनों ओर फ़िरोज़ी लैगून है। सफ़ेद रेत पर दीया की नई सहेली आयशा खड़ी है और उसे नली लगा हरा नारियल देती है। \"स्वागत है,\" वह कहती है। \"हमारे यहाँ सड़कें पानी की हैं!\"",
+   "kn": "ಅಜ್ಜಿಯ ನಕ್ಷೆ ದೂರದ ಕಡಲಿನಲ್ಲಿ ಹೊಳೆಯಿತು; ಅಲ್ಲಿ ನೆಲ ಕಡಿಮೆ, ನೀರೇ ಹೆಚ್ಚು. ಪುಟ್ಟ ವಿಮಾನವೊಂದು ಅಗತ್ತಿಯಲ್ಲಿ ಇಳಿಯುತ್ತದೆ; ಓಡುದಾರಿಯ ಎರಡೂ ಬದಿ ತಿಳಿನೀಲಿ ಕಡಲ ಕೊಳ. ಬಿಳಿ ಮರಳಿನ ಮೇಲೆ ದಿಯಾಳ ಹೊಸ ಗೆಳತಿ ಆಯಿಷಾ ಕಾಯುತ್ತಿದ್ದಾಳೆ. ತಣ್ಣನೆಯ ಎಳನೀರು ಕೊಟ್ಟು, \"ಬಾ, ಬಾ,\" ಎನ್ನುತ್ತಾಳೆ. \"ನಮ್ಮಲ್ಲಿ ರಸ್ತೆಗಳೆಲ್ಲ ನೀರಿನವೇ!\""
+  },
+  {
+   "img": "img/match/ld/story_2.jpg",
+   "at": 6,
+   "en": "Diya and Ayisha kneel in a glass-bottom boat and look down. It is like a window into another town. Coral grows like pink trees, yellow butterfly fish hurry by as if they were late for school, and a striped clownfish peeps out. Then a green sea turtle glides under them, slow and calm, and looks up at the two girls.",
+   "hi": "दीया और आयशा काँच के तले वाली नाव में झुककर नीचे देखती हैं। यह किसी दूसरे शहर की खिड़की जैसी है। मूँगे गुलाबी पेड़ों की तरह उगे हैं, पीली तितली मछलियाँ ऐसे भागती हैं जैसे स्कूल को देर हो गई हो, और एक धारीदार क्लाउनफ़िश झाँकती है। फिर एक हरा समुद्री कछुआ धीरे-धीरे नीचे से गुज़रता है और दोनों लड़कियों को देखता है।",
+   "kn": "ದಿಯಾ, ಆಯಿಷಾ ಗಾಜಿನ ತಳದ ದೋಣಿಯಲ್ಲಿ ಬಗ್ಗಿ ಕೆಳಗೆ ನೋಡುತ್ತಾರೆ. ಅದು ಬೇರೊಂದು ಊರಿಗೆ ತೆರೆದ ಕಿಟಕಿಯಂತೆ ಇದೆ. ಹವಳಗಳು ಗುಲಾಬಿ ಬಣ್ಣದ ಮರಗಳಂತೆ ಬೆಳೆದಿವೆ. ಶಾಲೆಗೆ ತಡವಾಯಿತೇನೋ ಎಂಬಂತೆ ಹಳದಿ ಚಿಟ್ಟೆ ಮೀನುಗಳು ಓಡುತ್ತವೆ; ಪಟ್ಟೆಯ ಕೋಡಂಗಿ ಮೀನು ಇಣುಕುತ್ತದೆ. ಆಮೇಲೆ ಹಸಿರು ಕಡಲಾಮೆಯೊಂದು ನಿಧಾನವಾಗಿ ಬಂದು, ತಲೆ ಎತ್ತಿ ಇಬ್ಬರನ್ನೂ ನೋಡುತ್ತದೆ."
+  },
+  {
+   "img": "img/match/ld/story_3.jpg",
+   "at": 12,
+   "en": "On Minicoy the long painted boats race across the lagoon, and dancers in red and white beat their drums. Diya and Ayisha cheer till their voices are gone. In the boat painter's shed their own little boat is finished, its last stripe still wet. Ajji's map lights up again, far to the east, over the green islands of the last stop: Andaman and Nicobar Islands.",
+   "hi": "मिनिकॉय में लंबी रँगी हुई नावें लैगून में दौड़ती हैं, और लाल-सफ़ेद कपड़ों वाले नर्तक ढोल बजाते हैं। दीया और आयशा इतना शोर मचाती हैं कि गला बैठ जाता है। नाव रँगने वाले चाचा की कार्यशाला में उनकी अपनी छोटी नाव रखी है, आख़िरी धारी अभी गीली है। वह पूरी हुई। अज्जी का नक्शा फिर जगमगाया, दूर पूर्व में, आख़िरी पड़ाव के हरे द्वीपों पर: अंडमान और निकोबार द्वीप समूह।",
+   "kn": "ಮಿನಿಕಾಯ್‌ನಲ್ಲಿ ಬಣ್ಣ ಬಳಿದ ಉದ್ದನೆಯ ದೋಣಿಗಳು ಕಡಲ ಕೊಳದಲ್ಲಿ ಓಡುತ್ತಿವೆ; ಕೆಂಪು ಬಿಳಿ ಉಡುಗೆಯ ನರ್ತಕರು ಡೋಲು ಬಾರಿಸುತ್ತಿದ್ದಾರೆ. ದಿಯಾ, ಆಯಿಷಾ ಗಂಟಲು ಕಟ್ಟುವವರೆಗೆ ಕೂಗುತ್ತಾರೆ. ದೋಣಿಗೆ ಬಣ್ಣ ಬಳಿಯುವವರ ಕೊಟ್ಟಿಗೆಯಲ್ಲಿ ಇವರದೇ ಪುಟ್ಟ ದೋಣಿ ನಿಂತಿದೆ, ಕೊನೆಯ ಪಟ್ಟೆ ಇನ್ನೂ ಹಸಿ. ಕೆಲಸ ಮುಗಿಯಿತು. ಅಜ್ಜಿಯ ನಕ್ಷೆ ಮತ್ತೆ ಬೆಳಗಿತು, ದೂರದ ಪೂರ್ವಕ್ಕೆ, ಕೊನೆಯ ನಿಲ್ದಾಣದ ಹಸಿರು ದ್ವೀಪಗಳ ಮೇಲೆ: ಅಂಡಮಾನ್ ಮತ್ತು ನಿಕೋಬಾರ್ ದ್ವೀಪಗಳು."
+  }
+ ],
+ "places": [
+  [
+   "✈️",
+   "Agatti",
+   "अगत्ती",
+   "ಅಗತ್ತಿ",
+   "Lakshadweep's only airport is here. Small planes from Kochi land on a short runway with water on both sides. Fishing is the main work of the island.",
+   "लक्षद्वीप का अकेला हवाई अड्डा यहीं है। कोच्चि से छोटे विमान एक छोटी पट्टी पर उतरते हैं, जिसके दोनों ओर पानी है। मछली पकड़ना इस द्वीप का मुख्य काम है।",
+   "ಲಕ್ಷದ್ವೀಪದ ಒಂದೇ ಒಂದು ವಿಮಾನ ನಿಲ್ದಾಣ ಇಲ್ಲಿದೆ. ಕೊಚ್ಚಿಯಿಂದ ಬರುವ ಪುಟ್ಟ ವಿಮಾನಗಳು ಎರಡೂ ಬದಿ ನೀರಿರುವ ಚಿಕ್ಕ ಓಡುದಾರಿಯಲ್ಲಿ ಇಳಿಯುತ್ತವೆ. ಮೀನು ಹಿಡಿಯುವುದೇ ಇಲ್ಲಿನ ಮುಖ್ಯ ಕೆಲಸ."
+  ],
+  [
+   "🏝️",
+   "Bangaram",
+   "बंगारम",
+   "ಬಂಗಾರಂ",
+   "A small island shaped like a teardrop, in a wide, shallow lagoon. It has no village. Visitors come to swim among the corals in clear water.",
+   "आँसू की बूँद जैसा एक छोटा द्वीप, चौड़े और उथले लैगून में। यहाँ कोई गाँव नहीं है। लोग साफ़ पानी में मूँगों के बीच तैरने आते हैं।",
+   "ಅಗಲವಾದ, ಆಳವಿಲ್ಲದ ಕಡಲ ಕೊಳದ ನಡುವೆ ಹನಿಯ ಆಕಾರದ ಪುಟ್ಟ ದ್ವೀಪ. ಇಲ್ಲಿ ಊರು ಇಲ್ಲ. ತಿಳಿ ನೀರಿನಲ್ಲಿ ಹವಳಗಳ ನಡುವೆ ಈಜಲು ಜನ ಬರುತ್ತಾರೆ."
+  ],
+  [
+   "🏠",
+   "Bitra",
+   "बित्रा",
+   "ಬಿತ್ರಾ",
+   "The smallest of the islands where people live. Only a few hundred have their homes here, but the lagoon around it is hundreds of times bigger than the land.",
+   "लोगों के रहने वाले द्वीपों में सबसे छोटा। यहाँ बस कुछ सौ लोगों के घर हैं, पर इसका लैगून ज़मीन से सैकड़ों गुना बड़ा है।",
+   "ಜನ ವಾಸಿಸುವ ದ್ವೀಪಗಳಲ್ಲಿ ಇದು ಅತಿ ಚಿಕ್ಕದು. ಇಲ್ಲಿರುವುದು ಕೆಲವೇ ನೂರು ಜನ. ಆದರೆ ಸುತ್ತಲಿನ ಕಡಲ ಕೊಳ ನೆಲಕ್ಕಿಂತ ನೂರಾರು ಪಟ್ಟು ದೊಡ್ಡದು."
+  ],
+  [
+   "🌴",
+   "Chetlat",
+   "चेतलात",
+   "ಚೆತ್ಲಾತ್",
+   "About a hundred years ago Chetlat's boat builders made the sailing boats for all the islands nearby. People here still twist coir rope and weave coconut leaves.",
+   "लगभग सौ साल पहले चेतलात के कारीगर आसपास के सब द्वीपों के लिए पाल वाली नावें बनाते थे। लोग आज भी नारियल की रस्सी बटते और पत्ते बुनते हैं।",
+   "ಸುಮಾರು ನೂರು ವರ್ಷಗಳ ಹಿಂದೆ ಸುತ್ತಲಿನ ದ್ವೀಪಗಳಿಗೆಲ್ಲ ದೋಣಿ ಕಟ್ಟಿಕೊಡುತ್ತಿದ್ದವರು ಚೆತ್ಲಾತಿನವರು. ಈಗಲೂ ಇಲ್ಲಿ ತೆಂಗಿನ ನಾರಿನ ಹಗ್ಗ ಹೊಸೆಯುತ್ತಾರೆ, ಗರಿ ಹೆಣೆಯುತ್ತಾರೆ."
+  ],
+  [
+   "⛵",
+   "Kiltan",
+   "किल्तान",
+   "ಕಿಲ್ತಾನ್",
+   "Kiltan lies near the old sea route between the Persian Gulf and Sri Lanka, so ships have long passed by. The island is known for its folk dances.",
+   "किल्तान फ़ारस की खाड़ी और श्रीलंका के बीच के पुराने समुद्री रास्ते के पास है, इसलिए यहाँ से जहाज़ गुज़रते रहे हैं। यह द्वीप लोकनृत्यों के लिए जाना जाता है।",
+   "ಪರ್ಷಿಯನ್ ಕೊಲ್ಲಿ ಮತ್ತು ಶ್ರೀಲಂಕಾದ ನಡುವಿನ ಹಳೆಯ ಕಡಲ ದಾರಿಯ ಹತ್ತಿರ ಕಿಲ್ತಾನ್ ಇದೆ. ಹಿಂದಿನಿಂದಲೂ ಹಡಗುಗಳು ಇಲ್ಲಿ ಹಾದುಹೋಗುತ್ತಿದ್ದವು. ಜನಪದ ಕುಣಿತಕ್ಕೂ ಈ ದ್ವೀಪ ಹೆಸರುವಾಸಿ."
+  ],
+  [
+   "🤿",
+   "Kadmat",
+   "कदमत",
+   "ಕಡ್ಮತ್",
+   "A long, thin island, only about half a kilometre across at its widest. Divers and snorkellers love its clear lagoon, full of coral and bright fish.",
+   "एक लंबा, पतला द्वीप, जो सबसे चौड़ी जगह पर भी बस लगभग आधा किलोमीटर है। मूँगों और रंगीन मछलियों से भरा इसका साफ़ लैगून गोताखोरों को बहुत भाता है।",
+   "ಉದ್ದವಾದ, ಸಪೂರ ದ್ವೀಪ; ಅತಿ ಅಗಲವಾದ ಕಡೆಯೂ ಸುಮಾರು ಅರ್ಧ ಕಿಲೋಮೀಟರ್ ಅಷ್ಟೇ. ಹವಳ, ಬಣ್ಣದ ಮೀನು ತುಂಬಿದ ಇಲ್ಲಿನ ತಿಳಿ ಕಡಲ ಕೊಳ ಮುಳುಗು ಈಜುಗಾರರಿಗೆ ಬಲು ಇಷ್ಟ."
+  ],
+  [
+   "🥥",
+   "Amini",
+   "अमिनी",
+   "ಅಮಿನಿ",
+   "Amini is oval like an egg. Its craftspeople are known for carving patterns in stone, and its people know a great many old folk songs.",
+   "अमिनी अंडे जैसा गोल-लंबा द्वीप है। यहाँ के कारीगर पत्थर पर नक्काशी के लिए जाने जाते हैं, और लोगों को ढेरों पुराने लोकगीत याद हैं।",
+   "ಅಮಿನಿ ಮೊಟ್ಟೆಯ ಆಕಾರದ ದ್ವೀಪ. ಕಲ್ಲಿನಲ್ಲಿ ಚಿತ್ತಾರ ಕೆತ್ತುವ ಕುಶಲಕರ್ಮಿಗಳು ಇಲ್ಲಿದ್ದಾರೆ; ಇಲ್ಲಿನ ಜನರಿಗೆ ಹಳೆಯ ಜನಪದ ಹಾಡುಗಳು ಬೇಕಾದಷ್ಟು ಗೊತ್ತು."
+  ],
+  [
+   "🐦",
+   "Pitti",
+   "पिट्टी",
+   "ಪಿಟ್ಟಿ",
+   "A tiny bare islet of sand and coral that belongs to the birds. Terns and noddies nest here in great crowds, so people watch from far away.",
+   "रेत और मूँगे का एक नन्हा, सूना टापू, जो बस पक्षियों का है। टर्न और नॉडी पक्षी यहाँ झुंड के झुंड घोंसले बनाते हैं, इसलिए लोग दूर से ही देखते हैं।",
+   "ಮರಳು, ಹವಳದ ಪುಟಾಣಿ ಬರಿಯ ದಿಬ್ಬ ಇದು; ಪೂರ್ತಿ ಹಕ್ಕಿಗಳದೇ. ಕಡಲಹಕ್ಕಿಗಳು ಇಲ್ಲಿ ಹಿಂಡು ಹಿಂಡಾಗಿ ಮೊಟ್ಟೆ ಇಡುತ್ತವೆ. ಅದಕ್ಕೇ ಜನ ದೂರದಿಂದಲೇ ನೋಡುತ್ತಾರೆ."
+  ],
+  [
+   "🕌",
+   "Kavaratti",
+   "कवरत्ती",
+   "ಕವರತ್ತಿ",
+   "The capital of Lakshadweep since 1964. It has more than fifty mosques. The Ujra Mosque, from the 17th century, is loved for its carved wood.",
+   "1964 से लक्षद्वीप की राजधानी। यहाँ पचास से ज़्यादा मस्जिदें हैं। सत्रहवीं सदी की उजरा मस्जिद अपनी लकड़ी की नक्काशी के लिए प्रिय है।",
+   "1964ರಿಂದ ಲಕ್ಷದ್ವೀಪದ ರಾಜಧಾನಿ. ಇಲ್ಲಿ ಐವತ್ತಕ್ಕೂ ಹೆಚ್ಚು ಮಸೀದಿಗಳಿವೆ. ಹದಿನೇಳನೇ ಶತಮಾನದ ಉಜ್ರಾ ಮಸೀದಿ ಮರದ ಕೆತ್ತನೆಗೆ ಹೆಸರಾಗಿದೆ."
+  ],
+  [
+   "🗺️",
+   "Andrott",
+   "आन्द्रोत",
+   "ಆಂಡ್ರೋತ್",
+   "The largest island of Lakshadweep and the nearest to the mainland. The other islands lie north to south, but Andrott lies east to west.",
+   "लक्षद्वीप का सबसे बड़ा द्वीप और मुख्य भूमि के सबसे पास। बाक़ी द्वीप उत्तर से दक्षिण की ओर फैले हैं, पर आन्द्रोत पूर्व से पश्चिम की ओर।",
+   "ಲಕ್ಷದ್ವೀಪದ ಅತಿ ದೊಡ್ಡ ದ್ವೀಪ; ಭಾರತದ ಕರಾವಳಿಗೆ ಅತಿ ಹತ್ತಿರದ್ದೂ ಇದೇ. ಬೇರೆ ದ್ವೀಪಗಳು ಉತ್ತರದಿಂದ ದಕ್ಷಿಣಕ್ಕೆ ಚಾಚಿವೆ; ಆಂಡ್ರೋತ್ ಮಾತ್ರ ಪೂರ್ವದಿಂದ ಪಶ್ಚಿಮಕ್ಕೆ."
+  ],
+  [
+   "🏖️",
+   "Kalpeni",
+   "कल्पेनी",
+   "ಕಲ್ಪೇನಿ",
+   "Kalpeni shares one big lagoon with several tiny islets. On its eastern shore you can still see heaps of broken coral thrown up by a great storm in 1847.",
+   "कल्पेनी और कई नन्हे टापू एक ही बड़े लैगून में हैं। इसके पूर्वी किनारे पर आज भी टूटे मूँगों के ढेर दिखते हैं, जो 1847 के भयंकर तूफ़ान ने फेंके थे।",
+   "ಒಂದೇ ದೊಡ್ಡ ಕಡಲ ಕೊಳದಲ್ಲಿ ಕಲ್ಪೇನಿ ಮತ್ತು ಹಲವು ಪುಟಾಣಿ ದಿಬ್ಬಗಳಿವೆ. 1847ರ ಭಾರಿ ಚಂಡಮಾರುತ ಎಸೆದ ಒಡೆದ ಹವಳದ ರಾಶಿ ಪೂರ್ವದ ತೀರದಲ್ಲಿ ಈಗಲೂ ಕಾಣುತ್ತದೆ."
+  ],
+  [
+   "🗼",
+   "Minicoy · Boat craft",
+   "मिनिकॉय · नाव कला",
+   "ಮಿನಿಕಾಯ್ · ದೋಣಿ ಕಲೆ",
+   "The southernmost island speaks Mahl, a cousin of the language of the Maldives. Craftspeople here make model boats and paint them in the brightest colours.",
+   "सबसे दक्षिणी द्वीप, जहाँ मालदीव की भाषा की बहन माह्ल बोली जाती है। यहाँ के कारीगर छोटी नावें बनाते हैं और उन्हें सबसे चटक रंगों से रँगते हैं।",
+   "ದಕ್ಷಿಣದ ತುದಿಯ ದ್ವೀಪ. ಮಾಲ್ಡೀವ್ಸ್ ಭಾಷೆಯನ್ನು ಹೋಲುವ ಮಹಲ್ ಭಾಷೆ ಇಲ್ಲಿಯವರದು. ಇಲ್ಲಿನ ಕುಶಲಕರ್ಮಿಗಳು ಪುಟ್ಟ ದೋಣಿಗಳನ್ನು ಮಾಡಿ ಢಾಳಾದ ಬಣ್ಣ ಬಳಿಯುತ್ತಾರೆ."
+  ]
+ ],
+ "ploc": [
+  [
+   10.8237,
+   72.176
+  ],
+  [
+   10.94,
+   72.287
+  ],
+  [
+   11.598,
+   72.187
+  ],
+  [
+   11.693,
+   72.711
+  ],
+  [
+   11.483,
+   73.0
+  ],
+  [
+   11.224,
+   72.777
+  ],
+  [
+   11.122,
+   72.728
+  ],
+  [
+   10.833,
+   72.633
+  ],
+  [
+   10.567,
+   72.642
+  ],
+  [
+   10.814,
+   73.68
+  ],
+  [
+   10.076,
+   73.646
+  ],
+  [
+   8.283,
+   73.05
+  ]
+ ],
+ "xtra": [
+  {
+   "ty": 100,
+   "la": 10.945,
+   "lo": 72.315,
+   "n": [
+    "Thinnakara",
+    "तिन्नकरा",
+    "ತಿನ್ನಕರ"
+   ],
+   "f": [
+    "In the dry months tree climbers camp on this small island, collect sweet sap from the coconut palms and boil it for hours into coconut jaggery.",
+    "सूखे महीनों में पेड़ पर चढ़ने वाले लोग इस छोटे द्वीप पर डेरा डालते हैं, नारियल के पेड़ों का मीठा रस इकट्ठा करते हैं और घंटों उबालकर नारियल का गुड़ बनाते हैं।",
+    "ಮಳೆ ಇಲ್ಲದ ತಿಂಗಳುಗಳಲ್ಲಿ ಮರ ಹತ್ತುವವರು ಈ ಪುಟ್ಟ ದ್ವೀಪದಲ್ಲಿ ಬಿಡಾರ ಹೂಡುತ್ತಾರೆ. ತೆಂಗಿನ ಮರದ ಸಿಹಿ ರಸ ಇಳಿಸಿ, ಗಂಟೆಗಟ್ಟಲೆ ಕುದಿಸಿ, ತೆಂಗಿನ ಬೆಲ್ಲ ಮಾಡುತ್ತಾರೆ."
+   ]
+  },
+  {
+   "ty": 101,
+   "la": 10.563,
+   "lo": 72.637,
+   "n": [
+    "Kavaratti Aquarium",
+    "कवरत्ती एक्वेरियम",
+    "ಕವರತ್ತಿ ಮತ್ಸ್ಯಾಲಯ"
+   ],
+   "f": [
+    "You can meet the reef without getting wet here. A small shark, octopuses, sea cucumbers and shoals of bright fish swim in the tanks.",
+    "यहाँ भीगे बिना मूँगे की दुनिया देख सकते हैं। टंकियों में एक छोटी शार्क, ऑक्टोपस, समुद्री खीरे और रंगीन मछलियों के झुंड तैरते हैं।",
+    "ಇಲ್ಲಿ ಒದ್ದೆಯಾಗದೆ ಹವಳದ ಲೋಕ ನೋಡಬಹುದು. ತೊಟ್ಟಿಗಳಲ್ಲಿ ಪುಟ್ಟ ಶಾರ್ಕ್, ಅಷ್ಟಪದಿ, ಕಡಲ ಸೌತೆ, ಬಣ್ಣಬಣ್ಣದ ಮೀನಿನ ಹಿಂಡು ಈಜುತ್ತಿರುತ್ತವೆ."
+   ]
+  },
+  {
+   "ty": 102,
+   "la": 10.575,
+   "lo": 72.645,
+   "n": [
+    "Sweet water plant",
+    "मीठे पानी का संयंत्र",
+    "ಸಿಹಿನೀರಿನ ಘಟಕ"
+   ],
+   "f": [
+    "In 2005 a plant opened on Kavaratti that turns sea water into drinking water. Cold water from the deep sea helps to do it. It was the first of its kind in the world.",
+    "2005 में कवरत्ती पर समुद्र के पानी को पीने लायक बनाने वाला संयंत्र खुला। गहरे समुद्र का ठंडा पानी इसमें मदद करता है। यह दुनिया में अपनी तरह का पहला था।",
+    "ಸಮುದ್ರದ ನೀರನ್ನು ಕುಡಿಯುವ ನೀರು ಮಾಡುವ ಘಟಕ 2005ರಲ್ಲಿ ಕವರತ್ತಿಯಲ್ಲಿ ತೆರೆಯಿತು. ಆಳ ಸಮುದ್ರದ ತಣ್ಣೀರು ಇದಕ್ಕೆ ನೆರವಾಗುತ್ತದೆ. ಈ ಬಗೆಯದು ಜಗತ್ತಿನಲ್ಲೇ ಇದು ಮೊದಲು."
+   ]
+  },
+  {
+   "ty": 103,
+   "la": 10.083,
+   "lo": 72.283,
+   "n": [
+    "Suheli",
+    "सुहेली",
+    "ಸುಹೇಲಿ"
+   ],
+   "f": [
+    "An oval ring of reef about 17 km long, with a few small islands on it. Fishers from Agatti and Kavaratti stay here only in the calm months. Terns nest on its sandbank.",
+    "लगभग 17 किलोमीटर लंबा मूँगे का अंडाकार घेरा, जिस पर कुछ छोटे द्वीप हैं। अगत्ती और कवरत्ती के मछुआरे बस शांत महीनों में यहाँ रहते हैं। इसकी रेत पर टर्न पक्षी घोंसले बनाते हैं।",
+    "ಸುಮಾರು 17 ಕಿಲೋಮೀಟರ್ ಉದ್ದದ ಮೊಟ್ಟೆಯಾಕಾರದ ಹವಳದ ಬಳೆ; ಅದರ ಮೇಲೆ ಕೆಲವು ಪುಟ್ಟ ದ್ವೀಪಗಳು. ಕಡಲು ಶಾಂತವಾಗಿರುವಾಗ ಮಾತ್ರ ಮೀನುಗಾರರು ಇಲ್ಲಿ ತಂಗುತ್ತಾರೆ. ಮರಳ ದಿಬ್ಬದಲ್ಲಿ ಕಡಲಹಕ್ಕಿಗಳು ಗೂಡು ಮಾಡುತ್ತವೆ."
+   ]
+  },
+  {
+   "ty": 104,
+   "la": 8.278,
+   "lo": 73.011,
+   "n": [
+    "Viringili",
+    "विरिंगिली",
+    "ವಿರಿಂಗಿಲಿ"
+   ],
+   "f": [
+    "A tiny green islet near Minicoy, only about 200 metres long. Once a year whole villages row here in their painted boats for a picnic.",
+    "मिनिकॉय के पास एक नन्हा हरा टापू, बस लगभग 200 मीटर लंबा। साल में एक बार पूरे गाँव अपनी रँगी हुई नावों में यहाँ पिकनिक मनाने आते हैं।",
+    "ಮಿನಿಕಾಯ್ ಪಕ್ಕದ ಪುಟಾಣಿ ಹಸಿರು ದಿಬ್ಬ; ಸುಮಾರು 200 ಮೀಟರ್ ಉದ್ದ ಅಷ್ಟೇ. ವರ್ಷಕ್ಕೊಮ್ಮೆ ಊರಿಗೆ ಊರೇ ಬಣ್ಣದ ದೋಣಿಗಳಲ್ಲಿ ಇಲ್ಲಿಗೆ ವನಭೋಜನಕ್ಕೆ ಬರುತ್ತದೆ."
+   ]
+  },
+  {
+   "ty": 105,
+   "la": 9.0,
+   "lo": 73.0,
+   "n": [
+    "Nine Degree Channel",
+    "नौ डिग्री चैनल",
+    "ಒಂಬತ್ತು ಡಿಗ್ರಿ ಕಡಲದಾರಿ"
+   ],
+   "f": [
+    "About 200 km of open sea between Minicoy and the other islands. Many of the big ships that travel between Europe and the Far East pass through it.",
+    "मिनिकॉय और बाक़ी द्वीपों के बीच लगभग 200 किलोमीटर का खुला समुद्र। यूरोप और सुदूर पूर्व के बीच चलने वाले बहुत से बड़े जहाज़ यहीं से गुज़रते हैं।",
+    "ಮಿನಿಕಾಯ್ ಮತ್ತು ಉಳಿದ ದ್ವೀಪಗಳ ನಡುವೆ ಸುಮಾರು 200 ಕಿಲೋಮೀಟರ್ ಬರೀ ಕಡಲು. ಯುರೋಪ್ ಮತ್ತು ದೂರದ ಪೂರ್ವ ದೇಶಗಳ ನಡುವೆ ಓಡಾಡುವ ಎಷ್ಟೋ ದೊಡ್ಡ ಹಡಗುಗಳು ಇಲ್ಲಿಂದಲೇ ಹೋಗುತ್ತವೆ."
+   ]
+  }
+ ],
+ "visit": "https://lakshadweep.gov.in",
+ "spec": [
+  [
+   0,
+   11.2,
+   72.76
+  ],
+  [
+   1,
+   10.833,
+   72.633
+  ],
+  [
+   2,
+   11.13,
+   72.74
+  ],
+  [
+   3,
+   10.815,
+   73.665
+  ],
+  [
+   4,
+   10.72,
+   72.12
+  ],
+  [
+   5,
+   8.3,
+   73.03
+  ],
+  [
+   6,
+   8.27,
+   73.026
+  ],
+  [
+   7,
+   10.86,
+   72.17
+  ],
+  [
+   8,
+   10.93,
+   72.27
+  ],
+  [
+   9,
+   10.56,
+   72.65
+  ],
+  [
+   10,
+   10.57,
+   72.625
+  ],
+  [
+   11,
+   10.09,
+   73.63
+  ]
+ ],
+ "peek": {
+  "en": "Islands where the roads are water, boats painted like rainbows, and a window in the floor full of fish",
+  "hi": "ऐसे द्वीप जहाँ सड़कें पानी की हैं, इंद्रधनुष जैसी रँगी नावें, और फ़र्श में मछलियों से भरी एक खिड़की",
+  "kn": "ನೀರೇ ರಸ್ತೆಯಾದ ದ್ವೀಪಗಳು, ಕಾಮನಬಿಲ್ಲಿನಂತೆ ಬಣ್ಣ ಬಳಿದ ದೋಣಿಗಳು, ತಳದ ಕಿಟಕಿಯಲ್ಲಿ ಮೀನು ತೋರಿಸುವ ದೋಣಿ"
+ },
+ "mapcol": "#0e7490",
+ "landc": [
+  "#f6ecc9",
+  "#d8dc9a"
+ ],
+ "rland": [
+  "#7fd4f0",
+  "#eafaff",
+  "#6fb86a",
+  "#f0e0b0",
+  "palm"
+ ],
+ "colpal": [
+  "#0e7490",
+  "#22d3ee",
+  "#f97316",
+  "#ef4444",
+  "#facc15",
+  "#16a34a",
+  "#f5deb3",
+  "#1e3a8a",
+  "#ec4899",
+  "#7c3aed",
+  "#4b2e1e",
+  "#ffffff"
+ ],
+ "ground": {
+  "g": [
+   "#2b7f4b",
+   "#55ac62",
+   "#a6d98a"
+  ],
+  "soil": "#f3e3b6",
+  "f": [
+   "#a8d97c",
+   "#7cc46c",
+   "#f3e7c4",
+   "#c9dd8a"
+  ],
+  "trees": "palm palm palm",
+  "hill": "#6fb58a",
+  "wall": [
+   "#ffffff",
+   "#bfe8ee",
+   "#f9d9a8"
+  ],
+  "roof": [
+   "#c0553a",
+   "#2f8fa0"
+  ],
+  "kind": "coast"
+ },
+ "fact": [
+  [
+   "The butterfly fish is a symbol of Lakshadweep. These flat, bright fish often swim in pairs and nibble among the corals.",
+   "तितली मछली लक्षद्वीप की पहचान है। ये चपटी, चमकीली मछलियाँ अक्सर जोड़ी में तैरती हैं और मूँगों के बीच कुतरती रहती हैं।",
+   "ಚಿಟ್ಟೆ ಮೀನು ಲಕ್ಷದ್ವೀಪದ ಗುರುತು. ಚಪ್ಪಟೆಯಾದ, ಹೊಳೆಯುವ ಈ ಮೀನುಗಳು ಹೆಚ್ಚಾಗಿ ಜೋಡಿಯಾಗಿ ಈಜುತ್ತಾ ಹವಳಗಳ ನಡುವೆ ತಿಂಡಿ ಹುಡುಕುತ್ತವೆ."
+  ],
+  [
+   "The sooty tern is the bird of Lakshadweep. It flies over the open ocean for months and comes to land only to nest.",
+   "सूटी टर्न लक्षद्वीप का पक्षी है। यह महीनों खुले समुद्र के ऊपर उड़ता है और बस घोंसला बनाने ज़मीन पर आता है।",
+   "ಇದು ಲಕ್ಷದ್ವೀಪದ ಅಧಿಕೃತ ಹಕ್ಕಿ. ತಿಂಗಳುಗಟ್ಟಲೆ ತೆರೆದ ಕಡಲಿನ ಮೇಲೆ ಹಾರುತ್ತಲೇ ಇರುತ್ತದೆ; ಮೊಟ್ಟೆ ಇಡಲು ಮಾತ್ರ ನೆಲಕ್ಕೆ ಬರುತ್ತದೆ."
+  ],
+  [
+   "The breadfruit is the tree of Lakshadweep. Its big green fruit is cooked like a vegetable and tastes a little like potato.",
+   "ब्रेडफ़्रूट लक्षद्वीप का राज्य वृक्ष है। इसका बड़ा हरा फल सब्ज़ी की तरह पकता है और स्वाद कुछ-कुछ आलू जैसा होता है।",
+   "ಜೀಗುಜ್ಜೆ ಲಕ್ಷದ್ವೀಪದ ಅಧಿಕೃತ ಮರ. ಇದರ ದೊಡ್ಡ ಹಸಿರು ಕಾಯಿಯನ್ನು ಪಲ್ಯ, ಸಾರು ಮಾಡುತ್ತಾರೆ; ರುಚಿ ಸ್ವಲ್ಪ ಆಲೂಗಡ್ಡೆಯಂತೆ."
+  ],
+  [
+   "Coconut is the main crop of these islands. Nothing is wasted: the nut is food, the husk becomes rope and the leaves become mats.",
+   "नारियल इन द्वीपों की मुख्य फ़सल है। कुछ बेकार नहीं जाता: गिरी खाना है, छिलके से रस्सी बनती है और पत्तों से चटाई।",
+   "ತೆಂಗು ಈ ದ್ವೀಪಗಳ ಮುಖ್ಯ ಬೆಳೆ. ಏನೂ ವ್ಯರ್ಥವಾಗುವುದಿಲ್ಲ: ಕಾಯಿ ಊಟಕ್ಕೆ, ಸಿಪ್ಪೆ ಹಗ್ಗಕ್ಕೆ, ಗರಿ ಚಾಪೆಗೆ."
+  ],
+  [
+   "The skipjack is a fast striped fish that swims in big shoals. Island fishers catch it one at a time with a pole and line, so other sea animals stay safe.",
+   "स्किपजैक तेज़, धारीदार मछली है जो बड़े झुंड में तैरती है। यहाँ मछुआरे इसे डंडे और डोरी से एक-एक करके पकड़ते हैं, इसलिए दूसरे समुद्री जीव बचे रहते हैं।",
+   "ಹೊಟ್ಟೆಯ ಮೇಲೆ ಪಟ್ಟೆಗಳಿರುವ ಈ ಮೀನು ಹಿಂಡಾಗಿ ವೇಗವಾಗಿ ಈಜುತ್ತದೆ. ಇಲ್ಲಿನವರು ಕೋಲು, ದಾರದಿಂದ ಒಂದೊಂದನ್ನೇ ಹಿಡಿಯುತ್ತಾರೆ; ಬೇರೆ ಕಡಲ ಜೀವಿಗಳಿಗೆ ತೊಂದರೆ ಇಲ್ಲ."
+  ],
+  [
+   "Every village on Minicoy has its own Jahadhoni, long, slim and brightly painted. They race, welcome guests and carry everyone to the yearly picnic.",
+   "मिनिकॉय के हर गाँव की अपनी जहधोनी होती है, लंबी, पतली और चटक रंगों वाली। ये दौड़ती हैं, मेहमानों का स्वागत करती हैं और सबको सालाना पिकनिक पर ले जाती हैं।",
+   "ಮಿನಿಕಾಯ್‌ನ ಪ್ರತಿ ಹಳ್ಳಿಗೂ ತನ್ನದೇ ಜಹಧೋನಿ ಇದೆ: ಉದ್ದ, ಸಪೂರ, ಬಣ್ಣಬಣ್ಣ. ಸ್ಪರ್ಧೆಗೆ, ಅತಿಥಿಗಳನ್ನು ಕರೆತರಲು, ವರ್ಷದ ವನಭೋಜನಕ್ಕೆ ಇದೇ ಬೇಕು."
+  ],
+  [
+   "This white lighthouse was first lit in 1885 and is almost 50 metres tall. Climb its 216 steps and you see the whole island.",
+   "यह सफ़ेद लाइटहाउस पहली बार 1885 में जला और लगभग 50 मीटर ऊँचा है। इसकी 216 सीढ़ियाँ चढ़ो तो पूरा द्वीप दिखता है।",
+   "ಈ ಬಿಳಿ ದೀಪಸ್ತಂಭ 1885ರಲ್ಲಿ ಮೊದಲ ಬಾರಿ ಬೆಳಗಿತು; ಸುಮಾರು 50 ಮೀಟರ್ ಎತ್ತರ. 216 ಮೆಟ್ಟಿಲು ಹತ್ತಿದರೆ ಇಡೀ ದ್ವೀಪ ಕಾಣುತ್ತದೆ."
+  ],
+  [
+   "Green turtles graze on sea grass in the lagoons, like cows in a meadow. At night the mothers crawl up quiet beaches to lay eggs.",
+   "हरे कछुए लैगून में समुद्री घास चरते हैं, जैसे मैदान में गायें। रात में मादा कछुए शांत तट पर अंडे देने आती हैं।",
+   "ಹಸುಗಳು ಹುಲ್ಲು ಮೇಯುವಂತೆ ಈ ಆಮೆಗಳು ಕಡಲ ಹುಲ್ಲು ಮೇಯುತ್ತವೆ. ರಾತ್ರಿ ತಾಯಿ ಆಮೆಗಳು ಸದ್ದಿಲ್ಲದ ತೀರಕ್ಕೆ ಬಂದು ಮೊಟ್ಟೆ ಇಡುತ್ತವೆ."
+  ],
+  [
+   "All these islands are made of coral. Coral looks like a plant or a stone, but it is built by thousands of tiny animals living together.",
+   "ये सारे द्वीप मूँगे से बने हैं। मूँगा पौधे या पत्थर जैसा दिखता है, पर इसे साथ रहने वाले हज़ारों नन्हे जीव बनाते हैं।",
+   "ಈ ದ್ವೀಪಗಳೆಲ್ಲ ಹವಳದಿಂದಲೇ ಆದವು. ಹವಳ ನೋಡಲು ಗಿಡದಂತೆ, ಕಲ್ಲಿನಂತೆ ಇದ್ದರೂ, ಅದನ್ನು ಕಟ್ಟುವುದು ಒಟ್ಟಿಗೆ ಬದುಕುವ ಸಾವಿರಾರು ಪುಟಾಣಿ ಜೀವಿಗಳು."
+  ],
+  [
+   "The daf is a round frame drum. Players sit or stand in rows, sing together and tap it with one hand, faster and faster.",
+   "दफ़ गोल घेरे वाला ढोल है। बजाने वाले कतार में बैठकर या खड़े होकर साथ गाते हैं और इसे हाथ से बजाते हैं, तेज़, और तेज़।",
+   "ದಫ್ ದುಂಡಗಿನ ಚರ್ಮವಾದ್ಯ. ಸಾಲಾಗಿ ಕೂತು ಅಥವಾ ನಿಂತು, ಒಟ್ಟಿಗೆ ಹಾಡುತ್ತಾ ಕೈಯಿಂದ ಬಾರಿಸುತ್ತಾರೆ; ಬರಬರುತ್ತಾ ವೇಗ ಹೆಚ್ಚುತ್ತದೆ."
+  ],
+  [
+   "A glass-bottom boat has a clear window in its floor. You can watch the whole reef without getting your hair wet.",
+   "इस नाव के फ़र्श में साफ़ काँच की खिड़की होती है। बाल भिगोए बिना पूरी मूँगे की दुनिया देख सकते हो।",
+   "ಈ ದೋಣಿಯ ತಳದಲ್ಲಿ ಗಾಜಿನ ಕಿಟಕಿ ಇದೆ. ಕೂದಲು ಒದ್ದೆಯಾಗದೆ ಹವಳದ ಲೋಕವನ್ನೆಲ್ಲ ನೋಡಬಹುದು."
+  ],
+  [
+   "The cowrie is the shiny shell of a sea snail. Long ago people in India and Africa used cowries as money.",
+   "कौड़ी एक समुद्री घोंघे का चमकीला खोल है। बहुत पहले भारत और अफ़्रीका में लोग कौड़ियों से ख़रीदारी करते थे।",
+   "ಕವಡೆ ಎಂದರೆ ಕಡಲ ಬಸವನಹುಳುವಿನ ಹೊಳೆಯುವ ಚಿಪ್ಪು. ಹಿಂದೆ ಭಾರತ, ಆಫ್ರಿಕಾದಲ್ಲಿ ಇದನ್ನೇ ಹಣದಂತೆ ಬಳಸುತ್ತಿದ್ದರು."
+  ],
+  [
+   "The Moorish idol trails a long white ribbon from its back fin. It looks like a butterfly fish but belongs to a family of its own.",
+   "मूरिश आइडल की पीठ के पंख से लंबा सफ़ेद रिबन लहराता है। यह तितली मछली जैसी दिखती है, पर इसका परिवार अलग है।",
+   "ಈ ಮೀನಿನ ಬೆನ್ನಿನ ರೆಕ್ಕೆಯಿಂದ ಉದ್ದನೆಯ ಬಿಳಿ ರಿಬ್ಬನ್ ಹಾರಾಡುತ್ತದೆ. ನೋಡಲು ಚಿಟ್ಟೆ ಮೀನಿನಂತೆ ಇದ್ದರೂ ಇದರ ಕುಟುಂಬವೇ ಬೇರೆ."
+  ],
+  [
+   "The brown noddy wears a pale cap. It gets its name because the birds nod politely to each other at the nest.",
+   "ब्राउन नॉडी के सिर पर हल्के रंग की टोपी होती है। घोंसले पर ये पक्षी एक-दूसरे को सिर हिलाकर नमस्ते करते हैं, इसी से यह नाम पड़ा।",
+   "ಈ ಹಕ್ಕಿಯ ತಲೆ ಮೇಲೆ ಮಸುಕು ಬಿಳಿ ಟೋಪಿ. ಗೂಡಿನ ಬಳಿ ಒಂದಕ್ಕೊಂದು ವಿನಯದಿಂದ ತಲೆ ಬಾಗಿಸುತ್ತವೆ; ಅದಕ್ಕೇ ಇಂಗ್ಲಿಷಿನಲ್ಲಿ ನಾಡ್ಡಿ ಎಂಬ ಹೆಸರು."
+  ],
+  [
+   "The screw pine stands on stilt roots at the edge of the beach. Its long, tough leaves can be woven into mats and baskets.",
+   "केवड़ा तट के किनारे खंभों जैसी जड़ों पर खड़ा रहता है। इसके लंबे, मज़बूत पत्तों से चटाइयाँ और टोकरियाँ बुनी जाती हैं।",
+   "ಕೇದಗೆ ಕಡಲ ಅಂಚಿನಲ್ಲಿ ಊರುಗೋಲಿನಂಥ ಬೇರುಗಳ ಮೇಲೆ ನಿಂತಿರುತ್ತದೆ. ಇದರ ಉದ್ದನೆಯ ಗಟ್ಟಿ ಎಲೆಯಿಂದ ಚಾಪೆ, ಬುಟ್ಟಿ ಹೆಣೆಯುತ್ತಾರೆ."
+  ],
+  [
+   "A tender coconut is a young green nut full of cool, sweet water. It is the best drink on a hot island day.",
+   "कच्चा नारियल ठंडे, मीठे पानी से भरा होता है। द्वीप की गरमी में इससे अच्छा कोई पेय नहीं।",
+   "ಎಳನೀರಿನ ಕಾಯಿಯೊಳಗೆ ತಣ್ಣನೆಯ ಸಿಹಿ ನೀರು. ದ್ವೀಪದ ಬಿಸಿಲಿಗೆ ಇದಕ್ಕಿಂತ ಒಳ್ಳೆಯ ಪಾನೀಯ ಬೇರಿಲ್ಲ."
+  ],
+  [
+   "The yellowfin tuna has long, bright yellow fins and is one of the fastest swimmers in the sea. It can grow longer than a grown-up.",
+   "येलोफ़िन टूना के पंख लंबे और चटक पीले होते हैं। यह समुद्र के सबसे तेज़ तैराकों में से है और बड़े आदमी से भी लंबी हो सकती है।",
+   "ಉದ್ದನೆಯ ಹಳದಿ ರೆಕ್ಕೆಯ ಈ ಮೀನು ಕಡಲಿನ ಅತಿ ವೇಗದ ಈಜುಗಾರರಲ್ಲಿ ಒಂದು. ದೊಡ್ಡ ಮನುಷ್ಯರಿಗಿಂತಲೂ ಉದ್ದ ಬೆಳೆಯಬಲ್ಲದು."
+  ],
+  [
+   "A dugout canoe is cut from one tree trunk. A float on the side keeps it from tipping over in the waves.",
+   "यह डोंगी एक ही पेड़ के तने को खोदकर बनती है। बग़ल में लगा लट्ठा इसे लहरों में उलटने से बचाता है।",
+   "ಒಂದೇ ಮರದ ಕಾಂಡ ಕೊರೆದು ಇಂಥ ದೋಣಿ ಮಾಡುತ್ತಾರೆ. ಪಕ್ಕದಲ್ಲಿ ಕಟ್ಟಿದ ತೇಲುವ ಮರ, ಅಲೆಗೆ ದೋಣಿ ಮಗುಚದಂತೆ ಕಾಯುತ್ತದೆ."
+  ],
+  [
+   "Small beacons stand near the reefs. They tell boats: the water is too shallow here, go round!",
+   "मूँगे की चट्टानों के पास छोटे निशान-स्तंभ खड़े होते हैं। वे नावों से कहते हैं: यहाँ पानी बहुत कम है, घूमकर जाओ!",
+   "ಹವಳದ ದಿಬ್ಬಗಳ ಹತ್ತಿರ ಪುಟ್ಟ ಗುರುತುಕಂಬಗಳಿರುತ್ತವೆ. ಇಲ್ಲಿ ಆಳವಿಲ್ಲ, ಸುತ್ತಿ ಹೋಗಿ ಎಂದು ದೋಣಿಗಳಿಗೆ ಹೇಳುತ್ತವೆ."
+  ],
+  [
+   "The hawksbill turtle has a pointed beak like a hawk. It pokes into cracks in the reef and pulls out sponges to eat.",
+   "हॉक्सबिल कछुए की चोंच बाज़ जैसी नुकीली होती है। यह मूँगे की दरारों में चोंच डालकर स्पंज निकालता और खाता है।",
+   "ಗಿಡುಗದ ಕೊಕ್ಕಿನಂತೆ ಚೂಪಾದ ಮೂತಿ ಈ ಆಮೆಗೆ. ಹವಳದ ಸಂದುಗಳಲ್ಲಿ ಮೂತಿ ತೂರಿಸಿ ಸ್ಪಂಜು ಎಳೆದು ತಿನ್ನುತ್ತದೆ."
+  ],
+  [
+   "Brain coral looks just like a brain, with wavy grooves all over. It grows only a few millimetres a year, so a big one is very old.",
+   "यह मूँगा बिल्कुल दिमाग़ जैसा दिखता है, ऊपर लहरदार खाँचे। साल में बस कुछ मिलीमीटर बढ़ता है, इसलिए बड़ा मूँगा बहुत बूढ़ा होता है।",
+   "ಮೈತುಂಬಾ ಅಂಕುಡೊಂಕು ಗೆರೆಗಳು, ಥೇಟ್ ಮಿದುಳಿನಂತೆ. ವರ್ಷಕ್ಕೆ ಕೆಲವೇ ಮಿಲಿಮೀಟರ್ ಬೆಳೆಯುತ್ತದೆ; ಅಂದರೆ ದೊಡ್ಡ ಹವಳಕ್ಕೆ ಬಹಳ ವಯಸ್ಸು."
+  ],
+  [
+   "The drum gives the beat for the Lava dance of Minicoy. First it goes slowly, and then nobody can sit still.",
+   "मिनिकॉय के लावा नृत्य में ताल ढोल देता है। पहले धीरे, और फिर कोई बैठा नहीं रह पाता।",
+   "ಮಿನಿಕಾಯ್‌ನ ಲಾವಾ ಕುಣಿತಕ್ಕೆ ತಾಳ ಈ ಡೋಲಿನದು. ಮೊದಲು ನಿಧಾನ; ಆಮೇಲೆ ಯಾರಿಗೂ ಸುಮ್ಮನೆ ಕೂರಲಾಗುವುದಿಲ್ಲ."
+  ],
+  [
+   "A kayak slides over the calm lagoon without a sound. The water is so clear that its shadow runs along the bottom.",
+   "कयाक शांत लैगून पर बिना आवाज़ के फिसलती है। पानी इतना साफ़ है कि नीचे रेत पर उसकी परछाईं साथ दौड़ती है।",
+   "ಕಯಾಕ್ ಎಂಬ ಹಗುರ ದೋಣಿ ಸದ್ದಿಲ್ಲದೆ ನೀರಿನ ಮೇಲೆ ಜಾರುತ್ತದೆ. ನೀರು ಎಷ್ಟು ತಿಳಿ ಎಂದರೆ ದೋಣಿಯ ನೆರಳು ತಳದ ಮರಳಿನ ಮೇಲೆ ಓಡುತ್ತದೆ."
+  ],
+  [
+   "A conch is the spiral home of a big sea snail. Blow into it the right way and it calls out like a trumpet.",
+   "शंख एक बड़े समुद्री घोंघे का घुमावदार घर है। ठीक से फूँको तो तुरही की तरह बजता है।",
+   "ಶಂಖ ದೊಡ್ಡ ಕಡಲ ಬಸವನಹುಳುವಿನ ಸುರುಳಿ ಮನೆ. ಸರಿಯಾಗಿ ಊದಿದರೆ ಕಹಳೆಯಂತೆ ಮೊಳಗುತ್ತದೆ."
+  ],
+  [
+   "Sap from the coconut palm is boiled for more than four hours to make this jaggery. Thirty litres of sap give only about two and a half kilos.",
+   "नारियल के पेड़ का रस चार घंटे से ज़्यादा उबालने पर यह गुड़ बनता है। तीस लीटर रस से बस ढाई किलो के आसपास गुड़ मिलता है।",
+   "ತೆಂಗಿನ ಮರದ ರಸವನ್ನು ನಾಲ್ಕು ಗಂಟೆಗೂ ಹೆಚ್ಚು ಕುದಿಸಿದರೆ ಈ ಬೆಲ್ಲ ಆಗುತ್ತದೆ. ಮೂವತ್ತು ಲೀಟರ್ ರಸಕ್ಕೆ ಸಿಗುವುದು ಸುಮಾರು ಎರಡೂವರೆ ಕಿಲೋ ಮಾತ್ರ."
+  ],
+  [
+   "Kilanji is a rice and egg pancake as thin as paper. It is folded and eaten with sweet coconut milk and sliced banana.",
+   "किलांजी चावल और अंडे का काग़ज़ जैसा पतला पैनकेक है। इसे मोड़कर मीठे नारियल दूध और केले के टुकड़ों के साथ खाते हैं।",
+   "ಕಿಲಾಂಜಿ ಅಕ್ಕಿ, ಮೊಟ್ಟೆಯ ಕಾಗದದಷ್ಟು ತೆಳುವಾದ ದೋಸೆ. ಮಡಚಿಟ್ಟು, ಸಿಹಿ ತೆಂಗಿನಹಾಲು, ಹೆಚ್ಚಿದ ಬಾಳೆಹಣ್ಣಿನ ಜೊತೆ ತಿನ್ನುತ್ತಾರೆ."
+  ],
+  [
+   "The manta ray flies through the water like a giant bird. It is huge and gentle and eats only tiny drifting creatures.",
+   "मंटा रे पानी में विशाल पक्षी की तरह उड़ती है। यह बहुत बड़ी पर शांत है और बस पानी में बहते नन्हे जीव खाती है।",
+   "ಮಂಟಾ ತೊರಕೆ ನೀರಿನೊಳಗೆ ದೊಡ್ಡ ಹಕ್ಕಿಯಂತೆ ಹಾರುತ್ತದೆ. ಗಾತ್ರ ಭಾರಿ, ಸ್ವಭಾವ ಸಾಧು; ತೇಲಿಬರುವ ಪುಟಾಣಿ ಜೀವಿಗಳೇ ಇದರ ಊಟ."
+  ],
+  [
+   "Spinner dolphins jump out of the sea and spin like a top in the air before they splash back. Nobody is sure exactly why!",
+   "स्पिनर डॉल्फ़िन समुद्र से उछलकर हवा में लट्टू की तरह घूमती हैं और छपाक से गिरती हैं। ठीक-ठीक क्यों, कोई नहीं जानता!",
+   "ಈ ಡಾಲ್ಫಿನ್‌ಗಳು ಕಡಲಿನಿಂದ ನೆಗೆದು ಗಾಳಿಯಲ್ಲಿ ಬುಗುರಿಯಂತೆ ತಿರುಗಿ, ಧೊಪ್ಪೆಂದು ನೀರಿಗೆ ಬೀಳುತ್ತವೆ. ಯಾಕೆ ಎಂದು ಯಾರಿಗೂ ಸರಿಯಾಗಿ ಗೊತ್ತಿಲ್ಲ!"
+  ],
+  [
+   "An octopus has eight arms, three hearts and no bones. In a blink it can change its colour and hide among the corals.",
+   "ऑक्टोपस की आठ भुजाएँ और तीन दिल होते हैं, पर हड्डी एक भी नहीं। पलक झपकते ही यह रंग बदलकर मूँगों में छिप जाता है।",
+   "ಅಷ್ಟಪದಿಗೆ ಎಂಟು ತೋಳು, ಮೂರು ಹೃದಯ, ಮೂಳೆ ಮಾತ್ರ ಒಂದೂ ಇಲ್ಲ. ಕಣ್ಣು ಮಿಟುಕಿಸುವುದರೊಳಗೆ ಬಣ್ಣ ಬದಲಿಸಿ ಹವಳದ ನಡುವೆ ಅಡಗುತ್ತದೆ."
+  ],
+  [
+   "A hermit crab lives in an empty shell. When it grows, it looks for a bigger one and moves house.",
+   "यह केकड़ा ख़ाली शंख में रहता है। बड़ा होने पर बड़ा शंख ढूँढता है और घर बदल लेता है।",
+   "ಈ ಏಡಿಯ ಮನೆ ಒಂದು ಖಾಲಿ ಶಂಖ. ತಾನು ಬೆಳೆದಾಗ ಇನ್ನೂ ದೊಡ್ಡ ಶಂಖ ಹುಡುಕಿ ಮನೆ ಬದಲಿಸುತ್ತದೆ."
+  ],
+  [
+   "The parrotfish has a beak like a parrot and crunches bits of coral. Some of the white beach sand comes from what it grinds up.",
+   "तोता मछली की चोंच तोते जैसी होती है और यह मूँगा कुतरती है। तट की सफ़ेद रेत का कुछ हिस्सा इसी के पीसे मूँगे से बनता है।",
+   "ಗಿಣಿಯಂಥ ಕೊಕ್ಕಿನ ಈ ಮೀನು ಹವಳವನ್ನು ಕಟಕಟ ಕಡಿಯುತ್ತದೆ. ಅದು ಪುಡಿ ಮಾಡಿದ ಹವಳವೇ ತೀರದ ಬಿಳಿ ಮರಳಿನ ಒಂದು ಭಾಗ."
+  ],
+  [
+   "The clownfish lives among the stinging arms of the sea anemone. They do not hurt it, and big fish stay away.",
+   "क्लाउनफ़िश डंक मारने वाले समुद्री एनीमोन की भुजाओं में रहती है। उसे कुछ नहीं होता, और बड़ी मछलियाँ दूर रहती हैं।",
+   "ಕುಟುಕುವ ಕಡಲ ಹೂವಿನ ತೋಳುಗಳ ನಡುವೆ ಕೋಡಂಗಿ ಮೀನು ವಾಸಿಸುತ್ತದೆ. ಇದಕ್ಕೆ ಮಾತ್ರ ಏನೂ ಆಗುವುದಿಲ್ಲ; ದೊಡ್ಡ ಮೀನುಗಳು ಹತ್ತಿರ ಬರುವುದಿಲ್ಲ."
+  ],
+  [
+   "This small, shy shark has black tips on its fins. It hunts in shallow water and helps to keep the reef healthy.",
+   "इस छोटी, शर्मीली शार्क के पंखों के सिरे काले होते हैं। यह उथले पानी में शिकार करती है और मूँगे की दुनिया को स्वस्थ रखती है।",
+   "ನಾಚಿಕೆಯ ಈ ಪುಟ್ಟ ಶಾರ್ಕಿನ ರೆಕ್ಕೆಯ ತುದಿ ಕಪ್ಪು. ಆಳವಿಲ್ಲದ ನೀರಿನಲ್ಲಿ ಓಡಾಡುತ್ತಾ ಹವಳದ ಲೋಕ ಆರೋಗ್ಯವಾಗಿರಲು ನೆರವಾಗುತ್ತದೆ."
+  ],
+  [
+   "Lava is Minicoy's best-loved dance. Dancers in bright clothes and headgear move to drums and songs at festivals.",
+   "लावा मिनिकॉय का सबसे प्यारा नृत्य है। उत्सवों में चटक कपड़े और पगड़ी पहने नर्तक ढोल और गीतों पर नाचते हैं।",
+   "ಲಾವಾ ಮಿನಿಕಾಯ್‌ನವರಿಗೆ ಅತಿ ಮೆಚ್ಚಿನ ಕುಣಿತ. ಹಬ್ಬದ ದಿನ ಬಣ್ಣದ ಉಡುಗೆ, ತಲೆಪಾಗು ತೊಟ್ಟು ಡೋಲು, ಹಾಡಿಗೆ ಕುಣಿಯುತ್ತಾರೆ."
+  ],
+  [
+   "In Kolkali the dancers go round in a ring and tap their sticks together. It starts slowly and ends very fast. Mind your fingers!",
+   "कोलकली में नर्तक गोल घूमते हुए छड़ियाँ टकराते हैं। शुरुआत धीमी और अंत बहुत तेज़। उँगलियाँ बचाना!",
+   "ಕೋಲ್ಕಳಿಯಲ್ಲಿ ಸುತ್ತು ಹಾಕುತ್ತಾ ಕೋಲಿಗೆ ಕೋಲು ತಾಗಿಸುತ್ತಾರೆ, ನಮ್ಮ ಕೋಲಾಟದಂತೆ. ಮೊದಲು ನಿಧಾನ, ಕೊನೆಗೆ ಬಲು ವೇಗ. ಬೆರಳು ಜೋಪಾನ!"
+  ],
+  [
+   "On Minicoy round mats were woven from tender coconut leaves and coloured red, blue and green. Food for guests was served on them.",
+   "मिनिकॉय में नारियल के कोमल पत्तों से गोल चटाइयाँ बुनकर लाल, नीले और हरे रंग में रँगी जाती थीं। मेहमानों का खाना इन्हीं पर परोसा जाता था।",
+   "ಮಿನಿಕಾಯ್‌ನಲ್ಲಿ ತೆಂಗಿನ ಎಳೆ ಗರಿಯಿಂದ ದುಂಡು ಚಾಪೆ ಹೆಣೆದು ಕೆಂಪು, ನೀಲಿ, ಹಸಿರು ಬಣ್ಣ ಹಾಕುತ್ತಿದ್ದರು. ಅತಿಥಿಗಳಿಗೆ ಊಟ ಬಡಿಸುತ್ತಿದ್ದುದು ಅದರ ಮೇಲೆಯೇ."
+  ],
+  [
+   "No two pillars of the Ujra Mosque are carved alike. People say its beautiful ceiling came from one piece of driftwood.",
+   "उजरा मस्जिद के कोई दो खंभे एक जैसे नहीं हैं। लोग कहते हैं कि इसकी सुंदर छत बहकर आई लकड़ी के एक ही टुकड़े से बनी है।",
+   "ಉಜ್ರಾ ಮಸೀದಿಯ ಒಂದು ಕಂಬದ ಕೆತ್ತನೆ ಇನ್ನೊಂದರಂತಿಲ್ಲ. ಇದರ ಚೆಂದದ ಚಾವಣಿಯನ್ನು ತೇಲಿಬಂದ ಒಂದೇ ಮರದಿಂದ ಮಾಡಿದ್ದು ಎಂದು ಜನ ಹೇಳುತ್ತಾರೆ."
+  ],
+  [
+   "Many homes on Minicoy have a wooden cot that hangs and swings, painted with flowers and patterns. What a place for a nap!",
+   "मिनिकॉय के कई घरों में लकड़ी का झूलने वाला पलंग होता है, जिस पर फूल और बेलें रँगी होती हैं। सोने का क्या मज़ा!",
+   "ಮಿನಿಕಾಯ್‌ನ ಹಲವು ಮನೆಗಳಲ್ಲಿ ತೂಗುವ ಮರದ ಮಂಚ ಇರುತ್ತದೆ; ಅದರ ಮೇಲೆ ಹೂವು, ಬಳ್ಳಿಯ ಚಿತ್ತಾರ. ಮಲಗಿ ತೂಗಿದರೆ ಎಂಥಾ ನಿದ್ದೆ!"
+  ],
+  [
+   "Before engines came, Minicoy's tuna boats had sails. Craftspeople still make small ones like this and paint every line by hand.",
+   "इंजन आने से पहले मिनिकॉय की टूना नावों में पाल होते थे। कारीगर आज भी ऐसी छोटी नावें बनाते हैं और हर रेखा हाथ से रँगते हैं।",
+   "ಯಂತ್ರ ಬರುವ ಮೊದಲು ಮಿನಿಕಾಯ್‌ನ ಮೀನುದೋಣಿಗಳಿಗೆ ಹಾಯಿ ಇತ್ತು. ಈಗಲೂ ಇಂಥ ಪುಟ್ಟ ದೋಣಿ ಮಾಡಿ, ಒಂದೊಂದು ಗೆರೆಯನ್ನೂ ಕೈಯಿಂದಲೇ ಬಳಿಯುತ್ತಾರೆ."
+  ],
+  [
+   "Ships sail between Kochi and the islands with people, rice, letters and even bicycles. The trip can take a whole night.",
+   "जहाज़ कोच्चि और द्वीपों के बीच लोग, चावल, चिट्ठियाँ और साइकिलें तक ले जाते हैं। सफ़र में पूरी रात लग सकती है।",
+   "ಕೊಚ್ಚಿ ಮತ್ತು ದ್ವೀಪಗಳ ನಡುವೆ ಓಡುವ ಹಡಗು ಜನರನ್ನಷ್ಟೇ ಅಲ್ಲ, ಅಕ್ಕಿ, ಪತ್ರ, ಸೈಕಲ್‌ಗಳನ್ನೂ ಒಯ್ಯುತ್ತದೆ. ಪ್ರಯಾಣಕ್ಕೆ ಒಂದು ರಾತ್ರಿ ಪೂರ್ತಿ ಬೇಕಾಗಬಹುದು."
+  ],
+  [
+   "Helicopters hop from island to island. When someone is very ill, they fly them quickly to a big hospital.",
+   "हेलिकॉप्टर एक द्वीप से दूसरे पर उड़ते हैं। कोई बहुत बीमार हो तो उसे जल्दी बड़े अस्पताल पहुँचाते हैं।",
+   "ಹೆಲಿಕಾಪ್ಟರ್ ದ್ವೀಪದಿಂದ ದ್ವೀಪಕ್ಕೆ ಹಾರುತ್ತದೆ. ಯಾರಿಗಾದರೂ ತುಂಬಾ ಹುಷಾರಿಲ್ಲದಿದ್ದರೆ ಬೇಗನೆ ದೊಡ್ಡ ಆಸ್ಪತ್ರೆಗೆ ಕರೆದೊಯ್ಯುತ್ತದೆ."
+  ],
+  [
+   "With a mask and a breathing tube you can float face down and watch the fish. Look, but never touch the coral.",
+   "मास्क और साँस की नली के साथ मुँह नीचे करके तैरते हुए मछलियाँ देख सकते हो। देखो, पर मूँगे को कभी मत छुओ।",
+   "ಕನ್ನಡಕ, ಉಸಿರಾಟದ ನಳಿಕೆ ಹಾಕಿಕೊಂಡು ಮುಖ ಕೆಳಗೆ ಮಾಡಿ ತೇಲಿದರೆ ಮೀನುಗಳು ಕಾಣುತ್ತವೆ. ನೋಡಿ, ಆದರೆ ಹವಳ ಮುಟ್ಟಬೇಡಿ."
+  ],
+  [
+   "The giant clam sits in the reef with its wavy shell open and shows bright blue and green lips. It can live for many years in one spot.",
+   "विशाल सीप मूँगे के बीच अपना लहरदार खोल खोलकर बैठी रहती है, अंदर नीले-हरे चमकीले होंठ। यह बरसों एक ही जगह रह सकती है।",
+   "ಹವಳದ ನಡುವೆ ಅಲೆ ಅಲೆಯಾದ ಚಿಪ್ಪು ತೆರೆದು ಕೂತಿರುತ್ತದೆ; ಒಳಗೆ ಹೊಳೆಯುವ ನೀಲಿ ಹಸಿರು ತುಟಿ. ಒಂದೇ ಜಾಗದಲ್ಲಿ ಹಲವು ವರ್ಷ ಬದುಕಬಲ್ಲದು."
+  ],
+  [
+   "You sit on the little painted stool and scrape the coconut on the blade in front. On Minicoy even a kitchen tool is carved and coloured.",
+   "छोटी रँगी हुई पीढ़ी पर बैठो और आगे लगे फल पर नारियल कसो। मिनिकॉय में रसोई का औज़ार भी नक्काशीदार और रंगीन होता है।",
+   "ಬಣ್ಣದ ಪುಟ್ಟ ಮಣೆಯ ಮೇಲೆ ಕೂತು ಮುಂದಿರುವ ಅಲಗಿನಲ್ಲಿ ತೆಂಗಿನಕಾಯಿ ತುರಿಯುತ್ತಾರೆ. ಮಿನಿಕಾಯ್‌ನಲ್ಲಿ ಅಡುಗೆಮನೆಯ ತುರಿಮಣೆಗೂ ಕೆತ್ತನೆ, ಬಣ್ಣ!"
+  ]
+ ],
+ "ride": [
+  [
+   [
+    "A speedboat! It bounces over the waves, and both girls bounce with it. \"Let us make our own boat,\" shouts Ayisha over the noise.",
+    "On the sand lies a smooth piece of driftwood, just as long as Diya's arm."
+   ],
+   [
+    "तेज़ नाव! वह लहरों पर उछलती है और दोनों लड़कियाँ भी। \"चलो, अपनी नाव बनाएँ,\" शोर के बीच आयशा चिल्लाती है।",
+    "रेत पर बहकर आई लकड़ी का चिकना टुकड़ा पड़ा है, ठीक दीया की बाँह जितना लंबा।"
+   ],
+   [
+    "ವೇಗದ ದೋಣಿ! ಅದು ಅಲೆಗಳ ಮೇಲೆ ಪುಟಿಯುತ್ತದೆ, ಇಬ್ಬರೂ ಜೊತೆಗೆ ಪುಟಿಯುತ್ತಾರೆ. \"ನಮ್ಮದೇ ಒಂದು ದೋಣಿ ಮಾಡೋಣ,\" ಎಂದು ಆಯಿಷಾ ಗದ್ದಲದ ನಡುವೆ ಕೂಗುತ್ತಾಳೆ.",
+    "ಮರಳಿನ ಮೇಲೆ ತೇಲಿಬಂದ ನುಣುಪಾದ ಮರದ ತುಂಡು ಬಿದ್ದಿದೆ; ಸರಿಯಾಗಿ ದಿಯಾಳ ತೋಳಿನಷ್ಟು ಉದ್ದ."
+   ]
+  ],
+  [
+   [
+    "A fishing boat takes them north. The captain hums, the engine hums, and soon Diya hums too.",
+    "With a small knife the captain shapes the wood. \"Sharp in front, so the sea opens its door.\""
+   ],
+   [
+    "मछली पकड़ने वाली नाव उन्हें उत्तर ले जाती है। कप्तान गुनगुनाते हैं, इंजन गुनगुनाता है, और दीया भी।",
+    "छोटे चाकू से कप्तान लकड़ी को आकार देते हैं। \"आगे से नुकीली, ताकि समुद्र दरवाज़ा खोल दे।\""
+   ],
+   [
+    "ಮೀನುದೋಣಿ ಅವರನ್ನು ಉತ್ತರಕ್ಕೆ ಒಯ್ಯುತ್ತದೆ. ನಾವಿಕರು ಗುನುಗುತ್ತಾರೆ, ಯಂತ್ರ ಗುನುಗುತ್ತದೆ, ದಿಯಾ ಕೂಡ.",
+    "ನಾವಿಕರು ಚಿಕ್ಕ ಚಾಕುವಿನಿಂದ ಮರಕ್ಕೆ ಆಕಾರ ಕೊಡುತ್ತಾರೆ. \"ಮುಂದೆ ಚೂಪಾಗಿರಲಿ, ಆಗ ಕಡಲು ಬಾಗಿಲು ತೆರೆಯುತ್ತದೆ.\""
+   ]
+  ],
+  [
+   [
+    "This boat has a sail, big and patched like a quilt. No engine, only the wind. How quiet the sea is!",
+    "A flying fish jumps right over the deck. Ayisha says it was showing off."
+   ],
+   [
+    "इस नाव में पाल है, रज़ाई जैसा पैबंद वाला। इंजन नहीं, बस हवा। समुद्र कितना शांत है!",
+    "एक उड़ने वाली मछली नाव के ऊपर से कूद जाती है। आयशा कहती है, वह अपनी शान दिखा रही थी।"
+   ],
+   [
+    "ಈ ದೋಣಿಗೆ ಹಾಯಿ ಇದೆ, ಕೌದಿಯಂತೆ ತೇಪೆ ಹಾಕಿದ್ದು. ಯಂತ್ರ ಇಲ್ಲ, ಬರೀ ಗಾಳಿ. ಕಡಲು ಎಷ್ಟು ಶಾಂತ!",
+    "ಹಾರುವ ಮೀನೊಂದು ದೋಣಿಯ ಮೇಲಿಂದಲೇ ನೆಗೆಯುತ್ತದೆ. ಅದು ಜಂಬ ತೋರಿಸಿತು ಎನ್ನುತ್ತಾಳೆ ಆಯಿಷಾ."
+   ]
+  ],
+  [
+   [
+    "Now a cargo boat, with onions, buckets, a cupboard and three goats. One goat wants to eat Diya's ribbon.",
+    "An old lady of Chetlat has given them a coil of coir string. \"Every boat needs a rope.\""
+   ],
+   [
+    "अब सामान वाली नाव, जिसमें प्याज़, बाल्टियाँ, एक अलमारी और तीन बकरियाँ हैं। एक बकरी दीया का रिबन खाना चाहती है।",
+    "चेतलात की एक दादी ने उन्हें नारियल की डोरी दी है। \"हर नाव को रस्सी चाहिए।\""
+   ],
+   [
+    "ಈಗ ಸರಕಿನ ದೋಣಿ: ಈರುಳ್ಳಿ, ಬಕೆಟ್, ಒಂದು ಬೀರು, ಮೂರು ಮೇಕೆ. ಒಂದು ಮೇಕೆಗೆ ದಿಯಾಳ ರಿಬ್ಬನ್ ತಿನ್ನುವ ಆಸೆ.",
+    "ಚೆತ್ಲಾತಿನ ಅಜ್ಜಿಯೊಬ್ಬರು ತೆಂಗಿನ ನಾರಿನ ದಾರ ಕೊಟ್ಟಿದ್ದಾರೆ. \"ಪ್ರತಿ ದೋಣಿಗೂ ಒಂದು ಹಗ್ಗ ಬೇಕು.\""
+   ]
+  ],
+  [
+   [
+    "Dancers from Kiltan share the boat and practise all the way. Stamp, clap, stamp! The boat rocks in time.",
+    "One of them cuts a square from an old white headcloth. Now the little boat has a sail."
+   ],
+   [
+    "किल्तान के नर्तक उसी नाव में हैं और सारे रास्ते अभ्यास करते हैं। थप, ताली, थप! नाव भी ताल में झूलती है।",
+    "उनमें से एक पुरानी सफ़ेद पगड़ी से एक चौकोर टुकड़ा काटते हैं। अब छोटी नाव के पास पाल है।"
+   ],
+   [
+    "ಕಿಲ್ತಾನಿನ ನರ್ತಕರೂ ಅದೇ ದೋಣಿಯಲ್ಲಿದ್ದಾರೆ; ದಾರಿಯುದ್ದಕ್ಕೂ ಅಭ್ಯಾಸ. ಹೆಜ್ಜೆ, ಚಪ್ಪಾಳೆ, ಹೆಜ್ಜೆ! ದೋಣಿಯೂ ತಾಳಕ್ಕೆ ತೂಗುತ್ತದೆ.",
+    "ಅವರಲ್ಲೊಬ್ಬರು ಹಳೆಯ ಬಿಳಿ ತಲೆವಸ್ತ್ರದಿಂದ ಚೌಕದ ತುಂಡು ಕತ್ತರಿಸುತ್ತಾರೆ. ಪುಟ್ಟ ದೋಣಿಗೆ ಹಾಯಿ ಸಿಕ್ಕಿತು."
+   ]
+  ],
+  [
+   [
+    "A rowing boat today, and everyone must row. Diya goes round in a circle twice before she learns the trick.",
+    "She keeps a thin stick of palm wood. It will be a fine mast."
+   ],
+   [
+    "आज चप्पू वाली नाव है और सबको चलाना है। तरकीब सीखने से पहले दीया दो बार गोल-गोल घूम जाती है।",
+    "वह ताड़ की लकड़ी की पतली तीली सँभाल लेती है। बढ़िया मस्तूल बनेगा।"
+   ],
+   [
+    "ಇವತ್ತು ಹುಟ್ಟು ಹಾಕುವ ದೋಣಿ, ಎಲ್ಲರೂ ಹಾಕಲೇಬೇಕು. ಉಪಾಯ ತಿಳಿಯುವ ಮೊದಲು ದಿಯಾ ಎರಡು ಸಲ ಗಿರಗಿರ ಸುತ್ತುತ್ತಾಳೆ.",
+    "ತೆಂಗಿನ ಮರದ ಸಪೂರ ಕಡ್ಡಿಯೊಂದನ್ನು ಎತ್ತಿಟ್ಟುಕೊಳ್ಳುತ್ತಾಳೆ. ಒಳ್ಳೆಯ ಹಾಯಿಕಂಬವಾಗುತ್ತದೆ."
+   ]
+  ],
+  [
+   [
+    "The forest guard's boat stops far from the bird island. Engine off. Whisper, please!",
+    "Through the binoculars Diya sees a thousand birds. One of them nods to her, and she nods back."
+   ],
+   [
+    "वन रक्षक की नाव पक्षियों के टापू से दूर रुक जाती है। इंजन बंद। धीरे बोलो!",
+    "दूरबीन से दीया को हज़ार पक्षी दिखते हैं। एक उसे सिर हिलाता है, और वह भी सिर हिला देती है।"
+   ],
+   [
+    "ಅರಣ್ಯ ಕಾವಲಿನ ದೋಣಿ ಹಕ್ಕಿಗಳ ದಿಬ್ಬದಿಂದ ದೂರದಲ್ಲೇ ನಿಲ್ಲುತ್ತದೆ. ಯಂತ್ರ ಬಂದ್. ಪಿಸುಮಾತು ಮಾತ್ರ!",
+    "ದುರ್ಬೀನಿನಲ್ಲಿ ದಿಯಾಗೆ ಸಾವಿರ ಹಕ್ಕಿ ಕಾಣುತ್ತವೆ. ಒಂದು ತಲೆ ಆಡಿಸುತ್ತದೆ; ಅವಳೂ ತಲೆ ಆಡಿಸುತ್ತಾಳೆ."
+   ]
+  ],
+  [
+   [
+    "A fast ferry with soft seats and a fan. Dolphins race beside it and win!",
+    "Diya sticks two tiny cowries on the front of their boat. \"Eyes, so that it can find the way.\""
+   ],
+   [
+    "नरम सीटों और पंखे वाली तेज़ फ़ेरी। डॉल्फ़िन साथ में दौड़ती हैं और जीत जाती हैं!",
+    "दीया अपनी नाव के आगे दो नन्ही कौड़ियाँ चिपकाती है। \"आँखें, ताकि रास्ता दिखे।\""
+   ],
+   [
+    "ಮೆತ್ತನೆಯ ಸೀಟು, ಫ್ಯಾನು ಇರುವ ವೇಗದ ದೋಣಿ. ಡಾಲ್ಫಿನ್‌ಗಳು ಪಕ್ಕದಲ್ಲೇ ಓಡಿ ಗೆಲ್ಲುತ್ತವೆ!",
+    "ದಿಯಾ ತಮ್ಮ ಪುಟ್ಟ ದೋಣಿಯ ಮುಂದೆ ಎರಡು ಪುಟಾಣಿ ಕವಡೆ ಅಂಟಿಸುತ್ತಾಳೆ. \"ಕಣ್ಣುಗಳು, ದಾರಿ ಕಾಣಲಿ ಅಂತ.\""
+   ]
+  ],
+  [
+   [
+    "A real passenger ship, as tall as a house! It has stairs, a kitchen and a place to play cards.",
+    "The ship's painter lets them choose from his old tins. Red, yellow, blue, green. They choose all four."
+   ],
+   [
+    "असली यात्री जहाज़, घर जितना ऊँचा! इसमें सीढ़ियाँ हैं, रसोई है और ताश खेलने की जगह भी।",
+    "जहाज़ के रंगसाज़ उन्हें पुराने डिब्बों में से चुनने देते हैं। लाल, पीला, नीला, हरा। वे चारों चुन लेती हैं।"
+   ],
+   [
+    "ನಿಜವಾದ ಪ್ರಯಾಣಿಕರ ಹಡಗು, ಮನೆಯಷ್ಟು ಎತ್ತರ! ಮೆಟ್ಟಿಲು, ಅಡುಗೆಮನೆ, ಆಟವಾಡಲು ಜಾಗ ಎಲ್ಲಾ ಇದೆ.",
+    "ಹಡಗಿಗೆ ಬಣ್ಣ ಬಳಿಯುವವರು ಹಳೆಯ ಡಬ್ಬಿಗಳಿಂದ ಆರಿಸಿಕೊಳ್ಳಲು ಹೇಳುತ್ತಾರೆ. ಕೆಂಪು, ಹಳದಿ, ನೀಲಿ, ಹಸಿರು. ನಾಲ್ಕೂ ಬೇಕಂತೆ."
+   ]
+  ],
+  [
+   [
+    "Two girls, one small canoe and a very big lagoon. They float near the islets and count turtles. Nine!",
+    "A hermit crab climbs into the little boat. \"Captain,\" laughs Ayisha, \"you have a passenger.\""
+   ],
+   [
+    "दो लड़कियाँ, एक छोटी डोंगी और बहुत बड़ा लैगून। वे टापुओं के पास तैरती हैं और कछुए गिनती हैं। नौ!",
+    "एक केकड़ा छोटी नाव में चढ़ जाता है। \"कप्तान,\" आयशा हँसती है, \"तुम्हारा एक यात्री आ गया।\""
+   ],
+   [
+    "ಇಬ್ಬರು ಹುಡುಗಿಯರು, ಒಂದು ಪುಟ್ಟ ದೋಣಿ, ಬಲು ದೊಡ್ಡ ಕಡಲ ಕೊಳ. ದಿಬ್ಬಗಳ ಬಳಿ ತೇಲುತ್ತಾ ಆಮೆ ಎಣಿಸುತ್ತಾರೆ. ಒಂಬತ್ತು!",
+    "ಶಂಖದ ಏಡಿಯೊಂದು ಪುಟ್ಟ ದೋಣಿಗೆ ಹತ್ತುತ್ತದೆ. \"ನಾವಿಕರೇ,\" ಎಂದು ಆಯಿಷಾ ನಗುತ್ತಾಳೆ, \"ಒಬ್ಬ ಪ್ರಯಾಣಿಕ ಬಂದಿದ್ದಾನೆ.\""
+   ]
+  ],
+  [
+   [
+    "A whole night on the sea, across the Nine Degree Channel. The stars are so many that Diya forgets to sleep.",
+    "At dawn a tall white lighthouse blinks. A painted boat comes out to meet them, and the painter waves a brush."
+   ],
+   [
+    "नौ डिग्री चैनल पार करते हुए पूरी रात समुद्र पर। तारे इतने हैं कि दीया सोना भूल जाती है।",
+    "भोर में एक ऊँचा सफ़ेद लाइटहाउस टिमटिमाता है। एक रँगी हुई नाव मिलने आती है, और रंगसाज़ चाचा कूँची हिलाते हैं।"
+   ],
+   [
+    "ಒಂಬತ್ತು ಡಿಗ್ರಿ ಕಡಲದಾರಿ ದಾಟುತ್ತಾ ಇಡೀ ರಾತ್ರಿ ಸಮುದ್ರದ ಮೇಲೆ. ಎಷ್ಟೊಂದು ನಕ್ಷತ್ರ! ದಿಯಾಗೆ ನಿದ್ದೆಯೇ ಮರೆತುಹೋಗುತ್ತದೆ.",
+    "ಬೆಳಗಿನ ಜಾವ ಎತ್ತರದ ಬಿಳಿ ದೀಪಸ್ತಂಭ ಮಿನುಗುತ್ತದೆ. ಬಣ್ಣದ ದೋಣಿಯೊಂದು ಎದುರು ಬರುತ್ತದೆ; ಬಣ್ಣ ಬಳಿಯುವವರು ಕುಂಚ ಬೀಸುತ್ತಾರೆ."
+   ]
+  ]
+ ]
+}

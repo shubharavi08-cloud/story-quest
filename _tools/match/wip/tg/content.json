@@ -1,0 +1,953 @@
+{
+ "key": "tg",
+ "name": {
+  "en": "Telangana",
+  "hi": "तेलंगाना",
+  "kn": "ತೆಲಂಗಾಣ"
+ },
+ "art": {
+  "en": "Cheriyal scroll painting",
+  "hi": "चेरियाल स्क्रॉल चित्रकला",
+  "kn": "ಚೆರಿಯಾಲ್ ಸುರುಳಿ ಚಿತ್ರಕಲೆ"
+ },
+ "art_style_prompt": "Cheriyal scroll painting of Telangana: bright red background, flat bold colours, strong black outlines, floral borders, big-eyed smiling village people, weavers, drummers, bullocks, palmyra palms, flower stacks and blue rollers, turmeric yellow, indigo blue, white and green; real, lively and detailed; no text",
+ "legs": "jbtabbatjab",
+ "tiles": [
+  "🎭",
+  "🕌",
+  "🌼",
+  "🛕",
+  "🍚",
+  "☕",
+  "🥻",
+  "🦌",
+  "🐦",
+  "💛",
+  "📿",
+  "🪙"
+ ],
+ "names": {
+  "en": [
+   "Cheriyal mask",
+   "Charminar",
+   "Bathukamma",
+   "Ramappa temple",
+   "Veg biryani",
+   "Irani chai",
+   "Pochampally saree",
+   "Nirmal toy deer",
+   "Indian roller",
+   "Tangedu flowers",
+   "Pearl necklace",
+   "Pembarthi plate"
+  ],
+  "hi": [
+   "चेरियाल मुखौटा",
+   "चारमीनार",
+   "बतुकम्मा",
+   "रामप्पा मंदिर",
+   "सब्ज़ी बिरयानी",
+   "ईरानी चाय",
+   "पोचमपल्ली साड़ी",
+   "निर्मल का हिरण",
+   "नीलकंठ",
+   "तंगेडु के फूल",
+   "मोतियों का हार",
+   "पेंबर्ती थाल"
+  ],
+  "kn": [
+   "ಚೆರಿಯಾಲ್ ಮುಖವಾಡ",
+   "ಚಾರ್‌ಮಿನಾರ್",
+   "ಬತುಕಮ್ಮ",
+   "ರಾಮಪ್ಪ ದೇಗುಲ",
+   "ತರಕಾರಿ ಬಿರಿಯಾನಿ",
+   "ಇರಾನಿ ಚಹಾ",
+   "ಪೋಚಂಪಲ್ಲಿ ಸೀರೆ",
+   "ನಿರ್ಮಲ್ ಜಿಂಕೆ ಆಟಿಕೆ",
+   "ನೀಲಕಂಠ ಹಕ್ಕಿ",
+   "ತಂಗಡಿ ಹೂವು",
+   "ಮುತ್ತಿನ ಹಾರ",
+   "ಪೆಂಬರ್ತಿ ತಟ್ಟೆ"
+  ]
+ },
+ "look": [
+  "Cheriyal scroll",
+  "Mecca Masjid",
+  "Bonam pot",
+  "1,000-Pillar Temple",
+  "Qubooli",
+  "Sulaimani chai",
+  "Gadwal saree",
+  "Nirmal toy fruits",
+  "Kingfisher",
+  "Celosia flowers",
+  "Pearl earrings",
+  "Pembarthi pot"
+ ],
+ "look_hi": [
+  "चेरियाल स्क्रॉल",
+  "मक्का मस्जिद",
+  "बोनम का घड़ा",
+  "हज़ार खंभा मंदिर",
+  "क़ुबूली",
+  "सुलेमानी चाय",
+  "गदवाल साड़ी",
+  "निर्मल के फल",
+  "किलकिला",
+  "मुर्ग़केश के फूल",
+  "मोती के झुमके",
+  "पेंबर्ती कलश"
+ ],
+ "look_kn": [
+  "ಚೆರಿಯಾಲ್ ಸುರುಳಿ ಚಿತ್ರ",
+  "ಮೆಕ್ಕಾ ಮಸೀದಿ",
+  "ಬೋನಂ ಮಡಕೆ",
+  "ಸಾವಿರ ಕಂಬದ ದೇಗುಲ",
+  "ಕುಬೂಲಿ ಅನ್ನ",
+  "ಸುಲೈಮಾನಿ ಚಹಾ",
+  "ಗದ್ವಾಲ್ ಸೀರೆ",
+  "ನಿರ್ಮಲ್ ಹಣ್ಣಿನ ಆಟಿಕೆ",
+  "ಮಿಂಚುಳ್ಳಿ",
+  "ಕೋಳಿಜುಟ್ಟಿನ ಹೂವು",
+  "ಮುತ್ತಿನ ಜುಮುಕಿ",
+  "ಪೆಂಬರ್ತಿ ಬಿಂದಿಗೆ"
+ ],
+ "more": [
+  "Sakinalu",
+  "Sarva pindi",
+  "Double ka meetha",
+  "Qubani ka meetha",
+  "Osmania biscuits",
+  "Jonna rotte",
+  "Ice apple",
+  "Turmeric",
+  "Custard apple",
+  "Perini dancer",
+  "Dappu drum",
+  "Kinnera",
+  "Banjara skirt",
+  "Kakatiya gateway",
+  "Qutb Shahi tomb",
+  "Medak Cathedral",
+  "Musical clock",
+  "Dinosaur skeleton",
+  "Mugger crocodile",
+  "Warangal durrie"
+ ],
+ "more_hi": [
+  "सकिनालु",
+  "सर्व पिंडी",
+  "डबल का मीठा",
+  "ख़ुबानी का मीठा",
+  "उस्मानिया बिस्कुट",
+  "जोन्ना रोट्टे",
+  "ताड़गोला",
+  "हल्दी",
+  "सीताफल",
+  "पेरिणी नर्तक",
+  "डप्पू",
+  "किन्नेरा",
+  "बंजारा घाघरा",
+  "काकतीय तोरण",
+  "क़ुतुब शाही मक़बरा",
+  "मेदक चर्च",
+  "संगीतमय घड़ी",
+  "डायनासोर का कंकाल",
+  "मगरमच्छ",
+  "वारंगल की दरी"
+ ],
+ "more_kn": [
+  "ಸಕಿನಾಲು",
+  "ಸರ್ವ ಪಿಂಡಿ",
+  "ಡಬಲ್ ಕಾ ಮೀಠಾ",
+  "ಖುಬಾನಿ ಕಾ ಮೀಠಾ",
+  "ಉಸ್ಮಾನಿಯಾ ಬಿಸ್ಕತ್ತು",
+  "ಜೋಳದ ರೊಟ್ಟಿ",
+  "ತಾಟಿನಿಂಗು",
+  "ಅರಿಸಿನ",
+  "ಸೀತಾಫಲ",
+  "ಪೇರಿಣಿ ನರ್ತಕ",
+  "ಡಪ್ಪು ತಮಟೆ",
+  "ಕಿನ್ನೇರ",
+  "ಬಂಜಾರ ಲಂಗ",
+  "ಕಾಕತೀಯ ತೋರಣ",
+  "ಕುತುಬ್ ಶಾಹಿ ಗೋರಿ",
+  "ಮೆದಕ್ ಚರ್ಚ್",
+  "ಸಂಗೀತದ ಗಡಿಯಾರ",
+  "ಡೈನೋಸಾರ್ ಅಸ್ಥಿಪಂಜರ",
+  "ಮೊಸಳೆ",
+  "ವಾರಂಗಲ್ ಜಮಖಾನ"
+ ],
+ "story": [
+  {
+   "img": "img/match/tg/story_1.jpg",
+   "en": "Ajji's map glows over teak forests. The train from the north stops at Adilabad, and a jeep takes Diya to a roaring white waterfall. Something blue flashes past. \"A palapitta!\" cries the forest guide. \"Our state bird. Seeing one brings good luck.\" Diya waves at it. Today everything feels lucky.",
+   "hi": "अज्जी का नक्शा सागौन के जंगलों पर चमका। उत्तर से आई रेलगाड़ी आदिलाबाद में रुकती है, और जीप दीया को गरजते सफ़ेद झरने तक ले जाती है। अचानक कुछ नीला चमककर निकल जाता है। \"पालपिट्टा!\" वन गाइड पुकारते हैं। \"हमारा राजकीय पक्षी। इसे देखना शुभ होता है।\" दीया उसे हाथ हिलाती है। आज सब कुछ शुभ लगता है।",
+   "kn": "ಅಜ್ಜಿಯ ನಕ್ಷೆ ತೇಗದ ಕಾಡುಗಳ ಮೇಲೆ ಹೊಳೆಯಿತು. ಉತ್ತರದಿಂದ ಬಂದ ರೈಲು ಅದಿಲಾಬಾದಿನಲ್ಲಿ ನಿಲ್ಲುತ್ತದೆ. ಅಲ್ಲಿಂದ ಜೀಪು ದಿಯಾಳನ್ನು ಭೋರ್ಗರೆಯುವ ಬಿಳಿ ಜಲಪಾತಕ್ಕೆ ಕರೆದೊಯ್ಯುತ್ತದೆ. ಏನೋ ನೀಲಿಯಾಗಿ ಮಿಂಚಿ ಹೋಯಿತು. \"ಪಾಲಪಿಟ್ಟ!\" ಎಂದು ಕೂಗುತ್ತಾರೆ ಕಾಡಿನ ಗೈಡ್. \"ನಮ್ಮ ರಾಜ್ಯ ಪಕ್ಷಿ. ಇದನ್ನು ನೋಡಿದರೆ ಒಳ್ಳೆಯದಾಗುತ್ತದೆ.\" ದಿಯಾ ಅದಕ್ಕೆ ಕೈ ಬೀಸುತ್ತಾಳೆ. ಇವತ್ತೆಲ್ಲ ಒಳ್ಳೆಯದೇ ಆಗುವಂತಿದೆ."
+  },
+  {
+   "img": "img/match/tg/story_2.jpg",
+   "at": 6,
+   "en": "Evening in Pochampally, the village of looms. The weavers have left their threads, for it is Bathukamma time. Grandmothers, mothers and girls stack marigolds and wild flowers into a bright tower. Diya puts the last yellow tangedu on top. Then everyone claps and sings round and round, and the pond fills with little floating lights.",
+   "hi": "करघों के गाँव पोचमपल्ली में शाम हुई। बुनकर धागे छोड़ आई हैं, क्योंकि बतुकम्मा का समय है। दादियाँ, माँएँ और लड़कियाँ गेंदे और जंगली फूलों को सजाकर एक चमकीली मीनार बनाती हैं। दीया सबसे ऊपर आख़िरी पीला तंगेडु रखती है। फिर सब ताली बजाते, गाते, गोल-गोल घूमते हैं, और तालाब तैरते दीयों से भर जाता है।",
+   "kn": "ಮಗ್ಗಗಳ ಊರು ಪೋಚಂಪಲ್ಲಿಯಲ್ಲಿ ಸಂಜೆಯಾಯಿತು. ನೇಕಾರರು ನೂಲು ಬಿಟ್ಟು ಬಂದಿದ್ದಾರೆ, ಯಾಕೆಂದರೆ ಇದು ಬತುಕಮ್ಮ ಹಬ್ಬದ ಹೊತ್ತು. ಅಜ್ಜಿಯರು, ಅಮ್ಮಂದಿರು, ಹುಡುಗಿಯರು ಸೇರಿ ಚೆಂಡು ಹೂವು, ಕಾಡು ಹೂಗಳನ್ನು ಜೋಡಿಸಿ ಬಣ್ಣದ ಗೋಪುರ ಮಾಡುತ್ತಾರೆ. ತುದಿಯಲ್ಲಿ ಕೊನೆಯ ಹಳದಿ ತಂಗಡಿ ಹೂವು ಇಡುವುದು ದಿಯಾ. ಆಮೇಲೆ ಎಲ್ಲರೂ ಚಪ್ಪಾಳೆ ತಟ್ಟಿ ಹಾಡುತ್ತಾ ಸುತ್ತುತ್ತಾರೆ; ಕೆರೆಯ ತುಂಬ ತೇಲುವ ಪುಟ್ಟ ದೀಪಗಳು."
+  },
+  {
+   "img": "img/match/tg/story_3.jpg",
+   "at": 12,
+   "en": "In Cheriyal the scroll painter unrolls a long red cloth full of stories. Tamarind paste and sawdust have dried into a mask, and Diya paints the last thing, the smile. She holds it beside her face. Two smiles, just the same! Ajji's map lights up again, to the south east, along the sea, over dancing fishing boats: Andhra Pradesh.",
+   "hi": "चेरियाल में स्क्रॉल चित्रकार कहानियों से भरा लंबा लाल कपड़ा खोलते हैं। इमली का लेप और लकड़ी का बुरादा सूखकर मुखौटा बन गया है, और दीया आख़िरी चीज़ रँगती है, मुस्कान। वह उसे अपने चेहरे के पास रखती है। दो मुस्कानें, बिल्कुल एक जैसी! अज्जी का नक्शा फिर जगमगाया, दक्षिण-पूर्व में, समुद्र के किनारे, नाचती नावों पर: आंध्र प्रदेश।",
+   "kn": "ಚೆರಿಯಾಲ್‌ನಲ್ಲಿ ಚಿತ್ರಕಾರರು ಕಥೆಗಳು ತುಂಬಿದ ಉದ್ದನೆಯ ಕೆಂಪು ಬಟ್ಟೆಯನ್ನು ಬಿಚ್ಚುತ್ತಾರೆ. ಹುಣಸೆ ಬೀಜದ ಅಂಟು, ಮರದ ಹೊಟ್ಟು ಒಣಗಿ ಮುಖವಾಡವಾಗಿದೆ. ಕೊನೆಯದಾಗಿ ದಿಯಾ ಅದರ ನಗುವನ್ನು ಬಿಡಿಸುತ್ತಾಳೆ. ಅದನ್ನು ತನ್ನ ಮುಖದ ಪಕ್ಕ ಹಿಡಿಯುತ್ತಾಳೆ. ಎರಡೂ ನಗು ಒಂದೇ ಥರ! ಅಜ್ಜಿಯ ನಕ್ಷೆ ಮತ್ತೆ ಬೆಳಗಿತು, ಆಗ್ನೇಯಕ್ಕೆ, ಸಮುದ್ರದ ಅಂಚಿನಲ್ಲಿ, ಕುಣಿಯುವ ಮೀನು ದೋಣಿಗಳ ಮೇಲೆ: ಆಂಧ್ರಪ್ರದೇಶ."
+  }
+ ],
+ "places": [
+  [
+   "💦",
+   "Kuntala Falls",
+   "कुंतला झरना",
+   "ಕುಂತಲ ಜಲಪಾತ",
+   "Kuntala is the highest waterfall in Telangana. The Kadam river jumps down dark rock steps here, in the middle of a thick teak forest.",
+   "कुंतला तेलंगाना का सबसे ऊँचा झरना है। यहाँ कदम नदी सागौन के घने जंगल के बीच काली चट्टानों की सीढ़ियों से नीचे कूदती है।",
+   "ಕುಂತಲ ತೆಲಂಗಾಣದ ಅತಿ ಎತ್ತರದ ಜಲಪಾತ. ದಟ್ಟವಾದ ತೇಗದ ಕಾಡಿನ ನಡುವೆ ಕಡಂ ನದಿ ಕಪ್ಪು ಬಂಡೆಗಳ ಮೆಟ್ಟಿಲಿನಿಂದ ಕೆಳಗೆ ಧುಮುಕುತ್ತದೆ."
+  ],
+  [
+   "🪵",
+   "Nirmal",
+   "निर्मल",
+   "ನಿರ್ಮಲ್",
+   "Artists of Nirmal have carved toys and painted shiny pictures for about 400 years. The toys are made from a light, soft wood called poniki.",
+   "निर्मल के कलाकार लगभग 400 साल से खिलौने तराशते और चमकीले चित्र बनाते आए हैं। खिलौने पोनिकी नाम की हल्की, नरम लकड़ी से बनते हैं।",
+   "ನಿರ್ಮಲ್‌ನ ಕಲಾವಿದರು ಸುಮಾರು 400 ವರ್ಷಗಳಿಂದ ಆಟಿಕೆ ಕೆತ್ತುತ್ತಾ, ಹೊಳೆಯುವ ಚಿತ್ರ ಬಿಡಿಸುತ್ತಾ ಬಂದಿದ್ದಾರೆ. ಪೋನಿಕಿ ಎಂಬ ಹಗುರವಾದ ಮೆದು ಮರದಿಂದ ಆಟಿಕೆ ಮಾಡುತ್ತಾರೆ."
+  ],
+  [
+   "⛪",
+   "Medak Cathedral",
+   "मेदक चर्च",
+   "ಮೆದಕ್ ಚರ್ಚ್",
+   "This grand church took ten years to build and opened in 1924. Building it gave hungry families work and food in a famine. Its bell tower is 53 metres tall.",
+   "यह भव्य चर्च दस साल में बना और 1924 में खुला। अकाल के दिनों में इसके काम से भूखे परिवारों को रोज़गार और खाना मिला। इसका घंटाघर 53 मीटर ऊँचा है।",
+   "ಈ ದೊಡ್ಡ ಚರ್ಚ್ ಕಟ್ಟಲು ಹತ್ತು ವರ್ಷ ಬೇಕಾಯಿತು; 1924ರಲ್ಲಿ ತೆರೆಯಿತು. ಬರಗಾಲದಲ್ಲಿ ಇದರ ಕೆಲಸ ಹಸಿದ ಮನೆಗಳಿಗೆ ದುಡಿಮೆ, ಊಟ ಕೊಟ್ಟಿತು. ಗಂಟೆ ಗೋಪುರ 53 ಮೀಟರ್ ಎತ್ತರ."
+  ],
+  [
+   "👏",
+   "Golconda Fort",
+   "गोलकोंडा क़िला",
+   "ಗೋಲ್ಕೊಂಡ ಕೋಟೆ",
+   "Clap at the gate of Golconda, and someone on the hilltop almost a kilometre away can hear you! Diamonds from nearby mines once made this fort famous across the world.",
+   "गोलकोंडा के दरवाज़े पर ताली बजाओ, तो लगभग एक किलोमीटर दूर पहाड़ी की चोटी पर सुनाई देती है! पास की खदानों के हीरों ने कभी इस क़िले को दुनिया भर में मशहूर किया।",
+   "ಗೋಲ್ಕೊಂಡದ ಬಾಗಿಲಲ್ಲಿ ಚಪ್ಪಾಳೆ ತಟ್ಟಿದರೆ ಸುಮಾರು ಒಂದು ಕಿಲೋಮೀಟರ್ ದೂರದ ಬೆಟ್ಟದ ತುದಿಯಲ್ಲಿ ಕೇಳಿಸುತ್ತದೆ! ಹತ್ತಿರದ ಗಣಿಗಳ ವಜ್ರಗಳಿಂದ ಈ ಕೋಟೆ ಜಗತ್ತಿಗೇ ಹೆಸರಾಗಿತ್ತು."
+  ],
+  [
+   "🕌",
+   "Charminar",
+   "चारमीनार",
+   "ಚಾರ್‌ಮಿನಾರ್",
+   "Muhammad Quli Qutb Shah built Charminar in 1591, when Hyderabad was a new city. Its name means four minarets. Inside, 149 winding steps climb to the top.",
+   "मुहम्मद क़ुली क़ुतुब शाह ने 1591 में चारमीनार बनवाया, जब हैदराबाद नया शहर था। नाम का मतलब है चार मीनारें। अंदर 149 घुमावदार सीढ़ियाँ ऊपर तक जाती हैं।",
+   "ಮುಹಮ್ಮದ್ ಕುಲಿ ಕುತುಬ್ ಷಾ 1591ರಲ್ಲಿ ಚಾರ್‌ಮಿನಾರ್ ಕಟ್ಟಿಸಿದರು; ಆಗ ಹೈದರಾಬಾದ್ ಹೊಸ ನಗರ. ಚಾರ್ ಅಂದರೆ ನಾಲ್ಕು. ಒಳಗೆ 149 ಸುತ್ತುಮೆಟ್ಟಿಲುಗಳು ಮೇಲಕ್ಕೆ ಹೋಗುತ್ತವೆ."
+  ],
+  [
+   "🌊",
+   "Nagarjuna Sagar",
+   "नागार्जुन सागर",
+   "ನಾಗಾರ್ಜುನ ಸಾಗರ",
+   "This stone dam holds back the Krishna river and is about 124 metres high. Long ago a famous Buddhist centre stood in the valley, and its treasures are kept on an island in the lake.",
+   "पत्थर का यह बाँध कृष्णा नदी को रोकता है और लगभग 124 मीटर ऊँचा है। बहुत पहले इस घाटी में एक मशहूर बौद्ध केंद्र था, जिसकी धरोहरें झील के एक टापू पर रखी हैं।",
+   "ಈ ಕಲ್ಲಿನ ಅಣೆಕಟ್ಟು ಕೃಷ್ಣಾ ನದಿಗೆ ಅಡ್ಡ ಕಟ್ಟಿದ್ದು; ಎತ್ತರ ಸುಮಾರು 124 ಮೀಟರ್. ಹಿಂದೆ ಈ ಕಣಿವೆಯಲ್ಲಿ ಹೆಸರಾಂತ ಬೌದ್ಧ ಕೇಂದ್ರವಿತ್ತು. ಅಲ್ಲಿನ ಅಮೂಲ್ಯ ವಸ್ತುಗಳನ್ನು ಜಲಾಶಯದ ದ್ವೀಪವೊಂದರಲ್ಲಿ ಇಟ್ಟಿದ್ದಾರೆ."
+  ],
+  [
+   "🧶",
+   "Pochampally",
+   "पोचमपल्ली",
+   "ಪೋಚಂಪಲ್ಲಿ",
+   "In Pochampally threads are tied and dyed before they are woven, so patterns seem to float. In 2021 the United Nations tourism body named it one of the best tourism villages in the world.",
+   "पोचमपल्ली में बुनने से पहले ही धागों को बाँधकर रँगते हैं, इसलिए नमूने तैरते-से लगते हैं। 2021 में संयुक्त राष्ट्र की पर्यटन संस्था ने इसे दुनिया के सबसे अच्छे पर्यटन गाँवों में चुना।",
+   "ಪೋಚಂಪಲ್ಲಿಯಲ್ಲಿ ನೇಯುವ ಮೊದಲೇ ನೂಲಿಗೆ ಗಂಟು ಕಟ್ಟಿ ಬಣ್ಣ ಹಾಕುತ್ತಾರೆ; ಹಾಗಾಗಿ ವಿನ್ಯಾಸ ತೇಲುವಂತೆ ಕಾಣುತ್ತದೆ. 2021ರಲ್ಲಿ ವಿಶ್ವಸಂಸ್ಥೆಯ ಪ್ರವಾಸೋದ್ಯಮ ಸಂಸ್ಥೆ ಇದನ್ನು ಜಗತ್ತಿನ ಅತ್ಯುತ್ತಮ ಪ್ರವಾಸಿ ಹಳ್ಳಿಗಳಲ್ಲಿ ಒಂದೆಂದು ಆರಿಸಿತು."
+  ],
+  [
+   "🥚",
+   "Bhongir Fort",
+   "भोंगीर क़िला",
+   "ಭೋಂಗೀರ್ ಕೋಟೆ",
+   "This fort sits on one huge, smooth rock shaped like an egg. A Chalukya king, Vikramaditya the Sixth, built it in the 11th century. Steps cut in the rock lead up.",
+   "यह क़िला अंडे जैसी एक विशाल, चिकनी चट्टान पर बैठा है। चालुक्य राजा विक्रमादित्य षष्ठ ने इसे 11वीं सदी में बनवाया। चट्टान में कटी सीढ़ियाँ ऊपर ले जाती हैं।",
+   "ಮೊಟ್ಟೆಯಾಕಾರದ ಒಂದೇ ದೊಡ್ಡ ನುಣುಪು ಬಂಡೆಯ ಮೇಲೆ ಈ ಕೋಟೆ ಇದೆ. ಚಾಲುಕ್ಯ ರಾಜ ಆರನೇ ವಿಕ್ರಮಾದಿತ್ಯ 11ನೇ ಶತಮಾನದಲ್ಲಿ ಕಟ್ಟಿಸಿದರು. ಬಂಡೆಯಲ್ಲೇ ಕೊರೆದ ಮೆಟ್ಟಿಲುಗಳಿವೆ."
+  ],
+  [
+   "🏰",
+   "Warangal Fort",
+   "वारंगल क़िला",
+   "ವಾರಂಗಲ್ ಕೋಟೆ",
+   "Warangal was the capital of the Kakatiya kings. Three rings of walls guarded it, and four carved stone gateways still stand like giant picture frames.",
+   "वारंगल काकतीय राजाओं की राजधानी था। तीन गोल दीवारें इसकी रक्षा करती थीं, और चार नक्काशीदार पत्थर के तोरण आज भी बड़े तस्वीर-चौखटों जैसे खड़े हैं।",
+   "ವಾರಂಗಲ್ ಕಾಕತೀಯ ರಾಜರ ರಾಜಧಾನಿಯಾಗಿತ್ತು. ಮೂರು ಸುತ್ತಿನ ಗೋಡೆಗಳು ಕಾವಲಿಗಿದ್ದವು. ಕೆತ್ತನೆಯ ನಾಲ್ಕು ಕಲ್ಲಿನ ತೋರಣಗಳು ಇಂದಿಗೂ ದೊಡ್ಡ ಚಿತ್ರದ ಚೌಕಟ್ಟಿನಂತೆ ನಿಂತಿವೆ."
+  ],
+  [
+   "🌉",
+   "Laknavaram Lake",
+   "लकनावरम झील",
+   "ಲಕ್ನವರಂ ಕೆರೆ",
+   "The Kakatiya kings made this forest lake in the 13th century to water the fields. About 13 green islands float in it, and hanging bridges sway between some of them.",
+   "काकतीय राजाओं ने खेतों को पानी देने के लिए 13वीं सदी में यह जंगल की झील बनवाई। इसमें लगभग 13 हरे टापू हैं, और कुछ के बीच झूलते पुल हैं।",
+   "ಹೊಲಗಳಿಗೆ ನೀರುಣಿಸಲು ಕಾಕತೀಯ ರಾಜರು 13ನೇ ಶತಮಾನದಲ್ಲಿ ಕಾಡಿನ ನಡುವೆ ಈ ಕೆರೆ ಕಟ್ಟಿಸಿದರು. ಇದರಲ್ಲಿ ಸುಮಾರು 13 ಹಸಿರು ದ್ವೀಪಗಳಿವೆ; ಕೆಲವಕ್ಕೆ ತೂಗು ಸೇತುವೆಗಳಿವೆ."
+  ],
+  [
+   "🛕",
+   "Ramappa Temple",
+   "रामप्पा मंदिर",
+   "ರಾಮಪ್ಪ ದೇಗುಲ",
+   "Work on this temple began in 1213 and took about 40 years. The bricks of its tower are so light that they float on water! It became a World Heritage Site in 2021.",
+   "इस मंदिर का काम 1213 में शुरू हुआ और लगभग 40 साल चला। इसके शिखर की ईंटें इतनी हल्की हैं कि पानी पर तैरती हैं! 2021 में यह विश्व धरोहर बना।",
+   "ಈ ದೇಗುಲದ ಕೆಲಸ 1213ರಲ್ಲಿ ಶುರುವಾಗಿ ಸುಮಾರು 40 ವರ್ಷ ನಡೆಯಿತು. ಗೋಪುರದ ಇಟ್ಟಿಗೆ ಎಷ್ಟು ಹಗುರ ಅಂದರೆ ನೀರಿನ ಮೇಲೆ ತೇಲುತ್ತದೆ! 2021ರಲ್ಲಿ ವಿಶ್ವ ಪರಂಪರೆಯ ತಾಣವಾಯಿತು."
+  ],
+  [
+   "🎭",
+   "Cheriyal · Scrolls",
+   "चेरियाल · स्क्रॉल",
+   "ಚೆರಿಯಾಲ್ · ಸುರುಳಿ ಚಿತ್ರ",
+   "Before cinema came, storytellers walked from village to village with Cheriyal scrolls more than 12 metres long, and sang as they showed picture after picture.",
+   "सिनेमा से पहले कथा सुनाने वाले 12 मीटर से भी लंबे चेरियाल स्क्रॉल लेकर गाँव-गाँव जाते थे, और एक-एक चित्र दिखाकर गाते थे।",
+   "ಸಿನಿಮಾ ಬರುವ ಮೊದಲು, ಕಥೆ ಹೇಳುವವರು 12 ಮೀಟರಿಗೂ ಉದ್ದದ ಚೆರಿಯಾಲ್ ಸುರುಳಿ ಹಿಡಿದು ಹಳ್ಳಿಯಿಂದ ಹಳ್ಳಿಗೆ ಹೋಗುತ್ತಿದ್ದರು; ಒಂದೊಂದೇ ಚಿತ್ರ ತೋರಿಸುತ್ತಾ ಹಾಡುತ್ತಿದ್ದರು."
+  ]
+ ],
+ "ploc": [
+  [
+   19.285,
+   78.503
+  ],
+  [
+   19.096,
+   78.344
+  ],
+  [
+   18.0536,
+   78.2672
+  ],
+  [
+   17.3833,
+   78.4011
+  ],
+  [
+   17.3616,
+   78.4747
+  ],
+  [
+   16.5756,
+   79.3117
+  ],
+  [
+   17.345,
+   78.815
+  ],
+  [
+   17.5157,
+   78.8927
+  ],
+  [
+   17.9558,
+   79.6144
+  ],
+  [
+   18.1504,
+   80.0696
+  ],
+  [
+   18.2592,
+   79.9433
+  ],
+  [
+   17.923,
+   78.972
+  ]
+ ],
+ "xtra": [
+  {
+   "ty": 100,
+   "la": 17.3713,
+   "lo": 78.4804,
+   "n": [
+    "Salar Jung Museum",
+    "सालार जंग संग्रहालय",
+    "ಸಾಲಾರ್ ಜಂಗ್ ಸಂಗ್ರಹಾಲಯ"
+   ],
+   "f": [
+    "This museum opened in 1951 and holds thousands of treasures, most of them collected by one man, Salar Jung the Third. Crowds gather each hour to watch its musical clock.",
+    "1951 में खुले इस संग्रहालय में हज़ारों अनमोल चीज़ें हैं, जिनमें से ज़्यादातर सालार जंग तृतीय ने अकेले जमा कीं। हर घंटे लोग इसकी संगीतमय घड़ी देखने जुटते हैं।",
+    "1951ರಲ್ಲಿ ತೆರೆದ ಈ ವಸ್ತುಸಂಗ್ರಹಾಲಯದಲ್ಲಿ ಸಾವಿರಾರು ಅಪರೂಪದ ವಸ್ತುಗಳಿವೆ. ಹೆಚ್ಚಿನವನ್ನು ಒಬ್ಬರೇ, ಮೂರನೇ ಸಾಲಾರ್ ಜಂಗ್, ಕೂಡಿಟ್ಟರು. ಗಂಟೆಗೊಮ್ಮೆ ಸಂಗೀತದ ಗಡಿಯಾರ ನೋಡಲು ಜನ ಸೇರುತ್ತಾರೆ."
+   ]
+  },
+  {
+   "ty": 101,
+   "la": 16.235,
+   "lo": 77.795,
+   "n": [
+    "Gadwal Fort",
+    "गदवाल क़िला",
+    "ಗದ್ವಾಲ್ ಕೋಟೆ"
+   ],
+   "f": [
+    "High, thick walls of earth and stone stand round the old fort of Gadwal, between the Krishna and Tungabhadra rivers. The town outside is known for its sarees.",
+    "कृष्णा और तुंगभद्रा नदियों के बीच गदवाल के पुराने क़िले के चारों ओर मिट्टी और पत्थर की ऊँची, मोटी दीवारें हैं। बाहर का शहर अपनी साड़ियों के लिए जाना जाता है।",
+    "ಕೃಷ್ಣಾ, ತುಂಗಭದ್ರಾ ನದಿಗಳ ನಡುವಿನ ಗದ್ವಾಲ್ ಕೋಟೆಯ ಸುತ್ತ ಮಣ್ಣು, ಕಲ್ಲಿನ ಎತ್ತರದ ದಪ್ಪ ಗೋಡೆಗಳಿವೆ. ಊರು ಸೀರೆಗಳಿಗೆ ಹೆಸರುವಾಸಿ."
+   ]
+  },
+  {
+   "ty": 102,
+   "la": 15.8778,
+   "lo": 78.1348,
+   "n": [
+    "Alampur temples",
+    "आलमपुर मंदिर",
+    "ಆಲಂಪುರದ ದೇಗುಲಗಳು"
+   ],
+   "f": [
+    "Nine old temples stand together by the Tungabhadra. The Chalukya kings of Badami, in Karnataka, built them between the 7th and 9th centuries.",
+    "तुंगभद्रा के किनारे नौ पुराने मंदिर साथ-साथ खड़े हैं। कर्नाटक के बादामी के चालुक्य राजाओं ने इन्हें 7वीं से 9वीं सदी के बीच बनवाया।",
+    "ತುಂಗಭದ್ರೆಯ ದಡದಲ್ಲಿ ಒಂಬತ್ತು ಹಳೆಯ ದೇಗುಲಗಳು ಒಟ್ಟಿಗೇ ಇವೆ. ನಮ್ಮ ಕರ್ನಾಟಕದ ಬಾದಾಮಿ ಚಾಲುಕ್ಯರು 7ರಿಂದ 9ನೇ ಶತಮಾನದ ನಡುವೆ ಇವನ್ನು ಕಟ್ಟಿಸಿದರು."
+   ]
+  },
+  {
+   "ty": 103,
+   "la": 17.69,
+   "lo": 79.21,
+   "n": [
+    "Pembarthi",
+    "पेंबर्ती",
+    "ಪೆಂಬರ್ತಿ"
+   ],
+   "f": [
+    "Tap, tap, tap! In Pembarthi village, artists beat flat brass sheets into plates, pots and temple towers, as their families did in Kakatiya times.",
+    "टक, टक, टक! पेंबर्ती गाँव में कलाकार पीतल की चादर को पीटकर थाल, कलश और मंदिर के शिखर बनाते हैं, जैसे उनके परिवार काकतीय ज़माने में बनाते थे।",
+    "ಟಕ್, ಟಕ್, ಟಕ್! ಪೆಂಬರ್ತಿ ಹಳ್ಳಿಯ ಕಲಾವಿದರು ಹಿತ್ತಾಳೆ ತಗಡನ್ನು ಬಡಿದು ತಟ್ಟೆ, ಬಿಂದಿಗೆ, ದೇಗುಲದ ಕಳಸ ಮಾಡುತ್ತಾರೆ; ಕಾಕತೀಯರ ಕಾಲದಿಂದಲೂ ಇದೇ ಅವರ ಕಸುಬು."
+   ]
+  },
+  {
+   "ty": 104,
+   "la": 16.38,
+   "lo": 78.82,
+   "n": [
+    "Amrabad Forest",
+    "अमराबाद जंगल",
+    "ಅಮ್ರಾಬಾದ್ ಕಾಡು"
+   ],
+   "f": [
+    "Tigers, sloth bears and spotted deer live in the dry Nallamala hills of Amrabad. Far below, the Krishna river bends through a deep valley.",
+    "अमराबाद की सूखी नल्लमला पहाड़ियों में बाघ, भालू और चीतल रहते हैं। बहुत नीचे गहरी घाटी में कृष्णा नदी मुड़ती हुई बहती है।",
+    "ಅಮ್ರಾಬಾದ್‌ನ ಒಣ ನಲ್ಲಮಲ ಬೆಟ್ಟಗಳಲ್ಲಿ ಹುಲಿ, ಕರಡಿ, ಚುಕ್ಕೆ ಜಿಂಕೆಗಳಿವೆ. ಬಹಳ ಕೆಳಗೆ ಆಳವಾದ ಕಣಿವೆಯಲ್ಲಿ ಕೃಷ್ಣಾ ನದಿ ಬಳುಕುತ್ತಾ ಹರಿಯುತ್ತದೆ."
+   ]
+  },
+  {
+   "ty": 105,
+   "la": 17.4239,
+   "lo": 78.4738,
+   "n": [
+    "Hussain Sagar",
+    "हुसैन सागर",
+    "ಹುಸೇನ್ ಸಾಗರ"
+   ],
+   "f": [
+    "This big lake was made in the 16th century. Hyderabad lies on one side and Secunderabad on the other, and sailing boats race on it.",
+    "यह बड़ी झील 16वीं सदी में बनाई गई। इसके एक ओर हैदराबाद है और दूसरी ओर सिकंदराबाद, और इस पर पाल वाली नावों की दौड़ होती है।",
+    "ಈ ದೊಡ್ಡ ಕೆರೆಯನ್ನು 16ನೇ ಶತಮಾನದಲ್ಲಿ ಮಾಡಿದರು. ಒಂದು ಕಡೆ ಹೈದರಾಬಾದ್, ಇನ್ನೊಂದು ಕಡೆ ಸಿಕಂದರಾಬಾದ್. ಇಲ್ಲಿ ಹಾಯಿ ದೋಣಿಗಳ ಓಟ ನಡೆಯುತ್ತದೆ."
+   ]
+  }
+ ],
+ "visit": "https://telanganatourism.gov.in",
+ "spec": [
+  [
+   0,
+   17.923,
+   78.972
+  ],
+  [
+   1,
+   17.3616,
+   78.4747
+  ],
+  [
+   2,
+   18.0,
+   79.56
+  ],
+  [
+   3,
+   18.2592,
+   79.9433
+  ],
+  [
+   4,
+   17.365,
+   78.48
+  ],
+  [
+   5,
+   17.363,
+   78.473
+  ],
+  [
+   6,
+   17.345,
+   78.815
+  ],
+  [
+   7,
+   19.096,
+   78.344
+  ],
+  [
+   8,
+   19.2,
+   79.0
+  ],
+  [
+   9,
+   18.7,
+   78.1
+  ],
+  [
+   10,
+   17.361,
+   78.472
+  ],
+  [
+   11,
+   17.69,
+   79.21
+  ]
+ ],
+ "peek": {
+  "en": "Bricks that float on water, a tower made of flowers, and stories painted on a scroll as long as a bus",
+  "hi": "पानी पर तैरती ईंटें, फूलों की मीनार, और बस जितने लंबे कपड़े पर बनी कहानियाँ",
+  "kn": "ನೀರಿನ ಮೇಲೆ ತೇಲುವ ಇಟ್ಟಿಗೆ, ಹೂವಿನ ಗೋಪುರ, ಬಸ್ಸಿನಷ್ಟು ಉದ್ದದ ಬಟ್ಟೆಯ ಮೇಲೆ ಬಿಡಿಸಿದ ಕಥೆಗಳು"
+ },
+ "mapcol": "#a3182f",
+ "landc": [
+  "#fbe9d2",
+  "#e8c48f"
+ ],
+ "rland": [
+  "#9ed7ee",
+  "#fff4dc",
+  "#b0a05a",
+  "#7c8f3c",
+  "palm"
+ ],
+ "colpal": [
+  "#c8102e",
+  "#f4b81c",
+  "#1f4e9c",
+  "#ffffff",
+  "#2e7d4f",
+  "#e8782a",
+  "#222",
+  "#8d5a3b",
+  "#34a7c1",
+  "#e88fb1",
+  "#f6e3b4",
+  "#7a4fb0"
+ ],
+ "ground": {
+  "g": [
+   "#4f7d35",
+   "#8fae4e",
+   "#cbd582"
+  ],
+  "soil": "#b0522d",
+  "f": [
+   "#dfc04e",
+   "#8fbf55",
+   "#f2f0e4",
+   "#d98e3a"
+  ],
+  "trees": "palm broad khejri",
+  "hill": "#a58a68",
+  "wall": [
+   "#fff1d6",
+   "#8fc3dc",
+   "#f0b77a"
+  ],
+  "roof": [
+   "#b5472f",
+   "#8b5e3c"
+  ],
+  "kind": "plain"
+ },
+ "fact": [
+  [
+   "Cheriyal masks are shaped from coconut shell or wood with sawdust and tamarind paste, then painted with big bright eyes.",
+   "चेरियाल मुखौटे नारियल के खोल या लकड़ी पर बुरादे और इमली के लेप से बनते हैं, फिर उन पर बड़ी चमकीली आँखें रँगी जाती हैं।",
+   "ತೆಂಗಿನ ಚಿಪ್ಪು ಇಲ್ಲವೇ ಮರದ ಮೇಲೆ ಮರದ ಹೊಟ್ಟು, ಹುಣಸೆ ಅಂಟು ಮೆತ್ತಿ ಚೆರಿಯಾಲ್ ಮುಖವಾಡ ಮಾಡುತ್ತಾರೆ; ಆಮೇಲೆ ದೊಡ್ಡ ಹೊಳೆಯುವ ಕಣ್ಣು ಬಿಡಿಸುತ್ತಾರೆ."
+  ],
+  [
+   "Charminar has four arches facing four roads. Clocks were added to it in 1889, and a small mosque sits on the top floor.",
+   "चारमीनार की चार मेहराबें चार सड़कों की ओर खुलती हैं। 1889 में इस पर घड़ियाँ लगीं, और सबसे ऊपर एक छोटी मस्जिद है।",
+   "ಚಾರ್‌ಮಿನಾರಿನ ನಾಲ್ಕು ಕಮಾನುಗಳು ನಾಲ್ಕು ರಸ್ತೆಗಳಿಗೆ ಮುಖ ಮಾಡಿವೆ. 1889ರಲ್ಲಿ ಗಡಿಯಾರಗಳನ್ನು ಹಾಕಿದರು. ಎಲ್ಲಕ್ಕಿಂತ ಮೇಲೆ ಪುಟ್ಟ ಮಸೀದಿ ಇದೆ."
+  ],
+  [
+   "For nine autumn days, women stack wild flowers in rings, sing around them, and float the tower away on a lake.",
+   "शरद के नौ दिन महिलाएँ जंगली फूलों को गोल परतों में सजाती हैं, चारों ओर गाती हैं, और फिर इसे तालाब में बहा देती हैं।",
+   "ದಸರಾ ಸಮಯದ ಒಂಬತ್ತು ದಿನ ಹೆಂಗಸರು ಕಾಡು ಹೂಗಳನ್ನು ಸುತ್ತುಸುತ್ತಾಗಿ ಜೋಡಿಸಿ, ಅದರ ಸುತ್ತ ಹಾಡಿ, ಕೊನೆಗೆ ಕೆರೆಯಲ್ಲಿ ತೇಲಿಬಿಡುತ್ತಾರೆ."
+  ],
+  [
+   "People say this temple carries the name of its chief sculptor, Ramappa. Its foundation is a bed of sand that softens earthquakes.",
+   "लोग कहते हैं कि इस मंदिर का नाम इसके मुख्य शिल्पी रामप्पा पर है। इसकी नींव रेत की है, जो भूकंप के झटके सह लेती है।",
+   "ಈ ದೇಗುಲಕ್ಕೆ ಮುಖ್ಯ ಶಿಲ್ಪಿ ರಾಮಪ್ಪನವರ ಹೆಸರೇ ಬಂತೆಂದು ಜನ ಹೇಳುತ್ತಾರೆ. ಅಡಿಪಾಯದ ಮರಳು ಭೂಕಂಪದ ಪೆಟ್ಟನ್ನು ತಡೆಯುತ್ತದೆ."
+  ],
+  [
+   "Rice, vegetables, saffron and fried onions are sealed in a pot and cooked on a low flame. Lift the lid and breathe in!",
+   "चावल, सब्ज़ियाँ, केसर और तले प्याज़ को बंद हाँडी में धीमी आँच पर पकाते हैं। ढक्कन उठाओ और ख़ुशबू लो!",
+   "ಅಕ್ಕಿ, ತರಕಾರಿ, ಕೇಸರಿ, ಕರಿದ ಈರುಳ್ಳಿಯನ್ನು ಪಾತ್ರೆಯಲ್ಲಿ ಮುಚ್ಚಿ ಸಣ್ಣ ಉರಿಯಲ್ಲಿ ಬೇಯಿಸುತ್ತಾರೆ. ಮುಚ್ಚಳ ತೆಗೆದರೆ ಆಹಾ, ಏನು ಘಮ!"
+  ],
+  [
+   "Families from Iran opened tea shops in Hyderabad. The tea brews for a long time and meets thick, creamy milk.",
+   "ईरान से आए परिवारों ने हैदराबाद में चाय की दुकानें खोलीं। चाय देर तक पकती है और गाढ़े, मलाईदार दूध से मिलती है।",
+   "ಇರಾನಿನಿಂದ ಬಂದ ಕುಟುಂಬಗಳು ಹೈದರಾಬಾದಿನಲ್ಲಿ ಚಹಾ ಅಂಗಡಿ ತೆರೆದವು. ಬಹಳ ಹೊತ್ತು ಕುದಿಸಿದ ಚಹಾಕ್ಕೆ ಗಟ್ಟಿ ಕೆನೆ ಹಾಲು ಸೇರಿಸುತ್ತಾರೆ."
+  ],
+  [
+   "Pochampally ikat begins with knots. Each thread is tied, dipped in colour and untied, and only then goes on the loom.",
+   "पोचमपल्ली इकत गाँठों से शुरू होता है। धागे बाँधे, रँगे और खोले जाते हैं, तभी करघे पर चढ़ते हैं।",
+   "ಪೋಚಂಪಲ್ಲಿ ಇಕತ್ ಶುರುವಾಗುವುದು ಗಂಟಿನಿಂದ. ನೂಲನ್ನು ಕಟ್ಟಿ, ಬಣ್ಣದಲ್ಲಿ ಅದ್ದಿ, ಗಂಟು ಬಿಚ್ಚಿದ ಮೇಲೆಯೇ ಮಗ್ಗಕ್ಕೆ ಏರಿಸುತ್ತಾರೆ."
+  ],
+  [
+   "Toy makers of Nirmal look closely at real animals, so their deer seem ready to run.",
+   "निर्मल के खिलौना कारीगर असली जानवरों को ग़ौर से देखते हैं, इसलिए उनके हिरण दौड़ने को तैयार लगते हैं।",
+   "ನಿರ್ಮಲ್‌ನ ಆಟಿಕೆ ಕಲಾವಿದರು ನಿಜವಾದ ಪ್ರಾಣಿಗಳನ್ನು ಗಮನವಿಟ್ಟು ನೋಡುತ್ತಾರೆ; ಹಾಗಾಗಿ ಅವರ ಜಿಂಕೆ ಇನ್ನೇನು ಓಡುವಂತೆ ಕಾಣುತ್ತದೆ."
+  ],
+  [
+   "The palapitta looks brown when it sits. When it flies, its wings flash every blue you can think of!",
+   "पालपिट्टा बैठा हो तो भूरा दिखता है। उड़ते ही उसके पंखों में हर तरह का नीला चमक उठता है!",
+   "ಪಾಲಪಿಟ್ಟ ಕುಳಿತಾಗ ಕಂದು ಬಣ್ಣ. ಹಾರಿದೊಡನೆ ರೆಕ್ಕೆಯಲ್ಲಿ ಎಲ್ಲ ಬಗೆಯ ನೀಲಿ ಮಿಂಚುತ್ತದೆ!"
+  ],
+  [
+   "Tangedu is the state flower. Without its golden bunches, no Bathukamma is complete.",
+   "तंगेडु राजकीय फूल है। इसके सुनहरे गुच्छों के बिना कोई बतुकम्मा पूरी नहीं होती।",
+   "ತಂಗಡಿ ರಾಜ್ಯದ ಅಧಿಕೃತ ಹೂವು. ಇದರ ಹೊಂಬಣ್ಣದ ಗೊಂಚಲಿಲ್ಲದೆ ಬತುಕಮ್ಮ ಪೂರ್ಣವಾಗುವುದಿಲ್ಲ."
+  ],
+  [
+   "Hyderabad is called the City of Pearls, though the sea is far away. The Nizams loved pearls, so the best threaders lived here.",
+   "समुद्र से दूर होकर भी हैदराबाद को मोतियों का शहर कहते हैं। निज़ामों को मोती पसंद थे, इसलिए सबसे अच्छे पिरोने वाले यहीं बसे।",
+   "ಸಮುದ್ರ ದೂರವಿದ್ದರೂ ಹೈದರಾಬಾದನ್ನು ಮುತ್ತಿನ ನಗರ ಎನ್ನುತ್ತಾರೆ. ನಿಜಾಮರಿಗೆ ಮುತ್ತು ಇಷ್ಟ; ಹಾಗಾಗಿ ಮುತ್ತು ಪೋಣಿಸುವ ಜಾಣರು ಇಲ್ಲೇ ನೆಲೆಸಿದರು."
+  ],
+  [
+   "A Pembarthi plate starts as a plain brass sheet. Hundreds of small taps raise the flowers and swans.",
+   "पेंबर्ती थाल पीतल की सादी चादर से शुरू होता है। सैकड़ों छोटी चोटों से फूल और हंस उभरते हैं।",
+   "ಪೆಂಬರ್ತಿ ತಟ್ಟೆ ಮೊದಲು ಬರೀ ಹಿತ್ತಾಳೆ ತಗಡು. ನೂರಾರು ಸಣ್ಣ ಪೆಟ್ಟುಗಳಿಂದ ಹೂವು, ಹಂಸಗಳು ಉಬ್ಬಿ ಬರುತ್ತವೆ."
+  ],
+  [
+   "A long Cheriyal scroll holds about 50 pictures. It is like a comic book you read by unrolling.",
+   "लंबे चेरियाल स्क्रॉल में लगभग 50 चित्र होते हैं। यह खोलकर पढ़ी जाने वाली कॉमिक जैसा है।",
+   "ಉದ್ದನೆಯ ಚೆರಿಯಾಲ್ ಸುರುಳಿಯಲ್ಲಿ ಸುಮಾರು 50 ಚಿತ್ರಗಳಿರುತ್ತವೆ. ಬಿಚ್ಚುತ್ತಾ ಓದುವ ಚಿತ್ರಕಥೆ ಪುಸ್ತಕ ಇದ್ದಂತೆ."
+  ],
+  [
+   "Mecca Masjid, beside Charminar, is one of India's big old mosques. Thousands of people can pray here together.",
+   "चारमीनार के पास की मक्का मस्जिद भारत की बड़ी पुरानी मस्जिदों में है। यहाँ हज़ारों लोग साथ नमाज़ पढ़ सकते हैं।",
+   "ಚಾರ್‌ಮಿನಾರ್ ಪಕ್ಕದ ಮೆಕ್ಕಾ ಮಸೀದಿ ಭಾರತದ ದೊಡ್ಡ ಹಳೆಯ ಮಸೀದಿಗಳಲ್ಲಿ ಒಂದು. ಇಲ್ಲಿ ಸಾವಿರಾರು ಜನ ಒಟ್ಟಿಗೆ ನಮಾಜ್ ಮಾಡಬಹುದು."
+  ],
+  [
+   "In the rainy Bonalu festival, women carry a decorated pot of cooked rice on the head, with a small lamp on top.",
+   "बरसात के बोनालु त्योहार में महिलाएँ सिर पर पके चावल का सजा हुआ घड़ा लेकर चलती हैं, जिस पर एक छोटा दीया जलता है।",
+   "ಮಳೆಗಾಲದ ಬೋನಾಲು ಹಬ್ಬದಲ್ಲಿ ಹೆಂಗಸರು ಅನ್ನ ತುಂಬಿದ ಅಲಂಕಾರದ ಮಡಕೆಯನ್ನು ತಲೆಯ ಮೇಲೆ ಹೊತ್ತು ನಡೆಯುತ್ತಾರೆ; ಮೇಲೆ ಪುಟ್ಟ ದೀಪ."
+  ],
+  [
+   "The Kakatiyas built this temple at Warangal in the 12th century. Its stone pillars are polished smooth as glass.",
+   "काकतीय राजाओं ने 12वीं सदी में वारंगल में यह मंदिर बनवाया। इसके पत्थर के खंभे काँच जैसे चिकने हैं।",
+   "ಕಾಕತೀಯರು 12ನೇ ಶತಮಾನದಲ್ಲಿ ವಾರಂಗಲ್‌ನಲ್ಲಿ ಈ ದೇಗುಲ ಕಟ್ಟಿಸಿದರು. ಇದರ ಕಲ್ಲಿನ ಕಂಬಗಳು ಗಾಜಿನಂತೆ ನುಣುಪು."
+  ],
+  [
+   "Qubooli is rice layered with chana dal, mint and fried onions. It is an old favourite of Hyderabad homes.",
+   "क़ुबूली में चावल के साथ चना दाल, पुदीना और तले प्याज़ की परतें होती हैं। यह हैदराबादी घरों का पुराना पसंदीदा खाना है।",
+   "ಕುಬೂಲಿ ಅಂದರೆ ಅನ್ನ, ಕಡಲೆಬೇಳೆ, ಪುದೀನ, ಕರಿದ ಈರುಳ್ಳಿಯ ಪದರಗಳು. ಹೈದರಾಬಾದಿನ ಮನೆಗಳ ಹಳೆಯ ಇಷ್ಟದ ಅಡುಗೆ."
+  ],
+  [
+   "Sulaimani is clear black tea with lemon and a little sweetness, often served after a big meal.",
+   "सुलेमानी बिना दूध की साफ़ चाय है, नींबू और हल्की मिठास वाली, जो अक्सर भारी खाने के बाद मिलती है।",
+   "ಸುಲೈಮಾನಿ ಅಂದರೆ ಹಾಲಿಲ್ಲದ ತಿಳಿ ಚಹಾ; ನಿಂಬೆ, ಸ್ವಲ್ಪ ಸಿಹಿ. ಹೊಟ್ಟೆ ತುಂಬ ಊಟ ಮಾಡಿದ ಮೇಲೆ ಕುಡಿಯುತ್ತಾರೆ."
+  ],
+  [
+   "A Gadwal saree has a cotton body and a silk border. It folds so small that, they say, it fits in a matchbox.",
+   "गदवाल साड़ी का बदन सूती और किनारा रेशमी होता है। कहते हैं, तह करो तो माचिस की डिब्बी में समा जाए।",
+   "ಗದ್ವಾಲ್ ಸೀರೆಯ ಒಡಲು ಹತ್ತಿ, ಅಂಚು ರೇಷ್ಮೆ. ಮಡಿಸಿದರೆ ಬೆಂಕಿಪೊಟ್ಟಣದಲ್ಲೂ ಹಿಡಿಸುತ್ತದೆ ಎಂದು ಹೇಳುತ್ತಾರೆ."
+  ],
+  [
+   "Nirmal's wooden fruits look so real that a guest may try to take a bite!",
+   "निर्मल के लकड़ी के फल इतने असली लगते हैं कि मेहमान काटकर खाने लगें!",
+   "ನಿರ್ಮಲ್‌ನ ಮರದ ಹಣ್ಣುಗಳು ಎಷ್ಟು ನಿಜ ಕಾಣುತ್ತವೆ ಅಂದರೆ, ಬಂದ ಅತಿಥಿ ಕಚ್ಚಿಬಿಡಬಹುದು!"
+  ],
+  [
+   "The white-throated kingfisher also wears blue, but look at its big red beak. It hunts insects and lizards too, not only fish.",
+   "किलकिला भी नीला पहनता है, पर उसकी बड़ी लाल चोंच देखो। यह मछली ही नहीं, कीड़े और छिपकली भी पकड़ता है।",
+   "ಮಿಂಚುಳ್ಳಿಗೂ ನೀಲಿ ಬೆನ್ನು, ಆದರೆ ಅದರ ದೊಡ್ಡ ಕೆಂಪು ಕೊಕ್ಕು ನೋಡಿ. ಮೀನಷ್ಟೇ ಅಲ್ಲ, ಹುಳು, ಹಲ್ಲಿಯನ್ನೂ ಹಿಡಿಯುತ್ತದೆ."
+  ],
+  [
+   "Celosia, called gunugu, grows wild in the fields. Its silvery pink spikes make the white rings of a Bathukamma.",
+   "सेलोसिया, जिसे यहाँ गुनुगु कहते हैं, खेतों में अपने आप उगता है। इसकी रुपहली गुलाबी बालियों से बतुकम्मा की परतें बनती हैं।",
+   "ಇಲ್ಲಿ ಗುನುಗು ಎಂದು ಕರೆಯುವ ಈ ಹೂವು ಹೊಲಗಳಲ್ಲಿ ತಾನಾಗಿಯೇ ಬೆಳೆಯುತ್ತದೆ. ಇದರ ಬೆಳ್ಳಿ ಬಣ್ಣದ ತೆನೆಗಳಿಂದ ಬತುಕಮ್ಮದ ಸುತ್ತುಗಳನ್ನು ಮಾಡುತ್ತಾರೆ."
+  ],
+  [
+   "Near Charminar, shop after shop sells pearls. Real pearls feel a little rough if you rub them together.",
+   "चारमीनार के पास एक के बाद एक मोतियों की दुकानें हैं। असली मोतियों को आपस में रगड़ो तो हल्के खुरदरे लगते हैं।",
+   "ಚಾರ್‌ಮಿನಾರ್ ಹತ್ತಿರ ಸಾಲು ಸಾಲು ಮುತ್ತಿನ ಅಂಗಡಿಗಳು. ನಿಜವಾದ ಮುತ್ತುಗಳನ್ನು ಒಂದಕ್ಕೊಂದು ಉಜ್ಜಿದರೆ ಸ್ವಲ್ಪ ತರಿತರಿ ಅನಿಸುತ್ತದೆ."
+  ],
+  [
+   "Pembarthi's metalwork has a GI tag. Old pots from here were part of Kakatiya temples and palaces.",
+   "पेंबर्ती की धातु कला को जीआई टैग मिला है। काकतीय मंदिरों और महलों में यहाँ का काम सजता था।",
+   "ಪೆಂಬರ್ತಿಯ ಲೋಹದ ಕಲೆಗೆ ಜಿಐ ಗುರುತು ಇದೆ. ಕಾಕತೀಯರ ದೇಗುಲ, ಅರಮನೆಗಳಲ್ಲಿ ಇಲ್ಲಿನ ಕೆಲಸ ರಾರಾಜಿಸುತ್ತಿತ್ತು."
+  ],
+  [
+   "Sakinalu are made at Sankranti. Rice dough with sesame is twisted into rings by hand, and the whole lane helps.",
+   "सकिनालु संक्रांति पर बनते हैं। तिल वाले चावल के आटे को हाथ से गोल-गोल घुमाते हैं, और पूरी गली मदद करती है।",
+   "ಸಕಿನಾಲು ಸಂಕ್ರಾಂತಿಯ ತಿಂಡಿ. ಎಳ್ಳು ಹಾಕಿದ ಅಕ್ಕಿ ಹಿಟ್ಟನ್ನು ಕೈಯಲ್ಲೇ ಬಳೆಯಂತೆ ಸುತ್ತುತ್ತಾರೆ; ಇಡೀ ಓಣಿಯೇ ನೆರವಿಗೆ ಬರುತ್ತದೆ!"
+  ],
+  [
+   "Sarva pindi is patted straight on to a round pan, with peanuts and chana dal inside and little holes for the oil.",
+   "सर्व पिंडी को गोल बर्तन में सीधे थपथपाकर बनाते हैं। अंदर मूँगफली और चना दाल, और तेल के लिए छोटे छेद।",
+   "ಸರ್ವ ಪಿಂಡಿಯ ಹಿಟ್ಟನ್ನು ನೇರ ಬಾಣಲೆಗೇ ತಟ್ಟುತ್ತಾರೆ. ಒಳಗೆ ಕಡಲೆಕಾಯಿ, ಕಡಲೆಬೇಳೆ; ಎಣ್ಣೆಗೆ ಪುಟ್ಟ ತೂತುಗಳು. ಅಕ್ಕಿ ರೊಟ್ಟಿಯಂತೆಯೇ!"
+  ],
+  [
+   "Double roti is an old word for bread. Fry it, soak it in saffron milk, add nuts, and you have double ka meetha.",
+   "ब्रेड को डबल रोटी कहते हैं। उसे तलकर केसर वाले दूध में भिगोओ, मेवे डालो, और बन गया डबल का मीठा।",
+   "ಬ್ರೆಡ್ಡಿಗೆ ಡಬಲ್ ರೋಟಿ ಎಂಬ ಹಳೆಯ ಹೆಸರಿದೆ. ಅದನ್ನು ಕರಿದು, ಕೇಸರಿ ಹಾಲಿನಲ್ಲಿ ನೆನೆಸಿ, ಗೋಡಂಬಿ ಹಾಕಿದರೆ ಈ ಸಿಹಿ ತಯಾರು."
+  ],
+  [
+   "Qubani means apricot. Dried apricots are cooked till soft and served at Hyderabadi weddings with cream.",
+   "सूखी ख़ुबानी को नरम होने तक पकाकर मलाई के साथ परोसते हैं। हैदराबादी शादियों में यह ज़रूर मिलता है।",
+   "ಖುಬಾನಿ ಅಂದರೆ ಏಪ್ರಿಕಾಟ್ ಹಣ್ಣು. ಒಣಗಿದ ಹಣ್ಣನ್ನು ಮೆತ್ತಗೆ ಬೇಯಿಸಿ ಕೆನೆಯ ಜೊತೆ ಕೊಡುತ್ತಾರೆ. ಹೈದರಾಬಾದಿನ ಮದುವೆಗಳಲ್ಲಿ ಇದು ಇರಲೇಬೇಕು."
+  ],
+  [
+   "These biscuits are named after Osman Ali Khan, the last Nizam. A little sweet, a little salty, just right for dipping.",
+   "इन बिस्कुटों का नाम आख़िरी निज़ाम उस्मान अली ख़ान पर है। थोड़े मीठे, थोड़े नमकीन, चाय में डुबोने के लिए बढ़िया।",
+   "ಈ ಬಿಸ್ಕತ್ತಿಗೆ ಕೊನೆಯ ನಿಜಾಮ ಉಸ್ಮಾನ್ ಅಲಿ ಖಾನ್ ಅವರ ಹೆಸರು. ಸ್ವಲ್ಪ ಸಿಹಿ, ಸ್ವಲ್ಪ ಉಪ್ಪು; ಚಹಾದಲ್ಲಿ ಅದ್ದಲು ಸೊಗಸು."
+  ],
+  [
+   "Jonna rotte is jowar flatbread, patted thin by hand. Farmers pack it for the field with a hot chilli chutney.",
+   "जोन्ना रोट्टे ज्वार की रोटी है, हाथ से थपथपाकर पतली की हुई। किसान इसे तीखी चटनी के साथ खेत ले जाते हैं।",
+   "ಜೊನ್ನ ರೊಟ್ಟೆ ಅಂದರೆ ನಮ್ಮ ಜೋಳದ ರೊಟ್ಟಿಯೇ; ಕೈಯಲ್ಲಿ ತೆಳ್ಳಗೆ ತಟ್ಟಿದ್ದು. ರೈತರು ಖಾರ ಚಟ್ನಿಯ ಜೊತೆ ಹೊಲಕ್ಕೆ ಕಟ್ಟಿಕೊಂಡು ಹೋಗುತ್ತಾರೆ."
+  ],
+  [
+   "Inside the black fruit of the palmyra palm hide three cool jellies. They taste like sweet rain in hot summer.",
+   "ताड़ के काले फल के अंदर तीन ठंडी जेली छिपी होती हैं। तपती गर्मी में ये मीठी बारिश जैसी लगती हैं।",
+   "ತಾಟಿ ಮರದ ಕಪ್ಪು ಕಾಯಿಯೊಳಗೆ ಮೂರು ತಣ್ಣನೆಯ ತಿರುಳುಗಳು ಅಡಗಿರುತ್ತವೆ. ಸುಡುವ ಬೇಸಿಗೆಯಲ್ಲಿ ತಿಂದರೆ ಸಿಹಿ ಮಳೆ ಬಂದಂತೆ."
+  ],
+  [
+   "Nizamabad has one of India's big turmeric markets. Golden roots lie there in heaps taller than children.",
+   "निज़ामाबाद में हल्दी की भारत की बड़ी मंडियों में से एक है। वहाँ सुनहरी गाँठों के ढेर बच्चों से भी ऊँचे लगते हैं।",
+   "ನಿಜಾಮಾಬಾದಿನಲ್ಲಿ ಭಾರತದ ದೊಡ್ಡ ಅರಿಸಿನ ಮಾರುಕಟ್ಟೆಗಳಲ್ಲಿ ಒಂದು ಇದೆ. ಅಲ್ಲಿ ಹೊಂಬಣ್ಣದ ಕೊಂಬುಗಳ ರಾಶಿ ಮಕ್ಕಳಿಗಿಂತ ಎತ್ತರ."
+  ],
+  [
+   "The custard apples of Balanagar are big and sweet, with few seeds. They ripen just as the rains end.",
+   "बालानगर के सीताफल बड़े, मीठे और कम बीज वाले होते हैं। ये बरसात ख़त्म होते-होते पकते हैं।",
+   "ಬಾಲಾನಗರದ ಸೀತಾಫಲ ದೊಡ್ಡದು, ಸಿಹಿ, ಬೀಜ ಕಡಿಮೆ. ಮಳೆಗಾಲ ಮುಗಿಯುವ ಹೊತ್ತಿಗೆ ಹಣ್ಣಾಗುತ್ತದೆ."
+  ],
+  [
+   "They say Kakatiya warriors danced Perini before battle. Dancers learned it again by studying the carvings at Ramappa.",
+   "कहते हैं, काकतीय योद्धा युद्ध से पहले पेरिणी नाचते थे। रामप्पा की नक्काशी देखकर इसे फिर से सीखा गया।",
+   "ಪೇರಿಣಿ ಕಾಕತೀಯ ಯೋಧರು ಯುದ್ಧಕ್ಕೆ ಮೊದಲು ಮಾಡುತ್ತಿದ್ದ ಕುಣಿತವಂತೆ. ರಾಮಪ್ಪ ದೇಗುಲದ ಕೆತ್ತನೆ ನೋಡಿ ಇದನ್ನು ಮತ್ತೆ ಕಲಿತರು."
+  ],
+  [
+   "The dappu is warmed by a small fire to make its voice ring. Then everyone in the street starts to dance.",
+   "डप्पू को हल्की आग पर सेंकते हैं ताकि आवाज़ खनके। फिर गली में सब नाचने लगते हैं।",
+   "ದನಿ ಖಣಖಣ ಅನ್ನಲೆಂದು ಡಪ್ಪುವನ್ನು ಸಣ್ಣ ಬೆಂಕಿಗೆ ಕಾಯಿಸುತ್ತಾರೆ. ಆಮೇಲೆ ಬೀದಿಯಲ್ಲಿದ್ದವರೆಲ್ಲ ಕುಣಿಯಲು ಶುರು!"
+  ],
+  [
+   "The kinnera is made of bamboo, strings and dried gourds. Its player sings long tales of village heroes.",
+   "किन्नेरा बाँस, तारों और सूखी लौकियों से बनता है। इसे बजाने वाले गाँव के वीरों की लंबी कथाएँ गाते हैं।",
+   "ಕಿನ್ನೇರ ಬಿದಿರು, ತಂತಿ, ಒಣ ಬುರುಡೆಗಳಿಂದ ಮಾಡಿದ ವಾದ್ಯ. ನುಡಿಸುವವರು ಹಳ್ಳಿಯ ವೀರರ ಉದ್ದನೆಯ ಕಥೆಗಳನ್ನು ಹಾಡುತ್ತಾರೆ."
+  ],
+  [
+   "Banjara women sew mirrors, coins and cowries on their skirts. Each stitch is learned from mother or grandmother.",
+   "बंजारा महिलाएँ घाघरे पर शीशे, सिक्के और कौड़ियाँ टाँकती हैं। हर टाँका माँ या दादी से सीखा हुआ है।",
+   "ಬಂಜಾರ ಹೆಂಗಸರು ಲಂಗಕ್ಕೆ ಕನ್ನಡಿ, ನಾಣ್ಯ, ಕವಡೆ ಹೊಲಿಯುತ್ತಾರೆ. ಒಂದೊಂದು ಹೊಲಿಗೆಯೂ ಅಮ್ಮನಿಂದಲೋ ಅಜ್ಜಿಯಿಂದಲೋ ಕಲಿತದ್ದು."
+  ],
+  [
+   "This carved gateway once led to a great temple in Warangal Fort. Today it stands for the pride of Telangana.",
+   "यह तोरण कभी वारंगल क़िले के बड़े मंदिर का द्वार था। आज यह तेलंगाना के गौरव की पहचान है।",
+   "ಈ ತೋರಣ ಒಂದು ಕಾಲದಲ್ಲಿ ವಾರಂಗಲ್ ಕೋಟೆಯ ದೊಡ್ಡ ದೇಗುಲದ ಹೆಬ್ಬಾಗಿಲು. ಇಂದು ತೆಲಂಗಾಣದ ಹೆಮ್ಮೆಯ ಗುರುತು."
+  ],
+  [
+   "The kings who built Golconda's palaces rest in a garden near the fort, each under his own great dome.",
+   "गोलकोंडा के महल बनवाने वाले राजा क़िले के पास एक बाग़ में विशाल गुंबदों के नीचे आराम करते हैं।",
+   "ಗೋಲ್ಕೊಂಡದ ಅರಮನೆಗಳನ್ನು ಕಟ್ಟಿಸಿದ ರಾಜರು ಕೋಟೆಯ ಹತ್ತಿರದ ತೋಟದಲ್ಲಿ ಒಂದೊಂದು ದೊಡ್ಡ ಗುಮ್ಮಟದಡಿ ಚಿರನಿದ್ರೆಯಲ್ಲಿದ್ದಾರೆ."
+  ],
+  [
+   "Sunlight pours through the coloured glass windows of Medak Cathedral. About 5,000 people can sit inside.",
+   "मेदक चर्च की रंगीन काँच की खिड़कियों से धूप छनकर आती है। अंदर लगभग 5,000 लोग बैठ सकते हैं।",
+   "ಮೆದಕ್ ಚರ್ಚಿನ ಬಣ್ಣದ ಗಾಜಿನ ಕಿಟಕಿಗಳಿಂದ ಬಿಸಿಲು ಸೋಸಿ ಬರುತ್ತದೆ. ಒಳಗೆ ಸುಮಾರು 5,000 ಜನ ಕೂರಬಹುದು."
+  ],
+  [
+   "In the Salar Jung Museum, a tiny watchman steps out of this clock every hour and strikes a gong.",
+   "सालार जंग संग्रहालय की इस घड़ी से हर घंटे एक नन्हा पहरेदार निकलकर घंटा बजाता है।",
+   "ಸಾಲಾರ್ ಜಂಗ್ ಸಂಗ್ರಹಾಲಯದ ಈ ಗಡಿಯಾರದಿಂದ ಗಂಟೆಗೊಮ್ಮೆ ಪುಟ್ಟ ಕಾವಲುಗಾರ ಹೊರಬಂದು ಜಾಗಟೆ ಬಾರಿಸುತ್ತಾನೆ."
+  ],
+  [
+   "Kotasaurus, a long-necked plant eater, was dug up in Telangana. Its skeleton stands in the Birla Science Museum in Hyderabad.",
+   "लंबी गरदन वाला, पौधे खाने वाला कोटासॉरस तेलंगाना की ज़मीन से निकला। इसका कंकाल हैदराबाद के बिड़ला विज्ञान संग्रहालय में है।",
+   "ಉದ್ದ ಕತ್ತಿನ, ಗಿಡ ತಿನ್ನುವ ಕೋಟಾಸಾರಸ್ ತೆಲಂಗಾಣದ ನೆಲದಲ್ಲೇ ಸಿಕ್ಕಿತು. ಇದರ ಅಸ್ಥಿಪಂಜರ ಹೈದರಾಬಾದಿನ ಬಿರ್ಲಾ ವಿಜ್ಞಾನ ಸಂಗ್ರಹಾಲಯದಲ್ಲಿದೆ."
+  ],
+  [
+   "Muggers sunbathe on the islands of the Manjira river. They open their mouths wide to stay cool, not to scare you.",
+   "मगरमच्छ मंजीरा नदी के टापुओं पर धूप सेंकते हैं। वे मुँह खोलकर ख़ुद को ठंडा रखते हैं, डराने के लिए नहीं।",
+   "ಮೊಸಳೆಗಳು ಮಂಜೀರಾ ನದಿಯ ದ್ವೀಪಗಳಲ್ಲಿ ಬಿಸಿಲು ಕಾಯಿಸುತ್ತವೆ. ಬಾಯಿ ತೆರೆಯುವುದು ಮೈ ತಂಪಾಗಲು, ನಿಮ್ಮನ್ನು ಹೆದರಿಸಲು ಅಲ್ಲ."
+  ],
+  [
+   "Warangal's cotton durries have a GI tag. They are strong, light and full of zigzag lines.",
+   "वारंगल की सूती दरियों को जीआई टैग मिला है। ये मज़बूत, हल्की और टेढ़ी-मेढ़ी धारियों वाली होती हैं।",
+   "ವಾರಂಗಲ್‌ನ ಹತ್ತಿ ಜಮಖಾನಕ್ಕೆ ಜಿಐ ಗುರುತು ಇದೆ. ಗಟ್ಟಿ, ಹಗುರ, ಅಂಕುಡೊಂಕು ಗೆರೆಗಳ ವಿನ್ಯಾಸ."
+  ]
+ ],
+ "ride": [
+  [
+   [
+    "The jeep bounces down the forest road, under a roof of giant teak leaves. Plop! A tamarind pod lands in Diya's lap.",
+    "\"Save the seeds,\" says the guide. \"They make the best glue in the world.\""
+   ],
+   [
+    "जीप सागौन के बड़े पत्तों की छत के नीचे जंगल की सड़क पर उछलती है। टप! दीया की गोद में इमली गिरती है।",
+    "\"बीज सँभालकर रखो,\" गाइड कहते हैं। \"इनसे दुनिया का सबसे अच्छा गोंद बनता है।\""
+   ],
+   [
+    "ತೇಗದ ದೊಡ್ಡ ಎಲೆಗಳ ಚಪ್ಪರದಡಿ ಜೀಪು ಕಾಡಿನ ದಾರಿಯಲ್ಲಿ ಕುಲುಕುತ್ತದೆ. ಟಪ್! ದಿಯಾಳ ಮಡಿಲಿಗೆ ಒಂದು ಹುಣಸೆ ಹಣ್ಣು.",
+    "\"ಬೀಜ ಎತ್ತಿಡು,\" ಅನ್ನುತ್ತಾರೆ ಗೈಡ್. \"ಅದರಷ್ಟು ಒಳ್ಳೆಯ ಅಂಟು ಇನ್ನೊಂದಿಲ್ಲ.\""
+   ]
+  ],
+  [
+   [
+    "Something tickles on the bus. Diya's sleeves are full of sawdust from the toy maker's shop!",
+    "She shakes it all into a paper cone. Nothing is wasted today, not even a sneeze."
+   ],
+   [
+    "बस में कुछ गुदगुदी होती है। दीया की आस्तीनों में खिलौने वाले की दुकान का बुरादा भरा है!",
+    "वह सब झाड़कर काग़ज़ की पुड़िया में भर लेती है। आज कुछ बेकार नहीं जाएगा, एक छींक भी नहीं।"
+   ],
+   [
+    "ಬಸ್ಸಿನಲ್ಲಿ ಏನೋ ಕಚಗುಳಿ. ದಿಯಾಳ ತೋಳಿನ ತುಂಬ ಆಟಿಕೆ ಅಂಗಡಿಯ ಮರದ ಹೊಟ್ಟು!",
+    "ಅದನ್ನೆಲ್ಲ ಕೊಡವಿ ಕಾಗದದ ಪೊಟ್ಟಣಕ್ಕೆ ತುಂಬುತ್ತಾಳೆ. ಇವತ್ತು ಯಾವುದೂ ವ್ಯರ್ಥವಿಲ್ಲ, ಒಂದು ಸೀನು ಕೂಡ!"
+   ]
+  ],
+  [
+   [
+    "The little train from Medak rocks like a cradle, and half the carriage falls asleep.",
+    "A tailor wakes up and gives Diya a strip of khadi. \"For your story to sit on,\" the tailor says."
+   ],
+   [
+    "मेदक की छोटी रेलगाड़ी पालने-सी झूलती है, और आधा डिब्बा सो जाता है।",
+    "एक दर्ज़ी जागते हैं और दीया को खादी की पट्टी देते हैं। \"तुम्हारी कहानी के बैठने के लिए,\" वे कहते हैं।"
+   ],
+   [
+    "ಮೆದಕ್‌ನ ಪುಟ್ಟ ರೈಲು ತೊಟ್ಟಿಲಿನಂತೆ ತೂಗುತ್ತದೆ; ಅರ್ಧ ಡಬ್ಬಿ ನಿದ್ದೆಗೆ ಜಾರುತ್ತದೆ.",
+    "ದರ್ಜಿಯೊಬ್ಬರು ಎದ್ದು ದಿಯಾಗೆ ಖಾದಿ ಬಟ್ಟೆಯ ತುಂಡು ಕೊಡುತ್ತಾರೆ. \"ನಿನ್ನ ಕಥೆ ಕೂರಲು ಜಾಗ ಬೇಕಲ್ಲ,\" ಅನ್ನುತ್ತಾರೆ."
+   ]
+  ],
+  [
+   [
+    "Beep, beep, beep! In the old city the auto moves slower than a goat. The goat wins.",
+    "A lamp seller scrapes soot from a big lamp into a tiny box. \"Blackest black,\" the seller promises."
+   ],
+   [
+    "पीं, पीं, पीं! पुराने शहर में ऑटो बकरी से भी धीरे चलता है। बकरी जीत जाती है।",
+    "एक दीपक वाले बड़े दीये की कालिख खुरचकर नन्ही डिब्बी में देते हैं। \"सबसे काला काला रंग,\" वे कहते हैं।"
+   ],
+   [
+    "ಪೀಂ, ಪೀಂ, ಪೀಂ! ಹಳೆ ಊರಿನಲ್ಲಿ ರಿಕ್ಷಾ ಮೇಕೆಗಿಂತ ನಿಧಾನ. ಮೇಕೆಯೇ ಗೆಲ್ಲುತ್ತದೆ.",
+    "ದೀಪ ಮಾರುವವರು ದೊಡ್ಡ ದೀಪದ ಕಾಡಿಗೆ ಕೆರೆದು ಪುಟ್ಟ ಡಬ್ಬಿಗೆ ಹಾಕಿ ಕೊಡುತ್ತಾರೆ. \"ಇದಕ್ಕಿಂತ ಕಪ್ಪು ಬಣ್ಣ ಇಲ್ಲ,\" ಅನ್ನುತ್ತಾರೆ."
+   ]
+  ],
+  [
+   [
+    "The bus rolls past rocks piled on rocks, as if giants had been playing marbles.",
+    "Diya shares a coconut with the conductor and keeps the two half shells. Perfect little paint cups!"
+   ],
+   [
+    "बस चट्टानों पर चढ़ी चट्टानों के पास से गुज़रती है, मानो दैत्य कंचे खेल रहे थे।",
+    "दीया कंडक्टर के साथ नारियल बाँटकर खाती है और दोनों आधे खोल रख लेती है। रंग की बढ़िया कटोरियाँ!"
+   ],
+   [
+    "ಬಂಡೆಯ ಮೇಲೆ ಬಂಡೆ! ದೈತ್ಯರು ಗೋಲಿ ಆಡಿ ಬಿಟ್ಟುಹೋದಂತಿದೆ. ಬಸ್ಸು ಅವುಗಳ ಪಕ್ಕದಲ್ಲೇ ಸಾಗುತ್ತದೆ.",
+    "ದಿಯಾ ನಿರ್ವಾಹಕರ ಜೊತೆ ತೆಂಗಿನಕಾಯಿ ಹಂಚಿಕೊಂಡು ತಿಂದು ಎರಡೂ ಚಿಪ್ಪು ಇಟ್ಟುಕೊಳ್ಳುತ್ತಾಳೆ. ಬಣ್ಣಕ್ಕೆ ಸರಿಯಾದ ಬಟ್ಟಲು!"
+   ]
+  ],
+  [
+   [
+    "Green paddy, yellow turmeric, red earth. The view from the bus looks like a box of paints.",
+    "A farmer grinds a turmeric root on a stone for her. Now there is a pinch of sunshine in the bag."
+   ],
+   [
+    "हरा धान, पीली हल्दी, लाल मिट्टी। बस की खिड़की का नज़ारा रंगों के डिब्बे जैसा है।",
+    "एक किसान पत्थर पर हल्दी घिसकर देती हैं। अब बैग में चुटकी भर धूप है।"
+   ],
+   [
+    "ಹಸಿರು ಭತ್ತ, ಹಳದಿ ಅರಿಸಿನ, ಕೆಂಪು ಮಣ್ಣು. ಬಸ್ಸಿನ ಕಿಟಕಿಯ ನೋಟ ಬಣ್ಣದ ಡಬ್ಬಿಯಂತಿದೆ.",
+    "ರೈತ ಮಹಿಳೆಯೊಬ್ಬರು ಕಲ್ಲಿನ ಮೇಲೆ ಅರಿಸಿನ ತೇಯ್ದು ಕೊಡುತ್ತಾರೆ. ಈಗ ಚೀಲದಲ್ಲಿ ಒಂದು ಚಿಟಿಕೆ ಬಿಸಿಲು!"
+   ]
+  ],
+  [
+   [
+    "The auto is stuffed with bundles of thread, and Diya sits in the middle like a bobbin.",
+    "The dyer's hands are blue up to the elbows. A little cake of indigo goes into Diya's box."
+   ],
+   [
+    "ऑटो धागों के गट्ठरों से ठसाठस भरा है, और दीया बीच में फिरकी-सी बैठी है।",
+    "रँगरेज़ के हाथ कोहनी तक नीले हैं। नील की एक छोटी टिकिया दीया की डिब्बी में चली जाती है।"
+   ],
+   [
+    "ರಿಕ್ಷಾ ತುಂಬ ನೂಲಿನ ಗಂಟುಗಳು; ನಡುವೆ ದಿಯಾ ನೂಲಿನ ಉಂಡೆಯಂತೆ ಕುಳಿತಿದ್ದಾಳೆ.",
+    "ಬಣ್ಣ ಹಾಕುವವರ ಕೈ ಮೊಣಕೈವರೆಗೂ ನೀಲಿ. ನೀಲಿಯ ಪುಟ್ಟ ಬಿಲ್ಲೆಯೊಂದು ದಿಯಾಳ ಡಬ್ಬಿ ಸೇರುತ್ತದೆ."
+   ]
+  ],
+  [
+   [
+    "The train hoots goodbye to the egg-shaped rock. \"Will it hatch?\" asks a small boy. Everyone thinks about it.",
+    "His grandmother finds an old white sea shell in her purse. Ground fine, it makes the whitest white."
+   ],
+   [
+    "रेलगाड़ी अंडे जैसी चट्टान को सीटी बजाकर विदा कहती है। \"क्या इसमें से चूज़ा निकलेगा?\" एक छोटा लड़का पूछता है। सब सोच में पड़ जाते हैं।",
+    "उसकी दादी बटुए से एक पुरानी सफ़ेद सीप निकालती हैं। पीसो तो सबसे सफ़ेद रंग बनता है।"
+   ],
+   [
+    "ಮೊಟ್ಟೆ ಬಂಡೆಗೆ ಕೂ ಎಂದು ವಿದಾಯ ಹೇಳಿ ರೈಲು ಹೊರಡುತ್ತದೆ. \"ಅದರಿಂದ ಮರಿ ಬರುತ್ತಾ?\" ಎಂದು ಪುಟ್ಟ ಹುಡುಗ ಕೇಳುತ್ತಾನೆ. ಎಲ್ಲರೂ ಯೋಚನೆಗೆ ಬೀಳುತ್ತಾರೆ.",
+    "ಅವನ ಅಜ್ಜಿ ಚೀಲದಿಂದ ಹಳೆಯ ಬಿಳಿ ಕಪ್ಪೆಚಿಪ್ಪು ತೆಗೆಯುತ್ತಾರೆ. ನುಣ್ಣಗೆ ಅರೆದರೆ ಅಚ್ಚ ಬಿಳಿ ಬಣ್ಣ ಸಿದ್ಧ."
+   ]
+  ],
+  [
+   [
+    "The jeep climbs through forest to a lake full of islands. A bridge hangs there, swinging like a hammock.",
+    "On the red path Diya picks up a soft red stone. It draws a line on her palm. Red, the colour every scroll needs!"
+   ],
+   [
+    "जीप जंगल से होकर टापुओं भरी झील तक पहुँचती है। वहाँ एक पुल झूले-सा झूल रहा है।",
+    "लाल रास्ते पर दीया को नरम लाल पत्थर मिलता है। हथेली पर लकीर खिंच जाती है। लाल, जो हर स्क्रॉल को चाहिए!"
+   ],
+   [
+    "ಜೀಪು ಕಾಡಿನೊಳಗಿಂದ ದ್ವೀಪಗಳು ತುಂಬಿದ ಕೆರೆಗೆ ಬರುತ್ತದೆ. ಅಲ್ಲಿ ಸೇತುವೆಯೊಂದು ಉಯ್ಯಾಲೆಯಂತೆ ತೂಗುತ್ತಿದೆ.",
+    "ಕೆಂಪು ಹಾದಿಯಲ್ಲಿ ದಿಯಾಗೆ ಮೆದುವಾದ ಕೆಂಪು ಕಲ್ಲು ಸಿಗುತ್ತದೆ. ಅಂಗೈಯಲ್ಲಿ ಗೆರೆ ಮೂಡುತ್ತದೆ. ಸುರುಳಿ ಚಿತ್ರಕ್ಕೆ ಬೇಕಾದದ್ದೇ ಈ ಕೆಂಪು!"
+   ]
+  ],
+  [
+   [
+    "The auto driver sings all the way, and two parrots sing back from a palm tree.",
+    "At the temple pond a guide drops a feather-light brick in the water. It floats! Diya forgets to close her mouth."
+   ],
+   [
+    "ऑटो वाले पूरे रास्ते गाते हैं, और ताड़ के पेड़ से दो तोते जवाब देते हैं।",
+    "मंदिर के तालाब में एक गाइड बहुत हल्की ईंट पानी में छोड़ते हैं। वह तैरती है! दीया मुँह बंद करना ही भूल जाती है।"
+   ],
+   [
+    "ರಿಕ್ಷಾ ಚಾಲಕರು ದಾರಿಯುದ್ದಕ್ಕೂ ಹಾಡುತ್ತಾರೆ; ತಾಳೆ ಮರದಿಂದ ಎರಡು ಗಿಳಿಗಳು ದನಿಗೂಡಿಸುತ್ತವೆ.",
+    "ದೇಗುಲದ ಕೊಳದಲ್ಲಿ ಗೈಡ್ ಒಬ್ಬರು ಹಗುರವಾದ ಇಟ್ಟಿಗೆಯನ್ನು ನೀರಿಗೆ ಬಿಡುತ್ತಾರೆ. ಅದು ತೇಲುತ್ತದೆ! ದಿಯಾ ಬಾಯಿ ಮುಚ್ಚುವುದನ್ನೇ ಮರೆಯುತ್ತಾಳೆ."
+   ]
+  ],
+  [
+   [
+    "The last bus stops under a neem tree, and painted faces grin from every doorway.",
+    "Out come seeds, sawdust, khadi, shells, soot, turmeric, indigo, white and red. \"Who sent you, a rainbow?\" laughs the painter."
+   ],
+   [
+    "आख़िरी बस नीम के पेड़ के नीचे रुकती है, और हर दरवाज़े से रँगे हुए चेहरे मुस्कुराते हैं।",
+    "निकलते हैं बीज, बुरादा, खादी, खोल, कालिख, हल्दी, नील, सफ़ेद और लाल। \"तुम्हें किसने भेजा, इंद्रधनुष ने?\" चित्रकार हँसते हैं।"
+   ],
+   [
+    "ಕೊನೆಯ ಬಸ್ಸು ಬೇವಿನ ಮರದಡಿ ನಿಲ್ಲುತ್ತದೆ. ಪ್ರತಿ ಬಾಗಿಲಿನಿಂದಲೂ ಬಣ್ಣದ ಮುಖಗಳು ಹಲ್ಲು ಕಿರಿಯುತ್ತವೆ.",
+    "ಚೀಲದಿಂದ ಬೀಜ, ಹೊಟ್ಟು, ಖಾದಿ, ಚಿಪ್ಪು, ಕಾಡಿಗೆ, ಅರಿಸಿನ, ನೀಲಿ, ಬಿಳಿ, ಕೆಂಪು. \"ನಿನ್ನನ್ನು ಕಳಿಸಿದ್ದು ಕಾಮನಬಿಲ್ಲಾ?\" ಎಂದು ಚಿತ್ರಕಾರರು ನಗುತ್ತಾರೆ."
+   ]
+  ]
+ ]
+}

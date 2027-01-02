@@ -1,9 +1,9 @@
 # Match Journey build log (daily run)
 
 Game: match-journey/index.html (+ img/, sw.js). Live: worldofwondersstudio.com/match-journey/
-Order still to build: od cg mp tg ap py tn kl ld an
-**2 Jan 2027, evening: the texts of ALL these states are written and read twice, their maps and pictures are being made by the task "Upgrade the World of Wonders web games", which puts them live in batches. The daily run has nothing to write or draw: leave these states alone and only check that the live game opens.**
-Playable: ka ga mh dd gj rj hr dl ch pb jk la hp uk up br jh wb sk as ar nl mn mz tr ml. Art ready but hidden: od ap py tn kl ld (they stay hidden until every state before them on ROUTE is built).
+Order still to build: none. ALL 36 states and union territories are in the game (3 Jan 2027).
+**3 Jan 2027: the whole country is done. The daily run has nothing to write or draw: only check that the live game opens.**
+Playable: all 36, ka to an.
 
 ## Status by state
 | State | Text (facts, stops, 3 languages) | Art | Map (MAPL/GEO/map webp) | Wired into index.html | Tested | Live |
@@ -28,6 +28,16 @@ Playable: ka ga mh dd gj rj hr dl ch pb jk la hp uk up br jh wb sk as ar nl mn m
 | mz Mizoram | DONE (wip/mz/content.json) | DONE | DONE | DONE | DONE | 3 Jan 2027 |
 | tr Tripura | DONE (wip/tr/content.json) | DONE | DONE | DONE | DONE | 3 Jan 2027 |
 | ml Meghalaya | DONE (wip/ml/content.json) | DONE | DONE | DONE | DONE | 3 Jan 2027 |
+| od Odisha | DONE (wip/od/content.json) | DONE | DONE | DONE | DONE | 3 Jan 2027 |
+| cg Chhattisgarh | DONE (wip/cg/content.json) | DONE | DONE | DONE | DONE | 3 Jan 2027 |
+| mp Madhya Pradesh | DONE (wip/mp/content.json) | DONE | DONE | DONE | DONE | 3 Jan 2027 |
+| tg Telangana | DONE (wip/tg/content.json) | DONE | DONE | DONE | DONE | 3 Jan 2027 |
+| ap Andhra Pradesh | DONE (wip/ap/content.json) | DONE | DONE | DONE | DONE | 3 Jan 2027 |
+| py Puducherry | DONE (wip/py/content.json) | DONE | DONE | DONE | DONE | 3 Jan 2027 |
+| tn Tamil Nadu | DONE (wip/tn/content.json) | DONE | DONE | DONE | DONE | 3 Jan 2027 |
+| kl Kerala | DONE (wip/kl/content.json) | DONE | DONE | DONE | DONE | 3 Jan 2027 |
+| ld Lakshadweep | DONE (wip/ld/content.json) | DONE | DONE | DONE | DONE | 3 Jan 2027 |
+| an Andaman and Nicobar | DONE (wip/an/content.json) | DONE | DONE | DONE | DONE | 3 Jan 2027 |
 
 ## Run log
 - 1 Jan 2027 (run 1): old build tools not on any branch (checked all 12 branches). Mapped the game's data (below).
