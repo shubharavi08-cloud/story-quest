@@ -1,0 +1,953 @@
+{
+ "key": "tr",
+ "name": {
+  "en": "Tripura",
+  "hi": "त्रिपुरा",
+  "kn": "ತ್ರಿಪುರ"
+ },
+ "art": {
+  "en": "Cane and bamboo craft",
+  "hi": "बेंत और बाँस की कारीगरी",
+  "kn": "ಬೆತ್ತ ಬಿದಿರಿನ ಕರಕುಶಲ ಕಲೆ"
+ },
+ "art_style_prompt": "Tripura cane and bamboo craft: fine split bamboo strips woven into mats, lamps, baskets and stools, honey gold and pale cream, some strips dyed red, green and dark brown, star and diamond openings with warm lamplight shining through; real, bright and detailed; no text",
+ "legs": "jbjfatjbbta",
+ "tiles": [
+  "🏛️",
+  "🍍",
+  "👘",
+  "🐒",
+  "🌼",
+  "🎍",
+  "🪑",
+  "🍙",
+  "🍬",
+  "💃",
+  "🪕",
+  "🕊️"
+ ],
+ "names": {
+  "en": [
+   "Ujjayanta Palace",
+   "Queen pineapple",
+   "Rignai skirt",
+   "Phayre's leaf monkey",
+   "Nageshwar flower",
+   "Bamboo bottle",
+   "Cane armchair",
+   "Awan bangwi",
+   "Matabari peda",
+   "Hojagiri doll",
+   "Chongpreng lute",
+   "Imperial pigeon"
+  ],
+  "hi": [
+   "उज्जयंत महल",
+   "क्वीन अनानास",
+   "रिग्नाई",
+   "चश्मे वाला लंगूर",
+   "नागकेसर का फूल",
+   "बाँस की बोतल",
+   "बेंत की कुर्सी",
+   "अवान बंगवी",
+   "माताबाड़ी पेड़ा",
+   "होजागिरी गुड़िया",
+   "चोंगप्रेंग",
+   "हरा शाही कबूतर"
+  ],
+  "kn": [
+   "ಉಜ್ಜಯಂತ ಅರಮನೆ",
+   "ರಾಣಿ ಅನಾನಸ್",
+   "ರಿಗ್ನಾಯ್ ಉಡುಪು",
+   "ಕನ್ನಡಕದ ಮುಸುವ",
+   "ನಾಗಸಂಪಿಗೆ",
+   "ಬಿದಿರಿನ ಸೀಸೆ",
+   "ಬೆತ್ತದ ಕುರ್ಚಿ",
+   "ಅವಾನ್ ಬಂಗ್ವಿ",
+   "ಮಾತಾಬಾಡಿ ಪೇಡ",
+   "ಹೊಜಾಗಿರಿ ಬೊಂಬೆ",
+   "ಚೋಂಗ್‌ಪ್ರೆಂಗ್ ವಾದ್ಯ",
+   "ಹಸಿರು ರಾಜ ಪಾರಿವಾಳ"
+  ]
+ },
+ "look": [
+  "Neermahal",
+  "Jackfruit",
+  "Risa stole",
+  "Capped langur",
+  "Golden champa",
+  "Bamboo mug",
+  "Mura stool",
+  "Bhapa pitha",
+  "Coconut naru",
+  "Lebang doll",
+  "Sarinda fiddle",
+  "Emerald dove"
+ ],
+ "look_hi": [
+  "नीरमहल",
+  "कटहल",
+  "रीसा",
+  "टोपी वाला लंगूर",
+  "सुनहरा चंपा",
+  "बाँस का मग",
+  "मूढ़ा",
+  "भापा पीठा",
+  "नारियल नाड़ू",
+  "लेबांग गुड़िया",
+  "सारिंदा",
+  "पन्ना फ़ाख़्ता"
+ ],
+ "look_kn": [
+  "ನೀರ್‌ಮಹಲ್",
+  "ಹಲಸಿನ ಹಣ್ಣು",
+  "ರೀಸಾ ಶಲ್ಯ",
+  "ಟೋಪಿ ಮುಸುವ",
+  "ಚಿನ್ನದ ಸಂಪಿಗೆ",
+  "ಬಿದಿರಿನ ಲೋಟ",
+  "ಬೆತ್ತದ ಮೋಡಾ",
+  "ಹಬೆ ಪೀಠಾ",
+  "ತೆಂಗಿನಕಾಯಿ ಉಂಡೆ",
+  "ಲೆಬಾಂಗ್ ಬೊಂಬೆ",
+  "ಸಾರಿಂದಾ ಪಿಟೀಲು",
+  "ಪಚ್ಚೆ ಪಾರಿವಾಳ"
+ ],
+ "more": [
+  "Khichuri",
+  "Luchi with potato",
+  "Cashew apple",
+  "Litchi",
+  "E-rickshaw",
+  "Patishapta",
+  "Softshell turtle",
+  "Gaur",
+  "Pig-tailed macaque",
+  "Whistling duck",
+  "Matabari Temple",
+  "Bhuvaneswari Temple",
+  "Mahamuni Pagoda",
+  "Agartala mosque",
+  "Pilak clay plaque",
+  "Old silver coin",
+  "Carrying basket",
+  "Incense sticks",
+  "Sumui flute",
+  "Rubber cup"
+ ],
+ "more_hi": [
+  "खिचुड़ी",
+  "लुची और आलू",
+  "काजू फल",
+  "लीची",
+  "ई-रिक्शा",
+  "पाटीशाप्टा",
+  "नरम खोल वाला कछुआ",
+  "गौर",
+  "सूअर-पूँछ बंदर",
+  "सीटी बजाती बत्तख",
+  "माताबाड़ी मंदिर",
+  "भुवनेश्वरी मंदिर",
+  "महामुनि पगोडा",
+  "अगरतला की मस्जिद",
+  "पिलक की मिट्टी की पट्टी",
+  "पुराना चाँदी का सिक्का",
+  "ढोने वाली टोकरी",
+  "अगरबत्ती",
+  "सुमुई बाँसुरी",
+  "रबर का प्याला"
+ ],
+ "more_kn": [
+  "ಖಿಚುಡಿ",
+  "ಲುಚಿ, ಆಲೂಗಡ್ಡೆ ಪಲ್ಯ",
+  "ಗೇರು ಹಣ್ಣು",
+  "ಲಿಚಿ ಹಣ್ಣು",
+  "ವಿದ್ಯುತ್ ರಿಕ್ಷಾ",
+  "ಪಾಟಿಶಾಪ್ಟಾ",
+  "ಮೆತ್ತನೆ ಚಿಪ್ಪಿನ ಆಮೆ",
+  "ಕಾಡುಕೋಣ",
+  "ಹಂದಿಬಾಲದ ಕೋತಿ",
+  "ಸಿಳ್ಳೆ ಬಾತುಕೋಳಿ",
+  "ಮಾತಾಬಾಡಿ ದೇವಸ್ಥಾನ",
+  "ಭುವನೇಶ್ವರಿ ದೇವಸ್ಥಾನ",
+  "ಮಹಾಮುನಿ ಪಗೋಡ",
+  "ಅಗರ್ತಲಾ ಮಸೀದಿ",
+  "ಪಿಲಕ್ ಮಣ್ಣಿನ ಫಲಕ",
+  "ಹಳೆಯ ಬೆಳ್ಳಿ ನಾಣ್ಯ",
+  "ಹೊರುವ ಬುಟ್ಟಿ",
+  "ಅಗರಬತ್ತಿ",
+  "ಸುಮುಯ್ ಕೊಳಲು",
+  "ರಬ್ಬರ್ ಬಟ್ಟಲು"
+ ],
+ "story": [
+  {
+   "img": "img/match/tr/story_1.jpg",
+   "en": "Before sunrise, Diya stands on top of the Jampui Hills, wrapped in a shawl. Below her there is no land at all, only a white sea of clouds! Then the sun comes up and the clouds turn gold. A grower puts a sweet hill orange in her hand, and Ajji's map begins to glow.",
+   "hi": "सूरज निकलने से पहले दीया शॉल ओढ़े जंपुई पहाड़ियों की चोटी पर खड़ी है। नीचे ज़मीन दिखती ही नहीं, बस बादलों का सफ़ेद समंदर है! फिर सूरज निकलता है और बादल सुनहरे हो जाते हैं। एक बाग़बान उसके हाथ में मीठा पहाड़ी संतरा रखते हैं, और अज्जी का नक्शा चमकने लगता है।",
+   "kn": "ಸೂರ್ಯ ಹುಟ್ಟುವ ಮೊದಲೇ ದಿಯಾ ಶಾಲು ಹೊದ್ದು ಜಂಪುಯ್ ಬೆಟ್ಟದ ತುದಿಯಲ್ಲಿ ನಿಂತಿದ್ದಾಳೆ. ಕೆಳಗೆ ನೆಲವೇ ಕಾಣುವುದಿಲ್ಲ, ಬರೀ ಬಿಳಿ ಮೋಡಗಳ ಕಡಲು! ಆಮೇಲೆ ಸೂರ್ಯ ಮೇಲೆ ಬರುತ್ತಾನೆ, ಮೋಡಗಳು ಹೊಂಬಣ್ಣವಾಗುತ್ತವೆ. ತೋಟದವರೊಬ್ಬರು ಅವಳ ಕೈಗೆ ಸಿಹಿ ಬೆಟ್ಟದ ಕಿತ್ತಳೆ ಇಡುತ್ತಾರೆ; ಅಜ್ಜಿಯ ನಕ್ಷೆ ಹೊಳೆಯತೊಡಗುತ್ತದೆ."
+  },
+  {
+   "img": "img/match/tr/story_2.jpg",
+   "at": 5,
+   "en": "At Matabari, stone steps go down to a wide green pond beside the temple. Diya sits very still. First one dark nose comes up, then another, and another. Big old turtles! An old lady lets her throw some puffed rice. \"They were here before my grandmother,\" she says, \"and they know everyone.\"",
+   "hi": "माताबाड़ी में मंदिर के पास पत्थर की सीढ़ियाँ एक चौड़े हरे तालाब तक उतरती हैं। दीया बिल्कुल चुप बैठी है। पहले एक काली नाक ऊपर आती है, फिर दूसरी, फिर तीसरी। बड़े-बड़े बूढ़े कछुए! एक बूढ़ी अम्मा उसे मुरमुरे डालने देती हैं। \"ये मेरी दादी से भी पहले से यहाँ हैं,\" वे कहती हैं, \"और सबको पहचानते हैं।\"",
+   "kn": "ಮಾತಾಬಾಡಿಯಲ್ಲಿ ದೇವಸ್ಥಾನದ ಪಕ್ಕ ಕಲ್ಲಿನ ಮೆಟ್ಟಿಲುಗಳು ಅಗಲವಾದ ಹಸಿರು ಕೊಳಕ್ಕೆ ಇಳಿಯುತ್ತವೆ. ದಿಯಾ ಅಲುಗಾಡದೆ ಕೂತಿದ್ದಾಳೆ. ಮೊದಲು ಒಂದು ಕಪ್ಪು ಮೂಗು ಮೇಲೆ ಬರುತ್ತದೆ, ಆಮೇಲೆ ಇನ್ನೊಂದು, ಮತ್ತೊಂದು. ದೊಡ್ಡ ದೊಡ್ಡ ಹಳೆಯ ಆಮೆಗಳು! ಅಜ್ಜಿಯೊಬ್ಬರು ಅವಳಿಗೆ ಮಂಡಕ್ಕಿ ಹಾಕಲು ಕೊಡುತ್ತಾರೆ. \"ಇವು ನಮ್ಮಜ್ಜಿಗಿಂತ ಮೊದಲಿನಿಂದ ಇಲ್ಲಿವೆ,\" ಅನ್ನುತ್ತಾರೆ, \"ಎಲ್ಲರನ್ನೂ ಗುರುತಿಸುತ್ತವೆ.\""
+  },
+  {
+   "img": "img/match/tr/story_3.jpg",
+   "at": 12,
+   "en": "In a bamboo workshop at Agartala, the cane artist bends the golden strips over and under, over and under. Diya ties the last knot and puts the little lamp inside. Stars of light jump onto every wall! The lamp is complete. Ajji's map lights up again, to the north, over clouds, waterfalls and living root bridges: Meghalaya.",
+   "hi": "अगरतला की एक बाँस कार्यशाला में बेंत के कारीगर सुनहरी पट्टियों को ऊपर-नीचे, ऊपर-नीचे मोड़ते हैं। दीया आख़िरी गाँठ बाँधती है और छोटा दीप अंदर रखती है। हर दीवार पर रोशनी के तारे कूद पड़ते हैं! लैंप पूरा हुआ। अज्जी का नक्शा फिर जगमगाया, उत्तर में, बादलों, झरनों और जीवित जड़ों के पुलों पर: मेघालय।",
+   "kn": "ಅಗರ್ತಲಾದ ಬಿದಿರು ಕಾರ್ಯಾಗಾರದಲ್ಲಿ ಬೆತ್ತದ ಕಲಾವಿದರು ಹೊಂಬಣ್ಣದ ಪಟ್ಟಿಗಳನ್ನು ಮೇಲೆ ಕೆಳಗೆ, ಮೇಲೆ ಕೆಳಗೆ ಹೆಣೆಯುತ್ತಾರೆ. ದಿಯಾ ಕೊನೆಯ ಗಂಟು ಕಟ್ಟಿ, ಪುಟ್ಟ ದೀಪವನ್ನು ಒಳಗಿಡುತ್ತಾಳೆ. ಗೋಡೆಗಳ ತುಂಬಾ ಬೆಳಕಿನ ನಕ್ಷತ್ರಗಳು! ಲಾಟೀನು ಪೂರ್ಣವಾಯಿತು. ಅಜ್ಜಿಯ ನಕ್ಷೆ ಮತ್ತೆ ಬೆಳಗಿತು, ಉತ್ತರಕ್ಕೆ, ಮೋಡ, ಜಲಪಾತ, ಜೀವಂತ ಬೇರಿನ ಸೇತುವೆಗಳ ಮೇಲೆ: ಮೇಘಾಲಯ."
+  }
+ ],
+ "places": [
+  [
+   "🍊",
+   "Jampui Hills",
+   "जंपुई पहाड़ियाँ",
+   "ಜಂಪುಯ್ ಬೆಟ್ಟ",
+   "These are the highest hills in Tripura, about 3,000 feet up. Most people here are Mizo, and their orchards and gardens grow oranges, ginger and coffee.",
+   "ये त्रिपुरा की सबसे ऊँची पहाड़ियाँ हैं, लगभग 3,000 फ़ुट ऊँची। यहाँ ज़्यादातर लोग मिज़ो हैं, और उनके बाग़ों में संतरे, अदरक और कॉफ़ी उगती है।",
+   "ಇವು ತ್ರಿಪುರದ ಅತಿ ಎತ್ತರದ ಬೆಟ್ಟಗಳು, ಸುಮಾರು 3,000 ಅಡಿ. ಇಲ್ಲಿನ ಹೆಚ್ಚಿನವರು ಮಿಜೋ ಜನ; ಅವರ ತೋಟಗಳಲ್ಲಿ ಕಿತ್ತಳೆ, ಶುಂಠಿ, ಕಾಫಿ ಬೆಳೆಯುತ್ತದೆ."
+  ],
+  [
+   "🗿",
+   "Unakoti",
+   "उनाकोटी",
+   "ಉನಕೋಟಿ",
+   "Huge faces were carved into this forest hillside more than 1,000 years ago. The tallest is about 30 feet high. Unakoti means one less than a crore!",
+   "1,000 साल से भी पहले इस जंगली पहाड़ी में विशाल चेहरे तराशे गए। सबसे ऊँचा लगभग 30 फ़ुट का है। उनाकोटी का मतलब है एक करोड़ से एक कम!",
+   "ಸಾವಿರ ವರ್ಷಗಳಿಗೂ ಹಿಂದೆ ಈ ಕಾಡಿನ ಬೆಟ್ಟದಲ್ಲಿ ದೈತ್ಯ ಮುಖಗಳನ್ನು ಕೆತ್ತಿದರು. ಅತಿ ಎತ್ತರದ್ದು ಸುಮಾರು 30 ಅಡಿ. ಉನಕೋಟಿ ಅಂದರೆ ಒಂದು ಕೋಟಿಗೆ ಒಂದು ಕಡಿಮೆ!"
+  ],
+  [
+   "🥥",
+   "Dumboor Lake",
+   "डुंबूर झील",
+   "ಡುಂಬೂರ್ ಸರೋವರ",
+   "Dumboor is shaped a little like a damaru, the small drum, and that gave it its name. It has 48 islands, and one of them is full of coconut palms.",
+   "डुंबूर का आकार कुछ-कुछ डमरू जैसा है, और इसी से इसे नाम मिला। इसमें 48 द्वीप हैं, और उनमें से एक नारियल के पेड़ों से भरा है।",
+   "ಡುಂಬೂರ್ ಸರೋವರದ ಆಕಾರ ಸ್ವಲ್ಪ ಡಮರುವಿನಂತಿದೆ; ಹೆಸರು ಬಂದಿದ್ದೂ ಅದರಿಂದಲೇ. ಇದರಲ್ಲಿ 48 ದ್ವೀಪಗಳಿವೆ; ಒಂದರ ತುಂಬಾ ತೆಂಗಿನ ಮರಗಳು."
+  ],
+  [
+   "🛶",
+   "Chabimura",
+   "छबिमुरा",
+   "ಛಬಿಮುರಾ",
+   "The only way to see these carvings well is from a boat. They were cut into a steep cliff above the river Gomati in the 15th or 16th century.",
+   "इन नक्काशियों को ठीक से देखने का रास्ता नाव ही है। ये 15वीं या 16वीं सदी में गोमती नदी के ऊपर खड़ी चट्टान में तराशी गई थीं।",
+   "ಈ ಕೆತ್ತನೆಗಳನ್ನು ಚೆನ್ನಾಗಿ ನೋಡಬೇಕೆಂದರೆ ದೋಣಿಯಲ್ಲೇ ಹೋಗಬೇಕು. 15 ಅಥವಾ 16ನೇ ಶತಮಾನದಲ್ಲಿ ಗೋಮತಿ ನದಿಯ ಮೇಲಿನ ಕಡಿದಾದ ಬಂಡೆಯಲ್ಲಿ ಇವನ್ನು ಕೆತ್ತಿದರು."
+  ],
+  [
+   "🛕",
+   "Bhuvaneswari Temple",
+   "भुवनेश्वरी मंदिर",
+   "ಭುವನೇಶ್ವರಿ ದೇವಸ್ಥಾನ",
+   "King Govinda Manikya built this small temple beside his palace at Udaipur in the 1660s or 1670s. The poet Rabindranath Tagore wrote about the king and the temple.",
+   "राजा गोविंद माणिक्य ने 1660 या 1670 के दशक में उदयपुर में अपने महल के पास यह छोटा मंदिर बनवाया। कवि रवींद्रनाथ टैगोर ने इस राजा और मंदिर के बारे में लिखा।",
+   "ರಾಜ ಗೋವಿಂದ ಮಾಣಿಕ್ಯ 1660 ಅಥವಾ 1670ರ ದಶಕದಲ್ಲಿ ಉದಯಪುರದ ತಮ್ಮ ಅರಮನೆಯ ಪಕ್ಕ ಈ ಪುಟ್ಟ ದೇವಸ್ಥಾನ ಕಟ್ಟಿಸಿದರು. ಕವಿ ರವೀಂದ್ರನಾಥ ಟ್ಯಾಗೋರ್ ಈ ರಾಜ, ದೇವಸ್ಥಾನದ ಬಗ್ಗೆ ಬರೆದಿದ್ದಾರೆ."
+  ],
+  [
+   "🐢",
+   "Matabari",
+   "माताबाड़ी",
+   "ಮಾತಾಬಾಡಿ",
+   "King Dhanya Manikya built the Tripura Sundari temple here in 1501, on a little hill shaped like a turtle's back. Real turtles swim in the pond beside it.",
+   "राजा धन्य माणिक्य ने 1501 में यहाँ त्रिपुर सुंदरी मंदिर बनवाया, कछुए की पीठ जैसी छोटी पहाड़ी पर। पास के तालाब में असली कछुए तैरते हैं।",
+   "ರಾಜ ಧನ್ಯ ಮಾಣಿಕ್ಯ 1501ರಲ್ಲಿ ಇಲ್ಲಿ ತ್ರಿಪುರ ಸುಂದರಿ ದೇವಸ್ಥಾನ ಕಟ್ಟಿಸಿದರು; ಅದಿರುವುದು ಆಮೆಯ ಬೆನ್ನಿನಂಥ ಪುಟ್ಟ ಗುಡ್ಡದ ಮೇಲೆ. ಪಕ್ಕದ ಕೊಳದಲ್ಲಿ ನಿಜವಾದ ಆಮೆಗಳು ಈಜುತ್ತವೆ."
+  ],
+  [
+   "🏺",
+   "Pilak",
+   "पिलक",
+   "ಪಿಲಕ್",
+   "People made Buddhist and Hindu art side by side at Pilak, from the 8th to the 12th century. Clay plaques with animals and flowers were found among the old bricks.",
+   "पिलक में 8वीं से 12वीं सदी तक बौद्ध और हिंदू कला साथ-साथ बनी। पुरानी ईंटों के बीच जानवरों और फूलों वाली मिट्टी की पट्टियाँ मिलीं।",
+   "ಪಿಲಕ್‌ನಲ್ಲಿ 8ರಿಂದ 12ನೇ ಶತಮಾನದವರೆಗೆ ಬೌದ್ಧ, ಹಿಂದೂ ಕಲೆ ಜೊತೆಜೊತೆಯಲ್ಲೇ ಬೆಳೆಯಿತು. ಹಳೆಯ ಇಟ್ಟಿಗೆಗಳ ನಡುವೆ ಪ್ರಾಣಿ, ಹೂವಿನ ಮಣ್ಣಿನ ಫಲಕಗಳು ಸಿಕ್ಕಿವೆ."
+  ],
+  [
+   "🐃",
+   "Trishna",
+   "तृष्णा",
+   "ತೃಷ್ಣಾ",
+   "Trishna forest became a wildlife sanctuary in 1988. Its stars are the gaur, the biggest wild cattle in the world, who come out quietly to graze.",
+   "तृष्णा का जंगल 1988 में वन्यजीव अभयारण्य बना। इसकी शान हैं गौर, दुनिया के सबसे बड़े जंगली मवेशी, जो चुपचाप चरने निकलते हैं।",
+   "ತೃಷ್ಣಾ ಕಾಡು 1988ರಲ್ಲಿ ವನ್ಯಜೀವಿ ಧಾಮವಾಯಿತು. ಇಲ್ಲಿನ ಹೆಮ್ಮೆ ಕಾಡುಕೋಣಗಳು; ಜಗತ್ತಿನ ಕಾಡು ದನಗಳಲ್ಲೇ ಅತಿ ದೊಡ್ಡವು. ಸದ್ದಿಲ್ಲದೆ ಮೇಯಲು ಹೊರಬರುತ್ತವೆ."
+  ],
+  [
+   "🏰",
+   "Neermahal",
+   "नीरमहल",
+   "ನೀರ್‌ಮಹಲ್",
+   "Neermahal means water palace. King Bir Bikram Kishore Manikya built it in the 1930s in the middle of Rudrasagar Lake, as a cool home for the summer.",
+   "नीरमहल यानी पानी का महल। राजा बीर बिक्रम किशोर माणिक्य ने इसे 1930 के दशक में रुद्रसागर झील के बीच बनवाया, गर्मियों के ठंडे घर के रूप में।",
+   "ನೀರ್‌ಮಹಲ್ ಅಂದರೆ ನೀರಿನ ಅರಮನೆ. ರಾಜ ಬೀರ್ ಬಿಕ್ರಮ್ ಕಿಶೋರ್ ಮಾಣಿಕ್ಯ 1930ರ ದಶಕದಲ್ಲಿ ಬೇಸಿಗೆಯ ತಂಪು ಮನೆಯಾಗಿ ರುದ್ರಸಾಗರ ಕೆರೆಯ ನಡುವೆ ಇದನ್ನು ಕಟ್ಟಿಸಿದರು."
+  ],
+  [
+   "🐒",
+   "Sepahijala",
+   "सिपाहीजला",
+   "ಸಿಪಾಹಿಜಲಾ",
+   "Monkeys with white rings like spectacles live in this forest near Agartala. Around 150 kinds of birds visit its trees and lakes.",
+   "अगरतला के पास के इस जंगल में चश्मे जैसे सफ़ेद घेरों वाले बंदर रहते हैं। लगभग 150 तरह के पक्षी इसके पेड़ों और झीलों पर आते हैं।",
+   "ಅಗರ್ತಲಾ ಬಳಿಯ ಈ ಕಾಡಿನಲ್ಲಿ ಕನ್ನಡಕದಂಥ ಬಿಳಿ ಉಂಗುರಗಳಿರುವ ಮುಸುವಗಳಿವೆ. ಸುಮಾರು 150 ಬಗೆಯ ಹಕ್ಕಿಗಳು ಇಲ್ಲಿನ ಮರ, ಕೆರೆಗಳಿಗೆ ಬರುತ್ತವೆ."
+  ],
+  [
+   "🏛️",
+   "Ujjayanta Palace",
+   "उज्जयंत महल",
+   "ಉಜ್ಜಯಂತ ಅರಮನೆ",
+   "This white palace in Agartala was finished in 1901, and Rabindranath Tagore gave it its name. Its middle dome is 86 feet high. Today it is the State Museum.",
+   "अगरतला का यह सफ़ेद महल 1901 में पूरा हुआ, और रवींद्रनाथ टैगोर ने इसे नाम दिया। इसका बीच का गुंबद 86 फ़ुट ऊँचा है। आज यह राज्य संग्रहालय है।",
+   "ಅಗರ್ತಲಾದ ಈ ಬಿಳಿ ಅರಮನೆ 1901ರಲ್ಲಿ ಪೂರ್ಣವಾಯಿತು; ಹೆಸರಿಟ್ಟವರು ರವೀಂದ್ರನಾಥ ಟ್ಯಾಗೋರ್. ಇದರ ನಡುವಿನ ಗುಮ್ಮಟ 86 ಅಡಿ ಎತ್ತರ. ಇಂದು ಇದು ರಾಜ್ಯದ ವಸ್ತುಸಂಗ್ರಹಾಲಯ."
+  ],
+  [
+   "🎍",
+   "Agartala · Bamboo",
+   "अगरतला · बाँस कला",
+   "ಅಗರ್ತಲಾ · ಬಿದಿರು ಕಲೆ",
+   "Tripura grows 21 kinds of bamboo. In Agartala, cane and bamboo artists learn and share their skill at an institute started in 1974.",
+   "त्रिपुरा में 21 तरह के बाँस उगते हैं। अगरतला में बेंत और बाँस के कारीगर 1974 में शुरू हुए एक संस्थान में अपना हुनर सीखते और बाँटते हैं।",
+   "ತ್ರಿಪುರದಲ್ಲಿ 21 ಬಗೆಯ ಬಿದಿರು ಬೆಳೆಯುತ್ತದೆ. ಅಗರ್ತಲಾದಲ್ಲಿ 1974ರಲ್ಲಿ ಶುರುವಾದ ಸಂಸ್ಥೆಯಲ್ಲಿ ಬೆತ್ತ, ಬಿದಿರಿನ ಕಲಾವಿದರು ಕೆಲಸ ಕಲಿಯುತ್ತಾರೆ, ಕಲಿಸುತ್ತಾರೆ."
+  ]
+ ],
+ "ploc": [
+  [
+   23.966,
+   92.277
+  ],
+  [
+   24.317,
+   92.067
+  ],
+  [
+   23.43,
+   91.83
+  ],
+  [
+   23.51,
+   91.59
+  ],
+  [
+   23.537,
+   91.495
+  ],
+  [
+   23.509,
+   91.5
+  ],
+  [
+   23.2,
+   91.6
+  ],
+  [
+   23.422,
+   91.313
+  ],
+  [
+   23.505,
+   91.315
+  ],
+  [
+   23.664,
+   91.312
+  ],
+  [
+   23.837,
+   91.283
+  ],
+  [
+   23.852,
+   91.285
+  ]
+ ],
+ "xtra": [
+  {
+   "ty": 100,
+   "la": 23.6164,
+   "lo": 91.1656,
+   "n": [
+    "Boxanagar",
+    "बॉक्सानगर",
+    "ಬಾಕ್ಸಾನಗರ"
+   ],
+   "f": [
+    "In 2002, a man digging his own land here hit some very old bricks. Under the soil lay a Buddhist stupa and a monastery, more than 1,000 years old!",
+    "2002 में एक आदमी को यहाँ अपनी ज़मीन खोदते हुए बहुत पुरानी ईंटें मिलीं। मिट्टी के नीचे 1,000 साल से भी पुराना बौद्ध स्तूप और मठ था!",
+    "2002ರಲ್ಲಿ ಇಲ್ಲಿ ತಮ್ಮ ಜಮೀನು ಅಗೆಯುತ್ತಿದ್ದವರಿಗೆ ಬಹಳ ಹಳೆಯ ಇಟ್ಟಿಗೆಗಳು ಸಿಕ್ಕವು. ಮಣ್ಣಿನಡಿ ಸಾವಿರ ವರ್ಷಗಳಿಗೂ ಹಳೆಯದಾದ ಬೌದ್ಧ ಸ್ತೂಪ, ವಿಹಾರ ಇದ್ದವು!"
+   ]
+  },
+  {
+   "ty": 101,
+   "la": 23.06,
+   "lo": 91.69,
+   "n": [
+    "Mahamuni Pagoda",
+    "महामुनि पगोडा",
+    "ಮಹಾಮುನಿ ಪಗೋಡ"
+   ],
+   "f": [
+    "This Buddhist pagoda stands at Manu Bankul, in the far south of Tripura. Mog families, and pilgrims from many other countries, come here to pray.",
+    "यह बौद्ध पगोडा त्रिपुरा के सुदूर दक्षिण में मनु बंकुल में है। मोग परिवार और दूसरे देशों के तीर्थयात्री भी यहाँ प्रार्थना करने आते हैं।",
+    "ಈ ಬೌದ್ಧ ಪಗೋಡ ತ್ರಿಪುರದ ದೂರದ ದಕ್ಷಿಣದ ಮನು ಬಂಕುಲ್‌ನಲ್ಲಿದೆ. ಮೋಗ್ ಜನ, ಬೇರೆ ದೇಶಗಳ ಯಾತ್ರಿಕರೂ ಪ್ರಾರ್ಥನೆಗೆ ಇಲ್ಲಿಗೆ ಬರುತ್ತಾರೆ."
+   ]
+  },
+  {
+   "ty": 102,
+   "la": 23.74,
+   "lo": 91.17,
+   "n": [
+    "Kamalasagar",
+    "कमलासागर",
+    "ಕಮಲಾಸಾಗರ"
+   ],
+   "f": [
+    "King Dhanya Manikya had this big lake dug in the 15th century. An old Kali temple looks down on it from a small hill, and families picnic under the trees.",
+    "राजा धन्य माणिक्य ने 15वीं सदी में यह बड़ी झील खुदवाई। छोटी पहाड़ी से एक पुराना काली मंदिर इसे देखता है, और परिवार पेड़ों के नीचे पिकनिक मनाते हैं।",
+    "ರಾಜ ಧನ್ಯ ಮಾಣಿಕ್ಯ 15ನೇ ಶತಮಾನದಲ್ಲಿ ಈ ದೊಡ್ಡ ಕೆರೆ ತೋಡಿಸಿದರು. ಪುಟ್ಟ ಗುಡ್ಡದ ಮೇಲೆ ಹಳೆಯ ಕಾಳಿ ದೇವಸ್ಥಾನವಿದೆ; ಮರಗಳ ಕೆಳಗೆ ಜನ ಬುತ್ತಿ ಊಟ ಮಾಡುತ್ತಾರೆ."
+   ]
+  },
+  {
+   "ty": 103,
+   "la": 23.833,
+   "lo": 91.29,
+   "n": [
+    "Gedu Mia's Mosque",
+    "गेदू मियाँ की मस्जिद",
+    "ಗೇದು ಮಿಯಾ ಮಸೀದಿ"
+   ],
+   "f": [
+    "This white mosque with its domes and minarets is one of the best known in Agartala. On Eid, its courtyard fills with people in their new clothes.",
+    "गुंबदों और मीनारों वाली यह सफ़ेद मस्जिद अगरतला की सबसे जानी-मानी मस्जिदों में से एक है। ईद पर इसका आँगन नए कपड़े पहने लोगों से भर जाता है।",
+    "ಗುಮ್ಮಟ, ಮಿನಾರುಗಳಿರುವ ಈ ಬಿಳಿ ಮಸೀದಿ ಅಗರ್ತಲಾದ ಹೆಸರಾಂತ ಮಸೀದಿಗಳಲ್ಲಿ ಒಂದು. ಈದ್ ದಿನ ಇದರ ಅಂಗಳ ಹೊಸ ಬಟ್ಟೆ ತೊಟ್ಟ ಜನರಿಂದ ತುಂಬುತ್ತದೆ."
+   ]
+  },
+  {
+   "ty": 104,
+   "la": 23.857,
+   "lo": 91.288,
+   "n": [
+    "Heritage Park",
+    "हेरिटेज पार्क",
+    "ಹೆರಿಟೇಜ್ ಪಾರ್ಕ್"
+   ],
+   "f": [
+    "Walk round all of Tripura in one hour! This park in Agartala opened in 2012 and has small models of nine famous places, set among trees and lawns.",
+    "एक घंटे में पूरा त्रिपुरा घूम लो! अगरतला का यह पार्क 2012 में खुला और पेड़ों और घास के बीच नौ मशहूर जगहों के छोटे मॉडल दिखाता है।",
+    "ಒಂದೇ ಗಂಟೆಯಲ್ಲಿ ಇಡೀ ತ್ರಿಪುರ ಸುತ್ತಿ ಬನ್ನಿ! ಅಗರ್ತಲಾದ ಈ ಉದ್ಯಾನ 2012ರಲ್ಲಿ ತೆರೆಯಿತು; ಮರ, ಹುಲ್ಲುಹಾಸಿನ ನಡುವೆ ಒಂಬತ್ತು ಹೆಸರಾಂತ ಜಾಗಗಳ ಪುಟ್ಟ ಮಾದರಿಗಳಿವೆ."
+   ]
+  },
+  {
+   "ty": 105,
+   "la": 24.28,
+   "lo": 92.16,
+   "n": [
+    "Rowa Sanctuary",
+    "रोवा अभयारण्य",
+    "ರೋವಾ ವನ್ಯಜೀವಿ ಧಾಮ"
+   ],
+   "f": [
+    "Rowa is a very small sanctuary in north Tripura. You can walk through it in a morning and still meet monkeys, butterflies and many birds.",
+    "रोवा उत्तर त्रिपुरा का बहुत छोटा अभयारण्य है। एक सुबह में इसे पैदल घूम सकते हैं, फिर भी बंदर, तितलियाँ और बहुत से पक्षी मिल जाते हैं।",
+    "ರೋವಾ ಉತ್ತರ ತ್ರಿಪುರದ ಬಹಳ ಪುಟ್ಟ ವನ್ಯಜೀವಿ ಧಾಮ. ಒಂದೇ ಬೆಳಿಗ್ಗೆಯಲ್ಲಿ ನಡೆದು ನೋಡಬಹುದು; ಆದರೂ ಕೋತಿ, ಚಿಟ್ಟೆ, ಎಷ್ಟೋ ಹಕ್ಕಿಗಳು ಕಾಣುತ್ತವೆ."
+   ]
+  }
+ ],
+ "visit": "https://tripuratourism.gov.in",
+ "spec": [
+  [
+   0,
+   23.837,
+   91.283
+  ],
+  [
+   1,
+   24.17,
+   92.03
+  ],
+  [
+   2,
+   23.7,
+   91.6
+  ],
+  [
+   3,
+   23.664,
+   91.312
+  ],
+  [
+   4,
+   23.422,
+   91.313
+  ],
+  [
+   5,
+   23.852,
+   91.285
+  ],
+  [
+   6,
+   23.83,
+   91.28
+  ],
+  [
+   7,
+   23.84,
+   91.63
+  ],
+  [
+   8,
+   23.509,
+   91.5
+  ],
+  [
+   9,
+   23.4,
+   91.7
+  ],
+  [
+   10,
+   23.93,
+   91.5
+  ],
+  [
+   11,
+   23.966,
+   92.277
+  ]
+ ],
+ "peek": {
+  "en": "A palace in the middle of a lake, giant faces in a forest cliff, and monkeys who seem to wear spectacles",
+  "hi": "झील के बीच एक महल, जंगल की चट्टान में विशाल चेहरे, और चश्मा पहने लगते बंदर",
+  "kn": "ಕೆರೆಯ ನಡುವೆ ಒಂದು ಅರಮನೆ, ಕಾಡಿನ ಬಂಡೆಯಲ್ಲಿ ದೈತ್ಯ ಮುಖಗಳು, ಕನ್ನಡಕ ಹಾಕಿದಂತೆ ಕಾಣುವ ಮುಸುವಗಳು"
+ },
+ "mapcol": "#7a4a12",
+ "landc": [
+  "#e9f3d3",
+  "#b5d48a"
+ ],
+ "rland": [
+  "#93d0ee",
+  "#f4fbf3",
+  "#7fbf5f",
+  "#4c8f3a",
+  "palm"
+ ],
+ "colpal": [
+  "#c98a2c",
+  "#f0d79a",
+  "#7a4a1e",
+  "#2e7d3c",
+  "#d23c2a",
+  "#f2c12e",
+  "#ffffff",
+  "#1f4f8f",
+  "#e88a3a",
+  "#222",
+  "#8fd0c4",
+  "#8a3f7a"
+ ],
+ "ground": {
+  "g": [
+   "#2c7a35",
+   "#63ad4c",
+   "#b7dc86"
+  ],
+  "soil": "#b0623a",
+  "f": [
+   "#d3e07a",
+   "#93cc62",
+   "#ecd06a",
+   "#79b85a"
+  ],
+  "trees": "bamboo palm broad",
+  "hill": "#6fa85e",
+  "wall": [
+   "#f1e0b8",
+   "#ffffff",
+   "#d9a86c"
+  ],
+  "roof": [
+   "#b4472f",
+   "#9a7b4a"
+  ],
+  "kind": "forest"
+ },
+ "fact": [
+  [
+   "Ujjayanta Palace has three domes, big gardens and pools. Long ago, Tripura's kings lived here.",
+   "उज्जयंत महल में तीन गुंबद, बड़े बाग़ और तालाब हैं। कभी यहाँ त्रिपुरा के राजा रहते थे।",
+   "ಉಜ್ಜಯಂತ ಅರಮನೆಗೆ ಮೂರು ಗುಮ್ಮಟ, ದೊಡ್ಡ ತೋಟ, ಕೊಳಗಳಿವೆ. ಹಿಂದೆ ತ್ರಿಪುರದ ರಾಜರು ಇಲ್ಲಿ ವಾಸಿಸುತ್ತಿದ್ದರು."
+  ],
+  [
+   "The queen pineapple is Tripura's state fruit. It is small, golden and smells so sweet that bees follow it.",
+   "क्वीन अनानास त्रिपुरा का राज्य फल है। यह छोटा, सुनहरा और इतना ख़ुशबूदार है कि मधुमक्खियाँ पीछे चली आती हैं।",
+   "ರಾಣಿ ಅನಾನಸ್ ತ್ರಿಪುರದ ರಾಜ್ಯ ಹಣ್ಣು. ಪುಟ್ಟದು, ಹೊಂಬಣ್ಣ; ಪರಿಮಳಕ್ಕೆ ಜೇನುಹುಳುಗಳೂ ಹಿಂದೆ ಬರುತ್ತವೆ."
+  ],
+  [
+   "The rignai is a long handwoven cloth that Tripuri women wrap round the waist. It got a GI tag in 2024.",
+   "रिग्नाई हाथ से बुना लंबा कपड़ा है जिसे त्रिपुरी महिलाएँ कमर पर लपेटती हैं। इसे 2024 में जीआई टैग मिला।",
+   "ರಿಗ್ನಾಯ್ ತ್ರಿಪುರಿ ಮಹಿಳೆಯರು ಸೊಂಟಕ್ಕೆ ಸುತ್ತಿಕೊಳ್ಳುವ ಉದ್ದನೆಯ ಕೈಮಗ್ಗದ ಬಟ್ಟೆ. 2024ರಲ್ಲಿ ಇದಕ್ಕೆ ಜಿಐ ಗುರುತು ಸಿಕ್ಕಿತು."
+  ],
+  [
+   "This monkey is Tripura's state animal. The white rings round its eyes look just like spectacles!",
+   "यह लंगूर त्रिपुरा का राज्य पशु है। इसकी आँखों के चारों ओर के सफ़ेद घेरे बिल्कुल चश्मे जैसे लगते हैं!",
+   "ಈ ಮುಸುವ ತ್ರಿಪುರದ ರಾಜ್ಯ ಪ್ರಾಣಿ. ಕಣ್ಣಿನ ಸುತ್ತಲಿನ ಬಿಳಿ ಉಂಗುರಗಳು ಥೇಟ್ ಕನ್ನಡಕದಂತೆಯೇ ಇವೆ!"
+  ],
+  [
+   "Nageshwar is the state flower, white outside and gold inside. Its tree has wood as hard as iron.",
+   "नागकेसर राज्य पुष्प है, बाहर से सफ़ेद और बीच में सुनहरा। इसके पेड़ की लकड़ी लोहे जैसी सख़्त होती है।",
+   "ನಾಗಸಂಪಿಗೆ ತ್ರಿಪುರದ ರಾಜ್ಯ ಹೂವು; ದಳ ಬಿಳಿ, ನಡುವೆ ಚಿನ್ನ. ಇದರ ಮರ ಕಬ್ಬಿಣದಷ್ಟು ಗಟ್ಟಿ."
+  ],
+  [
+   "Tripura's artists turn a piece of bamboo into a water bottle. It is light, strong and has no plastic outside.",
+   "त्रिपुरा के कारीगर बाँस के टुकड़े से पानी की बोतल बना देते हैं। यह हल्की और मज़बूत है, और बाहर प्लास्टिक नहीं।",
+   "ತ್ರಿಪುರದ ಕಲಾವಿದರು ಬಿದಿರಿನ ತುಂಡಿನಿಂದ ನೀರಿನ ಸೀಸೆ ಮಾಡುತ್ತಾರೆ. ಹಗುರ, ಗಟ್ಟಿ; ಹೊರಗೆ ಪ್ಲಾಸ್ಟಿಕ್ ಇಲ್ಲ."
+  ],
+  [
+   "Cane is a climbing palm. Warmed over a flame, it bends into any shape, even the round arms of a chair.",
+   "बेंत एक चढ़ने वाला ताड़ है। आँच पर गरम करने से यह किसी भी आकार में मुड़ जाता है, कुर्सी के गोल हत्थों में भी।",
+   "ಬೆತ್ತ ಅಂದರೆ ಬಳ್ಳಿಯಂತೆ ಹತ್ತುವ ಒಂದು ತಾಳೆ ಗಿಡ. ಬೆಂಕಿಗೆ ಹಿಡಿದು ಬಿಸಿಮಾಡಿದರೆ ಕುರ್ಚಿಯ ದುಂಡು ಕೈಗಳಂತೆ ಹೇಗೆ ಬೇಕಾದರೂ ಬಾಗುತ್ತದೆ."
+  ],
+  [
+   "Awan bangwi is sticky rice boiled in a cone of leaves. The sweet kind has cashews, raisins and ghee.",
+   "अवान बंगवी पत्तों के शंकु में उबला चिपचिपा चावल है। मीठे वाले में काजू, किशमिश और घी होता है।",
+   "ಅವಾನ್ ಬಂಗ್ವಿ ಅಂದರೆ ಎಲೆಯ ಕೊಟ್ಟೆಯಲ್ಲಿ ಬೇಯಿಸಿದ ಅಂಟಕ್ಕಿ. ಸಿಹಿಯದಕ್ಕೆ ಗೋಡಂಬಿ, ದ್ರಾಕ್ಷಿ, ತುಪ್ಪ ಹಾಕುತ್ತಾರೆ."
+  ],
+  [
+   "These soft pedas of milk and sugar are offered at the Tripura Sundari temple. They got a GI tag in 2024.",
+   "दूध और चीनी के ये नरम पेड़े त्रिपुर सुंदरी मंदिर में चढ़ाए जाते हैं। इन्हें 2024 में जीआई टैग मिला।",
+   "ಹಾಲು, ಸಕ್ಕರೆಯ ಈ ಮೆತ್ತನೆಯ ಪೇಡಗಳನ್ನು ತ್ರಿಪುರ ಸುಂದರಿ ದೇವಸ್ಥಾನದಲ್ಲಿ ಅರ್ಪಿಸುತ್ತಾರೆ. 2024ರಲ್ಲಿ ಜಿಐ ಗುರುತು ಸಿಕ್ಕಿತು."
+  ],
+  [
+   "Reang girls dance hojagiri standing on a clay pitcher, with a bottle and a lamp on the head. Nothing falls!",
+   "रियांग लड़कियाँ मिट्टी के घड़े पर खड़े होकर, सिर पर बोतल और दीप रखकर होजागिरी नाचती हैं। कुछ भी नहीं गिरता!",
+   "ರಿಯಾಂಗ್ ಹುಡುಗಿಯರು ಮಣ್ಣಿನ ಕೊಡದ ಮೇಲೆ ನಿಂತು, ತಲೆಯ ಮೇಲೆ ಸೀಸೆ, ದೀಪ ಇಟ್ಟು ಹೊಜಾಗಿರಿ ಕುಣಿಯುತ್ತಾರೆ. ಏನೂ ಬೀಳುವುದಿಲ್ಲ!"
+  ],
+  [
+   "The chongpreng is a wooden lute of the Tripuri people. Its soft, humming strings go with old songs.",
+   "चोंगप्रेंग त्रिपुरी लोगों का लकड़ी का तार वाला बाजा है। इसके मधुर तार पुराने गीतों का साथ देते हैं।",
+   "ಚೋಂಗ್‌ಪ್ರೆಂಗ್ ತ್ರಿಪುರಿ ಜನರ ಮರದ ತಂತಿವಾದ್ಯ. ಇದರ ಮೆಲುದನಿ ಹಳೆಯ ಹಾಡುಗಳಿಗೆ ಜೊತೆಯಾಗುತ್ತದೆ."
+  ],
+  [
+   "The green imperial pigeon is the state bird. It swallows whole fruits and plants new trees with the seeds.",
+   "हरा शाही कबूतर राज्य पक्षी है। यह पूरे फल निगल जाता है और बीजों से नए पेड़ उगाता है।",
+   "ಹಸಿರು ರಾಜ ಪಾರಿವಾಳ ತ್ರಿಪುರದ ರಾಜ್ಯ ಹಕ್ಕಿ. ಇಡೀ ಹಣ್ಣನ್ನೇ ನುಂಗಿ, ಬೀಜಗಳಿಂದ ಹೊಸ ಮರಗಳು ಬೆಳೆಯಲು ನೆರವಾಗುತ್ತದೆ."
+  ],
+  [
+   "To reach Neermahal you take a boat. Its builders mixed Hindu and Mughal styles, with domes and arches.",
+   "नीरमहल नाव से पहुँचते हैं। इसे बनाने वालों ने गुंबदों और मेहराबों में हिंदू और मुग़ल शैली मिलाई।",
+   "ನೀರ್‌ಮಹಲ್‌ಗೆ ದೋಣಿಯಲ್ಲೇ ಹೋಗಬೇಕು. ಗುಮ್ಮಟ, ಕಮಾನುಗಳಲ್ಲಿ ಹಿಂದೂ, ಮೊಘಲ್ ಶೈಲಿ ಎರಡೂ ಬೆರೆತಿವೆ."
+  ],
+  [
+   "Jackfruit is the biggest fruit that grows on a tree. Green ones are cooked like a vegetable in Tripura.",
+   "कटहल पेड़ पर लगने वाला सबसे बड़ा फल है। त्रिपुरा में कच्चे कटहल की सब्ज़ी बनती है।",
+   "ಮರದಲ್ಲಿ ಬಿಡುವ ಹಣ್ಣುಗಳಲ್ಲೇ ಅತಿ ದೊಡ್ಡದು ಹಲಸು. ತ್ರಿಪುರದಲ್ಲಿ ಎಳೆಯ ಕಾಯಿಯ ಪಲ್ಯ ಮಾಡುತ್ತಾರೆ."
+  ],
+  [
+   "The risa is a narrow cloth woven on a small loom at home. It is also given to guests as an honour.",
+   "रीसा घर के छोटे करघे पर बुना पतला कपड़ा है। इसे मेहमानों को सम्मान में भी पहनाते हैं।",
+   "ರೀಸಾ ಅಂದರೆ ಮನೆಯ ಪುಟ್ಟ ಮಗ್ಗದಲ್ಲಿ ನೇಯ್ದ ಕಿರಿದಾದ ಬಟ್ಟೆ. ಅತಿಥಿಗಳಿಗೆ ಗೌರವವಾಗಿಯೂ ಇದನ್ನು ಹೊದಿಸುತ್ತಾರೆ."
+  ],
+  [
+   "The capped langur has dark hair that sits like a little cap. It eats leaves, and leaps from tree to tree.",
+   "इस लंगूर के सिर के गहरे बाल छोटी टोपी जैसे लगते हैं। यह पत्ते खाता है और पेड़ से पेड़ पर कूदता है।",
+   "ಈ ಮುಸುವದ ತಲೆಯ ಕಪ್ಪು ಕೂದಲು ಪುಟ್ಟ ಟೋಪಿಯಂತೆ ಕಾಣುತ್ತದೆ. ಎಲೆ ತಿನ್ನುತ್ತಾ ಮರದಿಂದ ಮರಕ್ಕೆ ಜಿಗಿಯುತ್ತದೆ."
+  ],
+  [
+   "One golden champa can fill a whole room with its sweet smell. People float the flowers in bowls of water.",
+   "एक सुनहरा चंपा पूरे कमरे को महका देता है। लोग इन फूलों को पानी के कटोरे में तैराते हैं।",
+   "ಒಂದು ಚಿನ್ನದ ಸಂಪಿಗೆ ಸಾಕು, ಇಡೀ ಕೋಣೆ ಘಮಘಮಿಸುತ್ತದೆ. ಜನ ಈ ಹೂಗಳನ್ನು ನೀರಿನ ಬಟ್ಟಲಲ್ಲಿ ತೇಲಿಸುತ್ತಾರೆ."
+  ],
+  [
+   "A bamboo stem is hollow with a wall at every ring. Cut it below a ring and you have a ready-made mug!",
+   "बाँस अंदर से खोखला होता है और हर गाँठ पर दीवार होती है। गाँठ के नीचे से काटो तो मग तैयार!",
+   "ಬಿದಿರು ಒಳಗೆ ಪೊಳ್ಳು, ಪ್ರತಿ ಗೆಣ್ಣಿನಲ್ಲೂ ಒಂದು ಗೋಡೆ. ಗೆಣ್ಣಿನ ಕೆಳಗೆ ಕತ್ತರಿಸಿದರೆ ಲೋಟ ಸಿದ್ಧ!"
+  ],
+  [
+   "A mura is a low stool of bamboo and split cane. It is so light that it goes wherever the talk is.",
+   "मूढ़ा बाँस और चिरी बेंत की नीची बैठक है। इतना हल्का कि जहाँ गपशप हो, वहीं उठा ले जाओ।",
+   "ಮೋಡಾ ಅಂದರೆ ಬಿದಿರು, ಸೀಳಿದ ಬೆತ್ತದ ತಗ್ಗಿನ ಪೀಠ. ತುಂಬಾ ಹಗುರ; ಮಾತುಕತೆ ಎಲ್ಲಿದೆಯೋ ಅಲ್ಲಿಗೆ ಒಯ್ಯಬಹುದು."
+  ],
+  [
+   "Bhapa pitha is a steamed rice cake with melted jaggery and coconut inside. It is a winter morning treat.",
+   "भापा पीठा भाप में पका चावल का केक है, अंदर पिघला गुड़ और नारियल। यह सर्दी की सुबह का मज़ा है।",
+   "ಭಾಪಾ ಪೀಠಾ ಹಬೆಯಲ್ಲಿ ಬೇಯಿಸಿದ ಅಕ್ಕಿಯ ಕಡುಬು; ಒಳಗೆ ಕರಗಿದ ಬೆಲ್ಲ, ತೆಂಗಿನಕಾಯಿ. ಚಳಿಗಾಲದ ಬೆಳಗಿನ ಸಿಹಿ ತಿಂಡಿ."
+  ],
+  [
+   "Naru are little balls of coconut cooked in jaggery. Grandmothers keep a jar ready for every visitor.",
+   "नाड़ू गुड़ में पके नारियल के छोटे लड्डू हैं। दादी-नानी हर मेहमान के लिए एक डिब्बा तैयार रखती हैं।",
+   "ಇವು ಬೆಲ್ಲದ ಪಾಕದಲ್ಲಿ ತೆಂಗಿನ ತುರಿ ಹಾಕಿ ಕಟ್ಟಿದ ಪುಟ್ಟ ಉಂಡೆಗಳು. ಅಜ್ಜಿಯರು ಬಂದವರಿಗೆಲ್ಲ ಕೊಡಲು ಡಬ್ಬಿ ತುಂಬಿಡುತ್ತಾರೆ."
+  ],
+  [
+   "In the lebang dance, men clap split bamboos and women wave scarves, as if catching bright little insects.",
+   "लेबांग नाच में पुरुष चिरे बाँस बजाते हैं और महिलाएँ दुपट्टे लहराती हैं, मानो रंगीन कीट पकड़ रही हों।",
+   "ಲೆಬಾಂಗ್ ನೃತ್ಯದಲ್ಲಿ ಗಂಡಸರು ಸೀಳಿದ ಬಿದಿರು ಬಡಿಯುತ್ತಾರೆ, ಹೆಂಗಸರು ಬಣ್ಣದ ಹುಳು ಹಿಡಿಯುವಂತೆ ವಸ್ತ್ರ ಬೀಸುತ್ತಾರೆ."
+  ],
+  [
+   "The sarinda is carved from one block of wood. Played with a bow, it sounds almost like a person singing.",
+   "सारिंदा लकड़ी के एक ही टुकड़े से तराशा जाता है। कमानी से बजाने पर यह लगभग गाते हुए इंसान जैसा लगता है।",
+   "ಸಾರಿಂದಾವನ್ನು ಮರದ ಒಂದೇ ತುಂಡಿನಿಂದ ಕೆತ್ತುತ್ತಾರೆ. ಕಮಾನಿನಿಂದ ನುಡಿಸಿದರೆ ಯಾರೋ ಹಾಡಿದಂತೆಯೇ ಕೇಳುತ್ತದೆ."
+  ],
+  [
+   "The emerald dove walks on the forest floor, looking for seeds. In the shade its green wings are hard to see.",
+   "पन्ना फ़ाख़्ता जंगल की ज़मीन पर चलकर बीज ढूँढती है। छाया में इसके हरे पंख मुश्किल से दिखते हैं।",
+   "ಪಚ್ಚೆ ಪಾರಿವಾಳ ಕಾಡಿನ ನೆಲದ ಮೇಲೆ ನಡೆಯುತ್ತಾ ಬೀಜ ಹುಡುಕುತ್ತದೆ. ನೆರಳಿನಲ್ಲಿ ಇದರ ಹಸಿರು ರೆಕ್ಕೆ ಕಾಣುವುದೇ ಕಷ್ಟ."
+  ],
+  [
+   "On a rainy day in Tripura, people cook khichuri, soft yellow rice and dal with a spoon of ghee.",
+   "त्रिपुरा में बारिश के दिन खिचुड़ी बनती है, नरम पीले चावल और दाल, ऊपर एक चम्मच घी।",
+   "ತ್ರಿಪುರದಲ್ಲಿ ಮಳೆ ಬಂದ ದಿನ ಖಿಚುಡಿ ಮಾಡುತ್ತಾರೆ; ಮೆತ್ತನೆಯ ಹಳದಿ ಅನ್ನ, ಬೇಳೆ, ಮೇಲೆ ಒಂದು ಚಮಚ ತುಪ್ಪ."
+  ],
+  [
+   "Luchi is a soft white puri, puffed up like a balloon. With potato curry, it makes a holiday breakfast.",
+   "लुची नरम सफ़ेद पूरी है, गुब्बारे जैसी फूली हुई। आलू की सब्ज़ी के साथ यह छुट्टी का नाश्ता है।",
+   "ಲುಚಿ ಅಂದರೆ ಬಲೂನಿನಂತೆ ಉಬ್ಬಿದ ಮೆತ್ತನೆಯ ಬಿಳಿ ಪೂರಿ. ಆಲೂಗಡ್ಡೆ ಪಲ್ಯದ ಜೊತೆ ರಜೆಯ ದಿನದ ತಿಂಡಿ."
+  ],
+  [
+   "The cashew nut hangs outside its fruit, like a little comma! Cashew trees grow on Tripura's low hills.",
+   "काजू अपने फल के बाहर लटकता है, छोटे अल्पविराम की तरह! त्रिपुरा की नीची पहाड़ियों पर काजू के पेड़ हैं।",
+   "ಗೋಡಂಬಿ ಹಣ್ಣಿನ ಹೊರಗೆ ಪುಟ್ಟ ಅಲ್ಪವಿರಾಮದಂತೆ ತೂಗುತ್ತದೆ! ತ್ರಿಪುರದ ತಗ್ಗಿನ ಬೆಟ್ಟಗಳಲ್ಲಿ ಗೇರು ಮರಗಳಿವೆ."
+  ],
+  [
+   "Litchis ripen at the start of summer. Peel the rough red skin and the fruit inside is white and juicy.",
+   "लीची गर्मी की शुरुआत में पकती है। खुरदरा लाल छिलका उतारो तो अंदर सफ़ेद, रसीला फल है।",
+   "ಲಿಚಿ ಬೇಸಿಗೆಯ ಶುರುವಿನಲ್ಲಿ ಮಾಗುತ್ತದೆ. ಒರಟಾದ ಕೆಂಪು ಸಿಪ್ಪೆ ಸುಲಿದರೆ ಒಳಗೆ ಬಿಳಿ, ರಸಭರಿತ ಹಣ್ಣು."
+  ],
+  [
+   "Battery rickshaws hum through the lanes of Agartala. They make no smoke and hardly any noise.",
+   "अगरतला की गलियों में बैटरी वाले रिक्शे चलते हैं। न धुआँ, न शोर।",
+   "ಅಗರ್ತಲಾದ ಗಲ್ಲಿಗಳಲ್ಲಿ ಬ್ಯಾಟರಿಯ ರಿಕ್ಷಾಗಳು ಓಡುತ್ತವೆ. ಹೊಗೆಯಿಲ್ಲ, ಗಲಾಟೆಯೂ ಇಲ್ಲ."
+  ],
+  [
+   "Patishapta is a thin pancake rolled round coconut and jaggery. Families make it for the harvest festival in January.",
+   "पाटीशाप्टा नारियल और गुड़ भरकर लपेटा पतला चीला है। जनवरी के फ़सल उत्सव पर घर-घर बनता है।",
+   "ಪಾಟಿಶಾಪ್ಟಾ ಅಂದರೆ ತೆಂಗಿನಕಾಯಿ, ಬೆಲ್ಲ ತುಂಬಿ ಸುತ್ತಿದ ತೆಳು ದೋಸೆ. ಜನವರಿಯ ಸುಗ್ಗಿ ಹಬ್ಬಕ್ಕೆ ಮನೆಮನೆಯಲ್ಲೂ ಮಾಡುತ್ತಾರೆ."
+  ],
+  [
+   "The black softshell turtles of Matabari are very rare in the world. Here people love and protect them.",
+   "माताबाड़ी के काले नरम-खोल कछुए दुनिया में बहुत कम हैं। यहाँ लोग इन्हें प्यार करते और बचाते हैं।",
+   "ಮಾತಾಬಾಡಿಯ ಈ ಕಪ್ಪು ಆಮೆಗಳು ಜಗತ್ತಿನಲ್ಲಿ ಬಹಳ ಅಪರೂಪ. ಇಲ್ಲಿ ಜನ ಇವನ್ನು ಪ್ರೀತಿಯಿಂದ ಕಾಪಾಡುತ್ತಾರೆ."
+  ],
+  [
+   "A gaur can be taller than a grown-up at the shoulder. It looks as if it is wearing white socks!",
+   "गौर कंधे तक बड़े आदमी से भी ऊँचा हो सकता है। लगता है मानो उसने सफ़ेद मोज़े पहने हों!",
+   "ಕಾಡುಕೋಣದ ಭುಜ ದೊಡ್ಡವರಿಗಿಂತಲೂ ಎತ್ತರ ಇರಬಹುದು. ಬಿಳಿ ಕಾಲುಚೀಲ ಹಾಕಿಕೊಂಡಂತೆ ಕಾಣುತ್ತದೆ!"
+  ],
+  [
+   "This macaque has a short, curly tail like a pig's. It carries extra fruit home in its cheeks.",
+   "इस बंदर की पूँछ सूअर जैसी छोटी और मुड़ी होती है। यह बचे फल गालों में भरकर ले जाता है।",
+   "ಈ ಕೋತಿಯ ಬಾಲ ಹಂದಿಯದರಂತೆ ಚಿಕ್ಕದು, ಸುರುಳಿ. ಹೆಚ್ಚಿನ ಹಣ್ಣನ್ನು ಕೆನ್ನೆಯೊಳಗೆ ತುಂಬಿಕೊಂಡು ಹೋಗುತ್ತದೆ."
+  ],
+  [
+   "These little ducks whistle as they fly. In winter, big flocks rest on Rudrasagar Lake near Neermahal.",
+   "ये छोटी बत्तखें उड़ते हुए सीटी बजाती हैं। सर्दियों में इनके झुंड नीरमहल के पास रुद्रसागर झील पर रुकते हैं।",
+   "ಈ ಪುಟ್ಟ ಬಾತುಕೋಳಿಗಳು ಹಾರುವಾಗ ಸಿಳ್ಳೆ ಹಾಕುತ್ತವೆ. ಚಳಿಗಾಲದಲ್ಲಿ ಹಿಂಡು ಹಿಂಡಾಗಿ ರುದ್ರಸಾಗರದಲ್ಲಿ ತಂಗುತ್ತವೆ."
+  ],
+  [
+   "The roof of this temple mixes a Bengal hut and a Buddhist stupa. The style is special to Tripura.",
+   "इस मंदिर की छत में बंगाल की झोंपड़ी और बौद्ध स्तूप का मेल है। यह शैली त्रिपुरा की ख़ास है।",
+   "ಈ ದೇವಸ್ಥಾನದ ಛಾವಣಿಯಲ್ಲಿ ಬಂಗಾಳದ ಗುಡಿಸಲು, ಬೌದ್ಧ ಸ್ತೂಪ ಎರಡೂ ಬೆರೆತಿವೆ. ಈ ಶೈಲಿ ತ್ರಿಪುರದ ವಿಶೇಷ."
+  ],
+  [
+   "This small brick temple has a roof curved like a bamboo hut in the rain. It stands near the river Gomati.",
+   "ईंटों के इस छोटे मंदिर की छत बारिश वाली बाँस की झोंपड़ी जैसी मुड़ी है। यह गोमती नदी के पास है।",
+   "ಇಟ್ಟಿಗೆಯ ಈ ಪುಟ್ಟ ದೇವಸ್ಥಾನದ ಛಾವಣಿ ಬಿದಿರಿನ ಗುಡಿಸಲಿನಂತೆ ಬಾಗಿದೆ. ಇದು ಗೋಮತಿ ನದಿಯ ಹತ್ತಿರವಿದೆ."
+  ],
+  [
+   "Mahamuni Pagoda rises like a golden bell. Its little chimes ring when the wind blows from the hills.",
+   "महामुनि पगोडा सुनहरी घंटी की तरह उठता है। पहाड़ियों से हवा चले तो इसकी छोटी घंटियाँ बजती हैं।",
+   "ಮಹಾಮುನಿ ಪಗೋಡ ಚಿನ್ನದ ಗಂಟೆಯಂತೆ ನಿಂತಿದೆ. ಬೆಟ್ಟದ ಗಾಳಿ ಬೀಸಿದಾಗ ಪುಟ್ಟ ಗಂಟೆಗಳು ಕಿಣಿಕಿಣಿ ಅನ್ನುತ್ತವೆ."
+  ],
+  [
+   "Agartala has temples, mosques, churches and Buddhist viharas, and children enjoy the sweets of every festival.",
+   "अगरतला में मंदिर, मस्जिद, चर्च और बौद्ध विहार हैं, और बच्चे हर त्योहार की मिठाई का मज़ा लेते हैं।",
+   "ಅಗರ್ತಲಾದಲ್ಲಿ ದೇವಸ್ಥಾನ, ಮಸೀದಿ, ಚರ್ಚ್, ಬೌದ್ಧ ವಿಹಾರಗಳಿವೆ; ಮಕ್ಕಳಿಗೆ ಎಲ್ಲ ಹಬ್ಬಗಳ ಸಿಹಿಯೂ ಇಷ್ಟ."
+  ],
+  [
+   "Artists at Pilak pressed pictures into wet clay and baked them hard. The clay has lasted over 1,000 years!",
+   "पिलक के कलाकार गीली मिट्टी में चित्र बनाकर उसे पकाते थे। वह मिट्टी 1,000 साल से ज़्यादा टिकी है!",
+   "ಪಿಲಕ್ ಕಲಾವಿದರು ಹಸಿ ಮಣ್ಣಿನಲ್ಲಿ ಚಿತ್ರ ಮಾಡಿ ಸುಡುತ್ತಿದ್ದರು. ಆ ಮಣ್ಣು ಸಾವಿರ ವರ್ಷಕ್ಕೂ ಹೆಚ್ಚು ಉಳಿದಿದೆ!"
+  ],
+  [
+   "Tripura's kings made their own silver coins more than 500 years ago. Many of them show a lion.",
+   "त्रिपुरा के राजाओं ने 500 साल से भी पहले अपने चाँदी के सिक्के बनवाए। कई पर शेर बना है।",
+   "ತ್ರಿಪುರದ ರಾಜರು 500 ವರ್ಷಗಳಿಗೂ ಹಿಂದೆ ತಮ್ಮದೇ ಬೆಳ್ಳಿ ನಾಣ್ಯ ಮಾಡಿಸಿದ್ದರು. ಹಲವು ನಾಣ್ಯಗಳ ಮೇಲೆ ಸಿಂಹವಿದೆ."
+  ],
+  [
+   "Hill farmers carry rice and vegetables home in this basket. The strap rests on the head, so hands stay free.",
+   "पहाड़ी किसान इस टोकरी में धान और सब्ज़ी घर लाते हैं। पट्टा सिर पर रहता है, तो हाथ ख़ाली रहते हैं।",
+   "ಬೆಟ್ಟದ ರೈತರು ಈ ಬುಟ್ಟಿಯಲ್ಲಿ ಭತ್ತ, ತರಕಾರಿ ಹೊತ್ತು ತರುತ್ತಾರೆ. ಪಟ್ಟಿ ತಲೆಯ ಮೇಲಿರುವುದರಿಂದ ಕೈಗಳು ಬಿಡುವಾಗಿರುತ್ತವೆ."
+  ],
+  [
+   "Inside every incense stick is a thin bamboo stick. Tripura is one of the states best known for making them.",
+   "हर अगरबत्ती के अंदर बाँस की पतली तीली होती है। इन तीलियों को बनाने के लिए त्रिपुरा मशहूर है।",
+   "ಪ್ರತಿ ಅಗರಬತ್ತಿಯೊಳಗೆ ಬಿದಿರಿನ ತೆಳು ಕಡ್ಡಿಯಿರುತ್ತದೆ. ಇಂಥ ಕಡ್ಡಿಗಳನ್ನು ಮಾಡಲು ತ್ರಿಪುರ ಹೆಸರುವಾಸಿ."
+  ],
+  [
+   "Sumui is the bamboo flute of Tripura. Its tune is heard at festivals and in the hill fields.",
+   "सुमुई त्रिपुरा की बाँस की बाँसुरी है। इसकी धुन त्योहारों और पहाड़ी खेतों में सुनाई देती है।",
+   "ಸುಮುಯ್ ತ್ರಿಪುರದ ಬಿದಿರು ಕೊಳಲು. ಹಬ್ಬಗಳಲ್ಲಿ, ಬೆಟ್ಟದ ಹೊಲಗಳಲ್ಲಿ ಇದರ ನಾದ ಕೇಳುತ್ತದೆ."
+  ],
+  [
+   "White milk drips from a cut in the rubber tree into a cup. It becomes erasers, balls and tyres.",
+   "रबर के पेड़ पर लगे चीरे से सफ़ेद दूध प्याले में टपकता है। इसी से रबर, गेंद और टायर बनते हैं।",
+   "ರಬ್ಬರ್ ಮರದ ಗೀರಿನಿಂದ ಬಿಳಿ ಹಾಲು ಬಟ್ಟಲಿಗೆ ತೊಟ್ಟಿಕ್ಕುತ್ತದೆ. ಅದರಿಂದಲೇ ಅಳಿಸುವ ರಬ್ಬರ್, ಚೆಂಡು, ಟೈರು ಮಾಡುತ್ತಾರೆ."
+  ]
+ ],
+ "ride": [
+  [
+   [
+    "Down the jeep goes, through the clouds! For a minute nobody can see anything, not even their own nose.",
+    "The orange grower tied Diya's fruit with a long strip of cane. \"Keep it. Cane is stronger than string.\""
+   ],
+   [
+    "जीप बादलों के बीच से नीचे उतरती है! एक मिनट तक किसी को कुछ नहीं दिखता, अपनी नाक भी नहीं।",
+    "बाग़बान ने दीया के संतरे बेंत की लंबी पट्टी से बाँधे थे। \"इसे रखना। बेंत रस्सी से मज़बूत है।\""
+   ],
+   [
+    "ಜೀಪು ಮೋಡಗಳ ನಡುವೆಯೇ ಕೆಳಗಿಳಿಯುತ್ತದೆ! ಒಂದು ನಿಮಿಷ ಯಾರಿಗೂ ಏನೂ ಕಾಣುವುದಿಲ್ಲ, ತಮ್ಮ ಮೂಗು ಕೂಡ.",
+    "ತೋಟದವರು ದಿಯಾಳ ಕಿತ್ತಳೆಯನ್ನು ಉದ್ದನೆಯ ಬೆತ್ತದ ಪಟ್ಟಿಯಿಂದ ಕಟ್ಟಿಕೊಟ್ಟಿದ್ದರು. \"ಇದನ್ನು ಇಟ್ಟುಕೋ. ಬೆತ್ತ ಹಗ್ಗಕ್ಕಿಂತ ಗಟ್ಟಿ.\""
+   ]
+  ],
+  [
+   [
+    "One less than a crore! Diya tries to count that high on the bus and falls asleep at two hundred and six.",
+    "She dreams of stars, and draws one on a leaf when she wakes."
+   ],
+   [
+    "एक करोड़ से एक कम! दीया बस में उतना गिनने की कोशिश करती है और दो सौ छह पर सो जाती है।",
+    "सपने में तारे आते हैं, और जागकर वह एक पत्ते पर तारा बनाती है।"
+   ],
+   [
+    "ಒಂದು ಕೋಟಿಗೆ ಒಂದು ಕಡಿಮೆ! ದಿಯಾ ಬಸ್ಸಿನಲ್ಲಿ ಅಷ್ಟು ಎಣಿಸಲು ಹೋಗಿ ಇನ್ನೂರ ಆರಕ್ಕೇ ನಿದ್ದೆಗೆ ಜಾರುತ್ತಾಳೆ.",
+    "ಕನಸಿನಲ್ಲಿ ನಕ್ಷತ್ರಗಳು ಬರುತ್ತವೆ; ಎದ್ದ ಮೇಲೆ ಒಂದು ಎಲೆಯ ಮೇಲೆ ನಕ್ಷತ್ರ ಬಿಡಿಸುತ್ತಾಳೆ."
+   ]
+  ],
+  [
+   [
+    "Coconut water slops and slurps as the jeep bumps along. \"Hold it with both hands!\"",
+    "Diya saves the clean half shell. It will make a fine little bowl for the lamp's oil."
+   ],
+   [
+    "जीप उछलती है तो नारियल पानी छलकता है। \"दोनों हाथों से पकड़ो!\"",
+    "दीया साफ़ आधा खोल बचा लेती है। यह दीप के तेल की बढ़िया कटोरी बनेगा।"
+   ],
+   [
+    "ಜೀಪು ಕುಲುಕಿದಾಗಲೆಲ್ಲ ಎಳನೀರು ತುಳುಕುತ್ತದೆ. \"ಎರಡೂ ಕೈಯಲ್ಲಿ ಹಿಡಿದುಕೋ!\"",
+    "ಶುಭ್ರವಾದ ಅರ್ಧ ಕರಟವನ್ನು ದಿಯಾ ಇಟ್ಟುಕೊಳ್ಳುತ್ತಾಳೆ. ದೀಪದ ಎಣ್ಣೆಗೆ ಇದು ಒಳ್ಳೆಯ ಬಟ್ಟಲು."
+   ]
+  ],
+  [
+   [
+    "The boat slides down the quiet green Gomati. Kingfishers flash past, blue, blue, blue!",
+    "The boatman cuts a dry bamboo from the bank. \"This one grew straight. It wants to be something.\""
+   ],
+   [
+    "नाव शांत हरी गोमती पर सरकती है। किलकिले चमककर निकल जाते हैं, नीले, नीले, नीले!",
+    "नाविक किनारे से एक सूखा बाँस काटते हैं। \"यह सीधा उगा है। यह कुछ बनना चाहता है।\""
+   ],
+   [
+    "ದೋಣಿ ಶಾಂತವಾದ ಹಸಿರು ಗೋಮತಿಯಲ್ಲಿ ಜಾರುತ್ತದೆ. ಮಿಂಚುಳ್ಳಿಗಳು ಪಕ್ಕದಲ್ಲೇ ಮಿಂಚುತ್ತವೆ, ನೀಲಿ, ನೀಲಿ, ನೀಲಿ!",
+    "ಅಂಬಿಗರು ದಡದಿಂದ ಒಣ ಬಿದಿರೊಂದನ್ನು ಕಡಿಯುತ್ತಾರೆ. \"ಇದು ನೇರವಾಗಿ ಬೆಳೆದಿದೆ. ಏನೋ ಆಗಬೇಕೆಂದು ಇದಕ್ಕೆ ಆಸೆ.\""
+   ]
+  ],
+  [
+   [
+    "The bamboo is too long for the auto. It sticks out on both sides like the wings of a plane!",
+    "A temple gardener laughs and hands Diya a soft cotton cloth to polish it."
+   ],
+   [
+    "बाँस ऑटो से लंबा है। दोनों तरफ़ विमान के पंखों जैसा निकला है!",
+    "मंदिर के माली हँसकर दीया को उसे चमकाने के लिए नरम सूती कपड़ा देते हैं।"
+   ],
+   [
+    "ಬಿದಿರು ರಿಕ್ಷಾಕ್ಕಿಂತ ಉದ್ದ. ಎರಡೂ ಕಡೆ ವಿಮಾನದ ರೆಕ್ಕೆಯಂತೆ ಹೊರಗೆ ಚಾಚಿದೆ!",
+    "ದೇವಸ್ಥಾನದ ತೋಟಗಾರರು ನಗುತ್ತಾ, ಬಿದಿರು ಒರೆಸಿ ಹೊಳಪಿಸಲು ಮೆತ್ತನೆಯ ಹತ್ತಿ ಬಟ್ಟೆ ಕೊಡುತ್ತಾರೆ."
+   ]
+  ],
+  [
+   [
+    "The train goes chuk chuk past rubber trees standing in neat lines, each with a little cup.",
+    "\"Good morning, tea party!\" calls Diya. A passenger shares a peda from Matabari. It is gone in one bite."
+   ],
+   [
+    "रेलगाड़ी छुक-छुक करती रबर के पेड़ों की सीधी क़तारों से गुज़रती है, हर पेड़ पर एक छोटा प्याला।",
+    "\"सुप्रभात, चाय पार्टी!\" दीया पुकारती है। एक यात्री माताबाड़ी का पेड़ा देते हैं। वह एक ही कौर में ग़ायब।"
+   ],
+   [
+    "ರೈಲು ಚುಕುಬುಕು ಎಂದು ಸಾಲು ಸಾಲು ರಬ್ಬರ್ ಮರಗಳನ್ನು ದಾಟುತ್ತದೆ; ಪ್ರತಿ ಮರಕ್ಕೂ ಒಂದು ಪುಟ್ಟ ಬಟ್ಟಲು.",
+    "\"ಶುಭೋದಯ, ಚಹಾ ಕೂಟ!\" ಎಂದು ದಿಯಾ ಕೂಗುತ್ತಾಳೆ. ಪ್ರಯಾಣಿಕರೊಬ್ಬರು ಮಾತಾಬಾಡಿ ಪೇಡ ಕೊಡುತ್ತಾರೆ. ಒಂದೇ ತುತ್ತಿಗೆ ಮಾಯ."
+   ]
+  ],
+  [
+   [
+    "The jeep stops. Shh. Something huge and dark is eating grass by the road.",
+    "The gaur looks at Diya's bamboo, thinks about it, and walks away. \"Thank you for not eating my lamp!\" she whispers."
+   ],
+   [
+    "जीप रुकती है। चुप। सड़क के पास कोई विशाल काला जीव घास खा रहा है।",
+    "गौर दीया के बाँस को देखता है, सोचता है और चल देता है। \"मेरा लैंप न खाने के लिए धन्यवाद!\" वह फुसफुसाती है।"
+   ],
+   [
+    "ಜೀಪು ನಿಲ್ಲುತ್ತದೆ. ಶ್! ರಸ್ತೆ ಪಕ್ಕ ದೈತ್ಯ ಕಪ್ಪು ಪ್ರಾಣಿಯೊಂದು ಹುಲ್ಲು ಮೇಯುತ್ತಿದೆ.",
+    "ಕಾಡುಕೋಣ ದಿಯಾಳ ಬಿದಿರನ್ನು ನೋಡಿ, ಯೋಚಿಸಿ, ಹೊರಟು ಹೋಗುತ್ತದೆ. \"ನನ್ನ ಲಾಟೀನು ತಿನ್ನದಿದ್ದಕ್ಕೆ ಧನ್ಯವಾದ,\" ಎಂದು ಪಿಸುಗುಟ್ಟುತ್ತಾಳೆ."
+   ]
+  ],
+  [
+   [
+    "An old man on the bus takes out his small knife and splits the bamboo into thin, even strips. Zip, zip, zip!",
+    "\"My father taught me on this same road,\" he says."
+   ],
+   [
+    "बस में एक बूढ़े बाबा छोटा चाकू निकालकर बाँस को पतली, बराबर पट्टियों में चीर देते हैं। सर्र, सर्र, सर्र!",
+    "\"मेरे पिताजी ने मुझे इसी सड़क पर सिखाया था,\" वे कहते हैं।"
+   ],
+   [
+    "ಬಸ್ಸಿನಲ್ಲಿ ತಾತ ಒಬ್ಬರು ಪುಟ್ಟ ಚಾಕು ತೆಗೆದು ಬಿದಿರನ್ನು ತೆಳುವಾದ ಒಂದೇ ಅಳತೆಯ ಪಟ್ಟಿಗಳಾಗಿ ಸೀಳುತ್ತಾರೆ. ಸರ್, ಸರ್, ಸರ್!",
+    "\"ನಮ್ಮಪ್ಪ ನನಗೆ ಕಲಿಸಿದ್ದೂ ಇದೇ ರಸ್ತೆಯಲ್ಲೇ,\" ಅನ್ನುತ್ತಾರೆ."
+   ]
+  ],
+  [
+   [
+    "The water palace grows small behind them, like a toy on a mirror.",
+    "Diya keeps her strips flat under her legs so they stay straight. Sitting still is the hardest job of all!"
+   ],
+   [
+    "पीछे पानी का महल छोटा होता जाता है, आईने पर रखे खिलौने जैसा।",
+    "दीया पट्टियों को पैरों के नीचे दबाए है ताकि वे सीधी रहें। चुपचाप बैठना सबसे कठिन काम है!"
+   ],
+   [
+    "ಹಿಂದೆ ನೀರಿನ ಅರಮನೆ ಚಿಕ್ಕದಾಗುತ್ತಾ ಹೋಗುತ್ತದೆ, ಕನ್ನಡಿಯ ಮೇಲಿಟ್ಟ ಆಟಿಕೆಯಂತೆ.",
+    "ಪಟ್ಟಿಗಳು ಬಾಗದಿರಲೆಂದು ದಿಯಾ ಅವನ್ನು ಕಾಲಿನಡಿ ಒತ್ತಿಟ್ಟಿದ್ದಾಳೆ. ಅಲುಗಾಡದೆ ಕೂರುವುದೇ ಎಲ್ಲಕ್ಕಿಂತ ಕಷ್ಟದ ಕೆಲಸ!"
+   ]
+  ],
+  [
+   [
+    "On the train, a little boy asks, \"Is that a broom?\" \"No,\" says Diya. \"It is a lamp. It just does not know it yet.\"",
+    "He gives her a pinch of turmeric from his mother's tiffin, to colour some strips gold."
+   ],
+   [
+    "रेल में एक छोटा लड़का पूछता है, \"क्या यह झाड़ू है?\" दीया कहती है, \"नहीं, यह लैंप है। बस इसे अभी पता नहीं।\"",
+    "वह अपनी माँ के डिब्बे से चुटकी भर हल्दी देता है, कुछ पट्टियाँ सुनहरी रँगने के लिए।"
+   ],
+   [
+    "ರೈಲಿನಲ್ಲಿ ಪುಟ್ಟ ಹುಡುಗನೊಬ್ಬ ಕೇಳುತ್ತಾನೆ, \"ಇದು ಪೊರಕೆಯಾ?\" \"ಅಲ್ಲ,\" ಅನ್ನುತ್ತಾಳೆ ದಿಯಾ. \"ಇದು ಲಾಟೀನು. ಅದಕ್ಕೆ ಇನ್ನೂ ಗೊತ್ತಿಲ್ಲ ಅಷ್ಟೇ.\"",
+    "ಅವನು ಅಮ್ಮನ ಡಬ್ಬಿಯಿಂದ ಚಿಟಿಕೆ ಅರಿಶಿನ ಕೊಡುತ್ತಾನೆ, ಕೆಲವು ಪಟ್ಟಿಗಳಿಗೆ ಹೊಂಬಣ್ಣ ಹಚ್ಚಲು."
+   ]
+  ],
+  [
+   [
+    "The last auto hums past the white palace, and the evening lamps come on one by one.",
+    "Cane, star drawing, coconut bowl, strips, soft cloth and turmeric. Now let's weave some light!"
+   ],
+   [
+    "आख़िरी ऑटो सफ़ेद महल के पास से गुज़रता है, और शाम की बत्तियाँ एक-एक कर जलती हैं।",
+    "बेंत, तारे का चित्र, नारियल की कटोरी, पट्टियाँ, नरम कपड़ा और हल्दी। चलो, रोशनी बुनें!"
+   ],
+   [
+    "ಕೊನೆಯ ರಿಕ್ಷಾ ಬಿಳಿ ಅರಮನೆಯ ಪಕ್ಕ ಸಾಗುತ್ತದೆ; ಸಂಜೆಯ ದೀಪಗಳು ಒಂದೊಂದಾಗಿ ಹೊತ್ತಿಕೊಳ್ಳುತ್ತವೆ.",
+    "ಬೆತ್ತ, ನಕ್ಷತ್ರದ ಚಿತ್ರ, ಕರಟದ ಬಟ್ಟಲು, ಬಿದಿರು ಪಟ್ಟಿ, ಮೆತ್ತನೆ ಬಟ್ಟೆ, ಅರಿಶಿನ. ಬನ್ನಿ, ಬೆಳಕನ್ನು ಹೆಣೆಯೋಣ!"
+   ]
+  ]
+ ]
+}

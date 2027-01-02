@@ -1,0 +1,953 @@
+{
+ "key": "ar",
+ "name": {
+  "en": "Arunachal Pradesh",
+  "hi": "अरुणाचल प्रदेश",
+  "kn": "ಅರುಣಾಚಲ ಪ್ರದೇಶ"
+ },
+ "art": {
+  "en": "Apatani weaving",
+  "hi": "आपातानी बुनाई",
+  "kn": "ಆಪತಾನಿ ನೇಯ್ಗೆ"
+ },
+ "art_style_prompt": "Apatani handwoven cloth from Ziro: crisp bands of white, red, black, yellow and blue with zigzag mountains and diamonds, hornbills, mithuns, pine trees and rice terraces in neat geometric shapes, cotton threads clearly visible, bamboo loom, clear mountain sunlight; real, bright and detailed; no text",
+ "legs": "jjbjjbbjjbj",
+ "tiles": [
+  "🐦",
+  "🐃",
+  "🏯",
+  "🧣",
+  "🎩",
+  "🥝",
+  "🥞",
+  "🎋",
+  "🐆",
+  "🌼",
+  "🏠",
+  "🧺"
+ ],
+ "names": {
+  "en": [
+   "Great hornbill",
+   "Mithun",
+   "Tawang Monastery",
+   "Apatani shawl",
+   "Monpa felt hat",
+   "Kiwi fruit",
+   "Khura pancakes",
+   "Bamboo-tube rice",
+   "Clouded leopard",
+   "Slipper orchid",
+   "Apatani house",
+   "Cane backpack"
+  ],
+  "hi": [
+   "बड़ा धनेश",
+   "मिथुन",
+   "तवांग मठ",
+   "आपातानी शॉल",
+   "मोनपा टोपी",
+   "कीवी फल",
+   "खुरा चीला",
+   "बाँस की नली वाला चावल",
+   "बादली तेंदुआ",
+   "स्लिपर ऑर्किड",
+   "आपातानी घर",
+   "बेंत का पिट्ठू"
+  ],
+  "kn": [
+   "ದೊಡ್ಡ ಮಂಗಟ್ಟೆ",
+   "ಮಿಥುನ್",
+   "ತವಾಂಗ್ ಬೌದ್ಧ ಮಠ",
+   "ಆಪತಾನಿ ಶಾಲು",
+   "ಮೋನ್ಪಾ ಟೋಪಿ",
+   "ಕಿವಿ ಹಣ್ಣು",
+   "ಖುರಾ ದೋಸೆ",
+   "ಬಿದಿರು ಕೊಳವೆ ಅನ್ನ",
+   "ಮೋಡಚುಕ್ಕೆ ಚಿರತೆ",
+   "ಪಾದರಕ್ಷೆ ಆರ್ಕಿಡ್",
+   "ಆಪತಾನಿ ಮನೆ",
+   "ಬೆತ್ತದ ಬೆನ್ನುಬುಟ್ಟಿ"
+  ]
+ },
+ "look": [
+  "Rufous-neck hornbill",
+  "Mishmi takin",
+  "Golden Pagoda",
+  "Mishmi cloth",
+  "Nyishi cane cap",
+  "Arunachal apple",
+  "Buckwheat noodles",
+  "Leaf-wrapped rice",
+  "Golden cat",
+  "Bamboo orchid",
+  "Adi stilt house",
+  "Bamboo rain shield"
+ ],
+ "look_hi": [
+  "लाल गर्दन वाला धनेश",
+  "मिशमी टाकिन",
+  "स्वर्ण पगोडा",
+  "मिशमी कपड़ा",
+  "न्यीशी बेंत टोपी",
+  "अरुणाचल का सेब",
+  "कुट्टू के नूडल",
+  "पत्ते में लिपटा चावल",
+  "सुनहरी बिल्ली",
+  "बाँस ऑर्किड",
+  "आदी मचान घर",
+  "बाँस की बरसाती"
+ ],
+ "look_kn": [
+  "ಕೆಂಗತ್ತಿನ ಮಂಗಟ್ಟೆ",
+  "ಮಿಶ್ಮಿ ಟಾಕಿನ್",
+  "ಚಿನ್ನದ ಪಗೋಡ",
+  "ಮಿಶ್ಮಿ ಬಟ್ಟೆ",
+  "ನ್ಯಿಶಿ ಬೆತ್ತದ ಟೋಪಿ",
+  "ಅರುಣಾಚಲದ ಸೇಬು",
+  "ಬಕ್‌ವೀಟ್ ಶಾವಿಗೆ",
+  "ಎಲೆಯಲ್ಲಿ ಸುತ್ತಿದ ಅನ್ನ",
+  "ಚಿನ್ನದ ಕಾಡುಬೆಕ್ಕು",
+  "ಬಿದಿರು ಆರ್ಕಿಡ್",
+  "ಆದಿ ಕಂಬದ ಮನೆ",
+  "ಬಿದಿರಿನ ಮಳೆಗೊರಬು"
+ ],
+ "more": [
+  "Cane hanging bridge",
+  "Kakaling gate",
+  "Ita Fort gate",
+  "Monpa dance mask",
+  "Monpa paper",
+  "Monpa wooden bowl",
+  "Tapyo black salt",
+  "Bamboo shoots",
+  "Finger millet",
+  "Yak cheese curry",
+  "Adi ginger",
+  "Ziro rice sheaf",
+  "Kaiser-i-Hind",
+  "Black-necked crane",
+  "Bugun liocichla",
+  "Slow loris",
+  "Blue bead necklace",
+  "Loin loom",
+  "Pine cone",
+  "River raft"
+ ],
+ "more_hi": [
+  "बेंत का झूला पुल",
+  "काकालिंग द्वार",
+  "ईटा क़िले का द्वार",
+  "मोनपा नृत्य मुखौटा",
+  "मोनपा काग़ज़",
+  "मोनपा काठ का कटोरा",
+  "तापयो काला नमक",
+  "बाँस की कोंपल",
+  "रागी की बाली",
+  "याक चीज़ की सब्ज़ी",
+  "आदी अदरक",
+  "ज़ीरो का धान",
+  "कैसर-ए-हिंद",
+  "काली गर्दन वाला सारस",
+  "बुगुन लियोसिकला",
+  "शर्मीला लोरिस",
+  "नीले मनकों का हार",
+  "कमर वाला करघा",
+  "चीड़ का फल",
+  "नदी की राफ़्ट"
+ ],
+ "more_kn": [
+  "ಬೆತ್ತದ ತೂಗು ಸೇತುವೆ",
+  "ಕಾಕಾಲಿಂಗ್ ಬಾಗಿಲು",
+  "ಇಟಾ ಕೋಟೆ ಬಾಗಿಲು",
+  "ಮೋನ್ಪಾ ಮುಖವಾಡ",
+  "ಮೋನ್ಪಾ ಕಾಗದ",
+  "ಮರದ ಬಟ್ಟಲು",
+  "ತಾಪ್ಯೊ ಕಪ್ಪು ಉಪ್ಪು",
+  "ಕಳಲೆ",
+  "ರಾಗಿ ತೆನೆ",
+  "ಯಾಕ್ ಗಿಣ್ಣಿನ ಪಲ್ಯ",
+  "ಆದಿ ಶುಂಠಿ",
+  "ಝಿರೊ ಭತ್ತದ ಕಟ್ಟು",
+  "ಕೈಸರ್ ಎ ಹಿಂದ್ ಚಿಟ್ಟೆ",
+  "ಕಪ್ಪು ಕತ್ತಿನ ಕ್ರೇನ್",
+  "ಬುಗುನ್ ಲಿಯೋಸಿಕ್ಲಾ",
+  "ಕಾಡುಪಾಪ",
+  "ನೀಲಿ ಮಣಿಸರ",
+  "ಸೊಂಟದ ಮಗ್ಗ",
+  "ಪೈನ್ ಕಾಯಿ",
+  "ನದಿಯ ರಾಫ್ಟ್"
+ ],
+ "story": [
+  {
+   "img": "img/match/ar/story_1.jpg",
+   "en": "It is still dark when Ajji's map begins to glow. Diya has crossed the plains of Assam, and now blue mountains stand all around. Then the sky turns pink, orange and gold, and a tall pagoda lights up like a candle. \"Good morning,\" says the guide. \"You are in the land of the rising sun!\"",
+   "hi": "अभी अँधेरा ही है जब अज्जी का नक्शा चमकने लगता है। दीया असम के मैदान पार कर चुकी है, और अब चारों ओर नीले पहाड़ हैं। फिर आसमान गुलाबी, नारंगी और सुनहरा हो जाता है, और एक ऊँचा पगोडा मोमबत्ती-सा जगमगा उठता है। \"सुप्रभात,\" गाइड कहते हैं। \"तुम उगते सूरज की धरती पर हो!\"",
+   "kn": "ಇನ್ನೂ ಕತ್ತಲಿರುವಾಗಲೇ ಅಜ್ಜಿಯ ನಕ್ಷೆ ಹೊಳೆಯತೊಡಗುತ್ತದೆ. ದಿಯಾ ಅಸ್ಸಾಂನ ಬಯಲು ದಾಟಿ ಬಂದಿದ್ದಾಳೆ; ಈಗ ಸುತ್ತಲೂ ನೀಲಿ ಬೆಟ್ಟಗಳು. ಆಮೇಲೆ ಆಕಾಶ ತಿಳಿಗೆಂಪು, ಕಿತ್ತಳೆ, ಹೊಂಬಣ್ಣಕ್ಕೆ ತಿರುಗುತ್ತದೆ; ಎತ್ತರದ ಪಗೋಡವೊಂದು ದೀಪದಂತೆ ಬೆಳಗುತ್ತದೆ. \"ಶುಭೋದಯ,\" ಅನ್ನುತ್ತಾರೆ ಮಾರ್ಗದರ್ಶಿ. \"ನೀನೀಗ ಸೂರ್ಯ ಮೂಡುವ ನಾಡಿನಲ್ಲಿದ್ದೀಯ!\""
+  },
+  {
+   "img": "img/match/ar/story_2.jpg",
+   "at": 6,
+   "en": "Mechuka is a wide green valley with snow peaks all around it. A long hanging bridge swings over the river, and Diya crosses it one careful step at a time. On the other side, a villager pours hot butter tea into a wooden bowl. \"For brave bridge walkers,\" says the villager. Diya's knees stop shaking.",
+   "hi": "मेचुका एक चौड़ी हरी घाटी है, जिसके चारों ओर बर्फ़ीली चोटियाँ हैं। नदी पर एक लंबा झूला पुल डोलता है, और दीया एक-एक क़दम सँभालकर उसे पार करती है। उस पार एक ग्रामीण लकड़ी के कटोरे में गरम मक्खन चाय डालते हैं। \"बहादुर पुल पार करने वालों के लिए,\" वे कहते हैं। दीया के घुटने काँपना बंद कर देते हैं।",
+   "kn": "ಮೆಚುಕಾ ಅಂದರೆ ಸುತ್ತಲೂ ಹಿಮಶಿಖರಗಳಿರುವ ವಿಶಾಲ ಹಸಿರು ಕಣಿವೆ. ಹೊಳೆಯ ಮೇಲೆ ಉದ್ದನೆಯ ತೂಗು ಸೇತುವೆ ಅಲ್ಲಾಡುತ್ತದೆ; ದಿಯಾ ಒಂದೊಂದೇ ಹೆಜ್ಜೆ ಎಚ್ಚರದಿಂದ ಇಟ್ಟು ದಾಟುತ್ತಾಳೆ. ಆಚೆ ದಡದಲ್ಲಿ ಹಳ್ಳಿಯ ಹಿರಿಯರೊಬ್ಬರು ಮರದ ಬಟ್ಟಲಿಗೆ ಬಿಸಿ ಬೆಣ್ಣೆ ಚಹಾ ಸುರಿಯುತ್ತಾರೆ. \"ಸೇತುವೆ ದಾಟಿದ ಧೀರರಿಗೆ,\" ಅನ್ನುತ್ತಾರೆ. ದಿಯಾಳ ಮೊಣಕಾಲಿನ ನಡುಕ ನಿಂತಿತು."
+  },
+  {
+   "img": "img/match/ar/story_3.jpg",
+   "at": 12,
+   "en": "On a bamboo porch in Ziro, the weaver ties one end of the loom to a post and the other round the waist. Lean back, and the threads go tight. Diya passes the yellow, then the red. Zigzag mountains climb across the cloth, and the shawl is done! Ajji's map lights up again, to the south, over green hills and hornbill feathers: Nagaland.",
+   "hi": "ज़ीरो में बाँस के बरामदे पर बुनकर करघे का एक सिरा खंभे से और दूसरा अपनी कमर से बाँधती हैं। पीछे झुको, तो धागे कस जाते हैं। दीया पहले पीला, फिर लाल धागा पकड़ाती है। कपड़े पर टेढ़े-मेढ़े पहाड़ चढ़ते जाते हैं, और शॉल तैयार! अज्जी का नक्शा फिर जगमगाया, दक्षिण में, हरी पहाड़ियों और धनेश के पंखों पर: नागालैंड।",
+   "kn": "ಝಿರೊದ ಬಿದಿರಿನ ಜಗಲಿಯಲ್ಲಿ ನೇಕಾರರು ಮಗ್ಗದ ಒಂದು ತುದಿಯನ್ನು ಕಂಬಕ್ಕೆ, ಇನ್ನೊಂದನ್ನು ತಮ್ಮ ಸೊಂಟಕ್ಕೆ ಕಟ್ಟುತ್ತಾರೆ. ಹಿಂದೆ ವಾಲಿದರೆ ದಾರಗಳು ಬಿಗಿಯಾಗುತ್ತವೆ. ದಿಯಾ ಮೊದಲು ಹಳದಿ, ಆಮೇಲೆ ಕೆಂಪು ದಾರ ಕೊಡುತ್ತಾಳೆ. ಬಟ್ಟೆಯ ಮೇಲೆ ಅಂಕುಡೊಂಕಿನ ಬೆಟ್ಟಗಳು ಮೂಡಿ, ಶಾಲು ಸಿದ್ಧವಾಯಿತು! ಅಜ್ಜಿಯ ನಕ್ಷೆ ಮತ್ತೆ ಬೆಳಗಿತು, ದಕ್ಷಿಣಕ್ಕೆ, ಹಸಿರು ಬೆಟ್ಟಗಳು ಮತ್ತು ಮಂಗಟ್ಟೆ ಗರಿಗಳ ಮೇಲೆ: ನಾಗಾಲ್ಯಾಂಡ್."
+  }
+ ],
+ "places": [
+  [
+   "🛕",
+   "Namsai",
+   "नामसाई",
+   "ನಾಮ್ಸಾಯ್",
+   "The Golden Pagoda of Namsai opened in 2010. The Tai Khamti people call it Kongmu Kham, and its golden spires shine over a wide, peaceful garden.",
+   "नामसाई का स्वर्ण पगोडा 2010 में खुला। ताई खामती लोग इसे कोंगमू खाम कहते हैं, और इसके सुनहरे शिखर एक बड़े, शांत बग़ीचे पर चमकते हैं।",
+   "ನಾಮ್ಸಾಯ್‌ನ ಚಿನ್ನದ ಪಗೋಡ 2010ರಲ್ಲಿ ತೆರೆಯಿತು. ತಾಯ್ ಖಾಮ್ತಿ ಜನ ಇದನ್ನು ಕೊಂಗ್ಮು ಖಾಮ್ ಎನ್ನುತ್ತಾರೆ. ವಿಶಾಲವಾದ ಶಾಂತ ಉದ್ಯಾನದ ಮೇಲೆ ಇದರ ಚಿನ್ನದ ಗೋಪುರಗಳು ಹೊಳೆಯುತ್ತವೆ."
+  ],
+  [
+   "🐆",
+   "Namdapha",
+   "नामदाफा",
+   "ನಾಮ್ದಾಫಾ",
+   "Namdapha is a huge forest that climbs from warm jungle to snowy peaks. Tiger, leopard, clouded leopard and snow leopard all live in this one national park.",
+   "नामदाफा एक विशाल जंगल है, जो गर्म वन से शुरू होकर बर्फ़ीली चोटियों तक चढ़ता है। बाघ, तेंदुआ, बादली तेंदुआ और हिम तेंदुआ, चारों इसी एक उद्यान में हैं।",
+   "ನಾಮ್ದಾಫಾ ಬೆಚ್ಚನೆಯ ಕಾಡಿನಿಂದ ಹಿಮದ ಶಿಖರಗಳವರೆಗೆ ಏರುವ ದೊಡ್ಡ ಅರಣ್ಯ. ಹುಲಿ, ಚಿರತೆ, ಮೋಡಚುಕ್ಕೆ ಚಿರತೆ, ಹಿಮ ಚಿರತೆ, ನಾಲ್ಕೂ ಈ ಒಂದೇ ರಾಷ್ಟ್ರೀಯ ಉದ್ಯಾನದಲ್ಲಿವೆ."
+  ],
+  [
+   "🌅",
+   "Dong",
+   "डोंग",
+   "ಡೋಂಗ್",
+   "Tiny Dong village, in a valley by the Lohit river, is known as the place where India first sees the sunrise. Visitors climb up in the dark and wait.",
+   "लोहित नदी की घाटी का नन्हा गाँव डोंग उस जगह के रूप में जाना जाता है जहाँ भारत में सबसे पहले सूर्योदय दिखता है। लोग अँधेरे में चढ़कर राह देखते हैं।",
+   "ಲೋಹಿತ್ ನದಿ ಕಣಿವೆಯ ಪುಟ್ಟ ಹಳ್ಳಿ ಡೋಂಗ್. ಭಾರತದಲ್ಲಿ ಸೂರ್ಯೋದಯ ಮೊದಲು ಕಾಣುವುದು ಇಲ್ಲೇ ಎಂದು ಹೆಸರಾಗಿದೆ. ಜನ ಕತ್ತಲಲ್ಲೇ ಬೆಟ್ಟ ಹತ್ತಿ ಕಾಯುತ್ತಾರೆ."
+  ],
+  [
+   "🥁",
+   "Roing",
+   "रोइंग",
+   "ರೋಯಿಂಗ್",
+   "Roing lies where the mountains meet the plains. The Idu Mishmi people celebrate their Reh festival here on 1 February every year, with drums and dancing.",
+   "रोइंग वहाँ बसा है जहाँ पहाड़ मैदान से मिलते हैं। इदु मिशमी लोग हर साल 1 फ़रवरी को यहाँ ढोल और नृत्य के साथ रेह त्योहार मनाते हैं।",
+   "ಬೆಟ್ಟಗಳು ಬಯಲನ್ನು ಸೇರುವ ಕಡೆ ರೋಯಿಂಗ್ ಇದೆ. ಇಡು ಮಿಶ್ಮಿ ಜನ ಪ್ರತಿ ವರ್ಷ ಫೆಬ್ರವರಿ 1ರಂದು ಡೋಲು, ಕುಣಿತದೊಂದಿಗೆ ರೆಹ್ ಹಬ್ಬ ಆಚರಿಸುತ್ತಾರೆ."
+  ],
+  [
+   "🚣",
+   "Pasighat",
+   "पासीघाट",
+   "ಪಾಸಿಘಾಟ್",
+   "Founded in 1911, Pasighat is the oldest town of Arunachal Pradesh. The blue-green Siang river leaves the mountains here and flows on to become the Brahmaputra.",
+   "1911 में बसा पासीघाट अरुणाचल प्रदेश का सबसे पुराना शहर है। नीली-हरी सियांग नदी यहाँ पहाड़ों से निकलकर आगे ब्रह्मपुत्र बन जाती है।",
+   "1911ರಲ್ಲಿ ಶುರುವಾದ ಪಾಸಿಘಾಟ್ ಅರುಣಾಚಲ ಪ್ರದೇಶದ ಅತಿ ಹಳೆಯ ಪಟ್ಟಣ. ನೀಲಿ ಹಸಿರು ಸಿಯಾಂಗ್ ನದಿ ಇಲ್ಲಿ ಬೆಟ್ಟ ಇಳಿದು, ಮುಂದೆ ಬ್ರಹ್ಮಪುತ್ರವಾಗುತ್ತದೆ."
+  ],
+  [
+   "🏔️",
+   "Mechuka",
+   "मेचुका",
+   "ಮೆಚುಕಾ",
+   "Mechuka is a high, wide valley of meadows, pines and wooden houses. People say its name means the healing water of the snows. An old monastery looks down from a hill.",
+   "मेचुका घास के मैदानों, चीड़ और लकड़ी के घरों की ऊँची, चौड़ी घाटी है। कहते हैं, इसके नाम का मतलब है बर्फ़ का औषधि वाला पानी। एक पुराना मठ पहाड़ी से इसे निहारता है।",
+   "ಮೆಚುಕಾ ಹುಲ್ಲುಗಾವಲು, ಪೈನ್ ಮರ, ಮರದ ಮನೆಗಳ ಎತ್ತರದ ಅಗಲ ಕಣಿವೆ. ಹೆಸರಿನ ಅರ್ಥ ಹಿಮದ ಔಷಧಿ ನೀರು ಎನ್ನುತ್ತಾರೆ. ಬೆಟ್ಟದ ಮೇಲೆ ಹಳೆಯ ಬೌದ್ಧ ಮಠವಿದೆ."
+  ],
+  [
+   "🧱",
+   "Itanagar",
+   "ईटानगर",
+   "ಇಟಾನಗರ",
+   "Itanagar, the capital, is named after the brick fort in its middle. Ita means brick in Assamese. The fort was built about 600 years ago.",
+   "राजधानी ईटानगर का नाम उसके बीच बने ईंटों के क़िले पर पड़ा है। असमिया में ईटा का मतलब है ईंट। यह क़िला लगभग 600 साल पहले बना था।",
+   "ರಾಜಧಾನಿ ಇಟಾನಗರಕ್ಕೆ ಈ ಹೆಸರು ಬಂದಿದ್ದು ನಗರದ ನಡುವಿನ ಇಟ್ಟಿಗೆ ಕೋಟೆಯಿಂದ. ಅಸ್ಸಾಮಿ ಭಾಷೆಯಲ್ಲಿ ಇಟಾ ಅಂದರೆ ಇಟ್ಟಿಗೆ. ಕೋಟೆ ಸುಮಾರು 600 ವರ್ಷ ಹಳೆಯದು."
+  ],
+  [
+   "🍎",
+   "Bomdila",
+   "बोमडिला",
+   "ಬೊಮ್ದಿಲಾ",
+   "Bomdila is a cool town more than 2,400 metres high. It has apple orchards, bright monasteries and, on clear mornings, a long line of snow peaks.",
+   "बोमडिला 2,400 मीटर से भी ऊँचा एक ठंडा शहर है। यहाँ सेब के बाग़ हैं, चटक रंगों वाले मठ हैं, और साफ़ सुबह बर्फ़ीली चोटियों की लंबी क़तार दिखती है।",
+   "ಬೊಮ್ದಿಲಾ 2,400 ಮೀಟರ್‌ಗೂ ಎತ್ತರದಲ್ಲಿರುವ ತಂಪಾದ ಊರು. ಸೇಬಿನ ತೋಟಗಳು, ಬಣ್ಣಬಣ್ಣದ ಮಠಗಳಿವೆ; ಮೋಡವಿಲ್ಲದ ಬೆಳಗಿನಲ್ಲಿ ಹಿಮಶಿಖರಗಳ ಉದ್ದ ಸಾಲು ಕಾಣುತ್ತದೆ."
+  ],
+  [
+   "♨️",
+   "Dirang",
+   "दिरांग",
+   "ದಿರಾಂಗ್",
+   "Dirang is a warm valley between high passes. Monpa families live in old stone houses by the river, fruit ripens in the orchards, and a hot spring bubbles nearby.",
+   "दिरांग ऊँचे दर्रों के बीच एक गुनगुनी घाटी है। मोनपा परिवार नदी किनारे पत्थर के पुराने घरों में रहते हैं, बाग़ों में फल पकते हैं, और पास ही गर्म पानी का सोता है।",
+   "ದಿರಾಂಗ್ ಎತ್ತರದ ಕಣಿವೆ ದಾರಿಗಳ ನಡುವಿನ ಬೆಚ್ಚನೆಯ ಕಣಿವೆ. ಹೊಳೆ ಪಕ್ಕದ ಹಳೆಯ ಕಲ್ಲಿನ ಮನೆಗಳಲ್ಲಿ ಮೋನ್ಪಾ ಜನರಿದ್ದಾರೆ; ತೋಟಗಳಲ್ಲಿ ಹಣ್ಣು, ಹತ್ತಿರದಲ್ಲೇ ಬಿಸಿನೀರಿನ ಬುಗ್ಗೆ."
+  ],
+  [
+   "❄️",
+   "Sela Pass",
+   "सेला दर्रा",
+   "ಸೆಲಾ ಪಾಸ್",
+   "Sela Pass is about 4,170 metres high. A blue lake lies beside the road and freezes in winter. Buddhists believe there are 101 holy lakes around it.",
+   "सेला दर्रा लगभग 4,170 मीटर ऊँचा है। सड़क के पास एक नीली झील है, जो सर्दियों में जम जाती है। बौद्ध मानते हैं कि इसके आसपास 101 पवित्र झीलें हैं।",
+   "ಸೆಲಾ ಪಾಸ್ ಸುಮಾರು 4,170 ಮೀಟರ್ ಎತ್ತರದ ಕಣಿವೆ ದಾರಿ. ರಸ್ತೆ ಬದಿಯ ನೀಲಿ ಸರೋವರ ಚಳಿಗಾಲದಲ್ಲಿ ಹೆಪ್ಪುಗಟ್ಟುತ್ತದೆ. ಸುತ್ತ 101 ಪವಿತ್ರ ಸರೋವರಗಳಿವೆ ಎಂಬುದು ಬೌದ್ಧರ ನಂಬಿಕೆ."
+  ],
+  [
+   "🏯",
+   "Tawang",
+   "तवांग",
+   "ತವಾಂಗ್",
+   "Tawang has the largest Buddhist monastery in India, more than 340 years old. Its name means chosen by a horse. The story says a lost horse was found on this very hill.",
+   "तवांग में भारत का सबसे बड़ा बौद्ध मठ है, जो 340 साल से ज़्यादा पुराना है। इसके नाम का मतलब है घोड़े का चुना हुआ। कहते हैं, एक खोया घोड़ा इसी पहाड़ी पर मिला था।",
+   "ತವಾಂಗ್‌ನಲ್ಲಿ ಭಾರತದ ಅತಿ ದೊಡ್ಡ ಬೌದ್ಧ ಮಠವಿದೆ; 340ಕ್ಕೂ ಹೆಚ್ಚು ವರ್ಷ ಹಳೆಯದು. ಹೆಸರಿನ ಅರ್ಥ ಕುದುರೆ ಆರಿಸಿದ್ದು. ಕಳೆದುಹೋದ ಕುದುರೆ ಇದೇ ಬೆಟ್ಟದಲ್ಲಿ ಸಿಕ್ಕಿತಂತೆ."
+  ],
+  [
+   "🧵",
+   "Ziro · Weaving",
+   "ज़ीरो · बुनाई",
+   "ಝಿರೊ · ನೇಯ್ಗೆ",
+   "Ziro is the valley of the Apatani people. They grow rice and fish together in the same fields, look after groves of pine and bamboo, and weave on looms tied at the waist.",
+   "ज़ीरो आपातानी लोगों की घाटी है। वे एक ही खेत में धान उगाते और मछली पालते हैं, चीड़ और बाँस के उपवन सँभालते हैं, और कमर से बँधे करघे पर बुनते हैं।",
+   "ಝಿರೊ ಆಪತಾನಿ ಜನರ ಕಣಿವೆ. ಅವರು ಒಂದೇ ಗದ್ದೆಯಲ್ಲಿ ಭತ್ತ ಬೆಳೆದು, ಮೀನೂ ಸಾಕುತ್ತಾರೆ; ಪೈನ್, ಬಿದಿರಿನ ತೋಪುಗಳನ್ನು ಕಾಪಾಡುತ್ತಾರೆ; ಸೊಂಟಕ್ಕೆ ಕಟ್ಟಿದ ಮಗ್ಗದಲ್ಲಿ ನೇಯುತ್ತಾರೆ."
+  ]
+ ],
+ "ploc": [
+  [
+   27.7725,
+   95.9749
+  ],
+  [
+   27.498,
+   96.39
+  ],
+  [
+   28.17,
+   97.0417
+  ],
+  [
+   28.1428,
+   95.8428
+  ],
+  [
+   28.066,
+   95.326
+  ],
+  [
+   28.605,
+   94.1281
+  ],
+  [
+   27.092,
+   93.632
+  ],
+  [
+   27.265,
+   92.42
+  ],
+  [
+   27.3622,
+   92.2408
+  ],
+  [
+   27.5048,
+   92.1047
+  ],
+  [
+   27.5864,
+   91.8575
+  ],
+  [
+   27.59,
+   93.83
+  ]
+ ],
+ "xtra": [
+  {
+   "ty": 100,
+   "la": 27.5895,
+   "lo": 91.9841,
+   "n": [
+    "Nuranang Falls",
+    "नूरानांग झरना",
+    "ನೂರಾನಾಂಗ್ ಜಲಪಾತ"
+   ],
+   "f": [
+    "Near the town of Jang, a white curtain of water drops about 100 metres. Its power turns a small plant that makes electricity for the villages.",
+    "जंग क़स्बे के पास पानी की सफ़ेद चादर लगभग 100 मीटर नीचे गिरती है। इसकी ताक़त से एक छोटा बिजलीघर चलता है, जो गाँवों को बिजली देता है।",
+    "ಜಂಗ್ ಊರಿನ ಬಳಿ ನೀರಿನ ಬಿಳಿ ಪರದೆ ಸುಮಾರು 100 ಮೀಟರ್ ಕೆಳಗೆ ಧುಮುಕುತ್ತದೆ. ಇದರ ಬಲದಿಂದ ಪುಟ್ಟ ವಿದ್ಯುತ್ ಘಟಕ ನಡೆದು, ಹಳ್ಳಿಗಳಿಗೆ ಬೆಳಕು ಸಿಗುತ್ತದೆ."
+   ]
+  },
+  {
+   "ty": 101,
+   "la": 27.72,
+   "lo": 91.82,
+   "n": [
+    "Shonga-tser Lake",
+    "शोंगा-त्सेर झील",
+    "ಶೋಂಗಾ ತ್ಸೆರ್ ಸರೋವರ"
+   ],
+   "f": [
+    "Long ago an earthquake blocked a stream, and the water rose to make this lake. Bare old tree trunks still stand in it like tall candles.",
+    "बहुत पहले एक भूकंप ने एक धारा रोक दी, और पानी भरकर यह झील बन गई। पेड़ों के पुराने, बिना पत्तों के तने आज भी इसमें मोमबत्तियों की तरह खड़े हैं।",
+    "ಹಿಂದೆ ಭೂಕಂಪವೊಂದು ತೊರೆಯನ್ನು ತಡೆದು, ನೀರು ತುಂಬಿ ಈ ಸರೋವರವಾಯಿತು. ಎಲೆಯಿಲ್ಲದ ಹಳೆಯ ಮರದ ಕಾಂಡಗಳು ಇಂದಿಗೂ ನೀರಿನಲ್ಲಿ ಕಂಬಗಳಂತೆ ನಿಂತಿವೆ."
+   ]
+  },
+  {
+   "ty": 102,
+   "la": 27.073,
+   "lo": 93.568,
+   "n": [
+    "Ganga Lake",
+    "गंगा झील",
+    "ಗಂಗಾ ಸರೋವರ"
+   ],
+   "f": [
+    "Near Itanagar, this still green lake hides in an old forest of tall trees and ferns. Its local name is Gyakar Sinyi. Visitors can go boating here.",
+    "ईटानगर के पास यह शांत हरी झील ऊँचे पेड़ों और फ़र्न के पुराने जंगल में छिपी है। इसका स्थानीय नाम ग्याकर सिन्यी है। यहाँ नाव भी चलती है।",
+    "ಇಟಾನಗರದ ಹತ್ತಿರ, ಎತ್ತರದ ಮರಗಳು, ಜರಿಗಿಡಗಳ ಹಳೆಯ ಕಾಡಿನಲ್ಲಿ ಈ ಶಾಂತ ಹಸಿರು ಸರೋವರ ಅಡಗಿದೆ. ಇಲ್ಲಿನ ಜನ ಇದನ್ನು ಗ್ಯಾಕರ್ ಸಿನ್ಯಿ ಎನ್ನುತ್ತಾರೆ. ದೋಣಿ ವಿಹಾರವೂ ಇದೆ."
+   ]
+  },
+  {
+   "ty": 103,
+   "la": 27.8775,
+   "lo": 96.3592,
+   "n": [
+    "Parshuram Kund",
+    "परशुराम कुंड",
+    "ಪರಶುರಾಮ ಕುಂಡ"
+   ],
+   "f": [
+    "This holy pool lies among great rocks in the Lohit river. Every January, at Makar Sankranti, thousands of pilgrims come for a dip and a big fair.",
+    "यह पवित्र कुंड लोहित नदी की बड़ी चट्टानों के बीच है। हर जनवरी में मकर संक्रांति पर हज़ारों तीर्थयात्री स्नान और बड़े मेले के लिए आते हैं।",
+    "ಲೋಹಿತ್ ನದಿಯ ದೊಡ್ಡ ಬಂಡೆಗಳ ನಡುವೆ ಈ ಪವಿತ್ರ ಕುಂಡವಿದೆ. ಪ್ರತಿ ಜನವರಿಯಲ್ಲಿ ಮಕರ ಸಂಕ್ರಾಂತಿಗೆ ಸಾವಿರಾರು ಯಾತ್ರಿಕರು ಸ್ನಾನಕ್ಕೆ, ದೊಡ್ಡ ಜಾತ್ರೆಗೆ ಬರುತ್ತಾರೆ."
+   ]
+  },
+  {
+   "ty": 104,
+   "la": 27.6567,
+   "lo": 94.7058,
+   "n": [
+    "Malinithan",
+    "मालिनीथान",
+    "ಮಾಲಿನಿಥಾನ್"
+   ],
+   "f": [
+    "On a green hill at Likabali lie the ruins of a stone temple about 700 years old. Carved lions, elephants and flowers were dug out of the ground here.",
+    "लिकाबाली की एक हरी पहाड़ी पर लगभग 700 साल पुराने पत्थर के मंदिर के खंडहर हैं। यहाँ ज़मीन से नक्काशीदार शेर, हाथी और फूल निकले हैं।",
+    "ಲಿಕಾಬಾಲಿಯ ಹಸಿರು ಗುಡ್ಡದ ಮೇಲೆ ಸುಮಾರು 700 ವರ್ಷ ಹಳೆಯ ಕಲ್ಲಿನ ದೇವಾಲಯದ ಅವಶೇಷಗಳಿವೆ. ಇಲ್ಲಿ ಮಣ್ಣಿನಡಿಯಿಂದ ಕಲ್ಲಿನ ಸಿಂಹ, ಆನೆ, ಹೂವಿನ ಕೆತ್ತನೆಗಳು ಸಿಕ್ಕಿವೆ."
+   ]
+  },
+  {
+   "ty": 105,
+   "la": 27.1,
+   "lo": 92.4,
+   "n": [
+    "Eaglenest Sanctuary",
+    "ईगलनेस्ट अभयारण्य",
+    "ಈಗಲ್‌ನೆಸ್ಟ್ ಅಭಯಾರಣ್ಯ"
+   ],
+   "f": [
+    "More than 450 kinds of birds live in this misty mountain forest. Bird lovers come from all over the world with binoculars and raincoats.",
+    "इस धुंध भरे पहाड़ी जंगल में 450 से ज़्यादा तरह के पक्षी रहते हैं। दुनिया भर से पक्षी प्रेमी दूरबीन और बरसाती लेकर आते हैं।",
+    "ಮಂಜು ತುಂಬಿದ ಈ ಬೆಟ್ಟದ ಕಾಡಿನಲ್ಲಿ 450ಕ್ಕೂ ಹೆಚ್ಚು ಬಗೆಯ ಹಕ್ಕಿಗಳಿವೆ. ಜಗತ್ತಿನೆಲ್ಲೆಡೆಯಿಂದ ಹಕ್ಕಿಪ್ರಿಯರು ದುರ್ಬೀನು, ಮಳೆಯಂಗಿ ಹಿಡಿದು ಬರುತ್ತಾರೆ."
+   ]
+  }
+ ],
+ "visit": "https://arunachaltourism.com",
+ "spec": [
+  [
+   0,
+   27.03,
+   92.97
+  ],
+  [
+   1,
+   28.169,
+   94.8
+  ],
+  [
+   2,
+   27.5864,
+   91.8575
+  ],
+  [
+   3,
+   27.59,
+   93.83
+  ],
+  [
+   4,
+   27.59,
+   91.87
+  ],
+  [
+   5,
+   27.56,
+   93.82
+  ],
+  [
+   6,
+   27.43,
+   92.23
+  ],
+  [
+   7,
+   27.67,
+   95.87
+  ],
+  [
+   8,
+   27.498,
+   96.39
+  ],
+  [
+   9,
+   27.035,
+   92.605
+  ],
+  [
+   10,
+   27.575,
+   93.845
+  ],
+  [
+   11,
+   27.15,
+   93.73
+  ]
+ ],
+ "peek": {
+  "en": "India's first sunrise, a monastery chosen by a horse, and a river bridge woven like a basket",
+  "hi": "भारत का पहला सूर्योदय, घोड़े का चुना हुआ मठ, और टोकरी की तरह बुना नदी का पुल",
+  "kn": "ಭಾರತದ ಮೊದಲ ಸೂರ್ಯೋದಯ, ಕುದುರೆ ಆರಿಸಿದ ಮಠ, ಬುಟ್ಟಿಯಂತೆ ಹೆಣೆದ ನದಿಯ ಸೇತುವೆ"
+ },
+ "mapcol": "#b3471b",
+ "landc": [
+  "#e3f0dd",
+  "#a3cb97"
+ ],
+ "rland": [
+  "#f7b98b",
+  "#fff0dc",
+  "#5f9c5f",
+  "#37713a",
+  "pine"
+ ],
+ "colpal": [
+  "#c1272d",
+  "#ffffff",
+  "#f3b52b",
+  "#1f4e9c",
+  "#2e7d4f",
+  "#222",
+  "#f08a24",
+  "#8d5a3b",
+  "#c9b18a",
+  "#e88fb1",
+  "#9adbe8",
+  "#6a4fa3"
+ ],
+ "ground": {
+  "g": [
+   "#23643a",
+   "#4c9150",
+   "#98c77d"
+  ],
+  "soil": "#8f6a48",
+  "f": [
+   "#8fbf5a",
+   "#d9c25a",
+   "#6fa85a",
+   "#b9cf72"
+  ],
+  "trees": "pine bamboo broad",
+  "hill": "#5f8a78",
+  "wall": [
+   "#d9b98a",
+   "#c49a66",
+   "#f2e8d5"
+  ],
+  "roof": [
+   "#8d6b45",
+   "#b04a34"
+  ],
+  "kind": "hills"
+ },
+ "fact": [
+  [
+   "The great hornbill is the state bird. The mother seals herself inside a tree hole with her eggs, and the father feeds her through a tiny slit.",
+   "बड़ा धनेश राज्य पक्षी है। माँ अंडों के साथ पेड़ के खोखल में ख़ुद को बंद कर लेती है, और पिता एक छोटी दरार से उसे खिलाता है।",
+   "ದೊಡ್ಡ ಮಂಗಟ್ಟೆ ರಾಜ್ಯ ಹಕ್ಕಿ. ತಾಯಿ ಮೊಟ್ಟೆಗಳೊಂದಿಗೆ ಮರದ ಪೊಟರೆಯೊಳಗೆ ಕೂತು ಬಾಗಿಲು ಮುಚ್ಚಿಕೊಳ್ಳುತ್ತದೆ; ತಂದೆ ಪುಟ್ಟ ಸಂದಿಯಿಂದ ಆಹಾರ ಕೊಡುತ್ತದೆ."
+  ],
+  [
+   "The mithun is the state animal. It wanders freely in the forest, and its owner calls it with a handful of salt.",
+   "मिथुन राज्य पशु है। यह जंगल में आज़ाद घूमता है, और मालिक मुट्ठी भर नमक दिखाकर इसे बुलाते हैं।",
+   "ಮಿಥುನ್ ರಾಜ್ಯ ಪ್ರಾಣಿ. ಕಾಡಿನಲ್ಲಿ ತನ್ನ ಪಾಡಿಗೆ ಅಡ್ಡಾಡುತ್ತದೆ; ಸಾಕಿದವರು ಒಂದು ಹಿಡಿ ಉಪ್ಪು ತೋರಿಸಿ ಕರೆಯುತ್ತಾರೆ."
+  ],
+  [
+   "Tawang Monastery is like a small walled town on a hill, about 3,000 metres up. Hundreds of monks, old and young, live and study there.",
+   "तवांग मठ लगभग 3,000 मीटर की ऊँचाई पर पहाड़ी पर बसे छोटे, दीवारों वाले शहर जैसा है। सैकड़ों बड़े-छोटे भिक्षु यहाँ रहते और पढ़ते हैं।",
+   "ತವಾಂಗ್ ಮಠ ಸುಮಾರು 3,000 ಮೀಟರ್ ಎತ್ತರದ ಬೆಟ್ಟದ ಮೇಲಿರುವ ಗೋಡೆ ಸುತ್ತಿದ ಪುಟ್ಟ ಊರಿನಂತಿದೆ. ನೂರಾರು ಹಿರಿಯ, ಕಿರಿಯ ಭಿಕ್ಷುಗಳು ಇಲ್ಲಿದ್ದು ಓದುತ್ತಾರೆ."
+  ],
+  [
+   "Apatani cloth loves straight lines and zigzags, like the mountains round Ziro. Curves are very rare in it.",
+   "आपातानी कपड़े को सीधी और टेढ़ी-मेढ़ी रेखाएँ पसंद हैं, ज़ीरो के चारों ओर के पहाड़ों जैसी। इसमें गोल रेखाएँ बहुत कम मिलती हैं।",
+   "ಆಪತಾನಿ ಬಟ್ಟೆಯಲ್ಲಿ ನೇರ ಗೆರೆ, ಅಂಕುಡೊಂಕು ಗೆರೆಗಳೇ ಹೆಚ್ಚು; ಝಿರೊ ಸುತ್ತಲಿನ ಬೆಟ್ಟಗಳಂತೆ. ಬಾಗಿದ ಗೆರೆಗಳು ತೀರಾ ಅಪರೂಪ."
+  ],
+  [
+   "This Monpa hat is made of yak hair pressed into felt. Rain runs down its little hanging tails and not down your neck!",
+   "यह मोनपा टोपी याक के बालों के नमदे से बनती है। बारिश इसकी लटकती पूँछों से टपक जाती है, गर्दन पर नहीं!",
+   "ಈ ಮೋನ್ಪಾ ಟೋಪಿಯನ್ನು ಯಾಕ್ ಕೂದಲನ್ನು ಒತ್ತಿ ಮಾಡುತ್ತಾರೆ. ಮಳೆನೀರು ಇದರ ಜೋಲುವ ಎಳೆಗಳಿಂದ ಇಳಿಯುತ್ತದೆ, ಕತ್ತಿನ ಮೇಲೆ ಬೀಳುವುದಿಲ್ಲ!"
+  ],
+  [
+   "Ziro's farmers grow fine organic kiwis. Cut one in half, and you find a little green sun with black seeds.",
+   "ज़ीरो के किसान बढ़िया जैविक कीवी उगाते हैं। एक को आधा काटो, तो अंदर काले बीजों वाला छोटा हरा सूरज मिलता है।",
+   "ಝಿರೊ ರೈತರು ಒಳ್ಳೆಯ ಸಾವಯವ ಕಿವಿ ಹಣ್ಣು ಬೆಳೆಯುತ್ತಾರೆ. ಅರ್ಧಕ್ಕೆ ಕತ್ತರಿಸಿದರೆ ಒಳಗೆ ಕಪ್ಪು ಬೀಜಗಳಿರುವ ಪುಟ್ಟ ಹಸಿರು ಸೂರ್ಯ!"
+  ],
+  [
+   "Khura is the Monpa pancake, made from buckwheat or millet. It is soft, brown and perfect with butter tea.",
+   "खुरा मोनपा लोगों का चीला है, जो कुट्टू या बाजरे जैसे अनाज से बनता है। नरम, भूरा और मक्खन चाय के साथ लाजवाब।",
+   "ಖುರಾ ಮೋನ್ಪಾ ಜನರ ದೋಸೆ; ಬಕ್‌ವೀಟ್ ಇಲ್ಲವೇ ಸಿರಿಧಾನ್ಯದ ಹಿಟ್ಟಿನಿಂದ ಮಾಡುತ್ತಾರೆ. ಮೆತ್ತಗೆ, ಕಂದು ಬಣ್ಣ; ಬೆಣ್ಣೆ ಚಹಾದ ಜೊತೆ ಸೊಗಸು."
+  ],
+  [
+   "Sticky rice is packed into a green bamboo tube and cooked over the fire. The bamboo is the pot, the lid and the plate!",
+   "चिपचिपा चावल हरे बाँस की नली में भरकर आग पर पकाते हैं। बाँस ही बर्तन है, वही ढक्कन, और वही थाली!",
+   "ಅಂಟು ಅಕ್ಕಿಯನ್ನು ಹಸಿರು ಬಿದಿರಿನ ಕೊಳವೆಗೆ ತುಂಬಿ ಬೆಂಕಿಯ ಮೇಲೆ ಬೇಯಿಸುತ್ತಾರೆ. ಪಾತ್ರೆಯೂ ಬಿದಿರೇ, ಮುಚ್ಚಳವೂ ಅದೇ, ತಟ್ಟೆಯೂ ಅದೇ!"
+  ],
+  [
+   "The clouded leopard has cloud-shaped spots. It is such a good climber that it can walk down a tree head first.",
+   "बादली तेंदुए के धब्बे बादलों जैसे होते हैं। यह इतना अच्छा चढ़ने वाला है कि पेड़ से सिर नीचे करके भी उतर सकता है।",
+   "ಮೋಡಚುಕ್ಕೆ ಚಿರತೆಯ ಮೈಮೇಲೆ ಮೋಡದಂಥ ಮಚ್ಚೆಗಳು. ಮರ ಹತ್ತುವುದರಲ್ಲಿ ಎಷ್ಟು ಜಾಣ ಅಂದರೆ ತಲೆಕೆಳಗಾಗಿಯೂ ಇಳಿಯಬಲ್ಲದು."
+  ],
+  [
+   "One petal of this orchid is shaped like a shoe for a fairy. Insects slip in, and carry pollen with them when they climb out.",
+   "इस ऑर्किड की एक पंखुड़ी परी की जूती जैसी होती है। कीड़े इसमें फिसलते हैं और निकलते समय पराग साथ ले जाते हैं।",
+   "ಈ ಆರ್ಕಿಡ್‌ನ ಒಂದು ದಳ ಕಿನ್ನರಿಯ ಪುಟ್ಟ ಪಾದರಕ್ಷೆಯಂತಿದೆ. ಒಳಗೆ ಜಾರಿದ ಕೀಟಗಳು ಹೊರಬರುವಾಗ ಪರಾಗವನ್ನು ಹೊತ್ತೊಯ್ಯುತ್ತವೆ."
+  ],
+  [
+   "Apatani houses of bamboo and wood stand close together in long rows, so neighbours can talk from porch to porch.",
+   "बाँस और लकड़ी के आपातानी घर लंबी क़तारों में पास-पास होते हैं, इसलिए पड़ोसी बरामदे से बरामदे में बातें कर लेते हैं।",
+   "ಬಿದಿರು, ಮರದ ಆಪತಾನಿ ಮನೆಗಳು ಉದ್ದ ಸಾಲಿನಲ್ಲಿ ಒತ್ತೊತ್ತಾಗಿವೆ; ಅಕ್ಕಪಕ್ಕದವರು ಜಗಲಿಯಿಂದ ಜಗಲಿಗೆ ಮಾತಾಡಬಹುದು."
+  ],
+  [
+   "Baskets like this are woven from split cane. The strap goes over the forehead, so both hands are free on steep paths.",
+   "ऐसी टोकरियाँ चीरे हुए बेंत से बुनी जाती हैं। पट्टा माथे पर टिकता है, इसलिए खड़ी पगडंडी पर दोनों हाथ ख़ाली रहते हैं।",
+   "ಸೀಳಿದ ಬೆತ್ತದಿಂದ ಇಂಥ ಬುಟ್ಟಿ ಹೆಣೆಯುತ್ತಾರೆ. ಪಟ್ಟಿಯನ್ನು ಹಣೆಗೆ ಹಾಕಿಕೊಳ್ಳುವುದರಿಂದ ಕಡಿದಾದ ಹಾದಿಯಲ್ಲಿ ಎರಡೂ ಕೈ ಖಾಲಿ ಇರುತ್ತವೆ."
+  ],
+  [
+   "The male rufous-necked hornbill has a head and neck the colour of a ripe orange. It lives in tall hill forests like Namdapha.",
+   "नर लाल गर्दन वाले धनेश का सिर और गर्दन पके संतरे के रंग की होती है। यह नामदाफा जैसे ऊँचे पहाड़ी जंगलों में रहता है।",
+   "ಗಂಡು ಕೆಂಗತ್ತಿನ ಮಂಗಟ್ಟೆಯ ತಲೆ, ಕತ್ತು ಮಾಗಿದ ಕಿತ್ತಳೆಯ ಬಣ್ಣ. ನಾಮ್ದಾಫಾದಂಥ ಬೆಟ್ಟದ ಕಾಡುಗಳಲ್ಲಿ ಇರುತ್ತದೆ."
+  ],
+  [
+   "The takin looks as if a goat, a cow and a moose had shared their parts. It lives high in the Mishmi hills.",
+   "टाकिन ऐसा दिखता है मानो बकरी, गाय और मूस ने अपने-अपने हिस्से बाँट दिए हों। यह मिशमी पहाड़ियों में ऊँचाई पर रहता है।",
+   "ಮೇಕೆ, ಹಸು, ಮೂಸ್ ಮೂರೂ ಸೇರಿ ಮಾಡಿದಂತೆ ಕಾಣುತ್ತದೆ ಟಾಕಿನ್. ಮಿಶ್ಮಿ ಬೆಟ್ಟಗಳ ಎತ್ತರದಲ್ಲಿ ವಾಸ."
+  ],
+  [
+   "At the Golden Pagoda of Namsai, people celebrate Sangken in April. Everyone gets splashed with clean water for a fresh new year!",
+   "नामसाई के स्वर्ण पगोडा में लोग अप्रैल में सांगकेन मनाते हैं। नए साल की ताज़ी शुरुआत के लिए सब पर साफ़ पानी उछाला जाता है!",
+   "ನಾಮ್ಸಾಯ್‌ನ ಚಿನ್ನದ ಪಗೋಡದಲ್ಲಿ ಏಪ್ರಿಲ್‌ನಲ್ಲಿ ಸಾಂಗ್‌ಕೆನ್ ಹಬ್ಬ. ಹೊಸ ವರ್ಷಕ್ಕೆ ಎಲ್ಲರ ಮೇಲೂ ಶುದ್ಧ ನೀರು ಎರಚುತ್ತಾರೆ!"
+  ],
+  [
+   "Mishmi weavers fill dark cloth with diamonds and zigzags in many colours. Each piece takes long, careful days on the loom.",
+   "मिशमी बुनकर गहरे कपड़े को कई रंगों के हीरों और टेढ़ी-मेढ़ी रेखाओं से भर देते हैं। हर कपड़े में करघे पर कई दिन की मेहनत लगती है।",
+   "ಮಿಶ್ಮಿ ನೇಕಾರರು ಗಾಢ ಬಣ್ಣದ ಬಟ್ಟೆಯನ್ನು ಬಣ್ಣಬಣ್ಣದ ವಜ್ರಾಕಾರ, ಅಂಕುಡೊಂಕು ಗೆರೆಗಳಿಂದ ತುಂಬುತ್ತಾರೆ. ಒಂದೊಂದಕ್ಕೂ ಎಷ್ಟೋ ದಿನದ ಶ್ರಮ."
+  ],
+  [
+   "The beak on a Nyishi cap was once a real hornbill's. Today many people wear a beak of wood or fibreglass, so the birds can live.",
+   "न्यीशी टोपी की चोंच कभी असली धनेश की होती थी। आज बहुत से लोग लकड़ी या फ़ाइबर की चोंच लगाते हैं, ताकि पक्षी जीते रहें।",
+   "ನ್ಯಿಶಿ ಟೋಪಿಯ ಕೊಕ್ಕು ಹಿಂದೆ ನಿಜವಾದ ಮಂಗಟ್ಟೆಯದಾಗಿತ್ತು. ಇಂದು ಹಲವರು ಮರದ ಇಲ್ಲವೇ ಫೈಬರ್ ಕೊಕ್ಕು ಧರಿಸುತ್ತಾರೆ; ಹಕ್ಕಿಗಳು ಉಳಿಯುತ್ತವೆ."
+  ],
+  [
+   "Apples like cold winters, so they grow well around Bomdila and Dirang. In autumn the branches bend with fruit.",
+   "सेब को ठंडी सर्दियाँ पसंद हैं, इसलिए वे बोमडिला और दिरांग के आसपास ख़ूब होते हैं। शरद में डालियाँ फलों से झुक जाती हैं।",
+   "ಸೇಬಿಗೆ ಚಳಿ ಇಷ್ಟ; ಅದಕ್ಕೇ ಬೊಮ್ದಿಲಾ, ದಿರಾಂಗ್ ಸುತ್ತ ಚೆನ್ನಾಗಿ ಬೆಳೆಯುತ್ತದೆ. ಶರತ್ಕಾಲದಲ್ಲಿ ಕೊಂಬೆಗಳು ಹಣ್ಣಿನ ಭಾರಕ್ಕೆ ಬಾಗುತ್ತವೆ."
+  ],
+  [
+   "Buckwheat is not wheat at all; it is the seed of a flower. In Monpa kitchens its flour becomes dark, tasty noodles.",
+   "कुट्टू गेहूँ नहीं है; यह एक फूल वाले पौधे का बीज है। मोनपा रसोई में इसके आटे से गहरे रंग के स्वादिष्ट नूडल बनते हैं।",
+   "ಬಕ್‌ವೀಟ್ ಗೋಧಿಯಲ್ಲ; ಹೂಬಿಡುವ ಗಿಡವೊಂದರ ಬೀಜ. ಮೋನ್ಪಾ ಅಡುಗೆಮನೆಯಲ್ಲಿ ಇದರ ಹಿಟ್ಟಿನಿಂದ ರುಚಿಯಾದ ಕಂದು ಶಾವಿಗೆ ಮಾಡುತ್ತಾರೆ."
+  ],
+  [
+   "Around Namsai, sticky rice is wrapped in a big leaf to carry along. Open it at lunchtime, and it still smells of the forest.",
+   "नामसाई के आसपास चिपचिपा चावल साथ ले जाने के लिए बड़े पत्ते में लपेटते हैं। दोपहर में खोलो तो उसमें जंगल की ख़ुशबू आती है।",
+   "ನಾಮ್ಸಾಯ್ ಸುತ್ತಮುತ್ತ ಅಂಟು ಅಕ್ಕಿಯ ಅನ್ನವನ್ನು ದೊಡ್ಡ ಎಲೆಯಲ್ಲಿ ಸುತ್ತಿ ಬುತ್ತಿ ಕಟ್ಟುತ್ತಾರೆ. ಮಧ್ಯಾಹ್ನ ಬಿಚ್ಚಿದರೆ ಎಲೆಯ ಘಮ!"
+  ],
+  [
+   "The Asian golden cat is a shy forest cat. In the Dibang valley it comes in many coats: gold, grey, brown, and even black.",
+   "एशियाई सुनहरी बिल्ली एक शर्मीली जंगली बिल्ली है। दिबांग घाटी में यह कई रंगों में मिलती है: सुनहरी, सलेटी, भूरी, और काली भी।",
+   "ಏಷ್ಯಾದ ಚಿನ್ನದ ಕಾಡುಬೆಕ್ಕಿಗೆ ನಾಚಿಕೆ ಹೆಚ್ಚು. ದಿಬಾಂಗ್ ಕಣಿವೆಯಲ್ಲಿ ಇದು ಹಲವು ಬಣ್ಣಗಳಲ್ಲಿದೆ: ಚಿನ್ನ, ಬೂದು, ಕಂದು, ಕಪ್ಪು ಕೂಡ."
+  ],
+  [
+   "The bamboo orchid is not a bamboo, but its tall stems and thin leaves fool everyone until the flowers open.",
+   "बाँस ऑर्किड बाँस नहीं है, पर इसके लंबे तने और पतली पत्तियाँ फूल खिलने तक सबको चकमा देती हैं।",
+   "ಬಿದಿರು ಆರ್ಕಿಡ್ ಬಿದಿರಲ್ಲ. ಆದರೆ ಎತ್ತರದ ಕಾಂಡ, ತೆಳು ಎಲೆ ನೋಡಿ ಹೂವು ಅರಳುವವರೆಗೂ ಎಲ್ಲರೂ ಮೋಸಹೋಗುತ್ತಾರೆ."
+  ],
+  [
+   "The Adi people raise their houses on wooden posts and thatch them with palm leaves. Neighbours help, and a house can be ready in days.",
+   "आदी लोग अपने घर लकड़ी के खंभों पर बनाते हैं और ताड़ जैसे पत्तों से छाते हैं। पड़ोसी हाथ बँटाते हैं, तो घर कुछ ही दिनों में तैयार हो जाता है।",
+   "ಆದಿ ಜನ ಮರದ ಕಂಬಗಳ ಮೇಲೆ ಮನೆ ಕಟ್ಟಿ, ತಾಳೆಯಂಥ ಎಲೆಗಳನ್ನು ಹೊದಿಸುತ್ತಾರೆ. ಅಕ್ಕಪಕ್ಕದವರು ಸೇರಿದರೆ ಕೆಲವೇ ದಿನಗಳಲ್ಲಿ ಮನೆ ಸಿದ್ಧ."
+  ],
+  [
+   "This is a raincoat you can weave! Farmers wear the bamboo and leaf shield on their backs while they bend in the fields.",
+   "यह ऐसी बरसाती है जिसे बुना जाता है! खेत में झुककर काम करते समय किसान बाँस और पत्तों की यह ढाल पीठ पर पहनते हैं।",
+   "ಇದು ಹೆಣೆದು ಮಾಡುವ ಮಳೆಯಂಗಿ! ಗದ್ದೆಯಲ್ಲಿ ಬಾಗಿ ಕೆಲಸ ಮಾಡುವಾಗ ರೈತರು ಬಿದಿರು, ಎಲೆಯ ಈ ಗೊರಬನ್ನು ಬೆನ್ನಿಗೆ ಹಾಕಿಕೊಳ್ಳುತ್ತಾರೆ."
+  ],
+  [
+   "Some hill bridges are long tubes woven from cane and bamboo. Walking inside one feels like being in a swinging basket.",
+   "कुछ पहाड़ी पुल बेंत और बाँस से बुनी लंबी सुरंग जैसे होते हैं। इनमें चलना झूलती टोकरी में होने जैसा लगता है।",
+   "ಬೆಟ್ಟದ ಕೆಲವು ಸೇತುವೆಗಳು ಬೆತ್ತ, ಬಿದಿರಿನಿಂದ ಹೆಣೆದ ಉದ್ದ ಕೊಳವೆಯಂತಿವೆ. ಒಳಗೆ ನಡೆದರೆ ತೂಗಾಡುವ ಬುಟ್ಟಿಯಲ್ಲಿದ್ದಂತೆ."
+  ],
+  [
+   "You enter Tawang Monastery through the Kakaling, a gate like a little hut. Look up, because its ceiling is covered in paintings.",
+   "तवांग मठ में काकालिंग से होकर जाते हैं, जो छोटी कुटिया जैसा द्वार है। ऊपर देखो, इसकी छत चित्रों से भरी है।",
+   "ತವಾಂಗ್ ಮಠಕ್ಕೆ ಪುಟ್ಟ ಗುಡಿಸಲಿನಂಥ ಕಾಕಾಲಿಂಗ್ ಬಾಗಿಲಿನಿಂದ ಹೋಗಬೇಕು. ತಲೆಯೆತ್ತಿ ನೋಡಿ, ಒಳಛಾವಣಿಯ ತುಂಬ ಚಿತ್ರಗಳು."
+  ],
+  [
+   "Ita Fort was built with a huge number of bricks, and the old walls and gates still stand in the middle of Itanagar.",
+   "ईटा क़िला बहुत बड़ी संख्या में ईंटों से बना था, और इसकी पुरानी दीवारें और द्वार आज भी ईटानगर के बीच खड़े हैं।",
+   "ಇಟಾ ಕೋಟೆಯನ್ನು ಲೆಕ್ಕವಿಲ್ಲದಷ್ಟು ಇಟ್ಟಿಗೆಗಳಿಂದ ಕಟ್ಟಿದ್ದರು. ಹಳೆಯ ಗೋಡೆ, ಬಾಗಿಲುಗಳು ಇಂದಿಗೂ ಇಟಾನಗರದ ನಡುವೆ ನಿಂತಿವೆ."
+  ],
+  [
+   "Monpa dancers wear wooden masks for the Ajilamu, a story told without words, all in dance and mime.",
+   "मोनपा नर्तक अजिलामू के लिए लकड़ी के मुखौटे पहनते हैं, यह ऐसी कहानी है जो बिना शब्दों के, नृत्य और अभिनय से कही जाती है।",
+   "ಅಜಿಲಾಮು ನೃತ್ಯಕ್ಕೆ ಮೋನ್ಪಾ ಕಲಾವಿದರು ಮರದ ಮುಖವಾಡ ತೊಡುತ್ತಾರೆ. ಮಾತಿಲ್ಲದೆ, ಕುಣಿತ, ಅಭಿನಯದಿಂದಲೇ ಹೇಳುವ ಕಥೆ ಅದು."
+  ],
+  [
+   "Monpa paper is made from the bark of the shugu sheng shrub. This craft is about 1,000 years old, and monks wrote prayers on it.",
+   "मोनपा काग़ज़ शुगु शेंग नाम के पौधे की छाल से बनता है। यह कला लगभग 1,000 साल पुरानी है, और भिक्षु इस पर प्रार्थनाएँ लिखते थे।",
+   "ಶುಗು ಶೆಂಗ್ ಗಿಡದ ತೊಗಟೆಯಿಂದ ಮೋನ್ಪಾ ಕಾಗದ ಮಾಡುತ್ತಾರೆ. ಸುಮಾರು 1,000 ವರ್ಷ ಹಳೆಯ ಕಲೆ ಇದು; ಭಿಕ್ಷುಗಳು ಇದರ ಮೇಲೆ ಪ್ರಾರ್ಥನೆಗಳನ್ನು ಬರೆಯುತ್ತಿದ್ದರು."
+  ],
+  [
+   "A Monpa carver turns one piece of wood into a smooth, light bowl. It keeps butter tea hot and your fingers cool.",
+   "मोनपा कारीगर लकड़ी के एक टुकड़े से चिकना, हल्का कटोरा बना देते हैं। इसमें मक्खन चाय गरम रहती है और उँगलियाँ नहीं जलतीं।",
+   "ಮೋನ್ಪಾ ಕುಶಲಕರ್ಮಿಗಳು ಒಂದೇ ಮರದ ತುಂಡಿನಿಂದ ನುಣುಪಾದ ಹಗುರ ಬಟ್ಟಲು ಕಡೆಯುತ್ತಾರೆ. ಬೆಣ್ಣೆ ಚಹಾ ಬಿಸಿಯಾಗಿಯೇ ಇರುತ್ತದೆ, ಬೆರಳು ಸುಡುವುದಿಲ್ಲ."
+  ],
+  [
+   "The Apatani make their own black salt, tapyo, from wild plants of the forest. A tiny pinch is enough for a whole meal.",
+   "आपातानी लोग जंगली पौधों से अपना काला नमक, तापयो, ख़ुद बनाते हैं। पूरे खाने के लिए ज़रा-सी चुटकी काफ़ी है।",
+   "ಆಪತಾನಿ ಜನ ಕಾಡು ಗಿಡಗಳಿಂದ ತಾಪ್ಯೊ ಎಂಬ ಕಪ್ಪು ಉಪ್ಪನ್ನು ತಾವೇ ಮಾಡುತ್ತಾರೆ. ಇಡೀ ಊಟಕ್ಕೆ ಒಂದು ಚಿಟಿಕೆ ಸಾಕು."
+  ],
+  [
+   "Tender bamboo shoots pop up after the rain. Hill families eat them fresh, or ferment them for a sour, tangy taste.",
+   "बारिश के बाद बाँस की नरम कोंपलें फूट पड़ती हैं। पहाड़ी परिवार इन्हें ताज़ा खाते हैं, या खट्टे स्वाद के लिए ख़मीर उठाते हैं।",
+   "ಮಳೆ ಬಂದ ಮೇಲೆ ಎಳೆಯ ಕಳಲೆ ಮೇಲೇಳುತ್ತದೆ. ಬೆಟ್ಟದ ಜನ ಇದನ್ನು ಹಸಿಯಾಗಿ ಬೇಯಿಸುತ್ತಾರೆ, ಇಲ್ಲವೇ ಹುಳಿ ಬರಿಸಿ ತಿನ್ನುತ್ತಾರೆ."
+  ],
+  [
+   "Finger millet has heads like a curled little hand. In Ziro it grows on the narrow banks between the rice fields.",
+   "रागी की बाली मुड़ी हुई नन्ही मुट्ठी जैसी होती है। ज़ीरो में यह धान के खेतों के बीच की पतली मेड़ों पर उगती है।",
+   "ರಾಗಿ ತೆನೆ ಮಡಚಿದ ಪುಟ್ಟ ಕೈಯಂತಿದೆ. ಝಿರೊದಲ್ಲಿ ಇದನ್ನು ಭತ್ತದ ಗದ್ದೆಗಳ ನಡುವಿನ ಬದುಗಳ ಮೇಲೆ ಬೆಳೆಯುತ್ತಾರೆ."
+  ],
+  [
+   "Churra is a strong cheese made from yak milk. Monpa cooks melt it with chilli and greens into a creamy curry.",
+   "छुर्रा याक के दूध से बनी तेज़ स्वाद की चीज़ है। मोनपा रसोइए इसे मिर्च और साग के साथ पिघलाकर गाढ़ी सब्ज़ी बनाते हैं।",
+   "ಛುರ್ರಾ ಅಂದರೆ ಯಾಕ್ ಹಾಲಿನ ಘಾಟು ಗಿಣ್ಣು. ಮೋನ್ಪಾ ಮನೆಗಳಲ್ಲಿ ಮೆಣಸಿನಕಾಯಿ, ಸೊಪ್ಪಿನ ಜೊತೆ ಕರಗಿಸಿ ಕೆನೆಯಂಥ ಪಲ್ಯ ಮಾಡುತ್ತಾರೆ."
+  ],
+  [
+   "Adi Kekir is a special ginger from the Siang valley, famous for its strong smell and taste. Farmers plant it on the hill slopes.",
+   "आदी केकिर सियांग घाटी की ख़ास अदरक है, जो अपनी तेज़ ख़ुशबू और स्वाद के लिए मशहूर है। किसान इसे पहाड़ी ढलानों पर लगाते हैं।",
+   "ಆದಿ ಕೇಕಿರ್ ಸಿಯಾಂಗ್ ಕಣಿವೆಯ ವಿಶೇಷ ಶುಂಠಿ; ಘಾಟು, ರುಚಿಗೆ ಹೆಸರುವಾಸಿ. ರೈತರು ಬೆಟ್ಟದ ಇಳಿಜಾರಿನಲ್ಲಿ ಬೆಳೆಯುತ್ತಾರೆ."
+  ],
+  [
+   "In Ziro, little fish swim between the rice plants. They eat insects and feed the soil, so the rice grows better.",
+   "ज़ीरो में धान के पौधों के बीच छोटी मछलियाँ तैरती हैं। वे कीड़े खाती हैं और मिट्टी को पोषण देती हैं, इसलिए धान अच्छा होता है।",
+   "ಝಿರೊದಲ್ಲಿ ಭತ್ತದ ಪೈರಿನ ನಡುವೆ ಪುಟ್ಟ ಮೀನುಗಳು ಈಜುತ್ತವೆ. ಅವು ಹುಳಗಳನ್ನು ತಿಂದು ಮಣ್ಣಿಗೆ ಸತ್ವ ಕೊಡುತ್ತವೆ; ಭತ್ತ ಚೆನ್ನಾಗಿ ಬೆಳೆಯುತ್ತದೆ."
+  ],
+  [
+   "The state butterfly's name means Emperor of India. Its green wings sparkle as if they were dusted with jewels.",
+   "राज्य तितली के नाम का मतलब है भारत का सम्राट। इसके हरे पंख ऐसे झिलमिलाते हैं मानो उन पर रत्नों की धूल हो।",
+   "ಈ ರಾಜ್ಯ ಚಿಟ್ಟೆಯ ಹೆಸರಿನ ಅರ್ಥ ಭಾರತದ ಚಕ್ರವರ್ತಿ. ಹಸಿರು ರೆಕ್ಕೆಗಳು ರತ್ನದ ಪುಡಿ ಉದುರಿಸಿದಂತೆ ಮಿನುಗುತ್ತವೆ."
+  ],
+  [
+   "A few black-necked cranes fly in each winter from the high, cold north. Monpa people welcome them as holy guests.",
+   "हर सर्दी में कुछ काली गर्दन वाले सारस ऊँचे, ठंडे उत्तर से उड़कर आते हैं। मोनपा लोग इन्हें पवित्र मेहमान मानकर स्वागत करते हैं।",
+   "ಪ್ರತಿ ಚಳಿಗಾಲದಲ್ಲಿ ಕೆಲವು ಕಪ್ಪು ಕತ್ತಿನ ಕ್ರೇನ್ ಹಕ್ಕಿಗಳು ಉತ್ತರದ ಚಳಿ ನಾಡಿನಿಂದ ಹಾರಿ ಬರುತ್ತವೆ. ಮೋನ್ಪಾ ಜನ ಇವನ್ನು ಪವಿತ್ರ ಅತಿಥಿಗಳೆಂದು ಸ್ವಾಗತಿಸುತ್ತಾರೆ."
+  ],
+  [
+   "Scientists named this bird in 2006, after the Bugun people who protect its forest. Very few of them are known in the whole world.",
+   "वैज्ञानिकों ने 2006 में इस पक्षी का नाम उन बुगुन लोगों पर रखा जो इसके जंगल को बचाते हैं। पूरी दुनिया में ये बहुत ही कम हैं।",
+   "ತನ್ನ ಕಾಡನ್ನು ಕಾಪಾಡುವ ಬುಗುನ್ ಜನರ ಹೆಸರನ್ನೇ ಈ ಹಕ್ಕಿಗೆ 2006ರಲ್ಲಿ ವಿಜ್ಞಾನಿಗಳು ಇಟ್ಟರು. ಇಡೀ ಜಗತ್ತಿನಲ್ಲಿ ಇವು ಬಹಳ ಕಡಿಮೆ."
+  ],
+  [
+   "The slow loris never hurries. It wakes at night, looks around with huge round eyes, and creeps along the branches without a sound.",
+   "लोरिस कभी जल्दी नहीं करता। यह रात को जागता है, बड़ी गोल आँखों से देखता है, और बिना आवाज़ डालियों पर सरकता है।",
+   "ಕಾಡುಪಾಪಕ್ಕೆ ಅವಸರವೇ ಇಲ್ಲ. ರಾತ್ರಿ ಎದ್ದು, ದೊಡ್ಡ ದುಂಡನೆಯ ಕಣ್ಣುಗಳಿಂದ ಸುತ್ತ ನೋಡಿ, ಸದ್ದಿಲ್ಲದೆ ಕೊಂಬೆಗಳ ಮೇಲೆ ತೆವಳುತ್ತದೆ."
+  ],
+  [
+   "Strings of blue beads are family treasures in many hill homes. A grandmother gives them to her granddaughter.",
+   "बहुत से पहाड़ी घरों में नीले मनकों की लड़ियाँ परिवार का ख़ज़ाना हैं। नानी-दादी इन्हें अपनी पोती या नातिन को देती हैं।",
+   "ಬೆಟ್ಟದ ಎಷ್ಟೋ ಮನೆಗಳಲ್ಲಿ ನೀಲಿ ಮಣಿಸರಗಳು ಮನೆತನದ ಆಸ್ತಿ. ಅಜ್ಜಿ ತನ್ನ ಮೊಮ್ಮಗಳಿಗೆ ಇವನ್ನು ಕೊಡುತ್ತಾರೆ."
+  ],
+  [
+   "A loin loom is just bamboo sticks, threads and a belt. The weaver is part of the loom, and it rolls up like a mat.",
+   "कमर वाला करघा बस बाँस की छड़ियाँ, धागे और एक पट्टा है। बुनकर ख़ुद करघे का हिस्सा होती हैं, और यह चटाई की तरह लिपट जाता है।",
+   "ಸೊಂಟದ ಮಗ್ಗ ಅಂದರೆ ಬಿದಿರಿನ ಕೋಲು, ದಾರ, ಒಂದು ಪಟ್ಟಿ ಅಷ್ಟೇ. ನೇಯುವವರೇ ಮಗ್ಗದ ಒಂದು ಭಾಗ; ಮುಗಿದ ಮೇಲೆ ಚಾಪೆಯಂತೆ ಸುತ್ತಿಡಬಹುದು."
+  ],
+  [
+   "The hills around Ziro are covered with pine trees that Apatani families plant and care for. The cones open wide on dry days.",
+   "ज़ीरो के चारों ओर की पहाड़ियाँ चीड़ से ढकी हैं, जिन्हें आपातानी परिवार लगाते और सँभालते हैं। सूखे दिनों में इनके फल खुल जाते हैं।",
+   "ಝಿರೊ ಸುತ್ತಲಿನ ಬೆಟ್ಟಗಳ ತುಂಬ ಪೈನ್ ಮರಗಳು; ಆಪತಾನಿ ಜನ ಇವನ್ನು ನೆಟ್ಟು ನೋಡಿಕೊಳ್ಳುತ್ತಾರೆ. ಒಣ ಹವೆಯಲ್ಲಿ ಇದರ ಕಾಯಿ ಅರಳಿಕೊಳ್ಳುತ್ತದೆ."
+  ],
+  [
+   "Rafters come to the Siang from many countries. With helmets on and paddles ready, they bounce down its big white waves.",
+   "कई देशों से लोग सियांग पर राफ़्टिंग करने आते हैं। हेलमेट पहने, चप्पू थामे, वे इसकी बड़ी सफ़ेद लहरों पर उछलते चलते हैं।",
+   "ಸಿಯಾಂಗ್ ನದಿಯಲ್ಲಿ ರಾಫ್ಟಿಂಗ್ ಮಾಡಲು ಹಲವು ದೇಶಗಳಿಂದ ಜನ ಬರುತ್ತಾರೆ. ಹೆಲ್ಮೆಟ್ ತೊಟ್ಟು, ಹುಟ್ಟು ಹಿಡಿದು ಬಿಳಿ ಅಲೆಗಳ ಮೇಲೆ ಪುಟಿಯುತ್ತಾ ಸಾಗುತ್ತಾರೆ."
+  ]
+ ],
+ "ride": [
+  [
+   [
+    "The jeep drives under giant trees, and something above goes whoosh, whoosh, like a little train.",
+    "\"Hornbill wings!\" says the guide, and ties a red thread round Diya's wrist. \"For a safe journey.\""
+   ],
+   [
+    "जीप विशाल पेड़ों के नीचे चलती है, और ऊपर से सूँ-सूँ की आवाज़ आती है, छोटी रेल जैसी।",
+    "\"धनेश के पंख!\" गाइड कहते हैं और दीया की कलाई पर लाल धागा बाँध देते हैं। \"सफ़र अच्छा रहे।\""
+   ],
+   [
+    "ಜೀಪು ದೈತ್ಯ ಮರಗಳ ಕೆಳಗೆ ಸಾಗುತ್ತದೆ. ಮೇಲೆ ಪುಟ್ಟ ರೈಲಿನಂತೆ ಸುಂಯ್, ಸುಂಯ್ ಸದ್ದು!",
+    "\"ಮಂಗಟ್ಟೆಯ ರೆಕ್ಕೆ!\" ಎಂದು ಮಾರ್ಗದರ್ಶಿ ದಿಯಾಳ ಮಣಿಕಟ್ಟಿಗೆ ಕೆಂಪು ದಾರ ಕಟ್ಟುತ್ತಾರೆ. \"ಪಯಣ ಸುಖವಾಗಿರಲಿ.\""
+   ]
+  ],
+  [
+   [
+    "Up, up, up in the dark, to be first at the sunrise. Everyone whispers, and the torches bob.",
+    "There! The sun peeps over, and a villager holds up a yellow thread that shines just like it."
+   ],
+   [
+    "अँधेरे में ऊपर, ऊपर, और ऊपर, ताकि सूर्योदय सबसे पहले देखें। सब फुसफुसाते हैं, टॉर्च डोलती हैं।",
+    "वह देखो! सूरज झाँका, और एक ग्रामीण ने ठीक वैसा ही चमकता पीला धागा उठाकर दिखाया।"
+   ],
+   [
+    "ಸೂರ್ಯೋದಯವನ್ನು ಎಲ್ಲರಿಗಿಂತ ಮೊದಲು ನೋಡಲು ಕತ್ತಲಲ್ಲೇ ಮೇಲೆ, ಮೇಲೆ, ಇನ್ನೂ ಮೇಲೆ. ಎಲ್ಲರದೂ ಪಿಸುಮಾತು; ಟಾರ್ಚುಗಳು ಅಲ್ಲಾಡುತ್ತವೆ.",
+    "ಅಗೋ! ಸೂರ್ಯ ಇಣುಕಿದ. ಹಳ್ಳಿಯವರೊಬ್ಬರು ಅದರಂತೆಯೇ ಹೊಳೆಯುವ ಹಳದಿ ದಾರ ಹಿಡಿದು ತೋರಿಸುತ್ತಾರೆ."
+   ]
+  ],
+  [
+   [
+    "The bus crosses one wide, stony river, then another. Diya counts the bridges and loses count.",
+    "The Mishmi lady beside her draws diamonds on the misty window and gives her some black thread."
+   ],
+   [
+    "बस एक चौड़ी, पथरीली नदी पार करती है, फिर दूसरी। दीया पुल गिनती है और गिनती भूल जाती है।",
+    "बगल में बैठी मिशमी महिला धुंधली खिड़की पर हीरे जैसे आकार बनाती हैं और उसे थोड़ा काला धागा देती हैं।"
+   ],
+   [
+    "ಬಸ್ಸು ಕಲ್ಲು ತುಂಬಿದ ಅಗಲ ನದಿಯೊಂದನ್ನು ದಾಟುತ್ತದೆ, ಆಮೇಲೆ ಇನ್ನೊಂದನ್ನು. ದಿಯಾ ಸೇತುವೆ ಎಣಿಸುತ್ತಾ ಲೆಕ್ಕ ತಪ್ಪುತ್ತಾಳೆ.",
+    "ಪಕ್ಕದಲ್ಲಿದ್ದ ಮಿಶ್ಮಿ ಮಹಿಳೆ ಮಂಜು ಹಿಡಿದ ಕಿಟಕಿಯ ಮೇಲೆ ವಜ್ರದ ಆಕಾರ ಬಿಡಿಸಿ, ಅವಳಿಗೆ ಸ್ವಲ್ಪ ಕಪ್ಪು ದಾರ ಕೊಡುತ್ತಾರೆ."
+   ]
+  ],
+  [
+   [
+    "Bump! The jeep splashes through a stream, and everyone lifts their feet.",
+    "An Adi carpenter cuts a thin bamboo tube. \"Put your thread inside, and it will fly through the loom.\""
+   ],
+   [
+    "धड़ाम! जीप एक नाले से छपछपाती निकलती है, और सब अपने पैर उठा लेते हैं।",
+    "एक आदी बढ़ई बाँस की पतली नली काटकर देते हैं। \"धागा इसमें रखो, फिर वह करघे में उड़ता जाएगा।\""
+   ],
+   [
+    "ದಡಬಡ! ಜೀಪು ತೊರೆಯೊಂದನ್ನು ಚಳಕ್ ಎಂದು ದಾಟುತ್ತದೆ; ಎಲ್ಲರೂ ಕಾಲು ಮೇಲೆತ್ತುತ್ತಾರೆ.",
+    "ಆದಿ ಬಡಗಿಯೊಬ್ಬರು ತೆಳ್ಳನೆಯ ಬಿದಿರಿನ ಕೊಳವೆ ಕತ್ತರಿಸಿ ಕೊಡುತ್ತಾರೆ. \"ದಾರ ಇದರೊಳಗಿಡು, ಮಗ್ಗದಲ್ಲಿ ಸರ್ರನೆ ಓಡುತ್ತದೆ.\""
+   ]
+  ],
+  [
+   [
+    "A mithun stands in the middle of the road. It looks at the jeep. The jeep waits. It licks Diya's hand!",
+    "Its owner laughs and gives her a woven belt. \"To tie the loom to you.\""
+   ],
+   [
+    "एक मिथुन सड़क के बीचों-बीच खड़ा है। वह जीप को देखता है। जीप रुकी रहती है। वह दीया का हाथ चाट लेता है!",
+    "उसके मालिक हँसते हैं और दीया को बुना हुआ पट्टा देते हैं। \"करघे को अपने से बाँधने के लिए।\""
+   ],
+   [
+    "ರಸ್ತೆಯ ನಡುವೆ ಮಿಥುನ್ ಒಂದು ನಿಂತಿದೆ. ಅದು ಜೀಪನ್ನು ನೋಡುತ್ತದೆ. ಜೀಪು ಕಾಯುತ್ತದೆ. ಅದು ದಿಯಾಳ ಕೈ ನೆಕ್ಕಿಬಿಡುತ್ತದೆ!",
+    "ಅದನ್ನು ಸಾಕಿದವರು ನಕ್ಕು ಅವಳಿಗೆ ನೇಯ್ದ ಪಟ್ಟಿ ಕೊಡುತ್ತಾರೆ. \"ಮಗ್ಗವನ್ನು ಸೊಂಟಕ್ಕೆ ಕಟ್ಟಿಕೊಳ್ಳಲು.\""
+   ]
+  ],
+  [
+   [
+    "A long bus day, down from the cold valley to the warm hills. First off comes the jacket, then the scarf.",
+    "A student taps the seat with a flat, smooth stick, tok, tok. \"It beats the threads tight. Take it!\""
+   ],
+   [
+    "बस का लंबा दिन, ठंडी घाटी से नीचे गरम पहाड़ियों तक। पहले जैकेट उतरती है, फिर मफ़लर।",
+    "एक छात्र चपटी, चिकनी छड़ी से सीट बजाता है, टक-टक। \"इससे धागे कसते हैं। रख लो!\""
+   ],
+   [
+    "ಬಸ್ಸಿನಲ್ಲಿ ಉದ್ದದ ದಿನ; ಚಳಿಯ ಕಣಿವೆಯಿಂದ ಬೆಚ್ಚನೆಯ ಬೆಟ್ಟಗಳಿಗೆ. ಮೊದಲು ಜಾಕೆಟ್ ತೆಗೆಯಬೇಕು, ಆಮೇಲೆ ಮಫ್ಲರ್.",
+    "ವಿದ್ಯಾರ್ಥಿಯೊಬ್ಬ ಚಪ್ಪಟೆಯಾದ ನುಣುಪು ಕೋಲಿನಿಂದ ಸೀಟು ಬಡಿಯುತ್ತಾನೆ, ಟಕ್ ಟಕ್. \"ದಾರ ಬಿಗಿಯಾಗಲು ಇದರಿಂದ ಹೊಡೆಯಬೇಕು. ತಗೋ!\""
+   ]
+  ],
+  [
+   [
+    "Up again! The air turns cool and smells of pine. On goes the jacket, on goes the scarf.",
+    "A fruit seller wraps an apple for Diya in a twist of white cotton. She keeps the cotton and eats the apple."
+   ],
+   [
+    "फिर से ऊपर! हवा ठंडी होती है और चीड़ की ख़ुशबू आती है। जैकेट पहनो, मफ़लर पहनो।",
+    "एक फल वाली दीया के लिए सेब को सफ़ेद सूत में लपेटती हैं। दीया सूत रख लेती है और सेब खा लेती है।"
+   ],
+   [
+    "ಮತ್ತೆ ಮೇಲೆ! ಗಾಳಿ ತಣ್ಣಗಾಗಿ ಪೈನ್ ಮರದ ಪರಿಮಳ ಬರುತ್ತದೆ. ಜಾಕೆಟ್ ಹಾಕು, ಮಫ್ಲರ್ ಸುತ್ತು!",
+    "ಹಣ್ಣು ಮಾರುವವರು ಸೇಬನ್ನು ಬಿಳಿ ಹತ್ತಿ ನೂಲಿನಲ್ಲಿ ಸುತ್ತಿ ದಿಯಾಗೆ ಕೊಡುತ್ತಾರೆ. ನೂಲು ಚೀಲಕ್ಕೆ, ಸೇಬು ಹೊಟ್ಟೆಗೆ!"
+   ]
+  ],
+  [
+   [
+    "The jeep winds down between orchards. Steam rises from a hot spring, and toes go in. Aah!",
+    "An old dyer shows Diya a root that turns cotton brown and yellow. \"The forest is my paintbox.\""
+   ],
+   [
+    "जीप बाग़ों के बीच से घूमती उतरती है। गरम सोते से भाप उठती है, और पैर अंदर। आह!",
+    "एक बुज़ुर्ग रंगरेज़ दीया को वह जड़ दिखाते हैं जो सूत को भूरा और पीला कर देती है। \"जंगल ही मेरी रंगों की डिबिया है।\""
+   ],
+   [
+    "ಹಣ್ಣಿನ ತೋಟಗಳ ನಡುವೆ ಜೀಪು ಸುತ್ತಿ ಇಳಿಯುತ್ತದೆ. ಬಿಸಿನೀರಿನ ಬುಗ್ಗೆಯಿಂದ ಹಬೆ ಏಳುತ್ತದೆ; ಕಾಲು ನೀರಿಗೆ. ಆಹಾ!",
+    "ವಯಸ್ಸಾದ ಬಣ್ಣಗಾರರು ಹತ್ತಿಗೆ ಕಂದು, ಹಳದಿ ಬಣ್ಣ ಕೊಡುವ ಬೇರನ್ನು ತೋರಿಸುತ್ತಾರೆ. \"ಕಾಡೇ ನನ್ನ ಬಣ್ಣದ ಪೆಟ್ಟಿಗೆ.\""
+   ]
+  ],
+  [
+   [
+    "Higher than the clouds! Diya breathes out, and out comes a little cloud of her own.",
+    "The driver finds a strand of blue wool on the dashboard. It is exactly the blue of the lake."
+   ],
+   [
+    "बादलों से भी ऊपर! दीया साँस छोड़ती है, और उसका अपना छोटा बादल निकल आता है।",
+    "ड्राइवर को गाड़ी में नीले ऊन का एक धागा मिलता है। बिल्कुल झील जैसा नीला।"
+   ],
+   [
+    "ಮೋಡಗಳಿಗಿಂತಲೂ ಮೇಲೆ! ದಿಯಾ ಉಸಿರು ಬಿಟ್ಟರೆ ಅವಳದೇ ಒಂದು ಪುಟ್ಟ ಮೋಡ ಹೊರಬರುತ್ತದೆ.",
+    "ಚಾಲಕರಿಗೆ ಜೀಪಿನಲ್ಲಿ ನೀಲಿ ಉಣ್ಣೆಯ ಒಂದು ಎಳೆ ಸಿಗುತ್ತದೆ. ಥೇಟ್ ಸರೋವರದ್ದೇ ನೀಲಿ."
+   ]
+  ],
+  [
+   [
+    "The bus rolls down past a roaring waterfall. Young monks wave, and their red robes flap like wings.",
+    "One of them gives Diya a sheet of Monpa paper. She draws the mountains on it: zig, zag, zig, zag."
+   ],
+   [
+    "बस गरजते झरने के पास से नीचे उतरती है। छोटे भिक्षु हाथ हिलाते हैं, और उनके लाल वस्त्र पंखों जैसे फड़फड़ाते हैं।",
+    "उनमें से एक दीया को मोनपा काग़ज़ देता है। वह उस पर पहाड़ बनाती है: ऊपर-नीचे, ऊपर-नीचे।"
+   ],
+   [
+    "ಭೋರ್ಗರೆಯುವ ಜಲಪಾತದ ಪಕ್ಕದಿಂದ ಬಸ್ಸು ಇಳಿಯುತ್ತದೆ. ಪುಟ್ಟ ಭಿಕ್ಷುಗಳು ಕೈ ಬೀಸುತ್ತಾರೆ; ಅವರ ಕೆಂಪು ಉಡುಗೆ ರೆಕ್ಕೆಯಂತೆ ಹಾರಾಡುತ್ತದೆ.",
+    "ಅವರಲ್ಲೊಬ್ಬ ದಿಯಾಗೆ ಮೋನ್ಪಾ ಕಾಗದ ಕೊಡುತ್ತಾನೆ. ಅವಳು ಬೆಟ್ಟಗಳನ್ನು ಬಿಡಿಸುತ್ತಾಳೆ: ಮೇಲೆ, ಕೆಳಗೆ, ಮೇಲೆ, ಕೆಳಗೆ."
+   ]
+  ],
+  [
+   [
+    "Two days of winding road, two nights of stories. Then the hills open, and there lies Ziro, flat and golden with rice.",
+    "Red, yellow, black, white and blue, a tube, a belt, a beater and a paper full of mountains. Let's weave!"
+   ],
+   [
+    "दो दिन की घुमावदार सड़क, दो रात की कहानियाँ। फिर पहाड़ियाँ खुलती हैं, और सामने ज़ीरो, समतल और धान से सुनहरा।",
+    "लाल, पीला, काला, सफ़ेद, नीला धागा, नली, पट्टा, छड़ी और पहाड़ों वाला काग़ज़। चलो, बुनें!"
+   ],
+   [
+    "ಎರಡು ದಿನ ಅಂಕುಡೊಂಕು ರಸ್ತೆ, ಎರಡು ರಾತ್ರಿ ಕಥೆಗಳು. ಆಮೇಲೆ ಬೆಟ್ಟಗಳು ಸರಿದು ಝಿರೊ ಕಾಣುತ್ತದೆ; ಸಮತಟ್ಟು, ಭತ್ತದಿಂದ ಹೊಂಬಣ್ಣ.",
+    "ಕೆಂಪು, ಹಳದಿ, ಕಪ್ಪು, ಬಿಳಿ, ನೀಲಿ ದಾರ, ಕೊಳವೆ, ಪಟ್ಟಿ, ಕೋಲು, ಬೆಟ್ಟಗಳಿರುವ ಕಾಗದ. ಬನ್ನಿ, ನೇಯೋಣ!"
+   ]
+  ]
+ ]
+}

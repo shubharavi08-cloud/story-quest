@@ -1,0 +1,953 @@
+{
+ "key": "as",
+ "name": {
+  "en": "Assam",
+  "hi": "असम",
+  "kn": "ಅಸ್ಸಾಂ"
+ },
+ "art": {
+  "en": "Gamosa and Assam silk",
+  "hi": "गमोसा और असम का रेशम",
+  "kn": "ಗಮೋಸಾ ಮತ್ತು ಅಸ್ಸಾಂ ರೇಷ್ಮೆ"
+ },
+ "art_style_prompt": "Assamese handloom weaving: shining golden muga silk and crisp white cotton gamosa with bright red woven motifs, foxtail orchids, little rhinos, boats and jaapi hats in neat rows, red and black borders, visible threads, soft sheen in warm sunlight; real, bright and detailed; no text",
+ "legs": "bafbjbfbatp",
+ "tiles": [
+  "🦏",
+  "🍃",
+  "🧣",
+  "🥁",
+  "🏆",
+  "👒",
+  "🏛️",
+  "🌸",
+  "🍘",
+  "👹",
+  "🐒",
+  "🐛"
+ ],
+ "names": {
+  "en": [
+   "One-horned rhino",
+   "Two leaves and a bud",
+   "Gamosa",
+   "Bihu dhol",
+   "Xorai",
+   "Jaapi hat",
+   "Rang Ghar",
+   "Foxtail orchid",
+   "Til pitha",
+   "Majuli mask",
+   "Golden langur",
+   "Muga cocoons"
+  ],
+  "hi": [
+   "एक सींग वाला गैंडा",
+   "दो पत्तियाँ और एक कली",
+   "गमोसा",
+   "बिहू ढोल",
+   "शराई",
+   "जापी टोपी",
+   "रंग घर",
+   "कपौ फूल",
+   "तिल पिठा",
+   "माजुली का मुखौटा",
+   "सुनहरा लंगूर",
+   "मूगा के कोए"
+  ],
+  "kn": [
+   "ಒಂಟಿ ಕೊಂಬಿನ ಘೇಂಡಾಮೃಗ",
+   "ಎರಡು ಎಲೆ, ಒಂದು ಮೊಗ್ಗು",
+   "ಗಮೋಸಾ",
+   "ಬಿಹು ಡೋಲು",
+   "ಶೊರಾಯ್ ತಟ್ಟೆ",
+   "ಜಾಪಿ ಟೋಪಿ",
+   "ರಂಗ್ ಘರ್",
+   "ನರಿಬಾಲ ಆರ್ಕಿಡ್",
+   "ಎಳ್ಳಿನ ಪಿಠಾ",
+   "ಮಾಜುಲಿ ಮುಖವಾಡ",
+   "ಚಿನ್ನದ ಲಂಗೂರ್",
+   "ಮೂಗಾ ರೇಷ್ಮೆಗೂಡು"
+  ]
+ },
+ "look": [
+  "Wild water buffalo",
+  "Assam red tea",
+  "Muga mekhela chador",
+  "Khol drum",
+  "Banbati bowl",
+  "Farmer's jaapi",
+  "Kareng Ghar",
+  "Nahor flower",
+  "Ghila pitha",
+  "Crane mask",
+  "Hoolock gibbon",
+  "Eri cocoons"
+ ],
+ "look_hi": [
+  "जंगली भैंसा",
+  "असम की लाल चाय",
+  "मूगा मेखला चादर",
+  "खोल",
+  "बानबाटी कटोरा",
+  "किसान की जापी",
+  "कारेंग घर",
+  "नाहर का फूल",
+  "घिला पिठा",
+  "बगुले का मुखौटा",
+  "हूलॉक गिबन",
+  "एरी के कोए"
+ ],
+ "look_kn": [
+  "ಕಾಡೆಮ್ಮೆ",
+  "ಅಸ್ಸಾಂ ಕೆಂಪು ಚಹಾ",
+  "ಮೂಗಾ ಮೇಖಲಾ ಚಾದರ್",
+  "ಖೋಲ್ ಮೃದಂಗ",
+  "ಬಾನ್‌ಬಾಟಿ ಬಟ್ಟಲು",
+  "ರೈತರ ಜಾಪಿ",
+  "ಕಾರೆಂಗ್ ಘರ್",
+  "ನಾಗಸಂಪಿಗೆ ಹೂವು",
+  "ಘಿಲಾ ಪಿಠಾ",
+  "ಕೊಕ್ಕರೆ ಮುಖವಾಡ",
+  "ಹೂಲಾಕ್ ಗಿಬ್ಬನ್",
+  "ಎರಿ ರೇಷ್ಮೆಗೂಡು"
+ ],
+ "more": [
+  "Aloo pitika",
+  "Jolpan bowl",
+  "Coconut laru",
+  "Kaji lemon",
+  "Elephant apple",
+  "Tezpur litchi",
+  "Hargila stork",
+  "White-winged duck",
+  "Pygmy hog",
+  "River dolphin",
+  "Pepa horn",
+  "Bhortaal cymbals",
+  "Jonbiri necklace",
+  "Terracotta doll",
+  "Country boat",
+  "Sivadol temple",
+  "Ahom moidam",
+  "Da Parbatia door",
+  "Chang ghar",
+  "Jakoi fish basket"
+ ],
+ "more_hi": [
+  "आलू पिटिका",
+  "जलपान का कटोरा",
+  "नारियल के लारू",
+  "काजी नींबू",
+  "हाथी सेब",
+  "तेज़पुर की लीची",
+  "हड़गिला सारस",
+  "सफ़ेद पंखों वाली बत्तख",
+  "बौना सूअर",
+  "गंगा डॉल्फ़िन",
+  "पेपा",
+  "भोरताल मंजीरे",
+  "जोनबिरी हार",
+  "मिट्टी की गुड़िया",
+  "देसी नाव",
+  "शिवडोल मंदिर",
+  "अहोम मोइदम",
+  "दा पर्वतिया का द्वार",
+  "चांग घर",
+  "जाकोई टोकरी"
+ ],
+ "more_kn": [
+  "ಆಲೂ ಪಿಟಿಕಾ",
+  "ಜಲಪಾನ್ ಬಟ್ಟಲು",
+  "ತೆಂಗಿನಕಾಯಿ ಉಂಡೆ",
+  "ಕಾಜಿ ನಿಂಬೆ",
+  "ಆನೆ ಸೇಬು",
+  "ತೇಜಪುರ್ ಲಿಚಿ",
+  "ಹರ್ಗಿಲಾ ಕೊಕ್ಕರೆ",
+  "ಬಿಳಿ ರೆಕ್ಕೆಯ ಬಾತುಕೋಳಿ",
+  "ಕುಳ್ಳ ಹಂದಿ",
+  "ನದಿ ಡಾಲ್ಫಿನ್",
+  "ಪೇಪಾ ಕೊಂಬು ವಾದ್ಯ",
+  "ಭೋರ್‌ತಾಲ್ ತಾಳ",
+  "ಜೋನ್‌ಬಿರಿ ಹಾರ",
+  "ಮಣ್ಣಿನ ಬೊಂಬೆ",
+  "ನಾಡದೋಣಿ",
+  "ಶಿವಡೋಲ್ ದೇವಾಲಯ",
+  "ಅಹೋಮ್ ಮೊಯ್ದಮ್",
+  "ದಾ ಪರ್ಬತಿಯಾ ಬಾಗಿಲು",
+  "ಚಾಂಗ್ ಘರ್ ಮನೆ",
+  "ಜಾಕೊಯ್ ಬುಟ್ಟಿ"
+ ],
+ "story": [
+  {
+   "img": "img/match/as/story_1.jpg",
+   "en": "Ajji's map glows over a river so wide that the other side is only a thin blue line. It is the Brahmaputra, and this is Assam. Diya's first morning is in the forest of Manas. Grass taller than a grown-up sways, and a family of elephants walks out of the mist to drink.",
+   "hi": "अज्जी का नक्शा एक ऐसी नदी पर चमका जो इतनी चौड़ी है कि दूसरा किनारा बस एक पतली नीली रेखा है। यह ब्रह्मपुत्र है, और यह असम है। दीया की पहली सुबह मानस के जंगल में होती है। बड़ों से भी ऊँची घास लहराती है, और हाथियों का एक परिवार धुंध से निकलकर पानी पीने आता है।",
+   "kn": "ಅಜ್ಜಿಯ ನಕ್ಷೆ ಒಂದು ದೊಡ್ಡ ನದಿಯ ಮೇಲೆ ಹೊಳೆಯಿತು. ಅದು ಎಷ್ಟು ಅಗಲವೆಂದರೆ ಆಚೆ ದಡ ತೆಳ್ಳನೆಯ ನೀಲಿ ಗೆರೆಯಂತೆ ಕಾಣುತ್ತದೆ. ಇದು ಬ್ರಹ್ಮಪುತ್ರ, ಇದು ಅಸ್ಸಾಂ. ದಿಯಾಳ ಮೊದಲ ಬೆಳಗು ಮಾನಸ್ ಕಾಡಿನಲ್ಲಿ. ದೊಡ್ಡವರಿಗಿಂತಲೂ ಎತ್ತರದ ಹುಲ್ಲು ತೂಗಾಡುತ್ತದೆ; ಮಂಜಿನೊಳಗಿಂದ ಆನೆಗಳ ಸಂಸಾರವೊಂದು ನೀರು ಕುಡಿಯಲು ಬರುತ್ತದೆ."
+  },
+  {
+   "img": "img/match/as/story_2.jpg",
+   "at": 6,
+   "en": "\"Shh,\" whispers the forest guide in Kaziranga. The jeep stops. Out of the golden elephant grass steps a mother rhino, as big as a car and dressed in armour. Behind her trots a baby with no horn yet, only a little bump. A white egret rides along on the mother's back. Diya forgets to breathe.",
+   "hi": "\"श्श,\" काज़ीरंगा के वन गाइड फुसफुसाते हैं। जीप रुक जाती है। सुनहरी हाथी घास से एक माँ गैंडा निकलती है, कार जितनी बड़ी, मानो कवच पहने हो। उसके पीछे एक बच्चा दौड़ता है, जिसका सींग अभी निकला नहीं, बस एक छोटा-सा उभार है। माँ की पीठ पर एक सफ़ेद बगुला सवार है। दीया साँस लेना भूल जाती है।",
+   "kn": "\"ಶ್ಶ್,\" ಎಂದು ಕಾಜಿರಂಗಾದ ಅರಣ್ಯ ಮಾರ್ಗದರ್ಶಿ ಪಿಸುಗುಟ್ಟುತ್ತಾರೆ. ಜೀಪು ನಿಲ್ಲುತ್ತದೆ. ಹೊಂಬಣ್ಣದ ಆನೆಹುಲ್ಲಿನಿಂದ ತಾಯಿ ಘೇಂಡಾಮೃಗವೊಂದು ಹೊರಬರುತ್ತದೆ; ಕಾರಿನಷ್ಟು ದೊಡ್ಡದು, ಕವಚ ತೊಟ್ಟಂತಿದೆ. ಹಿಂದೆಯೇ ಮರಿ ಓಡಿಬರುತ್ತದೆ; ಅದಕ್ಕಿನ್ನೂ ಕೊಂಬಿಲ್ಲ, ಪುಟ್ಟ ಉಬ್ಬು ಮಾತ್ರ. ತಾಯಿಯ ಬೆನ್ನ ಮೇಲೆ ಬೆಳ್ಳಕ್ಕಿಯೊಂದರ ಸವಾರಿ. ದಿಯಾ ಉಸಿರಾಡುವುದನ್ನೇ ಮರೆಯುತ್ತಾಳೆ."
+  },
+  {
+   "img": "img/match/as/story_3.jpg",
+   "at": 12,
+   "en": "Click, clack! In Sualkuchi, every lane sings with looms. The weaver sits Diya down beside the golden silk and lets her pass the shuttle. Red rhinos, boats and orchids grow row by row, all from her little drawings. The cloth is finished! Ajji's map lights up again, to the north, over blue mountains where the sun rises first: Arunachal Pradesh.",
+   "hi": "खट-खट! सुआलकुची की हर गली करघों का गीत गाती है। बुनकर दीया को सुनहरे रेशम के पास बिठाती हैं और उसे ढरकी चलाने देती हैं। लाल गैंडे, नावें और ऑर्किड एक-एक क़तार में उभरते हैं, सब दीया के छोटे-छोटे चित्रों से। कपड़ा पूरा हुआ! अज्जी का नक्शा फिर जगमगाया, उत्तर में, उन नीले पहाड़ों पर जहाँ सूरज सबसे पहले उगता है: अरुणाचल प्रदेश।",
+   "kn": "ಲಟಕ್, ಪಟಕ್! ಸುವಾಲ್‌ಕುಚಿಯ ಪ್ರತಿ ಬೀದಿಯಲ್ಲೂ ಮಗ್ಗಗಳ ಹಾಡು. ನೇಕಾರರು ದಿಯಾಳನ್ನು ಚಿನ್ನದ ಬಣ್ಣದ ರೇಷ್ಮೆಯ ಪಕ್ಕ ಕೂರಿಸಿ, ಲಾಳಿ ಎಸೆಯಲು ಬಿಡುತ್ತಾರೆ. ಕೆಂಪು ಘೇಂಡಾಮೃಗ, ದೋಣಿ, ಆರ್ಕಿಡ್‌ಗಳು ಸಾಲು ಸಾಲಾಗಿ ಮೂಡುತ್ತವೆ; ಎಲ್ಲವೂ ದಿಯಾ ಬಿಡಿಸಿದ ಪುಟ್ಟ ಚಿತ್ರಗಳೇ. ಬಟ್ಟೆ ಸಿದ್ಧವಾಯಿತು! ಅಜ್ಜಿಯ ನಕ್ಷೆ ಮತ್ತೆ ಬೆಳಗಿತು, ಉತ್ತರಕ್ಕೆ, ಸೂರ್ಯ ಮೊದಲು ಮೂಡುವ ನೀಲಿ ಬೆಟ್ಟಗಳ ಮೇಲೆ: ಅರುಣಾಚಲ ಪ್ರದೇಶ."
+  }
+ ],
+ "places": [
+  [
+   "🐘",
+   "Manas",
+   "मानस",
+   "ಮಾನಸ್",
+   "Manas is a forest at the foot of the Bhutan hills, named after its river. Elephants, tigers and the tiny pygmy hog live here. It became a World Heritage Site in 1985.",
+   "मानस भूटान की पहाड़ियों की तलहटी का जंगल है, जिसका नाम उसकी नदी पर पड़ा। यहाँ हाथी, बाघ और नन्हा बौना सूअर रहते हैं। 1985 में यह विश्व धरोहर बना।",
+   "ಮಾನಸ್ ಭೂತಾನ್ ಬೆಟ್ಟಗಳ ತಪ್ಪಲಿನ ಕಾಡು; ಇಲ್ಲಿನ ನದಿಯ ಹೆಸರೇ ಇದಕ್ಕೂ ಬಂದಿದೆ. ಆನೆ, ಹುಲಿ, ಪುಟ್ಟ ಕುಳ್ಳ ಹಂದಿ ಇಲ್ಲಿವೆ. 1985ರಲ್ಲಿ ವಿಶ್ವ ಪರಂಪರೆಯ ತಾಣವಾಯಿತು."
+  ],
+  [
+   "🕌",
+   "Hajo",
+   "हाजो",
+   "ಹಾಜೊ",
+   "In the small town of Hajo, Hindus, Muslims and Buddhists all have holy places on the hills: an old stone temple and the mosque called Poa Mecca.",
+   "छोटे-से क़स्बे हाजो में हिंदू, मुसलमान और बौद्ध, सबके पवित्र स्थान पहाड़ियों पर हैं: पत्थर का एक पुराना मंदिर और पोवा मक्का नाम की मस्जिद।",
+   "ಹಾಜೊ ಎಂಬ ಪುಟ್ಟ ಊರಿನಲ್ಲಿ ಹಿಂದೂ, ಮುಸ್ಲಿಂ, ಬೌದ್ಧರೆಲ್ಲರಿಗೂ ಪವಿತ್ರವಾದ ಜಾಗಗಳು ಬೆಟ್ಟಗಳ ಮೇಲಿವೆ: ಹಳೆಯ ಕಲ್ಲಿನ ದೇವಾಲಯ, ಪೋವಾ ಮೆಕ್ಕಾ ಎಂಬ ಮಸೀದಿ."
+  ],
+  [
+   "🌆",
+   "Guwahati",
+   "गुवाहाटी",
+   "ಗುವಾಹಟಿ",
+   "Guwahati is the biggest city in north-east India, spread along the Brahmaputra. Its name comes from areca nut trees growing in rows.",
+   "गुवाहाटी पूर्वोत्तर भारत का सबसे बड़ा शहर है, जो ब्रह्मपुत्र के किनारे फैला है। इसका नाम क़तारों में लगे सुपारी के पेड़ों से आया है।",
+   "ಗುವಾಹಟಿ ಈಶಾನ್ಯ ಭಾರತದ ಅತಿ ದೊಡ್ಡ ನಗರ; ಬ್ರಹ್ಮಪುತ್ರದ ದಡದಲ್ಲಿ ಹಬ್ಬಿದೆ. ಸಾಲಾಗಿ ಬೆಳೆದ ಅಡಿಕೆ ಮರಗಳಿಂದ ಇದಕ್ಕೆ ಈ ಹೆಸರು ಬಂತು."
+  ],
+  [
+   "🏝️",
+   "Umananda Island",
+   "उमानंद द्वीप",
+   "ಉಮಾನಂದ ದ್ವೀಪ",
+   "This tiny rocky island sits in the middle of the Brahmaputra, with an old temple among its trees. Ferries cross to it from Guwahati. It is also called Peacock Island.",
+   "यह छोटा पथरीला द्वीप ब्रह्मपुत्र के बीचों-बीच है, और पेड़ों के बीच एक पुराना मंदिर है। गुवाहाटी से नाव यहाँ आती है। इसे मयूर द्वीप भी कहते हैं।",
+   "ಬ್ರಹ್ಮಪುತ್ರದ ನಟ್ಟನಡುವೆ ಇರುವ ಪುಟ್ಟ ಬಂಡೆ ದ್ವೀಪ ಇದು; ಮರಗಳ ನಡುವೆ ಹಳೆಯ ದೇವಾಲಯವಿದೆ. ಗುವಾಹಟಿಯಿಂದ ದೋಣಿಯಲ್ಲಿ ಬರಬಹುದು. ಇದನ್ನು ನವಿಲು ದ್ವೀಪ ಎಂದೂ ಕರೆಯುತ್ತಾರೆ."
+  ],
+  [
+   "🦏",
+   "Pobitora",
+   "पोबितोरा",
+   "ಪೋಬಿತೋರಾ",
+   "Pobitora is a small wildlife sanctuary near Guwahati, but it is full of rhinos. They graze on the wet grassland beside herds of wild buffalo.",
+   "पोबितोरा गुवाहाटी के पास एक छोटा अभयारण्य है, पर गैंडों से भरा है। वे जंगली भैंसों के झुंड के पास गीले घास के मैदान में चरते हैं।",
+   "ಪೋಬಿತೋರಾ ಗುವಾಹಟಿ ಹತ್ತಿರದ ಚಿಕ್ಕ ವನ್ಯಜೀವಿ ಧಾಮ; ಆದರೆ ಘೇಂಡಾಮೃಗಗಳಿಗೆ ಕೊರತೆಯಿಲ್ಲ. ಒದ್ದೆ ಹುಲ್ಲುಗಾವಲಿನಲ್ಲಿ ಕಾಡೆಮ್ಮೆಗಳ ಪಕ್ಕದಲ್ಲೇ ಅವು ಮೇಯುತ್ತವೆ."
+  ],
+  [
+   "🌾",
+   "Kaziranga",
+   "काज़ीरंगा",
+   "ಕಾಜಿರಂಗಾ",
+   "More one-horned rhinos live in Kaziranga than anywhere else in the world, over two thousand of them. People began to protect this forest in 1905.",
+   "काज़ीरंगा में दुनिया में सबसे ज़्यादा एक सींग वाले गैंडे रहते हैं, दो हज़ार से भी अधिक। इस जंगल को बचाने का काम 1905 में शुरू हुआ।",
+   "ಜಗತ್ತಿನಲ್ಲೇ ಅತಿ ಹೆಚ್ಚು ಒಂಟಿ ಕೊಂಬಿನ ಘೇಂಡಾಮೃಗಗಳಿರುವುದು ಕಾಜಿರಂಗಾದಲ್ಲಿ, ಎರಡು ಸಾವಿರಕ್ಕೂ ಹೆಚ್ಚು. ಈ ಕಾಡನ್ನು ಕಾಪಾಡುವ ಕೆಲಸ 1905ರಲ್ಲಿ ಶುರುವಾಯಿತು."
+  ],
+  [
+   "🍵",
+   "Jorhat",
+   "जोरहाट",
+   "ಜೋರ್ಹಾಟ್",
+   "Jorhat is tea country. Green gardens stretch as far as you can see, and at Tocklai scientists study how to grow the best tea.",
+   "जोरहाट चाय का इलाक़ा है। जहाँ तक नज़र जाए, हरे बाग़ान फैले हैं, और तोकलाई में वैज्ञानिक खोजते हैं कि सबसे अच्छी चाय कैसे उगे।",
+   "ಜೋರ್ಹಾಟ್ ಚಹಾದ ನಾಡು. ಕಣ್ಣು ಹಾಯಿಸಿದಷ್ಟೂ ಹಸಿರು ತೋಟಗಳು. ಟೋಕ್ಲೈನಲ್ಲಿ ವಿಜ್ಞಾನಿಗಳು ಒಳ್ಳೆಯ ಚಹಾ ಬೆಳೆಯುವುದು ಹೇಗೆಂದು ಸಂಶೋಧನೆ ಮಾಡುತ್ತಾರೆ."
+  ],
+  [
+   "⛵",
+   "Majuli",
+   "माजुली",
+   "ಮಾಜುಲಿ",
+   "Majuli is one of the biggest river islands in the world. In its satras, or monasteries, people have sung, danced and made masks for hundreds of years.",
+   "माजुली दुनिया के सबसे बड़े नदी द्वीपों में से एक है। इसके सत्रों, यानी मठों में लोग सैकड़ों साल से गाते, नाचते और मुखौटे बनाते आए हैं।",
+   "ಮಾಜುಲಿ ಜಗತ್ತಿನ ಅತಿ ದೊಡ್ಡ ನದಿ ದ್ವೀಪಗಳಲ್ಲಿ ಒಂದು. ಇಲ್ಲಿನ ಸತ್ರ ಎಂಬ ಮಠಗಳಲ್ಲಿ ನೂರಾರು ವರ್ಷಗಳಿಂದ ಹಾಡು, ನೃತ್ಯ, ಮುಖವಾಡ ಮಾಡುವ ಕಲೆ ಬೆಳೆದುಬಂದಿದೆ."
+  ],
+  [
+   "🏛️",
+   "Sivasagar",
+   "शिवसागर",
+   "ಶಿವಸಾಗರ",
+   "Sivasagar was a capital of the Ahom kings, who ruled Assam for about 600 years. A queen had its great tank dug in the 1730s, and it is still full of water.",
+   "शिवसागर अहोम राजाओं की राजधानी थी, जिन्होंने लगभग 600 साल असम पर राज किया। 1730 के दशक में एक रानी ने यहाँ विशाल तालाब खुदवाया, जो आज भी भरा है।",
+   "ಶಿವಸಾಗರ ಅಹೋಮ್ ರಾಜರ ರಾಜಧಾನಿಯಾಗಿತ್ತು; ಅವರು ಸುಮಾರು 600 ವರ್ಷ ಅಸ್ಸಾಂ ಆಳಿದರು. 1730ರ ದಶಕದಲ್ಲಿ ರಾಣಿಯೊಬ್ಬರು ತೋಡಿಸಿದ ದೊಡ್ಡ ಕೆರೆ ಇಂದಿಗೂ ತುಂಬಿದೆ."
+  ],
+  [
+   "⛰️",
+   "Charaideo",
+   "चराईदेव",
+   "ಚರಾಯ್‌ದೇವ್",
+   "Ninety grassy mounds called moidams stand here, where Ahom kings and queens were laid to rest. This first Ahom capital became a World Heritage Site in 2024.",
+   "यहाँ मोइदम नाम के नब्बे हरे टीले हैं, जहाँ अहोम राजाओं और रानियों की समाधियाँ हैं। अहोमों की यह पहली राजधानी 2024 में विश्व धरोहर बनी।",
+   "ಇಲ್ಲಿ ಮೊಯ್ದಮ್ ಎಂಬ ತೊಂಬತ್ತು ಹುಲ್ಲಿನ ದಿಬ್ಬಗಳಿವೆ; ಇವು ಅಹೋಮ್ ರಾಜ ರಾಣಿಯರ ಸಮಾಧಿಗಳು. ಅಹೋಮರ ಈ ಮೊದಲ ರಾಜಧಾನಿ 2024ರಲ್ಲಿ ವಿಶ್ವ ಪರಂಪರೆಯ ತಾಣವಾಯಿತು."
+  ],
+  [
+   "🚂",
+   "Dibrugarh",
+   "डिब्रूगढ़",
+   "ದಿಬ್ರುಗಢ",
+   "Dibrugarh is called the Tea City of India. It stands right beside the Brahmaputra, and its old tea gardens have shady trees and wide wooden bungalows.",
+   "डिब्रूगढ़ को भारत का चाय शहर कहते हैं। यह ब्रह्मपुत्र के ठीक किनारे बसा है, और इसके पुराने चाय बाग़ानों में छायादार पेड़ और लकड़ी के चौड़े बंगले हैं।",
+   "ದಿಬ್ರುಗಢವನ್ನು ಭಾರತದ ಚಹಾ ನಗರ ಎನ್ನುತ್ತಾರೆ. ಇದು ಬ್ರಹ್ಮಪುತ್ರದ ದಡದಲ್ಲೇ ಇದೆ; ಇಲ್ಲಿನ ಹಳೆಯ ಚಹಾ ತೋಟಗಳಲ್ಲಿ ನೆರಳಿನ ಮರಗಳು, ಮರದ ದೊಡ್ಡ ಬಂಗಲೆಗಳಿವೆ."
+  ],
+  [
+   "🧵",
+   "Sualkuchi · Silk",
+   "सुआलकुची · रेशम",
+   "ಸುವಾಲ್‌ಕುಚಿ · ರೇಷ್ಮೆ",
+   "Sualkuchi, on the north bank of the Brahmaputra, is Assam's silk town. Almost every home has a loom for golden muga, white pat or warm eri silk.",
+   "ब्रह्मपुत्र के उत्तरी किनारे पर बसा सुआलकुची असम का रेशम नगर है। लगभग हर घर में सुनहरे मूगा, सफ़ेद पाट या गरम एरी रेशम के लिए करघा है।",
+   "ಬ್ರಹ್ಮಪುತ್ರದ ಉತ್ತರ ದಡದಲ್ಲಿರುವ ಸುವಾಲ್‌ಕುಚಿ ಅಸ್ಸಾಂನ ರೇಷ್ಮೆ ಊರು. ಹೆಚ್ಚುಕಡಿಮೆ ಪ್ರತಿ ಮನೆಯಲ್ಲೂ ಚಿನ್ನದ ಬಣ್ಣದ ಮೂಗಾ, ಬಿಳಿ ಪಾಟ್, ಬೆಚ್ಚನೆಯ ಎರಿ ರೇಷ್ಮೆ ನೇಯುವ ಮಗ್ಗವಿದೆ."
+  ]
+ ],
+ "ploc": [
+  [
+   26.718,
+   90.935
+  ],
+  [
+   26.2486,
+   91.5256
+  ],
+  [
+   26.185,
+   91.745
+  ],
+  [
+   26.1965,
+   91.7452
+  ],
+  [
+   26.2411,
+   92.0583
+  ],
+  [
+   26.578,
+   93.171
+  ],
+  [
+   26.75,
+   94.21
+  ],
+  [
+   26.96,
+   94.22
+  ],
+  [
+   26.9889,
+   94.639
+  ],
+  [
+   26.9412,
+   94.8764
+  ],
+  [
+   27.48,
+   94.91
+  ],
+  [
+   26.17,
+   91.57
+  ]
+ ],
+ "xtra": [
+  {
+   "ty": 100,
+   "la": 26.1664,
+   "lo": 91.7055,
+   "n": [
+    "Kamakhya Temple",
+    "कामाख्या मंदिर",
+    "ಕಾಮಾಖ್ಯ ದೇವಾಲಯ"
+   ],
+   "f": [
+    "This famous temple stands on Nilachal hill, high above Guwahati. It was rebuilt in 1565, and its rounded dome looks like a beehive.",
+    "यह प्रसिद्ध मंदिर गुवाहाटी के ऊपर नीलाचल पहाड़ी पर है। इसे 1565 में फिर से बनाया गया, और इसका गोल गुंबद मधुमक्खी के छत्ते जैसा दिखता है।",
+    "ಈ ಪ್ರಸಿದ್ಧ ದೇವಾಲಯ ಗುವಾಹಟಿಯ ಮೇಲಿರುವ ನೀಲಾಚಲ ಬೆಟ್ಟದಲ್ಲಿದೆ. 1565ರಲ್ಲಿ ಇದನ್ನು ಮತ್ತೆ ಕಟ್ಟಿದರು; ಇದರ ದುಂಡನೆಯ ಗೋಪುರ ಜೇನುಗೂಡಿನಂತೆ ಕಾಣುತ್ತದೆ."
+   ]
+  },
+  {
+   "ty": 101,
+   "la": 26.618,
+   "lo": 92.8,
+   "n": [
+    "Tezpur",
+    "तेज़पुर",
+    "ತೇಜಪುರ್"
+   ],
+   "f": [
+    "Tezpur is a green town of parks and old stone carvings on the Brahmaputra. From its garden hill you can see a very long bridge cross the river.",
+    "तेज़पुर ब्रह्मपुत्र के किनारे बाग़ों और पुरानी पत्थर की नक्काशी वाला हरा-भरा शहर है। इसकी बग़ीचे वाली पहाड़ी से नदी पर बना बहुत लंबा पुल दिखता है।",
+    "ತೇಜಪುರ್ ಬ್ರಹ್ಮಪುತ್ರದ ದಡದ ಹಸಿರು ಊರು; ಉದ್ಯಾನಗಳು, ಹಳೆಯ ಕಲ್ಲಿನ ಕೆತ್ತನೆಗಳಿವೆ. ಇಲ್ಲಿನ ಹೂದೋಟದ ಗುಡ್ಡದಿಂದ ನದಿಯ ಮೇಲಿನ ಉದ್ದದ ಸೇತುವೆ ಕಾಣುತ್ತದೆ."
+   ]
+  },
+  {
+   "ty": 102,
+   "la": 26.7167,
+   "lo": 94.3833,
+   "n": [
+    "Gibbon Sanctuary",
+    "गिबन अभयारण्य",
+    "ಗಿಬ್ಬನ್ ಅಭಯಾರಣ್ಯ"
+   ],
+   "f": [
+    "Hoollongapar forest near Jorhat is home to seven kinds of primates. At dawn the gibbons sing together, and you can hear them far away.",
+    "जोरहाट के पास होलोंगापार जंगल में सात तरह के वानर रहते हैं। भोर में गिबन मिलकर गाते हैं, और उनकी आवाज़ दूर तक सुनाई देती है।",
+    "ಜೋರ್ಹಾಟ್ ಹತ್ತಿರದ ಹೋಲೊಂಗಾಪಾರ್ ಕಾಡಿನಲ್ಲಿ ಏಳು ಬಗೆಯ ವಾನರಗಳಿವೆ. ಮುಂಜಾನೆ ಗಿಬ್ಬನ್‌ಗಳು ಒಟ್ಟಿಗೆ ಹಾಡುತ್ತವೆ; ಆ ದನಿ ಬಹಳ ದೂರ ಕೇಳುತ್ತದೆ."
+   ]
+  },
+  {
+   "ty": 103,
+   "la": 27.4086,
+   "lo": 94.7603,
+   "n": [
+    "Bogibeel Bridge",
+    "बोगीबील पुल",
+    "ಬೋಗಿಬೀಲ್ ಸೇತುವೆ"
+   ],
+   "f": [
+    "Opened in 2018, this bridge over the Brahmaputra is 4.94 kilometres long. Trains run below, and cars drive above them on the upper deck.",
+    "2018 में खुला ब्रह्मपुत्र का यह पुल 4.94 किलोमीटर लंबा है। नीचे रेलगाड़ियाँ चलती हैं, और ऊपर की मंज़िल पर कारें।",
+    "2018ರಲ್ಲಿ ತೆರೆದ ಬ್ರಹ್ಮಪುತ್ರದ ಈ ಸೇತುವೆ 4.94 ಕಿಲೋಮೀಟರ್ ಉದ್ದ. ಕೆಳಗಿನ ಅಂತಸ್ತಿನಲ್ಲಿ ರೈಲು, ಮೇಲಿನ ಅಂತಸ್ತಿನಲ್ಲಿ ಕಾರುಗಳು ಓಡುತ್ತವೆ."
+   ]
+  },
+  {
+   "ty": 104,
+   "la": 27.38,
+   "lo": 95.63,
+   "n": [
+    "Digboi",
+    "डिगबोई",
+    "ದಿಗ್ಬೊಯ್"
+   ],
+   "f": [
+    "Asia's first oil refinery started in Digboi in 1901. Its museum shows old machines, pumps and lamps from the early days of oil.",
+    "एशिया की पहली तेल रिफ़ाइनरी 1901 में डिगबोई में शुरू हुई। यहाँ के संग्रहालय में तेल के शुरुआती दिनों की पुरानी मशीनें, पंप और लैंप हैं।",
+    "ಏಷ್ಯಾದ ಮೊದಲ ತೈಲ ಶುದ್ಧೀಕರಣ ಘಟಕ 1901ರಲ್ಲಿ ದಿಗ್ಬೊಯ್‌ನಲ್ಲಿ ಶುರುವಾಯಿತು. ಇಲ್ಲಿನ ವಸ್ತುಸಂಗ್ರಹಾಲಯದಲ್ಲಿ ಆ ಕಾಲದ ಹಳೆಯ ಯಂತ್ರ, ಪಂಪು, ದೀಪಗಳಿವೆ."
+   ]
+  },
+  {
+   "ty": 105,
+   "la": 25.169,
+   "lo": 93.016,
+   "n": [
+    "Haflong",
+    "हाफलोंग",
+    "ಹಾಫ್ಲಾಂಗ್"
+   ],
+   "f": [
+    "Haflong is Assam's hill station, a cool little town with a blue lake in the middle and green ridges all around.",
+    "हाफलोंग असम का हिल स्टेशन है, एक ठंडा छोटा शहर, जिसके बीच में नीली झील है और चारों ओर हरी पहाड़ियाँ।",
+    "ಹಾಫ್ಲಾಂಗ್ ಅಸ್ಸಾಂನ ಗಿರಿಧಾಮ. ತಂಪಾದ ಈ ಪುಟ್ಟ ಊರಿನ ನಡುವೆ ನೀಲಿ ಕೆರೆ, ಸುತ್ತಲೂ ಹಸಿರು ಬೆಟ್ಟಗಳು."
+   ]
+  }
+ ],
+ "visit": "https://tourism.assam.gov.in",
+ "spec": [
+  [
+   0,
+   26.578,
+   93.171
+  ],
+  [
+   1,
+   26.75,
+   94.21
+  ],
+  [
+   2,
+   26.17,
+   91.57
+  ],
+  [
+   3,
+   26.985,
+   94.63
+  ],
+  [
+   4,
+   26.372,
+   91.213
+  ],
+  [
+   5,
+   26.44,
+   91.44
+  ],
+  [
+   6,
+   26.967,
+   94.619
+  ],
+  [
+   7,
+   27.48,
+   94.91
+  ],
+  [
+   8,
+   26.35,
+   92.69
+  ],
+  [
+   9,
+   26.97,
+   94.3
+  ],
+  [
+   10,
+   26.43,
+   90.55
+  ],
+  [
+   11,
+   27.24,
+   94.1
+  ]
+ ],
+ "peek": {
+  "en": "A river as wide as a lake, over two thousand rhinos in armour, and silk that shines like gold",
+  "hi": "झील जितनी चौड़ी नदी, कवच पहने दो हज़ार से ज़्यादा गैंडे, और सोने-सा चमकता रेशम",
+  "kn": "ಕೆರೆಯಷ್ಟು ಅಗಲದ ನದಿ, ಕವಚ ತೊಟ್ಟ ಎರಡು ಸಾವಿರಕ್ಕೂ ಹೆಚ್ಚು ಘೇಂಡಾಮೃಗಗಳು, ಚಿನ್ನದಂತೆ ಹೊಳೆಯುವ ರೇಷ್ಮೆ"
+ },
+ "mapcol": "#9b2226",
+ "landc": [
+  "#e9f4d6",
+  "#b2d98d"
+ ],
+ "rland": [
+  "#9bd6ee",
+  "#f2faf4",
+  "#86bd5d",
+  "#4a9440",
+  "broad"
+ ],
+ "colpal": [
+  "#c1272d",
+  "#ffffff",
+  "#d9a62e",
+  "#2e7d4f",
+  "#8a8f98",
+  "#1f6fa8",
+  "#e88fb1",
+  "#6a4fa3",
+  "#8d5a3b",
+  "#9adbe8",
+  "#222",
+  "#f08a24"
+ ],
+ "ground": {
+  "g": [
+   "#2f7d3a",
+   "#63ab47",
+   "#b5dc7e"
+  ],
+  "soil": "#b08a5a",
+  "f": [
+   "#8cc63f",
+   "#5fa83f",
+   "#d9d36a",
+   "#3f8f4a"
+  ],
+  "trees": "broad bamboo palm",
+  "hill": "#7fa67a",
+  "wall": [
+   "#f4e6c8",
+   "#e2c48f",
+   "#d98b5f"
+  ],
+  "roof": [
+   "#a6492f",
+   "#8d7a4a"
+  ],
+  "kind": "river"
+ },
+ "fact": [
+  [
+   "The rhino is Assam's state animal. Its thick, folded skin looks like armour, yet it loves a long, cool mud bath.",
+   "गैंडा असम का राज्य पशु है। इसकी मोटी, तहों वाली खाल कवच जैसी लगती है, फिर भी इसे ठंडे कीचड़ में देर तक नहाना पसंद है।",
+   "ಘೇಂಡಾಮೃಗ ಅಸ್ಸಾಂನ ರಾಜ್ಯ ಪ್ರಾಣಿ. ಮಡಿಕೆಗಳಿರುವ ದಪ್ಪ ಚರ್ಮ ಕವಚದಂತಿದೆ; ಆದರೂ ತಂಪು ಕೆಸರಿನಲ್ಲಿ ಹೊರಳುವುದೆಂದರೆ ಅದಕ್ಕೆ ಬಲು ಇಷ್ಟ."
+  ],
+  [
+   "Good tea starts with two young leaves and one tiny bud. Pickers nip them off by hand, quick as birds.",
+   "अच्छी चाय दो नई पत्तियों और एक नन्ही कली से शुरू होती है। तोड़ने वाले उन्हें चिड़ियों जैसी फुर्ती से हाथ से तोड़ते हैं।",
+   "ಒಳ್ಳೆಯ ಚಹಾ ಶುರುವಾಗುವುದು ಎರಡು ಎಳೆ ಎಲೆ, ಒಂದು ಪುಟ್ಟ ಮೊಗ್ಗಿನಿಂದ. ಕೀಳುವವರು ಹಕ್ಕಿಗಳಷ್ಟು ಚುರುಕಾಗಿ ಕೈಯಿಂದಲೇ ಕೀಳುತ್ತಾರೆ."
+  ],
+  [
+   "The gamosa is a white cloth with red woven patterns. At Bihu, people give one to each other as a sign of love and respect.",
+   "गमोसा लाल बुने नमूनों वाला सफ़ेद कपड़ा है। बिहू पर लोग प्यार और आदर जताने के लिए इसे एक-दूसरे को देते हैं।",
+   "ಗಮೋಸಾ ಕೆಂಪು ನೇಯ್ಗೆಯ ಚಿತ್ತಾರವಿರುವ ಬಿಳಿ ಬಟ್ಟೆ. ಬಿಹು ಹಬ್ಬದಲ್ಲಿ ಪ್ರೀತಿ, ಗೌರವದ ಗುರುತಾಗಿ ಇದನ್ನು ಒಬ್ಬರಿಗೊಬ್ಬರು ಕೊಡುತ್ತಾರೆ."
+  ],
+  [
+   "When the dhol begins, Bihu has begun! The player uses one stick and one bare hand, and everybody's feet start moving.",
+   "ढोल बजा, तो समझो बिहू आ गया! बजाने वाले एक हाथ में छड़ी रखते हैं, दूसरा ख़ाली, और सबके पैर थिरकने लगते हैं।",
+   "ಡೋಲು ಶುರುವಾದರೆ ಬಿಹು ಶುರುವಾದಂತೆ! ಒಂದು ಕೈಯಲ್ಲಿ ಕೋಲು, ಇನ್ನೊಂದು ಬರಿಗೈ; ಎಲ್ಲರ ಕಾಲುಗಳೂ ತಾನಾಗಿ ಕುಣಿಯುತ್ತವೆ."
+  ],
+  [
+   "A xorai is a shining bell-metal tray on a stand. Gifts and offerings are placed on it to honour someone.",
+   "शराई काँसे की चमकती थाली है, जो एक ऊँचे पाए पर टिकी होती है। किसी का सम्मान करने के लिए इस पर भेंट रखी जाती है।",
+   "ಶೊರಾಯ್ ಅಂದರೆ ಎತ್ತರದ ಕಾಲಿನ ಮೇಲಿರುವ ಹೊಳೆಯುವ ಕಂಚಿನ ತಟ್ಟೆ. ಒಬ್ಬರನ್ನು ಗೌರವಿಸುವಾಗ ಕಾಣಿಕೆಗಳನ್ನು ಇದರ ಮೇಲಿಡುತ್ತಾರೆ."
+  ],
+  [
+   "The jaapi is a wide hat of bamboo and palm leaf. The bright, decorated ones are for dancers, brides and the walls of happy homes.",
+   "जापी बाँस और ताड़ जैसे पत्तों की चौड़ी टोपी है। रंग-बिरंगी, सजी हुई जापी नर्तकों, दुल्हनों और घर की दीवारों के लिए होती है।",
+   "ಜಾಪಿ ಬಿದಿರು, ತಾಳೆಯಂಥ ಎಲೆಯಿಂದ ಮಾಡಿದ ಅಗಲ ಟೋಪಿ. ಬಣ್ಣಬಣ್ಣದ ಜಾಪಿ ನರ್ತಕರಿಗೆ, ಮದುಮಗಳಿಗೆ, ಮನೆಯ ಗೋಡೆಗೆ ಅಲಂಕಾರ."
+  ],
+  [
+   "From Rang Ghar, Ahom kings watched games at Bihu time. Its roof is shaped like a royal boat turned upside down.",
+   "रंग घर से अहोम राजा बिहू के समय खेल देखते थे। इसकी छत उलटी रखी शाही नाव जैसी है।",
+   "ರಂಗ್ ಘರ್‌ನಿಂದ ಅಹೋಮ್ ರಾಜರು ಬಿಹು ಸಮಯದಲ್ಲಿ ಆಟಗಳನ್ನು ನೋಡುತ್ತಿದ್ದರು. ಇದರ ಛಾವಣಿ ಕವುಚಿಟ್ಟ ರಾಜರ ದೋಣಿಯಂತಿದೆ."
+  ],
+  [
+   "The foxtail orchid, kopou phul, is the state flower. Bihu dancers tuck its long pink and white spray into their hair.",
+   "फ़ॉक्सटेल ऑर्किड यानी कपौ फूल असम का राज्य फूल है। बिहू नर्तकियाँ इसकी लंबी गुलाबी-सफ़ेद लड़ी बालों में सजाती हैं।",
+   "ನರಿಬಾಲ ಆರ್ಕಿಡ್ ಅಸ್ಸಾಂನ ರಾಜ್ಯ ಹೂವು; ಅಲ್ಲಿ ಕೊಪೌ ಫೂಲ್ ಎನ್ನುತ್ತಾರೆ. ಬಿಹು ನರ್ತಕಿಯರು ಇದರ ಉದ್ದನೆಯ ಗೊಂಚಲನ್ನು ಮುಡಿಯುತ್ತಾರೆ."
+  ],
+  [
+   "Til pitha is a thin rice roll filled with black sesame and jaggery. Families make it together for Magh Bihu.",
+   "तिल पिठा काले तिल और गुड़ से भरा चावल का पतला रोल है। माघ बिहू पर परिवार इसे मिलकर बनाते हैं।",
+   "ತಿಲ್ ಪಿಠಾ ಅಂದರೆ ಕರಿ ಎಳ್ಳು, ಬೆಲ್ಲ ತುಂಬಿದ ಅಕ್ಕಿ ಹಿಟ್ಟಿನ ತೆಳು ಸುರುಳಿ. ಮಾಘ ಬಿಹುವಿಗೆ ಮನೆಮಂದಿಯೆಲ್ಲ ಸೇರಿ ಮಾಡುತ್ತಾರೆ."
+  ],
+  [
+   "Majuli's masks are built from bamboo, clay, cloth and cow dung, and then painted. One mask takes ten to fifteen days.",
+   "माजुली के मुखौटे बाँस, मिट्टी, कपड़े और गोबर से बनते हैं, फिर रँगे जाते हैं। एक मुखौटे में दस से पंद्रह दिन लगते हैं।",
+   "ಮಾಜುಲಿ ಮುಖವಾಡಗಳನ್ನು ಬಿದಿರು, ಜೇಡಿಮಣ್ಣು, ಬಟ್ಟೆ, ಸಗಣಿಯಿಂದ ಮಾಡಿ ಬಣ್ಣ ಬಳಿಯುತ್ತಾರೆ. ಒಂದು ಮುಖವಾಡಕ್ಕೆ ಹತ್ತರಿಂದ ಹದಿನೈದು ದಿನ ಬೇಕು."
+  ],
+  [
+   "The golden langur lives only in western Assam and Bhutan. Its cream coat glows like gold in the evening sun.",
+   "सुनहरा लंगूर सिर्फ़ पश्चिमी असम और भूटान में रहता है। शाम की धूप में इसके मलाई रंग के बाल सोने जैसे चमकते हैं।",
+   "ಚಿನ್ನದ ಲಂಗೂರ್ ಇರುವುದು ಪಶ್ಚಿಮ ಅಸ್ಸಾಂ ಮತ್ತು ಭೂತಾನ್‌ನಲ್ಲಿ ಮಾತ್ರ. ಸಂಜೆ ಬಿಸಿಲಿನಲ್ಲಿ ಅದರ ಕೆನೆ ಬಣ್ಣದ ಕೂದಲು ಚಿನ್ನದಂತೆ ಹೊಳೆಯುತ್ತದೆ."
+  ],
+  [
+   "Muga silk is naturally golden; nobody has to dye it. The more it is washed, the more it shines.",
+   "मूगा रेशम क़ुदरत से ही सुनहरा होता है; इसे रँगना नहीं पड़ता। जितना धोओ, उतना चमकता है।",
+   "ಮೂಗಾ ರೇಷ್ಮೆಗೆ ಹುಟ್ಟಿನಿಂದಲೇ ಚಿನ್ನದ ಬಣ್ಣ; ಬಣ್ಣ ಹಾಕಬೇಕಾಗಿಲ್ಲ. ತೊಳೆದಷ್ಟೂ ಹೆಚ್ಚು ಹೊಳೆಯುತ್ತದೆ."
+  ],
+  [
+   "Kaziranga protects more than half of all the wild water buffaloes in the world. Their horns can spread wider than your arms.",
+   "दुनिया के आधे से ज़्यादा जंगली भैंसे काज़ीरंगा में सुरक्षित हैं। उनके सींगों का फैलाव तुम्हारी फैली बाँहों से भी चौड़ा हो सकता है।",
+   "ಜಗತ್ತಿನ ಅರ್ಧಕ್ಕೂ ಹೆಚ್ಚು ಕಾಡೆಮ್ಮೆಗಳು ಕಾಜಿರಂಗಾದಲ್ಲಿವೆ. ಅವುಗಳ ಕೊಂಬುಗಳ ಅಗಲ ನಿನ್ನ ಚಾಚಿದ ಕೈಗಳಿಗಿಂತ ಹೆಚ್ಚಿರಬಹುದು."
+  ],
+  [
+   "In Assam many people drink laal saah, red tea without milk. It is strong, bright and lovely on a rainy day.",
+   "असम में बहुत से लोग लाल साह पीते हैं, यानी बिना दूध की लाल चाय। यह कड़क और चटक होती है, बारिश के दिन के लिए बढ़िया।",
+   "ಅಸ್ಸಾಂನಲ್ಲಿ ಹಲವರು ಲಾಲ್ ಸಾಹ್, ಅಂದರೆ ಹಾಲಿಲ್ಲದ ಕೆಂಪು ಚಹಾ ಕುಡಿಯುತ್ತಾರೆ. ಮಳೆ ದಿನಕ್ಕೆ ಹೇಳಿ ಮಾಡಿಸಿದ ಗಟ್ಟಿ ಚಹಾ."
+  ],
+  [
+   "The mekhela chador is a two-piece dress, a skirt and a long drape. In golden muga, it is worn for weddings and Bihu.",
+   "मेखला चादर दो हिस्सों की पोशाक है, एक घाघरा और एक लंबी चादर। सुनहरे मूगा की मेखला शादी और बिहू पर पहनी जाती है।",
+   "ಮೇಖಲಾ ಚಾದರ್ ಎರಡು ಭಾಗದ ಉಡುಗೆ: ಒಂದು ಲಂಗ, ಒಂದು ಉದ್ದ ಸೆರಗು. ಚಿನ್ನದ ಬಣ್ಣದ ಮೂಗಾದ್ದನ್ನು ಮದುವೆ, ಬಿಹುವಿಗೆ ಉಡುತ್ತಾರೆ."
+  ],
+  [
+   "The khol has a body of baked clay and two ends of different sizes, so one sounds high and the other deep. It is played in the satras.",
+   "खोल का शरीर पकी मिट्टी का होता है और दोनों सिरे अलग नाप के, इसलिए एक से ऊँची और दूसरे से गहरी आवाज़ आती है। इसे सत्रों में बजाते हैं।",
+   "ಖೋಲ್ ಸುಟ್ಟ ಮಣ್ಣಿನಿಂದ ಮಾಡಿದ್ದು. ಎರಡು ಬದಿಗಳ ಅಳತೆ ಬೇರೆ; ಒಂದರ ನಾದ ತೆಳು, ಇನ್ನೊಂದರದು ಗಾಢ. ಇದನ್ನು ಸತ್ರಗಳಲ್ಲಿ ನುಡಿಸುತ್ತಾರೆ."
+  ],
+  [
+   "A banbati is a bell-metal bowl with its own little foot. An honoured guest is served food in it.",
+   "बानबाटी काँसे का कटोरा है, जिसका अपना छोटा पाया होता है। आदरणीय मेहमान को इसमें खाना परोसा जाता है।",
+   "ಬಾನ್‌ಬಾಟಿ ಅಂದರೆ ಪುಟ್ಟ ಕಾಲಿರುವ ಕಂಚಿನ ಬಟ್ಟಲು. ಗೌರವದ ಅತಿಥಿಗಳಿಗೆ ಇದರಲ್ಲಿ ಊಟ ಬಡಿಸುತ್ತಾರೆ."
+  ],
+  [
+   "The farmer's jaapi is plain and very wide. In the paddy field it is an umbrella that leaves both hands free.",
+   "किसान की जापी सादी और बहुत चौड़ी होती है। धान के खेत में यह ऐसी छतरी है जिससे दोनों हाथ ख़ाली रहते हैं।",
+   "ರೈತರ ಜಾಪಿ ಸರಳ, ತುಂಬಾ ಅಗಲ. ಗದ್ದೆಯಲ್ಲಿ ಎರಡೂ ಕೈ ಖಾಲಿ ಇರುವ ಕೊಡೆಯಂತೆ ಇದು ಕೆಲಸಕ್ಕೆ ಬರುತ್ತದೆ."
+  ],
+  [
+   "Kareng Ghar at Garhgaon was a royal palace of the Ahoms. It was first made of wood and stone, and rebuilt in brick in the 1750s.",
+   "गढ़गाँव का कारेंग घर अहोम राजाओं का महल था। पहले यह लकड़ी और पत्थर का था, फिर 1750 के दशक में ईंटों से दोबारा बना।",
+   "ಗಢ್‌ಗಾಂವ್‌ನ ಕಾರೆಂಗ್ ಘರ್ ಅಹೋಮ್ ರಾಜರ ಅರಮನೆ. ಮೊದಲು ಮರ, ಕಲ್ಲಿನಿಂದ ಕಟ್ಟಿದ್ದರು; 1750ರ ದಶಕದಲ್ಲಿ ಇಟ್ಟಿಗೆಯಿಂದ ಮತ್ತೆ ಕಟ್ಟಿದರು."
+  ],
+  [
+   "The nahor flower smells sweet, with four white petals round a golden heart. Its tree is so hard that it is called ironwood.",
+   "नाहर का फूल महकता है, सुनहरे बीच के चारों ओर चार सफ़ेद पंखुड़ियाँ। इसकी लकड़ी इतनी सख़्त है कि इसे लोहे की लकड़ी कहते हैं।",
+   "ನಾಗಸಂಪಿಗೆ ಘಮಘಮಿಸುವ ಹೂವು; ಚಿನ್ನದ ನಡುವಿನ ಸುತ್ತ ನಾಲ್ಕು ಬಿಳಿ ದಳಗಳು. ಇದರ ಮರ ಕಬ್ಬಿಣದಷ್ಟು ಗಟ್ಟಿ."
+  ],
+  [
+   "Ghila pitha is a round cake of rice flour and jaggery, fried until it puffs up, soft inside and crisp outside.",
+   "घिला पिठा चावल के आटे और गुड़ की गोल टिकिया है, जो तलने पर फूल जाती है, अंदर नरम और बाहर कुरकुरी।",
+   "ಘಿಲಾ ಪಿಠಾ ಅಕ್ಕಿ ಹಿಟ್ಟು, ಬೆಲ್ಲದ ದುಂಡನೆಯ ತಿಂಡಿ. ಕರಿದಾಗ ಉಬ್ಬುತ್ತದೆ; ಒಳಗೆ ಮೆತ್ತಗೆ, ಹೊರಗೆ ಗರಿಗರಿ."
+  ],
+  [
+   "This mask is the giant crane from Krishna's childhood stories. Some of Majuli's masks can even open and shut their mouths!",
+   "यह मुखौटा कृष्ण के बचपन की कहानियों वाले विशाल बगुले का है। माजुली के कुछ मुखौटे तो मुँह भी खोलते और बंद करते हैं!",
+   "ಇದು ಕೃಷ್ಣನ ಬಾಲ್ಯದ ಕಥೆಗಳಲ್ಲಿ ಬರುವ ದೈತ್ಯ ಕೊಕ್ಕರೆಯ ಮುಖವಾಡ. ಮಾಜುಲಿಯ ಕೆಲವು ಮುಖವಾಡಗಳು ಬಾಯಿಯನ್ನೂ ತೆರೆದು ಮುಚ್ಚುತ್ತವೆ!"
+  ],
+  [
+   "The hoolock gibbon is the only ape that lives in India. It has no tail and swings through the treetops on very long arms.",
+   "हूलॉक गिबन भारत में रहने वाला अकेला कपि है। इसकी पूँछ नहीं होती और यह बहुत लंबी बाँहों से पेड़ों पर झूलता चलता है।",
+   "ಭಾರತದಲ್ಲಿರುವ ಬಾಲವಿಲ್ಲದ ವಾನರ ಹೂಲಾಕ್ ಗಿಬ್ಬನ್ ಮಾತ್ರ. ಉದ್ದನೆಯ ತೋಳುಗಳಿಂದ ಜೀಕುತ್ತಾ ಮರದಿಂದ ಮರಕ್ಕೆ ಹೋಗುತ್ತದೆ."
+  ],
+  [
+   "Eri silk is soft and warm like wool. It can be spun after the moth has flown out, so people call it peace silk.",
+   "एरी रेशम ऊन जैसा नरम और गरम होता है। इसे पतंगे के उड़ जाने के बाद काता जा सकता है, इसलिए इसे अहिंसा रेशम कहते हैं।",
+   "ಎರಿ ರೇಷ್ಮೆ ಉಣ್ಣೆಯಂತೆ ಮೆತ್ತಗೆ, ಬೆಚ್ಚಗೆ. ಚಿಟ್ಟೆ ಗೂಡಿನಿಂದ ಹಾರಿಹೋದ ಮೇಲೂ ನೂಲು ತೆಗೆಯಬಹುದು; ಅದಕ್ಕೇ ಅಹಿಂಸಾ ರೇಷ್ಮೆ ಎನ್ನುತ್ತಾರೆ."
+  ],
+  [
+   "Aloo pitika is mashed potato with mustard oil, onion, green chilli and coriander. With hot rice and dal it is pure comfort.",
+   "आलू पिटिका यानी सरसों के तेल, प्याज़, हरी मिर्च और धनिए के साथ मसला आलू। गरम चावल और दाल के साथ मन ख़ुश हो जाता है।",
+   "ಆಲೂ ಪಿಟಿಕಾ ಅಂದರೆ ಸಾಸಿವೆ ಎಣ್ಣೆ, ಈರುಳ್ಳಿ, ಹಸಿಮೆಣಸು, ಕೊತ್ತಂಬರಿ ಸೇರಿಸಿ ಕಿವುಚಿದ ಆಲೂಗಡ್ಡೆ. ಬಿಸಿ ಅನ್ನ, ಬೇಳೆಯ ಜೊತೆ ಸೊಗಸು."
+  ],
+  [
+   "Jolpan is a light meal of flattened or puffed rice with thick curd and jaggery. It needs no cooking at the table.",
+   "जलपान चिवड़े या मुरमुरे का हल्का नाश्ता है, गाढ़े दही और गुड़ के साथ। परोसते समय कुछ पकाना नहीं पड़ता।",
+   "ಜಲಪಾನ್ ಅಂದರೆ ಅವಲಕ್ಕಿ ಇಲ್ಲವೇ ಮಂಡಕ್ಕಿಗೆ ಗಟ್ಟಿ ಮೊಸರು, ಬೆಲ್ಲ ಸೇರಿಸಿದ ಹಗುರ ತಿಂಡಿ. ಬಡಿಸುವಾಗ ಏನೂ ಬೇಯಿಸಬೇಕಾಗಿಲ್ಲ."
+  ],
+  [
+   "Narikol laru are snowy balls of grated coconut and sugar. At Bihu, no guest leaves without tasting one.",
+   "नारिकोल लारू कसे हुए नारियल और चीनी के बर्फ़ जैसे सफ़ेद लड्डू हैं। बिहू पर कोई मेहमान इन्हें चखे बिना नहीं जाता।",
+   "ನಾರಿಕೋಲ್ ಲಾರು ಅಂದರೆ ತೆಂಗಿನಕಾಯಿ ತುರಿ, ಸಕ್ಕರೆಯ ಬೆಳ್ಳನೆಯ ಉಂಡೆ. ಬಿಹುವಿಗೆ ಬಂದ ಅತಿಥಿಗಳು ಇದರ ರುಚಿ ನೋಡದೆ ಹೋಗುವುದಿಲ್ಲ."
+  ],
+  [
+   "The long, juicy kaji nemu is Assam's state fruit. One squeeze over dal and rice, and the whole plate smells fresh.",
+   "लंबा, रसीला काजी नेमु असम का राज्य फल है। दाल-चावल पर थोड़ा निचोड़ो, और पूरी थाली महक उठती है।",
+   "ಉದ್ದನೆಯ, ರಸಭರಿತ ಕಾಜಿ ನೇಮು ಅಸ್ಸಾಂನ ರಾಜ್ಯ ಹಣ್ಣು. ಅನ್ನ, ಬೇಳೆಯ ಮೇಲೆ ಸ್ವಲ್ಪ ಹಿಂಡಿದರೆ ಇಡೀ ತಟ್ಟೆ ಘಮಘಮ."
+  ],
+  [
+   "Elephants love this big, sour fruit, and so do people. In Assam it is called ou tenga and goes into dal and chutney.",
+   "हाथियों को यह बड़ा, खट्टा फल बहुत पसंद है, और लोगों को भी। असम में इसे औ टेंगा कहते हैं और दाल और चटनी में डालते हैं।",
+   "ಹುಳಿಯಾದ ಈ ದೊಡ್ಡ ಹಣ್ಣು ಆನೆಗಳಿಗೆ ಇಷ್ಟ, ಜನರಿಗೂ ಇಷ್ಟ. ಅಸ್ಸಾಂನಲ್ಲಿ ಔ ಟೆಂಗಾ ಎನ್ನುತ್ತಾರೆ; ಬೇಳೆ, ಚಟ್ನಿಗೆ ಹಾಕುತ್ತಾರೆ."
+  ],
+  [
+   "Tezpur's litchis are famous for their bright red skin and sweet, juicy flesh. They ripen in early summer.",
+   "तेज़पुर की लीची अपने चटक लाल छिलके और मीठे, रसीले गूदे के लिए मशहूर है। यह गर्मी की शुरुआत में पकती है।",
+   "ತೇಜಪುರ್ ಲಿಚಿ ಗಾಢ ಕೆಂಪು ಸಿಪ್ಪೆ, ಸಿಹಿಯಾದ ರಸಭರಿತ ತಿರುಳಿಗೆ ಹೆಸರುವಾಸಿ. ಬೇಸಿಗೆಯ ಶುರುವಿನಲ್ಲಿ ಹಣ್ಣಾಗುತ್ತದೆ."
+  ],
+  [
+   "The hargila, a very tall stork, is rare in the world. Village women in Assam protect its nests and weave its picture into their cloth.",
+   "हड़गिला बहुत ऊँचा सारस है और दुनिया में दुर्लभ है। असम के गाँवों की महिलाएँ इसके घोंसले बचाती हैं और अपने कपड़ों में इसका चित्र बुनती हैं।",
+   "ಹರ್ಗಿಲಾ ತುಂಬಾ ಎತ್ತರದ ಅಪರೂಪದ ಕೊಕ್ಕರೆ. ಅಸ್ಸಾಂನ ಹಳ್ಳಿಯ ಮಹಿಳೆಯರು ಇದರ ಗೂಡುಗಳನ್ನು ಕಾಪಾಡುತ್ತಾರೆ, ಬಟ್ಟೆಯಲ್ಲಿ ಇದರ ಚಿತ್ರ ನೇಯುತ್ತಾರೆ."
+  ],
+  [
+   "The state bird, a shy forest duck, is called deo hanh, the spirit duck, because its call in the dark sounds like a ghost!",
+   "राज्य पक्षी, यह शर्मीली जंगली बत्तख, देव हाँह यानी भूतिया बत्तख कहलाती है, क्योंकि अँधेरे में इसकी आवाज़ भूत जैसी लगती है!",
+   "ನಾಚಿಕೆ ಸ್ವಭಾವದ ಈ ಕಾಡು ಬಾತುಕೋಳಿ ರಾಜ್ಯ ಹಕ್ಕಿ. ಕತ್ತಲಲ್ಲಿ ಇದರ ಕೂಗು ದೆವ್ವದ ಕೂಗಿನಂತಿದೆ ಎಂದು ಇದನ್ನು ದೆವ್ವದ ಬಾತು ಎನ್ನುತ್ತಾರೆ!"
+  ],
+  [
+   "The pygmy hog is the smallest pig in the world, only as tall as a ruler. It makes a bed of grass to sleep in.",
+   "बौना सूअर दुनिया का सबसे छोटा सूअर है, बस एक फ़ुट के पैमाने जितना ऊँचा। यह सोने के लिए घास का बिस्तर बनाता है।",
+   "ಕುಳ್ಳ ಹಂದಿ ಜಗತ್ತಿನ ಅತಿ ಚಿಕ್ಕ ಹಂದಿ; ಎತ್ತರ ಒಂದು ಅಡಿಪಟ್ಟಿಯಷ್ಟೇ. ಮಲಗಲು ಹುಲ್ಲಿನ ಹಾಸಿಗೆ ಮಾಡಿಕೊಳ್ಳುತ್ತದೆ."
+  ],
+  [
+   "The river dolphin of the Brahmaputra is almost blind. It clicks and listens for the echo to find its way in muddy water.",
+   "ब्रह्मपुत्र की डॉल्फ़िन लगभग देख नहीं सकती। वह टिक-टिक आवाज़ करके उसकी गूँज सुनती है और मटमैले पानी में रास्ता खोज लेती है।",
+   "ಬ್ರಹ್ಮಪುತ್ರದ ಡಾಲ್ಫಿನ್‌ಗೆ ಕಣ್ಣು ಹೆಚ್ಚುಕಡಿಮೆ ಕಾಣುವುದಿಲ್ಲ. ಟಿಕ್ ಟಿಕ್ ಸದ್ದು ಮಾಡಿ, ಅದರ ಪ್ರತಿಧ್ವನಿ ಕೇಳಿ ರಾಡಿ ನೀರಿನಲ್ಲಿ ದಾರಿ ಕಂಡುಕೊಳ್ಳುತ್ತದೆ."
+  ],
+  [
+   "The pepa is a pipe with a curved buffalo horn at its end. Its wild, happy sound belongs to Bihu.",
+   "पेपा ऐसी पिपिहरी है जिसके सिरे पर भैंस का मुड़ा सींग होता है। इसकी मस्त आवाज़ बिहू की पहचान है।",
+   "ಪೇಪಾ ಅಂದರೆ ತುದಿಯಲ್ಲಿ ಬಾಗಿದ ಎಮ್ಮೆ ಕೊಂಬಿರುವ ಊದುವ ವಾದ್ಯ. ಇದರ ಉಲ್ಲಾಸದ ನಾದ ಕೇಳಿದರೆ ಬಿಹು ನೆನಪಾಗುತ್ತದೆ."
+  ],
+  [
+   "Bhortaal are big, heavy cymbals. In Barpeta, dancers swing them in the air and clash them all together.",
+   "भोरताल बड़े, भारी मंजीरे हैं। बरपेटा में नर्तक इन्हें हवा में घुमाकर एक साथ बजाते हैं।",
+   "ಭೋರ್‌ತಾಲ್ ಅಂದರೆ ದೊಡ್ಡ, ಭಾರವಾದ ತಾಳಗಳು. ಬರ್‌ಪೇಟಾದಲ್ಲಿ ನರ್ತಕರು ಇವನ್ನು ಗಾಳಿಯಲ್ಲಿ ಬೀಸಿ ಒಟ್ಟಿಗೆ ಬಾರಿಸುತ್ತಾರೆ."
+  ],
+  [
+   "Jon means moon, and the jonbiri is a moon-shaped pendant set with red stones. Dancers wear it at Bihu.",
+   "जोन का मतलब है चाँद, और जोनबिरी लाल नगों वाला चाँद के आकार का लटकन है। नर्तकियाँ इसे बिहू पर पहनती हैं।",
+   "ಜೋನ್ ಅಂದರೆ ಚಂದ್ರ; ಜೋನ್‌ಬಿರಿ ಕೆಂಪು ಹರಳುಗಳ ಚಂದ್ರಾಕಾರದ ಪದಕ. ಬಿಹುವಿನಲ್ಲಿ ನರ್ತಕಿಯರು ಇದನ್ನು ಧರಿಸುತ್ತಾರೆ."
+  ],
+  [
+   "In the village of Asharikandi, potters shape dolls from river clay. The best loved is a mother with a child in her arms.",
+   "आशारीकांदी गाँव में कुम्हार नदी की मिट्टी से गुड़ियाँ बनाते हैं। सबसे प्यारी है गोद में बच्चा लिए माँ।",
+   "ಆಶಾರಿಕಾಂದಿ ಹಳ್ಳಿಯಲ್ಲಿ ಕುಂಬಾರರು ನದಿಯ ಜೇಡಿಮಣ್ಣಿನಿಂದ ಬೊಂಬೆ ಮಾಡುತ್ತಾರೆ. ಎಲ್ಲರಿಗೂ ಹೆಚ್ಚು ಇಷ್ಟ ಮಗುವನ್ನೆತ್ತಿದ ತಾಯಿ ಬೊಂಬೆ."
+  ],
+  [
+   "On the river islands, a boat is like a bicycle. Children cross to school in it, and so do goats and vegetables.",
+   "नदी के द्वीपों पर नाव साइकिल जैसी है। बच्चे इसी से स्कूल जाते हैं, और बकरियाँ और सब्ज़ियाँ भी इसी से आती-जाती हैं।",
+   "ನದಿ ದ್ವೀಪಗಳಲ್ಲಿ ದೋಣಿಯೆಂದರೆ ಸೈಕಲ್ ಇದ್ದಂತೆ. ಮಕ್ಕಳು ಶಾಲೆಗೆ ಹೋಗುವುದೂ ಇದರಲ್ಲೇ, ಆಡು, ತರಕಾರಿ ಸಾಗುವುದೂ ಇದರಲ್ಲೇ."
+  ],
+  [
+   "Sivadol in Sivasagar is 104 feet tall, with a golden dome on top. An Ahom queen had it built in 1734.",
+   "शिवसागर का शिवडोल 104 फ़ुट ऊँचा है और उसकी चोटी पर सुनहरा गुंबद है। इसे 1734 में एक अहोम रानी ने बनवाया।",
+   "ಶಿವಸಾಗರದ ಶಿವಡೋಲ್ 104 ಅಡಿ ಎತ್ತರ; ತುದಿಯಲ್ಲಿ ಚಿನ್ನದ ಕಳಶವಿದೆ. ಅಹೋಮ್ ರಾಣಿಯೊಬ್ಬರು 1734ರಲ್ಲಿ ಇದನ್ನು ಕಟ್ಟಿಸಿದರು."
+  ],
+  [
+   "A moidam is a royal grave hidden under a round hill of earth. An eight-sided wall runs around it.",
+   "मोइदम मिट्टी की गोल पहाड़ी के नीचे छिपी शाही समाधि है। इसके चारों ओर आठ कोनों वाली दीवार होती है।",
+   "ಮೊಯ್ದಮ್ ಅಂದರೆ ಮಣ್ಣಿನ ದುಂಡನೆಯ ದಿಬ್ಬದ ಕೆಳಗಿರುವ ರಾಜ ಸಮಾಧಿ. ಸುತ್ತಲೂ ಎಂಟು ಮೂಲೆಯ ಗೋಡೆಯಿದೆ."
+  ],
+  [
+   "Near Tezpur stands a carved stone door frame with no house behind it. It is about 1,500 years old, among the oldest carvings in Assam.",
+   "तेज़पुर के पास एक नक्काशीदार पत्थर का द्वार खड़ा है, जिसके पीछे कोई घर नहीं। लगभग 1,500 साल पुराना यह द्वार असम की सबसे पुरानी नक्काशियों में है।",
+   "ತೇಜಪುರ್ ಹತ್ತಿರ ಕೆತ್ತನೆಯ ಕಲ್ಲಿನ ಬಾಗಿಲಿನ ಚೌಕಟ್ಟೊಂದು ನಿಂತಿದೆ; ಹಿಂದೆ ಮನೆಯೇ ಇಲ್ಲ! ಸುಮಾರು 1,500 ವರ್ಷದ ಇದು ಅಸ್ಸಾಂನ ಅತಿ ಹಳೆಯ ಕೆತ್ತನೆಗಳಲ್ಲಿ ಒಂದು."
+  ],
+  [
+   "The Mising people build their houses on bamboo stilts. When the river floods, the water passes underneath.",
+   "मिसिंग लोग अपने घर बाँस के खंभों पर बनाते हैं। नदी में बाढ़ आए तो पानी नीचे से निकल जाता है।",
+   "ಮಿಸಿಂಗ್ ಜನ ಬಿದಿರಿನ ಕಂಬಗಳ ಮೇಲೆ ಮನೆ ಕಟ್ಟುತ್ತಾರೆ. ನದಿ ಉಕ್ಕಿ ಬಂದರೂ ನೀರು ಕೆಳಗಿನಿಂದ ಹರಿದುಹೋಗುತ್ತದೆ."
+  ],
+  [
+   "The jakoi is a three-cornered bamboo scoop for shallow ponds. Women often go out with it together, laughing and splashing.",
+   "जाकोई उथले तालाबों के लिए बाँस की तिकोनी टोकरी है। महिलाएँ अक्सर इसे लेकर साथ निकलती हैं, हँसती और छपछपाती हुई।",
+   "ಜಾಕೊಯ್ ಅಂದರೆ ಆಳವಿಲ್ಲದ ಕೊಳಗಳಲ್ಲಿ ಬಳಸುವ ಬಿದಿರಿನ ಮೂರು ಮೂಲೆಯ ಬುಟ್ಟಿ. ಮಹಿಳೆಯರು ಗುಂಪಾಗಿ ನಗುತ್ತಾ, ನೀರಾಡುತ್ತಾ ಇದನ್ನು ಹಿಡಿದು ಹೊರಡುತ್ತಾರೆ."
+  ]
+ ],
+ "ride": [
+  [
+   [
+    "The bus leaves the forest behind, and paddy fields roll out like a green carpet.",
+    "A red thread has come loose from the forest guard's gamosa. \"Keep it,\" says the guard. \"Every cloth begins with one thread.\""
+   ],
+   [
+    "बस जंगल को पीछे छोड़ती है, और धान के खेत हरे क़ालीन जैसे बिछ जाते हैं।",
+    "वन रक्षक के गमोसे से एक लाल धागा निकल आया था। \"रख लो,\" वे बोले थे। \"हर कपड़ा एक धागे से शुरू होता है।\""
+   ],
+   [
+    "ಬಸ್ಸು ಕಾಡನ್ನು ಹಿಂದೆ ಬಿಡುತ್ತದೆ; ಭತ್ತದ ಗದ್ದೆಗಳು ಹಸಿರು ಹಾಸಿನಂತೆ ಹರಡಿವೆ.",
+    "ಅರಣ್ಯ ರಕ್ಷಕರ ಗಮೋಸಾದಿಂದ ಕೆಂಪು ದಾರವೊಂದು ಬಿಚ್ಚಿಕೊಂಡಿತ್ತು. \"ಇಟ್ಟುಕೋ,\" ಅಂದಿದ್ದರು ಅವರು. \"ಎಲ್ಲ ಬಟ್ಟೆಯೂ ಶುರುವಾಗುವುದು ಒಂದು ದಾರದಿಂದ.\""
+   ]
+  ],
+  [
+   [
+    "Honk, honk! The auto squeezes between two carts full of shining bell-metal bowls.",
+    "Ting! Diya taps one, and the seller gives her an empty wooden spool for her red thread."
+   ],
+   [
+    "पों-पों! ऑटो काँसे के चमकते कटोरों से भरी दो गाड़ियों के बीच से निकलता है।",
+    "टन्न! दीया एक को बजाती है, और बेचने वाले उसे लाल धागे के लिए लकड़ी की ख़ाली फिरकी देते हैं।"
+   ],
+   [
+    "ಪೀಂ ಪೀಂ! ಹೊಳೆಯುವ ಕಂಚಿನ ಬಟ್ಟಲುಗಳಿಂದ ತುಂಬಿದ ಎರಡು ಗಾಡಿಗಳ ನಡುವೆ ಆಟೋ ನುಸುಳುತ್ತದೆ.",
+    "ಟಿಂಗ್! ದಿಯಾ ಒಂದನ್ನು ತಟ್ಟುತ್ತಾಳೆ. ಮಾರುವವರು ಅವಳ ಕೆಂಪು ದಾರಕ್ಕೆಂದು ಮರದ ಖಾಲಿ ಉರುಳೆ ಕೊಡುತ್ತಾರೆ."
+   ]
+  ],
+  [
+   [
+    "The little ferry bobs on the giant river. Slap, slap, go the waves.",
+    "Diya opens her notebook and draws them: up, down, up, down. \"That is a border!\" says the boatman."
+   ],
+   [
+    "छोटी नाव विशाल नदी पर डोलती है। छप-छप, लहरें बोलती हैं।",
+    "दीया कॉपी खोलकर उन्हें बनाती है: ऊपर, नीचे, ऊपर, नीचे। \"यह तो किनारी बन गई!\" नाविक कहते हैं।"
+   ],
+   [
+    "ದೈತ್ಯ ನದಿಯ ಮೇಲೆ ಪುಟ್ಟ ದೋಣಿ ತೊನೆದಾಡುತ್ತದೆ. ಚಳ್ ಪಳ್ ಅನ್ನುತ್ತವೆ ಅಲೆಗಳು.",
+    "ದಿಯಾ ಪುಸ್ತಕ ತೆರೆದು ಅವನ್ನು ಬಿಡಿಸುತ್ತಾಳೆ: ಮೇಲೆ, ಕೆಳಗೆ, ಮೇಲೆ, ಕೆಳಗೆ. \"ಇದೇ ಅಂಚು!\" ಅನ್ನುತ್ತಾರೆ ಅಂಬಿಗರು."
+   ]
+  ],
+  [
+   [
+    "A very tall bird stands by the road like a serious old uncle. \"Hargila!\" shout the children on the bus.",
+    "It looks at Diya. Diya looks at it. Into the notebook it goes, long legs and all."
+   ],
+   [
+    "सड़क किनारे एक बहुत लंबा पक्षी गंभीर बूढ़े चाचा की तरह खड़ा है। \"हड़गिला!\" बस के बच्चे चिल्लाते हैं।",
+    "वह दीया को देखता है। दीया उसे देखती है। और लंबी टाँगों समेत वह कॉपी में आ जाता है।"
+   ],
+   [
+    "ರಸ್ತೆ ಬದಿಯಲ್ಲಿ ಎತ್ತರದ ಹಕ್ಕಿಯೊಂದು ಗಂಭೀರ ಅಜ್ಜನಂತೆ ನಿಂತಿದೆ. \"ಹರ್ಗಿಲಾ!\" ಎಂದು ಬಸ್ಸಿನ ಮಕ್ಕಳು ಕೂಗುತ್ತಾರೆ.",
+    "ಅದು ದಿಯಾಳನ್ನು ನೋಡುತ್ತದೆ. ದಿಯಾ ಅದನ್ನು ನೋಡುತ್ತಾಳೆ. ಉದ್ದ ಕಾಲುಗಳ ಸಮೇತ ಅದು ಪುಸ್ತಕ ಸೇರುತ್ತದೆ."
+   ]
+  ],
+  [
+   [
+    "The jeep stops. A rhino is crossing the road, and a rhino never hurries.",
+    "By the time it has passed, Diya has drawn it, from its horn to its funny little tail."
+   ],
+   [
+    "जीप रुक जाती है। एक गैंडा सड़क पार कर रहा है, और गैंडा कभी जल्दी में नहीं होता।",
+    "उसके निकलने तक दीया उसका चित्र बना चुकी है, सींग से लेकर छोटी मज़ेदार पूँछ तक।"
+   ],
+   [
+    "ಜೀಪು ನಿಂತುಬಿಡುತ್ತದೆ. ಘೇಂಡಾಮೃಗವೊಂದು ರಸ್ತೆ ದಾಟುತ್ತಿದೆ; ಅದಕ್ಕೆ ಯಾವತ್ತೂ ಅವಸರವಿಲ್ಲ.",
+    "ಅದು ದಾಟುವಷ್ಟರಲ್ಲಿ ದಿಯಾ ಅದನ್ನು ಬಿಡಿಸಿ ಮುಗಿಸಿದ್ದಾಳೆ, ಕೊಂಬಿನಿಂದ ಪುಟ್ಟ ತಮಾಷೆಯ ಬಾಲದವರೆಗೆ."
+   ]
+  ],
+  [
+   [
+    "Tea bushes, tea bushes, and then more tea bushes! The bus smells like a teapot.",
+    "A picker leans in at the window with a tiny gift: two leaves and a bud. \"Weave these too!\""
+   ],
+   [
+    "चाय की झाड़ियाँ, फिर चाय की झाड़ियाँ, और फिर और चाय की झाड़ियाँ! बस चायदानी जैसी महकती है।",
+    "खिड़की से एक चाय तोड़ने वाली छोटी-सी भेंट देती हैं: दो पत्तियाँ और एक कली। \"इन्हें भी बुनना!\""
+   ],
+   [
+    "ಚಹಾ ಗಿಡ, ಚಹಾ ಗಿಡ, ಮತ್ತೂ ಚಹಾ ಗಿಡ! ಬಸ್ಸು ಚಹಾ ಕೆಟಲಿನಂತೆ ಘಮ್ಮೆನ್ನುತ್ತದೆ.",
+    "ಎಲೆ ಕೀಳುವವರೊಬ್ಬರು ಕಿಟಕಿಯಿಂದ ಪುಟ್ಟ ಉಡುಗೊರೆ ಕೊಡುತ್ತಾರೆ: ಎರಡು ಎಲೆ, ಒಂದು ಮೊಗ್ಗು. \"ಇದನ್ನೂ ನೇಯಿ!\""
+   ]
+  ],
+  [
+   [
+    "The big ferry carries cars, cycles, a band of drummers and one goat who eats Diya's ticket!",
+    "A mask maker laughs until the boat shakes, and gives her a smooth bamboo shuttle."
+   ],
+   [
+    "बड़ी नाव पर कारें हैं, साइकिलें हैं, ढोल वालों की टोली है, और एक बकरी, जो दीया का टिकट खा जाती है!",
+    "एक मुखौटा बनाने वाले इतना हँसते हैं कि नाव हिल जाए, और उसे बाँस की चिकनी ढरकी देते हैं।"
+   ],
+   [
+    "ದೊಡ್ಡ ದೋಣಿಯಲ್ಲಿ ಕಾರುಗಳಿವೆ, ಸೈಕಲ್‌ಗಳಿವೆ, ಡೋಲಿನವರ ತಂಡವಿದೆ, ದಿಯಾಳ ಟಿಕೆಟ್ ತಿಂದ ಒಂದು ಮೇಕೆಯೂ ಇದೆ!",
+    "ಮುಖವಾಡ ಮಾಡುವವರೊಬ್ಬರು ದೋಣಿ ಅಲುಗಾಡುವಷ್ಟು ನಕ್ಕು, ಅವಳಿಗೆ ಬಿದಿರಿನ ನುಣುಪಾದ ಲಾಳಿ ಕೊಡುತ್ತಾರೆ."
+   ]
+  ],
+  [
+   [
+    "Everyone on the bus is going to a Bihu party. Somebody teaches Diya to clap the beat.",
+    "A dancer takes one foxtail orchid from her hair and puts it in Diya's braid. Quick, draw it!"
+   ],
+   [
+    "बस में सब बिहू के जश्न में जा रहे हैं। कोई दीया को ताल देना सिखाता है।",
+    "एक नर्तकी अपने बालों से एक कपौ फूल निकालकर दीया की चोटी में लगा देती है। जल्दी, इसे बनाओ!"
+   ],
+   [
+    "ಬಸ್ಸಿನಲ್ಲಿರುವವರೆಲ್ಲ ಬಿಹು ಹಬ್ಬಕ್ಕೆ ಹೊರಟವರು. ಯಾರೋ ದಿಯಾಗೆ ತಾಳ ಹಾಕಲು ಕಲಿಸುತ್ತಾರೆ.",
+    "ನರ್ತಕಿಯೊಬ್ಬಳು ತನ್ನ ಮುಡಿಯಿಂದ ಒಂದು ಆರ್ಕಿಡ್ ತೆಗೆದು ದಿಯಾಳ ಜಡೆಗೆ ಸಿಕ್ಕಿಸುತ್ತಾಳೆ. ಬೇಗ, ಬಿಡಿಸು!"
+   ]
+  ],
+  [
+   [
+    "The auto stops under a tree full of fat green caterpillars, munching, munching.",
+    "\"Soon they will spin gold,\" says the silk farmer, and puts one golden cocoon in Diya's palm. It weighs almost nothing."
+   ],
+   [
+    "ऑटो एक पेड़ के नीचे रुकता है, जिस पर मोटी हरी इल्लियाँ पत्ते चबाती जा रही हैं।",
+    "\"जल्दी ही ये सोना कातेंगी,\" रेशम किसान कहते हैं और दीया की हथेली पर एक सुनहरा कोया रख देते हैं। उसमें वज़न ही नहीं है!"
+   ],
+   [
+    "ದಪ್ಪ ಹಸಿರು ಹುಳುಗಳು ಎಲೆ ಮೇಯುತ್ತಿರುವ ಮರದ ಕೆಳಗೆ ಆಟೋ ನಿಲ್ಲುತ್ತದೆ. ಕರುಂ ಕುರುಂ!",
+    "\"ಇನ್ನು ಸ್ವಲ್ಪ ದಿನಕ್ಕೆ ಇವು ಚಿನ್ನದ ನೂಲು ಸುತ್ತುತ್ತವೆ,\" ಎಂದು ರೇಷ್ಮೆ ರೈತರು ದಿಯಾಳ ಅಂಗೈಯಲ್ಲಿ ಒಂದು ಗೂಡು ಇಡುತ್ತಾರೆ. ಅದಕ್ಕೆ ತೂಕವೇ ಇಲ್ಲ!"
+   ]
+  ],
+  [
+   [
+    "Chug, chug! On the train, a grandmother turns Diya's cocoon round and round in her fingers.",
+    "Out comes a thread, thin as a spider's, on and on and on. \"Long enough to go round a field!\""
+   ],
+   [
+    "छुक-छुक! रेल में एक दादी दीया का कोया उँगलियों में घुमाती जाती हैं।",
+    "मकड़ी के जाले जैसा महीन धागा निकलता है, और निकलता ही जाता है। \"पूरे खेत का चक्कर लगा आए, इतना लंबा!\""
+   ],
+   [
+    "ಚುಕುಬುಕು! ರೈಲಿನಲ್ಲಿ ಅಜ್ಜಿಯೊಬ್ಬರು ದಿಯಾಳ ಗೂಡನ್ನು ಬೆರಳುಗಳಲ್ಲಿ ತಿರುಗಿಸುತ್ತಾರೆ.",
+    "ಜೇಡರ ಬಲೆಯಷ್ಟು ತೆಳ್ಳನೆಯ ನೂಲು ಬರುತ್ತದೆ, ಬರುತ್ತಲೇ ಇರುತ್ತದೆ. \"ಒಂದು ಹೊಲ ಸುತ್ತಿ ಬರುವಷ್ಟು ಉದ್ದ!\""
+   ]
+  ],
+  [
+   [
+    "From the plane, the Brahmaputra looks like a silver plait, just like Diya's two black ones!",
+    "Red thread, golden silk, spool, shuttle, and a notebook of waves, bird, rhino, tea leaves and orchid. Time to weave!"
+   ],
+   [
+    "हवाई जहाज़ से ब्रह्मपुत्र चाँदी की चोटी जैसी दिखती है, बिल्कुल दीया की दो काली चोटियों जैसी!",
+    "लाल धागा, सुनहरा रेशम, फिरकी, ढरकी, और कॉपी में लहरें, पक्षी, गैंडा, चाय की पत्तियाँ और ऑर्किड। अब बुनने की बारी!"
+   ],
+   [
+    "ವಿಮಾನದಿಂದ ನೋಡಿದರೆ ಬ್ರಹ್ಮಪುತ್ರ ಬೆಳ್ಳಿಯ ಜಡೆಯಂತಿದೆ, ದಿಯಾಳ ಎರಡು ಕಪ್ಪು ಜಡೆಗಳಂತೆಯೇ!",
+    "ಕೆಂಪು ದಾರ, ಚಿನ್ನದ ಬಣ್ಣದ ರೇಷ್ಮೆ, ಉರುಳೆ, ಲಾಳಿ; ಪುಸ್ತಕದಲ್ಲಿ ಅಲೆ, ಹಕ್ಕಿ, ಘೇಂಡಾಮೃಗ, ಚಹಾ ಎಲೆ, ಆರ್ಕಿಡ್. ಇನ್ನು ನೇಯೋಣ!"
+   ]
+  ]
+ ]
+}

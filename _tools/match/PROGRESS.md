@@ -1,9 +1,9 @@
 # Match Journey build log (daily run)
 
 Game: match-journey/index.html (+ img/, sw.js). Live: worldofwondersstudio.com/match-journey/
-Order still to build: as ar nl mn mz tr ml od cg mp tg ap py tn kl ld an
+Order still to build: od cg mp tg ap py tn kl ld an
 **2 Jan 2027, evening: the texts of ALL these states are written and read twice, their maps and pictures are being made by the task "Upgrade the World of Wonders web games", which puts them live in batches. The daily run has nothing to write or draw: leave these states alone and only check that the live game opens.**
-Playable: ka ga mh dd gj rj hr dl ch pb jk la hp uk up br jh wb sk. Art ready but hidden: br od ap py tn kl ld (they stay hidden until every state before them on ROUTE is built).
+Playable: ka ga mh dd gj rj hr dl ch pb jk la hp uk up br jh wb sk as ar nl mn mz tr ml. Art ready but hidden: od ap py tn kl ld (they stay hidden until every state before them on ROUTE is built).
 
 ## Status by state
 | State | Text (facts, stops, 3 languages) | Art | Map (MAPL/GEO/map webp) | Wired into index.html | Tested | Live |
@@ -21,6 +21,13 @@ Playable: ka ga mh dd gj rj hr dl ch pb jk la hp uk up br jh wb sk. Art ready bu
 | jh Jharkhand | DONE (wip/jh/content.json) | DONE | DONE | DONE | DONE | 3 Jan 2027 |
 | wb West Bengal | DONE (wip/wb/content.json) | DONE | DONE | DONE | DONE | 3 Jan 2027 |
 | sk Sikkim | DONE (wip/sk/content.json) | DONE | DONE | DONE | DONE | 3 Jan 2027 |
+| as Assam | DONE (wip/as/content.json) | DONE | DONE | DONE | DONE | 3 Jan 2027 |
+| ar Arunachal Pradesh | DONE (wip/ar/content.json) | DONE | DONE | DONE | DONE | 3 Jan 2027 |
+| nl Nagaland | DONE (wip/nl/content.json) | DONE | DONE | DONE | DONE | 3 Jan 2027 |
+| mn Manipur | DONE (wip/mn/content.json) | DONE | DONE | DONE | DONE | 3 Jan 2027 |
+| mz Mizoram | DONE (wip/mz/content.json) | DONE | DONE | DONE | DONE | 3 Jan 2027 |
+| tr Tripura | DONE (wip/tr/content.json) | DONE | DONE | DONE | DONE | 3 Jan 2027 |
+| ml Meghalaya | DONE (wip/ml/content.json) | DONE | DONE | DONE | DONE | 3 Jan 2027 |
 
 ## Run log
 - 1 Jan 2027 (run 1): old build tools not on any branch (checked all 12 branches). Mapped the game's data (below).

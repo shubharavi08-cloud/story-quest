@@ -1,0 +1,953 @@
+{
+ "key": "nl",
+ "name": {
+  "en": "Nagaland",
+  "hi": "नागालैंड",
+  "kn": "ನಾಗಾಲ್ಯಾಂಡ್"
+ },
+ "art": {
+  "en": "Naga bead jewellery",
+  "hi": "नागा मनकों के गहने",
+  "kn": "ನಾಗಾ ಮಣಿ ಒಡವೆ"
+ },
+ "art_style_prompt": "Naga beadwork: many strands of small glass and carnelian beads in orange, red, yellow, blue, black and white, wooden spacers, brass bells and white conch shell discs, making hornbills, flowers and bold stripes, every bead catching warm firelight; real, bright and detailed; no text",
+ "legs": "jbjjbbjbjjb",
+ "tiles": [
+  "📿",
+  "🪶",
+  "🪵",
+  "🧣",
+  "🐦",
+  "🦅",
+  "🌶️",
+  "🌷",
+  "⛩️",
+  "🍍",
+  "🍲",
+  "🥣"
+ ],
+ "names": {
+  "en": [
+   "Bead necklace",
+   "Feather headgear",
+   "Log drum",
+   "Angami shawl",
+   "Blyth's tragopan",
+   "Amur falcon",
+   "Naga king chilli",
+   "Dzükou lily",
+   "Village gate",
+   "Naga pineapple",
+   "Galho",
+   "Wooden feast bowl"
+  ],
+  "hi": [
+   "मनकों का हार",
+   "पंखों का मुकुट",
+   "लकड़ी का बड़ा ढोल",
+   "अंगामी शॉल",
+   "ब्लाइथ ट्रैगोपैन",
+   "अमूर बाज़",
+   "नागा किंग मिर्च",
+   "ज़ूको लिली",
+   "गाँव का द्वार",
+   "नागा अनानास",
+   "गाल्हो",
+   "दावत का काठ पात्र"
+  ],
+  "kn": [
+   "ಮಣಿಹಾರ",
+   "ಗರಿಯ ಕಿರೀಟ",
+   "ಮರದ ದಿಮ್ಮಿ ಡೋಲು",
+   "ಅಂಗಾಮಿ ಶಾಲು",
+   "ಬ್ಲೈತ್ ಟ್ರಾಗೋಪಾನ್",
+   "ಅಮುರ್ ಚಾಣ",
+   "ನಾಗಾ ರಾಜ ಮೆಣಸು",
+   "ಝೂಕೊ ಲಿಲ್ಲಿ",
+   "ಹಳ್ಳಿಯ ಹೆಬ್ಬಾಗಿಲು",
+   "ನಾಗಾ ಅನಾನಸ್",
+   "ಗಾಲ್ಹೊ",
+   "ಹಬ್ಬದೂಟದ ಮರದ ಪಾತ್ರೆ"
+  ]
+ },
+ "look": [
+  "Shell necklace",
+  "Red cane cap",
+  "Brass gong",
+  "Chakhesang shawl",
+  "Kalij pheasant",
+  "Kestrel",
+  "Naga tree tomato",
+  "Ginger lily",
+  "Khonoma stone gate",
+  "Jackfruit",
+  "Black rice pudding",
+  "Bamboo mug"
+ ],
+ "look_hi": [
+  "शंख का हार",
+  "लाल बेंत की टोपी",
+  "पीतल का घंटा",
+  "चाखेसांग शॉल",
+  "कालिज फ़ेज़ेंट",
+  "केस्ट्रल बाज़",
+  "नागा पेड़ टमाटर",
+  "गुलबकावली",
+  "खोनोमा का पत्थर द्वार",
+  "कटहल",
+  "काले चावल की खीर",
+  "बाँस का मग"
+ ],
+ "look_kn": [
+  "ಶಂಖದ ಹಾರ",
+  "ಕೆಂಪು ಬೆತ್ತದ ಟೋಪಿ",
+  "ಹಿತ್ತಾಳೆ ಜಾಗಟೆ",
+  "ಚಾಖೆಸಾಂಗ್ ಶಾಲು",
+  "ಕಾಲಿಜ್ ಫೆಸೆಂಟ್",
+  "ಕೆಸ್ಟ್ರೆಲ್ ಚಾಣ",
+  "ನಾಗಾ ಮರ ಟೊಮೆಟೊ",
+  "ಸುಗಂಧಿ ಹೂವು",
+  "ಖೋನೋಮಾ ಕಲ್ಲಿನ ಬಾಗಿಲು",
+  "ಹಲಸಿನ ಹಣ್ಣು",
+  "ಕಪ್ಪಕ್ಕಿ ಪಾಯಸ",
+  "ಬಿದಿರಿನ ಲೋಟ"
+ ],
+ "more": [
+  "Kachari pillar",
+  "Kohima Cathedral",
+  "Morung",
+  "Standing stone",
+  "Chinese pangolin",
+  "Barking deer",
+  "Atlas moth",
+  "Brass armlet",
+  "Dancer dolls",
+  "Tati fiddle",
+  "Bamhum",
+  "Axone parcel",
+  "Naga cucumber",
+  "Job's tears",
+  "Passion fruit",
+  "Nagaland coffee",
+  "Taro root",
+  "Rice-pounding block",
+  "Train engine",
+  "Spinning top"
+ ],
+ "more_hi": [
+  "कछारी खंभा",
+  "कोहिमा कैथेड्रल",
+  "मोरुंग",
+  "खड़ा पत्थर",
+  "चीनी पैंगोलिन",
+  "काकड़ हिरण",
+  "एटलस पतंगा",
+  "पीतल का बाजूबंद",
+  "नर्तक गुड़ियाँ",
+  "ताती",
+  "बमहम",
+  "अखुनी की पोटली",
+  "नागा खीरा",
+  "गवेधुक के दाने",
+  "पैशन फल",
+  "नागालैंड की कॉफ़ी",
+  "अरबी",
+  "धान कूटने का लट्ठा",
+  "रेल इंजन",
+  "लट्टू"
+ ],
+ "more_kn": [
+  "ಕಛಾರಿ ಕಂಬ",
+  "ಕೊಹಿಮಾ ಕೆಥೆಡ್ರಲ್",
+  "ಮೊರುಂಗ್ ಮನೆ",
+  "ನಿಲುವುಗಲ್ಲು",
+  "ಚಿಪ್ಪು ಹಂದಿ",
+  "ಕಾಡುಕುರಿ",
+  "ಅಟ್ಲಾಸ್ ಪತಂಗ",
+  "ಹಿತ್ತಾಳೆ ತೋಳಬಂದಿ",
+  "ನರ್ತಕ ಬೊಂಬೆಗಳು",
+  "ತಾತಿ ವಾದ್ಯ",
+  "ಬಮ್‌ಹಮ್",
+  "ಅಖುನಿ ಪೊಟ್ಟಣ",
+  "ನಾಗಾ ಸೌತೆಕಾಯಿ",
+  "ಕಣ್ಣೀರು ಮಣಿ ಬೀಜ",
+  "ಪ್ಯಾಶನ್ ಹಣ್ಣು",
+  "ನಾಗಾಲ್ಯಾಂಡ್ ಕಾಫಿ",
+  "ಕೆಸುವಿನ ಗೆಡ್ಡೆ",
+  "ಭತ್ತ ಕುಟ್ಟುವ ದಿಮ್ಮಿ",
+  "ರೈಲು ಎಂಜಿನ್",
+  "ಬುಗುರಿ"
+ ],
+ "story": [
+  {
+   "img": "img/match/nl/story_1.jpg",
+   "en": "Ajji's map glows over hills that roll on like a green sea. In the village lanes of Mon, clouds fill the valleys and only the hilltops peep out. A village elder in bright beads stands beside a huge thatched hall and smiles. \"Welcome, little traveller! Come and hear our drum. It was once a whole tree.\"",
+   "hi": "अज्जी का नक्शा उन पहाड़ियों पर चमका जो हरे समंदर की लहरों जैसी फैली हैं। मोन के गाँव में बादल घाटियों को भर देते हैं और सिर्फ़ पहाड़ियों की चोटियाँ झाँकती हैं। चमकीले मनके पहने एक बुज़ुर्ग घास-फूस की विशाल शाला के पास मुस्कुराते हैं। \"स्वागत है, नन्ही मुसाफ़िर! आओ, हमारा ढोल सुनो। यह कभी पूरा पेड़ था।\"",
+   "kn": "ಹಸಿರು ಕಡಲಿನ ಅಲೆಗಳಂತೆ ಹರಡಿದ ಬೆಟ್ಟಗಳ ಮೇಲೆ ಅಜ್ಜಿಯ ನಕ್ಷೆ ಹೊಳೆಯಿತು. ಮೋನ್ ಊರಿನಲ್ಲಿ ಮೋಡಗಳು ಕಣಿವೆ ತುಂಬಿವೆ; ಬೆಟ್ಟದ ತುದಿಗಳಷ್ಟೇ ಇಣುಕುತ್ತಿವೆ. ಬಣ್ಣದ ಮಣಿ ತೊಟ್ಟ ಊರ ಹಿರಿಯರೊಬ್ಬರು ಹುಲ್ಲು ಹೊದಿಸಿದ ದೊಡ್ಡ ಮನೆಯ ಪಕ್ಕ ನಗುತ್ತಾ ನಿಂತಿದ್ದಾರೆ. \"ಬಾ ಪುಟ್ಟಿ, ಸ್ವಾಗತ! ನಮ್ಮ ಡೋಲು ಕೇಳು. ಒಂದು ಕಾಲದಲ್ಲಿ ಅದು ಇಡೀ ಮರವಾಗಿತ್ತು.\""
+  },
+  {
+   "img": "img/match/nl/story_2.jpg",
+   "at": 5,
+   "en": "The sun sinks behind Doyang Lake, and the sky begins to move. Ten falcons, a hundred, thousands! They circle and circle over Diya's head. \"They fly from the far north all the way to Africa,\" says the bird guide, \"and they rest here with us. The whole village looks after them.\" Diya waves until it is dark.",
+   "hi": "सूरज दोयांग झील के पीछे डूबता है, और आसमान हिलने लगता है। दस बाज़, सौ, हज़ारों! वे दीया के सिर के ऊपर गोल-गोल घूमते हैं। \"ये दूर उत्तर से उड़कर अफ़्रीका तक जाते हैं,\" पक्षी गाइड बताते हैं, \"और यहाँ हमारे पास आराम करते हैं। पूरा गाँव इनका ध्यान रखता है।\" दीया अँधेरा होने तक हाथ हिलाती रहती है।",
+   "kn": "ದೊಯಾಂಗ್ ಸರೋವರದ ಹಿಂದೆ ಸೂರ್ಯ ಮುಳುಗುತ್ತಾನೆ; ಆಕಾಶವೇ ಚಲಿಸತೊಡಗುತ್ತದೆ. ಹತ್ತು ಚಾಣಗಳು, ನೂರು, ಸಾವಿರಾರು! ದಿಯಾಳ ತಲೆಯ ಮೇಲೆ ಸುತ್ತು ಹಾಕುತ್ತವೆ. \"ಇವು ದೂರದ ಉತ್ತರದಿಂದ ಆಫ್ರಿಕಾದವರೆಗೆ ಹಾರುತ್ತವೆ,\" ಅನ್ನುತ್ತಾರೆ ಪಕ್ಷಿ ಮಾರ್ಗದರ್ಶಿ. \"ದಾರಿಯಲ್ಲಿ ನಮ್ಮ ಬಳಿ ದಣಿವಾರಿಸಿಕೊಳ್ಳುತ್ತವೆ. ಇಡೀ ಊರೇ ಇವನ್ನು ನೋಡಿಕೊಳ್ಳುತ್ತದೆ.\" ಕತ್ತಲಾಗುವವರೆಗೂ ದಿಯಾ ಕೈ ಬೀಸುತ್ತಲೇ ಇರುತ್ತಾಳೆ."
+  },
+  {
+   "img": "img/match/nl/story_3.jpg",
+   "at": 12,
+   "en": "Drums roll and dancers sway at Kisama. In front of a big thatched hall, the bead artist lays out the ten little gifts from Diya's pouch. Orange, yellow, blue, a seed, a bell: one by one they slide onto the strong cord. Click! The necklace is complete. Ajji's map lights up again, to the south, over a lake where little islands float: Manipur.",
+   "hi": "किसामा में ढोल गूँजते हैं और नर्तक झूमते हैं। घास-फूस की बड़ी शाला के सामने मनका कलाकार दीया की थैली की दस छोटी भेंटें सजाती हैं। नारंगी, पीला, नीला, एक बीज, एक घंटी: एक-एक करके सब मज़बूत डोरी में सरकते हैं। खट! हार पूरा हुआ। अज्जी का नक्शा फिर जगमगाया, दक्षिण में, उस झील पर जहाँ छोटे द्वीप तैरते हैं: मणिपुर।",
+   "kn": "ಕಿಸಾಮಾದಲ್ಲಿ ಡೋಲು ಮೊಳಗುತ್ತದೆ, ನರ್ತಕರು ತೂಗಾಡುತ್ತಾರೆ. ಹುಲ್ಲು ಹೊದಿಸಿದ ದೊಡ್ಡ ಮನೆಯ ಮುಂದೆ ಮಣಿ ಕಲಾವಿದೆ ದಿಯಾಳ ಚೀಲದ ಹತ್ತು ಪುಟ್ಟ ಉಡುಗೊರೆಗಳನ್ನು ಜೋಡಿಸಿಡುತ್ತಾರೆ. ಕಿತ್ತಳೆ, ಹಳದಿ, ನೀಲಿ, ಒಂದು ಬೀಜ, ಒಂದು ಗಂಟೆ: ಒಂದೊಂದಾಗಿ ಗಟ್ಟಿ ದಾರಕ್ಕೆ ಸೇರುತ್ತವೆ. ಟಕ್! ಹಾರ ಪೂರ್ಣವಾಯಿತು. ಅಜ್ಜಿಯ ನಕ್ಷೆ ಮತ್ತೆ ಬೆಳಗಿತು, ದಕ್ಷಿಣಕ್ಕೆ, ಪುಟ್ಟ ದ್ವೀಪಗಳು ತೇಲುವ ಸರೋವರದ ಮೇಲೆ: ಮಣಿಪುರ."
+  }
+ ],
+ "places": [
+  [
+   "🥁",
+   "Mon",
+   "मोन",
+   "ಮೋನ್",
+   "Mon is the home of the Konyak people, known for fine wood carving and beadwork. In the first week of April they welcome spring and the new year with the Aoleang festival.",
+   "मोन कोन्याक लोगों का घर है, जो लकड़ी की सुंदर नक्काशी और मनकों के काम के लिए जाने जाते हैं। अप्रैल के पहले हफ़्ते में वे आओलेआंग त्योहार से वसंत और नए साल का स्वागत करते हैं।",
+   "ಮೋನ್ ಕೋನ್ಯಾಕ್ ಜನರ ನೆಲೆ; ಮರದ ಕೆತ್ತನೆ, ಮಣಿ ಕೆಲಸಕ್ಕೆ ಹೆಸರುವಾಸಿ. ಏಪ್ರಿಲ್ ಮೊದಲ ವಾರ ಆವೊಲೆಯಾಂಗ್ ಹಬ್ಬದಿಂದ ವಸಂತ, ಹೊಸ ವರ್ಷವನ್ನು ಸ್ವಾಗತಿಸುತ್ತಾರೆ."
+  ],
+  [
+   "⛰️",
+   "Tuensang",
+   "तुएनसांग",
+   "ತುಎನ್ಸಾಂಗ್",
+   "Tuensang is a hill town about 1,370 metres high. Chang, Sangtam, Yimkhiung and Khiamniungan people all live here, and each community has its own songs, dances and weaves.",
+   "तुएनसांग लगभग 1,370 मीटर ऊँचा पहाड़ी शहर है। यहाँ चांग, संगतम, यिमखिउंग और खियामनिउंगन लोग रहते हैं, और हर समुदाय के अपने गीत, नृत्य और बुनाई हैं।",
+   "ತುಎನ್ಸಾಂಗ್ ಸುಮಾರು 1,370 ಮೀಟರ್ ಎತ್ತರದ ಬೆಟ್ಟದ ಊರು. ಚಾಂಗ್, ಸಂಗ್ತಮ್, ಯಿಮ್‌ಖಿಯುಂಗ್, ಖಿಯಾಮ್ನಿಯುಂಗನ್ ಜನ ಇಲ್ಲಿದ್ದಾರೆ; ಒಬ್ಬೊಬ್ಬರಿಗೂ ತಮ್ಮದೇ ಹಾಡು, ಕುಣಿತ, ನೇಯ್ಗೆ."
+  ],
+  [
+   "🎶",
+   "Mokokchung",
+   "मोकोकचुंग",
+   "ಮೊಕೊಕ್‌ಚುಂಗ್",
+   "Mokokchung, 1,325 metres high, is the heart of Ao culture. Tidy villages sit on the hilltops all around, and on Sundays their songs float from ridge to ridge.",
+   "1,325 मीटर ऊँचा मोकोकचुंग आओ संस्कृति का दिल है। चारों ओर पहाड़ियों की चोटियों पर साफ़-सुथरे गाँव हैं, और रविवार को उनके गीत एक पहाड़ी से दूसरी तक गूँजते हैं।",
+   "1,325 ಮೀಟರ್ ಎತ್ತರದ ಮೊಕೊಕ್‌ಚುಂಗ್ ಆವೊ ಸಂಸ್ಕೃತಿಯ ಹೃದಯ. ಸುತ್ತಲಿನ ಬೆಟ್ಟದ ತುದಿಗಳಲ್ಲಿ ಅಚ್ಚುಕಟ್ಟಾದ ಹಳ್ಳಿಗಳು; ಭಾನುವಾರ ಅವರ ಹಾಡು ಬೆಟ್ಟದಿಂದ ಬೆಟ್ಟಕ್ಕೆ ಕೇಳುತ್ತದೆ."
+  ],
+  [
+   "🦅",
+   "Longkhum",
+   "लोंगखुम",
+   "ಲೋಂಗ್‌ಖುಮ್",
+   "Longkhum, at 1,846 metres, is the highest of the Ao villages. Eagles have nested on its cliff for centuries, and its weavers are known for shawls and bags.",
+   "1,846 मीटर पर बसा लोंगखुम आओ गाँवों में सबसे ऊँचा है। इसकी चट्टान पर सदियों से गरुड़ घोंसला बनाते आए हैं, और यहाँ के बुनकर शॉल और थैलों के लिए जाने जाते हैं।",
+   "1,846 ಮೀಟರ್ ಎತ್ತರದ ಲೋಂಗ್‌ಖುಮ್ ಆವೊ ಹಳ್ಳಿಗಳಲ್ಲಿ ಅತಿ ಎತ್ತರದ್ದು. ಇಲ್ಲಿನ ಕಡಿದಾದ ಬಂಡೆಯಲ್ಲಿ ಶತಮಾನಗಳಿಂದ ಹದ್ದುಗಳು ಗೂಡು ಕಟ್ಟುತ್ತಿವೆ; ನೇಕಾರರ ಶಾಲು, ಚೀಲಗಳು ಹೆಸರುವಾಸಿ."
+  ],
+  [
+   "🌅",
+   "Doyang Lake",
+   "दोयांग झील",
+   "ದೊಯಾಂಗ್ ಸರೋವರ",
+   "Every autumn, huge flocks of Amur falcons rest beside this lake on their way to Africa. The people of Pangti and nearby villages keep them safe.",
+   "हर शरद में अमूर बाज़ों के विशाल झुंड अफ़्रीका जाते हुए इस झील के पास ठहरते हैं। पांगती और आसपास के गाँवों के लोग इन्हें सुरक्षित रखते हैं।",
+   "ಪ್ರತಿ ಶರತ್ಕಾಲದಲ್ಲಿ ಆಫ್ರಿಕಾಕ್ಕೆ ಹೊರಟ ಅಮುರ್ ಚಾಣಗಳ ದೊಡ್ಡ ದೊಡ್ಡ ಹಿಂಡುಗಳು ಈ ಸರೋವರದ ಬಳಿ ತಂಗುತ್ತವೆ. ಪಾಂಗ್ತಿ ಮತ್ತು ಸುತ್ತಲಿನ ಹಳ್ಳಿಗಳ ಜನ ಅವನ್ನು ಕಾಪಾಡುತ್ತಾರೆ."
+  ],
+  [
+   "🌺",
+   "Wokha",
+   "वोखा",
+   "ವೋಖಾ",
+   "Wokha is the home of the Lotha people. Mount Tiyi rises above the town, red with rhododendrons in spring. An old tale says only lucky people can find its secret orchard.",
+   "वोखा लोथा लोगों का घर है। शहर के ऊपर तियी पहाड़ है, जो वसंत में बुरांश से लाल हो जाता है। एक पुरानी कहानी कहती है कि इसका गुप्त बाग़ सिर्फ़ क़िस्मत वालों को मिलता है।",
+   "ವೋಖಾ ಲೋಥಾ ಜನರ ನೆಲೆ. ಊರಿನ ಮೇಲಿರುವ ತಿಯಿ ಬೆಟ್ಟ ವಸಂತದಲ್ಲಿ ರೋಡೋಡೆಂಡ್ರನ್ ಹೂಗಳಿಂದ ಕೆಂಪಾಗುತ್ತದೆ. ಅಲ್ಲಿನ ಗುಟ್ಟಿನ ತೋಟ ಅದೃಷ್ಟವಂತರಿಗೆ ಮಾತ್ರ ಸಿಗುತ್ತದೆ ಎಂಬ ಕಥೆಯಿದೆ."
+  ],
+  [
+   "🛖",
+   "Touphema",
+   "तूफेमा",
+   "ತುಫೆಮಾ",
+   "In 2001 the villagers of Touphema built twelve cottages, each in its own style, so that visitors could stay and share Angami food, songs and firelight.",
+   "2001 में तूफेमा के गाँव वालों ने बारह कुटियाँ बनाईं, हर एक अलग शैली में, ताकि मेहमान ठहरें और अंगामी खाना, गीत और अलाव का आनंद लें।",
+   "2001ರಲ್ಲಿ ತುಫೆಮಾ ಹಳ್ಳಿಯವರು ಹನ್ನೆರಡು ಕುಟೀರ ಕಟ್ಟಿದರು, ಒಂದೊಂದೂ ಬೇರೆ ಶೈಲಿ. ಅತಿಥಿಗಳು ತಂಗಿ ಅಂಗಾಮಿ ಊಟ, ಹಾಡು, ಬೆಂಕಿಯ ಬೆಚ್ಚನೆಯ ಹರಟೆ ಸವಿಯಬಹುದು."
+  ],
+  [
+   "♟️",
+   "Dimapur",
+   "दीमापुर",
+   "ದಿಮಾಪುರ್",
+   "Dimapur, on the plains, is Nagaland's biggest city. In a quiet park stand the carved stone pillars of the old Kachari kingdom, like giant chess pieces.",
+   "मैदान में बसा दीमापुर नागालैंड का सबसे बड़ा शहर है। एक शांत बाग़ में पुराने कछारी राज्य के नक्काशीदार पत्थर के खंभे शतरंज के विशाल मोहरों जैसे खड़े हैं।",
+   "ಬಯಲಿನಲ್ಲಿರುವ ದಿಮಾಪುರ್ ನಾಗಾಲ್ಯಾಂಡ್‌ನ ಅತಿ ದೊಡ್ಡ ನಗರ. ಇಲ್ಲಿನ ಶಾಂತ ಉದ್ಯಾನದಲ್ಲಿ ಹಳೆಯ ಕಛಾರಿ ರಾಜ್ಯದ ಕೆತ್ತನೆಯ ಕಲ್ಲಿನ ಕಂಬಗಳು ದೈತ್ಯ ಚದುರಂಗದ ಕಾಯಿಗಳಂತೆ ನಿಂತಿವೆ."
+  ],
+  [
+   "🌿",
+   "Khonoma",
+   "खोनोमा",
+   "ಖೋನೋಮಾ",
+   "Khonoma is known as India's first green village. In 1998 its people stopped all hunting in their forest, and now the shy tragopan bird is safe there.",
+   "खोनोमा भारत का पहला हरित गाँव माना जाता है। 1998 में यहाँ के लोगों ने अपने जंगल में शिकार बंद कर दिया, और अब शर्मीला ट्रैगोपैन पक्षी वहाँ सुरक्षित है।",
+   "ಖೋನೋಮಾ ಭಾರತದ ಮೊದಲ ಹಸಿರು ಹಳ್ಳಿ ಎಂದು ಹೆಸರಾಗಿದೆ. 1998ರಲ್ಲಿ ಇಲ್ಲಿನ ಜನ ತಮ್ಮ ಕಾಡಿನಲ್ಲಿ ಬೇಟೆ ನಿಲ್ಲಿಸಿದರು; ಈಗ ನಾಚಿಕೆಯ ಟ್ರಾಗೋಪಾನ್ ಹಕ್ಕಿ ಅಲ್ಲಿ ಸುರಕ್ಷಿತ."
+  ],
+  [
+   "⛪",
+   "Kohima",
+   "कोहिमा",
+   "ಕೊಹಿಮಾ",
+   "Kohima, the capital, spreads over a high ridge. Beside the busy town lies old Kohima Village, one of the biggest villages in Asia, with its great wooden gate.",
+   "राजधानी कोहिमा एक ऊँची पहाड़ी पर फैली है। चहल-पहल वाले शहर के पास पुराना कोहिमा गाँव है, एशिया के सबसे बड़े गाँवों में से एक, जिसका लकड़ी का विशाल द्वार है।",
+   "ರಾಜಧಾನಿ ಕೊಹಿಮಾ ಎತ್ತರದ ಬೆಟ್ಟದ ಏಣಿನ ಮೇಲೆ ಹಬ್ಬಿದೆ. ಗಿಜಿಗುಡುವ ನಗರದ ಪಕ್ಕದಲ್ಲೇ ಹಳೆಯ ಕೊಹಿಮಾ ಹಳ್ಳಿ; ಏಷ್ಯಾದ ಅತಿ ದೊಡ್ಡ ಹಳ್ಳಿಗಳಲ್ಲಿ ಒಂದು, ಮರದ ದೊಡ್ಡ ಹೆಬ್ಬಾಗಿಲಿದೆ."
+  ],
+  [
+   "🌷",
+   "Dzükou Valley",
+   "ज़ूको घाटी",
+   "ಝೂಕೊ ಕಣಿವೆ",
+   "About 2,400 metres up, Dzükou's soft green hills look as if someone had combed them. In the rains, pink Dzükou lilies open among the grass.",
+   "लगभग 2,400 मीटर ऊपर ज़ूको की मुलायम हरी पहाड़ियाँ ऐसी लगती हैं मानो किसी ने उन्हें कंघी की हो। बरसात में घास के बीच गुलाबी ज़ूको लिली खिलती है।",
+   "ಸುಮಾರು 2,400 ಮೀಟರ್ ಎತ್ತರದ ಝೂಕೊದ ಮೆತ್ತನೆಯ ಹಸಿರು ಗುಡ್ಡಗಳು ಯಾರೋ ಬಾಚಿದಂತೆ ಕಾಣುತ್ತವೆ. ಮಳೆಗಾಲದಲ್ಲಿ ಹುಲ್ಲಿನ ನಡುವೆ ತಿಳಿಗೆಂಪು ಝೂಕೊ ಲಿಲ್ಲಿ ಅರಳುತ್ತದೆ."
+  ],
+  [
+   "📿",
+   "Kisama · Beads",
+   "किसामा · मनके",
+   "ಕಿಸಾಮಾ · ಮಣಿ",
+   "From 1 to 10 December, all the Naga peoples meet at Kisama for the Hornbill Festival. Each has its own house here, and artists sell beads, baskets and shawls.",
+   "1 से 10 दिसंबर तक सभी नागा समुदाय हॉर्नबिल महोत्सव के लिए किसामा में मिलते हैं। यहाँ हर एक का अपना घर है, और कलाकार मनके, टोकरियाँ और शॉल बेचते हैं।",
+   "ಡಿಸೆಂಬರ್ 1ರಿಂದ 10ರವರೆಗೆ ಹಾರ್ನ್‌ಬಿಲ್ ಹಬ್ಬಕ್ಕೆ ಎಲ್ಲ ನಾಗಾ ಸಮುದಾಯಗಳೂ ಕಿಸಾಮಾದಲ್ಲಿ ಸೇರುತ್ತವೆ. ಪ್ರತಿಯೊಂದಕ್ಕೂ ಇಲ್ಲಿ ತನ್ನದೇ ಮನೆಯಿದೆ; ಕಲಾವಿದರು ಮಣಿ, ಬುಟ್ಟಿ, ಶಾಲು ಮಾರುತ್ತಾರೆ."
+  ]
+ ],
+ "ploc": [
+  [
+   26.73,
+   95.04
+  ],
+  [
+   26.27,
+   94.83
+  ],
+  [
+   26.32,
+   94.52
+  ],
+  [
+   26.2636,
+   94.4122
+  ],
+  [
+   26.22,
+   94.3
+  ],
+  [
+   26.1,
+   94.26
+  ],
+  [
+   25.85,
+   94.16
+  ],
+  [
+   25.9036,
+   93.7403
+  ],
+  [
+   25.65,
+   94.0331
+  ],
+  [
+   25.67,
+   94.11
+  ],
+  [
+   25.5535,
+   94.067
+  ],
+  [
+   25.609,
+   94.117
+  ]
+ ],
+ "xtra": [
+  {
+   "ty": 100,
+   "la": 25.5975,
+   "lo": 94.0667,
+   "n": [
+    "Mount Japfü",
+    "जाप्फू पर्वत",
+    "ಜಾಪ್ಫು ಬೆಟ್ಟ"
+   ],
+   "f": [
+    "Mount Japfü is over 3,000 metres high. On its slopes grows a rhododendron so tall that it entered the record books in 1993.",
+    "जाप्फू पर्वत 3,000 मीटर से भी ऊँचा है। इसकी ढलान पर एक बुरांश इतना ऊँचा है कि 1993 में उसका नाम रिकॉर्ड की किताब में आया।",
+    "ಜಾಪ್ಫು ಬೆಟ್ಟ 3,000 ಮೀಟರ್‌ಗೂ ಎತ್ತರ. ಇದರ ಇಳಿಜಾರಿನಲ್ಲಿರುವ ರೋಡೋಡೆಂಡ್ರನ್ ಮರ ಎಷ್ಟು ಎತ್ತರವೆಂದರೆ 1993ರಲ್ಲಿ ದಾಖಲೆ ಪುಸ್ತಕ ಸೇರಿತು."
+   ]
+  },
+  {
+   "ty": 101,
+   "la": 25.74,
+   "lo": 95.0375,
+   "n": [
+    "Mount Saramati",
+    "सारामती पर्वत",
+    "ಸಾರಾಮತಿ ಬೆಟ್ಟ"
+   ],
+   "f": [
+    "At 3,826 metres, Saramati is the highest mountain in Nagaland. Forests cover its sides, and in winter its top can turn white with snow.",
+    "3,826 मीटर ऊँचा सारामती नागालैंड का सबसे ऊँचा पहाड़ है। इसकी ढलानें जंगलों से ढकी हैं, और सर्दियों में चोटी बर्फ़ से सफ़ेद हो सकती है।",
+    "3,826 ಮೀಟರ್ ಎತ್ತರದ ಸಾರಾಮತಿ ನಾಗಾಲ್ಯಾಂಡ್‌ನ ಅತಿ ಎತ್ತರದ ಬೆಟ್ಟ. ಇಳಿಜಾರಿನ ತುಂಬ ಕಾಡು; ಚಳಿಗಾಲದಲ್ಲಿ ತುದಿ ಹಿಮದಿಂದ ಬೆಳ್ಳಗಾಗುವುದುಂಟು."
+   ]
+  },
+  {
+   "ty": 102,
+   "la": 25.74,
+   "lo": 93.5267,
+   "n": [
+    "Intanki National Park",
+    "इंतांकी उद्यान",
+    "ಇಂತಾಂಕಿ ಉದ್ಯಾನ"
+   ],
+   "f": [
+    "In this warm forest near Dimapur live hoolock gibbons, hornbills, pythons and sloth bears. In the early morning, the gibbons sing from the treetops.",
+    "दीमापुर के पास इस गर्म जंगल में हूलॉक गिबन, धनेश, अजगर और भालू रहते हैं। सुबह-सुबह गिबन पेड़ों की चोटी से गाते हैं।",
+    "ದಿಮಾಪುರ್ ಹತ್ತಿರದ ಈ ಬೆಚ್ಚನೆಯ ಕಾಡಿನಲ್ಲಿ ಹೂಲಾಕ್ ಗಿಬ್ಬನ್, ಮಂಗಟ್ಟೆ, ಹೆಬ್ಬಾವು, ಕರಡಿಗಳಿವೆ. ಮುಂಜಾನೆ ಗಿಬ್ಬನ್‌ಗಳು ಮರದ ತುದಿಯಿಂದ ಹಾಡುತ್ತವೆ."
+   ]
+  },
+  {
+   "ty": 103,
+   "la": 25.69,
+   "lo": 94.105,
+   "n": [
+    "State Museum",
+    "राज्य संग्रहालय",
+    "ರಾಜ್ಯ ವಸ್ತುಸಂಗ್ರಹಾಲಯ"
+   ],
+   "f": [
+    "On Bayavü Hill in Kohima, this museum shows the clothes, jewels, drums and carved pillars of all the Naga peoples under one roof.",
+    "कोहिमा की बायावू पहाड़ी पर यह संग्रहालय सभी नागा समुदायों के कपड़े, गहने, ढोल और नक्काशीदार खंभे एक ही छत के नीचे दिखाता है।",
+    "ಕೊಹಿಮಾದ ಬಾಯಾವು ಬೆಟ್ಟದ ಮೇಲಿನ ಈ ವಸ್ತುಸಂಗ್ರಹಾಲಯದಲ್ಲಿ ಎಲ್ಲ ನಾಗಾ ಸಮುದಾಯಗಳ ಬಟ್ಟೆ, ಒಡವೆ, ಡೋಲು, ಕೆತ್ತನೆಯ ಕಂಬಗಳನ್ನು ಒಂದೇ ಸೂರಿನಡಿ ನೋಡಬಹುದು."
+   ]
+  },
+  {
+   "ty": 104,
+   "la": 25.5954,
+   "lo": 94.793,
+   "n": [
+    "Shilloi Lake",
+    "शिलोई झील",
+    "ಶಿಲ್ಲೊಯ್ ಸರೋವರ"
+   ],
+   "f": [
+    "Shilloi is the largest natural lake in Nagaland. Pine forests stand all round it, and its old name, Lütsam, means a place where water gathers.",
+    "शिलोई नागालैंड की सबसे बड़ी प्राकृतिक झील है। इसके चारों ओर चीड़ के जंगल हैं, और इसके पुराने नाम लुत्सम का मतलब है वह जगह जहाँ पानी जमा होता है।",
+    "ಶಿಲ್ಲೊಯ್ ನಾಗಾಲ್ಯಾಂಡ್‌ನ ಅತಿ ದೊಡ್ಡ ನೈಸರ್ಗಿಕ ಸರೋವರ. ಸುತ್ತಲೂ ಪೈನ್ ಕಾಡು. ಇದರ ಹಳೆಯ ಹೆಸರು ಲುತ್ಸಮ್; ನೀರು ಸೇರುವ ಜಾಗ ಎಂದು ಅರ್ಥ."
+   ]
+  },
+  {
+   "ty": 105,
+   "la": 25.78,
+   "lo": 93.8,
+   "n": [
+    "Triple Falls",
+    "तिहरा झरना",
+    "ಮೂರೆಳೆ ಜಲಪಾತ"
+   ],
+   "f": [
+    "At Seithekima village, three white streams tumble down about 85 metres into a cool forest pool. It is a favourite splash on a hot day.",
+    "सेइथेकिमा गाँव में तीन सफ़ेद धाराएँ लगभग 85 मीटर नीचे जंगल के ठंडे कुंड में गिरती हैं। गर्मी के दिन में यहाँ छपछप करना सबको पसंद है।",
+    "ಸೆಯ್ತೆಕಿಮಾ ಹಳ್ಳಿಯಲ್ಲಿ ಮೂರು ಬಿಳಿ ಧಾರೆಗಳು ಸುಮಾರು 85 ಮೀಟರ್ ಮೇಲಿನಿಂದ ಕಾಡಿನ ತಂಪು ಮಡುವಿಗೆ ಧುಮುಕುತ್ತವೆ. ಸೆಕೆಯ ದಿನ ಇಲ್ಲಿ ನೀರಾಟ ಎಲ್ಲರಿಗೂ ಇಷ್ಟ."
+   ]
+  }
+ ],
+ "visit": "https://tourism.nagaland.gov.in",
+ "spec": [
+  [
+   0,
+   25.609,
+   94.117
+  ],
+  [
+   1,
+   26.73,
+   95.04
+  ],
+  [
+   2,
+   26.32,
+   94.52
+  ],
+  [
+   3,
+   25.67,
+   94.11
+  ],
+  [
+   4,
+   25.65,
+   94.0331
+  ],
+  [
+   5,
+   26.22,
+   94.3
+  ],
+  [
+   6,
+   25.76,
+   93.77
+  ],
+  [
+   7,
+   25.5535,
+   94.067
+  ],
+  [
+   8,
+   25.68,
+   94.11
+  ],
+  [
+   9,
+   25.75,
+   93.84
+  ],
+  [
+   10,
+   25.85,
+   94.16
+  ],
+  [
+   11,
+   26.2636,
+   94.4122
+  ]
+ ],
+ "peek": {
+  "en": "A sky full of falcons, a drum made from a whole tree, and ten little gifts on one string",
+  "hi": "बाज़ों से भरा आसमान, पूरे पेड़ से बना ढोल, और एक डोरी में दस छोटी भेंटें",
+  "kn": "ಚಾಣಗಳಿಂದ ತುಂಬಿದ ಆಕಾಶ, ಇಡೀ ಮರದಿಂದ ಮಾಡಿದ ಡೋಲು, ಒಂದೇ ದಾರದಲ್ಲಿ ಹತ್ತು ಪುಟ್ಟ ಉಡುಗೊರೆ"
+ },
+ "mapcol": "#7b241c",
+ "landc": [
+  "#e4f1d8",
+  "#a6cf8f"
+ ],
+ "rland": [
+  "#a7d8ee",
+  "#f4f8ec",
+  "#6aa856",
+  "#3c7f38",
+  "broad"
+ ],
+ "colpal": [
+  "#c0272d",
+  "#222",
+  "#f08a24",
+  "#f3c13a",
+  "#1f5fa8",
+  "#ffffff",
+  "#2e7d4f",
+  "#8d5a3b",
+  "#e88fb1",
+  "#6a4fa3",
+  "#b87333",
+  "#9adbe8"
+ ],
+ "ground": {
+  "g": [
+   "#2c6e35",
+   "#5a9e48",
+   "#a5d07a"
+  ],
+  "soil": "#9c6a3f",
+  "f": [
+   "#86b84f",
+   "#c7c95a",
+   "#5f9f4a",
+   "#a8c86a"
+  ],
+  "trees": "broad bamboo pine",
+  "hill": "#64906a",
+  "wall": [
+   "#c9a06a",
+   "#a97c4f",
+   "#eadcc0"
+  ],
+  "roof": [
+   "#8a6a3c",
+   "#a8432f"
+  ],
+  "kind": "hills"
+ },
+ "fact": [
+  [
+   "Naga necklaces join beads from far away. The orange carnelian stones once came all the way from Gujarat!",
+   "नागा हार दूर-दूर के मनकों को जोड़ते हैं। नारंगी अक़ीक़ पत्थर कभी गुजरात से यहाँ तक आते थे!",
+   "ನಾಗಾ ಹಾರಗಳಲ್ಲಿ ದೂರದೂರದ ಮಣಿಗಳು ಸೇರಿವೆ. ಕಿತ್ತಳೆ ಬಣ್ಣದ ಅಕೀಕ್ ಕಲ್ಲುಗಳು ಹಿಂದೆ ಗುಜರಾತಿನಿಂದ ಇಲ್ಲಿಯವರೆಗೆ ಬರುತ್ತಿದ್ದವು!"
+  ],
+  [
+   "Festival headgear stands tall with black and white feathers. Handmade feathers look just as grand, and they help hornbills stay safe in the forest.",
+   "त्योहार का मुकुट काले-सफ़ेद पंखों से सजा होता है। हाथ से बने पंख भी उतने ही शानदार लगते हैं, और उनसे धनेश जंगल में सुरक्षित रहते हैं।",
+   "ಹಬ್ಬದ ಕಿರೀಟದಲ್ಲಿ ಕಪ್ಪು ಬಿಳುಪು ಗರಿಗಳು ಎದ್ದು ನಿಲ್ಲುತ್ತವೆ. ಕೈಯಲ್ಲಿ ಮಾಡಿದ ಗರಿಗಳೂ ಅಷ್ಟೇ ಚೆನ್ನಾಗಿ ಕಾಣುತ್ತವೆ; ಮಂಗಟ್ಟೆಗಳು ಕಾಡಿನಲ್ಲಿ ಸುರಕ್ಷಿತವಾಗಿರುತ್ತವೆ."
+  ],
+  [
+   "A log drum is carved from one giant tree trunk. Many people stand in a row and beat it together, and the sound carries over the hills.",
+   "यह ढोल एक विशाल पेड़ के तने से तराशा जाता है। कई लोग क़तार में खड़े होकर इसे साथ बजाते हैं, और आवाज़ पहाड़ियों के पार जाती है।",
+   "ಒಂದು ದೈತ್ಯ ಮರದ ಕಾಂಡವನ್ನು ಕೊರೆದು ಈ ಡೋಲು ಮಾಡುತ್ತಾರೆ. ಹಲವರು ಸಾಲಾಗಿ ನಿಂತು ಒಟ್ಟಿಗೆ ಬಾರಿಸುತ್ತಾರೆ; ಸದ್ದು ಬೆಟ್ಟಗಳಾಚೆ ಕೇಳುತ್ತದೆ."
+  ],
+  [
+   "This Angami cloth is white with bold red and black bands. People wear it with pride on feast days.",
+   "यह अंगामी कपड़ा सफ़ेद होता है, जिस पर लाल और काली चौड़ी पट्टियाँ होती हैं। लोग इसे त्योहारों पर गर्व से पहनते हैं।",
+   "ಈ ಅಂಗಾಮಿ ಬಟ್ಟೆ ಬಿಳಿ; ಅಂಚಿನಲ್ಲಿ ಕೆಂಪು, ಕಪ್ಪು ಅಗಲ ಪಟ್ಟೆಗಳು. ಹಬ್ಬದ ದಿನ ಜನ ಹೆಮ್ಮೆಯಿಂದ ಹೊದೆಯುತ್ತಾರೆ."
+  ],
+  [
+   "Blyth's tragopan is Nagaland's state bird. To impress a mate, the male unfolds a bright bib under his chin and raises two tiny blue horns.",
+   "ब्लाइथ ट्रैगोपैन नागालैंड का राज्य पक्षी है। मादा को लुभाने के लिए नर ठुड्डी के नीचे चटक झालर खोलता है और दो छोटे नीले सींग उठाता है।",
+   "ಬ್ಲೈತ್ ಟ್ರಾಗೋಪಾನ್ ನಾಗಾಲ್ಯಾಂಡ್‌ನ ರಾಜ್ಯ ಹಕ್ಕಿ. ಹೆಣ್ಣನ್ನು ಮೆಚ್ಚಿಸಲು ಗಂಡು ಗಲ್ಲದ ಕೆಳಗೆ ಬಣ್ಣದ ಜಾಲರಿ ಬಿಚ್ಚಿ, ಎರಡು ಪುಟ್ಟ ನೀಲಿ ಕೊಂಬು ಎತ್ತುತ್ತದೆ."
+  ],
+  [
+   "Amur falcons fly more than 10,000 kilometres to southern Africa. They cross the Indian Ocean without stopping, flapping for days.",
+   "अमूर बाज़ 10,000 किलोमीटर से भी ज़्यादा उड़कर दक्षिणी अफ़्रीका जाते हैं। वे बिना रुके, कई दिन पंख फड़फड़ाते हुए हिंद महासागर पार करते हैं।",
+   "ಅಮುರ್ ಚಾಣಗಳು 10,000 ಕಿಲೋಮೀಟರ್‌ಗೂ ಹೆಚ್ಚು ಹಾರಿ ದಕ್ಷಿಣ ಆಫ್ರಿಕಾ ಕಡೆ ಹೋಗುತ್ತವೆ. ಹಿಂದೂ ಮಹಾಸಾಗರವನ್ನು ಎಲ್ಲೂ ನಿಲ್ಲದೆ ದಿನಗಟ್ಟಲೆ ಹಾರಿ ದಾಟುತ್ತವೆ."
+  ],
+  [
+   "The king chilli is one of the hottest chillies in the world. Cooks dip it in the pot for a moment and take it right out again!",
+   "किंग मिर्च दुनिया की सबसे तीखी मिर्चों में से एक है। रसोइए इसे पल भर बर्तन में डुबोकर तुरंत निकाल लेते हैं!",
+   "ರಾಜ ಮೆಣಸು ಜಗತ್ತಿನ ಅತಿ ಖಾರದ ಮೆಣಸಿನಕಾಯಿಗಳಲ್ಲಿ ಒಂದು. ಅಡುಗೆ ಮಾಡುವವರು ಕ್ಷಣಕಾಲ ಪಾತ್ರೆಯಲ್ಲಿ ಅದ್ದಿ, ಕೂಡಲೇ ತೆಗೆದುಬಿಡುತ್ತಾರೆ!"
+  ],
+  [
+   "This lily was found in 1991 and named after the finder's own mother. It blooms in Dzükou Valley when the rains come.",
+   "यह लिली 1991 में मिली, और खोजने वाले ने इसका नाम अपनी माँ के नाम पर रखा। यह बरसात में ज़ूको घाटी में खिलती है।",
+   "ಈ ಲಿಲ್ಲಿ 1991ರಲ್ಲಿ ಪತ್ತೆಯಾಯಿತು; ಕಂಡುಹಿಡಿದವರು ಇದಕ್ಕೆ ತಮ್ಮ ತಾಯಿಯ ಹೆಸರಿಟ್ಟರು. ಮಳೆಗಾಲದಲ್ಲಿ ಝೂಕೊ ಕಣಿವೆಯಲ್ಲಿ ಅರಳುತ್ತದೆ."
+  ],
+  [
+   "A carved wooden gate welcomes you to an old Naga village. Its buffalo heads and sheaves of rice stand for plenty.",
+   "पुराने नागा गाँव में नक्काशीदार लकड़ी का द्वार स्वागत करता है। इस पर बने भैंस के सिर और धान की बालियाँ ख़ुशहाली की निशानी हैं।",
+   "ಹಳೆಯ ನಾಗಾ ಹಳ್ಳಿಗೆ ಕೆತ್ತನೆಯ ಮರದ ಹೆಬ್ಬಾಗಿಲು ಸ್ವಾಗತ ಕೋರುತ್ತದೆ. ಅದರ ಮೇಲಿನ ಎಮ್ಮೆ ತಲೆ, ಭತ್ತದ ತೆನೆಗಳು ಸಮೃದ್ಧಿಯ ಗುರುತು."
+  ],
+  [
+   "Nagaland's pineapples are so sweet and juicy that Molvom village holds a pineapple festival.",
+   "नागालैंड के अनानास इतने मीठे और रसीले होते हैं कि मोलवोम गाँव में अनानास का त्योहार मनाया जाता है।",
+   "ನಾಗಾಲ್ಯಾಂಡ್‌ನ ಅನಾನಸ್ ಎಷ್ಟು ಸಿಹಿ, ರಸಭರಿತವೆಂದರೆ ಮೋಲ್ವೊಮ್ ಹಳ್ಳಿಯಲ್ಲಿ ಅನಾನಸ್ ಹಬ್ಬವೇ ನಡೆಯುತ್ತದೆ."
+  ],
+  [
+   "Galho is soft rice cooked with plenty of leafy greens, a little like khichdi. One bowl warms the whole family.",
+   "गाल्हो बहुत सारी हरी पत्तियों के साथ पका नरम चावल है, कुछ-कुछ खिचड़ी जैसा। एक कटोरा सबको गरमा देता है।",
+   "ಗಾಲ್ಹೊ ಅಂದರೆ ಸೊಪ್ಪು ಹಾಕಿ ಮೆತ್ತಗೆ ಬೇಯಿಸಿದ ಅನ್ನ; ಸ್ವಲ್ಪ ಕಿಚಡಿಯಂತೆ. ಚಳಿಯಲ್ಲಿ ಒಂದು ಬಟ್ಟಲು ತಿಂದರೆ ಮೈ ಬೆಚ್ಚಗಾಗುತ್ತದೆ."
+  ],
+  [
+   "Carvers hollow this dish from a single block of wood and give it its own legs. At a feast, friends eat from it together.",
+   "कारीगर इसे लकड़ी के एक ही टुकड़े से तराशते हैं और इसके पाए भी उसी से बनाते हैं। दावत में दोस्त इससे साथ खाते हैं।",
+   "ಒಂದೇ ಮರದ ತುಂಡನ್ನು ಕೊರೆದು, ಕಾಲುಗಳ ಸಮೇತ ಈ ಪಾತ್ರೆ ಮಾಡುತ್ತಾರೆ. ಹಬ್ಬದೂಟದಲ್ಲಿ ಗೆಳೆಯರು ಒಟ್ಟಿಗೆ ಇದರಲ್ಲಿ ಉಣ್ಣುತ್ತಾರೆ."
+  ],
+  [
+   "These white discs are cut from conch shells. The sea is far from these hills, so traders once carried the shells here from Bengal.",
+   "ये सफ़ेद चकतियाँ शंख से काटी जाती हैं। समुद्र यहाँ से दूर है, इसलिए कभी व्यापारी बंगाल से शंख लाते थे।",
+   "ಈ ಬಿಳಿ ಬಿಲ್ಲೆಗಳನ್ನು ಶಂಖದಿಂದ ಕತ್ತರಿಸುತ್ತಾರೆ. ಈ ಬೆಟ್ಟಗಳಿಂದ ಕಡಲು ದೂರ; ಹಿಂದೆ ವ್ಯಾಪಾರಿಗಳು ಬಂಗಾಳದಿಂದ ಶಂಖ ತರುತ್ತಿದ್ದರು."
+  ],
+  [
+   "This tall cap is woven from cane dyed red. The golden patterns on it are made with shining yellow orchid stems.",
+   "यह ऊँची टोपी लाल रँगे बेंत से बुनी जाती है। इस पर सुनहरे नमूने ऑर्किड के चमकीले पीले तनों से बनते हैं।",
+   "ಕೆಂಪು ಬಣ್ಣ ಹಾಕಿದ ಬೆತ್ತದಿಂದ ಈ ಎತ್ತರದ ಟೋಪಿ ಹೆಣೆಯುತ್ತಾರೆ. ಹೊಂಬಣ್ಣದ ಚಿತ್ತಾರ ಆರ್ಕಿಡ್ ಗಿಡದ ಹೊಳೆಯುವ ಹಳದಿ ಕಾಂಡದಿಂದ ಮಾಡಿದ್ದು."
+  ],
+  [
+   "When the brass gong sounds, the dance line begins to move. Every foot comes down at the same moment.",
+   "पीतल का घंटा बजते ही नर्तकों की क़तार चल पड़ती है। सबके पैर एक ही पल में ज़मीन पर पड़ते हैं।",
+   "ಹಿತ್ತಾಳೆ ಜಾಗಟೆ ಮೊಳಗಿದ ಕೂಡಲೇ ಕುಣಿತದ ಸಾಲು ಹೊರಡುತ್ತದೆ. ಎಲ್ಲರ ಹೆಜ್ಜೆಯೂ ಒಂದೇ ಕ್ಷಣಕ್ಕೆ ನೆಲಕ್ಕೆ ಬೀಳುತ್ತದೆ."
+  ],
+  [
+   "The Chakhesang shawl has its own government certificate of origin, a GI tag. Its little pictures stand for happiness and plenty.",
+   "चाखेसांग शॉल को उसकी जन्मभूमि का सरकारी प्रमाण, यानी भौगोलिक पहचान मिली है। इसके छोटे चित्र ख़ुशी और समृद्धि की निशानी हैं।",
+   "ಚಾಖೆಸಾಂಗ್ ಶಾಲಿಗೆ ಅದರ ಮೂಲ ಊರನ್ನು ಗುರುತಿಸುವ ಸರ್ಕಾರಿ ಜಿಐ ಮಾನ್ಯತೆ ಇದೆ. ಅದರ ಮೇಲಿನ ಪುಟ್ಟ ಚಿತ್ರಗಳು ಸಂತೋಷ, ಸಮೃದ್ಧಿಯ ಗುರುತು."
+  ],
+  [
+   "The Kalij pheasant scratches about on the forest floor for seeds and insects. The male shines blue-black, and his face is bright red.",
+   "कालिज फ़ेज़ेंट जंगल की ज़मीन कुरेदकर बीज और कीड़े ढूँढता है। नर नीला-काला चमकता है, और उसका चेहरा चटक लाल होता है।",
+   "ಕಾಲಿಜ್ ಫೆಸೆಂಟ್ ಕಾಡಿನ ನೆಲ ಕೆದಕಿ ಬೀಜ, ಹುಳ ಹುಡುಕುತ್ತದೆ. ಗಂಡಿನ ಮೈ ನೀಲಿಗಪ್ಪಾಗಿ ಹೊಳೆಯುತ್ತದೆ, ಮುಖ ಗಾಢ ಕೆಂಪು."
+  ],
+  [
+   "The kestrel can stay still in the air like a kite, beating its wings and watching the grass below.",
+   "केस्ट्रल पतंग की तरह हवा में एक ही जगह टिका रह सकता है, पंख फड़फड़ाता और नीचे घास को ताकता हुआ।",
+   "ಕೆಸ್ಟ್ರೆಲ್ ಗಾಳಿಪಟದಂತೆ ಆಕಾಶದಲ್ಲಿ ಒಂದೇ ಕಡೆ ನಿಲ್ಲಬಲ್ಲದು; ರೆಕ್ಕೆ ಬಡಿಯುತ್ತಾ ಕೆಳಗಿನ ಹುಲ್ಲನ್ನೇ ಗಮನಿಸುತ್ತಿರುತ್ತದೆ."
+  ],
+  [
+   "The tree tomato really does grow on a small tree. It is egg-shaped, sweet and sour, and makes a lovely chutney.",
+   "पेड़ टमाटर सच में छोटे पेड़ पर उगता है। यह अंडे के आकार का, खट्टा-मीठा होता है, और इसकी चटनी बढ़िया बनती है।",
+   "ಮರ ಟೊಮೆಟೊ ನಿಜವಾಗಿಯೂ ಪುಟ್ಟ ಮರದಲ್ಲಿ ಬೆಳೆಯುತ್ತದೆ. ಮೊಟ್ಟೆಯ ಆಕಾರ, ಹುಳಿಸಿಹಿ ರುಚಿ; ಇದರ ಚಟ್ನಿ ಬಲು ಸೊಗಸು."
+  ],
+  [
+   "Ginger lilies open white and sweet-smelling beside hill streams. The petals look like a butterfly about to fly.",
+   "गुलबकावली पहाड़ी नालों के किनारे सफ़ेद और महकती हुई खिलती है। इसकी पंखुड़ियाँ उड़ने को तैयार तितली जैसी लगती हैं।",
+   "ಸುಗಂಧಿ ಹೂವು ಬೆಟ್ಟದ ತೊರೆಗಳ ಪಕ್ಕ ಬೆಳ್ಳಗೆ, ಘಮಘಮಿಸುತ್ತಾ ಅರಳುತ್ತದೆ. ದಳಗಳು ಹಾರಲು ಹೊರಟ ಚಿಟ್ಟೆಯಂತಿವೆ."
+  ],
+  [
+   "In Khonoma, stone steps climb to old stone gates with thick wooden doors. Each part of the village has its own gate.",
+   "खोनोमा में पत्थर की सीढ़ियाँ मोटे लकड़ी के दरवाज़ों वाले पुराने पत्थर के द्वारों तक जाती हैं। गाँव के हर हिस्से का अपना द्वार है।",
+   "ಖೋನೋಮಾದಲ್ಲಿ ಕಲ್ಲಿನ ಮೆಟ್ಟಿಲುಗಳು ದಪ್ಪ ಮರದ ಕದವಿರುವ ಹಳೆಯ ಕಲ್ಲಿನ ಬಾಗಿಲುಗಳಿಗೆ ಏರುತ್ತವೆ. ಹಳ್ಳಿಯ ಒಂದೊಂದು ಭಾಗಕ್ಕೂ ಒಂದೊಂದು ಬಾಗಿಲು."
+  ],
+  [
+   "The jackfruit is the biggest fruit that grows on any tree. Inside its bumpy skin are dozens of sweet golden pockets.",
+   "कटहल पेड़ पर लगने वाला दुनिया का सबसे बड़ा फल है। इसके खुरदरे छिलके के अंदर दर्जनों मीठे सुनहरे कोए होते हैं।",
+   "ಮರದಲ್ಲಿ ಬಿಡುವ ಹಣ್ಣುಗಳಲ್ಲೇ ಹಲಸು ಅತಿ ದೊಡ್ಡದು. ಮುಳ್ಳು ಮುಳ್ಳಾದ ಸಿಪ್ಪೆಯೊಳಗೆ ಹತ್ತಾರು ಸಿಹಿ ಹೊಂಬಣ್ಣದ ತೊಳೆಗಳು."
+  ],
+  [
+   "Nap naang is a pudding of black rice, milk and sugar. As it cooks, the black grains turn the milk deep purple.",
+   "नाप नांग काले चावल, दूध और चीनी की खीर है। पकते-पकते काले दाने दूध को गहरा बैंगनी कर देते हैं।",
+   "ನಾಪ್ ನಾಂಗ್ ಅಂದರೆ ಕಪ್ಪಕ್ಕಿ, ಹಾಲು, ಸಕ್ಕರೆಯ ಪಾಯಸ. ಬೇಯುತ್ತಾ ಬೇಯುತ್ತಾ ಹಾಲಿಗೆ ಗಾಢ ನೇರಳೆ ಬಣ್ಣ ಬರುತ್ತದೆ."
+  ],
+  [
+   "One joint of bamboo is enough to make a mug. Burnt patterns decorate the outside, and it does not break easily when you drop it.",
+   "मग बनाने के लिए बाँस की एक पोर काफ़ी है। बाहर जलाकर बनाए नमूने होते हैं, और गिरने पर यह आसानी से टूटता नहीं।",
+   "ಲೋಟ ಮಾಡಲು ಬಿದಿರಿನ ಒಂದು ಗೆಣ್ಣು ಸಾಕು. ಹೊರಗೆ ಸುಟ್ಟು ಬಿಡಿಸಿದ ಚಿತ್ತಾರ; ಕೈಜಾರಿ ಬಿದ್ದರೂ ಸುಲಭಕ್ಕೆ ಒಡೆಯುವುದಿಲ್ಲ."
+  ],
+  [
+   "The Kachari pillars in Dimapur have round domes like mushrooms, and lotus flowers are carved on them. The tallest is about 15 feet.",
+   "दीमापुर के कछारी खंभों के सिरे कुकुरमुत्ते जैसे गोल हैं, और उन पर कमल तराशे गए हैं। सबसे ऊँचा लगभग 15 फ़ुट का है।",
+   "ದಿಮಾಪುರ್‌ನ ಕಛಾರಿ ಕಂಬಗಳ ತುದಿ ಅಣಬೆಯಂತೆ ದುಂಡಗಿದೆ; ಮೇಲೆ ತಾವರೆಯ ಕೆತ್ತನೆ. ಅತಿ ಎತ್ತರದ್ದು ಸುಮಾರು 15 ಅಡಿ."
+  ],
+  [
+   "Kohima's cathedral is built to look like a big Naga house. Inside is a wooden cross 16 feet high.",
+   "कोहिमा का कैथेड्रल एक बड़े नागा घर जैसा बना है। अंदर 16 फ़ुट ऊँचा लकड़ी का क्रॉस है।",
+   "ಕೊಹಿಮಾದ ಕೆಥೆಡ್ರಲ್ ಚರ್ಚನ್ನು ದೊಡ್ಡ ನಾಗಾ ಮನೆಯಂತೆ ಕಟ್ಟಿದ್ದಾರೆ. ಒಳಗೆ 16 ಅಡಿ ಎತ್ತರದ ಮರದ ಶಿಲುಬೆಯಿದೆ."
+  ],
+  [
+   "The morung was the young people's house. Here they learned songs, stories, carving and good manners from the elders.",
+   "मोरुंग युवाओं का घर होता था। यहाँ वे बड़ों से गीत, कहानियाँ, नक्काशी और अच्छा व्यवहार सीखते थे।",
+   "ಮೊರುಂಗ್ ಅಂದರೆ ಊರಿನ ಯುವಕರ ಮನೆ. ಹಾಡು, ಕಥೆ, ಕೆತ್ತನೆ, ಒಳ್ಳೆಯ ನಡತೆಯನ್ನು ಹಿರಿಯರಿಂದ ಇಲ್ಲಿ ಕಲಿಯುತ್ತಿದ್ದರು."
+  ],
+  [
+   "A family that fed the whole village at a great feast could raise a stone. The stone says: remember that happy day.",
+   "जो परिवार पूरे गाँव को बड़ी दावत देता, वह एक पत्थर खड़ा कर सकता था। पत्थर कहता है: उस ख़ुशी के दिन को याद रखो।",
+   "ಇಡೀ ಊರಿಗೆ ಔತಣ ಕೊಟ್ಟ ಮನೆಯವರು ಒಂದು ಕಲ್ಲು ನಿಲ್ಲಿಸುತ್ತಿದ್ದರು. ಆ ಸಂತೋಷದ ದಿನವನ್ನು ಮರೆಯಬೇಡಿ ಎನ್ನುತ್ತದೆ ಆ ಕಲ್ಲು."
+  ],
+  [
+   "The pangolin is the only kind of mammal with real scales. When it is scared, it rolls up into a tight ball.",
+   "पैंगोलिन ही ऐसा स्तनधारी है जिसके शरीर पर असली शल्क होते हैं। डरने पर यह कसकर गेंद बन जाता है।",
+   "ಮೈಮೇಲೆ ನಿಜವಾದ ಚಿಪ್ಪುಗಳಿರುವ ಸಸ್ತನಿ ಚಿಪ್ಪು ಹಂದಿ ಮಾತ್ರ. ಹೆದರಿದರೆ ಬಿಗಿಯಾಗಿ ಚೆಂಡಿನಂತೆ ಸುತ್ತಿಕೊಳ್ಳುತ್ತದೆ."
+  ],
+  [
+   "The little barking deer really barks, like a dog! The sound warns its friends that a hunter is near.",
+   "छोटा काकड़ हिरण सच में कुत्ते की तरह भौंकता है! यह आवाज़ साथियों को ख़तरे की ख़बर देती है।",
+   "ಪುಟ್ಟ ಕಾಡುಕುರಿ ನಿಜವಾಗಿಯೂ ನಾಯಿಯಂತೆ ಬೊಗಳುತ್ತದೆ! ಹತ್ತಿರದಲ್ಲಿ ಅಪಾಯವಿದೆ ಎಂದು ಗೆಳೆಯರಿಗೆ ಹೇಳುವ ಸದ್ದು ಅದು."
+  ],
+  [
+   "The atlas moth is wider than a grown-up's hand. Its wing tips look like snake heads, which scares hungry birds away.",
+   "एटलस पतंगा बड़ों की हथेली से भी चौड़ा होता है। इसके पंखों के सिरे साँप के सिर जैसे दिखते हैं, जिससे भूखे पक्षी डर जाते हैं।",
+   "ಅಟ್ಲಾಸ್ ಪತಂಗ ದೊಡ್ಡವರ ಅಂಗೈಗಿಂತಲೂ ಅಗಲ. ರೆಕ್ಕೆಯ ತುದಿ ಹಾವಿನ ತಲೆಯಂತಿದೆ; ಹಸಿದ ಹಕ್ಕಿಗಳು ಹೆದರಿ ದೂರ ಹೋಗುತ್ತವೆ."
+  ],
+  [
+   "Heavy brass armlets shine on dancers' arms at festivals. Many have been handed down from grandparents.",
+   "त्योहारों पर नर्तकों की बाँहों में पीतल के भारी बाजूबंद चमकते हैं। इनमें से कई दादा-दादी से मिले होते हैं।",
+   "ಹಬ್ಬಗಳಲ್ಲಿ ನರ್ತಕರ ತೋಳಿನಲ್ಲಿ ಭಾರದ ಹಿತ್ತಾಳೆ ಬಂದಿಗಳು ಹೊಳೆಯುತ್ತವೆ. ಎಷ್ಟೋ ಅಜ್ಜ ಅಜ್ಜಿಯರಿಂದ ಬಂದವು."
+  ],
+  [
+   "These wooden dolls wear tiny shawls, beads and feather caps. Each community's doll has different colours, just like the real dancers.",
+   "ये लकड़ी की गुड़ियाँ नन्ही शॉल, मनके और पंखों वाली टोपी पहनती हैं। हर समुदाय की गुड़िया के रंग अलग हैं, असली नर्तकों की तरह।",
+   "ಈ ಮರದ ಬೊಂಬೆಗಳಿಗೆ ಪುಟ್ಟ ಶಾಲು, ಮಣಿ, ಗರಿಯ ಟೋಪಿ. ನಿಜವಾದ ನರ್ತಕರಂತೆ ಒಂದೊಂದು ಸಮುದಾಯದ ಬೊಂಬೆಗೂ ಬೇರೆ ಬೇರೆ ಬಣ್ಣ."
+  ],
+  [
+   "The tati has just one string and a dried gourd for a body. Angami and Chakhesang singers play it with their old folk songs.",
+   "ताती में बस एक तार और सूखी लौकी का शरीर होता है। अंगामी और चाखेसांग गायक इसे अपने पुराने लोकगीतों के साथ बजाते हैं।",
+   "ತಾತಿಗೆ ಇರುವುದು ಒಂದೇ ತಂತಿ; ದೇಹ ಒಣಗಿದ ಸೋರೆಬುರುಡೆ. ಅಂಗಾಮಿ, ಚಾಖೆಸಾಂಗ್ ಗಾಯಕರು ಹಳೆಯ ಜಾನಪದ ಹಾಡುಗಳ ಜೊತೆ ನುಡಿಸುತ್ತಾರೆ."
+  ],
+  [
+   "You do not blow into a bamhum; you hum into it! A musician from Dimapur invented this bamboo instrument in 2005.",
+   "बमहम में फूँकते नहीं, गुनगुनाते हैं! दीमापुर के एक संगीतकार ने 2005 में बाँस का यह वाद्य बनाया।",
+   "ಬಮ್‌ಹಮ್ ಊದುವುದಲ್ಲ; ಅದರೊಳಗೆ ಗುನುಗಬೇಕು! ದಿಮಾಪುರ್‌ನ ಸಂಗೀತಗಾರರೊಬ್ಬರು 2005ರಲ್ಲಿ ಬಿದಿರಿನ ಈ ವಾದ್ಯ ಮಾಡಿದರು."
+  ],
+  [
+   "Axone, or akhuni, is cooked soya beans left to ripen in a leaf parcel. It smells strong and makes a plain vegetable curry delicious.",
+   "अखुनी उबली सोयाबीन है, जिसे पत्ते की पोटली में पकने के लिए रखते हैं। इसकी गंध तेज़ होती है, और सादी सब्ज़ी भी इससे स्वादिष्ट हो जाती है।",
+   "ಬೇಯಿಸಿದ ಸೋಯಾ ಕಾಳನ್ನು ಎಲೆಯಲ್ಲಿ ಕಟ್ಟಿ ಹುದುಗಲು ಬಿಟ್ಟರೆ ಅಖುನಿ. ವಾಸನೆ ಜೋರು; ಸಾದಾ ತರಕಾರಿ ಪಲ್ಯಕ್ಕೂ ಭಾರಿ ರುಚಿ ಕೊಡುತ್ತದೆ."
+  ],
+  [
+   "The Naga cucumber is big, juicy and thick-skinned. It can stay fresh for months without a fridge.",
+   "नागा खीरा बड़ा, रसीला और मोटे छिलके वाला होता है। यह बिना फ़्रिज के भी महीनों ताज़ा रह सकता है।",
+   "ನಾಗಾ ಸೌತೆಕಾಯಿ ದೊಡ್ಡದು, ರಸಭರಿತ, ಸಿಪ್ಪೆ ದಪ್ಪ. ಫ್ರಿಜ್ ಇಲ್ಲದೆಯೂ ತಿಂಗಳುಗಟ್ಟಲೆ ತಾಜಾ ಇರುತ್ತದೆ."
+  ],
+  [
+   "Job's tears is a grass that grows its own beads! The shiny seeds already have a hole, ready for a string.",
+   "यह ऐसी घास है जो अपने मनके ख़ुद उगाती है! इसके चमकीले दानों में पहले से छेद होता है, डोरी के लिए तैयार।",
+   "ಇದು ತನ್ನ ಮಣಿಗಳನ್ನು ತಾನೇ ಬೆಳೆಯುವ ಹುಲ್ಲು! ಹೊಳೆಯುವ ಬೀಜಗಳಲ್ಲಿ ಮೊದಲೇ ತೂತಿರುತ್ತದೆ; ದಾರ ಪೋಣಿಸಿದರೆ ಸಾಕು."
+  ],
+  [
+   "Passion fruit grows on a climbing vine. Scoop out the yellow pulp, stir it into cold water, and summer feels cool.",
+   "पैशन फल बेल पर लगता है। इसका पीला गूदा निकालकर ठंडे पानी में मिलाओ, और गर्मी भाग जाती है।",
+   "ಪ್ಯಾಶನ್ ಹಣ್ಣು ಬಳ್ಳಿಯಲ್ಲಿ ಬಿಡುತ್ತದೆ. ಹಳದಿ ತಿರುಳನ್ನು ತಣ್ಣೀರಿಗೆ ಕಲಸಿ ಕುಡಿದರೆ ಬೇಸಿಗೆಯೂ ತಂಪು."
+  ],
+  [
+   "More and more Naga farmers grow coffee in the shade of hill forests. Their small cafes serve it fresh, with a mountain view.",
+   "अब बहुत से नागा किसान पहाड़ी जंगलों की छाया में कॉफ़ी उगाते हैं। वहाँ के छोटे कैफ़े इसे ताज़ा परोसते हैं, पहाड़ों के नज़ारे के साथ।",
+   "ಈಗ ಎಷ್ಟೋ ನಾಗಾ ರೈತರು ಬೆಟ್ಟದ ಕಾಡಿನ ನೆರಳಿನಲ್ಲಿ ಕಾಫಿ ಬೆಳೆಯುತ್ತಾರೆ. ಪುಟ್ಟ ಕಾಫಿ ಅಂಗಡಿಗಳಲ್ಲಿ ಬೆಟ್ಟ ನೋಡುತ್ತಾ ಬಿಸಿ ಕಾಫಿ ಹೀರಬಹುದು."
+  ],
+  [
+   "Taro is eaten from top to bottom. The root is boiled, and Ao cooks dry the leaves into little cakes called anishi.",
+   "अरबी ऊपर से नीचे तक खाई जाती है। जड़ उबालते हैं, और आओ रसोइए पत्तों को सुखाकर अनिशी नाम की टिकिया बनाते हैं।",
+   "ಕೆಸುವಿನ ಎಲೆಯಿಂದ ಗೆಡ್ಡೆಯವರೆಗೆ ಎಲ್ಲವೂ ಊಟಕ್ಕೆ. ಗೆಡ್ಡೆ ಬೇಯಿಸುತ್ತಾರೆ; ಆವೊ ಜನ ಎಲೆಯನ್ನು ಒಣಗಿಸಿ ಅನಿಶಿ ಎಂಬ ಬಿಲ್ಲೆ ಮಾಡುತ್ತಾರೆ."
+  ],
+  [
+   "Two people pound rice on this long wooden block, one after the other: thump, thump! A song helps them keep time.",
+   "लकड़ी के इस लंबे लट्ठे पर दो लोग बारी-बारी से धान कूटते हैं: धम, धम! ताल बनाए रखने के लिए वे गाते हैं।",
+   "ಈ ಉದ್ದನೆಯ ಮರದ ದಿಮ್ಮಿಯ ಮೇಲೆ ಇಬ್ಬರು ಒಬ್ಬರಾದ ಮೇಲೆ ಒಬ್ಬರು ಭತ್ತ ಕುಟ್ಟುತ್ತಾರೆ: ಧಂ, ಧಂ! ಲಯ ತಪ್ಪದಿರಲು ಹಾಡುತ್ತಾರೆ."
+  ],
+  [
+   "Most of Nagaland is hills, so most trains stop on the plains around Dimapur. From there, buses and jeeps climb up.",
+   "नागालैंड का ज़्यादातर हिस्सा पहाड़ी है, इसलिए ज़्यादातर रेलगाड़ियाँ मैदान में दीमापुर के आसपास रुकती हैं। वहाँ से बसें और जीपें ऊपर चढ़ती हैं।",
+   "ನಾಗಾಲ್ಯಾಂಡ್ ತುಂಬ ಬೆಟ್ಟಗಳೇ; ಅದಕ್ಕೇ ಹೆಚ್ಚಿನ ರೈಲುಗಳು ಬಯಲಿನ ದಿಮಾಪುರ್ ಸುತ್ತಮುತ್ತಲೇ ನಿಲ್ಲುತ್ತವೆ. ಅಲ್ಲಿಂದ ಬಸ್ಸು, ಜೀಪುಗಳು ಬೆಟ್ಟ ಹತ್ತುತ್ತವೆ."
+  ],
+  [
+   "Spinning tops are a favourite village game. Wind the string, throw, and see whose top sleeps the longest!",
+   "लट्टू गाँव का पसंदीदा खेल है। डोरी लपेटो, फेंको, और देखो किसका लट्टू सबसे देर तक घूमता है!",
+   "ಬುಗುರಿ ಹಳ್ಳಿ ಮಕ್ಕಳ ಇಷ್ಟದ ಆಟ. ದಾರ ಸುತ್ತಿ, ಬೀಸಿ, ಯಾರ ಬುಗುರಿ ಹೆಚ್ಚು ಹೊತ್ತು ತಿರುಗುತ್ತದೆ ನೋಡಿ!"
+  ]
+ ],
+ "ride": [
+  [
+   [
+    "The jeep bounces out of Mon, and Diya's pouch goes clink. Inside is the elder's gift, a yellow glass bead.",
+    "\"One bead is lonely,\" the elder had said. \"Find it some friends on your way.\""
+   ],
+   [
+    "जीप मोन से उछलती हुई निकलती है, और दीया की थैली खनकती है। अंदर बुज़ुर्ग की भेंट है, पीले काँच का एक मनका।",
+    "\"एक मनका अकेला होता है,\" उन्होंने कहा था। \"रास्ते में इसके लिए दोस्त ढूँढना।\""
+   ],
+   [
+    "ಜೀಪು ಮೋನ್‌ನಿಂದ ಕುಲುಕುತ್ತಾ ಹೊರಡುತ್ತದೆ; ದಿಯಾಳ ಚೀಲ ಕಿಣಿಕಿಣಿ ಅನ್ನುತ್ತದೆ. ಒಳಗೆ ಹಿರಿಯರು ಕೊಟ್ಟ ಹಳದಿ ಗಾಜಿನ ಮಣಿ.",
+    "\"ಒಂದೇ ಮಣಿಗೆ ಬೇಸರವಾಗುತ್ತದೆ,\" ಅಂದಿದ್ದರು ಅವರು. \"ದಾರಿಯಲ್ಲಿ ಅದಕ್ಕೆ ಗೆಳೆಯರನ್ನು ಹುಡುಕು.\""
+   ]
+  ],
+  [
+   [
+    "The bus sings! First the driver, then the back row, then everybody, in four parts.",
+    "Diya only knows la la la. She wins a red bead anyway, for the loudest la."
+   ],
+   [
+    "बस गा रही है! पहले ड्राइवर, फिर पिछली क़तार, फिर सब मिलकर, चार सुरों में।",
+    "दीया को बस ला-ला-ला आता है। फिर भी सबसे ऊँचे ला के लिए उसे लाल मनका इनाम मिलता है।"
+   ],
+   [
+    "ಬಸ್ಸೇ ಹಾಡುತ್ತಿದೆ! ಮೊದಲು ಚಾಲಕರು, ಆಮೇಲೆ ಹಿಂದಿನ ಸಾಲು, ಕೊನೆಗೆ ಎಲ್ಲರೂ, ನಾಲ್ಕು ಸ್ವರಗಳಲ್ಲಿ.",
+    "ದಿಯಾಗೆ ಬರುವುದು ಲಾ ಲಾ ಲಾ ಮಾತ್ರ. ಆದರೂ ಅತಿ ಜೋರಿನ ಲಾ ಹಾಡಿದ್ದಕ್ಕೆ ಕೆಂಪು ಮಣಿ ಬಹುಮಾನ!"
+   ]
+  ],
+  [
+   [
+    "A steep little climb. The jeep groans, and Diya leans forward to help it.",
+    "At the top, a weaver twists four threads into one strong cord. \"Now your beads have a road to walk on.\""
+   ],
+   [
+    "छोटी-सी खड़ी चढ़ाई। जीप कराहती है, और दीया उसकी मदद के लिए आगे झुक जाती है।",
+    "ऊपर एक बुनकर चार धागे बटकर मज़बूत डोरी बनाती हैं। \"अब तुम्हारे मनकों के चलने के लिए सड़क है।\""
+   ],
+   [
+    "ಕಡಿದಾದ ಪುಟ್ಟ ಏರು. ಜೀಪು ಗೊರಗೊರ ಅನ್ನುತ್ತದೆ; ಅದಕ್ಕೆ ನೆರವಾಗಲು ದಿಯಾ ಮುಂದಕ್ಕೆ ಬಾಗುತ್ತಾಳೆ.",
+    "ಮೇಲೆ ನೇಕಾರರೊಬ್ಬರು ನಾಲ್ಕು ಎಳೆ ಹೊಸೆದು ಗಟ್ಟಿ ದಾರ ಮಾಡಿ ಕೊಡುತ್ತಾರೆ. \"ಈಗ ನಿನ್ನ ಮಣಿಗಳಿಗೆ ನಡೆಯಲು ದಾರಿ ಸಿಕ್ಕಿತು.\""
+   ]
+  ],
+  [
+   [
+    "Down the winding track to the lake. \"Look up, not down!\" says the guide, and Diya bumps her head on the roof.",
+    "A fisherman finds a bit of white shell, smooth as the moon, in his basket."
+   ],
+   [
+    "घुमावदार रास्ते से नीचे झील की ओर। \"नीचे नहीं, ऊपर देखो!\" गाइड कहते हैं, और दीया का सिर छत से टकरा जाता है।",
+    "एक मछुआरे अपनी टोकरी से चाँद जैसा चिकना सफ़ेद सीप का टुकड़ा निकालकर देते हैं।"
+   ],
+   [
+    "ಅಂಕುಡೊಂಕು ಹಾದಿಯಲ್ಲಿ ಕೆಳಗೆ, ಸರೋವರದ ಕಡೆಗೆ. \"ಕೆಳಗಲ್ಲ, ಮೇಲೆ ನೋಡು!\" ಅನ್ನುತ್ತಾರೆ ಮಾರ್ಗದರ್ಶಿ. ದಿಯಾಳ ತಲೆ ಜೀಪಿಗೆ ಬಡಿಯುತ್ತದೆ!",
+    "ಬೆಸ್ತರೊಬ್ಬರು ತಮ್ಮ ಬುಟ್ಟಿಯಿಂದ ಚಂದ್ರನಂತೆ ನುಣುಪಾದ ಬಿಳಿ ಚಿಪ್ಪಿನ ಚೂರು ಕೊಡುತ್ತಾರೆ."
+   ]
+  ],
+  [
+   [
+    "A farmer climbs in with a basket of oranges and sits down on Diya's other side.",
+    "From a pocket comes a long orange stone. \"Carnelian! From Gujarat, long, long ago.\" \"I have been there too!\" shouts Diya."
+   ],
+   [
+    "एक किसान संतरों की टोकरी लेकर चढ़ते हैं और दीया के पास बैठ जाते हैं।",
+    "जेब से एक लंबा नारंगी पत्थर निकलता है। \"अक़ीक़! गुजरात का, बहुत पुराना।\" \"मैं भी वहाँ गई थी!\" दीया चहकती है।"
+   ],
+   [
+    "ರೈತರೊಬ್ಬರು ಕಿತ್ತಳೆ ಬುಟ್ಟಿ ಹಿಡಿದು ಹತ್ತಿ ದಿಯಾಳ ಪಕ್ಕ ಕೂರುತ್ತಾರೆ.",
+    "ಜೇಬಿನಿಂದ ಉದ್ದನೆಯ ಕಿತ್ತಳೆ ಬಣ್ಣದ ಕಲ್ಲು ಹೊರಬರುತ್ತದೆ. \"ಅಕೀಕ್! ಗುಜರಾತಿನದು, ಬಹಳ ಹಳೆಯದು.\" \"ನಾನೂ ಅಲ್ಲಿಗೆ ಹೋಗಿದ್ದೆ!\" ಎಂದು ದಿಯಾ ಕೂಗುತ್ತಾಳೆ."
+   ]
+  ],
+  [
+   [
+    "Night falls, and the bus lamps make two yellow tunnels in the dark. Somewhere, a bell goes ting.",
+    "It hangs on a sleepy mithun! Its owner has a spare one, tiny and made of brass."
+   ],
+   [
+    "रात होती है, और बस की बत्तियाँ अँधेरे में दो पीली सुरंगें बनाती हैं। कहीं एक घंटी बजती है, टिंग।",
+    "वह एक उनींदे मिथुन के गले में है! उसके मालिक के पास एक और है, नन्ही, पीतल की।"
+   ],
+   [
+    "ರಾತ್ರಿಯಾಯಿತು; ಬಸ್ಸಿನ ದೀಪಗಳು ಕತ್ತಲಲ್ಲಿ ಎರಡು ಹಳದಿ ಸುರಂಗ ಕೊರೆಯುತ್ತವೆ. ಎಲ್ಲೋ ಗಂಟೆ ಟಿಂಗ್ ಅನ್ನುತ್ತದೆ.",
+    "ಅದು ತೂಕಡಿಸುತ್ತಿರುವ ಮಿಥುನ್ ಕೊರಳಲ್ಲಿದೆ! ಸಾಕಿದವರ ಬಳಿ ಇನ್ನೊಂದು ಪುಟ್ಟ ಹಿತ್ತಾಳೆ ಗಂಟೆಯಿದೆ. ಅದು ದಿಯಾಗೆ."
+   ]
+  ],
+  [
+   [
+    "Hills shrink, the air grows warm, and the jeep rolls onto flat land. \"Where did the mountains go?\" asks Diya.",
+    "At the market she trades her best joke for a blue bead. It was a very good joke."
+   ],
+   [
+    "पहाड़ छोटे होते जाते हैं, हवा गरम होती है, और जीप समतल ज़मीन पर आ जाती है। \"पहाड़ कहाँ गए?\" दीया पूछती है।",
+    "बाज़ार में वह अपना सबसे अच्छा चुटकुला देकर नीला मनका लेती है। चुटकुला सच में बहुत अच्छा था।"
+   ],
+   [
+    "ಬೆಟ್ಟಗಳು ಚಿಕ್ಕದಾಗುತ್ತಾ, ಗಾಳಿ ಬಿಸಿಯಾಗುತ್ತಾ, ಜೀಪು ಬಯಲಿಗೆ ಬರುತ್ತದೆ. \"ಬೆಟ್ಟಗಳೆಲ್ಲಿ ಹೋದವು?\" ದಿಯಾ ಕೇಳುತ್ತಾಳೆ.",
+    "ಸಂತೆಯಲ್ಲಿ ತನ್ನ ಒಳ್ಳೆಯ ನಗೆಹನಿ ಕೊಟ್ಟು ನೀಲಿ ಮಣಿ ಪಡೆಯುತ್ತಾಳೆ. ನಗೆಹನಿ ನಿಜವಾಗಿಯೂ ಚೆನ್ನಾಗಿತ್ತು."
+   ]
+  ],
+  [
+   [
+    "Up again, past terraces of rice like a giant's staircase. The bus stops for a girl with a bunch of tall grass.",
+    "\"These seeds are beads already,\" she says and gives Diya three. They shine like grey pearls."
+   ],
+   [
+    "फिर ऊपर, धान की सीढ़ियों के पास से, जो किसी दैत्य की सीढ़ी जैसी हैं। बस लंबी घास का गुच्छा लिए एक लड़की के लिए रुकती है।",
+    "\"ये बीज तो पहले से मनके हैं,\" वह कहती है और दीया को तीन देती है। वे सलेटी मोतियों जैसे चमकते हैं।"
+   ],
+   [
+    "ಮತ್ತೆ ಮೇಲೆ, ದೈತ್ಯನ ಮೆಟ್ಟಿಲಿನಂಥ ಗದ್ದೆಗಳನ್ನು ದಾಟಿ. ಎತ್ತರದ ಹುಲ್ಲಿನ ಕಟ್ಟು ಹಿಡಿದ ಹುಡುಗಿಯೊಬ್ಬಳಿಗಾಗಿ ಬಸ್ಸು ನಿಲ್ಲುತ್ತದೆ.",
+    "\"ಈ ಬೀಜಗಳೇ ಮಣಿಗಳು,\" ಎಂದು ಅವಳು ದಿಯಾಗೆ ಮೂರು ಕೊಡುತ್ತಾಳೆ. ಅವು ಬೂದು ಮುತ್ತಿನಂತೆ ಹೊಳೆಯುತ್ತವೆ."
+   ]
+  ],
+  [
+   [
+    "Kohima's lights climb the hill like a necklace. \"See, even the town wears beads!\" laughs the driver.",
+    "A wood carver at the roadside cuts a flat piece with five holes. \"To keep your rows in line.\""
+   ],
+   [
+    "कोहिमा की बत्तियाँ पहाड़ी पर हार जैसी चढ़ती हैं। \"देखो, शहर ने भी मनके पहने हैं!\" ड्राइवर हँसते हैं।",
+    "सड़क किनारे एक नक्काश पाँच छेदों वाली चपटी लकड़ी काटकर देते हैं। \"ताकि तुम्हारी लड़ियाँ सीधी रहें।\""
+   ],
+   [
+    "ಕೊಹಿಮಾದ ದೀಪಗಳು ಬೆಟ್ಟದ ಮೇಲೆ ಹಾರದಂತೆ ಹತ್ತುತ್ತವೆ. \"ನೋಡು, ಊರೂ ಮಣಿ ಹಾಕಿಕೊಂಡಿದೆ!\" ಎಂದು ಚಾಲಕರು ನಗುತ್ತಾರೆ.",
+    "ರಸ್ತೆ ಬದಿಯ ಮರಗೆತ್ತನೆಯವರು ಐದು ತೂತಿನ ಚಪ್ಪಟೆ ಪಟ್ಟಿ ಮಾಡಿ ಕೊಡುತ್ತಾರೆ. \"ಎಳೆಗಳು ಸಾಲಾಗಿ ನಿಲ್ಲಲು.\""
+   ]
+  ],
+  [
+   [
+    "The jeep can go no farther, so Diya walks up, up, up. Puff! Then the valley opens, soft and green and silent.",
+    "She picks no flower here. But a hiker gives her a black bead \"for the night sky above Dzükou\"."
+   ],
+   [
+    "जीप इससे आगे नहीं जा सकती, तो दीया पैदल चढ़ती है, ऊपर, और ऊपर। हूफ़! फिर घाटी खुलती है, मुलायम, हरी और शांत।",
+    "यहाँ वह कोई फूल नहीं तोड़ती। पर एक यात्री उसे काला मनका देते हैं, \"ज़ूको की रात के आसमान के लिए\"।"
+   ],
+   [
+    "ಜೀಪು ಇನ್ನು ಮುಂದೆ ಹೋಗದು; ದಿಯಾ ನಡೆದೇ ಹತ್ತುತ್ತಾಳೆ, ಮೇಲೆ, ಇನ್ನೂ ಮೇಲೆ. ಉಸ್ಸಪ್ಪಾ! ಆಮೇಲೆ ಕಣಿವೆ ತೆರೆಯುತ್ತದೆ; ಮೆತ್ತಗೆ, ಹಸಿರಾಗಿ, ನಿಶ್ಶಬ್ದವಾಗಿ.",
+    "ಇಲ್ಲಿ ಅವಳು ಒಂದು ಹೂವನ್ನೂ ಕೀಳುವುದಿಲ್ಲ. ಚಾರಣಿಗರೊಬ್ಬರು ಕಪ್ಪು ಮಣಿ ಕೊಡುತ್ತಾರೆ. \"ಝೂಕೊ ರಾತ್ರಿಯ ಆಕಾಶದ ನೆನಪಿಗೆ.\""
+   ]
+  ],
+  [
+   [
+    "Boom, boom! The bus windows shake with faraway drums. A dancer next to Diya gives her a last bead, white as milk.",
+    "Yellow, red, blue, orange, black and white, shell, bell, seeds and wood. Ten treasures, and a strong cord to hold them!"
+   ],
+   [
+    "धूम, धूम! दूर के ढोलों से बस की खिड़कियाँ काँपती हैं। पास बैठे एक नर्तक दीया को आख़िरी मनका देते हैं, दूध जैसा सफ़ेद।",
+    "पीला, लाल, नीला, नारंगी, काला, सफ़ेद, सीप, घंटी, बीज और लकड़ी। दस ख़ज़ाने, और उन्हें पिरोने को मज़बूत डोरी!"
+   ],
+   [
+    "ಧಂ, ಧಂ! ದೂರದ ಡೋಲಿನ ಸದ್ದಿಗೆ ಬಸ್ಸಿನ ಕಿಟಕಿಗಳು ಅದುರುತ್ತವೆ. ಪಕ್ಕದ ನರ್ತಕರು ದಿಯಾಗೆ ಹಾಲಿನಂತೆ ಬೆಳ್ಳಗಿರುವ ಕೊನೆಯ ಮಣಿ ಕೊಡುತ್ತಾರೆ.",
+    "ಹಳದಿ, ಕೆಂಪು, ನೀಲಿ, ಕಿತ್ತಳೆ, ಕಪ್ಪು, ಬಿಳಿ, ಚಿಪ್ಪು, ಗಂಟೆ, ಬೀಜ, ಮರದ ಪಟ್ಟಿ. ಹತ್ತು ನಿಧಿಗಳು, ಪೋಣಿಸಲು ಒಂದು ಗಟ್ಟಿ ದಾರ!"
+   ]
+  ]
+ ]
+}
