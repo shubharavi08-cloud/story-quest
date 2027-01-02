@@ -1,14 +1,15 @@
 # Match Journey build log (daily run)
 
 Game: match-journey/index.html (+ img/, sw.js). Live: worldofwondersstudio.com/match-journey/
-Order still to build: hr dl ch pb jk la hp uk up jh wb sk as ar nl mn mz tr ml cg mp tg an
-Playable: ka ga mh dd gj rj. Art ready but hidden: br od ap py tn kl ld (they stay hidden until every state before them on ROUTE is built).
+Order still to build: pb jk la hp uk up jh wb sk as ar nl mn mz tr ml cg mp tg an
+Playable: ka ga mh dd gj rj hr dl ch. Art ready but hidden: br od ap py tn kl ld (they stay hidden until every state before them on ROUTE is built).
 
 ## Status by state
 | State | Text (facts, stops, 3 languages) | Art | Map (MAPL/GEO/map webp) | Wired into index.html | Tested | Live |
 |---|---|---|---|---|---|---|
 | hr Haryana | DONE 1 Jan 2027 (wip/hr/content.py, 22 sources) | DONE 2 Jan 2027 | DONE 2 Jan 2027 | DONE 2 Jan 2027 | DONE 2 Jan 2027 | 2 Jan 2027 |
 | dl Delhi | DONE 2 Jan 2027 (wip/dl/content.py, 23 sources; map legs "abtatbataaa") | DONE 2 Jan 2027 | DONE 2 Jan 2027 | DONE 2 Jan 2027 | DONE 2 Jan 2027 | 2 Jan 2027 |
+| ch Chandigarh | DONE 2 Jan 2027 (wip/ch/content.py) | DONE 2 Jan 2027 | DONE 2 Jan 2027 | DONE 2 Jan 2027 | DONE 2 Jan 2027 | 2 Jan 2027 |
 
 ## Run log
 - 1 Jan 2027 (run 1): old build tools not on any branch (checked all 12 branches). Mapped the game's data (below).
@@ -40,6 +41,12 @@ Playable: ka ga mh dd gj rj. Art ready but hidden: br od ap py tn kl ld (they st
 - Scripts are kept in the games-upgrade task's project folder (`work/delhi`). Delhi's place cards show tile pictures (`DLP` in index.html).
 - Haryana's last story names Delhi again. Delhi's last story must not name Chandigarh until Chandigarh is added (the line is in wip/dl/content.json).
 - Next state: Chandigarh, nothing written yet.
+
+## Chandigarh is LIVE (2 Jan 2027, levels 97 to 108)
+- Everything is in the game (`india9.webp`). Scripts are in the games-upgrade task's project folder (`work/chandigarh`).
+
+## THE REST OF THE COUNTRY: being built by the games-upgrade task since 2 Jan 2027
+- Shubha asked that task to finish every state (text, art, maps, tests, live). The daily run must NOT write or build any state now, so nothing is made twice. Nothing to do in the daily run until this note is removed.
 
 ## Next run
 (Haryana and Delhi are finished, so skip step 1; go on with step 2, Chandigarh's text.)
